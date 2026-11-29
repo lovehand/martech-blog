@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "CRM Implementation Checklist: Rollout Guide";
+const description = "Follow this CRM implementation checklist to plan process design, data cleanup, configuration, migration, piloting, training, and adoption.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://www.martech.blog/blog/crm-implementation-checklist/"
+  openGraphType="article"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">CRM implementation</span></nav>
+      <span class="eyebrow">CRM operations</span>
+      <h1>CRM implementation checklist: a practical rollout plan</h1>
+      <p class="lead">A CRM rollout is a process change as much as a software project. Define how the team will use it, prepare the data, test real workflows, and train people before moving everyone across.</p>
+      <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Reviewed <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
+    </div>
+  </section>
+
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#quick-answer">Quick answer</a></li>
+      <li><a href="#before">Before configuration</a></li>
+      <li><a href="#data">Prepare and migrate data</a></li>
+      <li><a href="#pilot">Pilot, train, and launch</a></li>
+      <li><a href="#measure">Measure adoption</a></li>
+      <li><a href="#checklist">Launch checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+
+    <article class="article prose">
+      <h2 id="quick-answer">The short version</h2>
+      <p>Start with the business process and the people who will use the CRM, not with custom fields or automation. Agree on the records and stages you need, clean and map the data, test a representative sample, then pilot the everyday workflows with a small group. Expand only after the team can use the system and trust its reports.</p>
+      <p>This is a vendor-neutral rollout checklist, not a report of hands-on implementation in a particular CRM. If you have not chosen a product yet, see our <a href="/best-tools/crm-software/">CRM software buying guide</a>.</p>
+      <figure class="article-figure">
+        <img src="/assets/images/editorial/crm-implementation-workflow.svg" alt="Diagram of a CRM rollout from goal setting and data preparation to pilot, launch, and adoption." width="1200" height="560" loading="lazy" decoding="async" />
+        <figcaption>A CRM rollout is easier to manage when each stage has a readiness check before the team moves on.</figcaption>
+      </figure>
+
+      <h2 id="before">Before configuring the CRM</h2>
+      <h3>1. Name an accountable owner</h3>
+      <p>Choose one person who can make decisions about fields, access, process changes, and reporting. Include sales, marketing, service, and operations stakeholders when their work depends on the records. Without a clear owner, teams often create competing definitions and duplicate fields.</p>
+      <h3>2. Define the outcome and current workflow</h3>
+      <p>Write down what should improve, such as fewer missed follow-ups, clearer pipeline stages, or a more reliable handoff between marketing and sales. Document the current steps from first contact through close or service, including who acts at each step and what information they need. Avoid using vague goals such as “get better data” without naming the decision the data should support.</p>
+      <h3>3. Decide what the first release must include</h3>
+      <p>List the minimum records, stages, reports, and integrations needed for one team to complete its work. Separate must-haves from ideas for a later phase. Keep the initial setup small enough to test and change; recreating every spreadsheet column as a CRM field usually makes adoption harder.</p>
+      <h3>Turn the goal into something you can check</h3>
+      <p>Record the current state before changing the process. A target such as “improve follow-up” is hard to evaluate unless you know what follow-up looks like now. Pick a measure the team can collect consistently and assign someone to review it.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Desired improvement</th><th scope="col">Possible baseline or signal</th><th scope="col">Decision to make</th></tr></thead>
+        <tbody>
+          <tr><td>Fewer leads missed after a form submission</td><td>Time from submission to owner assignment; share with no assigned owner.</td><td>Who owns routing, and what happens when the normal owner is unavailable?</td></tr>
+          <tr><td>More reliable pipeline reviews</td><td>Share of open opportunities with a stage, next step, and recent update.</td><td>Which fields are required at each stage, and who corrects stale records?</td></tr>
+          <tr><td>Cleaner marketing-to-sales handoff</td><td>Share of accepted leads with a recorded disposition.</td><td>What qualifies as accepted, rejected, or needing more information?</td></tr>
+        </tbody>
+      </table></div>
+      <p>These are examples, not universal targets. Avoid selecting a metric just because the CRM can report it; it should help someone make a decision.</p>
+
+      <h2 id="data">Prepare and migrate data</h2>
+      <h3>4. Agree on the data model</h3>
+      <p>Define what counts as a lead, contact, company or account, opportunity, and customer in your chosen system. Specify required fields, allowed values, ownership rules, and how duplicates are handled. Document important terms, especially where marketing and sales use the same word differently.</p>
+      <p>A short field map makes those decisions concrete. For every field you plan to move, name its source, destination, transformation, and validation rule. For example:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Source field</th><th scope="col">Destination field</th><th scope="col">Rule to agree</th><th scope="col">Validation</th></tr></thead>
+        <tbody>
+          <tr><td>Lead status</td><td>Lifecycle stage or lead status</td><td>Map each old value to one approved new value; do not guess for unknowns.</td><td>Compare counts by old and new value after import.</td></tr>
+          <tr><td>Account name</td><td>Company or account name</td><td>Decide whether suffixes, punctuation, and regional entities stay separate.</td><td>Review a sample of parent and subsidiary records.</td></tr>
+          <tr><td>Owner email</td><td>Record owner</td><td>Map only to active CRM users; define what happens to former employees.</td><td>Check records with missing or unmatched owners.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>5. Audit and clean source data</h3>
+      <ul>
+        <li>Identify every spreadsheet, database, and system that contains records to migrate.</li>
+        <li>Remove obvious duplicates and obsolete records according to your retention rules.</li>
+        <li>Normalize values such as country, job title, lifecycle stage, and phone format where they will be used in reports.</li>
+        <li>Confirm which source is authoritative when records disagree.</li>
+        <li>Keep a source-to-destination field map and record any transformations.</li>
+        <li>Agree on a duplicate rule and an exception process; do not merge records on a name match alone.</li>
+      </ul>
+      <p>Do not assume that importing successfully means the data is correct. Test a small sample first, including records with missing values, multiple associated contacts, unusual field values, and records owned by inactive users. Compare record counts and key fields before and after the test import. Then validate relationships as well as individual records: a contact can import correctly but still be linked to the wrong company or opportunity.</p>
+      <p>Keep an original export and a copy of the mapping decisions until the migration is accepted. If you need a rollback, confirm in advance whether the new system can remove a test import cleanly or whether the vendor recommends a different recovery process.</p>
+      <h3>6. Check integrations and permissions</h3>
+      <p>List the connections the first release needs, such as email, calendar, web forms, billing, and marketing automation. Decide which system owns each shared field, what should sync in each direction, and how sync errors will be noticed. Give users only the access they need and test the setup with representative roles.</p>
+      <p>Write down the integration contract before connecting systems. A compact table can expose conflicting ownership early:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Connection</th><th scope="col">Data in scope</th><th scope="col">Source of truth</th><th scope="col">Failure owner</th></tr></thead>
+        <tbody>
+          <tr><td>Website forms to CRM</td><td>Contact details, form name, consent or preference fields.</td><td>Agree whether the form platform or CRM owns each field.</td><td>Marketing operations or the named CRM owner.</td></tr>
+          <tr><td>Email and calendar sync</td><td>Messages, meetings, and activity records.</td><td>Define which records sync and who can view them.</td><td>CRM administrator with a clear support route.</td></tr>
+          <tr><td>Billing or product system</td><td>Account status, subscription, or product events.</td><td>Usually the system that creates the billing or usage record.</td><td>Operations or engineering, with a documented escalation path.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="pilot">Pilot, train, and launch</h2>
+      <h3>7. Test real workflows with a pilot group</h3>
+      <p>Choose a small group that reflects different roles and experience levels. Ask them to complete real tasks: create a record, qualify it, assign an owner, update a stage, log an interaction, and produce a report. Note where they get stuck and revise the process or configuration before scaling up.</p>
+      <h3>8. Train people on their work, not just the interface</h3>
+      <p>Use short role-specific examples based on the agreed workflow. Explain which fields matter, what “done” means at each stage, and where to get help. Provide a one-page reference for the tasks people perform most often, then schedule follow-up time after launch for questions.</p>
+      <h3>9. Set a launch and rollback plan</h3>
+      <p>Choose a cutover date, communicate what changes, and decide how long users can refer to the old system. Confirm backups and export access before migration. Assign someone to monitor import errors, sync failures, access issues, and urgent workflow problems during the initial launch.</p>
+      <p>Use readiness gates rather than a calendar date alone. A launch can be delayed if the pilot exposes a broken handoff or unreliable report; that is cheaper than asking every user to work around it.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Phase</th><th scope="col">Exit check before moving on</th></tr></thead>
+        <tbody>
+          <tr><td>Design</td><td>Owners agree on the first workflow, record definitions, and the fields needed to complete it.</td></tr>
+          <tr><td>Data test</td><td>A sample import preserves required fields, ownership, and record relationships.</td></tr>
+          <tr><td>Pilot</td><td>Representative users complete core tasks and know where to report issues.</td></tr>
+          <tr><td>Rollout</td><td>Support coverage, communications, data backup, and the cutover plan are confirmed.</td></tr>
+          <tr><td>Stabilization</td><td>High-impact import and integration issues have owners, and the first adoption review is scheduled.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="measure">Measure adoption and improve</h2>
+      <p>Set a baseline before launch, then review a small group of useful indicators on a regular schedule. For example:</p>
+      <ul>
+        <li>Share of active users completing the core workflow.</li>
+        <li>Share of open opportunities with an owner, next step, and current stage.</li>
+        <li>Duplicate or incomplete records in fields required for handoffs and reporting.</li>
+        <li>Time from a new lead arriving to an owner being assigned.</li>
+        <li>Whether managers can answer the agreed business questions without exporting and rebuilding reports.</li>
+      </ul>
+      <p>These are operational signals, not proof that the CRM caused a revenue change. Review feedback and data quality alongside the numbers, and change one process at a time so the team can see what helped.</p>
+
+      <h2 id="checklist">CRM launch checklist</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Phase</th><th scope="col">Ready when...</th></tr></thead>
+        <tbody>
+          <tr><td>Scope</td><td>There is an owner, a measurable business outcome, and a defined first release.</td></tr>
+          <tr><td>Process</td><td>Teams agree on stages, ownership, definitions, and handoffs.</td></tr>
+          <tr><td>Data</td><td>Source systems, field mapping, cleanup rules, and test-import checks are documented.</td></tr>
+          <tr><td>Configuration</td><td>Required fields, roles, integrations, and reports have been tested with realistic records.</td></tr>
+          <tr><td>Pilot</td><td>Representative users can finish core tasks and their blockers have been addressed.</td></tr>
+          <tr><td>Launch</td><td>Training, communications, backup, monitoring, and support responsibilities are clear.</td></tr>
+          <tr><td>After launch</td><td>Adoption and data quality have an owner and a scheduled review.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>How long does CRM implementation take?</summary><p>It depends on the number of teams, data sources, integrations, and process changes. A focused first release can be much smaller than a company-wide rollout. Estimate the work after mapping the scope and testing a sample migration rather than relying on a generic timeline.</p></details>
+        <details><summary>Should we migrate all historical CRM data?</summary><p>Not automatically. Decide which history supports customer work, reporting, or retention obligations. Migrate what has a clear use, and document what remains in an archive. Confirm retention and access requirements with the appropriate owner.</p></details>
+        <details><summary>What is the most common CRM rollout mistake?</summary><p>Configuring the system before teams agree on the process and data definitions. That can produce duplicate fields, conflicting stages, and reports users do not trust. Agree on the workflow first, then configure the minimum needed to support it.</p></details>
+        <details><summary>Who should own a CRM implementation?</summary><p>Give one person authority to resolve configuration and process questions, but involve the teams whose work depends on the system. The CRM owner coordinates decisions; sales, marketing, service, and operations still need to validate their workflows and definitions.</p></details>
+        <details><summary>What should be in the first CRM release?</summary><p>Include only the records, fields, stages, access rules, integrations, and reports needed for a team to complete one important workflow. Keep lower-priority automation and custom reporting for a later phase unless they are essential to that workflow.</p></details>
+      </div>
+
+      <h2 id="sources">Sources and further reading</h2>
+      <p>The steps above are editorial recommendations, not a vendor-specific implementation test. HubSpot's CRM selection guide also discusses post-selection best practices and long-term CRM use:</p>
+      <ul>
+        <li><a href="https://blog.hubspot.com/sales/crm-software-evaluation-guide" rel="noopener" target="_blank">HubSpot: CRM selection and best practices after choosing a platform</a></li>
+        <li><a href="/best-tools/crm-software/">Our CRM software buying guide</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

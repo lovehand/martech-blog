@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Email Deliverability Checklist: SPF, DKIM & DMARC";
+const description = "Use this email deliverability checklist to review SPF, DKIM, DMARC, consent, list quality, unsubscribe handling, and ongoing sender monitoring.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://www.martech.blog/blog/email-deliverability-checklist/"
+  openGraphType="article"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Email deliverability</span></nav>
+      <span class="eyebrow">Email operations</span>
+      <h1>Email deliverability checklist: authenticate, send, and monitor</h1>
+      <p class="lead">Good deliverability depends on more than the email platform. Authenticate the domain you send from, contact people who expect your messages, make unsubscribing easy, and watch the results.</p>
+      <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Reviewed <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
+    </div>
+  </section>
+
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#quick-answer">Quick answer</a></li>
+      <li><a href="#authenticate">Authenticate your domain</a></li>
+      <li><a href="#audience">Protect list quality</a></li>
+      <li><a href="#send">Send and monitor responsibly</a></li>
+      <li><a href="#checklist">Pre-send checklist</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+
+    <article class="article prose">
+      <h2 id="quick-answer">The short version</h2>
+      <p>Before sending marketing email, verify the authentication records required by your provider and mailbox services, send only to people who signed up or otherwise expect the message, honor unsubscribes, and monitor bounces and spam complaints. For Gmail, all senders must use SPF or DKIM; senders sending more than 5,000 messages per day to personal Gmail accounts have additional requirements, including SPF, DKIM, DMARC, and one-click unsubscribe for marketing and subscribed messages.</p>
+      <p>Requirements differ by mailbox provider and can change. Check the current official sender guidance before a high-volume campaign. This guide covers operational deliverability, not jurisdiction-specific legal advice.</p>
+      <figure class="article-figure">
+        <img src="/assets/images/editorial/email-authentication-overview.svg" alt="Diagram of SPF, DKIM, and DMARC checks used to authenticate email and align sender domains." width="1200" height="560" loading="lazy" decoding="async" />
+        <figcaption>Authentication is one part of responsible sending; it does not guarantee inbox placement.</figcaption>
+      </figure>
+
+      <h2 id="authenticate">Authenticate the sending domain</h2>
+      <p>Authentication answers different questions. SPF identifies which sending systems are authorized by a domain's DNS record; DKIM adds a signature that receiving systems can verify; DMARC tells receivers how to handle messages that fail authentication and provides a way to monitor alignment. These mechanisms help establish that mail is authorized, but they cannot guarantee inbox placement.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Method</th><th scope="col">What it does</th><th scope="col">What to verify</th></tr></thead>
+        <tbody>
+          <tr><td>SPF</td><td>Lists which sending services are authorized to send for the domain.</td><td>Every legitimate sender is included in the SPF setup specified by your DNS owner or provider.</td></tr>
+          <tr><td>DKIM</td><td>Lets a receiving service verify a domain-linked signature on a message.</td><td>The provider has enabled signing for the domain used to send your mail.</td></tr>
+          <tr><td>DMARC</td><td>Applies a policy to mail that does not pass aligned SPF or DKIM authentication and can send reports.</td><td>The policy and reporting address are intentional, and the From domain aligns as required.</td></tr>
+        </tbody>
+      </table></div>
+      <ol>
+        <li><strong>Use a sending domain you control.</strong> In your email platform, identify the From domain and any custom sending domain used for authentication.</li>
+        <li><strong>Inventory all services that send as your domain.</strong> Include the newsletter platform, customer support system, invoicing service, and any other legitimate senders before changing SPF or DMARC.</li>
+        <li><strong>Set up SPF and DKIM using the provider's instructions.</strong> Copy the exact DNS records the platform generates and publish them with your domain host. Do not guess record values or replace an existing SPF setup without checking which services depend on it.</li>
+        <li><strong>Add DMARC and review alignment.</strong> Gmail and Yahoo require DMARC for their defined bulk-sender groups. Google recommends SPF, DKIM, and DMARC more broadly. If you are new to DMARC, begin by understanding reports and policy impact; do not switch to a restrictive policy until legitimate senders are accounted for.</li>
+        <li><strong>Check for existing DNS records first.</strong> Coordinate with whoever manages the domain so new records do not conflict with existing email services or another sender's configuration.</li>
+        <li><strong>Verify authentication in the sending platform.</strong> Wait for DNS changes to be visible, then use the provider's verification tools or send a test message and inspect its authentication results.</li>
+      </ol>
+      <p>When checking alignment, compare the domain recipients see in the From address with the domains that pass SPF or DKIM. A message can have a passing authentication result yet fail DMARC alignment if the authenticated domain does not match the visible sender domain closely enough under the configured policy.</p>
+      <p>For this site's Brevo newsletter, configure the sending domain and authentication in Brevo before sending. The signup form collecting an address does not itself authenticate the domain used for outgoing mail. See our <a href="/best-tools/email-marketing/">email marketing software guide</a> for platform selection, and follow the current instructions from your chosen provider.</p>
+
+      <h3>Know which sender rules apply to your volume</h3>
+      <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on November 27, 2026, Google requires all senders to Gmail to authenticate with SPF or DKIM. For senders sending more than 5,000 messages per day to personal Gmail accounts, Google requires SPF, DKIM, and DMARC; direct mail must also meet DMARC alignment, and marketing or subscribed messages need one-click unsubscribe plus a visible unsubscribe link. Yahoo sets requirements for all senders and additional requirements for its bulk-sender category; do not assume Google's volume threshold applies to Yahoo.</p>
+      <p>Google says DMARC can use a policy of <code>p=none</code> for the bulk-sender requirement, but that does not mean you should publish a record without understanding it. Start with a verified inventory of your sending services and a plan to review reports with whoever manages your domain.</p>
+
+      <h2 id="audience">Protect list quality and subscriber expectations</h2>
+      <ul>
+        <li>Send to people who specifically requested your messages; do not buy a list or add people without an appropriate basis.</li>
+        <li>Tell subscribers what they are signing up for and how often you expect to email them.</li>
+        <li>Use a recognizable From name and a subject line that accurately reflects the message.</li>
+        <li>Remove hard bounces and honor unsubscribes promptly. Keep suppression data when moving between platforms so unsubscribed contacts are not accidentally re-added.</li>
+        <li>Pause or reduce sends to persistently inactive segments rather than repeatedly mailing the entire database.</li>
+      </ul>
+      <p>A larger list is not automatically a healthier list. Growth tactics that create unexpected or unwanted email can increase complaints and undermine the reputation of the sending domain.</p>
+      <p>Keep a record of where each contact came from and what they agreed to receive. A short confirmation step can catch mistyped addresses and make the signup expectation clear. When you change providers, migrate suppression lists as well as active contacts; otherwise an earlier opt-out can accidentally become an active subscriber again.</p>
+
+      <h2 id="send">Send and monitor responsibly</h2>
+      <p>Use the email platform's deliverability and suppression reports, and review them after each campaign. Watch for unusual increases in hard bounces, spam complaints, or unsubscribes. Investigate the source and segment before sending again; do not try to solve a problem by repeatedly mailing the same audience.</p>
+      <p>Google says senders should keep reported spam rates below 0.3%. Treat that as a maximum threshold, not a performance target; aim to keep complaints as low as possible. Google and Yahoo also specify one-click unsubscribe requirements for their bulk-sender categories. Even when a specific rule does not apply to your volume, a clear visible unsubscribe link is a sound expectation for marketing email.</p>
+      <p>For a small or irregular newsletter, a shared sending IP managed by the email service is often simpler than taking responsibility for a dedicated IP's reputation. A dedicated IP is not an automatic deliverability upgrade: ask the provider whether your sending pattern and volume justify one. Larger programs may also separate marketing and transactional sending streams, but make that decision with the provider and whoever manages domain authentication.</p>
+      <h3>Use symptoms to choose the next check</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th><th scope="col">Practical next step</th></tr></thead>
+        <tbody>
+          <tr><td>SPF or DKIM shows a failure</td><td>Which domain sent the message, whether the DNS record is current, and whether the sending platform has verified it.</td><td>Ask the domain owner and platform support to compare the published DNS record with the exact current setup instructions.</td></tr>
+          <tr><td>Hard bounces rise after an import</td><td>Where the contacts came from, how old the list is, and whether the addresses were confirmed.</td><td>Pause the affected segment, remove invalid addresses, and review the collection or migration process before resending.</td></tr>
+          <tr><td>Spam complaints increase</td><td>Signup source, promise made at signup, send frequency, and the message's relevance to that segment.</td><td>Stop sending to the problematic segment while you investigate; make opt-out easy and correct the expectation mismatch.</td></tr>
+          <tr><td>Unsubscribes are not being honored</td><td>Suppression sync, list-unsubscribe support for applicable bulk mail, and the visible link's destination.</td><td>Test the opt-out path end to end and confirm that the contact is suppressed from future marketing sends.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="checklist">Pre-send deliverability checklist</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Check</th><th scope="col">Ready when...</th></tr></thead>
+        <tbody>
+          <tr><td>Authentication</td><td>Required SPF/DKIM records are published and verified; DMARC is configured for your provider requirements.</td></tr>
+          <tr><td>Audience</td><td>Recipients expect the message and the segment excludes suppressed or unsubscribed contacts.</td></tr>
+          <tr><td>Content and identity</td><td>From name and subject are recognizable and the email matches the signup promise.</td></tr>
+          <tr><td>Unsubscribe</td><td>The message has a visible unsubscribe link, and required one-click functionality is enabled for applicable bulk sending.</td></tr>
+          <tr><td>Monitoring</td><td>Someone will review bounces, complaints, and unsubscribe activity after sending.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Do small email senders need SPF, DKIM, and DMARC?</summary><p>Requirements vary by mailbox provider and volume. Gmail requires all senders to use SPF or DKIM and recommends that senders set up all three methods. Its additional bulk-sender requirements apply when sending more than 5,000 messages per day to personal Gmail accounts. Check the latest provider rules for your audience.</p></details>
+        <details><summary>Does using Brevo or another email platform guarantee inbox placement?</summary><p>No. A platform can provide sending infrastructure and tools, but inbox placement also depends on authentication, audience expectations, list quality, complaint rates, and other factors. We have not run inbox-placement tests for this guide.</p></details>
+        <details><summary>Should I use a dedicated IP address?</summary><p>Not automatically. A dedicated IP adds reputation management responsibilities and may not suit a low or inconsistent sending volume. Ask your email provider whether your volume and sending pattern justify one.</p></details>
+        <details><summary>Does a visible unsubscribe link meet the one-click requirement?</summary><p>Not by itself for senders subject to Google's one-click requirement. Google specifies list-unsubscribe headers that support a one-click POST, as well as a clearly visible unsubscribe link in the message body. Ask your email platform whether it enables both for your sending configuration.</p></details>
+      </div>
+
+      <h2 id="sources">Official sources</h2>
+      <p>Provider guidance checked November 27, 2026. Requirements can change; confirm them before large campaigns.</p>
+      <ul>
+        <li><a href="https://support.google.com/mail/answer/81126?hl=en" rel="noopener" target="_blank">Google: Email sender guidelines</a></li>
+        <li><a href="https://senders.yahooinc.com/best-practices/" rel="noopener" target="_blank">Yahoo: Sender requirements and best practices</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

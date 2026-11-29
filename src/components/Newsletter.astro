@@ -1,0 +1,46 @@
+---
+const title = "A useful marketing read, once a week";
+const description = "Get new reviews, pricing changes, and one practical marketing idea in your inbox.";
+
+const action =
+  import.meta.env.PUBLIC_NEWSLETTER_ACTION?.trim() ||
+  "https://4790a53a.sibforms.com/serve/MUIFABnStA-J6SS4kUZGriNaHEDNUtGywdHM6ilwQ4PHSRuPqs7ERVnwKJMl-T0EE5S1ZI4f7ehmVgnAufxnSGXer2aM4i3yd289EvSZgmhOyTE2pvTPIyuwF7qkSRZIvBAZEXlifeZj4B46CUoWLSi70Krl1HN8pGVWj4yjtgYPSBjMT9xIXkZLKh5uSZLvwcQvFHOLbS0a6iRJ";
+
+const endpoint = new URL(action);
+if (endpoint.protocol !== "https:") {
+  throw new Error("PUBLIC_NEWSLETTER_ACTION must be an HTTPS URL.");
+}
+---
+
+<section class="newsletter-section" aria-labelledby="newsletter-title">
+  <div class="container">
+    <div class="newsletter">
+      <div class="newsletter__copy">
+        <p class="eyebrow">The Martech.blog newsletter</p>
+        <h2 id="newsletter-title">{title}</h2>
+        <p>{description}</p>
+      </div>
+      <div class="newsletter__signup">
+        <form id="sib-form" action={action} method="post">
+          <label for="newsletter-email">Email address</label>
+          <div class="newsletter__fields">
+            <input
+              id="newsletter-email"
+              name="EMAIL"
+              type="email"
+              placeholder="you@company.com"
+              data-required="true"
+              required
+              autocomplete="email"
+            />
+            <button class="btn btn--primary" type="submit">Subscribe</button>
+          </div>
+          <input class="visually-hidden" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="locale" value="en" />
+          <input type="hidden" name="html_type" value="simple" />
+        </form>
+        <small>By subscribing, you agree to receive the Martech.blog newsletter. Unsubscribe at any time. See our <a href="/privacy-policy/">Privacy Policy</a>.</small>
+      </div>
+    </div>
+  </div>
+</section>

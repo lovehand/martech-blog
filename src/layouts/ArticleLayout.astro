@@ -1,0 +1,62 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const {
+  title,
+  description,
+  category = "",
+  author = "MarTech.Blog",
+  updated = ""
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+>
+
+<section class="page-hero">
+
+  <div class="container">
+
+    {category && (
+      <span class="eyebrow">
+        {category}
+      </span>
+    )}
+
+    <h1>{title}</h1>
+
+    <p class="lead">
+      {description}
+    </p>
+
+    <div class="meta">
+
+      <span>
+        By <strong>{author}</strong>
+      </span>
+
+      {updated && (
+        <span>
+          Updated <strong>{updated}</strong>
+        </span>
+      )}
+
+    </div>
+
+  </div>
+
+</section>
+
+<div class="container article-layout">
+
+  <article class="article prose">
+
+    <slot />
+
+  </article>
+
+</div>
+
+</BaseLayout>

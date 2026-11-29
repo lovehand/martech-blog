@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Newsletter Signup Complete | Martech.blog";
+const description =
+  "Your newsletter signup is complete. Explore Martech.blog's reviews, software comparisons, and practical marketing guides while you wait.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://www.martech.blog/newsletter-success/"
+  noIndex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <span aria-current="page">Newsletter signup</span>
+      </nav>
+      <span class="eyebrow">Newsletter</span>
+      <h1>Thanks for signing up.</h1>
+      <p class="lead">We appreciate your interest in Martech.blog.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <div class="callout">
+        <p><strong>One more step may be needed.</strong> If Brevo sent you a confirmation email, open it and click the confirmation link to complete your subscription. Check your spam folder if it doesn't arrive.</p>
+        <p>If you have already confirmed, you're all set. You can unsubscribe at any time using the link in a newsletter email.</p>
+      </div>
+      <p><a class="btn btn--primary" href="/">Back to Martech.blog</a></p>
+      <p>Or browse our <a href="/best-tools/">marketing software buying guides</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

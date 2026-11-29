@@ -1,0 +1,95 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Search Martech.blog Reviews and Guides";
+const description = "Search Martech.blog's marketing software reviews, side-by-side comparisons, and practical guides.";
+
+const searchItems = [
+  { title: "Martech.blog", description: "Independent marketing software reviews and buying guides.", href: "/" },
+  { title: "About Martech.blog", description: "Our research process, evaluation framework, and editorial standards.", href: "/about/" },
+  { title: "Best marketing software", description: "Browse researched buying guides for marketing software categories.", href: "/best-tools/" },
+  { title: "Best CRM software", description: "Compare CRM platforms for contacts, pipelines, deals, and growing teams.", href: "/best-tools/crm-software/" },
+  { title: "Best AI marketing tools", description: "AI tools for marketing teams, compared by value and use case.", href: "/best-tools/ai-marketing-tools/" },
+  { title: "Best marketing analytics and attribution software", description: "Analytics and attribution platforms for measuring marketing performance.", href: "/best-tools/analytics-attribution/" },
+  { title: "Best email marketing software", description: "Email marketing platforms compared by features, pricing, and fit.", href: "/best-tools/email-marketing/" },
+  { title: "Best marketing automation software", description: "Automation tools for workflows, lead nurturing, and campaign operations.", href: "/best-tools/marketing-automation/" },
+  { title: "Marketing guides", description: "Practical guides for choosing and using marketing technology.", href: "/blog/" },
+  { title: "Marketing software comparisons", description: "Head-to-head software comparisons covering features, pricing, and use cases.", href: "/comparisons/" },
+  { title: "ActiveCampaign vs HubSpot", description: "Compare automation, CRM features, plans, and pricing.", href: "/comparisons/activecampaign-vs-hubspot/" },
+  { title: "HubSpot vs Salesforce", description: "Compare two CRM platforms on ease of use, customization, and cost.", href: "/comparisons/hubspot-vs-salesforce/" },
+  { title: "Semrush vs Ahrefs", description: "Compare SEO research tools, data, features, and pricing.", href: "/comparisons/semrush-vs-ahrefs/" },
+  { title: "Marketing software reviews", description: "Browse reviews covering software features, pricing, strengths, and limitations.", href: "/reviews/" },
+  { title: "ActiveCampaign review", description: "Features, pricing, strengths, limitations, and alternatives.", href: "/reviews/activecampaign/" },
+  { title: "HubSpot review", description: "HubSpot features, pricing, strengths, limitations, and fit.", href: "/reviews/hubspot/" },
+  { title: "Pipedrive review", description: "Pipedrive CRM features, pricing, pros, cons, and alternatives.", href: "/reviews/pipedrive/" },
+  { title: "Salesforce review", description: "Salesforce CRM editions, features, pricing, and alternatives.", href: "/reviews/salesforce/" },
+  { title: "Semrush review", description: "Semrush tools, plans, pricing, strengths, and limitations.", href: "/reviews/semrush/" }
+];
+---
+
+<BaseLayout title={title} description={description} noIndex={true}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <span aria-current="page">Search</span>
+      </nav>
+      <span class="eyebrow">Search</span>
+      <h1>Search Martech.blog</h1>
+      <form class="search" id="search-form" role="search" action="/search/" method="get">
+        <label class="visually-hidden" for="q">Search reviews and guides</label>
+        <input id="q" name="q" type="search" placeholder="Try &quot;CRM&quot;" />
+        <button class="btn btn--primary btn--sm" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p id="search-status" role="status" aria-live="polite">Enter a search term to find reviews and guides.</p>
+      <div id="search-results" class="grid grid--3"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ searchItems }}>
+  const params = new URLSearchParams(window.location.search);
+  const query = params.get("q")?.trim() ?? "";
+  const input = document.querySelector("#q");
+  const status = document.querySelector("#search-status");
+  const results = document.querySelector("#search-results");
+
+  if (input instanceof HTMLInputElement) input.value = query;
+
+  if (status && results && query) {
+    const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const normalizedQuery = normalize(query);
+    const matches = searchItems.filter((item) =>
+      normalize(`${item.title} ${item.description}`).includes(normalizedQuery)
+    );
+
+    status.textContent = `${matches.length} result${matches.length === 1 ? "" : "s"} for "${query}".`;
+
+    for (const item of matches) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const heading = document.createElement("h3");
+      const link = document.createElement("a");
+      link.href = item.href;
+      link.textContent = item.title;
+      heading.append(link);
+
+      const summary = document.createElement("p");
+      summary.textContent = item.description;
+
+      card.append(heading, summary);
+      results.append(card);
+    }
+
+    if (matches.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "No matching pages found. Try a broader search term.";
+      results.append(empty);
+    }
+  }
+</script>

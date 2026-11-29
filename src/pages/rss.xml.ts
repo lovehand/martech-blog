@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-const siteUrl = "https://www.martech.blog";
+const siteUrl = "https://martech.blog";
 
 const posts = [
   {

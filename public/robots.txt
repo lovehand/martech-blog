@@ -1,6 +1,27 @@
+# Robots.txt - Crawling and indexing guidelines
+# See https://martech.blog/llms.txt for AI/LLM indexing guidelines
+
 User-agent: *
 Allow: /
 Disallow: /search/
 Disallow: /subscribe/
 
+# Crawl delay - allow normal crawling
+Crawl-delay: 0
+
+# Sitemaps for comprehensive indexing
 Sitemap: https://martech.blog/sitemap.xml
+Sitemap: https://martech.blog/rss.xml
+
+# AI/LLM specific rules
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

@@ -39,6 +39,15 @@ const {
   content="width=device-width, initial-scale=1"
 />
 
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHV8975R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="application/rss+xml" title="Martech.blog Editorial" href="/rss.xml" />
 
@@ -110,33 +119,19 @@ const {
 </aside>
 
 <script>
-  type AnalyticsWindow = Window & {
-    dataLayer?: unknown[][];
-    gtag?: (...args: unknown[]) => void;
-  };
-
-  const analyticsWindow = window as AnalyticsWindow;
   const consentKey = "martech-analytics-consent";
-  const analyticsId = "G-369Z8Z1WWN";
+  const gtmContainerId = "GTM-KHV8975R";
   const privacyBanner = document.getElementById("privacy-banner");
   const acceptAnalytics = document.getElementById("privacy-accept-analytics");
   const rejectAnalytics = document.getElementById("privacy-reject-analytics");
   const privacyChoices = document.getElementById("privacy-choices");
 
-  const loadAnalytics = () => {
-    if (analyticsWindow.gtag) return;
-
-    analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-    analyticsWindow.gtag = function (...args: unknown[]) {
-      (analyticsWindow.dataLayer as unknown[][]).push(args);
-    };
-    analyticsWindow.gtag("js", new Date());
-    analyticsWindow.gtag("config", analyticsId);
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsId}`;
-    document.head.appendChild(script);
+  const setConsent = (consent) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "consent_update",
+      analytics_consent: consent
+    });
   };
 
   const hidePrivacyBanner = () => {
@@ -146,39 +141,41 @@ const {
   const savedChoice = window.localStorage.getItem(consentKey);
   if (savedChoice === "accepted") {
     hidePrivacyBanner();
-    loadAnalytics();
+    setConsent("granted");
   } else if (savedChoice === "rejected") {
     hidePrivacyBanner();
+    setConsent("denied");
+  } else {
+    setConsent("unknown");
   }
 
   acceptAnalytics?.addEventListener("click", () => {
     window.localStorage.setItem(consentKey, "accepted");
     hidePrivacyBanner();
-    loadAnalytics();
+    setConsent("granted");
   });
 
   rejectAnalytics?.addEventListener("click", () => {
-    const hadAcceptedAnalytics = window.localStorage.getItem(consentKey) === "accepted";
     window.localStorage.setItem(consentKey, "rejected");
     hidePrivacyBanner();
-    if (hadAcceptedAnalytics) window.location.reload();
+    setConsent("denied");
   });
 
   privacyChoices?.addEventListener("click", () => {
     if (privacyBanner) privacyBanner.hidden = false;
   });
 
-  const tocLinks = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>(".toc a[href^='#']")
+  var tocLinks = Array.from(
+    document.querySelectorAll(".toc a[href^='#']")
   );
-  const tocSections = tocLinks
+  var tocSections = tocLinks
     .map((link) => document.getElementById(link.hash.slice(1)))
-    .filter((section): section is HTMLElement => section instanceof HTMLElement);
+    .filter((section) => section instanceof HTMLElement);
 
-  const firstSection = tocSections[0];
+  var firstSection = tocSections[0];
 
   if (tocLinks.length && firstSection) {
-    const setActiveLink = (id: string) => {
+    var setActiveLink = (id) => {
       tocLinks.forEach((link) => {
         if (link.hash === `#${id}`) {
           link.setAttribute("aria-current", "location");
@@ -188,11 +185,11 @@ const {
       });
     };
 
-    const updateActiveLink = () => {
-      const activationLine = Math.max(100, window.innerHeight * 0.3);
-      let activeSection = firstSection;
+    var updateActiveLink = () => {
+      var activationLine = Math.max(100, window.innerHeight * 0.3);
+      var activeSection = firstSection;
 
-      for (const section of tocSections) {
+      for (var section of tocSections) {
         if (section.getBoundingClientRect().top <= activationLine) {
           activeSection = section;
         } else {
@@ -203,8 +200,8 @@ const {
       setActiveLink(activeSection.id);
     };
 
-    let updateScheduled = false;
-    const scheduleUpdate = () => {
+    var updateScheduled = false;
+    var scheduleUpdate = () => {
       if (updateScheduled) return;
       updateScheduled = true;
       window.requestAnimationFrame(() => {

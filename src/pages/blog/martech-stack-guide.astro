@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "MarTech Stack Guide: Build and Manage Yours";
+const description = "Build a practical MarTech stack: inventory tools, map customer workflows, plan integrations, assign owners, and measure costs and team performance.";
+const canonical = "https://martech.blog/blog/martech-stack-guide/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "How to build a MarTech stack: a practical guide",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-11-30",
+  dateModified: "2026-11-30",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech stack guide</span></nav>
+      <span class="eyebrow">Marketing operations</span>
+      <h1>How to build a MarTech stack: a practical guide</h1>
+      <p class="lead">Build a MarTech stack by mapping the work your team needs to do, checking the tools you already own, and connecting only the systems that need to share information. Give each workflow an owner, test common failures, and review costs and outcomes before adding another product.</p>
+      <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+    </div>
+  </section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#start">Where to start</a></li>
+      <li><a href="#inventory">Inventory your tools</a></li>
+      <li><a href="#journey">Map customer journeys</a></li>
+      <li><a href="#layers">Choose stack capabilities</a></li>
+      <li><a href="#architecture">Plan data and integrations</a></li>
+      <li><a href="#examples">Stack examples</a></li>
+      <li><a href="#vendors">Evaluate vendors</a></li>
+      <li><a href="#budget">Budget for ownership</a></li>
+      <li><a href="#rollout">Pilot and launch</a></li>
+      <li><a href="#review">Review and improve</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="start">Where should you start building a MarTech stack?</h2>
+      <p>Start with a customer or team problem, not a catalog of platforms. A marketing technology stack is the combination of tools, data flows, and operating practices used to support marketing work. If the term is new, our <a href="/blog/what-is-martech/">MarTech introduction</a> explains the common categories and how they differ from advertising technology.</p>
+      <p>Write down the result you need in language a colleague can understand. “Visitors who request a demo should reach the right sales team with their question intact” is more useful than “implement a unified customer platform.” The first statement identifies a journey to map, people to involve, and an outcome to check. The second may describe a solution before you know what is broken.</p>
+      <p>Choose one journey for the first pass. An inbound inquiry, newsletter signup, campaign launch, or customer renewal can each expose different dependencies. Interview the people who perform that work, including those who handle mistakes. Their workarounds often reveal gaps that do not appear in vendor demonstrations.</p>
+      <p>A good stack can be small. One business might use a website, a form, a CRM, an email platform, and analytics; another might need regional data controls, a warehouse, several customer-facing systems, and a dedicated integration team. The appropriate design depends on the work, the risk, the available staff, and the budget.</p>
+
+      <h2 id="inventory">How do you inventory the tools you already have?</h2>
+      <p>Create a list of products and important internal systems. For each, record its purpose, business owner, technical owner, users, contract dates, cost structure, integrations, and data handled. Include spreadsheets and manual exports that support a critical process; they are part of the working stack even if they do not have a purchase order.</p>
+      <p>Ask users what they actually do in each product. A platform may have been purchased for marketing automation but now serve mainly as a form database. Conversely, an apparently unused integration might feed a finance report. Confirm dependencies before deciding that a tool can be removed.</p>
+      <p>Capture recurring pain in concrete terms: “the owner field is overwritten after every import,” “a campaign takes three approvals because no one knows which copy is current,” or “unsubscribe updates reach the email platform but not the CRM.” Identify the frequency, effect, and person who currently corrects the issue.</p>
+      <p>Where possible, identify overlapping capabilities without assuming overlap is waste. Two email tools might serve genuinely different audiences or permission requirements. Compare their workflows, data sources, contract commitments, and replacement costs before deciding whether consolidation would help. An inventory is a starting point for a decision, not a mandate to cancel products.</p>
+
+      <h2 id="journey">How do you map the customer journey?</h2>
+      <p>Follow an example from the customer's action to the team's response. For a demo request, the path might include a page, a form, account matching, owner assignment, a notification, a conversation, and an opportunity update. For a newsletter, it may include signup, preference recording, confirmation where used, campaign delivery, and unsubscribe handling.</p>
+      <p>At each step, note the trigger, input, system, responsible person, output, and exception. If a form cannot identify an existing account, decide whether the record goes to a monitored queue. If an email platform cannot synchronize a preference, determine how the failure becomes visible and which team can stop an inappropriate send.</p>
+      <p>Map the information people need to act. A representative answering a demo request needs to see the prospect's question; a support agent handling an existing customer should not have to rely on a campaign source field to understand the issue. Passing every available field to every system can create risk without improving the handoff.</p>
+      <p>Run a small tabletop exercise with a marketer, sales or service representative, administrator, and relevant technical or privacy owner. Walk through a repeat submission, an unavailable owner, a missing field, and a request to stop communications. If the group cannot agree on the expected outcome, document the decision before automating it.</p>
+
+      <h2 id="layers">Which capabilities should a stack include?</h2>
+      <p>Use capabilities as a checklist, not a requirement to buy one tool per row. Existing products may cover multiple jobs, and a team that does not run a particular workflow may not need that capability yet.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Capability</th><th scope="col">Example job</th><th scope="col">Typical pricing model</th><th scope="col">Implementation question</th></tr></thead>
+        <tbody>
+          <tr><td>Website and content</td><td>Publish pages and collect requests.</td><td>Hosting, subscription, or usage based.</td><td>Who can publish and correct content?</td></tr>
+          <tr><td>CRM and customer records</td><td>Maintain contacts, accounts, and opportunities.</td><td>Often per user or tier.</td><td>Who owns records and resolves duplicates?</td></tr>
+          <tr><td>Campaign and lifecycle</td><td>Send relevant messages and manage preferences.</td><td>May depend on contacts, messages, or features.</td><td>How do unsubscribes reach every sending system?</td></tr>
+          <tr><td>Analytics and reporting</td><td>Measure defined actions and campaign results.</td><td>May depend on users, events, or data volume.</td><td>Which decisions can the available data support?</td></tr>
+          <tr><td>Integration and data</td><td>Move information and surface failures.</td><td>May depend on connectors, events, or compute.</td><td>Which system owns each shared field?</td></tr>
+          <tr><td>Planning and governance</td><td>Coordinate work, permissions, and changes.</td><td>Often per user or feature tier.</td><td>Who approves changes and maintains access?</td></tr>
+        </tbody>
+      </table></div>
+      <p>Pricing models are examples, not current vendor quotes. Obtain a written estimate for the actual seats, records, messages, integrations, and service levels you expect to use. Our <a href="/best-tools/">buying guides</a> provide category-specific starting points for comparing product fit.</p>
+
+      <h2 id="architecture">How should data and integrations be designed?</h2>
+      <p>Draw the systems as boxes and the necessary data flows as arrows. Label each arrow with the data moving, direction, trigger or frequency, and responsible owner. A diagram that simply lists software logos cannot show whether a customer preference reaches the email tool or whether a failed form submission is retried.</p>
+      <p>Assign a source of truth for each important field. The CRM may own an opportunity stage, while billing owns payment status and a preference center owns the current communication choice. This does not mean every system must store every field. Share the minimum needed for the receiving task, subject to your policies and applicable requirements.</p>
+      <p>Define how records match across tools. A stable identifier can help, but contact records and company relationships still need rules for duplicates, missing values, parent companies, and corrections. Avoid merging two accounts purely because their names look similar. Put uncertain cases into a review process with an owner.</p>
+      <p>For each integration, document the expected behavior when data conflicts or a service is unavailable. A failed enrichment lookup should not silently discard an inbound request. If a retry can create duplicate tasks or messages, include an event identifier or another agreed deduplication approach. Test with safe representative data and confirm how the team will recover affected records.</p>
+      <p>Security and privacy are part of the architecture. Review who can access each system, what permissions an integration account needs, how long data is retained, and how deletion or preference requests propagate. Involve qualified advisers for the laws and contracts relevant to your organization; a vendor feature or connector alone does not establish compliance.</p>
+
+      <h2 id="examples">What might a practical stack look like?</h2>
+      <p>These are illustrative configurations rather than claims about a particular customer's results. They show how the same capability can be delivered with different levels of complexity.</p>
+      <h3>A small service business</h3>
+      <p>A small team publishes a website, collects inquiries through a form, stores prospects in a CRM, and sends a permission-based newsletter through an email platform. Its first reporting need is to understand which inquiries were received and whether someone replied. One person owns the form-to-CRM connection, and unmatched inquiries appear in a shared queue.</p>
+      <p>Before purchasing another tool, the team checks whether the existing CRM can assign requests and report on follow-up. If a manual daily review handles the volume reliably, the simplest solution may be a documented checklist. If requests rise or go unassigned, the team can test a routing rule against its actual exception cases.</p>
+      <h3>A growing B2B team</h3>
+      <p>A growing business has marketing campaigns, several sales territories, account owners, and customer renewal workflows. It uses a CRM and marketing platform, with connections to a website, reporting environment, and service system. The first architecture question is not which product is most advanced; it is which team owns each handoff and where a change to an account status should originate.</p>
+      <p>The team documents account matching, territory rules, response expectations, and a fallback queue. It reviews rejected or reassigned leads with marketing and sales. Our <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment guide</a> covers these decisions in more detail, while the <a href="/blog/revops-tech-stack-guide/">RevOps guide</a> explains the broader revenue workflow.</p>
+      <h3>A more complex organization</h3>
+      <p>A larger organization may operate in multiple regions with different products, permissions, and systems. It may keep analytical data in a warehouse and use integrations to make selected fields available to operational platforms. That approach can support shared reporting, but it adds responsibilities for identity matching, access, contracts, monitoring, and change management.</p>
+      <p>The design should reflect the organization's actual constraints. A central system does not automatically resolve conflicting account definitions, and a complex architecture can make a simple workflow difficult to trace. Test whether a user can identify the source and owner of a critical value when something goes wrong.</p>
+
+      <h2 id="vendors">How do you evaluate and compare vendors?</h2>
+      <p>Convert the workflow into a short set of required scenarios. Ask each vendor to show how a representative user completes them, how an administrator changes a rule, and how the team discovers and repairs a failed integration. Provide the same safe sample data and success criteria to each vendor so the comparison is meaningful.</p>
+      <p>Separate required capabilities from preferences. A need to record and honor an unsubscribe may be essential to the workflow; a particular dashboard color is unlikely to be. Ask which capabilities require an additional tier, integration, or paid service. A demonstration using a higher plan than the quoted one can otherwise create an inaccurate comparison.</p>
+      <p>Check data export, migration support, access controls, audit logs, documentation, and the experience of people who will administer the system. Ask what happens at usage limits and how costs change with additional records or users. Validate important answers in the agreement and product documentation, not just in a presentation.</p>
+      <p>Use existing category guides as an initial shortlist, then test your own cases. For example, compare <a href="/best-tools/crm-software/">CRM software</a> for record and pipeline needs, or review <a href="/best-tools/marketing-automation/">marketing automation platforms</a> for campaign workflows. Neither category needs to be purchased if it does not address a real requirement.</p>
+
+      <h2 id="budget">What should you include in the budget?</h2>
+      <p>List recurring subscription charges, implementation or onboarding fees, usage-based charges, integration costs, support, and expected internal administration. Include the effort to clean and migrate records, configure permissions, train users, and maintain reporting. A small subscription with a large manual workload can be more expensive than it appears.</p>
+      <p>Use ranges when usage is uncertain. For a contact-based plan, estimate a low and high number of stored contacts and ask how the vendor defines a billable contact. For an event-based integration, ask which events count and how retries or overages are billed. Review assumptions with the person who owns the workflow, not just procurement.</p>
+      <p>Keep a contract and renewal calendar with cancellation notice periods and a named decision owner. Before renewal, compare the cost and actual use with the original objective. If adoption is low, determine whether the cause is missing training, a poor configuration, a changed business need, or an unsuitable product. Cancelling may be right, but it should follow a dependency and migration review.</p>
+
+      <h2 id="rollout">How do you launch without disrupting the team?</h2>
+      <p>Start with a limited pilot and an agreed exit check. Choose representative users and test records, then confirm the workflow works end to end. In the demo-request example, the check is not merely that the form submitted successfully; the correct owner must receive the inquiry, see its context, and know how to respond or reassign it.</p>
+      <p>Document a rollback or manual process before changing production workflows. Identify who can pause an automation, how queued requests will be handled, and whether turning off a sync could overwrite or strand later changes. Retain appropriate backups and test recovery in accordance with your organization's policies.</p>
+      <p>Train people on the decisions they make. A campaign manager needs to know how to select an approved audience and verify preferences; an administrator needs to investigate a failed sync; an editor needs to publish and correct content. Give each role a support route and record recurring questions so instructions can improve.</p>
+      <p>After rollout, compare outcomes with the baseline and review a sample of actual records or campaigns. Track exceptions until they have owners and resolutions. Expand gradually when the pilot's high-impact issues are understood, rather than assuming every new team will have the same requirements.</p>
+
+      <h2 id="review">How do you keep the stack useful over time?</h2>
+      <p>Review the stack on a recurring schedule and after significant changes to staff, products, territory, or regulation. Check whether each critical workflow has an owner, whether integrations are healthy, whether access remains appropriate, and whether reports still use agreed definitions.</p>
+      <p>Measure outcomes that relate to the work: unresolved inquiries, time to publish an approved page, successful preference updates, or errors requiring manual correction. Define the start and end events, exclusions, and business-hours treatment. Pair metrics with user feedback; a faster process that creates confusing messages is not necessarily an improvement.</p>
+      <p>When consolidating, plan the transition before ending an old contract. Identify historical data that must be retained, export formats, dependent reports, permissions, and a cutover date. Test the new path and make sure someone can reconcile counts and investigate missing records. The goal is a stack that the team can operate and explain, not simply a shorter list of logos.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is a MarTech stack?</summary><p>A MarTech stack is the set of systems and connections a team uses for marketing work, such as publishing, customer records, campaigns, and reporting. The people and operating rules behind those systems are essential to making them useful.</p></details>
+        <details><summary>How many tools should a MarTech stack have?</summary><p>There is no universal number. Start with the capabilities needed for your workflows and add tools only when their benefits justify the cost and maintenance. One product may cover several jobs, while a complex organization may need specialized systems.</p></details>
+        <details><summary>Should a CRM be the center of the stack?</summary><p>For some sales-led teams the CRM is a central operational system, but it does not have to own every field. Decide field ownership based on where information is created and corrected, and document how other systems use it.</p></details>
+        <details><summary>What is the difference between a stack diagram and an inventory?</summary><p>An inventory lists the tools, owners, costs, and purposes. A useful diagram adds the relationships and data flows between them. Use both to understand which workflows could be affected by a change.</p></details>
+        <details><summary>When should we replace a MarTech tool?</summary><p>Consider replacement when a documented requirement cannot be met reliably at an acceptable cost. First check configuration, training, contract terms, and dependencies; then test alternatives against your own workflows and plan the migration.</p></details>
+        <details><summary>Can we build a stack without a technical team?</summary><p>A small team can begin with manageable tools and supported connectors, but someone still needs to own configuration, access, and failure handling. Seek technical or privacy expertise when the workflow or data risk exceeds the team's experience.</p></details>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

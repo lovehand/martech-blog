@@ -4,6 +4,12 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "How to build a MarTech stack: a practical guide",
+    description:
+      "Build a practical MarTech stack: inventory tools, map customer workflows, plan integrations, assign owners, and measure costs and team performance.",
+    path: "/blog/martech-stack-guide/",
+  },
+  {
     title: "What is MarTech? A practical guide to marketing technology",
     description:
       "Learn what MarTech means, how a marketing technology stack works, which tools teams use, and how to choose and manage them without unnecessary complexity.",

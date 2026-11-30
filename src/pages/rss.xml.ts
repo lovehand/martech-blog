@@ -4,6 +4,24 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "What is CRM? A practical guide to CRM systems",
+    description:
+      "What is a CRM system? Learn how CRM software works, why your sales team needs one, and what to look for when choosing a CRM platform.",
+    path: "/blog/what-is-crm/",
+  },
+  {
+    title: "CDP vs CRM vs DMP: Which one do you actually need?",
+    description:
+      "What's the difference between CDP, CRM, and DMP? This breakdown explains what each tool actually does, when you need them, and how to integrate them without data chaos.",
+    path: "/blog/cdp-vs-crm-vs-dmp/",
+  },
+  {
+    title: "B2B lead scoring models: Stop wasting time on bad leads",
+    description:
+      "Lead scoring separates buyers from tire-kickers. Learn 4 B2B lead scoring models, how to build one, and the common mistakes that tank your conversion rates.",
+    path: "/blog/b2b-lead-scoring-models/",
+  },
+  {
     title: "Best CRM Software 2026: 5 Picks Compared by Price and Fit",
     description:
       "The best CRM software in 2026, compared. HubSpot, Salesforce, Pipedrive, Zoho CRM and Freshsales ranked with real pricing, pros, cons and who each one suits.",

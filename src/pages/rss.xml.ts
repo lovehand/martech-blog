@@ -4,6 +4,12 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "B2B marketing automation best practices: a practical guide",
+    description:
+      "Plan B2B marketing automation around useful customer journeys, reliable CRM data, clear sales handoffs, consent, testing, and ongoing measurement.",
+    path: "/blog/b2b-marketing-automation-best-practices/",
+  },
+  {
     title: "Marketing attribution models: a practical guide",
     description:
       "Compare marketing attribution models, understand their limits, and learn how to choose a model, validate tracking, and report results responsibly.",

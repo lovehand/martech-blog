@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Digital Experience Platforms: How to Evaluate a DXP";
+const description = "Evaluate digital experience platforms by authoring, content delivery, integrations, accessibility, governance, implementation effort, and operating costs.";
+const canonical = "https://martech.blog/blog/digital-experience-platforms/";
+const structuredData = {
+  "@context": "https://schema.org", "@type": "Article",
+  headline: "Digital experience platforms: what to check before you choose a DXP", description,
+  mainEntityOfPage: canonical, datePublished: "2026-11-30", dateModified: "2026-11-30",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Buying guides</a> / <span aria-current="page">Digital experience platforms</span></nav>
+    <span class="eyebrow">Content operations</span>
+    <h1>Digital experience platforms: what to check before you choose a DXP</h1>
+    <p class="lead">Your team needs to update a product page, but the content lives in one system, the offer in another, and approvals in a spreadsheet. A digital experience platform may bring some of that work together. First, check which problems it actually solves and who will maintain it.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">Understand the category</a></li><li><a href="#scope">Define the work</a></li>
+      <li><a href="#architecture">Compare architectures</a></li><li><a href="#authoring">Test authoring and governance</a></li>
+      <li><a href="#example">Follow a worked example</a></li><li><a href="#integration">Inspect integrations</a></li>
+      <li><a href="#quality">Check delivery and accessibility</a></li><li><a href="#cost">Estimate total cost</a></li>
+      <li><a href="#selection">Run a selection process</a></li><li><a href="#faq">Frequently asked questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What is a digital experience platform?</h2>
+      <p>A digital experience platform, often called a DXP, is software intended to help teams create and deliver digital experiences. Products grouped under that label may combine content management with capabilities such as search, personalization, commerce, analytics, or connections to other systems.</p>
+      <p>The category has no single feature list. One provider may sell a broad suite; another may emphasize separate products connected through APIs. Ask what is included, what requires an additional product, and which work remains the customer's responsibility.</p>
+      <p>A content management system focuses on creating, managing, and publishing content. A DXP may include a CMS along with other capabilities, but the label alone doesn't establish that it will meet your team's needs better than an existing CMS and a few well-maintained integrations.</p>
+      <p>Start with the experience and workflow that need improvement. A platform cannot decide who approves a claim, which offer is current, or what happens when an integration fails. Those decisions still belong to the organization.</p>
+      <p>This guide is an evaluation framework, not a ranked list or a claim that we tested specific products. Our <a href="/blog/composable-and-headless-martech/">composable and headless MarTech guide</a> explains the broader architecture choices.</p>
+
+      <h2 id="scope">What work should the platform support?</h2>
+      <p>List the experiences in scope, such as a public website, regional product pages, an authenticated portal, or an app. Identify who creates content, who approves it, and which systems provide prices, availability, account data, or other information.</p>
+      <p>Follow one current task from request to publication. A product manager might update a feature description, an editor might revise the page, a legal reviewer might approve a claim, and a developer might deploy a component. Record the delays and workarounds at each step.</p>
+      <p>Separate problems caused by software from problems caused by an unclear process. A new editor interface will not help if nobody owns product accuracy or the approval team has no capacity to review changes.</p>
+      <p>Define what needs to be shared and what should remain local. Regional teams may reuse a product description while maintaining different contact details or required notices. Make ownership and override rules explicit before selecting a multi-site feature.</p>
+      <p>Identify the customer task behind the work. A buyer may need to find an accurate compatibility answer, while an existing customer needs a support route. A feature list should be evaluated against those tasks rather than against a generic platform checklist.</p>
+      <p>Choose a bounded pilot. One product page and its approval path can reveal authoring, delivery, and integration problems without requiring an immediate migration of the entire site.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Workflow</th><th scope="col">What to demonstrate</th><th scope="col">Question to ask</th></tr></thead>
+        <tbody>
+          <tr><td>Update a product page</td><td>Edit, review, preview, and publish.</td><td>Can an editor see the real page before release?</td></tr>
+          <tr><td>Reuse approved content</td><td>Publish a shared description in two places.</td><td>Who is notified when the source changes?</td></tr>
+          <tr><td>Show an offer</td><td>Retrieve a current value from its owner.</td><td>What appears when the source is unavailable?</td></tr>
+          <tr><td>Correct an error</td><td>Find the affected version and roll back.</td><td>How are downstream copies identified?</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="architecture">How do suite, headless, and composable approaches differ?</h2>
+      <p>A suite may provide several capabilities from one provider with supported connections between them. This can simplify procurement or support for some teams, but it does not eliminate configuration, data ownership, or the need to test integrations with outside systems.</p>
+      <p>A headless CMS separates content management from the interface that displays it. Applications retrieve content through an interface such as an API. That can support several channels, but the team must build or maintain the experiences, preview process, and delivery integrations it needs.</p>
+      <p>Adobe's <a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/journeys/developer/overview">headless developer documentation</a> describes its own use of structured content fragments and APIs. It illustrates one implementation, not a guarantee that every headless product behaves the same way.</p>
+      <p>A composable approach combines selected capabilities from separate components. It may let an organization replace one part without replacing everything, but teams must manage contracts, integrations, authentication, failures, and coordinated upgrades.</p>
+      <p>Hybrid approaches are also possible. A team may use visual page authoring for its main site and structured content for an app. Compare the actual authoring and delivery requirements rather than treating one architecture as inherently more modern or more suitable.</p>
+      <p>Ask what happens when a component fails. If the pricing service is unavailable, can the page show a safe fallback? If an API changes, who updates the integration and how will the team know it broke?</p>
+      <p>Consider the skills available after launch. A system that requires frequent developer assistance may still be a good fit, but only if the organization has the capacity and budget to provide that assistance.</p>
+
+      <h2 id="authoring">What should editors and reviewers test?</h2>
+      <p>Give an editor a realistic change to make without a vendor operating the interface. Ask them to find the content, edit it, preview the result, request approval, schedule publication, and correct a mistake.</p>
+      <p>Check whether preview reflects the real experience. A content field may look correct in isolation while the page layout truncates it on mobile or the connected offer is stale. Review the rendered result on representative devices.</p>
+      <p>Inspect permissions. A regional editor may need to change local contact information without changing a global product claim. A reviewer may need to approve a version without being able to publish unrelated changes.</p>
+      <p>Test shared content updates. If a legal notice appears on several pages, the team needs to know where it is used and which versions are affected by a change. Reuse saves work only when the consequences are visible and controlled.</p>
+      <p>Ask about version history, rollback, scheduled changes, drafts, and conflict handling. Two editors working on the same item should be able to understand which version will publish and how to recover from an error.</p>
+      <p>Plan for translation and localization. A translated page may need a different offer, currency, contact route, or approval. Track which source version was translated and what happens when the source changes.</p>
+      <p>Give authors a way to manage metadata and accessible content without assuming the platform will do it automatically. Alt text, link wording, headings, and page titles still require human judgment and review.</p>
+
+      <h2 id="example">What might a DXP pilot look like?</h2>
+      <p>Imagine a business with product pages in two regions. The product description is copied into separate templates, while prices come from a different system. The marketing team wants to correct a feature claim once and verify both pages before publication. This example is hypothetical.</p>
+      <p>The team selects one product and defines the authoritative description, regional fields, approval owner, and price source. It records the current time and effort needed to update the existing pages.</p>
+      <p>In the pilot, an editor updates the shared description. Regional owners review their local pages, and the product owner approves the claim. The team previews both pages with representative price data and checks the mobile layout.</p>
+      <p>Engineering then simulates a price-source outage. The page should follow the approved fallback, such as showing an appropriate message instead of an outdated price. The team verifies that the issue is visible to an operator.</p>
+      <p>Next, the team rolls back an incorrect draft and checks whether both regions return to the intended version. It records the steps and asks whether the people who will operate the platform can repeat them without the vendor present.</p>
+      <p>The result is compared with the current process, including implementation and ongoing work. A successful demonstration of page editing is not enough if the integrations or approval workflow remain untested.</p>
+
+      <h2 id="integration">Which integrations and data flows matter?</h2>
+      <p>Draw the path for each required piece of information. A page may retrieve content from a CMS, an offer from a commerce system, and an account-specific message from a CRM. Give each field an owner and a definition.</p>
+      <p>Ask how data is authenticated, cached, refreshed, and monitored. An integration that updates nightly may be fine for a general article but unsuitable for a rapidly changing offer. Define the maximum acceptable age for information that matters to the customer.</p>
+      <p>Test missing, delayed, and conflicting values. The page should not silently display a guessed price or expose an account-specific message to the wrong person. Establish a safe fallback and a way to alert the responsible team.</p>
+      <p>Review access and privacy across the full path. A personalization service may receive more context than an editor expects. Document the purpose, destinations, permissions, and retention for each data flow with qualified specialists.</p>
+      <p>Check vendor responsibilities. An integration described as “available” may require a separate license, custom development, or maintenance by a partner. Ask for the version supported, known limits, and the owner of upgrades.</p>
+      <p>Our <a href="/blog/reverse-etl-and-data-clean-rooms/">reverse ETL and clean rooms guide</a> explains two different data workflows. Neither replaces the need to map the actual systems and permissions involved in your experience.</p>
+
+      <h2 id="quality">How do you assess the delivered experience?</h2>
+      <p>Test pages for accessibility, including keyboard navigation, focus order, headings, text alternatives, contrast, and error messages. The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C WCAG resources</a> explain the guidelines and techniques used in accessibility evaluation.</p>
+      <p>Evaluate performance on representative devices and connections. A page can load quickly in a vendor demonstration while becoming slow after your own scripts, images, and integrations are added. Measure the actual implementation and investigate regressions.</p>
+      <p>Check search and indexing requirements with the team responsible for the site. Pages need descriptive titles, accessible content, working links, and appropriate controls. A platform feature cannot guarantee a search ranking or an AI-generated citation.</p>
+      <p>Review personalization boundaries. A visitor with no profile or an uncertain match should still be able to access essential information. Test a general fallback and confirm that the team can pause an incorrect experience.</p>
+      <p>Test content changes after publication. If a correction is made to an approved claim, how quickly does it reach each page or application? Record the expected delay and the behavior of caches and downstream copies.</p>
+      <p>Include customer-facing staff in review. They may notice that a page sends people to an outdated support route even when the platform's technical checks pass.</p>
+
+      <h2 id="cost">What does a DXP cost beyond the license?</h2>
+      <p>Request a written estimate for the actual scope: sites, environments, users, traffic, storage, integrations, and support. Ask which capabilities require separate modules and how usage overages or renewals are calculated.</p>
+      <p>Include implementation and migration. Content cleanup, templates, APIs, redirects, testing, training, and accessibility work can require significant staff or partner time. Estimate those costs before comparing a suite with separate tools.</p>
+      <p>Budget for ongoing ownership. Someone must maintain components, review content, monitor integrations, manage permissions, and respond to incidents. A managed service can reduce some infrastructure work without removing all operational responsibility.</p>
+      <p>Consider the cost of change. Ask how a new region, content type, or data source is added and whether the vendor or an implementation partner is required. Test a small change during the pilot rather than assuming it will be simple.</p>
+      <p>Review exit terms. Can you export structured content, assets, metadata, versions, and mappings? A usable export is different from a promise that data belongs to you. Plan how another system would consume it.</p>
+      <p>Compare the proposal with improving the current workflow. If a clear ownership rule and a modest integration solve the problem, a full platform migration may not be justified.</p>
+
+      <h2 id="selection">How should you run a selection and rollout?</h2>
+      <p>Write a short set of representative tasks and failure cases. Give the same tasks to each shortlisted provider and include the editors, developers, reviewers, and operators who would use the system.</p>
+      <p>Ask for a pilot with safe data and a defined outcome. Document what the vendor configured, what your team configured, and which limitations were not tested. Avoid treating a polished sample site as evidence that migration is complete.</p>
+      <p>Score the results against your requirements, not only the number of features. Include authoring, accessibility, integration behavior, support, security, cost, and the team's ability to maintain the result.</p>
+      <p>Plan migration in stages. Inventory content, define redirects, verify important pages and links, and agree on a rollback. Keep the existing system available until the new path has passed the agreed checks.</p>
+      <p>Assign an owner for content, components, integrations, and incidents. Revisit the operating model after the pilot: if every small change still requires an unavailable specialist, address that before extending the rollout.</p>
+      <p>Use our <a href="/best-tools/crm-software/">CRM software guide</a> when the experience needs customer records, and the <a href="/reviews/hubspot/">HubSpot review</a> for context on a broader marketing platform. Confirm current product capabilities and pricing directly for your own requirements.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Is a DXP the same as a CMS?</summary><p>A DXP may include a CMS and additional capabilities, but products vary. Compare the actual authoring, delivery, and integration work rather than relying on the label.</p></details>
+        <details><summary>Does a headless CMS eliminate the need for developers?</summary><p>No. It separates content from presentation, so applications and integrations still need to be built and maintained. The amount of work depends on the product and implementation.</p></details>
+        <details><summary>Is a suite always easier to operate?</summary><p>Not necessarily. A suite may reduce some integration work, but configuration, outside systems, content governance, and ownership still need attention.</p></details>
+        <details><summary>Can a DXP guarantee better search rankings?</summary><p>No. A platform can support useful technical controls, but search performance depends on content, implementation, competition, and many other factors.</p></details>
+        <details><summary>What should be included in a DXP pilot?</summary><p>Use a representative authoring task, approval, preview, integration failure, publication, and rollback. Include the people responsible for operating the result.</p></details>
+        <details><summary>Should every organization buy a DXP?</summary><p>No. A CMS and a small set of maintained integrations may be sufficient. Compare the full cost and operating work with the problem you need to solve.</p></details>
+      </div>
+      <h2 id="sources">Sources and further reading</h2>
+      <ul>
+        <li><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/journeys/developer/overview">Adobe: headless CMS developer journey</a>, for one example of structured content delivery.</li>
+        <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C: WCAG documents</a>, for accessibility evaluation resources.</li>
+        <li><a href="https://developers.google.com/search/docs/essentials">Google Search Essentials</a>, for general guidance on discoverable, useful pages.</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Identity Resolution Platforms: Matching Customer Data Carefully";
+const description = "Evaluate identity resolution platforms by match quality, data ownership, privacy controls, correction workflows, costs, and operational requirements.";
+const canonical = "https://martech.blog/blog/identity-resolution-platforms/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Identity resolution platforms: how to evaluate customer matching",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-11-30",
+  dateModified: "2026-11-30",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Identity resolution</span></nav>
+    <span class="eyebrow">Customer data</span>
+    <h1>Identity resolution platforms: how to evaluate customer matching</h1>
+    <p class="lead">Two records have the same email address. Are they the same person, a shared inbox, or an account that changed hands? Identity resolution tools help connect records, but a useful system must also show uncertainty and make mistakes possible to correct.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">Understand identity resolution</a></li><li><a href="#purpose">Define the job</a></li>
+      <li><a href="#matching">Compare matching methods</a></li><li><a href="#data">Prepare the inputs</a></li>
+      <li><a href="#example">Follow an example</a></li><li><a href="#quality">Measure match quality</a></li>
+      <li><a href="#privacy">Set privacy boundaries</a></li><li><a href="#platform">Evaluate a platform</a></li>
+      <li><a href="#operations">Plan ongoing ownership</a></li><li><a href="#faq">Frequently asked questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What is identity resolution?</h2>
+      <p>Identity resolution is the process of deciding whether records or identifiers refer to the same entity. Depending on the task, that entity could be a person, a household, an organization, or an account. The process may link records, merge selected information, or create a separate mapping between them.</p>
+      <p>Marketing teams use it to answer questions such as whether a service request belongs to an existing account or whether several purchases should be considered together. A reliable connection can improve a workflow, but an incorrect one can expose information or send an inappropriate message.</p>
+      <p>A platform can help apply rules and manage connections at scale. It cannot turn an uncertain identifier into proof of identity. A common name, a shared device, or a recycled phone number may connect records that belong to different people.</p>
+      <p>Identity resolution also differs from authentication. A login process establishes access under its own rules; a marketing match links records for a particular purpose. Don't use a marketing match by itself to grant account access or reveal private information.</p>
+      <p>This guide is a framework for evaluation rather than a ranking or a claim that we tested specific vendors. Compare it with our <a href="/blog/cdp-vs-crm-vs-dmp/">CDP, CRM, and DMP guide</a>, then consider whether your current systems already support the workflow.</p>
+
+      <h2 id="purpose">Which matching problem needs solving?</h2>
+      <p>Choose an outcome before buying a product. A support team might need to locate the correct customer account. Marketing might need to avoid sending duplicate invitations. Finance might need to reconcile a contract with billing records. Each task has different consequences when a match is wrong.</p>
+      <p>Write down the entity and the decision. “Connect a support request to an account for an agent to review” is different from “merge all activity from devices believed to belong to one person.” The latter may involve more uncertainty and require a different privacy assessment.</p>
+      <p>Map the current path from source to action. Note where records enter, who can view them, and what happens after a match. If an agent already checks an account number before opening a record, a tool that improves search may be sufficient without automatically merging profiles.</p>
+      <p>Set an acceptable error response. A duplicate invitation is inconvenient; exposing a private support history to the wrong account is more serious. The higher the impact, the stronger the evidence and human review should be before the system acts.</p>
+      <p>Establish a baseline. Count a sample of duplicates or failed handoffs using an agreed review process, and record the time staff spend correcting them. Don't assume every duplicate in a vendor demonstration represents a real problem in your data.</p>
+      <p>Define what success would look like after a pilot. It might be fewer support searches requiring manual correction, while keeping confirmed wrong matches below an agreed threshold. Include the cost of review and remediation alongside any reduction in duplicate records.</p>
+
+      <h2 id="matching">How do deterministic and probabilistic matching differ?</h2>
+      <p>Deterministic matching uses defined rules, such as an exact match on a verified account identifier. The rule is relatively easy to explain, but an exact value is not automatically safe: shared email addresses and reused identifiers can still produce wrong connections.</p>
+      <p>Probabilistic or fuzzy matching weighs patterns across fields and estimates whether records may refer to the same entity. For example, a process might consider similar names and addresses. The result is an inference, and the score is meaningful only in the context of its design and validation.</p>
+      <p>A confidence score is not necessarily a calibrated probability. Ask how it was calculated and whether records with a given score were checked against reliable labels in data resembling yours. A vendor's “95” threshold does not by itself establish that 95% of your matches are correct.</p>
+      <p>Rules can include negative evidence. Two records with conflicting verified account identifiers may need review even when the names are similar. Missing information should not be treated as confirmation, and a shared address should not automatically identify one individual.</p>
+      <p>Set separate paths for high-confidence links, uncertain candidates, and rejected matches. A candidate in a review queue should not silently inherit another person's data or communication preferences while the decision is pending.</p>
+      <p>The <a href="https://docs.redpointglobal.com/bpd/identity-resolution">Redpoint identity resolution documentation</a> describes configurable matching and stewardship in its own product approach. Use it as an example of questions to ask, not proof that any provider's rules will fit your data.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Example</th><th scope="col">Risk to review</th></tr></thead>
+        <tbody>
+          <tr><td>Exact rule</td><td>Same verified account identifier in two systems.</td><td>The identifier may be shared, wrong, or reused.</td></tr>
+          <tr><td>Fuzzy candidate</td><td>Similar names and addresses suggest a possible match.</td><td>Similar details may belong to different people.</td></tr>
+          <tr><td>Manual review</td><td>A steward checks an uncertain account connection.</td><td>Reviewers need context, training, and a way to record decisions.</td></tr>
+          <tr><td>No match</td><td>Evidence is insufficient to link two records.</td><td>The workflow needs a safe way to proceed without guessing.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="data">How should you prepare the source data?</h2>
+      <p>List the systems that provide identifiers and the meaning of each field. An account ID generated by a billing system may identify a contract, not a person. A CRM contact ID may change when records are imported or merged.</p>
+      <p>Record the source, collection date, update schedule, and authority for each attribute. A self-reported email, a verified login, and an inferred device relationship do not provide the same evidence. Preserve that distinction in the matching process.</p>
+      <p>Normalize formats carefully. Removing surrounding spaces or formatting a phone number consistently can make comparison easier, but aggressive transformations may erase meaningful differences. Test normalization rules on representative records before applying them broadly.</p>
+      <p>Handle shared and changing identifiers explicitly. A family may share an email address; a company may reassign a role-based inbox; a person may change employers. A rule that worked for one type of identifier may be unsafe for another.</p>
+      <p>Separate source records from the resolved view where possible. Retaining provenance lets a steward see which system supplied a value and correct it at the right source. If the matching system overwrites the only copy of a field, reversing a mistake can become much harder.</p>
+      <p>Check freshness and missing values. If an address feed updates monthly, it may not support an immediate service decision. Decide whether stale or conflicting information pauses the match, enters a review queue, or produces a limited view with an explicit warning.</p>
+      <p>Use a representative, authorized sample for evaluation. Include known duplicates, distinct people with similar details, shared identifiers, and incomplete records. Restrict access to the sample and document how it will be disposed of after testing.</p>
+
+      <h2 id="example">What might a safe matching workflow look like?</h2>
+      <p>Imagine a business that receives support requests through a web form and stores customer contracts in a CRM. The support team wants to find the right account without asking every customer to repeat details. This example is hypothetical.</p>
+      <p>A request includes a contact email and an optional account reference. The system checks whether the reference exists and whether the request can be associated with that account under the organization's access and verification rules.</p>
+      <p>If the reference is absent, a matching service can return candidates based on approved fields. It does not expose private account history to the requester or automatically merge the records. The agent follows a separate verification process before sharing account-specific information.</p>
+      <p>When several candidates have the same shared inbox, the agent sees that the match is ambiguous. The request remains in a queue until the agent has enough information to choose the right account or proceed without linking it.</p>
+      <p>If a match is confirmed, the system records the source evidence, reviewer, time, and rule version according to the organization's retention policy. The original form submission remains identifiable so a mistaken link can be traced and corrected.</p>
+      <p>A correction should reach downstream systems. If an incorrect account link created a marketing audience or a service report, the owner needs to know which outputs require review. Removing a link from one interface is not necessarily enough.</p>
+
+      <h2 id="quality">How do you measure match quality?</h2>
+      <p>Build a reviewed set of known matches and known non-matches, using evidence appropriate to the task. Include difficult cases rather than only obvious duplicates. If the reference set is wrong or unrepresentative, the measured quality will be misleading.</p>
+      <p>Precision asks what share of proposed matches in the reviewed set were correct. Recall asks what share of the known matches in that set were found. Improving one can reduce the other, depending on the rules and threshold.</p>
+      <p>Suppose a pilot proposes 100 matches and reviewers confirm 90. Its reviewed precision is 90 out of 100, or 90%, for that sample. If the reference set contained 120 true matching pairs and the system found those 90, recall would be 75%. This simplified example assumes the reference labels are correct.</p>
+      <p>Do not use the example as a target. Choose thresholds based on the consequences of errors, the quality of labels, and available review capacity. For a sensitive service workflow, an uncertain match may need manual review even if the vendor calls it high confidence.</p>
+      <p>Sample both accepted and rejected candidates. Reviewing only the matches a system made will not reveal how many valid connections it missed. Examine results across source systems and record types to identify a rule that performs poorly in one context.</p>
+      <p>Track corrections after launch, including the time needed to reverse a link and the downstream actions affected. A low reported error rate may simply mean staff have no convenient way to report mistakes.</p>
+      <p>Reevaluate after an import, schema change, acquisition, or change in identifier quality. A rule calibrated on one customer population may behave differently when a new source system introduces shared or missing fields.</p>
+
+      <h2 id="privacy">What privacy and consent questions matter?</h2>
+      <p>Connecting records increases the information available about an entity. Before expanding a graph, document the purpose, data sources, permitted uses, access, retention, and applicable customer choices. Consult qualified advisers because requirements vary by jurisdiction and technology.</p>
+      <p>Do not assume that collecting data for one purpose permits every later use. A support identifier may be useful for resolving a service request without being appropriate for building a marketing audience. The decision depends on the circumstances and applicable rules.</p>
+      <p>The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a> discusses collecting information limited to what is needed and notes that its guidance is under review. This article is operational guidance, not legal advice.</p>
+      <p>Ask what happens when someone changes a preference or requests a correction. A vendor may maintain links in several stores or send audiences to multiple destinations. Map those destinations and establish who confirms that a change reached each one.</p>
+      <p>Hashing an identifier can reduce direct exposure in some workflows, but it does not automatically make data anonymous or authorize its use. Assess the actual technique, context, access, and re-identification risks with specialists.</p>
+      <p>Keep a safe default for missing permission or uncertain identity. The right fallback may be a general experience, an unlinked support request, or a human review rather than an inferred connection.</p>
+
+      <h2 id="platform">How do you evaluate an identity resolution platform?</h2>
+      <p>Give each provider the same defined workflow and a safe sample. Ask it to show the input, rule, candidate match, evidence, resulting action, and correction path. A graph visualization alone doesn't show how a wrong link is handled.</p>
+      <p>Ask whether rules and thresholds can differ by entity and use case. An account-level link used for aggregated reporting may need different controls from a person-level link used to personalize a message. Confirm that the product can keep those purposes separate.</p>
+      <p>Request detail on source connectors, refresh schedules, provenance, and conflict handling. If two systems disagree about a field, ask how the platform selects a value and whether a steward can inspect the original records.</p>
+      <p>Test reversibility. Can a reviewer split an incorrect merge, prevent it from recurring, and identify downstream destinations? Ask to see the actual workflow and audit trail rather than accepting a general assurance.</p>
+      <p>Review pricing by record volume, events, processing, destinations, and support. Add implementation, data cleanup, privacy review, and staff time. A lower subscription price can still be expensive if every exception requires engineering work.</p>
+      <p>Our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> compares broader reporting tools, and the <a href="/reviews/hubspot/">HubSpot review</a> explains one CRM's general features. Neither substitutes for testing the identity workflow you need.</p>
+
+      <h2 id="operations">Who should own the process after launch?</h2>
+      <p>Name an owner for each source and one owner for the end-to-end matching policy. Data stewards need authority to resolve conflicts, while engineering needs a route for fixing failed feeds and downstream corrections.</p>
+      <p>Monitor feed delays, match volumes, review queues, reversals, and unexplained changes in the share of unmatched records. Alerts are useful only when a named team receives them and has a documented response.</p>
+      <p>Version the rules and record significant changes. When the number of matched accounts suddenly rises, the team should be able to tell whether behavior changed or a threshold was loosened.</p>
+      <p>Review a sample of decisions regularly and after material changes. Include customer-facing staff who see the consequences of wrong links. A support complaint can reveal a problem that a dashboard of aggregate matches misses.</p>
+      <p>Plan a pause and rollback. If a feed becomes unreliable or an incorrect rule creates widespread merges, stop new actions, preserve the evidence needed to investigate, and follow the correction plan for affected destinations.</p>
+      <p>Start the pilot with one workflow where a wrong match can be reviewed and reversed. Expand only when the team can explain the value of the connection and the process for fixing it.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Is an exact email match always correct?</summary><p>No. Addresses can be shared, mistyped, or reassigned. Treat the field as evidence in context, not as proof that two records belong to one person.</p></details>
+        <details><summary>What is an identity graph?</summary><p>It is a representation of entities and connections among identifiers or records. Its usefulness depends on the evidence behind each connection, permitted uses, and the ability to correct mistakes.</p></details>
+        <details><summary>Is identity resolution the same as a customer data platform?</summary><p>No. A customer data platform may include identity resolution, but the terms describe different things. Evaluate the matching process and other capabilities separately.</p></details>
+        <details><summary>Should every possible match be merged automatically?</summary><p>No. The right threshold depends on the purpose and the consequences of an error. Some candidates should remain unlinked or go to a human reviewer.</p></details>
+        <details><summary>Does hashing make customer data anonymous?</summary><p>Not automatically. Risk depends on the identifier, method, access, and context. Ask qualified privacy and security specialists to evaluate the specific workflow.</p></details>
+        <details><summary>How can you tell whether a matching tool is accurate?</summary><p>Compare its decisions with a representative reviewed set of matches and non-matches. Measure both false links and missed links, then inspect how the system performs on the records and decisions that matter to your team.</p></details>
+      </div>
+      <h2 id="sources">Sources and further reading</h2>
+      <ul>
+        <li><a href="https://docs.redpointglobal.com/bpd/identity-resolution">Redpoint: identity resolution</a>, an example of vendor matching and stewardship concepts.</li>
+        <li><a href="https://www.okta.com/en-gb/identity-101/identity-resolution/">Okta: identity resolution</a>, for an overview of deterministic and probabilistic matching.</li>
+        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO: data minimisation</a>, for data collection and use considerations.</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

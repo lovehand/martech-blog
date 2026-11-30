@@ -4,6 +4,12 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "Marketing attribution models: a practical guide",
+    description:
+      "Compare marketing attribution models, understand their limits, and learn how to choose a model, validate tracking, and report results responsibly.",
+    path: "/blog/marketing-attribution-models/",
+  },
+  {
     title: "How to build a MarTech stack: a practical guide",
     description:
       "Build a practical MarTech stack: inventory tools, map customer workflows, plan integrations, assign owners, and measure costs and team performance.",

@@ -4,6 +4,56 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "Generative engine optimization: a practical guide",
+    description: "Understand generative engine optimization, what Google says about AI search, and how to improve content and measure visibility without chasing shortcuts.",
+    path: "/blog/generative-engine-optimization-geo/",
+  },
+  {
+    title: "Agentic AI in marketing: uses, risks, and evaluation",
+    description: "Understand agentic AI in marketing, compare agents with fixed workflows, and evaluate practical uses, permissions, testing, costs, and human oversight.",
+    path: "/blog/agentic-ai-in-marketing/",
+  },
+  {
+    title: "AI marketing governance: a practical guide",
+    description: "Build an AI marketing governance process for approvals, data protection, human review, vendor assessment, incident response, and ongoing oversight.",
+    path: "/blog/ai-marketing-governance-and-ethics/",
+  },
+  {
+    title: "Prompt engineering for marketers: practical examples",
+    description: "Learn how to write, test, and improve marketing prompts with practical examples, safe inputs, clear review criteria, and reliable source checks.",
+    path: "/blog/prompt-engineering-for-marketers/",
+  },
+  {
+    title: "Incrementality testing in marketing: a practical guide",
+    description: "Learn how marketing incrementality tests work, compare holdouts and geographic tests, calculate lift, and interpret uncertainty before changing budgets.",
+    path: "/blog/incrementality-testing-in-marketing/",
+  },
+  {
+    title: "First-party and zero-party data: a practical guide",
+    description: "Learn the difference between first-party and zero-party data, plan useful collection, manage preferences, and maintain accurate customer information.",
+    path: "/blog/first-party-and-zero-party-data/",
+  },
+  {
+    title: "MarTech ROI calculation: costs, benefits, and examples",
+    description: "Calculate marketing technology ROI with a clear cost boundary, defensible benefit estimates, sensitivity analysis, and a worked example.",
+    path: "/blog/martech-roi-calculation/",
+  },
+  {
+    title: "MarTech stack audit checklist: costs, data, and workflows",
+    description: "Audit your MarTech stack with a practical checklist for software inventory, contracts, workflows, data flows, access, overlap, and next steps.",
+    path: "/blog/martech-stack-audit-checklist/",
+  },
+  {
+    title: "Lifecycle marketing automation: workflows and examples",
+    description: "Plan lifecycle marketing automation around customer needs, useful triggers, communication preferences, reliable handoffs, and ongoing measurement.",
+    path: "/blog/lifecycle-marketing-automation/",
+  },
+  {
+    title: "Email marketing for restaurants: a practical guide",
+    description: "Plan restaurant email marketing with useful signup options, relevant messages, manageable campaigns, deliverability checks, and responsible measurement.",
+    path: "/blog/email-marketing-for-restaurants/",
+  },
+  {
     title: "B2B marketing automation best practices: a practical guide",
     description:
       "Plan B2B marketing automation around useful customer journeys, reliable CRM data, clear sales handoffs, consent, testing, and ongoing measurement.",

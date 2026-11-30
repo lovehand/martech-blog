@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "MarTech Stack Audit Checklist: Costs, Data, and Workflows";
+const description = "Audit your MarTech stack with a practical checklist for software inventory, contracts, workflows, data flows, access, overlap, and next steps.";
+const canonical = "https://martech.blog/blog/martech-stack-audit-checklist/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "MarTech stack audit checklist: costs, data, and workflows",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-11-30",
+  dateModified: "2026-11-30",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Stack audit</span></nav>
+    <span class="eyebrow">Marketing operations</span>
+    <h1>MarTech stack audit checklist: costs, data, and workflows</h1>
+    <p class="lead">A stack audit shows what your marketing tools do, what they cost, how information moves between them, and where the team depends on workarounds. The goal is a better-run operation, not simply a shorter list of subscriptions.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#purpose">Set the audit scope</a></li><li><a href="#inventory">Inventory the stack</a></li>
+      <li><a href="#costs">Review contracts and costs</a></li><li><a href="#workflow">Follow real workflows</a></li>
+      <li><a href="#data">Check data and integrations</a></li><li><a href="#access">Review access and security</a></li>
+      <li><a href="#overlap">Assess overlap and use</a></li><li><a href="#example">Worked example</a></li>
+      <li><a href="#action">Prioritize and act</a></li><li><a href="#ongoing">Keep the audit current</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="purpose">What is a MarTech stack audit?</h2>
+      <p>A MarTech stack audit is a structured review of the tools, data flows, contracts, people, and processes supporting marketing work. It helps a team answer questions such as: Which system sends this message? Who owns its customer data? Why does a report require a manual export? What would break if we stopped paying for a product?</p>
+      <p>An audit is different from designing a new stack from scratch. Begin with what exists, including workarounds and spreadsheets, and verify how it is used. Our <a href="/blog/martech-stack-guide/">MarTech stack guide</a> covers building and selecting capabilities; this checklist focuses on examining the operation you already have.</p>
+      <p>Choose a reason for the review. An upcoming renewal, duplicated campaign tools, unreliable reporting, or a company acquisition may each lead to a different scope. A small team could review one important workflow and its systems first. A larger organization may need to involve finance, security, privacy, procurement, and regional teams.</p>
+      <p>Agree on what the audit can and cannot decide. The marketing team may be able to recommend consolidating email platforms, while security and legal specialists assess access and contractual obligations. A checklist is not a security certification or legal determination. Keep a named owner for findings that need specialist review.</p>
+
+      <h2 id="inventory">1. Inventory the tools and the people behind them</h2>
+      <p>Start with invoices, expense records, procurement lists, administrator accounts, and interviews with the people doing the work. Ask agencies which products they use on the organization's behalf. A subscription paid on a team card or a spreadsheet maintained by an individual may be absent from the official application list while still supporting a critical campaign.</p>
+      <p>For each product, record its name, purpose, business owner, technical owner, main users, vendor contact, plan, contract dates, approximate cost, data handled, and important connections. Mark missing information as unknown and assign someone to find it. A blank owner field is a finding, not a reason to guess who is responsible.</p>
+      <p>Separate the product's advertised capabilities from the jobs your team actually performs. An automation platform might be used only for forms; a project tool might contain the approval history for every campaign. Ask users to show the workflow rather than relying solely on purchase descriptions or license counts.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Inventory field</th><th scope="col">Example</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Purpose</td><td>Send the customer newsletter.</td><td>Shows the outcome the product supports.</td></tr>
+          <tr><td>Owner</td><td>Lifecycle marketing manager; IT integration owner.</td><td>Identifies who can answer questions and resolve failures.</td></tr>
+          <tr><td>Cost and renewal</td><td>Annual subscription plus contact-based overages.</td><td>Allows the team to evaluate the full commitment before renewal.</td></tr>
+          <tr><td>Data and connections</td><td>Preference data from the CRM to the email platform.</td><td>Reveals downstream effects of a change or outage.</td></tr>
+          <tr><td>Known issue</td><td>Failed updates are corrected from a daily export.</td><td>Captures work that may not appear in vendor reports.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Use a shared location with appropriate access controls. The inventory can contain vendor contacts, account details, and sensitive architecture information, so it should not be treated as a public marketing document. Agree who maintains it and how changes are reported.</p>
+
+      <h2 id="costs">2. Review costs and contract commitments</h2>
+      <p>Collect current invoices and agreements for each significant product. Separate base subscription, extra seats, contact or event charges, add-ons, support, implementation services, and any overlapping contracts. A low entry price may not represent the plan or volume the team actually uses.</p>
+      <p>Record renewal dates and notice periods, but do not assume that cancellation is immediately possible. Confirm the terms, any minimum commitment, export rights, and the time needed to migrate. Include internal administration and agency work in the discussion where they differ between options. Finance or procurement can help reconcile a marketing team's estimate with the actual invoices.</p>
+      <p>Look at usage against the purchased plan. Unused seats can be a signal to investigate, but a user who logs in rarely may still approve an important release or maintain an integration. Ask the owner before removing access. Conversely, a high login count does not prove that the tool supports a useful outcome.</p>
+      <p>For a proposed change, compare incremental costs and benefits over the same period. Our <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> shows how to distinguish cash savings from capacity and how to test uncertain assumptions. Avoid counting a tool's attributed revenue as proof of the financial return it caused.</p>
+
+      <h2 id="workflow">3. Follow a real workflow from start to finish</h2>
+      <p>Choose a task that matters to a customer or the team. A demo request, newsletter signup, campaign launch, or customer renewal is a useful starting point. Ask the people involved to walk through a recent representative case, using appropriate access and avoiding unnecessary exposure of personal information.</p>
+      <p>Record the trigger, systems, inputs, decisions, handoffs, and result. For a demo request, the path might include a website form, CRM matching, owner assignment, a notification, and a response. Note where someone copies information by hand, checks a queue, or corrects a duplicate. Those steps are part of the system even if they do not appear in a diagram.</p>
+      <p>Then follow an exception. What happens when the request belongs to an existing customer, the owner is away, or the integration fails? If a form says “thank you” but no one receives the inquiry, the technical success of the form is not the business outcome. Identify how the failure becomes visible and who can recover it.</p>
+      <p>Compare the process with the intended experience. A fast internal handoff is not enough if the customer must repeat the same question to three people. A report that appears on time may still be misleading if the definition of an opportunity differs between teams. Write the issue in concrete terms rather than recording only “integration needs improvement.”</p>
+
+      <h2 id="data">4. Check data and integrations</h2>
+      <p>Draw the important systems and the information that moves between them. Label each connection with the fields, direction, timing, owner, and method of detecting failure. A picture of product logos does not show whether an unsubscribe reaches the sending platform or whether a failed API call is retried.</p>
+      <p>For important fields, identify the source of truth and the rule for conflicts. The CRM may own an account manager, while an order system owns payment status and a preference service owns a communication choice. If two systems update the same value, ask which update wins and how a person can correct an error.</p>
+      <p>Review matching and duplication. A company domain may represent more than one account, and a shared email address may not uniquely identify an individual. Sample records with the people who use them and inspect how the system handles uncertainty. Do not merge records solely because they look similar or because a vendor reports a high match rate.</p>
+      <p>Check data collection and retention against an identified purpose. A field that was useful for a retired campaign may no longer be necessary in every connected product. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK ICO's data minimisation guidance</a> explains the principle for its jurisdiction and notes that its guidance is under review. Work with qualified advisers on the requirements that apply to your organization.</p>
+      <p>Do not assume that a data platform is required to fix every problem. A dedicated product may be appropriate, but an unclear field definition or an unmonitored sync also needs a process owner. Our <a href="/blog/cdp-vs-crm-vs-dmp/">CDP, CRM, and DMP guide</a> explains the different roles those systems can play.</p>
+
+      <h2 id="access">5. Review access, permissions, and security ownership</h2>
+      <p>Ask an administrator for the user and service-account list, then compare it with current staff, agencies, and integrations. Identify shared accounts, former users, excessive privileges, and accounts without an owner. Before removing access, check whether a service account supports a live integration and arrange a safe transition.</p>
+      <p>Review how the organization grants and removes access, whether additional authentication is available on the current plan, and who can export or delete data. A marketer who only edits copy may not need permission to change billing or download an entire customer list. Access should reflect the task and be reviewed when responsibilities change.</p>
+      <p>Include vendors and connected applications. Ask which external systems receive information, what permissions they have, and how the team is notified of an incident. Confirm where logs can be found and who can pause a connection. Consult security specialists for the organization's assessment; the <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> is a broader resource for managing cybersecurity risk.</p>
+      <p>Keep this review proportionate. An audit can surface a missing owner or unexplained integration without claiming to have tested every security control. Record what was actually checked, the evidence available, and any item referred to a specialist.</p>
+
+      <h2 id="overlap">6. Decide whether overlap is a problem</h2>
+      <p>Two products can have the same label and still serve different needs. One email system may send transactional messages while another supports a newsletter; two analytics tools may use different definitions or audiences. Before proposing consolidation, compare the actual workflows, permissions, contractual commitments, and downstream dependencies.</p>
+      <p>Ask users what would happen if the product disappeared tomorrow. Which report, customer message, or approval would stop? Can another system perform that job on the current plan, with the necessary data and access? A vendor's feature list is not proof that the team can replace a live workflow without migration or training.</p>
+      <p>Low usage needs context. A product may be underused because the team was never trained, the integration is broken, or the original business need has changed. It may also be used infrequently for a critical task. Review a sample of work and speak with the owner before deciding whether to improve, replace, or retire it.</p>
+      <p>If consolidation looks promising, compare full costs and risks. Include contract overlap, export and migration, rebuilding automations, validating preferences, training, and post-launch monitoring. A reduction in license fees can be outweighed by a costly migration or a broken customer workflow if the transition is not planned.</p>
+
+      <h2 id="example">A worked example: two email platforms</h2>
+      <p>Imagine a growing service business discovers that marketing and customer success each pay for an email platform. At first glance the two subscriptions look redundant. The audit finds that marketing sends a permission-based newsletter, while customer success uses the other product for onboarding messages tied to account status.</p>
+      <p>The team documents the audience, sender, preference handling, templates, integrations, and owner for each workflow. It learns that the onboarding tool receives a status update from the CRM, while the newsletter platform maintains topic preferences. Neither fact proves that two tools are necessary, but it identifies the work a replacement would need to perform.</p>
+      <p>Before cancelling either contract, the team tests whether one proposed platform can support both workflows on the quoted plan. The test includes a new customer, a changed preference, an integration failure, and an existing unsubscribe. It also checks who can pause a send and whether customer success can access the information it needs without receiving unnecessary data.</p>
+      <p>The business then compares the full annual cost, migration effort, and risks with keeping both products. If the combined setup cannot honor a preference reliably, the cheaper subscription is not yet a viable replacement. This example is hypothetical; its purpose is to show the questions to resolve, not to promise a particular saving.</p>
+
+      <h2 id="action">7. Prioritize findings and make a plan</h2>
+      <p>Group findings by the harm or opportunity they represent. An unmonitored unsubscribe failure or a missing owner for customer inquiries may need attention before a cosmetic dashboard issue. A renewal with a near notice deadline may require a decision quickly, but an approaching date should not justify cancelling a critical system without a transition plan.</p>
+      <p>For each finding, record the evidence, affected workflow, owner, proposed action, dependency, and target review date. Distinguish a confirmed problem from a hypothesis. “The sync failed for these three test records” is different from “the vendor is unreliable”; the first gives the team a clear starting point for investigation.</p>
+      <p>Choose a small number of actions that the team can complete. One might be assigning an owner to a shared queue; another might be testing whether an existing CRM can replace a manual assignment step. For purchases, define requirements and compare alternatives using safe representative cases. The <a href="/best-tools/crm-software/">CRM buying guide</a> and <a href="/reviews/hubspot/">HubSpot review</a> provide product context, but neither replaces a test of your own workflow.</p>
+      <p>For any retirement, plan a cutover. Identify data to retain or export, dependent systems, access to historical records, contract notice, replacement ownership, rollback, and a way to reconcile records after the move. Have the responsible teams approve the transition before the old service is disabled.</p>
+
+      <h2 id="ongoing">How often should you repeat the audit?</h2>
+      <p>There is no single cadence that suits every organization. Review critical workflows and access regularly, and revisit the inventory when a contract, integration, team, or business process changes. A major acquisition or a new data use may justify a focused review outside the normal schedule.</p>
+      <p>Keep the inventory current through ordinary work. Add an owner and purpose when a product is approved, record a new integration before it goes live, and update the contract record at renewal. A yearly spreadsheet that nobody touches between reviews becomes less useful as the stack changes.</p>
+      <p>Track a few measures tied to findings: unresolved integration failures, systems without an owner, unused licenses after review, or time to correct a preference update. A count alone needs context. The purpose of the audit is to make the operation more reliable and easier to manage, not to optimize a score for its own sake.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>How long does a MarTech audit take?</summary><p>It depends on the number of systems, the quality of existing records, and the scope. Start with one important workflow and its owners, then expand when you understand the dependencies.</p></details>
+        <details><summary>Should we cancel every overlapping tool?</summary><p>No. Products with similar labels may support different workflows or requirements. Test the replacement, review contracts and dependencies, and plan the migration before retiring anything.</p></details>
+        <details><summary>Who should own the audit?</summary><p>Name an accountable business owner and involve the people responsible for finance, integrations, security, privacy, and the affected workflows as needed. A single person does not need to perform every specialist assessment.</p></details>
+        <details><summary>Does the audit require a new platform?</summary><p>No. A maintained inventory and workflow map can start in a shared document or spreadsheet with appropriate access controls. Choose additional software only if it addresses a specific need.</p></details>
+        <details><summary>Is a stack audit a security or legal certification?</summary><p>No. It can identify issues for qualified specialists to investigate, but it does not establish that every control or legal obligation has been satisfied.</p></details>
+      </div>
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://www.nist.gov/cyberframework">NIST: Cybersecurity Framework</a></li>
+        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

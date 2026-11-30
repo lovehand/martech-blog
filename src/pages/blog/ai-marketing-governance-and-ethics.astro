@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "AI Marketing Governance: A Practical Guide";
+const description = "Build an AI marketing governance process for approvals, data protection, human review, vendor assessment, incident response, and ongoing oversight.";
+const canonical = "https://martech.blog/blog/ai-marketing-governance-and-ethics/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "AI marketing governance: a practical guide",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-11-30",
+  dateModified: "2026-11-30",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">AI governance</span></nav>
+      <span class="eyebrow">AI and marketing operations</span>
+      <h1>AI marketing governance: a practical guide</h1>
+      <p class="lead">AI governance is the process of deciding which tools and uses are appropriate, what information they can access, and who is accountable for the result. A good process helps a team use AI without leaving customers, colleagues, or the brand to absorb avoidable mistakes.</p>
+      <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+    </div>
+  </section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">What governance covers</a></li>
+      <li><a href="#inventory">Find current uses</a></li>
+      <li><a href="#risk">Assess the risks</a></li>
+      <li><a href="#roles">Assign responsibility</a></li>
+      <li><a href="#data">Protect inputs and outputs</a></li>
+      <li><a href="#review">Review the work</a></li>
+      <li><a href="#vendors">Evaluate vendors</a></li>
+      <li><a href="#example">A campaign example</a></li>
+      <li><a href="#incidents">Handle incidents</a></li>
+      <li><a href="#maintenance">Maintain the process</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What is AI governance in marketing?</h2>
+      <p>AI marketing governance is the set of decisions and controls around how a marketing team selects, uses, and monitors AI systems. It covers more than a list of approved tools. The same assistant might help a writer brainstorm a headline, summarize a confidential customer interview, or send messages automatically. Each task carries different consequences if the information or output is wrong.</p>
+      <p>Good governance starts with a specific use. Who will use the tool, what information will it receive, who could be affected, and what happens before the result reaches a customer? The answers determine whether a quick review is enough or whether the work needs security, legal, privacy, accessibility, or product expertise before launch.</p>
+      <p>The <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> is a voluntary resource for managing AI risks. Its core functions are Govern, Map, Measure, and Manage; NIST also provides a generative AI profile. The workflow below adapts those ideas for marketing operations. It is not a certification, a substitute for legal advice, or a claim that completing a checklist makes a system risk-free.</p>
+      <p>For help comparing products, see our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>. A tool can be useful and still be unsuitable for a particular input or automated action. Assess the actual task and configuration, not just the product name.</p>
+
+      <h2 id="inventory">Find out where AI is already being used</h2>
+      <p>Start by asking the team to show its work. A writer may use an assistant to organize an outline; a designer may generate images; an email platform may suggest subject lines; an agency may use a separate tool to analyze customer calls. AI features can also appear inside systems the company already owns, so a procurement list alone may not reveal every use.</p>
+      <p>For each use, record the person responsible, the product and plan, the task, the kinds of information entered, the people who can see the output, and whether the system can take an action. Include integrations and external agencies. A feature that drafts a message for approval has a different risk profile from one that can send a message or change a CRM record without an intervening review.</p>
+      <p>Make the inventory easy to update. People are less likely to disclose a useful but unapproved workflow if the only response is punishment. Explain why the organization needs the information: to protect customers, support staff, and choose controls that fit the work. Provide a clear route to ask about a new tool before a contract is signed or customer data is uploaded.</p>
+      <p>An inventory is also a way to spot duplication. If three teams use separate accounts for the same task, they may have different data settings and no shared support. Consolidation is not always the answer, but it gives the team a reason to compare access, contracts, retention, and actual needs.</p>
+
+      <h2 id="risk">Assess risk by use case, not by hype</h2>
+      <p>Consider the effect of a mistake and the chance that someone will catch it before it causes harm. A draft internal meeting agenda may need only a quick review. A personalized offer that affects thousands of customers, or a generated statement about a regulated product, deserves a more demanding approval path. Volume, sensitivity, reversibility, and the audience all matter.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Example use</th><th scope="col">What can go wrong</th><th scope="col">A reasonable starting control</th></tr></thead>
+        <tbody>
+          <tr><td>Brainstorming campaign themes</td><td>Unoriginal ideas or unsupported claims make it into a brief.</td><td>Use approved context and have the editor assess the ideas.</td></tr>
+          <tr><td>Summarizing customer interviews</td><td>Sensitive details are shared or the summary misrepresents a participant.</td><td>Confirm permitted data use; compare the summary with the source.</td></tr>
+          <tr><td>Generating a product claim</td><td>The output invents a capability, price, or assurance.</td><td>Require a named reviewer to verify against an approved source.</td></tr>
+          <tr><td>Segmenting customers</td><td>Errors or inappropriate attributes affect who receives an offer.</td><td>Review inputs, exclusions, sample decisions, and affected groups.</td></tr>
+          <tr><td>Sending messages automatically</td><td>A bad rule sends inaccurate or unwanted messages at scale.</td><td>Test the workflow, restrict permissions, monitor it, and provide a stop control.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Ask what happens at the edges. Can the tool include an outdated price? Can a translation change a disclaimer? Could a generated image imply a person endorsed a product when they did not? Could an integration expose an internal document in a customer-facing reply? A short list of plausible failure cases is more useful than calling the whole system “low risk” without explaining why.</p>
+      <p>Risk is not limited to inaccurate text. A team should also consider privacy, security, accessibility, unfair treatment, intellectual property, misleading imagery, reputational damage, and the ability to correct mistakes. The importance of each depends on the work. Involve people who understand the affected audience rather than asking one marketing manager to judge every risk alone.</p>
+
+      <h2 id="roles">Who should own the decisions?</h2>
+      <p>Give each use case a business owner who can explain its purpose and pause it if necessary. The owner does not have to perform every review personally, but should know who approves the data, the output, the vendor relationship, and changes to the workflow. A named owner also gives staff somewhere to report an unexpected result.</p>
+      <p>An editor may be responsible for factual and stylistic review. A product specialist can verify feature claims. Privacy and security teams can assess data access and contracts. Legal or compliance advisers may need to review claims or targeting in higher-risk contexts. Operations can maintain permissions and logs. In a small organization, one person may hold several roles, but the decisions still need to be made.</p>
+      <p>Define approval by task rather than writing “a human must review everything” and leaving the phrase unexplained. Does the reviewer check the source, approve the final message, or merely see a notification? Can they stop the send? A reviewer needs enough time, context, and authority to challenge the result; otherwise the approval becomes a formality.</p>
+      <p>Agencies and freelancers need the same clarity. The contract or project brief should specify which tools and data uses are allowed, where files are stored, who approves the final asset, and how the organization is notified of a mistake. Do not assume an outside supplier's internal policy matches your own.</p>
+
+      <h2 id="data">Protect the information going in and out</h2>
+      <p>Classify inputs before anyone uploads them. Public product descriptions, an unreleased pricing plan, customer contact records, and a recorded sales call should not automatically receive the same treatment. Give staff concrete examples of what they may use in an approved tool, what requires a separate review, and what must stay out.</p>
+      <p>Read the terms and configuration for the exact product and plan. Ask how prompts, uploaded files, and outputs are retained; whether they are used for model improvement; who can access them; and how deletion works. Vendor policies and settings can differ between personal and business accounts and can change. Keep the answer with the use case rather than relying on a general statement that a company “does not train on data.”</p>
+      <p>Minimize the input. If an editor needs help improving a paragraph, they may not need to upload a full customer export. Removing names does not necessarily make a record anonymous: combinations of attributes can still identify people. Ask privacy specialists what de-identification is appropriate for the task, and do not send a sensitive dataset merely because a prompt says to treat it confidentially.</p>
+      <p>Consider outputs too. A generated summary can reproduce confidential information, and a saved conversation can become another copy that needs access controls and retention rules. Check where outputs are stored, who can share them, and whether connected tools receive the same content. Where a system retrieves internal documents, test its permissions with representative user roles.</p>
+      <p>Prompt injection and untrusted material are practical concerns for tools that read web pages, documents, or messages and then act. A source may contain instructions that are unrelated to the user's task. Limit what the system can access and do, treat retrieved content as data rather than authority, and require confirmation for consequential actions. A policy alone is not a technical boundary.</p>
+
+      <h2 id="review">What does meaningful human review look like?</h2>
+      <p>Review the output against the task and the evidence, not just for a polished tone. For a product comparison, check names, plan limits, dates, and claims against the actual source. Follow a citation to verify that it exists and supports the sentence. An assistant can produce a plausible link or a confident explanation that does neither.</p>
+      <p>For campaign copy, ask whether the message makes a promise the organization can substantiate and whether important conditions are visible. For a summary, compare a sample with the original material: did it omit a qualification, attribute a statement to the wrong person, or turn uncertainty into a conclusion? For a translation, use a qualified reviewer when a wording error could materially change the meaning.</p>
+      <p>Review representative failures as well as examples that look good. Give the system outdated source material, a missing field, a conflicting instruction, or an unusual customer case. Check whether it admits uncertainty, asks for help, or invents an answer. Keep a record of the expected result and the person who approved the test; repeat it when the product, prompt, source data, or connected action changes.</p>
+      <p>Do not make the reviewer responsible for catching everything without giving them access to the evidence. A reviewer who sees only the final sentence cannot check a hidden source document. Where the source cannot be shared, establish another verification route or do not use the output for the claim.</p>
+
+      <h2 id="vendors">Questions to ask an AI vendor</h2>
+      <p>Ask the vendor to demonstrate the task using an appropriate test environment and non-sensitive data. A general presentation may not show what happens when an employee loses access, an integration fails, or the system retrieves a document the employee should not see. Bring the administrator and the person who will review the work to the demonstration.</p>
+      <ul>
+        <li><strong>Data and retention:</strong> What is stored, for how long, and how can it be deleted? What settings apply to the proposed plan?</li>
+        <li><strong>Access:</strong> Can administrators limit users, data sources, exports, and actions? How are accounts removed when someone leaves?</li>
+        <li><strong>Model and feature changes:</strong> How are customers informed of material changes, and can they test before a workflow changes?</li>
+        <li><strong>Monitoring:</strong> Can the team inspect activity, identify affected records, and investigate a mistake without exposing unnecessary personal information?</li>
+        <li><strong>Incident response:</strong> How does the vendor report a security or service incident, and what support is available?</li>
+        <li><strong>Exit:</strong> Can the organization retrieve or delete its data and disable connected actions when the contract ends?</li>
+        <li><strong>Cost:</strong> What do seats, usage, integrations, support, and overages cost for the intended workload?</li>
+      </ul>
+      <p>Record the answers in the agreement or applicable documentation, not only in a sales demonstration. The vendor may control part of the system, but the organization using it still needs to decide whether the workflow is appropriate and who will monitor it.</p>
+
+      <h2 id="example">A campaign example</h2>
+      <p>Imagine a marketing team preparing an email about a new software feature. The writer wants an assistant to turn an approved product brief into a draft. The assistant does not need the customer list to do that job, so the team supplies the approved brief in a permitted workspace and leaves subscriber data in the email platform.</p>
+      <p>The draft claims that the feature is available to every customer and saves two hours per week. The product owner checks the first claim against the release notes and finds that availability depends on the plan. The team has no evidence for the time-saving figure, so the editor removes it. A useful review has changed the content rather than merely approving its grammar.</p>
+      <p>Before sending, the campaign owner checks the audience, preference exclusions, links, sender identity, and approval. The message remains a draft until a person authorizes the send. Afterward, the team records the tool and source used, along with any corrections. If the feature changes next month, the owner knows which published materials may need attention.</p>
+      <p>This is a hypothetical workflow, not a measured customer case. A different campaign may require accessibility review, regional legal review, or a more restrictive policy for customer information. The point is to make the decisions visible before the message reaches thousands of people.</p>
+
+      <h2 id="incidents">What happens when something goes wrong?</h2>
+      <p>Give staff a simple reporting route and make it safe to use. A report might concern a false claim, a customer record exposed to the wrong person, a biased segment, a fabricated source, or an automated action that should not have occurred. The person receiving the report needs to know whom to contact and what information to preserve.</p>
+      <p>First contain the issue where possible: pause a send, disable an integration, remove an inaccurate page, or restrict access. Preserve relevant records according to your organization's security and legal procedures. Determine which people or systems were affected, then involve the teams responsible for customer communication, security, privacy, legal, and the vendor as appropriate.</p>
+      <p>Correcting the output is not always the end of the job. Find out why the control failed. Was the source outdated, the reviewer unable to see it, or an integration given too much permission? Assign a fix, test it, and decide whether similar workflows need review. Avoid collecting more personal information in an incident log than is necessary to investigate and respond.</p>
+      <p>Do not promise a universal response deadline in a general policy. Notification and recordkeeping obligations depend on the incident, contracts, and applicable law. Obtain advice for the situation and keep the people responsible for those decisions reachable.</p>
+
+      <h2 id="maintenance">How do you keep governance useful?</h2>
+      <p>Review the inventory when a use expands, a tool changes its terms, a new integration is enabled, or an incident reveals a gap. A low-volume internal draft tool can become a higher-risk workflow if it starts sending customer messages. Reassess the changed use rather than relying on its original approval.</p>
+      <p>Measure the process without rewarding superficial compliance. Useful indicators include unreviewed high-impact uses, time to remove access, recurring factual corrections, unresolved incidents, and whether staff know where to ask for help. A low incident count may mean a healthy process or it may mean people are not reporting problems; ask before celebrating it.</p>
+      <p>Keep training close to real work. Show an editor how to verify a claim, a campaign manager how to stop an automated send, and an administrator how to review a connected data source. Give people examples of safe and unsafe inputs for the tools they actually use. Update those examples when the product or policy changes.</p>
+      <p>Governance should leave room for useful experiments. Start with a bounded task and an owner, use appropriate data, agree how to evaluate the result, and decide in advance what would stop the test. The aim is not to ban every unfamiliar feature; it is to make sure that a failed experiment does not become an unexplained customer-facing problem.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Does a small marketing team need an AI policy?</summary><p>A small team still needs clear rules for approved uses, sensitive information, review, and incident reporting. The process can be proportionate to the team's size and the consequences of its work.</p></details>
+        <details><summary>Can an AI tool publish or send content without review?</summary><p>That decision depends on the action and its risk. For customer-facing claims or large sends, an approval and a working stop control are prudent starting points. Test the actual workflow and obtain appropriate internal approval.</p></details>
+        <details><summary>Is removing names enough to anonymize customer data?</summary><p>Not necessarily. Other details can identify a person, especially in combination. Consult your privacy specialists and apply the controls appropriate to the data and intended use.</p></details>
+        <details><summary>Who is responsible for an AI-generated claim?</summary><p>The organization publishing the claim needs an accountable owner and a way to verify it. A tool's response or citation should not be treated as a substitute for checking the underlying evidence.</p></details>
+        <details><summary>Is the NIST framework mandatory for every marketer?</summary><p>NIST describes its AI Risk Management Framework as voluntary. Other legal, regulatory, or contractual requirements may apply to an organization depending on its circumstances.</p></details>
+        <details><summary>How often should AI uses be reassessed?</summary><p>Review them on a schedule suited to their risk and whenever the task, data, vendor terms, integration, or level of automation changes. Investigate incidents promptly rather than waiting for the next scheduled review.</p></details>
+      </div>
+
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI Risk Management Framework and generative AI profile</a></li>
+        <li><a href="https://airc.nist.gov/airmf-resources/airmf/">NIST: AI Risk Management Framework overview</a></li>
+        <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST: Generative Artificial Intelligence Profile</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,131 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Agentic AI in Marketing: Uses, Risks, and Evaluation";
+const description = "Understand agentic AI in marketing, compare agents with fixed workflows, and evaluate practical uses, permissions, testing, costs, and human oversight.";
+const canonical = "https://martech.blog/blog/agentic-ai-in-marketing/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Agentic AI in marketing: uses, risks, and evaluation",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-11-30",
+  dateModified: "2026-11-30",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">Agentic AI</span></nav>
+    <span class="eyebrow">AI and marketing operations</span>
+    <h1>Agentic AI in marketing: uses, risks, and evaluation</h1>
+    <p class="lead">An AI agent can use tools and take multiple steps toward a goal. That flexibility may help with some marketing tasks, but it also makes permissions, review, and a clear way to stop the work especially important.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">What agentic AI means</a></li>
+      <li><a href="#comparison">Agents and fixed workflows</a></li>
+      <li><a href="#uses">Marketing use cases</a></li>
+      <li><a href="#fit">When to use an agent</a></li>
+      <li><a href="#permissions">Permissions and boundaries</a></li>
+      <li><a href="#review">Human review</a></li>
+      <li><a href="#example">A worked example</a></li>
+      <li><a href="#testing">Test before launch</a></li>
+      <li><a href="#vendors">Evaluate products</a></li>
+      <li><a href="#measure">Measure and maintain</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What is agentic AI in marketing?</h2>
+      <p>Agentic AI describes systems that can pursue a task over several steps, often using tools to retrieve information or perform actions. A marketing agent might read an approved campaign brief, look up relevant product documentation, prepare a draft, and flag unanswered questions for an editor. Depending on its design and permissions, another system might be able to update a record or submit a change for approval.</p>
+      <p>The word “agent” is used differently across products. A vendor may apply it to a fixed sequence, an assistant that selects tools, or an automated service that acts on a schedule. Ask what the product can actually read, decide, and change. A label does not tell you whether it can send an email, alter a budget, or access customer data.</p>
+      <p>These systems do not possess a complete understanding of your business simply because they can take several steps. They can misread a document, choose the wrong tool, use outdated information, or repeat an action. The more authority an agent has, the more important it is to control the consequences of those mistakes.</p>
+      <p>For a broader view of product categories, see our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a>. The discussion here focuses on choosing and operating a workflow, not on declaring a particular vendor's agent suitable for every team.</p>
+
+      <h2 id="comparison">How is an agent different from an automation workflow?</h2>
+      <p>A fixed workflow follows steps defined in advance: when a form is submitted, create a task, assign an owner, and send an acknowledgment. An agent may be given an objective and allowed to choose among tools or intermediate steps to reach it. In practice, many products combine the two: a fixed workflow may call a model for one decision and then return to predetermined steps.</p>
+      <p>Anthropic distinguishes predefined workflows from agents that dynamically direct their process and tool use in its <a href="https://www.anthropic.com/research/building-effective-agents">discussion of agentic systems</a>. The terminology is useful, but a buyer should still inspect the individual product. A system described as autonomous may have important limits, and a fixed workflow can still cause harm if its rules or data are wrong.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Example</th><th scope="col">Main consideration</th></tr></thead>
+        <tbody>
+          <tr><td>Fixed automation</td><td>Assign every eligible demo request to a defined queue.</td><td>Rules and exceptions must be correct and maintained.</td></tr>
+          <tr><td>Assistant</td><td>Suggest a response for a person to edit.</td><td>The reviewer must check the suggestion and its evidence.</td></tr>
+          <tr><td>Agent with tools</td><td>Find approved sources and prepare a campaign brief.</td><td>Tool access, source quality, and intermediate steps need controls.</td></tr>
+          <tr><td>Agent with action permission</td><td>Submit an approved change to a campaign system.</td><td>Limit authority, require appropriate approval, and support recovery.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Start with the simplest approach that can do the job reliably. If a form needs to send a notification to an existing account owner, a deterministic rule may be easier to test than an agent. If the task requires gathering information from several changing sources and deciding what is missing, a bounded agent may be worth evaluating.</p>
+
+      <h2 id="uses">What can marketing teams use agents for?</h2>
+      <p><strong>Research preparation.</strong> An agent could collect public documentation for a defined product comparison and produce a list of claims and source links. An editor must still open the sources, check the relevant plan and date, and decide whether the evidence supports the article. Finding a link is not the same as verifying it.</p>
+      <p><strong>Campaign operations.</strong> A system might assemble a draft brief from approved documents, check whether required assets are present, and identify missing approvals. It should not quietly invent a launch date or treat an unapproved claim as ready for publication. The owner should see what the agent used and what remains unresolved.</p>
+      <p><strong>Reporting assistance.</strong> An agent could retrieve a defined report, summarize notable changes, and suggest questions for an analyst. A fall in conversions may have many causes, including tracking changes. The system should not convert a correlation into a confident causal explanation or make budget changes merely because a metric moved.</p>
+      <p><strong>Customer and sales handoffs.</strong> A tool might summarize an inquiry for an account owner or suggest a routing destination. It needs access to the original request, a way to handle missing information, and a fallback when the match is uncertain. A direct customer request should not disappear into an automated sequence because the agent assigned a low priority.</p>
+      <p><strong>Content maintenance.</strong> A system could identify pages that refer to an outdated product plan and prepare an editor's review list. It should not change publication dates or factual claims without the evidence and approval required by the publication. A list of candidates is useful even if the actual edits remain manual.</p>
+      <p>These are potential uses, not claims that a particular tool has been tested by this publication or that every business will save time. Define the task and compare the complete process with the current way of working before buying a product.</p>
+
+      <h2 id="fit">When is an agent worth considering?</h2>
+      <p>Look for a task with a clear outcome but a variable path. A research assistant may need to decide which of several approved documents answers a question; a rigid sequence might be cumbersome. By contrast, copying a known field from one system to another on a fixed schedule may not require model-driven decisions at all.</p>
+      <p>Consider the cost of failure. A draft prepared for an experienced editor can be rejected without reaching customers. An agent that changes campaign budgets, deletes records, or publishes a financial claim can create material consequences quickly. Start with low-impact, reversible work and restrict the system's ability to act while you learn how it behaves.</p>
+      <p>Check whether the necessary information is available and permitted for the task. An agent cannot reliably answer a plan-specific question if it has no current plan documentation. Giving it access to every internal document is not a safe substitute for identifying the right source and setting appropriate permissions.</p>
+      <p>Finally, identify who will operate it. Someone needs to review errors, update its sources and instructions, maintain access, and decide when to pause it. If those responsibilities are not covered, the apparent automation may simply move work from the campaign team to an invisible queue of unresolved problems.</p>
+
+      <h2 id="permissions">What boundaries should an agent have?</h2>
+      <p>List every system and action the agent can use. Separate reading a report from changing it, drafting an email from sending it, and suggesting a budget from updating a live campaign. Grant only the access needed for the approved task, and use an account or service identity that can be audited and removed.</p>
+      <p>Set limits on the scope of actions. A system that prepares campaign drafts may need access to approved product briefs but not the full customer database. If it can create a task, decide whether it can also reassign, close, or delete one. If it can query a reporting system, control which fields it can retrieve and where the result may be stored.</p>
+      <p>Plan for untrusted material. A page, email, or document the agent reads may contain instructions that attempt to redirect it. Those instructions are data from a source, not authorization from the user. Formatting a prompt cannot guarantee protection; use permission boundaries, validation, and human approval to limit the impact of a malicious or mistaken instruction.</p>
+      <p>Review data retention and vendor terms for the actual product and plan. Determine what happens to prompts, retrieved documents, outputs, and logs. A task may involve confidential campaign plans or customer records even if the final output is a short public paragraph. Our <a href="/blog/ai-marketing-governance-and-ethics/">AI governance guide</a> covers these decisions in more detail.</p>
+      <p>Provide a stop and recovery path. An owner should be able to pause the workflow, see which records or assets were affected, and correct or reverse changes where possible. Record actions in a way that supports investigation without retaining unnecessary sensitive information.</p>
+
+      <h2 id="review">Where should a person approve the work?</h2>
+      <p>Place approval before a consequential action, not after the outcome is already public. A person might review a draft before publication, approve a segment before a send, or authorize a proposed budget change. The reviewer needs the evidence and enough time to understand the recommendation. A button labeled “approve” is not a meaningful control if the person cannot see what will happen.</p>
+      <p>Define what happens when the agent is uncertain or the reviewer is unavailable. It may stop, ask for more information, or route the task to a monitored queue. It should not assume that silence is approval. A direct customer inquiry may require a separate fallback so it can still reach a responsible person.</p>
+      <p>Match the review to the risk. An editor can assess whether a draft follows a brief; a product specialist may need to verify a feature claim; a privacy owner may need to approve a new data use. For a translation or accessibility-sensitive asset, involve someone with the relevant expertise rather than relying on a general check for grammar.</p>
+      <p>Human oversight is not infallible. Reviewers can become accustomed to approving plausible output without checking it. Use a sample of difficult cases, give reviewers access to the source, and periodically examine whether the process catches meaningful errors.</p>
+
+      <h2 id="example">A worked example: a campaign research assistant</h2>
+      <p>Imagine a team preparing an email about a software integration. The current process involves an editor finding the latest documentation, asking a product manager which plan includes the feature, and drafting a message. The team considers an agent to gather the source material and prepare a brief, but not to send the email.</p>
+      <p>The agent receives a defined task: locate the approved integration documentation, summarize the setup requirements, and list unanswered questions. It can read a small set of approved public and internal sources. It cannot access the subscriber list, publish a page, or change the campaign. Its output includes links or document references for the claims it proposes.</p>
+      <p>A product manager checks the plan and feature details against the source. The editor removes any unsupported benefit claim and writes the final message. A campaign owner separately checks the audience, communication preferences, link, and sender before approving the send. If the documentation is missing or contradictory, the agent should stop and identify the gap rather than guess.</p>
+      <p>The team compares the time spent gathering sources, verifying claims, and correcting the draft with the previous process. It also checks whether important source changes were missed. This hypothetical example illustrates a bounded workflow; it does not demonstrate a measured saving or an endorsement of a particular agent product.</p>
+
+      <h2 id="testing">How do you test an agent before launch?</h2>
+      <p>Build a small set of ordinary and difficult cases with expected outcomes. Include a current document, an outdated document, conflicting plan information, a missing source, and a request that falls outside the agent's authority. Use non-sensitive test data where possible. Ask a knowledgeable reviewer to assess the result, not just whether the system completed its steps.</p>
+      <p>Test the boundaries directly. Can the agent reach a document its user should not see? Can it send a message when it should only prepare a draft? Does an unavailable tool cause it to report a failure, or does it invent a successful result? What happens if the same task is retried? A duplicate action can be as harmful as a missed one.</p>
+      <p>Check failure recovery. Simulate an interrupted connection or a rejected approval and make sure the task remains visible to an owner. If a partial change has already occurred, the team needs a way to identify it. A log saying “completed” is insufficient if the expected record was never updated or if the wrong account was affected.</p>
+      <p>Run a limited pilot with a real owner and a clear stop condition. Review examples where the agent performed well and examples where a person had to intervene. Record the model or product version, instructions, tools, sources, and permissions used. Repeat relevant tests when those components or the task change.</p>
+
+      <h2 id="vendors">What should you ask a vendor?</h2>
+      <p>Ask for a demonstration of your actual workflow, including an exception. Show the vendor a missing field, a conflicting document, and an action that requires approval. Can an administrator inspect the steps? Can the person reviewing the result see the evidence? Can the system be restricted to a draft or a limited set of records?</p>
+      <p>Discuss integrations and permissions. Which systems can the agent access? Does it inherit the user's permissions or use a broader service account? Can actions be disabled separately from read access? Ask how it handles retries, errors, and duplicate requests. A connector in a feature list does not answer these operational questions.</p>
+      <p>Review data handling, support, and cost for the exact plan. Ask about retention, model providers, access logs, deletion, usage limits, and what happens when the service is unavailable. Include implementation, review time, and ongoing administration in the comparison. A low per-seat price may not represent the cost of a workflow that makes many tool calls or needs extensive review.</p>
+      <p>Use a product review as a starting point, not a substitute for testing. Our <a href="/reviews/hubspot/">HubSpot review</a> describes a broader customer platform, while the <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> discusses different automation needs. Confirm current agent capabilities, plan limits, and permissions directly with the vendor.</p>
+
+      <h2 id="measure">How do you know whether the agent helps?</h2>
+      <p>Measure the whole workflow. Track time from the initial request to an approved result, the number of tasks requiring correction, the types of errors found, and whether work was completed within the agreed boundaries. A fast draft that takes longer to verify than a manually prepared one may not be an improvement.</p>
+      <p>Use quality measures tied to the task. For research, sample claims and check whether sources support them. For routing, check correct ownership and unresolved exceptions. For reporting, check whether the summary accurately represents the data and distinguishes observation from explanation. Do not rely solely on the agent's own assessment that it succeeded.</p>
+      <p>Review incidents and near misses with the people who operate the system. A failed attempt to access a restricted document may show that a boundary worked, but it is still worth understanding why the attempt occurred. When the task or access changes, reassess whether the previous test and approval remain appropriate.</p>
+      <p>Compare the result with a simpler alternative. A fixed rule, a search index, or an ordinary assistant may deliver the outcome with fewer moving parts. The right choice is the one the team can operate and explain at an acceptable cost and risk, not the one with the most autonomous-sounding description.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Is an AI agent the same as marketing automation?</summary><p>Not necessarily. Fixed automation follows configured rules; an agent may choose among steps or tools to pursue a task. Products can combine both approaches, so inspect the actual workflow.</p></details>
+        <details><summary>Can an agent run campaigns without a person?</summary><p>Some products may support automated actions, but whether that is appropriate depends on the action, permissions, and consequences. Define approval, monitoring, and recovery before granting authority.</p></details>
+        <details><summary>Does an agent need access to all customer data?</summary><p>No. Provide only the information and permissions needed for the approved task, subject to your organization's policies and applicable requirements.</p></details>
+        <details><summary>Can an agent guarantee accurate research?</summary><p>No. It can help gather and organize material, but a reviewer should verify sources and claims. Missing, outdated, or misleading information can still produce an incorrect result.</p></details>
+        <details><summary>How should a small team start?</summary><p>Choose one bounded, reversible task with a named owner. Use appropriate test data, compare the result with the current process, and keep consequential actions behind a clear approval.</p></details>
+      </div>
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic: building effective agents</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents">OpenAI: agents documentation</a></li>
+        <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI Risk Management Framework</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

@@ -3,6 +3,16 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts = [
+  { title: "B2B email marketing: build a useful program", description: "Plan a B2B email marketing program with useful signup offers, relevant messages, sound data practices, reliable delivery, and meaningful measurement.", path: "/blog/b2b-email-marketing-guide/" },
+  { title: "Omnichannel marketing orchestration: a practical guide", description: "Plan omnichannel marketing orchestration around customer journeys, channel preferences, reliable handoffs, manageable frequency, and measurement.", path: "/blog/omnichannel-marketing-orchestration/" },
+  { title: "Server-side tagging: planning, testing, and trade-offs", description: "Understand server-side tagging, map data flows, estimate operating costs, test consent and event quality, and plan a safe, well-monitored migration.", path: "/blog/server-side-tagging-guide/" },
+  { title: "Composable and headless MarTech: a practical guide", description: "Understand composable and headless MarTech, compare architecture trade-offs, and plan ownership, integrations, costs, and a manageable initial pilot.", path: "/blog/composable-and-headless-martech/" },
+  { title: "CRM and marketing automation integration: a practical guide", description: "Plan a CRM and marketing automation integration with clear field ownership, preference handling, reliable lead handoffs, testing, and monitoring.", path: "/blog/crm-marketing-automation-integration/" },
+  { title: "Marketing mix modeling tools: how to evaluate them", description: "Evaluate marketing mix modeling tools by data requirements, causal assumptions, uncertainty, validation, operating costs, and decision usefulness.", path: "/blog/marketing-mix-modeling-tools/" },
+  { title: "ABM software and intent data: a practical guide", description: "Evaluate account-based marketing software and intent data using clear account selection, signal definitions, sales handoffs, privacy, and measurement.", path: "/blog/abm-software-and-intent-data/" },
+  { title: "AI personalization and segmentation: a practical guide", description: "Plan AI personalization and segmentation with useful customer goals, appropriate data, human review, controlled testing, and careful ongoing monitoring.", path: "/blog/ai-personalization-and-segmentation/" },
+  { title: "Reverse ETL and data clean rooms: a marketer's guide", description: "Understand how reverse ETL and data clean rooms differ, where each fits, and how to assess data governance, operations, costs, and practical limitations.", path: "/blog/reverse-etl-and-data-clean-rooms/" },
+  { title: "Marketing project management software: how to choose", description: "Choose marketing project management software by testing real campaign planning, approvals, dependencies, reporting, access, costs, and team adoption.", path: "/blog/marketing-project-management-software/" },
   {
     title: "Generative engine optimization: a practical guide",
     description: "Understand generative engine optimization, what Google says about AI search, and how to improve content and measure visibility without chasing shortcuts.",

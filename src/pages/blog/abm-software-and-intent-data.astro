@@ -1,0 +1,134 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "ABM Software and Intent Data: A Practical Guide";
+const description = "Evaluate account-based marketing software and intent data using clear account selection, signal definitions, sales handoffs, privacy, and measurement.";
+const canonical = "https://martech.blog/blog/abm-software-and-intent-data/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "ABM software and intent data: a practical guide",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-11-30",
+  dateModified: "2026-11-30",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/marketing-automation/">Marketing automation</a> / <span aria-current="page">ABM software and intent data</span></nav>
+    <span class="eyebrow">Account-based marketing</span>
+    <h1>ABM software and intent data: a practical guide</h1>
+    <p class="lead">Account-based marketing coordinates work around selected organizations rather than treating every lead as an isolated opportunity. Intent data can offer clues about account activity, but its source, freshness, accuracy, and permitted uses need careful review before a team acts on it.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">What ABM software does</a></li><li><a href="#accounts">Select accounts</a></li>
+      <li><a href="#signals">Understand intent signals</a></li><li><a href="#quality">Evaluate data quality</a></li>
+      <li><a href="#privacy">Review privacy and use</a></li><li><a href="#workflow">Design the workflow</a></li>
+      <li><a href="#example">Worked example</a></li><li><a href="#measurement">Measure responsibly</a></li>
+      <li><a href="#buying">Choose a provider</a></li><li><a href="#faq">Frequently asked questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What do ABM software and intent data do?</h2>
+      <p>Sales has a list of target accounts. Marketing has a different list, and a new intent dashboard flags hundreds more companies. Before buying another data feed, agree on which accounts you can serve and what your team will do when a signal appears.</p>
+      <p>Account-based marketing, or ABM, coordinates marketing and sales around selected organizations. Depending on the program, the team might create account plans, run relevant campaigns, support an existing relationship, or coordinate an appropriate response to a request.</p>
+      <p>ABM software can help with account lists, matching, campaign execution, reporting, and workflow coordination. Capabilities vary by product and plan. A platform doesn't choose the right market, fix account ownership, or create a useful message on its own.</p>
+      <p>Intent data is a broad label for signals that may relate to a topic or potential need. A person visiting your own product page is a different kind of signal from a provider's estimate that activity associated with a company has increased elsewhere. Neither establishes that the entire company is ready to buy.</p>
+      <p>Use a signal as a prompt to investigate, not as a substitute for a conversation. A topic may be researched for training, a project outside your offering, or a competitor analysis. The organization associated with the activity may also be wrong.</p>
+      <p>This guide is a buying and operating framework rather than a vendor ranking. It does not claim hands-on testing or make a blanket recommendation to contact people identified by a data provider.</p>
+
+      <h2 id="accounts">How should you select target accounts?</h2>
+      <p>Start with the problem your product or service can solve. Identify the types of organizations that have that problem, can use your offering, and can be served by your team. Use evidence from real customer and sales conversations where available, while acknowledging that past customers may not represent every future opportunity.</p>
+      <p>Agree on a manageable list with sales and customer-facing teams. A list of thousands is not necessarily a program if nobody has capacity to research or serve those accounts. Record the reason each account is included, its owner, and when the selection will be reviewed.</p>
+      <p>Separate existing customers, active opportunities, former customers, and new prospects. A sales development sequence that ignores an active support issue can damage an existing relationship. Decide which teams must be consulted before an account enters a campaign.</p>
+      <p>Define account hierarchy. A parent company, regional subsidiary, and individual location may have different purchasing responsibilities. A domain or company name alone may not establish the correct level. Document how the CRM represents those relationships and who can correct them.</p>
+      <p>Make exclusions explicit. An organization outside your service area, a competitor, a restricted account, or an account already being handled may need a different process. Don't rely on each campaign owner to remember exclusions manually.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Selection question</th><th scope="col">Evidence to review</th><th scope="col">Owner decision</th></tr></thead>
+        <tbody>
+          <tr><td>Can we solve a relevant problem?</td><td>Industry, operating needs, and product fit.</td><td>Include, exclude, or investigate further.</td></tr>
+          <tr><td>Is there an existing relationship?</td><td>CRM account, opportunity, and service context.</td><td>Coordinate with the current account owner.</td></tr>
+          <tr><td>Can the team serve the account?</td><td>Territory, capacity, language, and support coverage.</td><td>Assign an owner or defer the account.</td></tr>
+          <tr><td>Is the record reliable?</td><td>Company hierarchy, identifiers, and duplicate checks.</td><td>Correct or review uncertain matches.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Review the list as circumstances change. A company can be acquired, leave a market, or become a customer. A quarterly review is one possible cadence, but choose the timing that fits your sales cycle and data quality rather than treating a calendar interval as a universal rule.</p>
+
+      <h2 id="signals">What does an intent signal actually mean?</h2>
+      <p>Ask what was observed and what was inferred. A first-party form submission is an event your organization collected; a third-party topic score may be derived from activity across a provider's sources and associated with an account through its own matching methods. Those signals have different limitations.</p>
+      <p>Ask what the topic represents. “Marketing automation” may cover research by a student, an employee learning a skill, or an active software evaluation. A signal that is relevant to your category can still be unrelated to an immediate purchase.</p>
+      <p>Understand the comparison behind a change or surge. Is the score based on a company's own historical baseline, a peer group, or a provider-defined threshold? What minimum activity is required? A large percentage change from a small baseline may be noisy.</p>
+      <p>Check freshness. A signal delivered days or weeks after activity may still help with research, but it should not be described as a real-time buying request. Ask how often the provider updates, how delays are shown, and what happens when an account has no recent observation.</p>
+      <p>Don't infer a named person's behavior from an account-level score unless the provider can substantiate that claim and the use is appropriate. Even a verified individual event should be interpreted in context. A page visit doesn't tell you what the person thought or whether they want a call.</p>
+      <p>Keep source and confidence visible to users. A sales representative should be able to distinguish an explicit demo request from an inferred topic score. Putting both under a single “high intent” label hides the very difference needed for a sensible response.</p>
+
+      <h2 id="quality">How do you evaluate data quality?</h2>
+      <p>Request a clear description of sources, collection methods, coverage, matching, refresh frequency, and known blind spots. A provider may not disclose every proprietary detail, but it should explain enough for you to judge whether the signal is suitable for the proposed use.</p>
+      <p>Test a sample of accounts you know. Check whether names, domains, parent relationships, and regions match your CRM. Include shared infrastructure, subsidiaries, and organizations with similar names. Have sales or account operations review the results instead of accepting a match percentage without context.</p>
+      <p>Ask how false matches and missing matches are handled. A provider that reports coverage only for matched accounts may leave important gaps in your market. Record which records could not be matched and decide whether a manual process is worth the effort.</p>
+      <p>Inspect a sample of signals over time. Do updates arrive on the promised schedule? Can the team see when a signal was generated? Are scores stable enough for the planned workflow, and can a user explain why an account moved into a segment?</p>
+      <p>Compare the signal with information you already have, but avoid circular validation. If a provider's score uses your own website activity, agreement with that activity is not fully independent evidence. Ask what inputs are shared and which comparisons are meaningful.</p>
+      <p>Document unresolved limitations. If the provider cannot explain a source or match rule, don't quietly assume it is reliable. Limit the use, seek more evidence, or choose another approach. A smaller, understandable signal may be more useful than a broad score nobody can interpret.</p>
+
+      <h2 id="privacy">What privacy and governance checks matter?</h2>
+      <p>Identify the purpose and the data involved before importing a feed. An account-level score can still interact with personal data when it is joined to contacts or used to select communications. Involve privacy, legal, security, and procurement colleagues as appropriate.</p>
+      <p>Ask the provider about data sources, contractual rights, permitted uses, retention, access, and processes for corrections or requests. A vendor's statement that data is “compliant” is not a substitute for understanding how your organization intends to use it.</p>
+      <p>Requirements differ by jurisdiction, business structure, channel, and relationship. The <a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/">UK ICO's B2B marketing guidance</a> is one jurisdiction-specific resource. Check current guidance and obtain advice for your circumstances; this article is not legal advice.</p>
+      <p>Collect and retain only what supports an identified purpose. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a> discusses that principle and notes that its guidance is under review. Review whether a score needs to be stored permanently in every connected system.</p>
+      <p>Control who can see and export the data. A feed purchased for account prioritization should not automatically become available for unrelated uses. Document the approved purpose and review permissions when teams or contracts change.</p>
+      <p>Make suppression and communication preferences part of the workflow. A person or organization that shouldn't receive a message should not enter a campaign simply because an account score is high. Test that exclusions are applied in every system that can send.</p>
+
+      <h2 id="workflow">How do marketing and sales use signals together?</h2>
+      <p>Agree on a small set of actions before activating a feed. A signal might prompt account research, a review of existing relationships, or a discussion with an account owner. It shouldn't automatically create a personalized claim about what an individual read.</p>
+      <p>Define a handoff that includes the signal's source, topic, date, and limitations. The recipient should know whether the activity is observed directly or inferred by a provider. If that context can't be passed to the CRM task, reconsider whether the workflow is ready.</p>
+      <p>Check the existing account state. An active opportunity may already have a plan; a customer may have an unresolved issue. The signal should inform that plan rather than trigger a competing sequence. Assign a fallback owner when the account owner is absent.</p>
+      <p>Give staff an appropriate next action. They might review public company information, consult the account owner, or prepare a relevant educational resource. If the team sends a message, the reason and content should be truthful and consistent with applicable preferences and rules.</p>
+      <p>Set limits on alerts. A dashboard that flags every account every day can train users to ignore it. Start with a manageable pilot, define thresholds with the people who will respond, and review whether alerts led to useful work rather than simply counting notifications.</p>
+      <p>Use feedback to correct the process. Ask whether the match was right, whether the topic was relevant, and whether the action helped. Record examples of false matches and stale signals; share them with the provider and decide whether the issue is fixable.</p>
+
+      <h2 id="example">What might a small ABM pilot look like?</h2>
+      <p>Imagine a software company testing a program with a limited list of target accounts. It wants marketing and sales to coordinate around a defined operations problem. This is a hypothetical scenario, not a result from a real campaign.</p>
+      <p><strong>Set the boundary.</strong> The team selects accounts that fit its service area and assigns an owner to each. Existing customers and active opportunities are marked so the relevant account manager can review any proposed action.</p>
+      <p><strong>Inspect the signal.</strong> A provider reports increased interest in a broad topic at one account. The team checks the signal date, source description, and match to the CRM. It does not assume that a particular employee requested a demonstration.</p>
+      <p><strong>Choose an action.</strong> The account owner reviews existing conversations and decides whether a useful resource is relevant. If the team communicates, it follows the applicable preference and contact rules and doesn't claim to know the recipient's private browsing behavior.</p>
+      <p><strong>Record feedback.</strong> The owner records whether the account match and topic were useful. A mismatched subsidiary is sent for correction; an account already in an active sales process remains with its existing owner.</p>
+      <p><strong>Review the pilot.</strong> The team examines workload, match errors, useful actions, and any customer feedback. It compares the result with the time and cost of researching the same accounts without the feed. A few anecdotal wins are not proof that the data caused revenue.</p>
+      <p>If the pilot doesn't improve a decision or creates too many false alerts, the team can adjust the threshold, change the workflow, or stop. Buying a larger subscription is not the only possible next step.</p>
+
+      <h2 id="measurement">How should you measure an ABM program?</h2>
+      <p>Start with the objective and the unit of analysis. An account program may track whether selected accounts have accurate ownership, whether requested follow-ups were completed, or whether the team can serve an active opportunity. Define the outcome before choosing a dashboard.</p>
+      <p>Separate activity from impact. Email sends, impressions, alerts, and page visits show that activity occurred; they don't establish that an account became interested because of a campaign. A reported score is also not a business outcome by itself.</p>
+      <p>Track data quality and workload. Useful measures can include the proportion of sampled account matches that reviewers consider correct, the age of signals, unresolved exceptions, and the time needed to review alerts. Report the sample and method so the number is interpretable.</p>
+      <p>For pipeline or revenue reporting, define the account list, time period, opportunity rules, and attribution method. Avoid adding overlapping platform-reported values as if they were independent sales. Explain whether an opportunity existed before the program started.</p>
+      <p>If the business needs evidence of causal impact, discuss a suitable comparison with an analyst. Account selection and sales attention can create differences between groups even without marketing. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains why design and uncertainty matter.</p>
+      <p>Review qualitative feedback with care. A representative's example can reveal a useful or misleading signal, but a handful of stories cannot establish overall performance. Pair examples with a documented sample and be clear about what remains unknown.</p>
+
+      <h2 id="buying">What should you ask an ABM provider?</h2>
+      <p>Bring an account sample and a real workflow to the evaluation. Ask the provider to demonstrate matching, exclusions, signal context, CRM integration, and the path for correcting a wrong account. Don't share sensitive records before your organization approves the access and agreements.</p>
+      <p>Ask how pricing works at your expected account volume, data coverage, users, and support level. Clarify setup fees, contract length, renewal terms, and what happens when you export or remove data. A quote for a small pilot may not represent the cost of the intended program.</p>
+      <p>Test ownership and recovery. Who can change the target list? What happens when a sync fails? Can an account owner suppress an alert or correct a hierarchy? Make sure the business team can identify the problem and knows when technical support is needed.</p>
+      <p>Compare the proposed platform with improving your CRM and existing processes first. A dedicated product may be worthwhile, but unclear account ownership and inconsistent definitions must still be resolved. Our <a href="/best-tools/marketing-automation/">marketing automation guide</a> and <a href="/reviews/hubspot/">HubSpot review</a> offer context for evaluating existing capabilities.</p>
+      <p>Start with a short account list and one useful action. If your team can't explain what a signal means or who should respond, solve that before importing more data.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is account-based marketing?</summary><p>ABM coordinates marketing and sales work around selected organizations. The approach can include account planning, relevant campaigns, and shared handoffs, but the exact program depends on the business and its customers.</p></details>
+        <details><summary>Does an intent signal mean an account is ready to buy?</summary><p>No. It may indicate activity associated with a topic, but the activity can have many explanations and the account match may be uncertain. Treat it as a clue to investigate.</p></details>
+        <details><summary>Can you use intent data to identify a specific person?</summary><p>That depends on the data and provider, and an account-level score should not be presented as an individual's behavior. Review accuracy, permitted use, and applicable requirements before connecting signals to people.</p></details>
+        <details><summary>Do you need a dedicated ABM platform?</summary><p>Not necessarily. Start with account selection, ownership, and a testable workflow. Existing CRM and marketing tools may support an initial program; compare any additional product with the actual requirements.</p></details>
+        <details><summary>How do you check account matches?</summary><p>Review a representative sample against known records, including subsidiaries, similar names, and shared domains. Record missing and incorrect matches and provide a correction process.</p></details>
+        <details><summary>How can you measure whether ABM caused revenue?</summary><p>Attributed pipeline is not automatically causal. Define the outcome and consider an appropriate comparison or experiment with an analyst, while reporting selection effects and uncertainty.</p></details>
+      </div>
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/">UK Information Commissioner's Office: business-to-business marketing</a></li>
+        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

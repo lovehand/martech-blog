@@ -81,6 +81,32 @@ const {
 
 {themeColor && <meta name="theme-color" content={themeColor} />}
 
+<!-- Organization Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MarTech.Blog",
+  "url": "https://martech.blog",
+  "logo": "https://martech.blog/favicon.svg",
+  "description": "Vendor-neutral MarTech reviews, comparisons, and buying guides for email marketing, CRM, automation, and analytics software.",
+  "sameAs": [
+    "https://www.facebook.com/martech.blog",
+    "https://twitter.com/martechblog",
+    "https://www.linkedin.com/company/martech-blog"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Editorial",
+    "url": "https://martech.blog/contact/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "Global"
+  }
+}
+</script>
+
 {structuredData && (
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 )}

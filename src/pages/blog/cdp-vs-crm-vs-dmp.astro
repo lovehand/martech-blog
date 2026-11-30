@@ -1,0 +1,482 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "CDP vs CRM vs DMP: Differences & How They Work Together in 2026";
+const description = "Compare Customer Data Platforms, CRM systems, and Data Management Platforms. Understand the key differences, use cases, and how to integrate them for unified customer insights.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "CDP vs CRM vs DMP: Differences & How They Work Together in 2026",
+      "description": "Detailed comparison of Customer Data Platforms, CRM systems, and Data Management Platforms with integration strategies.",
+      "url": "https://martech.blog/blog/cdp-vs-crm-vs-dmp/",
+      "mainEntityOfPage": "https://martech.blog/blog/cdp-vs-crm-vs-dmp/",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Organization",
+        "name": "MarTech.Blog",
+        "url": "https://martech.blog/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Martech.blog",
+        "url": "https://martech.blog/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://martech.blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://martech.blog/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CDP vs CRM vs DMP",
+          "item": "https://martech.blog/blog/cdp-vs-crm-vs-dmp/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the main difference between CDP and CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A CRM is a system of record for sales opportunities and customer account relationships, designed for sales and service teams to manage pipelines and interactions. A CDP (Customer Data Platform) unifies customer data from multiple sources into unified profiles, designed for marketers to personalize experiences and analysts to generate insights. CRMs focus on operational efficiency; CDPs focus on data unification and activation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need both a CDP and a CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your use case. B2B organizations typically need a CRM as the system of record for sales. If you have many customer touchpoints and need unified personalization (B2C ecommerce, subscription services, banking), a CDP adds value by unifying data and enabling segment-based targeting. Some organizations use a CRM as their primary customer database and skip the CDP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does DMP stand for and when is it used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DMP stands for Data Management Platform. DMPs collect anonymous behavioral data from websites and ads to build audience segments for ad targeting. They are most relevant for B2C organizations running display, programmatic, or social advertising. With privacy regulation (GDPR, CCPA) and the deprecation of third-party cookies, DMPs are becoming less critical; first-party data strategies and CDPs are replacing them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I integrate a CDP with my CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most CDPs offer two-way sync with CRM platforms like Salesforce and HubSpot. Segments built in the CDP can be synced to the CRM so sales teams can see behavioral insights. CRM data can feed back into the CDP to enrich profiles with purchase history and customer value. This creates a unified view across marketing and sales operations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a CDP the same as a customer data warehouse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A data warehouse (Snowflake, BigQuery) stores raw data and requires SQL queries to extract insights. A CDP ingests data, unifies it at the customer level, and activates it—syncing audiences to marketing tools, email platforms, and ads without requiring technical expertise. CDPs are easier to use but less flexible; data warehouses are more flexible but require data engineering."
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://martech.blog/blog/cdp-vs-crm-vs-dmp/"
+  openGraphType="article"
+  themeColor="#4f46e5"
+  structuredData={structuredData}
+>
+  <article class="article">
+    <div class="container">
+      <div class="article__header">
+        <h1>CDP vs CRM vs DMP: Differences & How They Work Together</h1>
+        <p class="article__summary">
+          Customer Data Platforms (CDPs), CRM systems, and Data Management Platforms (DMPs) serve different functions but are often confused. Learn how each system works, when to use each one, and how to integrate them for unified customer data strategy.
+        </p>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Primary Purpose</th>
+            <th>Main Users</th>
+            <th>Data Source</th>
+            <th>Activation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CDP</strong></td>
+            <td>Unify customer data for personalization</td>
+            <td>Marketing, Analytics</td>
+            <td>Website, App, CRM, Email, Offline</td>
+            <td>Segments to Email, Ads, Personalization</td>
+          </tr>
+          <tr>
+            <td><strong>CRM</strong></td>
+            <td>Manage sales opportunities & relationships</td>
+            <td>Sales, Service</td>
+            <td>Deals, Contacts, Interactions</td>
+            <td>Pipeline, Forecasting, Workflow</td>
+          </tr>
+          <tr>
+            <td><strong>DMP</strong></td>
+            <td>Target audiences with ads (deprecated)</td>
+            <td>Media Buyers, Ad Teams</td>
+            <td>Cookies, Web Behavior, Ads</td>
+            <td>Programmatic Display, Social Ads</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="article__content">
+        <h2>What Is a Customer Data Platform (CDP)?</h2>
+        <p>
+          A Customer Data Platform (CDP) is software that ingests customer data from multiple sources—websites, apps, email, offline transactions, CRM systems—and unifies it into a single customer profile. Unlike a CRM (which focuses on sales pipelines) or a data warehouse (which requires SQL expertise), a CDP makes unified customer data accessible to marketing, without requiring technical skills.
+        </p>
+        <p>
+          CDPs emerged in the 2010s as a response to two problems: (1) Customer data was fragmented across many tools, making personalization difficult; (2) Privacy regulations and cookie deprecation made third-party data unreliable, forcing marketers to build strategies on first-party data. Modern CDPs like Segment, mParticle, and Tealium aggregate first-party data and help marketers build segments, personalize experiences, and report on customer journeys.
+        </p>
+
+        <h3>How CDPs Work</h3>
+        <p>
+          A CDP ingests data through three channels: (1) Web/App SDKs that track user behavior in real-time; (2) Server-side APIs that accept data from your backend systems; (3) Integrations with connected platforms (email, CRM, analytics). The CDP deduplicates customer records across these sources using emails, user IDs, or other identifiers, creating a unified profile.
+        </p>
+        <p>
+          Once data is unified, marketers use the CDP to build segments—e.g., "customers who visited the pricing page but didn't convert" or "users with high product engagement and low support tickets." These segments are then activated (synced) to downstream tools: email platforms to trigger campaigns, ad platforms to target ads, personalization engines to show tailored website experiences, or the CRM to alert sales teams about high-value prospects.
+        </p>
+
+        <h3>CDP Use Cases</h3>
+        <ul>
+          <li><strong>Personalized Email Campaigns:</strong> Segment customers by behavior and send targeted campaigns (e.g., re-engagement to inactive users, upsell to high-value customers).</li>
+          <li><strong>Targeted Advertising:</strong> Build first-party audience segments and sync to Facebook, Google Ads, LinkedIn to reach high-value customer types.</li>
+          <li><strong>Website Personalization:</strong> Show different messaging or offers to visitors based on their behavior or segment membership.</li>
+          <li><strong>Predictive Analytics:</strong> Use CDP data to build ML models that predict churn, lifetime value, or next purchase probability.</li>
+          <li><strong>Customer Journey Analysis:</strong> Understand how customers move across touchpoints (website → email → trial → purchase → support) and identify optimization opportunities.</li>
+        </ul>
+
+        <h2>What Is a CRM (Customer Relationship Management)?</h2>
+        <p>
+          A CRM is a system designed for sales, service, and sometimes marketing teams to manage customer relationships, track sales opportunities, and coordinate interactions. Unlike a CDP (which focuses on data unification for personalization), a CRM is a system of record where deals live, pipelines are managed, and customer account information is maintained.
+        </p>
+        <p>
+          CRMs store structured data about customers (company, decision-making contact, job title), sales opportunities (deal value, stage, expected close date), and interactions (calls, emails, meetings). Sales managers use the CRM to forecast revenue, identify bottlenecks in the pipeline, and coach reps. Customer service teams use the CRM to track issues and ensure customers get followup. Marketing often uses the CRM to understand what messaging or campaigns resonated with opportunities that became deals.
+        </p>
+
+        <h3>How CRMs Work</h3>
+        <p>
+          A CRM organizes customer data hierarchically: Companies (accounts) contain multiple Contacts (individuals), which are linked to Deals (revenue opportunities) and Tasks (next steps). Sales reps log all interactions in the CRM—calls, emails, meetings—so the team maintains a complete activity history. Workflows automate routine tasks: when a lead is created, the CRM assigns it to the right sales rep; when a proposal is sent, it triggers a followup task.
+        </p>
+        <p>
+          Managers use reports and dashboards to track pipeline health, deal stage distribution, win rates, and rep productivity. Forecasting aggregates deals by stage and applies historical win rates to predict monthly/quarterly revenue. This enables finance teams to build accurate revenue forecasts and helps executives allocate resources based on pipeline visibility.
+        </p>
+
+        <h3>CRM Use Cases</h3>
+        <ul>
+          <li><strong>Sales Pipeline Management:</strong> Track all deals, from first contact through close, and forecast revenue by stage.</li>
+          <li><strong>Customer Account Management:</strong> Maintain complete customer account information, buying committee, and interaction history.</li>
+          <li><strong>Customer Service:</strong> Track support tickets, resolution times, and customer satisfaction; ensure service team context is shared with sales.</li>
+          <li><strong>Revenue Operations:</strong> Enable finance teams to forecast accurately and executives to allocate resources based on pipeline and customer data.</li>
+          <li><strong>Sales Coaching:</strong> Managers review activity logs, win/loss data, and deal progression to coach reps and improve team performance.</li>
+        </ul>
+
+        <h2>What Is a DMP (Data Management Platform)?</h2>
+        <p>
+          A Data Management Platform (DMP) collects behavioral data from websites and apps (mostly anonymous, via cookies) and organizes it into audience segments for ad targeting. DMPs were critical in the 2010s when third-party cookies were the primary way to track users across the web. Media buyers used DMPs to build audience segments and target them with display ads, programmatic ads, and social media ads.
+        </p>
+        <p>
+          However, DMPs are declining in relevance as browsers deprecate third-party cookies (Chrome phasing out cookies by 2025) and privacy regulations (GDPR, CCPA) restrict cookie-based tracking. Many organizations are replacing DMPs with first-party data strategies, CDPs, and contextual targeting methods.
+        </p>
+
+        <h3>How DMPs Work</h3>
+        <p>
+          A DMP collects data via small code snippets (pixels) placed on websites and apps. When a user visits, the DMP records their behavior (page viewed, button clicked, video watched). Over time, this builds a profile of user interests and behaviors. The DMP then segments users into audience buckets (e.g., "interested in luxury goods," "high purchase intent," "mobile-only users") and allows media buyers to target these segments with ads.
+        </p>
+        <p>
+          Since DMPs typically operate without user authentication, they cannot connect anonymous web visitors to known customer records (CRM) or personal data (email, phone). This is a core limitation that CDPs address.
+        </p>
+
+        <h3>DMP Use Cases (Still Relevant)</h3>
+        <ul>
+          <li><strong>Display Advertising:</strong> Target users who visited your website or app with display ads across the web.</li>
+          <li><strong>Programmatic Advertising:</strong> Build audience segments and bid on ad inventory programmatically to reach specific user types.</li>
+          <li><strong>Lookalike Audiences:</strong> Create lookalike audiences from your website visitors and target similar users on ads platforms.</li>
+          <li><strong>Contextual Targeting:</strong> Segment users by content consumed and show relevant ads based on context.</li>
+        </ul>
+
+        <h2>Key Differences: CDP vs CRM vs DMP</h2>
+
+        <h3>Data Sources</h3>
+        <p>
+          <strong>CDPs</strong> ingest data from websites, apps, email, CRM, offline transactions, and many other sources. <strong>CRMs</strong> focus on structured data about customers, contacts, deals, and interactions. <strong>DMPs</strong> collect anonymous behavioral data via cookies and pixels on websites/apps.
+        </p>
+
+        <h3>Customer Identification</h3>
+        <p>
+          <strong>CDPs</strong> unify customer records using email, phone, user ID, or other identifiers, connecting anonymous behavior to known customers. <strong>CRMs</strong> start with known customer records (email, company, job title). <strong>DMPs</strong> typically operate with anonymous cookies and cannot connect to known customer identities (a core limitation).
+        </p>
+
+        <h3>Primary Users</h3>
+        <p>
+          <strong>CDPs</strong> are used by marketers and analysts to build segments and personalize experiences. <strong>CRMs</strong> are used by sales, service, and marketing teams to manage customers and opportunities. <strong>DMPs</strong> are used by media buyers and ad teams to build and target ad audiences.
+        </p>
+
+        <h3>Activation & Output</h3>
+        <p>
+          <strong>CDPs</strong> activate data by syncing segments to email, ads, personalization, and other tools. <strong>CRMs</strong> output reports, forecasts, and customer insights for internal team decisions. <strong>DMPs</strong> output audience segments for ad targeting.
+        </p>
+
+        <h2>CDP vs CRM: When to Use Each</h2>
+
+        <h3>Use a CRM When:</h3>
+        <ul>
+          <li>You have a sales team managing pipelines and revenue opportunities.</li>
+          <li>You need to forecast revenue and track deal progression.</li>
+          <li>You manage customer accounts with multiple contacts and decision-makers.</li>
+          <li>You need customer service teams to track issues and resolution.</li>
+          <li>Your sales cycle is complex with multiple touchpoints and stakeholders.</li>
+        </ul>
+
+        <h3>Use a CDP When:</h3>
+        <ul>
+          <li>You have many customer touchpoints (website, app, email, in-store) and need unified profiles.</li>
+          <li>You want to personalize customer experiences based on behavior and preferences.</li>
+          <li>You need to build segments and sync them to email, ads, and other activation channels.</li>
+          <li>You have customer data fragmented across many tools and need a single source of truth.</li>
+          <li>Your customers are primarily anonymous or not yet in your CRM (e.g., website visitors).</li>
+        </ul>
+
+        <h3>Use Both When:</h3>
+        <ul>
+          <li>You have both B2B sales operations (CRM) and B2C marketing personalization (CDP) needs.</li>
+          <li>You want to sync CDP segments (e.g., high-value prospects) to your CRM so sales teams can prioritize.</li>
+          <li>You need to combine behavioral insights from the CDP with account/deal data from the CRM for comprehensive customer understanding.</li>
+        </ul>
+
+        <h2>Integrating CDP + CRM: A Unified Data Strategy</h2>
+
+        <h3>Two-Way Sync Best Practices</h3>
+        <p>
+          Modern CDP platforms (Segment, mParticle) and CRMs (Salesforce, HubSpot) support two-way sync:
+        </p>
+        <ol>
+          <li><strong>CDP → CRM (Segments to Sales):</strong> Segments built in the CDP (e.g., "high-intent prospects," "at-risk customers") sync to the CRM as contact properties. Sales teams see behavioral insights and prioritize outreach accordingly.</li>
+          <li><strong>CRM → CDP (Enrichment):</strong> Customer data from the CRM (deal value, customer lifetime value, support ticket history) syncs to the CDP to enrich profiles. Marketing can then segment based on customer value tier or support sentiment.</li>
+          <li><strong>Unified Journey Tracking:</strong> When a contact moves through the pipeline in the CRM, those events trigger workflows in the CDP (e.g., when deal reaches "Proposal" stage, send sales collateral email).</li>
+        </ol>
+
+        <h3>Implementation Steps</h3>
+        <p>
+          <strong>Step 1: Audit Current Data Sources.</strong> Identify where customer data lives—website (analytics, pixels), CRM, email platform, ad accounts, support system. Document data flow and gaps.
+        </p>
+        <p>
+          <strong>Step 2: Design Customer Identity Strategy.</strong> Choose a primary customer identifier (email, user ID, phone) that will tie records together across systems. Plan for anonymous-to-known conversion (e.g., capturing email from web form).
+        </p>
+        <p>
+          <strong>Step 3: Implement Data Collection.</strong> Install CDP or analytics tools to collect web/app behavior. Integrate with CRM and email platform. Ensure data flows into a central repository or CDP.
+        </p>
+        <p>
+          <strong>Step 4: Build Initial Segments.</strong> Start with high-value segments (e.g., "customers by purchase value," "prospects by engagement level"). Sync to CRM and test with sales team.
+        </p>
+        <p>
+          <strong>Step 5: Automate Workflows.</strong> Build workflows triggered by CDP segments or CRM events. Example: when a prospect enters "high-intent" segment, create a task in CRM for sales rep to call.
+        </p>
+        <p>
+          <strong>Step 6: Monitor & Optimize.</strong> Track adoption, segment quality, and business impact (e.g., does the high-intent segment convert at higher rates?). Iterate on segments and workflows quarterly.
+        </p>
+
+        <h2>Common Implementation Challenges</h2>
+
+        <h3>Data Quality & Matching</h3>
+        <p>
+          If customer identifiers (email, user ID) are inconsistent across systems, records won't match. Example: website uses "john.smith@gmail.com" but CRM has "jsmith@gmail.com"—they won't merge. Invest in identity resolution and data quality upfront.
+        </p>
+
+        <h3>Privacy & Compliance</h3>
+        <p>
+          GDPR and CCPA require explicit consent before collecting behavioral data. Ensure your CDP and tracking implementation captures consent properly. Many organizations fail audits because tracking starts before consent is obtained.
+        </p>
+
+        <h3>Adoption & Change Management</h3>
+        <p>
+          If sales teams don't trust segment quality or see value from CDP data, they won't use it. Start with high-confidence segments, demonstrate ROI quickly, and invest in training and communication.
+        </p>
+
+        <h2>DMP, CDP, or Both? Making the Choice</h2>
+
+        <h3>If You're B2C E-Commerce:</h3>
+        <p>
+          Prioritize CDP. Unifying customer data and personalizing experiences drives direct revenue. As third-party cookies deprecate, rely on first-party CDP data and contextual targeting rather than DMP.
+        </p>
+
+        <h3>If You're B2B SaaS or Enterprise:</h3>
+        <p>
+          Prioritize CRM + CDP. CRM manages sales pipeline; CDP personalizes outbound marketing and website. DMP is less relevant unless you run significant display advertising.
+        </p>
+
+        <h3>If You Run Significant Programmatic Advertising:</h3>
+        <p>
+          CDP + ad platform integrations are replacing traditional DMP. Most CDP platforms can sync audiences directly to programmatic platforms (Google Ads, The Trade Desk). For 2026+, build your audience strategy on first-party CDP data, not DMPs.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>What is the main difference between CDP and CRM?</h3>
+        <p>
+          A CRM is a system of record for sales opportunities and customer account relationships, designed for sales and service teams to manage pipelines and interactions. A CDP (Customer Data Platform) unifies customer data from multiple sources into unified profiles, designed for marketers to personalize experiences and analysts to generate insights. CRMs focus on operational efficiency; CDPs focus on data unification and activation.
+        </p>
+
+        <h3>Do I need both a CDP and a CRM?</h3>
+        <p>
+          It depends on your use case. B2B organizations typically need a CRM as the system of record for sales. If you have many customer touchpoints and need unified personalization (B2C ecommerce, subscription services, banking), a CDP adds value by unifying data and enabling segment-based targeting. Some organizations use a CRM as their primary customer database and skip the CDP.
+        </p>
+
+        <h3>What does DMP stand for and when is it used?</h3>
+        <p>
+          DMP stands for Data Management Platform. DMPs collect anonymous behavioral data from websites and ads to build audience segments for ad targeting. They are most relevant for B2C organizations running display, programmatic, or social advertising. With privacy regulation (GDPR, CCPA) and the deprecation of third-party cookies, DMPs are becoming less critical; first-party data strategies and CDPs are replacing them.
+        </p>
+
+        <h3>Can I integrate a CDP with my CRM?</h3>
+        <p>
+          Yes. Most CDPs offer two-way sync with CRM platforms like Salesforce and HubSpot. Segments built in the CDP can be synced to the CRM so sales teams can see behavioral insights. CRM data can feed back into the CDP to enrich profiles with purchase history and customer value. This creates a unified view across marketing and sales operations.
+        </p>
+
+        <h3>Is a CDP the same as a customer data warehouse?</h3>
+        <p>
+          No. A data warehouse (Snowflake, BigQuery) stores raw data and requires SQL queries to extract insights. A CDP ingests data, unifies it at the customer level, and activates it—syncing audiences to marketing tools, email platforms, and ads without requiring technical expertise. CDPs are easier to use but less flexible; data warehouses are more flexible but require data engineering.
+        </p>
+
+        <h3>What data does a CDP collect?</h3>
+        <p>
+          CDPs collect data from multiple sources: (1) Web/App behavior (pages visited, buttons clicked, time on page) via SDKs; (2) Email interactions (opens, clicks, unsubscribes) from email platforms; (3) CRM data (customer value, deal stage, support history); (4) Offline transactions and customer service interactions; (5) Ad platform data (ad impressions, clicks, conversions). All data is unified at the customer level.
+        </p>
+
+        <div class="article__cta">
+          <p>
+            <strong>Building your data strategy?</strong> See our <a href="/best-tools/analytics-attribution/">guide to marketing analytics and attribution tools</a> to compare CDP, CRM, and analytics platforms side-by-side. Or explore <a href="/blog/first-party-and-zero-party-data/">first-party and zero-party data strategies</a> for the cookieless future.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    padding: 2rem 0;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .article__header {
+    margin-bottom: 2rem;
+  }
+
+  .article__header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .article__summary {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.95rem;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 1rem;
+    text-align: left;
+    border: 1px solid #ddd;
+  }
+
+  .comparison-table th {
+    background: #f5f5f5;
+    font-weight: 600;
+  }
+
+  .comparison-table tr:nth-child(even) {
+    background: #fafafa;
+  }
+
+  .article__content {
+    color: #333;
+    line-height: 1.8;
+  }
+
+  .article__content h2 {
+    font-size: 1.8rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+  }
+
+  .article__content h3 {
+    font-size: 1.3rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #2a2a2a;
+  }
+
+  .article__content p {
+    margin-bottom: 1rem;
+  }
+
+  .article__content ol,
+  .article__content ul {
+    margin: 1rem 0 1rem 2rem;
+  }
+
+  .article__content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .article__content a {
+    color: #4f46e5;
+    text-decoration: none;
+  }
+
+  .article__content a:hover {
+    text-decoration: underline;
+  }
+
+  .article__cta {
+    background: #f5f5f5;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-top: 3rem;
+  }
+</style>

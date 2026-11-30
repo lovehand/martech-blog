@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 
 const title = "AI Personalization and Segmentation: A Practical Guide";
 const description = "Plan AI personalization and segmentation with useful customer goals, appropriate data, human review, controlled testing, and careful ongoing monitoring.";
@@ -11,7 +12,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-11-30",
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-01",
   author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
 };
@@ -23,6 +24,7 @@ const structuredData = {
     <h1>AI personalization and segmentation: a practical guide</h1>
     <p class="lead">A recommendation can help a customer find what they need, or it can keep showing them products they've already bought. AI models can select experiences and group customers, but the result depends on the data, the rules, and how the team checks its work.</p>
     <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+    <AffiliateDisclosure />
   </div></section>
   <div class="container article-layout">
     <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -84,7 +86,7 @@ const structuredData = {
       <p>The <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> provides a broader structure for managing AI risks. It does not certify that a particular marketing model or use is safe.</p>
 
       <h2 id="example">What might a limited personalization test look like?</h2>
-      <p>Imagine a software company helping customers find the right setup guide. The current help page lists every product in alphabetical order, and support staff report that new users sometimes choose the wrong instructions. The following example is hypothetical.</p>
+      <p>In this hypothetical example, customers keep choosing the wrong setup instructions from an alphabetical list of products. The software team wants to help them find the right guide without making assumptions about their needs.</p>
       <p><strong>Define the task.</strong> The team wants a new user to reach the guide for the product they selected. It measures completion of a defined setup step and reviews support feedback, rather than optimizing only for clicks on the first link.</p>
       <p><strong>Choose the baseline.</strong> A simple rule displays the guide associated with the product selected during account setup. Users can change that selection or browse all guides. The team checks whether the selection is reliable and whether shared accounts need a different approach.</p>
       <p><strong>Evaluate the proposed model.</strong> A vendor suggests ranking guides using additional usage signals. The team asks what data is needed, how recommendations are generated, and whether the model could hide an essential instruction. It tests the model against the simpler rule rather than against no guidance.</p>

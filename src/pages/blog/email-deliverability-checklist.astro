@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 
 const title = "Email Deliverability Checklist: SPF, DKIM & DMARC";
 const description = "Use this email deliverability checklist to review SPF, DKIM, DMARC, consent, list quality, unsubscribe handling, and ongoing sender monitoring.";
@@ -16,8 +17,9 @@ const description = "Use this email deliverability checklist to review SPF, DKIM
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Email deliverability</span></nav>
       <span class="eyebrow">Email operations</span>
       <h1>Email deliverability checklist: authenticate, send, and monitor</h1>
-      <p class="lead">Good deliverability depends on more than the email platform. Authenticate the domain you send from, contact people who expect your messages, make unsubscribing easy, and watch the results.</p>
+      <p class="lead">You send a useful email, but some subscribers never see it. Deliverability depends on more than the platform you use. Check your sending-domain authentication, contact people who expect your messages, make unsubscribing easy, and monitor what happens after each send.</p>
       <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Reviewed <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
+      <AffiliateDisclosure />
     </div>
   </section>
 
@@ -63,7 +65,9 @@ const description = "Use this email deliverability checklist to review SPF, DKIM
       <p>For this site's Brevo newsletter, configure the sending domain and authentication in Brevo before sending. The signup form collecting an address does not itself authenticate the domain used for outgoing mail. See our <a href="/best-tools/email-marketing/">email marketing software guide</a> for platform selection, and follow the current instructions from your chosen provider.</p>
 
       <h3>Know which sender rules apply to your volume</h3>
-      <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on November 27, 2026, Google requires all senders to Gmail to authenticate with SPF or DKIM. For senders sending more than 5,000 messages per day to personal Gmail accounts, Google requires SPF, DKIM, and DMARC; direct mail must also meet DMARC alignment, and marketing or subscribed messages need one-click unsubscribe plus a visible unsubscribe link. Yahoo sets requirements for all senders and additional requirements for its bulk-sender category; do not assume Google's volume threshold applies to Yahoo.</p>
+      <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on November 27, 2026, Google requires all senders to Gmail to authenticate with SPF or DKIM.</p>
+      <p>For senders sending more than 5,000 messages per day to personal Gmail accounts, Google requires SPF, DKIM, and DMARC; direct mail must also meet DMARC alignment, and marketing or subscribed messages need one-click unsubscribe plus a visible unsubscribe link.</p>
+      <p>Yahoo sets requirements for all senders and additional requirements for its bulk-sender category; do not assume Google's volume threshold applies to Yahoo.</p>
       <p>Google says DMARC can use a policy of <code>p=none</code> for the bulk-sender requirement, but that does not mean you should publish a record without understanding it. Start with a verified inventory of your sending services and a plan to review reports with whoever manages your domain.</p>
 
       <h2 id="audience">Protect list quality and subscriber expectations</h2>

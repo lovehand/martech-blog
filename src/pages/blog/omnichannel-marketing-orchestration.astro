@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 
 const title = "Omnichannel Marketing Orchestration: A Practical Guide";
 const description = "Plan omnichannel marketing orchestration around customer journeys, channel preferences, reliable handoffs, manageable frequency, and measurement.";
@@ -11,7 +12,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-11-30",
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-01",
   author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
 };
@@ -21,8 +22,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/marketing-automation/">Marketing automation</a> / <span aria-current="page">Omnichannel orchestration</span></nav>
     <span class="eyebrow">Marketing operations</span>
     <h1>Omnichannel marketing orchestration: a practical guide</h1>
-    <p class="lead">Omnichannel marketing orchestration coordinates messages and actions across channels around a customer's context and choices. It requires more than sending the same campaign everywhere: teams need reliable information, clear rules, accountable owners, and a way to stop when circumstances change.</p>
+    <p class="lead">A customer resolves a support issue, then receives an email asking them to report it again. Omnichannel orchestration coordinates actions across channels around a person's context and choices. It takes reliable information, clear rules, and a way to handle exceptions, not just the same campaign everywhere.</p>
     <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+    <AffiliateDisclosure />
   </div></section>
   <div class="container article-layout">
     <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -81,7 +83,7 @@ const structuredData = {
       <p>Don't let an automation act beyond its authority. A workflow may create a support task, but it should not promise a refund or change a contract unless those actions are explicitly authorized and controlled. Define which decisions need human approval and how the approval is recorded.</p>
 
       <h2 id="example">What might a coordinated onboarding journey look like?</h2>
-      <p>Imagine a software company helping a new customer connect a reporting source. The customer needs to complete the connection and understand where to ask for help. This is a hypothetical example, not a claim about a tested customer journey.</p>
+      <p>Take a hypothetical onboarding journey: a new customer needs to connect a reporting source and know where to ask for help. The example illustrates a workflow; it isn't a tested customer journey.</p>
       <p><strong>Start:</strong> When an account is activated, the product system records the event. The orchestration process checks that the account is in the pilot group and that the contact information is valid. Records with missing or conflicting data go to an exception queue rather than receiving a guessed message.</p>
       <p><strong>First action:</strong> The product shows a short setup checklist when the user enters the relevant area. An email provides a link to the same instructions if that communication is appropriate for the relationship and the organization's rules. Both point to a support route.</p>
       <p><strong>Wait and check:</strong> After a defined interval, the workflow checks whether the connection is complete. If it is, the reminder is cancelled. If the completion signal is unavailable or stale, the team pauses the reminder until it can verify the state rather than treating missing data as failure.</p>

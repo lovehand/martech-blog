@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 
 const title = "UTM Campaign Tracking: Naming Conventions";
 const description = "Build consistent UTM campaign URLs, choose source and medium values, avoid fragmented reports, and review campaign traffic in Google Analytics.";
@@ -16,8 +17,9 @@ const description = "Build consistent UTM campaign URLs, choose source and mediu
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">UTM campaign tracking</span></nav>
       <span class="eyebrow">Campaign measurement</span>
       <h1>UTM campaign tracking: a practical naming guide</h1>
-      <p class="lead">UTM tags help analytics tools identify which tagged links brought visits. A simple naming standard makes that data easier to compare and reduces the chance that one campaign gets split across inconsistent labels.</p>
+      <p class="lead">The same campaign appears under three names in your analytics report. UTM tags help identify visits from tagged links, but inconsistent labels make results harder to compare. Set a naming standard, test the destination, and give someone responsibility for keeping the links consistent.</p>
       <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Reviewed <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
+      <AffiliateDisclosure />
     </div>
   </section>
 
@@ -101,7 +103,9 @@ const description = "Build consistent UTM campaign URLs, choose source and mediu
       <h3>Use UTMs for external campaign links, not internal navigation</h3>
       <p>Use manual tags on campaign destinations you share outside your site, such as email links, partner placements, or ads when manual tagging is appropriate. Avoid adding campaign UTMs to links between pages on your own site. Those links are navigation, not a new marketing source, and can make acquisition reporting harder to interpret.</p>
       <h3>Check auto-tagging before manually tagging ads</h3>
-      <p>If you have linked Google Ads and Analytics, Google recommends using auto-tagging for the integration. If you use both auto-tagging and UTMs, Analytics generally uses auto-tagged values for source, medium, and other traffic-classification dimensions. Google documents a fallback case where, if the ad click identifier cannot be used and any UTM is present, Analytics derives all cross-channel traffic-source values from UTMs. In that case, missing UTM fields can appear as “(not set).” Do not add a partial UTM tag to an auto-tagged campaign without checking how your property reports it.</p>
+      <p>If you have linked Google Ads and Analytics, Google recommends using auto-tagging for the integration. If you use both auto-tagging and UTMs, Analytics generally uses auto-tagged values for source, medium, and other traffic-classification dimensions.</p>
+      <p>Google documents a fallback case where, if the ad click identifier cannot be used and any UTM is present, Analytics derives all cross-channel traffic-source values from UTMs.</p>
+      <p>In that case, missing UTM fields can appear as “(not set).” Do not add a partial UTM tag to an auto-tagged campaign without checking how your property reports it.</p>
       <p>After a launch, review the Traffic acquisition report and look at the campaign, source, and medium dimensions. Confirm that the intended values appear, that they are grouped under the expected channel, and that test traffic is not being mistaken for campaign performance. For broader measurement context, read our <a href="/best-tools/analytics-attribution/">marketing analytics and attribution guide</a>.</p>
       <h3>Common tagging problems</h3>
       <div class="table-wrap"><table>

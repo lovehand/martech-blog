@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 
 const title = "Marketing Attribution Software: 6 Tools Compared";
 const description = "Compare six attribution tools for B2B pipeline, ecommerce, lead generation, and product analytics. Review data models, use cases, pricing, and limits.";
@@ -92,7 +93,7 @@ const structuredData = {
           "name": "What is the best marketing attribution software?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For most B2B companies, Dreamdata is the best marketing attribution software because it ties ads, content, website visits and CRM deals together at the account level and has a free plan to start. Ecommerce brands should look at Triple Whale first. If you have no budget yet, start with Google Analytics 4, which is free and includes data driven attribution."
+            "text": "Dreamdata may suit B2B teams connecting account activity and CRM revenue. Triple Whale focuses on ecommerce, while Google Analytics 4 offers free web and app analytics. Check each tool's coverage, limitations, and cost against the decision you need to make."
           }
         },
         {
@@ -164,6 +165,7 @@ const structuredData = {
     <h1>Best Marketing Attribution Software</h1>
     <p class="lead">Your reports may show a click, a demo request, and a sale. Connecting them is harder than it looks. Compare six analytics and attribution tools by the data they can use, the questions they help answer, and what they cost.</p>
     <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Last updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span><span>Pricing last verified: <strong>November 2026</strong></span></div>
+    <AffiliateDisclosure />
   </div>
 </section>
 
@@ -197,14 +199,14 @@ const structuredData = {
     <h2 id="top-picks">Marketing attribution tools compared</h2>
     <p>The table shows published entry prices and free plans. Some vendors require a sales quote or do not publish prices; we label those instead of estimating. Scores use the weighted framework below.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Starting price</th><th scope="col">Free plan</th><th scope="col">Our score</th></tr></thead>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Starting price</th><th scope="col">Free plan</th><th scope="col">Our score</th><th scope="col">Where it falls short</th><th scope="col">Next step</th></tr></thead>
       <tbody>
-        <tr><td><a href="#dreamdata"><strong>Dreamdata</strong></a></td><td>B2B revenue attribution</td><td>Paid plans are quote based</td><td>Yes, with 5 seats and 2 months of history</td><td>8.5 / 10</td></tr>
-        <tr><td><a href="#google-analytics-4"><strong>Google Analytics 4</strong></a></td><td>Free web and app analytics for everyone</td><td>Free. Analytics 360 is quote based</td><td>Yes</td><td>8.2 / 10</td></tr>
-        <tr><td><a href="#triple-whale"><strong>Triple Whale</strong></a></td><td>Ecommerce and DTC brands</td><td>Not shown on the official page</td><td>Yes</td><td>8.1 / 10</td></tr>
-        <tr><td><a href="#hubspot"><strong>HubSpot Marketing Hub</strong></a></td><td>Teams already running on HubSpot</td><td>$800 per month (Professional, 3 seats)</td><td>Free tools, but no attribution reports</td><td>8.0 / 10</td></tr>
-        <tr><td><a href="#ruler-analytics"><strong>Ruler Analytics</strong></a></td><td>Lead gen businesses with calls and forms</td><td>From $400 per month, indicative</td><td>No</td><td>7.9 / 10</td></tr>
-        <tr><td><a href="#mixpanel"><strong>Mixpanel</strong></a></td><td>Product led SaaS and apps</td><td>Growth starts at $0 and scales with events</td><td>Yes, up to 1M events a month</td><td>8.3 / 10</td></tr>
+        <tr><td><a href="#dreamdata"><strong>Dreamdata</strong></a></td><td>B2B revenue attribution</td><td>Paid plans are quote based</td><td>Yes, with 5 seats and 2 months of history</td><td>8.5 / 10</td><td>Paid pricing requires a quote.</td><td><a href="#dreamdata">Review Dreamdata</a></td></tr>
+        <tr><td><a href="#google-analytics-4"><strong>Google Analytics 4</strong></a></td><td>Free web and app analytics for everyone</td><td>Free. Analytics 360 is quote based</td><td>Yes</td><td>8.2 / 10</td><td>CRM revenue requires additional work.</td><td><a href="#google-analytics-4">Review Google Analytics 4</a></td></tr>
+        <tr><td><a href="#triple-whale"><strong>Triple Whale</strong></a></td><td>Ecommerce and DTC brands</td><td>Not shown on the official page</td><td>Yes</td><td>8.1 / 10</td><td>Paid pricing is not published.</td><td><a href="#triple-whale">Review Triple Whale</a></td></tr>
+        <tr><td><a href="#hubspot"><strong>HubSpot Marketing Hub</strong></a></td><td>Teams already running on HubSpot</td><td>$800 per month (Professional, 3 seats)</td><td>Free tools, but no attribution reports</td><td>8.0 / 10</td><td>Revenue attribution requires Enterprise.</td><td><a href="#hubspot">Review HubSpot Marketing Hub</a></td></tr>
+        <tr><td><a href="#ruler-analytics"><strong>Ruler Analytics</strong></a></td><td>Lead gen businesses with calls and forms</td><td>From $400 per month, indicative</td><td>No</td><td>7.9 / 10</td><td>Data-driven attribution requires a higher plan.</td><td><a href="#ruler-analytics">Review Ruler Analytics</a></td></tr>
+        <tr><td><a href="#mixpanel"><strong>Mixpanel</strong></a></td><td>Product led SaaS and apps</td><td>Growth starts at $0 and scales with events</td><td>Yes, up to 1M events a month</td><td>8.3 / 10</td><td>Account analysis needs an add-on.</td><td><a href="#mixpanel">Review Mixpanel</a></td></tr>
       </tbody></table></div>
     <p>Mixpanel scores higher than GA4 and Triple Whale on our framework, but it focuses on product analytics. We rank tools by how well they answer a buyer's question: which marketing activity contributes to revenue?</p>
 
@@ -274,7 +276,7 @@ const structuredData = {
     </ul>
     <h3>Best for</h3>
     <p>B2B SaaS and services companies with long sales cycles, several channels and a CRM full of deals. If you are still choosing that CRM, start with our <a href="/best-tools/crm-software/">best CRM software</a> guide.</p>
-    <p><a class="btn btn--primary" href="https://dreamdata.io/pricing" rel="sponsored noopener" target="_blank">See Dreamdata pricing</a></p>
+    <p><a class="btn btn--primary" href="https://dreamdata.io/pricing" rel="sponsored nofollow noopener" target="_blank">See Dreamdata pricing</a></p>
 
     <h2 id="google-analytics-4">2. Google Analytics 4: best free analytics and attribution</h2>
     <p><strong>Our score: 8.2 / 10.</strong> GA4 offers a free starting point for web and app analytics, with Google Ads integration and data-driven attribution. Offline or CRM sales need additional data and setup, so check whether it can answer your question before relying on the report.</p>
@@ -313,8 +315,8 @@ const structuredData = {
       <li>No direct support on the free version. You rely on help docs and the community.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Every website owner, as a baseline. It is the best free option for small businesses, publishers and anyone heavily invested in Google Ads. If organic search is a big channel for you, pair it with Search Console and an SEO tool like <a href="/reviews/semrush/">Semrush</a>.</p>
-    <p><a class="btn btn--primary" href="https://marketingplatform.google.com/about/analytics/" rel="sponsored noopener" target="_blank">Get Google Analytics</a></p>
+    <p>Teams that need web and app analytics and can configure the events they want to measure may find GA4 a useful starting point. For organic search, pair it with Search Console and consider an SEO tool such as <a href="/reviews/semrush/">Semrush</a> if you need additional research.</p>
+    <p><a class="btn btn--primary" href="https://marketingplatform.google.com/about/analytics/" rel="sponsored nofollow noopener" target="_blank">Get Google Analytics</a></p>
 
     <h2 id="triple-whale">3. Triple Whale: best attribution for ecommerce</h2>
     <p><strong>Our score: 8.1 / 10.</strong> If you run an online store and spend real money on Meta, Google and TikTok ads, Triple Whale is built for you. It puts your orders, ad spend and attribution in one place, and it leans hard into AI with its Moby assistant.</p>
@@ -355,7 +357,7 @@ const structuredData = {
     </ul>
     <h3>Best for</h3>
     <p>DTC and ecommerce brands that spend meaningfully on paid social and search and want one place to see profit, ROAS and attribution. If email is a big revenue channel for your store, see our <a href="/best-tools/email-marketing/">best email marketing software</a> guide too.</p>
-    <p><a class="btn btn--primary" href="https://www.triplewhale.com/pricing" rel="sponsored noopener" target="_blank">See Triple Whale pricing</a></p>
+    <p><a class="btn btn--primary" href="https://www.triplewhale.com/pricing" rel="sponsored nofollow noopener" target="_blank">See Triple Whale pricing</a></p>
 
     <h2 id="hubspot">4. HubSpot Marketing Hub: best for teams already on HubSpot</h2>
     <p><strong>Our score: 8.0 / 10</strong> for attribution specifically. HubSpot's published overall platform score in our <a href="/reviews/hubspot/">HubSpot review</a> is 8.6 / 10. That score covers the whole platform. The lower number here reflects one thing: attribution is locked behind expensive plans.</p>
@@ -395,7 +397,7 @@ const structuredData = {
     </ul>
     <h3>Best for</h3>
     <p>Inbound led B2B companies already running Marketing Hub Professional or Enterprise. If you are comparing platforms, read our <a href="/reviews/hubspot/">HubSpot review</a> and <a href="/reviews/salesforce/">Salesforce review</a>, and see our <a href="/best-tools/marketing-automation/">best marketing automation software</a> guide.</p>
-    <p><a class="btn btn--primary" href="https://www.hubspot.com/pricing/marketing" rel="sponsored noopener" target="_blank">See HubSpot Marketing Hub pricing</a></p>
+    <p><a class="btn btn--primary" href="https://www.hubspot.com/pricing/marketing" rel="sponsored nofollow noopener" target="_blank">See HubSpot Marketing Hub pricing</a></p>
 
     <h2 id="ruler-analytics">5. Ruler Analytics: best for lead gen with calls and forms</h2>
     <p><strong>Our score: 7.9 / 10.</strong> Some businesses don't sell online at all. A law firm, a home improvement company or a B2B service firm gets leads through forms, phone calls and live chat, then closes in a CRM. Ruler Analytics was built to connect those dots.</p>
@@ -436,7 +438,7 @@ const structuredData = {
     </ul>
     <h3>Best for</h3>
     <p>Lead generation businesses, agencies and service firms that need to know which campaigns create calls, leads and closed revenue.</p>
-    <p><a class="btn btn--primary" href="https://www.ruleranalytics.com/pricing/" rel="sponsored noopener" target="_blank">See Ruler Analytics pricing</a></p>
+    <p><a class="btn btn--primary" href="https://www.ruleranalytics.com/pricing/" rel="sponsored nofollow noopener" target="_blank">See Ruler Analytics pricing</a></p>
 
     <h2 id="mixpanel">6. Mixpanel: best for product led SaaS and apps</h2>
     <p><strong>Our score: 8.3 / 10.</strong> Mixpanel isn't a classic marketing attribution tool. It is a product analytics platform. But if your "conversion" happens inside your product, such as a free trial user who activates and upgrades, Mixpanel can attribute that to marketing touchpoints far better than a web analytics tool.</p>
@@ -476,7 +478,7 @@ const structuredData = {
     </ul>
     <h3>Best for</h3>
     <p>Product led SaaS companies, mobile apps and growth teams who care about activation and retention as much as acquisition.</p>
-    <p><a class="btn btn--primary" href="https://mixpanel.com/pricing/" rel="sponsored noopener" target="_blank">See Mixpanel pricing</a></p>
+    <p><a class="btn btn--primary" href="https://mixpanel.com/pricing/" rel="sponsored nofollow noopener" target="_blank">See Mixpanel pricing</a></p>
 
     <h2 id="also-consider">Also worth a look</h2>
     <h3>Northbeam</h3>
@@ -548,7 +550,7 @@ const structuredData = {
 
     <h2 id="faq">Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>What is the best marketing attribution software?</summary><p>For most B2B companies, Dreamdata is the best marketing attribution software because it ties ads, content, website visits and CRM deals together at the account level and has a free plan to start. Ecommerce brands should look at Triple Whale first. If you have no budget yet, start with Google Analytics 4, which is free and includes data driven attribution.</p></details>
+      <details><summary>What is the best marketing attribution software?</summary><p>Dreamdata may suit B2B teams connecting account activity and CRM revenue. Triple Whale focuses on ecommerce, while Google Analytics 4 offers free web and app analytics. Check each tool's coverage, limitations, and cost against the decision you need to make.</p></details>
       <details><summary>Is Google Analytics 4 good enough for attribution?</summary><p>For many small businesses, yes. GA4 is free and offers data driven attribution plus two last click models. Its limits show up when your sales happen offline or in a CRM, when deals take months to close, or when you need first touch, linear or time decay models, which Google removed in November 2023.</p></details>
       <details><summary>What is the difference between marketing analytics and marketing attribution?</summary><p>Marketing analytics reports observed activity, such as visits and conversions. Attribution assigns credit for a recorded conversion to eligible touchpoints according to a model; it does not by itself prove which channel caused a sale.</p></details>
       <details><summary>Which attribution model should I use?</summary><p>Choose a model that helps answer your question, and compare it with another to see how the credit changes. First-touch, last-touch, linear, and data-driven models each have limits. None proves that a channel caused a sale; consider an appropriate incrementality test when you need causal evidence.</p></details>

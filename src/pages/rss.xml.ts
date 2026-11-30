@@ -4,6 +4,12 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "Lead routing and enrichment: a practical guide for B2B teams",
+    description:
+      "Build a reliable lead routing and enrichment process: match accounts, assign owners, handle missing data, monitor failures, and improve response times.",
+    path: "/blog/lead-routing-and-enrichment/",
+  },
+  {
     title: "RevOps tech stack: a practical guide for growing teams",
     description:
       "Build a RevOps tech stack around shared revenue workflows. Map CRM, routing, reporting, integrations, ownership, and practical rollout and governance checks.",

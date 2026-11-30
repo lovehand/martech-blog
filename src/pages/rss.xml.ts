@@ -4,6 +4,12 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "What is MarTech? A practical guide to marketing technology",
+    description:
+      "Learn what MarTech means, how a marketing technology stack works, which tools teams use, and how to choose and manage them without unnecessary complexity.",
+    path: "/blog/what-is-martech/",
+  },
+  {
     title: "Lead routing and enrichment: a practical guide for B2B teams",
     description:
       "Build a reliable lead routing and enrichment process: match accounts, assign owners, handle missing data, monitor failures, and improve response times.",

@@ -1,100 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "B2B Lead Scoring Models: Setup, Implementation & Best Practices 2026";
-const description = "Master B2B lead scoring with predictive and behavioral models. Learn scoring frameworks, implementation steps, and integration with sales teams.";
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "B2B Lead Scoring Models: Setup, Implementation & Best Practices 2026",
-      "description": "Comprehensive guide to B2B lead scoring models, predictive scoring, behavioral scoring, and implementation strategies.",
-      "url": "https://martech.blog/blog/b2b-lead-scoring-models/",
-      "mainEntityOfPage": "https://martech.blog/blog/b2b-lead-scoring-models/",
-      "datePublished": "2026-11-30",
-      "dateModified": "2026-11-30",
-      "author": {
-        "@type": "Organization",
-        "name": "MarTech.Blog",
-        "url": "https://martech.blog/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Martech.blog",
-        "url": "https://martech.blog/"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://martech.blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": "https://martech.blog/blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "B2B Lead Scoring Models",
-          "item": "https://martech.blog/blog/b2b-lead-scoring-models/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is B2B lead scoring?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Lead scoring is a methodology for ranking prospects based on their likelihood to convert. In B2B, scores are calculated using demographic factors (company size, industry, role) and behavioral signals (email opens, website visits, demo requests). Sales teams prioritize high-scoring leads, improving conversion rates and shortening sales cycles."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What's the difference between predictive and behavioral lead scoring?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Behavioral scoring assigns points for actions (email open +3 points, demo request +10 points) based on rules you define. Predictive scoring uses machine learning on historical data to calculate a probability that a lead will convert, without requiring manual rule definitions. Predictive is more accurate but requires historical data and more setup."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What score should trigger a sales handoff?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The threshold depends on your sales team's capacity and deal cycle. If your ACV is $100K+, hand off at a lower score (e.g., 30+) because even lower-probability deals have high potential value. If your ACV is $5K–$10K, raise the threshold (e.g., 70+) to focus on high-probability leads. Test different thresholds and monitor conversion rates."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Should I include company-level data in lead scoring?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Firmographic data (company size, industry, revenue, location, technology stack) is often more predictive than individual contact behavior. Example: a lead at a 1,000+ employee software company scores higher than the same behavioral profile at a 10-person agency. Use both individual and company signals for best accuracy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How often should I recalibrate my lead scoring model?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Review your model quarterly and recalibrate if conversion rates drop or lead quality changes. After major product changes, pricing updates, or sales process changes, recalibrate within 4–6 weeks. Set a process for sales teams to flag scoring issues (e.g., 'we marked this lead as bad-fit but the model scored it 90') so you can continuously improve."
-          }
-        }
-      ]
-    }
-  ]
-};
+const title = "B2B Lead Scoring Models: Frameworks & Best Practices";
+const description = "Master B2B lead scoring: learn rule-based vs predictive scoring, signal types, model development, and implementation best practices for sales efficiency.";
 ---
 
 <BaseLayout
@@ -102,319 +10,339 @@ const structuredData = {
   description={description}
   canonical="https://martech.blog/blog/b2b-lead-scoring-models/"
   openGraphType="article"
-  themeColor="#4f46e5"
-  structuredData={structuredData}
 >
-  <article class="article">
+  <section class="page-hero">
     <div class="container">
-      <div class="article__header">
-        <h1>B2B Lead Scoring Models: Setup, Implementation & Best Practices</h1>
-        <p class="article__summary">
-          Lead scoring ranks prospects by conversion likelihood using demographic, behavioral, and predictive signals. Learn how to design, implement, and calibrate lead scoring models that actually improve your sales team's efficiency and close rates.
-        </p>
-      </div>
-
-      <div class="article__content">
-        <h2>What Is B2B Lead Scoring & Why It Matters?</h2>
-        <p>
-          Lead scoring is a framework for quantifying a prospect's likelihood to purchase. Instead of treating all leads equally, scoring prioritizes high-probability opportunities, ensuring your sales team focuses on the deals most likely to close. For B2B organizations, accurate lead scoring directly impacts revenue—salespeople close deals 20% faster when leads are qualified accurately, and pipeline conversion rates improve by 10–30%.
-        </p>
-        <p>
-          Without scoring, sales teams manually qualify leads, which is subjective and inconsistent. A lead that looks promising to one rep might seem risky to another. Scoring removes guesswork by assigning numerical values to indicators of purchase intent and company fit, making qualification objective and repeatable.
-        </p>
-
-        <h2>What Signals Should Drive B2B Lead Scoring?</h2>
-
-        <h3>Firmographic Signals (Company Characteristics)</h3>
-        <p>
-          Firmographic data describes the prospect company and is highly predictive:
-        </p>
-        <ul>
-          <li><strong>Company Size:</strong> Larger companies (1,000+ employees) often have higher deal values but longer sales cycles. Some products target only enterprise; others focus on SMBs. Adjust scoring based on your ideal customer profile.</li>
-          <li><strong>Industry:</strong> Some industries are better fit for your product. If your platform targets SaaS companies, a software company prospect scores higher than a retail company.</li>
-          <li><strong>Annual Revenue / Funding Stage:</strong> For some products, funded startups are better targets than bootstrapped companies. For others, profitable mid-market companies are most valuable.</li>
-          <li><strong>Location / Geography:</strong> If you're international, scoring might favor certain regions where you have presence or demand is highest.</li>
-          <li><strong>Technology Stack:</strong> If your product integrates with specific tools (Salesforce, Hubspot, etc.), companies using those tools score higher.</li>
-          <li><strong>Recent News:</strong> Companies that recently raised funding, went public, or hired aggressively may be more ready to buy. Automated news monitoring can surface these signals.</li>
-        </ul>
-
-        <h3>Behavioral Signals (Prospect Actions)</h3>
-        <p>
-          Behavioral signals indicate purchase intent and engagement:
-        </p>
-        <ul>
-          <li><strong>Email Engagement:</strong> Opens (+2 points), clicks (+3), forwards (+5). Signals that the prospect is reading your content and showing interest.</li>
-          <li><strong>Website Visit Frequency:</strong> First visit (+1), 3+ visits (+5), visits to pricing page (+10). Multiple visits show growing interest; pricing page visits indicate consideration.</li>
-          <li><strong>Content Downloads:</strong> Downloaded whitepaper (+5), downloaded case study (+7), downloaded ROI calculator (+10). Different content types signal different stages.</li>
-          <li><strong>Webinar / Event Attendance:</strong> Attended live webinar (+8), attended demo (+15), registered for event (+5). High-commitment actions indicate serious interest.</li>
-          <li><strong>Demo Request:</strong> This is highest-intent and usually scores highest (+25–50 points), as it signals readiness to evaluate.</li>
-          <li><strong>Inbound Inquiry:</strong> Company requested a call or submitted a contact form (+20–30 points). Very high signal.</li>
-          <li><strong>Time Decay:</strong> Older actions lose value. A visit 3 months ago is less important than a visit last week.</li>
-        </ul>
-
-        <h3>Demographic Signals (Individual Characteristics)</h3>
-        <p>
-          Demographic data about the contact person also matters:
-        </p>
-        <ul>
-          <li><strong>Job Title / Role:</strong> C-level executives (CEO, CMO, CFO) are decision-makers and score higher. Individual contributors score lower. Directors and VPs are mid-level influencers.</li>
-          <li><strong>Department:</strong> Decision-makers vary by product. A marketing tool's highest-value contacts are in Marketing; a CRM's are in Sales and Marketing. Adjust scoring by role.</li>
-          <li><strong>Seniority / Level:</strong> Higher seniority usually means more decision-making power and budget authority. Directors and above should score higher.</li>
-          <li><strong>Title Keywords:</strong> Specific keywords indicate relevance. Someone with "Sales Manager" in their title is more relevant for a sales tool than a generic "Manager."</li>
-        </ul>
-
-        <h2>Three Lead Scoring Approaches</h2>
-
-        <h3>1. Rule-Based (Behavioral) Scoring</h3>
-        <p>
-          You manually define rules and assign point values. Example scoring model:
-        </p>
-        <ul>
-          <li>Company size 500+ employees: +10 points</li>
-          <li>Industry = SaaS: +8 points</li>
-          <li>Job title = "Sales Manager" or "VP Sales": +15 points</li>
-          <li>Email open: +2 points</li>
-          <li>Email click: +3 points</li>
-          <li>Website visit: +1 point</li>
-          <li>Pricing page visit: +10 points</li>
-          <li>Demo request: +50 points</li>
-          <li>Score threshold for sales handoff: 50+ points</li>
-        </ul>
-        <p>
-          <strong>Pros:</strong> Simple to understand, easy to explain to sales team, quick to implement. <strong>Cons:</strong> Requires manual tuning, doesn't adapt to changing patterns, requires guessing at point values.
-        </p>
-
-        <h3>2. Predictive Scoring (Machine Learning)</h3>
-        <p>
-          Your marketing automation platform (HubSpot, Marketo) or CRM (Salesforce) analyzes historical won/lost deals to build a model that assigns conversion probability. Example: the ML model learns that prospects with 3+ website visits, an industry match, and a decision-maker title have a 65% conversion rate. That combination automatically scores high.
-        </p>
-        <p>
-          <strong>Pros:</strong> More accurate, learns from your actual data, requires minimal manual tuning. <strong>Cons:</strong> Requires 100+ historical won/lost deals to train, less transparent (harder to explain why a lead scored high), needs regular retraining.
-        </p>
-
-        <h3>3. Hybrid Approach</h3>
-        <p>
-          Combine rule-based and predictive scoring. Example: Assign high points for firmographic "fit" using rules (company size, industry) based on your ICP. Then use ML to score behavioral signals based on conversion patterns. This balances explainability with accuracy.
-        </p>
-
-        <h2>Designing Your Lead Scoring Model: Step-by-Step</h2>
-
-        <h3>Step 1: Define Your Ideal Customer Profile (ICP)</h3>
-        <p>
-          Before scoring, clarify who your best customers are. Review your top 20 customers by revenue and identify common characteristics: company size, industry, geographic region, revenue, funding stage, technology stack. Document your ICP so scoring rules can target these criteria.
-        </p>
-
-        <h3>Step 2: Map Your Sales Cycle & Buying Committee</h3>
-        <p>
-          Understand your typical sales process: Who's the first contact (usually not the decision-maker)? How many people are involved in the buying decision? How long is the cycle? This helps you understand which signals matter most. If your cycle involves 5 people over 90 days, you need signals for multi-stakeholder engagement.
-        </p>
-
-        <h3>Step 3: Collect Historical Data</h3>
-        <p>
-          If you have CRM data, export all won deals from the past 2 years. For each deal, capture: firmographic data (company size, industry), contact data (job title, department), and marketing engagement (email opens, website visits, content downloads). Calculate win rates by segment to understand what characteristics correlate with closures.
-        </p>
-
-        <h3>Step 4: Choose Scoring Signals</h3>
-        <p>
-          Based on your ICP and sales cycle, select 5–10 signals that best predict conversion. Don't try to score everything; focus on the most predictive signals. Example signals: company size, industry, demo request, pricing page visit, job title match, email engagement.
-        </p>
-
-        <h3>Step 5: Assign Point Values</h3>
-        <p>
-          For each signal, estimate the point value based on its predictive power. Demo request might be +50 (very high intent), email open might be +2 (low intent). Your sales team should agree that a lead at 70+ points is worth a conversation. Start conservative—it's easier to lower a threshold than raise it once leads get frustrated.
-        </p>
-
-        <h3>Step 6: Define Sales Handoff Threshold</h3>
-        <p>
-          Decide what score triggers a lead to be assigned to sales. This depends on your ACV and sales capacity. High-ACV companies ($100K+) can afford to call lower-scoring leads because potential deal value is high. Low-ACV companies ($5K–$10K) need higher thresholds to focus on high-probability deals.
-        </p>
-
-        <h3>Step 7: Test & Monitor</h3>
-        <p>
-          Implement the model and track results for 4–6 weeks. Monitor: lead volume, average deal size by score band, win rate by score band, sales team feedback. If leads scoring 50+ convert at 15% but leads scoring 70+ convert at 35%, consider raising your threshold.
-        </p>
-
-        <h3>Step 8: Recalibrate Quarterly</h3>
-        <p>
-          Business changes: product features shift, pricing changes, market conditions evolve. Review scoring quarterly and recalibrate if performance drifts. If you notice high-scoring leads have dropped in quality, investigate why (product change, market shift?) and update your model.
-        </p>
-
-        <h2>Common Lead Scoring Mistakes & How to Avoid Them</h2>
-
-        <h3>Mistake #1: Scoring Without Sales Input</h3>
-        <p>
-          If sales teams don't trust the scoring model, they'll ignore it. Involve sales early: gather their feedback on what signals indicate real buying intent. Run a scoring pilot with a volunteer rep and refine based on their feedback before full rollout.
-        </p>
-
-        <h3>Mistake #2: Too Many Signals, Poor Calibration</h3>
-        <p>
-          Adding every possible signal seems like it should improve accuracy, but it often introduces noise. Keep signals to 5–10 and calibrate point values carefully. Start conservative and increase sensitivity over time.
-        </p>
-
-        <h3>Mistake #3: Ignoring Negative Signals</h3>
-        <p>
-          Scoring is not just about adding points—it's also about subtracting. If a contact unsubscribes from emails, they're less likely to convert, so subtract points. If a company is in an excluded industry, subtract points. Negative signals matter.
-        </p>
-
-        <h3>Mistake #4: Never Recalibrating</h3>
-        <p>
-          Business changes and customer profiles shift. If you don't recalibrate at least quarterly, your model will drift and become less predictive. Set a quarterly review process and act on findings.
-        </p>
-
-        <h3>Mistake #5: Confusing Lead Score with Fit Score</h3>
-        <p>
-          Lead scoring answers: "How ready is this person to buy?" Fit scoring answers: "Is this company a good customer for us?" They're different. A lead scoring 90 (high intent) but from a company outside your ICP is a poor fit. Use both scores: hand off high-score, good-fit leads to sales immediately. High-score, poor-fit leads might go to partnerships or not pursued at all.
-        </p>
-
-        <h2>Integrating Lead Scoring with Marketing Automation & CRM</h2>
-
-        <h3>Marketing Automation Workflow</h3>
-        <p>
-          Leads that reach the sales handoff threshold (e.g., 50+ points) trigger an automated workflow: (1) Lead is assigned to the next available sales rep based on territory rules; (2) Sales rep receives a notification (email, Slack); (3) Lead record is updated in CRM with "MQL" (Marketing Qualified Lead) status; (4) Lead is removed from nurture campaigns and marketing hands off to sales.
-        </p>
-
-        <h3>CRM Visibility</h3>
-        <p>
-          Lead score and score history should be visible in the CRM so sales reps can see why a lead was assigned and what behaviors drove the score. Example: a sales rep sees "Demo request 3 days ago (+50), 5 website visits (+5), VP Sales title (+15) = 70 score" and understands this is a hot lead.
-        </p>
-
-        <h3>Lead Recycling</h3>
-        <p>
-          Leads that don't convert sometimes become ready to buy months later. Implement a lead recycling process: if a lead goes 60 days without engagement, subtract points. If their score drops below threshold, move them back to marketing for re-nurturing. This prevents important leads from falling through the cracks.
-        </p>
-
-        <h2>Advanced Lead Scoring Techniques</h2>
-
-        <h3>Account-Based Scoring</h3>
-        <p>
-          For large deals (ACV $100K+), focus on the account, not individual leads. Score the company (account score) based on firmographics and company-level engagement. Score individuals (lead score) based on title and personal engagement. Only hand off when both account score and lead score exceed thresholds. This prevents wasting sales time on individual contributors at companies that aren't ready to buy.
-        </p>
-
-        <h3>Time Decay Scoring</h3>
-        <p>
-          Older signals lose predictive value. A demo request from 2 days ago is more important than one from 90 days ago. Implement time decay so recent signals get higher point values. Example: demo request in past 7 days = +50 points; demo request 7–30 days ago = +25 points; older demo = +10 points.
-        </p>
-
-        <h3>Competitor Intent Signals</h3>
-        <p>
-          Use intent data providers (6sense, Demandbase, Terminus) that track account-level buying signals: website visits to competitive companies, relevant keyword searches, job postings (hiring headcount = budget). These third-party signals are often more predictive than your own engagement.
-        </p>
-
-        <h2>Frequently Asked Questions</h2>
-
-        <h3>What is B2B lead scoring?</h3>
-        <p>
-          Lead scoring is a methodology for ranking prospects based on their likelihood to convert. In B2B, scores are calculated using demographic factors (company size, industry, role) and behavioral signals (email opens, website visits, demo requests). Sales teams prioritize high-scoring leads, improving conversion rates and shortening sales cycles.
-        </p>
-
-        <h3>What's the difference between predictive and behavioral lead scoring?</h3>
-        <p>
-          Behavioral scoring assigns points for actions (email open +3 points, demo request +10 points) based on rules you define. Predictive scoring uses machine learning on historical data to calculate a probability that a lead will convert, without requiring manual rule definitions. Predictive is more accurate but requires historical data and more setup.
-        </p>
-
-        <h3>What score should trigger a sales handoff?</h3>
-        <p>
-          The threshold depends on your sales team's capacity and deal cycle. If your ACV is $100K+, hand off at a lower score (e.g., 30+) because even lower-probability deals have high potential value. If your ACV is $5K–$10K, raise the threshold (e.g., 70+) to focus on high-probability leads. Test different thresholds and monitor conversion rates.
-        </p>
-
-        <h3>Should I include company-level data in lead scoring?</h3>
-        <p>
-          Yes. Firmographic data (company size, industry, revenue, location, technology stack) is often more predictive than individual contact behavior. Example: a lead at a 1,000+ employee software company scores higher than the same behavioral profile at a 10-person agency. Use both individual and company signals for best accuracy.
-        </p>
-
-        <h3>How often should I recalibrate my lead scoring model?</h3>
-        <p>
-          Review your model quarterly and recalibrate if conversion rates drop or lead quality changes. After major product changes, pricing updates, or sales process changes, recalibrate within 4–6 weeks. Set a process for sales teams to flag scoring issues (e.g., 'we marked this lead as bad-fit but the model scored it 90') so you can continuously improve.
-        </p>
-
-        <h3>How do I know if my lead scoring model is working?</h3>
-        <p>
-          Monitor these KPIs: (1) Win rate by score band—high-scoring leads should have higher win rates; (2) Time to close—high-scoring leads should close faster; (3) Sales productivity—if sales time improves after scoring implementation, it's working; (4) Forecast accuracy—better leads lead to better forecasts. If none of these improve, recalibrate.
-        </p>
-
-        <div class="article__cta">
-          <p>
-            <strong>Ready to implement lead scoring?</strong> Check out our <a href="/best-tools/crm-software/">guide to CRM platforms</a> that have built-in lead scoring, or dive deeper with our <a href="/blog/revops-tech-stack-guide/">revenue operations tech stack guide</a>.
-          </p>
-        </div>
-      </div>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">Lead scoring</span></nav>
+      <span class="eyebrow">Sales operations</span>
+      <h1>B2B lead scoring models: frameworks & best practices</h1>
+      <p class="lead">Lead scoring ranks prospects by sales-readiness, helping sales teams prioritize high-value opportunities and close deals faster. This guide covers rule-based, predictive, and hybrid scoring approaches with practical implementation steps.</p>
+      <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Reviewed <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
     </div>
-  </article>
+  </section>
+
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#quick-answer">Quick answer</a></li>
+      <li><a href="#what-is">What is lead scoring?</a></li>
+      <li><a href="#why-matters">Why lead scoring matters</a></li>
+      <li><a href="#signal-types">Signal types</a></li>
+      <li><a href="#rule-based">Rule-based scoring</a></li>
+      <li><a href="#predictive">Predictive lead scoring</a></li>
+      <li><a href="#hybrid">Hybrid models</a></li>
+      <li><a href="#implementation">Implementation steps</a></li>
+      <li><a href="#common-mistakes">Common mistakes</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol></div></aside>
+
+    <article class="article prose">
+      <h2 id="quick-answer">The short version</h2>
+      <p>Lead scoring ranks prospects by sales-readiness using demographic, firmographic, and behavioral signals. Rule-based scoring applies manual weights to signals (e.g., "Company size 1000+ = 20 points"). Predictive scoring uses machine learning to identify patterns in historical wins and losses. Most B2B teams start with rule-based scoring for simplicity, then advance to predictive models as they gather more data. The best approach depends on data quality, team maturity, and volume of leads.</p>
+
+      <h2 id="what-is">What is lead scoring?</h2>
+      <p>Lead scoring is a methodology for ranking prospects by estimated sales-readiness or revenue potential. A lead scoring model assigns points (or a likelihood score) based on company characteristics, role, engagement behavior, and fit with your ideal customer profile. Sales teams use scores to prioritize high-value prospects, reducing time spent on unqualified leads and accelerating deal closure.</p>
+      <p>Lead scoring answers the question: "Of all the leads coming into our system, which ones should sales contact first?" Without scoring, sales teams manually triage leads or contact everyone, often resulting in wasted effort on unqualified prospects.</p>
+
+      <h2 id="why-matters">Why lead scoring matters for B2B sales</h2>
+
+      <h3>Improved Sales Efficiency</h3>
+      <p>Sales reps have limited time. Scoring helps them focus on the highest-potential opportunities instead of working through leads randomly or in the order they arrive. Studies show that rep productivity increases 10-20% when lead scores are accurate.</p>
+
+      <h3>Faster Deal Closure</h3>
+      <p>Leads contacted immediately after showing buying signals close faster. Scoring models identify when a prospect exhibits key signals (e.g., website behavior indicating purchase research), triggering faster follow-up. Even a 2-hour delay in lead response reduces conversion by 10%.</p>
+
+      <h3>Better Handoff from Marketing to Sales</h3>
+      <p>Marketing and sales often disagree on lead quality. Scoring provides an objective, quantifiable way to decide when a lead is "sales-ready" and should be handed off. This eliminates arguments and aligns teams on the transition point.</p>
+
+      <h3>Revenue Impact</h3>
+      <p>Companies with effective lead scoring models increase marketing ROI by 15-30%. By focusing sales effort on qualified leads, the cost per sales-accepted lead (SAL) decreases, and the percentage of marketing-generated revenue increases.</p>
+
+      <h2 id="signal-types">Lead scoring signal types</h2>
+      <p>Lead scoring models combine three signal categories:</p>
+
+      <h3>Demographic Signals (Person-Level)</h3>
+      <p>Characteristics of the individual prospect:</p>
+      <ul>
+        <li><strong>Job title:</strong> Decision-maker titles (VP, C-suite, manager) score higher than individual contributors.</li>
+        <li><strong>Department:</strong> Prospects in relevant departments (e.g., VP Sales for a sales software) score higher.</li>
+        <li><strong>Seniority level:</strong> Higher seniority often correlates with buying authority and urgency.</li>
+        <li><strong>Industry:</strong> Prospects in target industries score higher than those outside your ideal customer profile.</li>
+        <li><strong>Location:</strong> Geographic fit can matter depending on your business model (e.g., enterprise sales, regional preferences).</li>
+      </ul>
+
+      <h3>Firmographic Signals (Company-Level)</h3>
+      <p>Characteristics of the prospect's company:</p>
+      <ul>
+        <li><strong>Company size:</strong> Revenue, employee count, or funding stage (depending on your ICP).</li>
+        <li><strong>Industry vertical:</strong> Some industries are higher-value than others; weight accordingly.</li>
+        <li><strong>Growth rate:</strong> High-growth companies may have more budget and urgency.</li>
+        <li><strong>Technology stack:</strong> Prospects using complementary tools may be more likely to buy.</li>
+        <li><strong>Funding/financing:</strong> Recent funding or IPO can indicate available budget.</li>
+        <li><strong>Prior product adoption:</strong> Existing users of your product category are more likely to convert.</li>
+      </ul>
+
+      <h3>Behavioral Signals (Engagement-Level)</h3>
+      <p>Actions indicating purchase intent or engagement:</p>
+      <ul>
+        <li><strong>Website visits & pages viewed:</strong> Prospects visiting pricing or feature pages show stronger intent than casual visitors.</li>
+        <li><strong>Content downloads:</strong> Whitepaper, case study, or ROI calculator downloads indicate interest.</li>
+        <li><strong>Email engagement:</strong> Opens, clicks, and reply rate show engagement level.</li>
+        <li><strong>Demo requests or form submissions:</strong> Active requests are high-intent signals.</li>
+        <li><strong>Meeting attendance:</strong> Attending webinars, events, or scheduled demos shows commitment.</li>
+        <li><strong>Social engagement:</strong> Commenting, sharing, or following your content on LinkedIn indicates interest.</li>
+        <li><strong>Time-based signals:</strong> Recent activity (last 7 days) scores higher than older activity (decay over time).</li>
+      </ul>
+
+      <h2 id="rule-based">Rule-based lead scoring: Manual weighting</h2>
+
+      <h3>How rule-based scoring works</h3>
+      <p>Rule-based scoring assigns point values to signals based on expert judgment. Your team (marketing, sales, revenue operations) defines the scoring rules: "If job title = VP Sales, add 20 points. If company size &gt; 500, add 15 points. If visited pricing page in last 7 days, add 10 points." A lead's total score is the sum of all matching rules.</p>
+
+      <h3>Example rule-based scoring model</h3>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th scope="col">Signal</th>
+            <th scope="col">Condition</th>
+            <th scope="col">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Job Title (Demographic)</strong></td>
+            <td>C-Level or VP</td>
+            <td>+30</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Manager or Senior Individual Contributor</td>
+            <td>+20</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Individual Contributor</td>
+            <td>+10</td>
+          </tr>
+          <tr>
+            <td><strong>Company Size (Firmographic)</strong></td>
+            <td>&gt;1000 employees</td>
+            <td>+25</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>500-1000 employees</td>
+            <td>+15</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>&lt;500 employees</td>
+            <td>+5</td>
+          </tr>
+          <tr>
+            <td><strong>Industry (Firmographic)</strong></td>
+            <td>Target industry (e.g., SaaS)</td>
+            <td>+20</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Adjacent industry</td>
+            <td>+10</td>
+          </tr>
+          <tr>
+            <td><strong>Visited Pricing Page (Behavioral)</strong></td>
+            <td>Last 7 days</td>
+            <td>+30</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Last 30 days</td>
+            <td>+15</td>
+          </tr>
+          <tr>
+            <td><strong>Downloaded Case Study (Behavioral)</strong></td>
+            <td>Yes</td>
+            <td>+15</td>
+          </tr>
+          <tr>
+            <td><strong>Attended Webinar (Behavioral)</strong></td>
+            <td>Yes</td>
+            <td>+20</td>
+          </tr>
+          <tr>
+            <td><strong>Email Engagement (Behavioral)</strong></td>
+            <td>Opened 2+ emails, clicked 1+</td>
+            <td>+10</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <p>With this scoring model, a prospect with the following characteristics would score: 30 (VP) + 25 (1000+ employees) + 20 (target industry) + 30 (visited pricing page last 7 days) + 15 (case study download) + 20 (attended webinar) = 140 points. Sales teams then set a threshold (e.g., "Leads scoring 100+ are sales-ready") and prioritize accordingly.</p>
+
+      <h3>Advantages of rule-based scoring</h3>
+      <ul>
+        <li><strong>Transparent:</strong> Sales teams understand exactly why a lead scored high or low.</li>
+        <li><strong>Easy to implement:</strong> Can be set up in most CRMs without specialized tools.</li>
+        <li><strong>Fast to deploy:</strong> Rules can be live in days, not months.</li>
+        <li><strong>Controllable:</strong> You can adjust weights easily as you learn what signals actually matter.</li>
+      </ul>
+
+      <h3>Disadvantages of rule-based scoring</h3>
+      <ul>
+        <li><strong>Arbitrary weights:</strong> Point values are guesses until you validate them against actual conversion data.</li>
+        <li><strong>Doesn't learn:</strong> Rules remain static; they don't improve as new data arrives.</li>
+        <li><strong>Missing interactions:</strong> Rules can't easily capture complex patterns (e.g., "VP + pricing page + webinar attendance + recent email open" may matter more than the sum of individual points).</li>
+        <li><strong>Labor-intensive tuning:</strong> Improving accuracy requires constant manual adjustment and testing.</li>
+      </ul>
+
+      <h2 id="predictive">Predictive lead scoring: Machine learning models</h2>
+
+      <h3>How predictive scoring works</h3>
+      <p>Predictive scoring uses machine learning to identify patterns in your historical data. The model analyzes your past wins and losses, identifying which signals most strongly correlate with closed deals. Unlike rule-based scoring, predictive models automatically discover and weight interactions between signals.</p>
+      <p>Predictive scoring requires:</p>
+      <ul>
+        <li><strong>Historical data:</strong> At least 100-200 closed deals (wins and losses) with associated lead attributes.</li>
+        <li><strong>Clean data:</strong> Accurate tracking of which leads converted and which didn't.</li>
+        <li><strong>Algorithmic tool:</strong> Platforms like HubSpot, Salesforce Einstein, or standalone ML tools (Accelerate, Bizible) build the model.</li>
+      </ul>
+
+      <h3>Example predictive model logic</h3>
+      <p>A predictive model might discover patterns like:</p>
+      <ul>
+        <li>"Prospects from companies 500+ employees who visited pricing + demo page in the same week close 40% of the time."</li>
+        <li>"Senior decision-makers (VP/C-level) in target industries who opened 3+ company emails have a 35% close rate."</li>
+        <li>"Companies with recent funding rounds that consumed 2+ case studies close 50% of the time."</li>
+      </ul>
+      <p>These patterns are discovered automatically by analyzing historical behavior. The model then applies these patterns to new leads, predicting a likelihood of close (e.g., "65% probability this lead closes").</p>
+
+      <h3>Advantages of predictive scoring</h3>
+      <ul>
+        <li><strong>Learns from data:</strong> Improves automatically as new conversion data arrives.</li>
+        <li><strong>Discovers patterns:</strong> Identifies signal interactions humans might miss.</li>
+        <li><strong>Lower bias:</strong> Uses objective data, not subjective expert guesses.</li>
+        <li><strong>Probabilistic:</strong> Provides a likelihood score, not just a point total.</li>
+        <li><strong>Scales well:</strong> Handles complex signal interactions better than rule-based approaches.</li>
+      </ul>
+
+      <h3>Disadvantages of predictive scoring</h3>
+      <ul>
+        <li><strong>Data-hungry:</strong> Requires significant historical data (100+ closed deals) to be effective.</li>
+        <li><strong>Black box:</strong> Sales teams often don't understand why a lead scored high, making it hard to debug or challenge scores.</li>
+        <li><strong>Slower deployment:</strong> Model building and validation takes weeks to months.</li>
+        <li><strong>Dependent on data quality:</strong> If historical data is messy, the model learns from bad data.</li>
+        <li><strong>Requires ongoing maintenance:</strong> Models need retraining as your business changes (new products, markets, pricing).</li>
+      </ul>
+
+      <h2 id="hybrid">Hybrid scoring models: Combining rule-based & predictive</h2>
+
+      <h3>What is hybrid scoring?</h3>
+      <p>Hybrid models combine rule-based and predictive components. For example:</p>
+      <ul>
+        <li><strong>Explicit fit scoring:</strong> Rule-based scoring for demographic/firmographic fit (e.g., company size, industry). These don't change frequently.</li>
+        <li><strong>Predictive engagement scoring:</strong> Machine learning model for behavioral signals. This learns which behaviors correlate with conversion.</li>
+      </ul>
+      <p>A lead's final score is: Total = (Fit Score × 50%) + (Predictive Score × 50%). This balances the stability of rule-based fit scoring with the learning capability of predictive behavioral scoring.</p>
+
+      <h3>When to use hybrid scoring</h3>
+      <p>Hybrid models work well when:</p>
+      <ul>
+        <li>You have strong rules around company fit (e.g., "We only close companies 500+ employees in SaaS").</li>
+        <li>You have enough historical data to build a predictive model (100+ closed deals).</li>
+        <li>Fit factors don't change frequently, but engagement behavior varies week to week.</li>
+        <li>You want transparency (rule-based fit) + learning (predictive engagement).</li>
+      </ul>
+
+      <h2 id="implementation">Step-by-step implementation guide</h2>
+
+      <h3>Phase 1: Define your ideal customer profile (ICP)</h3>
+      <p>Before scoring, clarify who you're trying to close. Work with sales leadership to answer:</p>
+      <ul>
+        <li>What company sizes do we close deals with? (revenue, employee count, funding stage)</li>
+        <li>Which industries are most profitable?</li>
+        <li>What titles do we typically sell to?</li>
+        <li>What geographies are we targeting?</li>
+      </ul>
+      <p>Document this as your ICP. This becomes the foundation of your fit scoring rules.</p>
+
+      <h3>Phase 2: Identify key signals and assign preliminary weights (Rule-based)</h3>
+      <p>List the top 10-15 signals that you believe correlate with closed deals. For each signal, assign point values:</p>
+      <ul>
+        <li>High-impact signals: 20-30 points (e.g., company size match, job title fit)</li>
+        <li>Medium-impact signals: 10-20 points (e.g., industry match, content download)</li>
+        <li>Low-impact signals: 1-10 points (e.g., email open, social follow)</li>
+      </ul>
+      <p>Set a threshold score (e.g., 100 points) that marks a lead as "sales-ready."</p>
+
+      <h3>Phase 3: Implement in your CRM or marketing automation platform</h3>
+      <p>Most modern CRM and marketing automation platforms support rule-based scoring:</p>
+      <ul>
+        <li><strong>HubSpot:</strong> Native lead scoring built into platform</li>
+        <li><strong>Salesforce:</strong> Einstein Scoring (predictive) or custom formula fields</li>
+        <li><strong>Marketo:</strong> Lead scoring engine with demographic and behavioral scoring</li>
+        <li><strong>Pipedrive:</strong> Basic lead scoring via custom fields</li>
+      </ul>
+      <p>Implement your scoring rules in your chosen platform and test with historical leads to ensure the logic is working as expected.</p>
+
+      <h3>Phase 4: Validate and calibrate against historical data</h3>
+      <p>Score your past leads and compare scores to actual outcomes. Ask:</p>
+      <ul>
+        <li>What was the average score of leads that closed vs. those that didn't?</li>
+        <li>What score threshold correlates with high close rates?</li>
+        <li>Are any signals giving misleading scores?</li>
+      </ul>
+      <p>Adjust weights based on actual conversion data, not guesses. If leads scoring 80+ have a 20% close rate but leads scoring 100+ have a 50% close rate, increase your threshold and adjust weights accordingly.</p>
+
+      <h3>Phase 5: Deploy and train sales team</h3>
+      <p>Go live with your scoring model. Train sales reps on:</p>
+      <ul>
+        <li>How the scoring model works (without overwhelming them with math)</li>
+        <li>What score threshold means "contact this lead immediately"</li>
+        <li>How to interpret scores (high score = fit + engagement, not guaranteed sale)</li>
+        <li>How scoring affects their lead volume and prioritization</li>
+      </ul>
+      <p>Create simple visual aids (e.g., "Leads scoring 100+ convert at 45% rate") to build confidence.</p>
+
+      <h3>Phase 6: Monitor, measure, and iterate</h3>
+      <p>After 2-3 months of live use, measure performance:</p>
+      <ul>
+        <li><strong>Score distribution:</strong> Are leads clustered at the high end (suggesting inflation) or spread across range?</li>
+        <li><strong>Conversion by score:</strong> Do higher-scoring leads actually close at higher rates?</li>
+        <li><strong>Sales team adoption:</strong> Are reps using scores to prioritize, or are they ignoring them?</li>
+        <li><strong>Lead volume:</strong> Are the right number of leads qualifying as sales-ready, or is the threshold too lenient/strict?</li>
+      </ul>
+      <p>Adjust weights quarterly based on actual conversion data. As you gather more data, consider graduating from rule-based to predictive scoring.</p>
+
+      <h2 id="common-mistakes">Common lead scoring mistakes to avoid</h2>
+
+      <h3>Setting arbitrary point values without validation</h3>
+      <p>Assigning points based on intuition instead of historical data leads to inaccurate models. Always validate rules against conversion rates before deploying.</p>
+
+      <h3>Not accounting for lead decay</h3>
+      <p>Recent signals matter more than old ones. A prospect who visited your pricing page 6 months ago is less likely to close than one who visited last week. Use time decay: reduce point value for older activities.</p>
+
+      <h3>Treating all behavioral signals equally</h3>
+      <p>Not all engagement is equal. A demo request is a stronger signal than a whitepaper download. Weight signals based on their correlation with actual closes, not just effort to track them.</p>
+
+      <h3>Not including negative signals</h3>
+      <p>Some signals indicate low likelihood of close. Examples: company too small, prospect works at competitor who is unlikely to buy, unsubscribed from email. Assign negative points or automatic disqualification rules for these cases.</p>
+
+      <h3>Ignoring data quality issues</h3>
+      <p>If your CRM data is messy (incomplete job titles, wrong company info, inaccurate activity logs), your scoring will be inaccurate. Clean data first, then score.</p>
+
+      <h3>Not updating scoring as your business changes</h3>
+      <p>Your ICP changes over time. New markets, new products, new pricing models all affect what a "qualified" lead looks like. Review and update scoring rules at least quarterly.</p>
+
+      <h3>Using lead score as the only sales signal</h3>
+      <p>Lead score is one input to prioritization. Sales judgment, territory assignment, and account strategy still matter. Use score to surface opportunities, not to replace sales strategy.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What's the difference between lead scoring and lead qualification?</summary><p>Lead scoring assigns a numeric value to a lead based on fit and engagement. Lead qualification is a yes/no decision: is this lead sales-ready or not? Scoring supports qualification, but they're different. A lead scoring 85 might not be qualified yet; a lead scoring 150 likely is. Use scoring as input to qualification decisions, not as the final answer.</p></details>
+        <details><summary>Should we use the same scoring model for all sales teams?</summary><p>Not necessarily. If you have different products, geographies, or sales motions, the signals that predict conversion might differ. Consider separate scoring models for different business units or segments. However, start with one unified model for simplicity; split only if validation shows different signals matter for different segments.</p></details>
+        <details><summary>How often should we recalibrate our lead scoring model?</summary><p>At minimum, review quarterly. If your business changes dramatically (new market, new product, pricing change), recalibrate immediately. Rule-based models need manual review and adjustment. Predictive models should be retrained monthly to quarterly as new data arrives.</p></details>
+        <details><summary>What do we do with low-scoring leads?</summary><p>Don't ignore them. Low-scoring leads might become high-scoring later as their company grows or they change roles. Keep nurturing low-scoring leads with marketing automation, moving them to sales only when they score above threshold. Recycle them periodically; a lead scoring 60 today might score 100+ in six months.</p></details>
+        <details><summary>Can we use third-party data to improve scoring?</summary><p>Yes. Third-party data providers (Apollo, ZoomInfo, Clearbit) enrich leads with verified job titles, company info, and growth signals. Using accurate third-party company data often improves scoring more than adding additional rules. However, integrate third-party data carefully to avoid data quality issues.</p></details>
+        <details><summary>How does lead scoring differ between B2B and B2C?</summary><p>B2B scoring emphasizes firmographic and job title signals (company fit). B2C scoring emphasizes behavioral signals (purchase history, browsing, cart abandonment). B2C models also tend to need more leads to train effectively, so predictive scoring works better for B2C when you have volume.</p></details>
+      </div>
+    </article>
+  </div>
 </BaseLayout>
-
-<style>
-  .article {
-    padding: 2rem 0;
-  }
-
-  .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .article__header {
-    margin-bottom: 3rem;
-  }
-
-  .article__header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    line-height: 1.2;
-  }
-
-  .article__summary {
-    font-size: 1.1rem;
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-  }
-
-  .article__content {
-    color: #333;
-    line-height: 1.8;
-  }
-
-  .article__content h2 {
-    font-size: 1.8rem;
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    color: #1a1a1a;
-  }
-
-  .article__content h3 {
-    font-size: 1.3rem;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: #2a2a2a;
-  }
-
-  .article__content p {
-    margin-bottom: 1rem;
-  }
-
-  .article__content ol,
-  .article__content ul {
-    margin: 1rem 0 1rem 2rem;
-  }
-
-  .article__content li {
-    margin-bottom: 0.5rem;
-  }
-
-  .article__content a {
-    color: #4f46e5;
-    text-decoration: none;
-  }
-
-  .article__content a:hover {
-    text-decoration: underline;
-  }
-
-  .article__cta {
-    background: #f5f5f5;
-    padding: 2rem;
-    border-radius: 8px;
-    margin-top: 3rem;
-  }
-</style>

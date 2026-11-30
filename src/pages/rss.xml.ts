@@ -42,19 +42,19 @@ const posts = [
   {
     title: "What is CRM? A practical guide to CRM systems",
     description:
-      "What is a CRM system? Learn how CRM software works, why your sales team needs one, and what to look for when choosing a CRM platform.",
+      "Learn what CRM means, how customer relationship management systems work, which features to consider, and how to plan a practical rollout for your team.",
     path: "/blog/what-is-crm/",
   },
   {
-    title: "CDP vs CRM vs DMP: Which one do you actually need?",
+    title: "CDP vs CRM vs DMP: how do they differ?",
     description:
-      "What's the difference between CDP, CRM, and DMP? This breakdown explains what each tool actually does, when you need them, and how to integrate them without data chaos.",
+      "Compare CDPs, CRMs, and DMPs by their data, users, and typical applications, then plan how the right systems should connect for your team.",
     path: "/blog/cdp-vs-crm-vs-dmp/",
   },
   {
-    title: "B2B lead scoring models: Stop wasting time on bad leads",
+    title: "B2B lead scoring models: a practical guide",
     description:
-      "Lead scoring separates buyers from tire-kickers. Learn 4 B2B lead scoring models, how to build one, and the common mistakes that tank your conversion rates.",
+      "Compare B2B lead scoring models and learn how to combine fit and engagement, set thresholds, involve sales, and review results as your business changes.",
     path: "/blog/b2b-lead-scoring-models/",
   },
   {

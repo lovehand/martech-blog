@@ -4,6 +4,12 @@ const siteUrl = "https://martech.blog";
 
 const posts = [
   {
+    title: "RevOps tech stack: a practical guide for growing teams",
+    description:
+      "Build a RevOps tech stack around shared revenue workflows. Map CRM, routing, reporting, integrations, ownership, and practical rollout and governance checks.",
+    path: "/blog/revops-tech-stack-guide/",
+  },
+  {
     title: "What is CRM? A practical guide to CRM systems",
     description:
       "What is a CRM system? Learn how CRM software works, why your sales team needs one, and what to look for when choosing a CRM platform.",

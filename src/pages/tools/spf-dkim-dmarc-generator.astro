@@ -10,10 +10,10 @@ const activeCampaignPartner = affiliates.activecampaign;
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "SPF, DKIM, and DMARC Checker and Generator",
+  name: "SPF, DKIM & DMARC record checker",
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any",
-  description,
+  description: "Check your domain's SPF and DMARC DNS records, and look up a DKIM record using your provider's selector. This free tool also drafts SPF and DMARC TXT values.",
   url: canonical,
   offers: {
     "@type": "Offer",
@@ -110,7 +110,7 @@ const structuredData = {
                 </select>
                 <small>Use <code>-all</code> only after you've verified every legitimate sender.</small>
               </div>
-              <p class="tool-form__note">SPF permits at most 10 DNS lookups, including lookups nested inside included records.</p>
+              <p class="tool-form__note">SPF permits at most 10 DNS-querying terms during evaluation, including nested terms in included records.</p>
               <button class="btn btn--primary" type="submit">Generate SPF draft</button>
             </form>
             <div id="spf-output" class="callout" hidden>
@@ -183,7 +183,7 @@ const structuredData = {
 
       <h2>How do you use the SPF record generator?</h2>
       <p>SPF is published as a TXT record at the sending domain. Before using a generated value, gather the exact mechanisms from every service that sends as that domain, including newsletters, CRM notifications, support systems, and transactional mail. Combine authorized senders in one SPF record rather than adding a second <code>v=spf1</code> record.</p>
-      <p>The generator accepts common mechanisms, but it does not support the <code>redirect=</code> modifier, resolve nested includes, or verify your provider's current instructions. If your existing record uses redirect, preserve the complete value supplied by your provider rather than rebuilding it here. The ten-lookup limit applies across DNS lookups performed by SPF evaluation, including nested mechanisms. Ask your email provider or DNS administrator to validate the completed record before replacing an existing one.</p>
+      <p>The generator accepts common mechanisms, but it does not support the <code>redirect=</code> modifier, resolve nested includes, or verify your provider's current instructions. If your existing record uses redirect, preserve the complete value supplied by your provider rather than rebuilding it here. SPF limits DNS-querying terms during evaluation, including nested mechanisms. Ask your email provider or DNS administrator to validate the completed record before replacing an existing one.</p>
 
       <h2>How do you use the DMARC record generator?</h2>
       <p>The DMARC policy is published at <code>_dmarc.yourdomain</code>. A policy of <code>p=none</code> requests monitoring without asking receivers to quarantine or reject failing mail. A <code>quarantine</code> or <code>reject</code> policy changes how receivers are asked to handle messages, so move to one only after reviewing reports, confirming alignment, and accounting for all legitimate senders.</p>
@@ -193,6 +193,75 @@ const structuredData = {
       <p>First check the spelling and confirm that you're looking at the domain used by the sending service. For DKIM, a different selector or sending domain can lead to a different DNS name. Ask the provider for the correct selector rather than guessing.</p>
       <p>For DMARC, a missing TXT record at the exact name checked doesn't necessarily mean a subdomain has no applicable policy. A receiving server may discover a policy higher in the DNS tree; this tool doesn't perform that discovery. Check the relevant parent domain and consult your email provider or DNS administrator.</p>
       <p>If you've just added a record, cached answers may still show an earlier result. DNS lookup errors are different from a missing record: retry later or ask your DNS administrator to investigate the error shown.</p>
+
+      <h2>What do SPF, DKIM, and DMARC each check?</h2>
+      <p>SPF, DKIM, and DMARC work together, but they answer different questions. SPF checks whether a sending server is authorized for an SMTP identity. DKIM checks a message signature against a published public key. DMARC looks for a passing, aligned SPF or DKIM result and applies the domain's policy when the message fails.</p>
+      <p>The important distinction is between a DNS record and a message result. This page can show you records returned for the names you enter. Only a receiving system evaluating an actual message can show you how that message authenticated at that receiver.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">What you publish</th><th scope="col">What to check in a message</th><th scope="col">Common snag</th></tr></thead>
+          <tbody>
+            <tr><td>SPF</td><td>One SPF TXT policy for the relevant domain.</td><td>The receiver's SPF result and the domain used for the SMTP identity.</td><td>A legitimate sender is missing, or multiple SPF policies exist.</td></tr>
+            <tr><td>DKIM</td><td>A provider's public-key record at its selector name.</td><td>The signature's signing domain and selector, plus the receiver's DKIM result.</td><td>The wrong selector is checked or signing isn't enabled.</td></tr>
+            <tr><td>DMARC</td><td>A policy TXT record under <code>_dmarc</code>.</td><td>The receiver's DMARC result and whether a passing identity aligns with the visible From domain.</td><td>A passing authentication result belongs to a domain that doesn't align.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are simplified checks, not a substitute for provider documentation or the protocol specifications linked below. A domain can publish all three records and still have a failing message if a particular service signs with the wrong domain or sends from an unauthorized system.</p>
+
+      <h2>Which domain should you enter for an email authentication check?</h2>
+      <p>Start with the exact domain the sending service tells you to configure, not necessarily your website's main domain. A company might send employee mail from <code>example.com</code> and campaign mail from <code>news.example.com</code>. Those names can have different records, policies, and administrators.</p>
+      <p>For SPF, the relevant identity is usually the envelope sender domain, which may differ from the address visible in the message's From line. For DKIM, look for the signing domain supplied by the provider or shown as <code>d=</code> in a message signature. For DMARC, the visible From domain is central to the alignment check.</p>
+      <p>Because this checker uses one domain input for its three lookups, you may need more than one run. If a provider uses a separate envelope sender domain and DKIM signing domain, check each relevant DNS name with the appropriate selector, then compare the results with the actual message.</p>
+      <p>Make a sender inventory before changing anything. Include staff mail, newsletters, CRM notifications, support tickets, invoices, and application alerts. For each service, record its visible From domain, authentication configuration, owner, and the instructions it supplies. A forgotten transactional service is easy to miss when you review only marketing mail.</p>
+
+      <h2>How do you find the right DKIM selector?</h2>
+      <p>Check the sending provider's domain authentication settings first. The selector is the label used with the signing domain to locate a public key. Different services, or even different keys from one service, may use different selectors.</p>
+      <p>You can also inspect the full headers of a message sent through that service. In a <code>DKIM-Signature</code> header, <code>s=</code> identifies the selector and <code>d=</code> identifies the signing domain. Enter those values in the checker, but don't paste the whole message or its private content into the tool.</p>
+      <p>A message can have more than one DKIM signature. Choose the signature that belongs to the provider and domain you are investigating, and check each relevant selector if the provider rotates keys. A record returned for one selector doesn't prove another selector is configured correctly.</p>
+      <p>Some providers ask you to publish a CNAME that points to a key they manage. Follow that provider's instructions for the DNS record type and host name. This tool asks Google Public DNS for TXT data at the selector name; compare its answer with the provider's setup and use your DNS host's view when troubleshooting the CNAME itself.</p>
+
+      <h2>How can you check whether a real message passes authentication?</h2>
+      <p>Send a test from each legitimate service to a mailbox you control, then inspect the receiver's full message headers. Look for an <code>Authentication-Results</code> header added by the receiving system and review its SPF, DKIM, and DMARC results together with the domains shown.</p>
+      <ol>
+        <li><strong>Choose a representative sender.</strong> Send from the actual newsletter, CRM, or transactional system, using the From address it uses in production.</li>
+        <li><strong>Find the receiver's results.</strong> Open the message's original or full headers in your mailbox. The location varies by mailbox provider.</li>
+        <li><strong>Compare identities.</strong> Note the visible From domain, the SPF identity, and any DKIM signing domains and selectors. A pass for an unrelated domain alone doesn't establish DMARC alignment.</li>
+        <li><strong>Investigate failures with the sender owner.</strong> Compare the message with the service's configuration and the DNS records returned for the relevant names.</li>
+        <li><strong>Repeat after changes.</strong> Allow for DNS caching, then send another message through the same service and check the new result.</li>
+      </ol>
+      <p>Forwarding and mailing-list processing can change the path or content of a message. If a direct test passes and a forwarded message fails, compare their headers and involve the forwarding service instead of immediately replacing a working DNS policy.</p>
+      <p>Don't treat a single test as proof that every sender is configured. A CRM alert and an email newsletter may use separate infrastructure even if their visible From addresses look similar. Test the services that matter, and record the result and date for each one.</p>
+
+      <h2>Why can an SPF record fail even when it exists?</h2>
+      <p>A published record can fail to authorize the server that actually sent the message. It can also contain an error, exceed a protocol limit, or be published at a domain other than the one the receiver checks. Presence is the beginning of the investigation, not the result.</p>
+      <p>Two separate TXT records beginning with <code>v=spf1</code> for the same name are a common problem. Don't add a second SPF policy for a new vendor. Work with the DNS owner to incorporate the vendor's current instructions into the existing policy, while preserving the other authorized senders.</p>
+      <p>SPF has a limit of ten DNS-querying terms during evaluation, including terms reached through nested includes and redirects. A short-looking record can still exceed that limit because a provider's included record may contain additional lookups. The checker doesn't follow those paths or calculate the total.</p>
+      <p>Review the ending as well. <code>~all</code> indicates softfail for unmatched senders, while <code>-all</code> indicates fail. Neither choice replaces a complete sender inventory, and the generator cannot decide which policy is safe for your organization.</p>
+      <p>If your provider supplies a full policy using <code>redirect=</code>, this generator cannot recreate it. Preserve the provider's instructions and ask an administrator to assess any change. Avoid copying a sample include or address from a tutorial as though it authorizes your own sending service.</p>
+
+      <h2>How does DMARC alignment work?</h2>
+      <p>DMARC checks whether a passing SPF or DKIM identity aligns with the domain in the visible From address. A message needs at least one of those paths to pass and align for DMARC to pass. SPF or DKIM can pass on its own without producing an aligned DMARC pass.</p>
+      <p>Alignment depends on the domains involved and the applicable strict or relaxed setting. Don't assume every subdomain relationship qualifies, or that a third-party provider's signing domain automatically aligns with yours. Check the actual message and your provider's current instructions.</p>
+      <p>As a hypothetical example, a message displays <code>updates@news.example.com</code>, but a provider signs it with a separate vendor domain. The signature may verify, yet that signature may not align with the visible From domain. The provider may offer a custom signing domain; confirm its setup rather than guessing from the visible address.</p>
+      <p>DMARC policy is a request to receiving systems, not a guarantee of how every message will be handled. The current <a href="https://www.rfc-editor.org/rfc/rfc9989">DMARC specification</a> describes policy discovery and alignment in more detail. This tool doesn't implement the full policy-discovery process for subdomains.</p>
+
+      <h2>When should you move from DMARC monitoring to enforcement?</h2>
+      <p>Move only after the people responsible for your mail understand which legitimate services send for the domain and how those messages authenticate. A monitoring policy gives you a place to start collecting information without asking receivers to quarantine or reject failing mail solely because of that policy.</p>
+      <p>Set up an aggregate report destination that someone will actually review. Reports describe observed authentication results and sending sources, but they aren't an exhaustive inventory of every message. An outside-domain reporting address may require additional authorization; confirm the destination with your reporting provider and DNS administrator.</p>
+      <p>Use the reports alongside test messages and provider configuration. Investigate unfamiliar sources, but don't automatically classify every unfamiliar entry as an attack. A shared service, forwarder, or business unit you haven't documented may need a conversation before you make a change.</p>
+      <p>Plan a change window, document the current record, identify a rollback owner, and monitor legitimate mail after a policy update. The right timing and enforcement policy depend on your organization's risk and sending setup. The generator provides basic policy and reporting tags, not a migration plan.</p>
+
+      <h2>What do Gmail's sender requirements mean for this check?</h2>
+      <p><a href="https://support.google.com/mail/answer/81126?hl=en">Gmail's sender guidelines</a> distinguish all senders from higher-volume senders to personal Gmail accounts. Google lists SPF or DKIM for all senders, and SPF, DKIM, and DMARC for bulk senders. Its guidance accepts a DMARC policy of <code>none</code> for the stated bulk-sender requirement.</p>
+      <p>For direct mail from bulk senders, Google also requires the visible From domain to align with either the SPF or DKIM domain. Its guidelines cover additional requirements, including valid DNS, TLS, spam rates, and one-click unsubscribe for applicable marketing and subscribed messages.</p>
+      <p>Those rules are specific to Gmail's published guidance and can change. They don't replace the rules of other mailbox providers, your consent obligations, or a full deliverability review. Check the current source before making a compliance decision.</p>
+
+      <h2>What should you do when a record looks wrong?</h2>
+      <p>First save the exact lookup name, the returned value or error, the time of the check, and the provider whose messages are affected. Share those details with the person who controls DNS and the owner of the sending service. They can compare the public answer with the authoritative configuration and recent changes.</p>
+      <p>If a record is missing, verify the host field your DNS provider expects. Some interfaces append the zone name automatically, so copying a full host name into the wrong field can produce an unintended name. Follow your DNS host's instructions and check the public result after the change.</p>
+      <p>If a record is present but a message fails, compare the domains and selectors in the message headers. Check whether signing is enabled at the provider, whether the sender is included in the SPF policy, and whether a passing identity aligns with the visible From domain.</p>
+      <p>If the checker reports a lookup error, don't interpret it as proof that a record is absent. Retry and investigate DNS availability or the resolver response with an administrator. Keep the existing record in place until the cause and the proposed change are understood.</p>
 
       <h2>What should you verify before changing DNS?</h2>
       <ol>
@@ -505,7 +574,7 @@ const structuredData = {
 
         host.textContent = `${domain} (often entered as @ in a DNS control panel)`;
         record.textContent = `v=spf1 ${mechanisms.join(" ")} ${policyField.value}`;
-        warning.textContent = "This is a draft. SPF's 10-lookup limit includes nested lookups inside include records; this tool does not resolve that chain. Have your provider or DNS administrator validate the complete record.";
+        warning.textContent = "This is a draft. SPF's limit of 10 DNS-querying terms includes nested terms inside include records; this tool does not resolve that chain. Have your provider or DNS administrator validate the complete record.";
         output.hidden = false;
         status.textContent = "SPF draft generated. Confirm every mechanism and the final policy before publishing.";
       } catch (error) {

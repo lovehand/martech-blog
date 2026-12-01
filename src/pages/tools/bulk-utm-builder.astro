@@ -11,7 +11,7 @@ const structuredData = {
   name: "Bulk UTM Builder",
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any",
-  description,
+  description: "Tag several campaign URLs at once instead of editing each link by hand. Add your destinations and shared UTM values, then copy the links or download a CSV.",
   url: canonical,
   offers: {
     "@type": "Offer",
@@ -105,6 +105,81 @@ const structuredData = {
       <p>The builder keeps other query parameters and places UTM values before any fragment, such as <code>#pricing</code>. It replaces a matching UTM parameter when you supply a value, including any duplicates for that parameter. A blank optional field leaves that parameter as it was.</p>
       <p>Adding parameters can change a query string's encoding. Signed URLs and links with strict query requirements may stop working, so check with the service that created them before adding tags.</p>
       <p>UTM values are case-sensitive in Google Analytics, so agree on a naming convention before you build a batch. This tool preserves your capitalization; it doesn't check whether your values match your team's rules.</p>
+
+      <h2>What is a bulk UTM builder?</h2>
+      <p>A bulk UTM builder adds the same campaign parameters to several destination URLs in one batch. Instead of editing each link, you enter one URL per line, supply the shared values, and receive a separate tagged URL for each destination.</p>
+      <p>For example, a newsletter might link to a product page, a customer story, and a registration page. If all three links belong to the same campaign and placement, you can build them together. If you need a different content value for the product link, generate that link in a separate batch.</p>
+      <p>This tool is a URL generator, not an analytics platform. It doesn't create campaigns in Google Analytics, verify that your property is collecting data, or decide which channel a visit belongs to. It also doesn't upload a spreadsheet or accept a different row of campaign values for every URL.</p>
+
+      <h2>Which UTM parameters should you add?</h2>
+      <p>Google recommends including source, medium, and campaign when you manually tag a URL. The other fields are useful when they answer a specific reporting question. The table shows what this builder accepts and a hypothetical naming convention; your organization may use different approved values.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Question it answers</th><th scope="col">Example</th><th scope="col">How to use it here</th></tr></thead>
+          <tbody>
+            <tr><td><code>utm_source</code></td><td>Where did the visit come from?</td><td><code>partner_newsletter</code></td><td>Required for every batch.</td></tr>
+            <tr><td><code>utm_medium</code></td><td>What kind of channel sent it?</td><td><code>email</code></td><td>Required; use a value your reporting team recognizes.</td></tr>
+            <tr><td><code>utm_campaign</code></td><td>Which marketing effort does it belong to?</td><td><code>spring_launch</code></td><td>Required; keep the name consistent across relevant placements.</td></tr>
+            <tr><td><code>utm_content</code></td><td>Which creative or link placement was used?</td><td><code>header_cta</code></td><td>Optional; use a separate batch for a different placement.</td></tr>
+            <tr><td><code>utm_term</code></td><td>Which paid keyword is associated with the link?</td><td><code>crm_software</code></td><td>Optional; agree on its purpose before using it elsewhere.</td></tr>
+            <tr><td><code>utm_id</code></td><td>Which campaign identifier should be associated with the link?</td><td><code>launch_01</code></td><td>Optional; match your campaign data if you import it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Google also documents <code>utm_source_platform</code> and other parameters. This builder has no separate field for them. If your reporting requires one, add it with an appropriate URL builder or use an existing parameter in the destination URL and test the finished link.</p>
+      <p>Google recommends supplying all relevant parameters, including campaign ID and source platform where applicable, because missing values can appear as <code>(not set)</code>. Review its <a href="https://support.google.com/analytics/answer/10917952?hl=en">campaign URL guidance</a> alongside your own reporting requirements.</p>
+
+      <h2>How do you choose a naming convention that stays usable?</h2>
+      <p>Start with the questions your reports need to answer, then create a short shared dictionary. Decide which source names represent actual publishers or platforms, which medium names represent channels, and who approves a new value when the existing list doesn't fit.</p>
+      <p>Choose a consistent case and separator. For example, a team might use lowercase with underscores: <code>partner_newsletter</code>, <code>email</code>, and <code>spring_launch</code>. Google Analytics treats differently capitalized values as different values, so <code>Email</code> and <code>email</code> can split a report.</p>
+      <p>Keep source and medium focused on their separate jobs. A source describes the origin, while a medium describes the channel. If one person uses <code>email</code> as the source and another uses it as the medium, comparing placements later becomes much harder.</p>
+      <p>Give each campaign a stable name that the team can recognize. Avoid putting a person's name, email address, account identifier, or other personal information in a parameter. Links may be copied, logged, shared, or passed to other systems.</p>
+      <p>Document exceptions rather than silently changing old names. A small sheet with the approved value, definition, owner, and first use is often enough. Review it before each launch and note any legacy names your reports still contain.</p>
+
+      <h2>How do you build a batch for email, paid social, or a partner?</h2>
+      <p>Group links by the values they actually share. A single campaign may use the same campaign name across channels, but its source and medium will normally differ. Creating one batch per placement or channel prevents a newsletter click from being labeled as a paid social click.</p>
+      <ol>
+        <li><strong>Collect final destinations.</strong> Paste each complete destination on its own line. Include any non-UTM parameters the destination needs, and avoid URLs that contain credentials.</li>
+        <li><strong>Choose the shared values.</strong> For a hypothetical partner newsletter, use the partner's approved source, <code>email</code> as the medium, and the agreed campaign name.</li>
+        <li><strong>Decide whether placement matters.</strong> If a header and footer need distinct <code>utm_content</code> values, build two batches. Blank optional fields leave any existing values on the original URLs untouched.</li>
+        <li><strong>Review and export.</strong> Check the output count and values. Copy the links or download the single-column CSV for your launch sheet.</li>
+        <li><strong>Test the published path.</strong> Open representative links through the actual email, ad preview, or partner placement. A redirect or a platform's link wrapper can change the final URL.</li>
+      </ol>
+      <p>For paid advertising, coordinate with whoever manages the platform before adding manual tags. Ad platforms may provide their own dynamic parameters or auto-tagging, and a fixed shared value may not capture the campaign details you need.</p>
+      <p>This batch approach is best when the same values really do apply to every destination. If every row needs a different source, campaign, or content value, use separate batches or a system designed for row-by-row templates rather than forcing those links into one run.</p>
+
+      <h2>How do existing query strings, fragments, and redirects affect a tagged URL?</h2>
+      <p>A URL can already include a query string, such as <code>?plan=starter</code>, and a fragment, such as <code>#pricing</code>. The builder adds UTM parameters to the query and retains the fragment after it. Existing unrelated parameters remain in the output.</p>
+      <p>When you supply a UTM value, the builder replaces matching parameters already present on that URL, including duplicates. If an optional field is blank, it doesn't remove an existing value. Inspect the result if you expected a blank field to clear an old tag.</p>
+      <p>Special characters in values are encoded as part of the URL. Spaces may appear as a plus sign in the query, and an ampersand in a value is encoded so it isn't mistaken for a new parameter. The exact query encoding can change even when a value remains equivalent.</p>
+      <p>That change matters for signed links or systems that require an exact query string. Don't assume a generated URL will work with a payment link, temporary access link, or other signed destination. Ask the issuing service how to add campaign parameters, then test the final URL.</p>
+      <p>A redirect introduces another check. Open the link through the same path a visitor will use and inspect the address after the redirect. If the campaign parameters disappear before your analytics setup reads them, ask the site or platform owner to investigate; adding the parameters again to the first URL won't fix a redirect that strips them.</p>
+
+      <h2>How do you check UTM links in GA4?</h2>
+      <p>First confirm the final page loads and that the expected values survive any redirects. Use a test link with a recognizable campaign name and avoid relying on a single click as proof of the whole launch. Browser settings, consent, filters, and your implementation can affect what reaches analytics.</p>
+      <p>In Google Analytics, the <a href="https://support.google.com/analytics/answer/10917952?hl=en">Traffic acquisition report</a> includes session source, medium, and campaign dimensions. Check the relevant reporting period and filters, then compare the values with your launch sheet. Allow for your property's reporting availability rather than assuming every visit appears instantly.</p>
+      <p>Choose the right scope for the question. A session campaign describes a session's acquisition, while a first-user dimension describes how a user was first acquired. Those can differ for a returning visitor, so a mismatch isn't automatically a broken link.</p>
+      <p>If a result appears as <code>(not set)</code> or in an unexpected channel, check the final URL, parameter spelling, case, and your property's channel definitions. Then inspect consent, redirects, integrations, and filters. A UTM builder cannot diagnose the full analytics configuration from the URL alone.</p>
+      <p>Compare trends with the source platform, but don't expect its click count to match sessions exactly. Clicks and sessions measure different events, and the platforms may apply different processing and attribution rules. Investigate large differences before treating a report as a complete picture.</p>
+
+      <h2>Should you use manual UTM tags with Google Ads auto-tagging?</h2>
+      <p>Check your integration before changing an active ad URL. According to <a href="https://support.google.com/analytics/answer/11242870?hl=en">Google's manual and auto-tagging guidance</a>, Analytics generally uses auto-tagged values for source, medium, and other traffic-classification dimensions when both methods are present; manually supplied content and term can populate their manual dimensions.</p>
+      <p>Google also notes that when a GCLID or DCLID cannot be used as intended and any UTM parameter is present, cross-channel traffic source values are derived from UTM parameters. Missing values may then appear as <code>(not set)</code>. Agree on the complete tagging approach with your analytics owner rather than adding one isolated parameter.</p>
+      <p>This builder does not create <code>utm_source_platform</code>, manage ad-platform integrations, or substitute dynamic values. Test a representative destination and keep the original configuration available so the responsible team can revert an incorrect change.</p>
+
+      <h2>What should be on your launch checklist?</h2>
+      <ul>
+        <li><strong>Ownership:</strong> Record who approved the campaign name and who will investigate reporting issues.</li>
+        <li><strong>Consistency:</strong> Compare source and medium against your shared dictionary and check capitalization.</li>
+        <li><strong>Coverage:</strong> Separate batches when channel or placement values differ; check for stale optional tags.</li>
+        <li><strong>Privacy:</strong> Remove personal information and sensitive identifiers from the URL and all parameter values.</li>
+        <li><strong>Function:</strong> Open the final links, including redirects and shortened versions, on the devices your audience uses.</li>
+        <li><strong>Measurement:</strong> Confirm that the intended analytics property collects the visit and that the reporting scope answers the question.</li>
+      </ul>
+      <p>Keep a copy of the approved URLs and their intended placements with the campaign brief. If a partner changes a landing page or an ad platform rewrites a link, your team has a reference for finding the difference without rebuilding the entire campaign.</p>
+      <p>The CSV contains one column named <code>tagged_url</code>, not separate columns for source, medium, campaign, or placement. If your launch sheet needs those fields, keep them alongside the exported URL in your own document. Don't assume the order of the links alone will remain an adequate label after rows are sorted or copied.</p>
+      <p>For a handoff, give the publisher the final destination and the exact tagged URL, plus a contact for correcting a broken link. After the placement goes live, compare the actual link with the approved version. A copied URL from an earlier draft can be valid and still send traffic to the wrong campaign in your reports.</p>
+      <p>If you later change your naming convention, record the date and reason in the campaign brief. Historical reports may still contain the old values; a new naming rule doesn't automatically rename past data. Make that distinction clear when comparing results across reporting periods.</p>
 
       <h2>Frequently asked questions</h2>
       <div class="faq">

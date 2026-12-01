@@ -1,0 +1,260 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "SERP Title & Meta Pixel Checker | Free Tool";
+const description = "Measure title and meta description pixel widths, compare sample desktop and mobile budgets, and preview search snippet copy before publishing for free.";
+const canonical = "https://martech.blog/tools/serp-title-meta-pixel-checker/";
+const faqs = [
+  { question: "Is there an exact Google title tag pixel limit?", answer: "Google does not publish a universal pixel limit. Its title links can be truncated to fit the device, and the available space and displayed text may vary. This tool uses illustrative budgets, not Google limits." },
+  { question: "Does a meta description directly control Google's snippet?", answer: "No. Google primarily creates snippets from page content and may use a meta description when it better describes the page. A different snippet can appear for a different query." },
+  { question: "Why do two titles with the same character count have different widths?", answer: "Characters can have different widths in the same font. Font choice, size, language, and browser rendering also affect the measured result." },
+  { question: "Does a shorter title guarantee more clicks or higher rankings?", answer: "No. Concise, descriptive copy can help readers understand a page, but a pixel measurement does not guarantee visibility, clicks, rankings, or a particular search appearance." },
+  { question: "Can this checker predict AI Overview citations?", answer: "No. It measures text in sample fonts and provides an illustrative search preview. It cannot predict AI-generated answers or citations." },
+  { question: "Are the texts I enter saved?", answer: "The checker measures and displays the text in your browser. The checker itself does not save or submit the entered text." }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "SoftwareApplication", name: "SERP title and meta pixel checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">SERP title and meta pixel checker</span></nav>
+      <span class="eyebrow">Free SEO tool</span>
+      <h1>SERP title and meta description pixel checker</h1>
+      <p class="lead">Measure your title and description in sample fonts, then compare them with illustrative desktop or mobile budgets. Use the preview to edit your copy, not to predict exactly what Google will display.</p>
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you start:</strong> Search results vary by device, query, language, and layout. Google can choose different title or description text. The budgets below are examples, not official limits or a guarantee of how your page will appear.</p>
+      </div>
+      <div data-record-tool>
+        <section class="card">
+          <h2>Check your search snippet</h2>
+          <p>Enter a title, description, or both. The checker measures one line of text in your browser using 20px Arial for the title and 14px Arial for the description; actual search fonts and wrapping may differ.</p>
+          <form id="serp-form" class="tool-form" novalidate>
+            <div class="tool-field tool-field--wide">
+              <label for="serp-title"><strong>Page title</strong></label>
+              <input id="serp-title" name="title" type="text" maxlength="1000" placeholder="How to compare marketing automation tools">
+            </div>
+            <div class="tool-field tool-field--wide">
+              <label for="serp-description"><strong>Meta description</strong></label>
+              <textarea id="serp-description" name="description" rows="4" maxlength="2000" placeholder="Compare workflows, pricing, and implementation questions before choosing a platform."></textarea>
+            </div>
+            <div class="tool-field">
+              <label for="serp-url"><strong>Page URL or site name (optional)</strong></label>
+              <input id="serp-url" name="url" type="text" maxlength="500" placeholder="example.com/guides/">
+              <small>Displayed as text in the preview, not opened or fetched.</small>
+            </div>
+            <div class="tool-field">
+              <label for="serp-device"><strong>Illustrative budget</strong></label>
+              <select id="serp-device" name="device">
+                <option value="desktop">Desktop example</option>
+                <option value="mobile">Mobile example</option>
+              </select>
+              <small>Desktop: 580px title and 920px description; mobile: 400px title and 600px description. These are sample comparison values only.</small>
+            </div>
+            <p class="tool-form__note">Description width is measured as one line, not as the wrapped lines Google may display. Whitespace is normalized for measurement and preview.</p>
+            <button type="submit" class="btn btn--primary">Measure and preview snippet</button>
+          </form>
+          <p id="serp-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>The checker runs in your browser and does not save or submit your text.</small></p>
+          <noscript><p>Enable JavaScript to measure and preview your text.</p></noscript>
+        </section>
+      </div>
+      <div id="serp-results" class="callout" hidden>
+        <h2>Sample text measurements</h2>
+        <p>Widths are CSS pixels in this browser. Counts are Unicode code points, so some emoji or combined characters may count as more than one.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Text</th><th scope="col">Characters</th><th scope="col">Sample width</th><th scope="col">Illustrative budget comparison</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Title, 20px Arial</th><td id="serp-title-count"></td><td id="serp-title-width"></td><td id="serp-title-budget"></td></tr>
+              <tr><th scope="row">Description, 14px Arial</th><td id="serp-description-count"></td><td id="serp-description-width"></td><td id="serp-description-budget"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Illustrative search result</h3>
+        <div data-record-tool>
+          <div class="tool-results">
+            <p id="serp-preview-url" data-record-message></p>
+            <p data-record-message><strong id="serp-preview-title"></strong></p>
+            <p id="serp-preview-description" data-record-message></p>
+          </div>
+        </div>
+        <p>This preview shows your full entered text; it does not simulate Google's truncation or title and snippet selection.</p>
+      </div>
+
+      <!-- Pasted text #1: Humanized and fact-checked article; replace or extend below. -->
+      <h2>Why measure title and meta description pixels?</h2>
+      <p>Two page titles can have the same number of characters and take up different amounts of space. A row of capital W's is wider than a row of lowercase i's in many fonts. That makes a character count a useful editing cue, but not a reliable prediction of the space a search result will use.</p>
+      <p>Pixel measurement adds another perspective. It can help you compare two versions of a title in the same font and notice when the important part comes late. It cannot tell you exactly how a search engine will render, shorten, or rewrite the result.</p>
+      <p>Google says it may truncate title links and snippets as needed, typically to fit device width. It does not publish one universal character or pixel limit. Search layouts, languages, devices, and the text selected for a result can all differ.</p>
+      <p>Use this checker as a drafting aid. Write for the person choosing a result first, compare your options, and check real search results after the page is indexed. A measurement is not a promise of visibility or click-through rate.</p>
+
+      <h2>How does the SERP pixel checker work?</h2>
+      <p>Enter your proposed page title and meta description, then select an illustrative desktop or mobile budget. The browser measures the text with its canvas API using a sample font and size. The results show character counts, widths in CSS pixels, and a comparison with the selected example budgets.</p>
+      <p>The sample budgets are 580 pixels for the desktop title and 920 for the desktop description, or 400 and 600 respectively for the mobile example. They are editing assumptions, not published Google thresholds. The description measurement is a single-line text width; real descriptions can wrap across lines and use different available widths.</p>
+      <p>The preview displays your full text instead of cutting it at an assumed point. This avoids implying that a precise ellipsis position is known. Search engines may add dates or other elements, display different copy, use another font, or show a result in a layout this tool cannot reproduce.</p>
+      <p>Whitespace is condensed before measuring, and the optional page URL is shown only as text. No website is fetched. The checker itself doesn't save or submit your input, so you can compare drafts locally without importing a page.</p>
+      <p>If you see a width above an example budget, look for a clearer or shorter way to communicate the same promise. If the width is below it, still read the copy for accuracy. The labels describe the sample comparison only; they are not pass or fail grades from Google.</p>
+
+      <h2>Pixel width versus character count: what changes?</h2>
+      <p>Character counts treat each character as one unit. A font does not necessarily give each character the same width. For example, “minimum” and “maximum” have the same number of letters, but their widths can differ when measured in the same proportional font.</p>
+      <p>Capitalization, punctuation, and language also affect the result. A title in a different writing system, a font with different glyph metrics, or a device using a fallback font may produce a different measurement. Some emoji and combined characters can be counted as multiple Unicode code points even when they appear as one symbol.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Check</th><th scope="col">Useful for</th><th scope="col">What it cannot tell you</th></tr></thead>
+        <tbody>
+          <tr><td>Character count</td><td>A quick consistency check while editing.</td><td>The width of the text in a particular font or the exact search display.</td></tr>
+          <tr><td>Sample pixel width</td><td>Comparing drafts measured with the same browser and font.</td><td>Whether Google will display or truncate a specific title or snippet.</td></tr>
+          <tr><td>Actual search result</td><td>Observing one result for a particular query, device, and time.</td><td>What every other user will see or what caused a change in performance.</td></tr>
+        </tbody>
+      </table></div>
+      <p>A familiar character-count rule can make a checklist easier to use, especially across a large content team. Treat it as a prompt to review long copy, not a hard search-engine rule. You may need more words to distinguish a technical page accurately, or fewer words to make a straightforward page clear.</p>
+      <p>Use the checker to compare versions rather than chasing an exact pixel target. A slightly longer title that explains the page may serve readers better than a short but vague title such as “Marketing Guide.” The landing page still has to deliver what the title promises.</p>
+
+      <h2>What should a useful title tag include?</h2>
+      <p>Start with the page's actual purpose. A comparison should identify what is being compared; a tutorial should make its task clear. Add a relevant phrase where it fits naturally, but don't repeat variations merely to use more keywords.</p>
+      <p>Give each page a distinct, descriptive title. If several pages begin with the same generic brand message, a reader may struggle to tell them apart. A concise brand suffix can help identify the source, but it should not crowd out the information that distinguishes the page.</p>
+      <p>Consider what appears early. “CRM implementation checklist for small teams” communicates a task and audience sooner than “Everything you need to know about our latest guide to CRM implementation.” Front-loading the subject can help a reader even if a result is shortened.</p>
+      <p>Don't force the title and main heading to be identical. They can serve different contexts, provided both accurately describe the same page. A misleading promise, an obsolete year, or a title that points to a different topic is a more serious problem than a small difference in wording.</p>
+      <p>Google recommends descriptive, concise titles and warns against keyword stuffing and repeated boilerplate. Its <a href="https://developers.google.com/search/docs/appearance/title-link">title-link documentation</a> explains the sources Google may use and the changes a publisher can make. Those recommendations influence, but do not dictate, the eventual title link.</p>
+
+      <h2>Why might Google display a different title?</h2>
+      <p>Google generates title links automatically using multiple sources. These can include the title element, prominent page text, headings, and links. The system may choose different text when it considers another source more useful for describing the page.</p>
+      <p>Review the page if a displayed title is inaccurate. Check that the title element is present, unique, and in the page's primary language. Make the main heading clear, remove excessive repetition, and correct outdated labels or dates. Also check that search engines can access the page content.</p>
+      <p>A rewrite is not proof that the title exceeded a specific pixel limit. It can happen for other reasons, and a title that fits a sample budget can still be changed. Google provides no setting that guarantees its title link will match your preferred text.</p>
+      <p>Look at more than one query before drawing a conclusion. A screenshot records a particular result at a particular time. Keep a note of the query, location, device, and date so that your team can distinguish an observed change from a universal rule.</p>
+
+      <h2>How do you write a meta description people can use?</h2>
+      <p>Describe the specific page and the decision it helps a reader make. A comparison might mention the criteria covered, while a tutorial might identify the problem and expected outcome. Keep claims consistent with the content the person will see after clicking.</p>
+      <p>For example, “Compare email platforms by automation, deliverability, and implementation needs” tells the reader what the comparison covers. “The best tool for every company” promises more than the page can responsibly establish.</p>
+      <p>A clear verb can make a description easier to scan, but there is no magic list of words that guarantees clicks. Avoid repeated calls to action that say little about the page. For a product page, include details such as specifications only when they are accurate and available on that page.</p>
+      <p>Google says snippets are primarily generated from page content and may use a meta description when it provides a better summary. Different searches can produce different snippets for the same page. Read <a href="https://developers.google.com/search/docs/appearance/snippet">Google's snippet guidance</a> before treating the meta description as a guaranteed script.</p>
+      <p>Descriptions are not a substitute for helpful page content. Avoid claiming that a shorter description automatically improves ranking, that clicks necessarily cause higher rankings, or that a description will be used in an AI-generated answer. Those outcomes cannot be established by this checker.</p>
+
+      <h2>How should you approach desktop and mobile previews?</h2>
+      <p>Start with the same accurate message for both. Then ask whether the topic remains understandable if a reader sees only the beginning. Keep the distinctive subject early and avoid placing the only useful qualifier after a long brand phrase.</p>
+      <p>This checker provides different example budgets to encourage that review. The mobile choice does not replicate a particular phone or Google layout; the desktop choice does not guarantee that the same width is available on every screen. Actual search results can change their design without changing your page.</p>
+      <p>A description may wrap across multiple lines, and the number of visible lines can vary. Measuring its text as a single line can highlight the relative length of two drafts, but it cannot calculate the exact place where a real snippet wraps or ends.</p>
+      <p>After publication, inspect representative queries on devices your audience uses. Check the title, visible description, page content, and destination. Treat each observation as a sample rather than a prediction for every reader or search query.</p>
+
+      <h2>What does a practical title revision look like?</h2>
+      <p>Suppose a fictional team is publishing a B2B CRM implementation checklist. Its first draft says, “The Complete and Ultimate Guide to Everything You Need to Know About CRM Implementation for Growing Businesses.” The topic appears late, and the promise is broader than a checklist.</p>
+      <p>A revision such as “CRM implementation checklist for growing B2B teams” puts the task and audience up front. It is easier to distinguish from a general CRM definition, but it should only be used if the page really offers a checklist for that audience.</p>
+      <p>A matching description might say, “Plan CRM data, ownership, testing, and rollout with a practical checklist for B2B teams.” Measure both versions in the tool, then decide whether the shorter version still explains the page. Don't delete useful context solely to reach a sample budget.</p>
+      <p>Once the page is live, compare the result with what readers actually need. If the article is about migration rather than a full implementation, update both the title and description to make that distinction clear. A precise promise is more useful than a generic “ultimate guide.”</p>
+
+      <h2>How can you manage titles and descriptions at scale?</h2>
+      <p>Start with a page inventory that includes the URL, page purpose, title, description, owner, and review date. Prioritize important pages with missing, misleading, or duplicated metadata before attempting to rewrite every title on the site.</p>
+      <p>Templates can help large catalogs, but they need meaningful page-specific inputs. A template that inserts a real product name and accurate feature may be useful; hundreds of pages with the same generic description are harder to distinguish. Google recommends unique, descriptive summaries where practical.</p>
+      <p>Build a review step for variables. Check that product names, availability, pricing, and year references are current before they appear in a title or description. If an automation cannot verify a claim, omit it or route the draft to an editor.</p>
+      <p>Measure a representative sample rather than assuming a template guarantees good results. Compare a short name, a long name, and a page in another language if your site serves multiple markets. Review the rendered pages too: a correct spreadsheet entry is not enough if the CMS outputs the wrong tag.</p>
+      <p>For research and page planning, see the <a href="/blog/b2b-seo-topical-authority/">B2B SEO and topical authority guide</a>. It covers matching questions to page intent and maintaining topic clusters without treating a keyword count as the objective.</p>
+
+      <h2>Can snippet copy improve AI search visibility?</h2>
+      <p>Clear metadata helps explain a page, but a pixel score cannot predict whether an AI product will cite it. AI search systems have different retrieval and display methods, and a generated answer may use information from page content rather than the description you supplied.</p>
+      <p>For Google, focus on the same accessible, useful pages and accurate information that support ordinary search. Its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guidance for AI search features</a> explains eligibility and controls; it does not promise a citation for a title length or metadata formula.</p>
+      <p>Check that the page answers its question, explains important limitations, and links to appropriate evidence. Make sure readers and relevant crawlers can access the information. Structured data should describe visible content accurately rather than promising a rich result.</p>
+      <p>Our <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> covers these fundamentals and their limits. Use this pixel checker for copy review, not as a test of whether a page is “AI ready.”</p>
+
+      <h2>Which mistakes should you avoid?</h2>
+      <ul>
+        <li><strong>Treating example budgets as rules:</strong> The values in this tool are comparison aids, not limits published by Google.</li>
+        <li><strong>Confusing a preview with a live result:</strong> Search engines can select different text and use different layouts.</li>
+        <li><strong>Optimizing only for width:</strong> A short title that fails to identify the page can be less useful than a descriptive one.</li>
+        <li><strong>Repeating generic copy:</strong> Give each important page a specific title and description that reflect its actual content.</li>
+        <li><strong>Making unsupported claims:</strong> Don't promise a ranking boost, a particular click-through rate, or an AI citation based on metadata length.</li>
+        <li><strong>Ignoring the landing page:</strong> A compelling result should lead to content that fulfills the same promise.</li>
+      </ul>
+      <p>Choose one important page, write two accurate versions, and compare them with the checker. Publish the version that best describes the content, then monitor real search queries and revisit the copy if the page or reader need changes.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">{faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+      <!-- End Pasted text #1. -->
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#serp-form");
+  const results = document.querySelector<HTMLElement>("#serp-results");
+  const status = document.querySelector<HTMLElement>("#serp-status");
+  const titleInput = document.querySelector<HTMLInputElement>("#serp-title");
+  const descriptionInput = document.querySelector<HTMLTextAreaElement>("#serp-description");
+  const urlInput = document.querySelector<HTMLInputElement>("#serp-url");
+  const device = document.querySelector<HTMLSelectElement>("#serp-device");
+  const titleCount = document.querySelector<HTMLElement>("#serp-title-count");
+  const titleWidth = document.querySelector<HTMLElement>("#serp-title-width");
+  const titleBudget = document.querySelector<HTMLElement>("#serp-title-budget");
+  const descriptionCount = document.querySelector<HTMLElement>("#serp-description-count");
+  const descriptionWidth = document.querySelector<HTMLElement>("#serp-description-width");
+  const descriptionBudget = document.querySelector<HTMLElement>("#serp-description-budget");
+  const previewTitle = document.querySelector<HTMLElement>("#serp-preview-title");
+  const previewDescription = document.querySelector<HTMLElement>("#serp-preview-description");
+  const previewUrl = document.querySelector<HTMLElement>("#serp-preview-url");
+
+  if (form && results && status && titleInput && descriptionInput && urlInput && device &&
+      titleCount && titleWidth && titleBudget && descriptionCount && descriptionWidth && descriptionBudget &&
+      previewTitle && previewDescription && previewUrl) {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    const normalize = (value: string) => value.replace(/\s+/gu, " ").trim();
+
+    const update = () => {
+      const pageTitle = normalize(titleInput.value);
+      const description = normalize(descriptionInput.value);
+      if (!context) {
+        results.hidden = true;
+        status.textContent = "Text measurement is unavailable in this browser.";
+        return;
+      }
+      if (!pageTitle && !description) {
+        results.hidden = true;
+        status.textContent = "Enter a title, a meta description, or both.";
+        return;
+      }
+      const budgets = device.value === "mobile" ? [400, 600] : [580, 920];
+      const setMeasurement = (text: string, font: string, budget: number, count: HTMLElement, width: HTMLElement, comparison: HTMLElement) => {
+        count.textContent = String(Array.from(text).length);
+        if (!text) {
+          width.textContent = "Not entered";
+          comparison.textContent = "Not entered";
+          return;
+        }
+        context.font = font;
+        const pixels = context.measureText(text).width;
+        width.textContent = `${pixels.toFixed(1)} px`;
+        comparison.textContent = `${pixels <= budget ? "Within" : "Over"} ${budget} px example`;
+      };
+      setMeasurement(pageTitle, "20px Arial", budgets[0], titleCount, titleWidth, titleBudget);
+      setMeasurement(description, "14px Arial", budgets[1], descriptionCount, descriptionWidth, descriptionBudget);
+      previewUrl.textContent = normalize(urlInput.value) || "Example site";
+      previewTitle.textContent = pageTitle || "No title entered";
+      previewDescription.textContent = description || "No description entered";
+      results.hidden = false;
+      status.textContent = "";
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      update();
+      if (!results.hidden) status.textContent = "Measurements updated. These are illustrative, not Google limits.";
+    });
+    form.addEventListener("input", () => {
+      if (!results.hidden) update();
+      else status.textContent = "";
+    });
+    form.addEventListener("change", () => {
+      if (!results.hidden) update();
+    });
+  }
+</script>

@@ -77,5 +77,15 @@ export const affiliates: Record<string, AffiliatePartner> = {
     name: "Northbeam",
     url: "#AFFILIATE_LINK_NORTHBEAM",
     tagline: "Machine-learning media mix modeling & multi-touch ad attribution"
+  },
+  seRanking: {
+    name: "SE Ranking",
+    url: "#AFFILIATE_LINK_SE_RANKING",
+    tagline: "Affordable rank tracking, site audits & keyword research suite"
+  },
+  mangools: {
+    name: "Mangools (KWFinder)",
+    url: "#AFFILIATE_LINK_MANGOOLS",
+    tagline: "Beginner-friendly keyword difficulty & SERP analysis tool"
   }
 };

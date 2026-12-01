@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+
+const title = "Free Marketing Tools and Checkers | Martech.blog";
+const description = "Use free marketing tools from Martech.blog to check email authentication records, draft DNS entries, and follow practical guides before making changes.";
+const canonical = "https://martech.blog/tools/";
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Free Tools</span></nav>
+      <span class="eyebrow">Free tools</span>
+      <h1>Free tools for marketing operations</h1>
+      <p class="lead">Small checks can catch expensive mistakes. Use these browser-based tools to inspect public records or prepare a draft, then confirm the result with your email provider and domain administrator.</p>
+      <AffiliateDisclosure />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2>Email and domain setup</h2>
+        <p>Start with the records that tell mailbox providers which systems may send mail for your domain.</p>
+      </div>
+      <div class="grid grid--2">
+        <article class="card">
+          <span class="eyebrow">Email deliverability</span>
+          <h3>SPF, DKIM &amp; DMARC checker and generator</h3>
+          <p>Query public DNS for SPF, DKIM, and DMARC TXT records. Draft SPF and DMARC records from details you verify with your sending provider.</p>
+          <a class="btn btn--primary" href="/tools/spf-dkim-dmarc-generator/">Open the free tool</a>
+        </article>
+        <article class="card">
+          <span class="eyebrow">Practical guide</span>
+          <h3>Email deliverability checklist</h3>
+          <p>Review domain authentication alongside list quality, subscriber expectations, unsubscribe handling, and sender monitoring.</p>
+          <a class="link-arrow" href="/blog/email-deliverability-checklist/">Read the deliverability checklist</a>
+        </article>
+      </div>
+      <div class="callout">
+        <p><strong>Before changing DNS:</strong> collect the exact sending records from every provider that uses your domain. A generated record is a draft, not a substitute for provider instructions or a review by the person who manages your DNS.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

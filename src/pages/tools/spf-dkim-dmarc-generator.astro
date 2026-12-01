@@ -1,0 +1,554 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+import { affiliates } from "../../data/affiliates";
+
+const title = "Free SPF, DKIM & DMARC Checker and Generator";
+const description = "Check SPF, DKIM, and DMARC records with Google's public DNS service, then draft SPF and DMARC TXT records. Confirm every value before publishing.";
+const canonical = "https://martech.blog/tools/spf-dkim-dmarc-generator/";
+const activeCampaignPartner = affiliates.activecampaign;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "SPF, DKIM, and DMARC Checker and Generator",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  description,
+  url: canonical,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD"
+  }
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Email authentication</span></nav>
+      <span class="eyebrow">Free email operations tool</span>
+      <h1>SPF, DKIM &amp; DMARC checker and generator</h1>
+      <p class="lead">Use this free SPF, DKIM, and DMARC checker to query public DNS records, then draft SPF and DMARC TXT records from sender details you verify with your email provider. It does not publish changes or generate DKIM keys. Check DNS first, confirm every sender, and ask your domain administrator before updating records.</p>
+      <AffiliateDisclosure />
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Important:</strong> These records control how mail is authenticated. A draft can break legitimate email if it leaves out a sender or uses the wrong domain. This tool only reads public DNS and prepares text; it never edits your DNS.</p>
+      </div>
+
+      <div data-record-tool>
+        <div role="tablist" aria-label="Email authentication tools">
+          <button class="btn btn--primary" type="button" role="tab" id="tab-dns-check" aria-controls="panel-dns-check" aria-selected="true" tabindex="0" data-tool-tab>Check DNS</button>
+          <button class="btn btn--ghost" type="button" role="tab" id="tab-spf-generator" aria-controls="panel-spf-generator" aria-selected="false" tabindex="-1" data-tool-tab>Generate SPF</button>
+          <button class="btn btn--ghost" type="button" role="tab" id="tab-dmarc-generator" aria-controls="panel-dmarc-generator" aria-selected="false" tabindex="-1" data-tool-tab>Generate DMARC</button>
+        </div>
+
+        <div id="panel-dns-check" role="tabpanel" aria-labelledby="tab-dns-check" tabindex="0" data-tool-panel>
+          <section class="card">
+            <h2>Check public DNS records</h2>
+            <p>Enter the sending domain. For a DKIM lookup, also enter the selector supplied by your email provider, such as <code>selector1</code> or <code>google</code>.</p>
+            <form id="dns-check-form">
+              <p>
+                <label for="dns-domain"><strong>Sending domain</strong></label><br>
+                <input id="dns-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="example.com" required aria-describedby="dns-domain-help">
+                <small id="dns-domain-help">Enter a domain only, without <code>https://</code> or a path.</small>
+              </p>
+              <p>
+                <label for="dkim-selector"><strong>DKIM selector (optional)</strong></label><br>
+                <input id="dkim-selector" name="selector" type="text" autocomplete="off" placeholder="selector1" aria-describedby="dkim-selector-help">
+                <small id="dkim-selector-help">Find the selector in your provider's DKIM setup. The lookup checks <code>selector._domainkey.domain</code>.</small>
+              </p>
+              <button class="btn btn--primary" type="submit" data-check-button>Check records</button>
+            </form>
+            <p id="dns-status" role="status" aria-live="polite">Results will appear here after a lookup.</p>
+            <p><small>The checker sends DNS query names to Google's public DNS-over-HTTPS service. It does not send your inputs to this site's server or save the results.</small></p>
+          </section>
+
+          <div class="grid grid--3">
+            <section class="card" aria-labelledby="spf-result-title">
+              <h3 id="spf-result-title">SPF</h3>
+              <p data-record-message="spf">Not checked yet.</p>
+              <ul data-record-list="spf"></ul>
+            </section>
+            <section class="card" aria-labelledby="dkim-result-title">
+              <h3 id="dkim-result-title">DKIM</h3>
+              <p data-record-message="dkim">Not checked yet.</p>
+              <ul data-record-list="dkim"></ul>
+            </section>
+            <section class="card" aria-labelledby="dmarc-result-title">
+              <h3 id="dmarc-result-title">DMARC</h3>
+              <p data-record-message="dmarc">Not checked yet.</p>
+              <ul data-record-list="dmarc"></ul>
+            </section>
+          </div>
+          <p>DNS answers can be cached, and providers may use different sending domains or selectors. A record appearing here does not prove that a test message passes authentication or that it will reach the inbox.</p>
+        </div>
+
+        <div id="panel-spf-generator" role="tabpanel" aria-labelledby="tab-spf-generator" tabindex="0" data-tool-panel hidden>
+          <section class="card">
+            <h2>Draft an SPF record</h2>
+            <p>Use mechanisms copied from the instructions for every service authorized to send mail for this domain. This form does not look up providers or decide which senders belong in your record.</p>
+            <form id="spf-generator-form">
+              <p>
+                <label for="spf-domain"><strong>Sending domain</strong></label><br>
+                <input id="spf-domain" name="domain" type="text" inputmode="url" placeholder="example.com" required>
+              </p>
+              <p>
+                <label for="spf-mechanisms"><strong>Authorized mechanisms</strong></label><br>
+                <textarea id="spf-mechanisms" name="mechanisms" rows="3" placeholder="include:spf.provider.example ip4:203.0.113.10" required aria-describedby="spf-mechanisms-help"></textarea><br>
+                <small id="spf-mechanisms-help">Supported entries: <code>include:domain</code>, <code>ip4:address</code>, <code>ip6:address</code>, <code>a</code>, and <code>mx</code>. Separate entries with spaces or commas. This generator does not support the <code>redirect=</code> modifier; use your provider's complete SPF value if it relies on redirect. The example IP is reserved for documentation and will not send email.</small>
+              </p>
+              <p>
+                <label for="spf-policy"><strong>Final policy</strong></label><br>
+                <select id="spf-policy" name="policy">
+                  <option value="~all">~all (softfail)</option>
+                  <option value="-all">-all (fail)</option>
+                </select>
+              </p>
+              <p><small>Use <code>-all</code> only after you've verified every legitimate sender. SPF permits at most 10 DNS lookups, including lookups nested inside included records.</small></p>
+              <button class="btn btn--primary" type="submit">Generate SPF draft</button>
+            </form>
+            <div id="spf-output" class="callout" hidden>
+              <p><strong>DNS name:</strong> <code data-spf-host></code></p>
+              <p><strong>TXT value:</strong></p>
+              <pre><code data-spf-record></code></pre>
+              <p><small data-spf-warning></small></p>
+              <button class="btn btn--ghost" type="button" data-copy-spf>Copy SPF record</button>
+              <p data-spf-copy-status role="status" aria-live="polite"></p>
+            </div>
+            <p data-spf-status role="status" aria-live="polite"></p>
+          </section>
+        </div>
+
+        <div id="panel-dmarc-generator" role="tabpanel" aria-labelledby="tab-dmarc-generator" tabindex="0" data-tool-panel hidden>
+          <section class="card">
+            <h2>Draft a DMARC record</h2>
+            <p>Start with monitoring while you inventory legitimate senders and review alignment. A stricter policy can affect mail you did not know was using your domain.</p>
+            <form id="dmarc-generator-form">
+              <p>
+                <label for="dmarc-domain"><strong>Sending domain</strong></label><br>
+                <input id="dmarc-domain" name="domain" type="text" inputmode="url" placeholder="example.com" required>
+              </p>
+              <p>
+                <label for="dmarc-policy"><strong>Policy</strong></label><br>
+                <select id="dmarc-policy" name="policy">
+                  <option value="none">none (monitor)</option>
+                  <option value="quarantine">quarantine</option>
+                  <option value="reject">reject</option>
+                </select>
+              </p>
+              <p>
+                <label for="dmarc-rua"><strong>Aggregate report address (optional)</strong></label><br>
+                <input id="dmarc-rua" name="rua" type="email" autocomplete="email" placeholder="dmarc-reports@example.com">
+                <small>Use an address set up to receive and process DMARC aggregate reports.</small>
+              </p>
+              <button class="btn btn--primary" type="submit">Generate DMARC draft</button>
+            </form>
+            <div id="dmarc-output" class="callout" hidden>
+              <p><strong>DNS name:</strong> <code data-dmarc-host></code></p>
+              <p><strong>TXT value:</strong></p>
+              <pre><code data-dmarc-record></code></pre>
+              <button class="btn btn--ghost" type="button" data-copy-dmarc>Copy DMARC record</button>
+              <p data-dmarc-copy-status role="status" aria-live="polite"></p>
+            </div>
+            <p data-dmarc-status role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+
+      <h2>What does this tool check?</h2>
+      <p>The checker looks for TXT answers at the domain root, at <code>_dmarc.domain</code>, and at the DKIM owner name formed from your selector and <code>_domainkey</code>. It displays matching public records; it does not send a test email or evaluate provider-specific authentication results.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Record</th><th scope="col">Lookup name</th><th scope="col">What the result tells you</th></tr></thead>
+          <tbody>
+            <tr><td>SPF</td><td>Domain root</td><td>Whether a TXT answer beginning with <code>v=spf1</code> is published. Multiple SPF records can cause a permanent error.</td></tr>
+            <tr><td>DKIM</td><td><code>selector._domainkey.domain</code></td><td>Whether TXT data exists at the selector you provide. Your sending service must confirm the selector and signature.</td></tr>
+            <tr><td>DMARC</td><td><code>_dmarc.domain</code></td><td>Whether a TXT answer beginning with <code>v=DMARC1</code> is published and what policy tags it contains.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How should you use the SPF draft?</h2>
+      <p>SPF is published as a TXT record at the sending domain. Before using a generated value, gather the exact mechanisms from every service that sends as that domain, including newsletters, CRM notifications, support systems, and transactional mail. Combine authorized senders in one SPF record rather than adding a second <code>v=spf1</code> record.</p>
+      <p>The generator accepts common mechanisms, but it does not support the <code>redirect=</code> modifier, resolve nested includes, or verify your provider's current instructions. If your existing record uses redirect, preserve the complete value supplied by your provider rather than rebuilding it here. The ten-lookup limit applies across DNS lookups performed by SPF evaluation, including nested mechanisms. Ask your email provider or DNS administrator to validate the completed record before replacing an existing one.</p>
+
+      <h2>How should you use the DMARC draft?</h2>
+      <p>The DMARC policy is published at <code>_dmarc.yourdomain</code>. A policy of <code>p=none</code> requests monitoring without asking receivers to quarantine or reject failing mail. A <code>quarantine</code> or <code>reject</code> policy changes how receivers are asked to handle messages, so move to one only after reviewing reports, confirming alignment, and accounting for all legitimate senders.</p>
+      <p>Aggregate reports can contain technical details about sending sources and authentication outcomes. Use a mailbox or reporting service that can process them, and consider who should have access. This generator creates the basic tags only; it does not choose a reporting vendor or determine the right policy for your organization.</p>
+
+      <h2>What should you verify before changing DNS?</h2>
+      <ol>
+        <li>List every service that sends mail using the domain or a subdomain.</li>
+        <li>Get the current SPF and DKIM values from each provider's setup documentation.</li>
+        <li>Check for existing records and coordinate changes with the DNS owner.</li>
+        <li>Use one SPF record per domain and stay within the SPF DNS-lookup limit.</li>
+        <li>Begin DMARC monitoring before enforcing a stricter policy.</li>
+        <li>Send test messages and inspect authentication results after DNS changes propagate.</li>
+      </ol>
+      <div class="callout">
+        <p><strong>Need the broader checklist?</strong> Read our <a href="/blog/email-deliverability-checklist/">email deliverability guide</a> for authentication, subscriber expectations, unsubscribe handling, and monitoring. If you're choosing an email platform, compare options in our <a href="/best-tools/email-marketing/">email marketing software guide</a>.</p>
+      </div>
+
+      <h2>Where does email software fit after authentication?</h2>
+      <p>DNS authentication is one part of sending. It does not replace consent, list hygiene, unsubscribe handling, or a sending platform that suits your workflow. For an example of a platform to compare, see the <a href={activeCampaignPartner.reviewHref}>{activeCampaignPartner.name} review</a>. A review is not a deliverability guarantee; verify current product details and test your own setup.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Can this tool add records to my DNS?</summary><p>No. It queries public DNS and generates text in your browser. You or your DNS administrator must make and verify any changes with your domain host.</p></details>
+        <details><summary>Can the tool generate a DKIM key?</summary><p>No. Your email provider generates the DKIM key pair and gives you the selector and public-key DNS value. This checker can look up the TXT record when you enter that selector.</p></details>
+        <details><summary>Why does the checker need my DKIM selector?</summary><p>DKIM records are published under a selector-specific name, such as <code>selector1._domainkey.example.com</code>. The selector is assigned by your email provider; there is no single standard selector the checker can safely assume.</p></details>
+        <details><summary>Does an SPF record guarantee delivery to the inbox?</summary><p>No. SPF is one email authentication signal. Inbox placement also depends on DKIM, DMARC alignment, sender reputation, recipient expectations, message quality, and mailbox-provider rules.</p></details>
+        <details><summary>Is <code>p=none</code> the right DMARC policy for every domain?</summary><p>It is often used for monitoring, but the right setup depends on your senders, alignment, reporting, and risk tolerance. Review reports and legitimate mail sources before asking receivers to quarantine or reject messages.</p></details>
+      </div>
+
+      <h2>Technical references</h2>
+      <ul>
+        <li><a href="https://developers.google.com/speed/public-dns/docs/doh">Google Public DNS-over-HTTPS documentation</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc7208">RFC 7208: Sender Policy Framework (SPF)</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc6376">RFC 6376: DomainKeys Identified Mail (DKIM)</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc7489">RFC 7489: Domain-based Message Authentication, Reporting, and Conformance (DMARC)</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  interface DnsTxtAnswer {
+    type: number;
+    data: string;
+  }
+
+  interface DnsResponse {
+    Status: number;
+    Answer?: unknown[];
+  }
+
+  const tool = document.querySelector<HTMLElement>("[data-record-tool]");
+
+  if (tool) {
+    const tabs = Array.from(tool.querySelectorAll<HTMLButtonElement>("[data-tool-tab]"));
+    const tabList = tool.querySelector<HTMLElement>('[role="tablist"]');
+
+    const activateTab = (selectedTab: HTMLButtonElement) => {
+      for (const tab of tabs) {
+        const selected = tab === selectedTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        tab.classList.toggle("btn--primary", selected);
+        tab.classList.toggle("btn--ghost", !selected);
+
+        const panelId = tab.getAttribute("aria-controls");
+        const panel = panelId ? tool.querySelector<HTMLElement>(`#${panelId}`) : null;
+        if (panel) panel.hidden = !selected;
+      }
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => activateTab(tab));
+    }
+
+    tabList?.addEventListener("keydown", (event: KeyboardEvent) => {
+      const currentIndex = tabs.findIndex((tab) => tab === document.activeElement);
+      if (currentIndex < 0 || tabs.length === 0) return;
+
+      let nextIndex: number | null = null;
+      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      activateTab(tabs[nextIndex]);
+    });
+
+    const domainPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+    const selectorPattern = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$/i;
+
+    const normalizeDomain = (value: string): string | null => {
+      const domain = value.trim().replace(/\.$/, "").toLowerCase();
+      return domainPattern.test(domain) ? domain : null;
+    };
+
+    const decodeTxtData = (data: string): string => {
+      const segments = data.match(/"(?:\\.|[^"\\])*"/g);
+      if (!segments) return data.trim();
+      return segments.map((segment) => segment.slice(1, -1).replace(/\\(["\\])/g, "$1")).join("");
+    };
+
+    const isDnsResponse = (value: unknown): value is DnsResponse =>
+      typeof value === "object" &&
+      value !== null &&
+      "Status" in value &&
+      typeof value.Status === "number" &&
+      (!("Answer" in value) || Array.isArray(value.Answer));
+
+    const isDnsTxtAnswer = (value: unknown): value is DnsTxtAnswer =>
+      typeof value === "object" &&
+      value !== null &&
+      "type" in value &&
+      value.type === 16 &&
+      "data" in value &&
+      typeof value.data === "string";
+
+    const queryTxtRecords = async (name: string): Promise<string[]> => {
+      const url = new URL("https://dns.google/resolve");
+      url.searchParams.set("name", name);
+      url.searchParams.set("type", "TXT");
+
+      const response = await fetch(url, { headers: { accept: "application/dns-json" } });
+      if (!response.ok) throw new Error(`Google DNS returned HTTP ${response.status}.`);
+
+      const payload: unknown = await response.json();
+      if (!isDnsResponse(payload)) throw new Error("Google DNS returned an unexpected response.");
+      if (payload.Status !== 0 && payload.Status !== 3) {
+        throw new Error(`Google DNS returned response code ${payload.Status}.`);
+      }
+
+      const answers = Array.isArray(payload.Answer) ? payload.Answer : [];
+      return answers.filter(isDnsTxtAnswer).map((answer) => decodeTxtData(answer.data));
+    };
+
+    const showDnsResult = (
+      kind: "spf" | "dkim" | "dmarc",
+      records: string[],
+      lookupName: string,
+      error?: string
+    ) => {
+      const message = tool.querySelector<HTMLElement>(`[data-record-message="${kind}"]`);
+      const list = tool.querySelector<HTMLUListElement>(`[data-record-list="${kind}"]`);
+      if (!message || !list) return;
+
+      list.replaceChildren();
+      if (error) {
+        message.textContent = `Lookup failed: ${error}`;
+        return;
+      }
+
+      if (records.length === 0) {
+        message.textContent = `No matching TXT record found at ${lookupName}.`;
+        return;
+      }
+
+      message.textContent = `${records.length} TXT record${records.length === 1 ? "" : "s"} found at ${lookupName}.`;
+      if (kind === "spf" && records.length > 1) {
+        message.textContent += " Multiple SPF records can cause an SPF permanent error.";
+      }
+      if (kind === "dmarc" && records.length > 1) {
+        message.textContent += " Multiple DMARC records may make the policy invalid.";
+      }
+
+      for (const record of records) {
+        const item = document.createElement("li");
+        const code = document.createElement("code");
+        code.textContent = record;
+        item.append(code);
+        list.append(item);
+      }
+    };
+
+    const checkForm = tool.querySelector<HTMLFormElement>("#dns-check-form");
+    const checkButton = tool.querySelector<HTMLButtonElement>("[data-check-button]");
+    const dnsStatus = tool.querySelector<HTMLElement>("#dns-status");
+
+    checkForm?.addEventListener("submit", async (event: SubmitEvent) => {
+      event.preventDefault();
+      const domainField = tool.querySelector<HTMLInputElement>("#dns-domain");
+      const selectorField = tool.querySelector<HTMLInputElement>("#dkim-selector");
+      const domain = normalizeDomain(domainField?.value ?? "");
+      const selector = selectorField?.value.trim() ?? "";
+
+      if (!domain) {
+        if (dnsStatus) dnsStatus.textContent = "Enter a valid domain, such as example.com.";
+        domainField?.focus();
+        return;
+      }
+      if (selector && !selectorPattern.test(selector)) {
+        if (dnsStatus) dnsStatus.textContent = "Enter a valid DKIM selector using letters, numbers, hyphens, or dots.";
+        selectorField?.focus();
+        return;
+      }
+
+      if (checkButton) checkButton.disabled = true;
+      if (dnsStatus) dnsStatus.textContent = "Querying public DNS through Google DNS-over-HTTPS…";
+
+      const tasks: Array<{
+        kind: "spf" | "dkim" | "dmarc";
+        name: string;
+        matches: (records: string[]) => string[];
+      }> = [
+        {
+          kind: "spf",
+          name: domain,
+          matches: (records) => records.filter((record) => /^v=spf1(?:\s|$)/i.test(record))
+        },
+        {
+          kind: "dmarc",
+          name: `_dmarc.${domain}`,
+          matches: (records) => records.filter((record) => /^v=dmarc1(?:\s|;|$)/i.test(record))
+        }
+      ];
+
+      if (selector) {
+        tasks.push({
+          kind: "dkim",
+          name: `${selector.toLowerCase()}._domainkey.${domain}`,
+          matches: (records) => records
+        });
+      } else {
+        const dkimMessage = tool.querySelector<HTMLElement>('[data-record-message="dkim"]');
+        const dkimList = tool.querySelector<HTMLUListElement>('[data-record-list="dkim"]');
+        if (dkimMessage) dkimMessage.textContent = "Enter the DKIM selector assigned by your email provider to check its TXT record.";
+        dkimList?.replaceChildren();
+      }
+
+      let failedLookups = 0;
+      await Promise.all(tasks.map(async ({ kind, name, matches }) => {
+        try {
+          const records = await queryTxtRecords(name);
+          showDnsResult(kind, matches(records), name);
+        } catch (error) {
+          failedLookups += 1;
+          showDnsResult(kind, [], name, error instanceof Error ? error.message : "Unknown lookup error.");
+        }
+      }));
+
+      if (dnsStatus) {
+        dnsStatus.textContent = failedLookups
+          ? `DNS checks finished with ${failedLookups} lookup error${failedLookups === 1 ? "" : "s"}. Review each result above.`
+          : "DNS checks finished. A record match does not test a sent message or guarantee inbox placement.";
+      }
+      if (checkButton) checkButton.disabled = false;
+    });
+
+    const isValidIpv4 = (value: string): boolean => {
+      const [address, prefix, extra] = value.split("/");
+      if (extra !== undefined) return false;
+      const octets = address.split(".");
+      if (octets.length !== 4 || !octets.every((octet) => /^\d{1,3}$/.test(octet) && Number(octet) <= 255)) {
+        return false;
+      }
+      return prefix === undefined || (/^\d{1,2}$/.test(prefix) && Number(prefix) <= 32);
+    };
+
+    const isValidIpv6 = (value: string): boolean => {
+      const [address, prefix, extra] = value.split("/");
+      if (extra !== undefined) return false;
+      try {
+        new URL(`http://[${address}]/`);
+      } catch {
+        return false;
+      }
+      return prefix === undefined || (/^\d{1,3}$/.test(prefix) && Number(prefix) <= 128);
+    };
+
+    const normalizeSpfMechanism = (mechanism: string): string => {
+      const value = mechanism.trim().toLowerCase();
+      if (value === "a" || value === "mx") return value;
+      if (value.startsWith("include:")) {
+        const includeDomain = normalizeDomain(value.slice("include:".length));
+        if (includeDomain) return `include:${includeDomain}`;
+      }
+      if (value.startsWith("ip4:") && isValidIpv4(value.slice("ip4:".length))) return value;
+      if (value.startsWith("ip6:") && isValidIpv6(value.slice("ip6:".length))) return value;
+      throw new Error(`Unsupported or invalid SPF mechanism: ${mechanism}`);
+    };
+
+    const spfForm = tool.querySelector<HTMLFormElement>("#spf-generator-form");
+    spfForm?.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      const domainField = tool.querySelector<HTMLInputElement>("#spf-domain");
+      const mechanismsField = tool.querySelector<HTMLTextAreaElement>("#spf-mechanisms");
+      const policyField = tool.querySelector<HTMLSelectElement>("#spf-policy");
+      const output = tool.querySelector<HTMLElement>("#spf-output");
+      const host = tool.querySelector<HTMLElement>("[data-spf-host]");
+      const record = tool.querySelector<HTMLElement>("[data-spf-record]");
+      const warning = tool.querySelector<HTMLElement>("[data-spf-warning]");
+      const status = tool.querySelector<HTMLElement>("[data-spf-status]");
+
+      if (!domainField || !mechanismsField || !policyField || !output || !host || !record || !warning || !status) return;
+
+      try {
+        const domain = normalizeDomain(domainField.value);
+        if (!domain) throw new Error("Enter a valid domain, such as example.com.");
+        if (policyField.value !== "~all" && policyField.value !== "-all") {
+          throw new Error("Choose either softfail (~all) or fail (-all).");
+        }
+
+        const inputs = mechanismsField.value.split(/[,\s]+/).filter(Boolean);
+        const mechanisms = Array.from(new Set(inputs.map(normalizeSpfMechanism)));
+        if (mechanisms.length === 0) throw new Error("Enter at least one authorized sender mechanism.");
+        const dnsMechanismCount = mechanisms.filter((item) => item.startsWith("include:") || item === "a" || item === "mx").length;
+        if (dnsMechanismCount > 10) throw new Error("This draft has more than 10 direct DNS-lookup mechanisms.");
+
+        host.textContent = `${domain} (often entered as @ in a DNS control panel)`;
+        record.textContent = `v=spf1 ${mechanisms.join(" ")} ${policyField.value}`;
+        warning.textContent = "This is a draft. SPF's 10-lookup limit includes nested lookups inside include records; this tool does not resolve that chain. Have your provider or DNS administrator validate the complete record.";
+        output.hidden = false;
+        status.textContent = "SPF draft generated. Confirm every mechanism and the final policy before publishing.";
+      } catch (error) {
+        output.hidden = true;
+        status.textContent = error instanceof Error ? error.message : "Could not generate the SPF draft.";
+      }
+    });
+
+    const dmarcForm = tool.querySelector<HTMLFormElement>("#dmarc-generator-form");
+    dmarcForm?.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      const domainField = tool.querySelector<HTMLInputElement>("#dmarc-domain");
+      const policyField = tool.querySelector<HTMLSelectElement>("#dmarc-policy");
+      const ruaField = tool.querySelector<HTMLInputElement>("#dmarc-rua");
+      const output = tool.querySelector<HTMLElement>("#dmarc-output");
+      const host = tool.querySelector<HTMLElement>("[data-dmarc-host]");
+      const record = tool.querySelector<HTMLElement>("[data-dmarc-record]");
+      const status = tool.querySelector<HTMLElement>("[data-dmarc-status]");
+
+      if (!domainField || !policyField || !ruaField || !output || !host || !record || !status) return;
+
+      try {
+        const domain = normalizeDomain(domainField.value);
+        const policy = policyField.value;
+        const reportAddress = ruaField.value.trim();
+        if (!domain) throw new Error("Enter a valid domain, such as example.com.");
+        if (!["none", "quarantine", "reject"].includes(policy)) throw new Error("Choose a valid DMARC policy.");
+        if (reportAddress && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reportAddress)) {
+          throw new Error("Enter a valid aggregate report email address or leave the field blank.");
+        }
+
+        host.textContent = `_dmarc.${domain}`;
+        record.textContent = `v=DMARC1; p=${policy}${reportAddress ? `; rua=mailto:${reportAddress}` : ""};`;
+        output.hidden = false;
+        status.textContent = "DMARC draft generated. Review the policy, reporting address, and sender alignment before publishing.";
+      } catch (error) {
+        output.hidden = true;
+        status.textContent = error instanceof Error ? error.message : "Could not generate the DMARC draft.";
+      }
+    });
+
+    const copyRecord = async (recordSelector: string, statusSelector: string) => {
+      const record = tool.querySelector<HTMLElement>(recordSelector);
+      const status = tool.querySelector<HTMLElement>(statusSelector);
+      if (!record || !status || !record.textContent) return;
+
+      try {
+        await navigator.clipboard.writeText(record.textContent);
+        status.textContent = "Record copied.";
+      } catch {
+        status.textContent = "Clipboard access failed. Select and copy the record manually.";
+      }
+    };
+
+    tool.querySelector<HTMLButtonElement>("[data-copy-spf]")?.addEventListener("click", () => {
+      void copyRecord("[data-spf-record]", "[data-spf-copy-status]");
+    });
+    tool.querySelector<HTMLButtonElement>("[data-copy-dmarc]")?.addEventListener("click", () => {
+      void copyRecord("[data-dmarc-record]", "[data-dmarc-copy-status]");
+    });
+  }
+</script>

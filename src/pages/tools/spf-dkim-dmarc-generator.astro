@@ -51,24 +51,24 @@ const structuredData = {
           <section class="card">
             <h2>Check public DNS records</h2>
             <p>Enter the sending domain. For a DKIM lookup, also enter the selector supplied by your email provider, such as <code>selector1</code> or <code>google</code>.</p>
-            <form id="dns-check-form">
-              <p>
-                <label for="dns-domain"><strong>Sending domain</strong></label><br>
+            <form id="dns-check-form" class="tool-form">
+              <div class="tool-field">
+                <label for="dns-domain"><strong>Sending domain</strong></label>
                 <input id="dns-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="example.com" required aria-describedby="dns-domain-help">
                 <small id="dns-domain-help">Enter a domain only, without <code>https://</code> or a path.</small>
-              </p>
-              <p>
-                <label for="dkim-selector"><strong>DKIM selector (optional)</strong></label><br>
+              </div>
+              <div class="tool-field">
+                <label for="dkim-selector"><strong>DKIM selector (optional)</strong></label>
                 <input id="dkim-selector" name="selector" type="text" autocomplete="off" placeholder="selector1" aria-describedby="dkim-selector-help">
                 <small id="dkim-selector-help">Find the selector in your provider's DKIM setup. The lookup checks <code>selector._domainkey.domain</code>.</small>
-              </p>
+              </div>
               <button class="btn btn--primary" type="submit" data-check-button>Check records</button>
             </form>
-            <p id="dns-status" role="status" aria-live="polite">Results will appear here after a lookup.</p>
-            <p><small>The checker sends DNS query names to Google's public DNS-over-HTTPS service. It does not send your inputs to this site's server or save the results.</small></p>
+            <p id="dns-status" class="tool-status" role="status" aria-live="polite">Results will appear here after a lookup.</p>
+            <p class="tool-note"><small>The checker sends DNS query names to Google's public DNS-over-HTTPS service. It does not send your inputs to this site's server or save the results.</small></p>
           </section>
 
-          <div class="grid grid--3">
+          <div class="grid grid--2 tool-results">
             <section class="card" aria-labelledby="spf-result-title">
               <h3 id="spf-result-title">SPF</h3>
               <p data-record-message="spf">Not checked yet.</p>
@@ -92,24 +92,25 @@ const structuredData = {
           <section class="card">
             <h2>Draft an SPF record</h2>
             <p>Use mechanisms copied from the instructions for every service authorized to send mail for this domain. This form does not look up providers or decide which senders belong in your record.</p>
-            <form id="spf-generator-form">
-              <p>
-                <label for="spf-domain"><strong>Sending domain</strong></label><br>
+            <form id="spf-generator-form" class="tool-form">
+              <div class="tool-field">
+                <label for="spf-domain"><strong>Sending domain</strong></label>
                 <input id="spf-domain" name="domain" type="text" inputmode="url" placeholder="example.com" required>
-              </p>
-              <p>
-                <label for="spf-mechanisms"><strong>Authorized mechanisms</strong></label><br>
-                <textarea id="spf-mechanisms" name="mechanisms" rows="3" placeholder="include:spf.provider.example ip4:203.0.113.10" required aria-describedby="spf-mechanisms-help"></textarea><br>
+              </div>
+              <div class="tool-field tool-field--wide">
+                <label for="spf-mechanisms"><strong>Authorized mechanisms</strong></label>
+                <textarea id="spf-mechanisms" name="mechanisms" rows="3" placeholder="include:spf.provider.example ip4:203.0.113.10" required aria-describedby="spf-mechanisms-help"></textarea>
                 <small id="spf-mechanisms-help">Supported entries: <code>include:domain</code>, <code>ip4:address</code>, <code>ip6:address</code>, <code>a</code>, and <code>mx</code>. Separate entries with spaces or commas. This generator does not support the <code>redirect=</code> modifier; use your provider's complete SPF value if it relies on redirect. The example IP is reserved for documentation and will not send email.</small>
-              </p>
-              <p>
-                <label for="spf-policy"><strong>Final policy</strong></label><br>
+              </div>
+              <div class="tool-field">
+                <label for="spf-policy"><strong>Final policy</strong></label>
                 <select id="spf-policy" name="policy">
                   <option value="~all">~all (softfail)</option>
                   <option value="-all">-all (fail)</option>
                 </select>
-              </p>
-              <p><small>Use <code>-all</code> only after you've verified every legitimate sender. SPF permits at most 10 DNS lookups, including lookups nested inside included records.</small></p>
+                <small>Use <code>-all</code> only after you've verified every legitimate sender.</small>
+              </div>
+              <p class="tool-form__note">SPF permits at most 10 DNS lookups, including lookups nested inside included records.</p>
               <button class="btn btn--primary" type="submit">Generate SPF draft</button>
             </form>
             <div id="spf-output" class="callout" hidden>
@@ -120,7 +121,7 @@ const structuredData = {
               <button class="btn btn--ghost" type="button" data-copy-spf>Copy SPF record</button>
               <p data-spf-copy-status role="status" aria-live="polite"></p>
             </div>
-            <p data-spf-status role="status" aria-live="polite"></p>
+            <p class="tool-status" data-spf-status role="status" aria-live="polite"></p>
           </section>
         </div>
 
@@ -128,24 +129,24 @@ const structuredData = {
           <section class="card">
             <h2>Draft a DMARC record</h2>
             <p>Start with monitoring while you inventory legitimate senders and review alignment. A stricter policy can affect mail you did not know was using your domain.</p>
-            <form id="dmarc-generator-form">
-              <p>
-                <label for="dmarc-domain"><strong>Sending domain</strong></label><br>
+            <form id="dmarc-generator-form" class="tool-form">
+              <div class="tool-field">
+                <label for="dmarc-domain"><strong>Sending domain</strong></label>
                 <input id="dmarc-domain" name="domain" type="text" inputmode="url" placeholder="example.com" required>
-              </p>
-              <p>
-                <label for="dmarc-policy"><strong>Policy</strong></label><br>
+              </div>
+              <div class="tool-field">
+                <label for="dmarc-policy"><strong>Policy</strong></label>
                 <select id="dmarc-policy" name="policy">
                   <option value="none">none (monitor)</option>
                   <option value="quarantine">quarantine</option>
                   <option value="reject">reject</option>
                 </select>
-              </p>
-              <p>
-                <label for="dmarc-rua"><strong>Aggregate report address (optional)</strong></label><br>
+              </div>
+              <div class="tool-field tool-field--wide">
+                <label for="dmarc-rua"><strong>Aggregate report address (optional)</strong></label>
                 <input id="dmarc-rua" name="rua" type="email" autocomplete="email" placeholder="dmarc-reports@example.com">
                 <small>Use an address set up to receive and process DMARC aggregate reports.</small>
-              </p>
+              </div>
               <button class="btn btn--primary" type="submit">Generate DMARC draft</button>
             </form>
             <div id="dmarc-output" class="callout" hidden>
@@ -155,7 +156,7 @@ const structuredData = {
               <button class="btn btn--ghost" type="button" data-copy-dmarc>Copy DMARC record</button>
               <p data-dmarc-copy-status role="status" aria-live="polite"></p>
             </div>
-            <p data-dmarc-status role="status" aria-live="polite"></p>
+            <p class="tool-status" data-dmarc-status role="status" aria-live="polite"></p>
           </section>
         </div>
       </div>

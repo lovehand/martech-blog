@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 import { affiliates } from "../../data/affiliates";
 
-const title = "Free SPF, DKIM & DMARC Checker and Generator";
-const description = "Check SPF, DKIM, and DMARC records with Google's public DNS service, then draft SPF and DMARC TXT records. Confirm every value before publishing.";
+const title = "SPF, DKIM & DMARC Record Checker | Free DNS Lookup";
+const description = "Look up SPF, DKIM and DMARC DNS records for your domain. Draft SPF and DMARC TXT values, then verify them with your email provider before publishing.";
 const canonical = "https://martech.blog/tools/spf-dkim-dmarc-generator/";
 const activeCampaignPartner = affiliates.activecampaign;
 const structuredData = {
@@ -28,8 +28,8 @@ const structuredData = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Email authentication</span></nav>
       <span class="eyebrow">Free email operations tool</span>
-      <h1>SPF, DKIM &amp; DMARC checker and generator</h1>
-      <p class="lead">Use this free SPF, DKIM, and DMARC checker to query public DNS records, then draft SPF and DMARC TXT records from sender details you verify with your email provider. It does not publish changes or generate DKIM keys. Check DNS first, confirm every sender, and ask your domain administrator before updating records.</p>
+      <h1>SPF, DKIM &amp; DMARC record checker</h1>
+      <p class="lead">Check your domain's SPF and DMARC DNS records, and look up a DKIM record using your provider's selector. This free tool also drafts SPF and DMARC TXT values. It doesn't validate sent messages, generate DKIM keys, or change DNS, so confirm every draft with your provider before publishing.</p>
       <AffiliateDisclosure />
     </div>
   </section>
@@ -49,7 +49,7 @@ const structuredData = {
 
         <div id="panel-dns-check" role="tabpanel" aria-labelledby="tab-dns-check" tabindex="0" data-tool-panel>
           <section class="card">
-            <h2>Check public DNS records</h2>
+            <h2>Look up email authentication DNS records</h2>
             <p>Enter the sending domain. For a DKIM lookup, also enter the selector supplied by your email provider, such as <code>selector1</code> or <code>google</code>.</p>
             <form id="dns-check-form" class="tool-form">
               <div class="tool-field">
@@ -161,26 +161,38 @@ const structuredData = {
         </div>
       </div>
 
-      <h2>What does this tool check?</h2>
-      <p>The checker looks for TXT answers at the domain root, at <code>_dmarc.domain</code>, and at the DKIM owner name formed from your selector and <code>_domainkey</code>. It displays matching public records; it does not send a test email or evaluate provider-specific authentication results.</p>
+      <h2>How do you check SPF, DKIM and DMARC records?</h2>
+      <ol>
+        <li>Enter the domain used for the mail you want to check. Don't include a URL or email address.</li>
+        <li>For a DKIM record lookup, add the selector from your sending provider's DKIM setup. Leave it blank if you only need SPF and DMARC.</li>
+        <li>Select <strong>Check records</strong>. Compare the returned TXT values with your provider's instructions and any existing DNS entries.</li>
+        <li>After any change, run the lookup again and inspect a test message's authentication results. Cached DNS answers can take time to update.</li>
+      </ol>
+      <p>For example, checking <code>example.com</code> with selector <code>selector1</code> queries the three names below. Your provider may use a different sending domain or selector, so repeat the check for each relevant setup.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col">Record</th><th scope="col">Lookup name</th><th scope="col">What the result tells you</th></tr></thead>
+          <thead><tr><th scope="col">Record</th><th scope="col">Example lookup name</th><th scope="col">What the result tells you</th></tr></thead>
           <tbody>
-            <tr><td>SPF</td><td>Domain root</td><td>Whether a TXT answer beginning with <code>v=spf1</code> is published. Multiple SPF records can cause a permanent error.</td></tr>
-            <tr><td>DKIM</td><td><code>selector._domainkey.domain</code></td><td>Whether TXT data exists at the selector you provide. Your sending service must confirm the selector and signature.</td></tr>
-            <tr><td>DMARC</td><td><code>_dmarc.domain</code></td><td>Whether a TXT answer beginning with <code>v=DMARC1</code> is published and what policy tags it contains.</td></tr>
+            <tr><td>SPF</td><td><code>example.com</code></td><td>Whether a TXT answer beginning with <code>v=spf1</code> is published at the queried domain. Multiple SPF records can cause a permanent error.</td></tr>
+            <tr><td>DKIM</td><td><code>selector1._domainkey.example.com</code></td><td>Whether TXT data exists at the selector you provide. The lookup doesn't validate the key or a message signature.</td></tr>
+            <tr><td>DMARC</td><td><code>_dmarc.example.com</code></td><td>Whether a TXT answer beginning with <code>v=DMARC1</code> is published at that exact name and what tags it contains.</td></tr>
           </tbody>
         </table>
       </div>
+      <p>This is a DNS record lookup, not a complete SPF, DKIM or DMARC validator. It doesn't trace nested SPF lookups, check DKIM keys, discover inherited DMARC policies, or test whether a sent message passes authentication.</p>
 
-      <h2>How should you use the SPF draft?</h2>
+      <h2>How do you use the SPF record generator?</h2>
       <p>SPF is published as a TXT record at the sending domain. Before using a generated value, gather the exact mechanisms from every service that sends as that domain, including newsletters, CRM notifications, support systems, and transactional mail. Combine authorized senders in one SPF record rather than adding a second <code>v=spf1</code> record.</p>
       <p>The generator accepts common mechanisms, but it does not support the <code>redirect=</code> modifier, resolve nested includes, or verify your provider's current instructions. If your existing record uses redirect, preserve the complete value supplied by your provider rather than rebuilding it here. The ten-lookup limit applies across DNS lookups performed by SPF evaluation, including nested mechanisms. Ask your email provider or DNS administrator to validate the completed record before replacing an existing one.</p>
 
-      <h2>How should you use the DMARC draft?</h2>
+      <h2>How do you use the DMARC record generator?</h2>
       <p>The DMARC policy is published at <code>_dmarc.yourdomain</code>. A policy of <code>p=none</code> requests monitoring without asking receivers to quarantine or reject failing mail. A <code>quarantine</code> or <code>reject</code> policy changes how receivers are asked to handle messages, so move to one only after reviewing reports, confirming alignment, and accounting for all legitimate senders.</p>
       <p>Aggregate reports can contain technical details about sending sources and authentication outcomes. Use a mailbox or reporting service that can process them, and consider who should have access. This generator creates the basic tags only; it does not choose a reporting vendor or determine the right policy for your organization.</p>
+
+      <h2>Why might a DNS record lookup return no result?</h2>
+      <p>First check the spelling and confirm that you're looking at the domain used by the sending service. For DKIM, a different selector or sending domain can lead to a different DNS name. Ask the provider for the correct selector rather than guessing.</p>
+      <p>For DMARC, a missing TXT record at the exact name checked doesn't necessarily mean a subdomain has no applicable policy. A receiving server may discover a policy higher in the DNS tree; this tool doesn't perform that discovery. Check the relevant parent domain and consult your email provider or DNS administrator.</p>
+      <p>If you've just added a record, cached answers may still show an earlier result. DNS lookup errors are different from a missing record: retry later or ask your DNS administrator to investigate the error shown.</p>
 
       <h2>What should you verify before changing DNS?</h2>
       <ol>
@@ -200,8 +212,11 @@ const structuredData = {
 
       <h2>Frequently asked questions</h2>
       <div class="faq">
+        <details><summary>Is this SPF, DKIM and DMARC checker free?</summary><p>Yes. You can look up public records and draft SPF or DMARC values without signing up. The lookup sends the queried DNS names to Google Public DNS.</p></details>
+        <details><summary>Can I check DKIM without a selector?</summary><p>Not with this tool. Ask each sending provider for its selector, then enter it with the domain used in that provider's DKIM setup. Different senders can use different selectors.</p></details>
+        <details><summary>Does this SPF checker count all DNS lookups?</summary><p>No. It displays the published SPF TXT record but doesn't follow nested includes or redirects to count the lookups used during SPF evaluation. Have the full record checked before publishing.</p></details>
         <details><summary>Can this tool add records to my DNS?</summary><p>No. It queries public DNS and generates text in your browser. You or your DNS administrator must make and verify any changes with your domain host.</p></details>
-        <details><summary>Can the tool generate a DKIM key?</summary><p>No. Your email provider generates the DKIM key pair and gives you the selector and public-key DNS value. This checker can look up the TXT record when you enter that selector.</p></details>
+        <details><summary>Can the tool generate a DKIM key?</summary><p>No. Your email provider or mail administrator supplies the selector and public-key DNS value. This checker can look up the TXT record when you enter that selector.</p></details>
         <details><summary>Why does the checker need my DKIM selector?</summary><p>DKIM records are published under a selector-specific name, such as <code>selector1._domainkey.example.com</code>. The selector is assigned by your email provider; there is no single standard selector the checker can safely assume.</p></details>
         <details><summary>Does an SPF record guarantee delivery to the inbox?</summary><p>No. SPF is one email authentication signal. Inbox placement also depends on DKIM, DMARC alignment, sender reputation, recipient expectations, message quality, and mailbox-provider rules.</p></details>
         <details><summary>Is <code>p=none</code> the right DMARC policy for every domain?</summary><p>It is often used for monitoring, but the right setup depends on your senders, alignment, reporting, and risk tolerance. Review reports and legitimate mail sources before asking receivers to quarantine or reject messages.</p></details>
@@ -212,7 +227,7 @@ const structuredData = {
         <li><a href="https://developers.google.com/speed/public-dns/docs/doh">Google Public DNS-over-HTTPS documentation</a></li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc7208">RFC 7208: Sender Policy Framework (SPF)</a></li>
         <li><a href="https://www.rfc-editor.org/rfc/rfc6376">RFC 6376: DomainKeys Identified Mail (DKIM)</a></li>
-        <li><a href="https://www.rfc-editor.org/rfc/rfc7489">RFC 7489: Domain-based Message Authentication, Reporting, and Conformance (DMARC)</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc9989">RFC 9989: Domain-based Message Authentication, Reporting, and Conformance (DMARC)</a></li>
       </ul>
     </article>
   </div>

@@ -1,0 +1,214 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+
+const title = "Free Bulk UTM Builder | Campaign URL Generator";
+const description = "Build campaign tracking links in bulk with this free UTM builder. Add shared parameters to multiple URLs, then copy or download the results as CSV.";
+const canonical = "https://martech.blog/tools/bulk-utm-builder/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Bulk UTM Builder",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  description,
+  url: canonical,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD"
+  }
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Bulk UTM builder</span></nav>
+      <span class="eyebrow">Free campaign tracking tool</span>
+      <h1>Bulk UTM builder</h1>
+      <p class="lead">Tag several campaign URLs at once instead of editing each link by hand. Add your destinations and shared UTM values, then copy the links or download a CSV. Check your naming and test each destination before launching.</p>
+      <AffiliateDisclosure />
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you build:</strong> Use the same values only for links that share a source, medium and campaign. Don't put names, email addresses or other personal information in URLs or UTM values.</p>
+      </div>
+
+      <div data-record-tool>
+        <section class="card">
+          <h2>Build campaign URLs in bulk</h2>
+          <p>Enter one complete HTTP or HTTPS destination per line. The same values will be applied to every URL in the list.</p>
+          <form id="utm-builder-form" class="tool-form">
+            <div class="tool-field tool-field--wide">
+              <label for="utm-urls"><strong>Destination URLs</strong></label>
+              <textarea id="utm-urls" name="urls" rows="5" placeholder={"https://example.com/guide\nhttps://example.com/pricing"} required aria-describedby="utm-urls-help"></textarea>
+              <small id="utm-urls-help">One URL per line. Existing query parameters and fragments are retained, but their encoding may change. Credentials in URLs aren't accepted.</small>
+            </div>
+            <div class="tool-field">
+              <label for="utm-source"><strong>Campaign source</strong></label>
+              <input id="utm-source" name="utm_source" type="text" placeholder="newsletter" required>
+              <small>The platform or partner sending traffic.</small>
+            </div>
+            <div class="tool-field">
+              <label for="utm-medium"><strong>Campaign medium</strong></label>
+              <input id="utm-medium" name="utm_medium" type="text" placeholder="email" required>
+              <small>The marketing channel, such as email or paid_social.</small>
+            </div>
+            <div class="tool-field">
+              <label for="utm-campaign"><strong>Campaign name</strong></label>
+              <input id="utm-campaign" name="utm_campaign" type="text" placeholder="spring_launch" required>
+            </div>
+            <div class="tool-field">
+              <label for="utm-content"><strong>Campaign content (optional)</strong></label>
+              <input id="utm-content" name="utm_content" type="text" placeholder="header_cta">
+            </div>
+            <div class="tool-field">
+              <label for="utm-term"><strong>Campaign term (optional)</strong></label>
+              <input id="utm-term" name="utm_term" type="text" placeholder="crm_software">
+            </div>
+            <div class="tool-field">
+              <label for="utm-id"><strong>Campaign ID (optional)</strong></label>
+              <input id="utm-id" name="utm_id" type="text" placeholder="campaign_01">
+            </div>
+            <p class="tool-form__note">Supplied values replace matching UTM parameters already on a destination. Blank optional fields leave existing values unchanged. Values keep their capitalization.</p>
+            <button class="btn btn--primary" type="submit">Build campaign URLs</button>
+          </form>
+          <p id="utm-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>Links are generated in your browser. This tool doesn't save them or send them to a link-shortening service.</small></p>
+          <noscript><p>Enable JavaScript to build campaign URLs.</p></noscript>
+        </section>
+
+        <div id="utm-results" class="callout" hidden>
+          <div class="tool-field">
+            <label for="utm-output"><strong>Tagged URLs</strong></label>
+            <textarea id="utm-output" rows="6" readonly></textarea>
+          </div>
+          <p><button class="btn btn--primary" type="button" id="utm-copy">Copy URLs</button> <button class="btn btn--ghost" type="button" id="utm-download">Download CSV</button></p>
+          <p id="utm-copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <h2>How do you build multiple UTM links?</h2>
+      <ol>
+        <li>Paste one destination URL per line and enter the shared source, medium and campaign name.</li>
+        <li>Add content, term or campaign ID only when the same value applies to every link in the batch.</li>
+        <li>Build the URLs, review them and copy the list or download a CSV. Create a separate batch when values differ.</li>
+        <li>Open the links and check the campaign values in your analytics reports after launch.</li>
+      </ol>
+      <p>For example, you might tag two landing pages for a newsletter with <code>utm_source=newsletter</code>, <code>utm_medium=email</code> and <code>utm_campaign=spring_launch</code>. If each link needs its own <code>utm_content</code>, generate separate batches for those values.</p>
+
+      <h2>What happens to existing URL parameters?</h2>
+      <p>The builder keeps other query parameters and places UTM values before any fragment, such as <code>#pricing</code>. It replaces a matching UTM parameter when you supply a value, including any duplicates for that parameter. A blank optional field leaves that parameter as it was.</p>
+      <p>Adding parameters can change a query string's encoding. Signed URLs and links with strict query requirements may stop working, so check with the service that created them before adding tags.</p>
+      <p>UTM values are case-sensitive in Google Analytics, so agree on a naming convention before you build a batch. This tool preserves your capitalization; it doesn't check whether your values match your team's rules.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Which UTM parameters should I use?</summary><p>Google recommends including source, medium and campaign in custom campaign URLs. Add content, term or campaign ID when they answer a specific reporting need.</p></details>
+        <details><summary>Can I use a different campaign value for each URL?</summary><p>Each batch uses the same values for every destination. Run another batch when a source, medium, campaign or optional value needs to change.</p></details>
+        <details><summary>Does this tool shorten links or track clicks?</summary><p>No. It creates tagged URLs; it doesn't shorten links, publish them or measure clicks. Your analytics setup is responsible for reporting campaign traffic.</p></details>
+        <details><summary>Should I add UTM tags to internal links?</summary><p>Use campaign tags for external entry links, such as email or partner placements. Tagging ordinary links between your own pages can make acquisition reporting harder to interpret.</p></details>
+        <details><summary>Do these links guarantee correct attribution?</summary><p>No. UTM tags supply campaign information, but reporting also depends on your analytics setup, consent, redirects and other factors. Test the final destination and check the resulting reports.</p></details>
+      </div>
+
+      <div class="callout"><p>For examples and a shared naming dictionary, read the <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a>. For measurement beyond tagged visits, see our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>.</p></div>
+      <p>Reference: <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google Analytics guidance on campaign URL parameters</a>.</p>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#utm-builder-form");
+  const results = document.querySelector<HTMLElement>("#utm-results");
+  const output = document.querySelector<HTMLTextAreaElement>("#utm-output");
+  const status = document.querySelector<HTMLElement>("#utm-status");
+  const copyStatus = document.querySelector<HTMLElement>("#utm-copy-status");
+  const copyButton = document.querySelector<HTMLButtonElement>("#utm-copy");
+  const downloadButton = document.querySelector<HTMLButtonElement>("#utm-download");
+
+  if (form && results && output && status && copyStatus && copyButton && downloadButton) {
+    let generatedUrls: string[] = [];
+
+    form.addEventListener("input", () => {
+      generatedUrls = [];
+      results.hidden = true;
+      output.value = "";
+      status.textContent = "";
+      copyStatus.textContent = "";
+    });
+
+    form.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      generatedUrls = [];
+      results.hidden = true;
+      output.value = "";
+      copyStatus.textContent = "";
+
+      const data = new FormData(form);
+      const parameters = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"]
+        .map((name) => [name, String(data.get(name) ?? "").trim()] as const);
+
+      if (parameters.slice(0, 3).some(([, value]) => !value)) {
+        status.textContent = "Enter a source, medium and campaign name.";
+        return;
+      }
+
+      const lines = String(data.get("urls") ?? "").split(/\r?\n/);
+      const urls: string[] = [];
+      for (const [index, line] of lines.entries()) {
+        const value = line.trim();
+        if (!value) continue;
+
+        let url: URL;
+        try {
+          url = new URL(value);
+        } catch {
+          status.textContent = `Line ${index + 1} isn't a valid URL. Enter a complete HTTP or HTTPS URL.`;
+          return;
+        }
+        if (!/^https?:\/\//i.test(value) || !/^https?:$/.test(url.protocol) || url.username || url.password) {
+          status.textContent = `Line ${index + 1} must be an HTTP or HTTPS URL without credentials.`;
+          return;
+        }
+
+        for (const [name, parameter] of parameters) {
+          if (parameter) url.searchParams.set(name, parameter);
+        }
+        urls.push(url.href);
+      }
+
+      if (urls.length === 0) {
+        status.textContent = "Enter at least one destination URL.";
+        return;
+      }
+
+      generatedUrls = urls;
+      output.value = urls.join("\n");
+      results.hidden = false;
+      status.textContent = `Built ${urls.length} campaign URL${urls.length === 1 ? "" : "s"}. Review each link before using it.`;
+    });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(output.value);
+        copyStatus.textContent = "URLs copied.";
+      } catch {
+        copyStatus.textContent = "Clipboard access failed. Select and copy the URLs manually.";
+      }
+    });
+
+    downloadButton.addEventListener("click", () => {
+      const csv = ["tagged_url", ...generatedUrls.map((url) => `"${url.replace(/"/g, '""')}"`)].join("\r\n") + "\r\n";
+      const blobUrl = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = "utm-campaign-urls.csv";
+      link.click();
+      URL.revokeObjectURL(blobUrl);
+    });
+  }
+</script>

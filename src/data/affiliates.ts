@@ -32,5 +32,20 @@ export const affiliates: Record<string, AffiliatePartner> = {
     url: "#AFFILIATE_LINK_SEMRUSH",
     reviewHref: "/reviews/semrush/",
     tagline: "All-in-one SEO & competitor research"
+  },
+  rebrandly: {
+    name: "Rebrandly",
+    url: "#AFFILIATE_LINK_REBRANDLY",
+    tagline: "Branded custom short links & UTM link management"
+  },
+  bitly: {
+    name: "Bitly",
+    url: "#AFFILIATE_LINK_BITLY",
+    tagline: "Enterprise link shortener, QR codes & click analytics"
+  },
+  utmio: {
+    name: "UTM.io",
+    url: "#AFFILIATE_LINK_UTMIO",
+    tagline: "Team-wide UTM templates & parameter governance"
   }
 };

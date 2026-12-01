@@ -29,12 +29,7 @@ For tactical blog articles, prioritize the reader's problem and practical instru
 
 ## Affiliate links and disclosure
 
-- Place the following disclosure immediately below the heading or byline on pages created or rewritten using this skill, in addition to the existing footer disclosure:
-
-  ```html
-  <p class="affiliate-disclosure"><em>Transparency note: MarTech.blog is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. <a href="/affiliate-disclosure/">Read our affiliate disclosure</a>.</em></p>
-  ```
-
+- Keep the site's recurring affiliate-disclosure boilerplate in the footer rather than repeating it in page content. Preserve the dedicated affiliate-disclosure page, and review applicable disclosure requirements before publishing affiliate links.
 - Use verified affiliate URLs only when the relationship and destination have been confirmed. Mark affiliate links with `rel="sponsored nofollow"`. Never invent a tracking URL or claim a commission or trial that has not been verified.
 - On a relevant commercial page, aim for a contextual affiliate anchor in the upper-third verdict, one or two relevant in-text anchors near a specific buying decision, and a clear primary next step at the end of each product section. Do not add links merely to meet a count, or imply that an ordinary link is an affiliate link.
 - Write descriptive anchors that match the verified destination and reader's intent. Examples include an action and outcome, a current plan, or a confirmed trial. Avoid naked URLs and generic "click here" text.

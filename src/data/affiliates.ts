@@ -47,5 +47,20 @@ export const affiliates: Record<string, AffiliatePartner> = {
     name: "UTM.io",
     url: "#AFFILIATE_LINK_UTMIO",
     tagline: "Team-wide UTM templates & parameter governance"
+  },
+  chartmogul: {
+    name: "ChartMogul",
+    url: "#AFFILIATE_LINK_CHARTMOGUL",
+    tagline: "Subscription analytics, live LTV, churn, and SaaS metrics"
+  },
+  baremetrics: {
+    name: "Baremetrics",
+    url: "#AFFILIATE_LINK_BAREMETRICS",
+    tagline: "Real-time Stripe & SaaS revenue metrics, forecasting, and dunning"
+  },
+  profitwell: {
+    name: "ProfitWell Metrics (by Paddle)",
+    url: "#AFFILIATE_LINK_PROFITWELL",
+    tagline: "Free automated SaaS subscription reporting and retention tools"
   }
 };

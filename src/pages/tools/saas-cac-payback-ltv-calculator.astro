@@ -1,0 +1,308 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "SaaS CAC Payback & LTV Calculator | Free Tool";
+const description = "Calculate SaaS customer acquisition cost, gross-margin payback, lifetime value and LTV to CAC. Test monthly churn and revenue assumptions for free.";
+const canonical = "https://martech.blog/tools/saas-cac-payback-ltv-calculator/";
+const faqs = [
+  {
+    question: "How do you calculate CAC payback for SaaS?",
+    answer: "Divide customer acquisition cost by monthly revenue per customer multiplied by gross margin. This simple estimate assumes the customer continues generating the same monthly gross profit and does not model churn or payment timing."
+  },
+  {
+    question: "How is SaaS lifetime value calculated here?",
+    answer: "The calculator divides monthly gross profit per customer by the monthly customer churn rate. It assumes constant churn and gross profit and excludes acquisition cost, expansion, discounting, and costs outside the supplied gross margin."
+  },
+  {
+    question: "What happens if monthly churn is zero?",
+    answer: "The churn-based lifetime and LTV estimates are not available because dividing by zero does not produce a useful finite forecast. Use a defined planning horizon and cohort evidence instead."
+  },
+  {
+    question: "What if acquisition cost is zero?",
+    answer: "The calculator shows that there is no acquisition cost to recover, but LTV divided by CAC is undefined. Check that salaries, commissions, and other relevant acquisition costs have not been omitted."
+  },
+  {
+    question: "Does the calculator use customer churn or revenue churn?",
+    answer: "Use monthly customer churn: the share of the starting customer population that leaves during a month under a consistent definition. Revenue churn and net revenue retention measure different things and should not be substituted."
+  },
+  {
+    question: "Is there one good LTV to CAC ratio for every SaaS business?",
+    answer: "No. A ratio is sensitive to its definitions and assumptions. Compare consistent cohorts and consider cash requirements, retention, payback, operating costs, and the quality of the underlying data."
+  },
+  {
+    question: "Is gross-profit LTV the same as profit after CAC?",
+    answer: "No. This calculator estimates lifetime gross profit before acquisition cost. Subtracting CAC gives a different measure and still leaves out costs not included in the gross margin."
+  },
+  {
+    question: "Does this calculator replace a cohort or cash-flow forecast?",
+    answer: "No. It is a simplified planning estimate. A cohort or cash-flow forecast can show changing retention, expansion, payment timing, acquisition spending, and costs over a defined period."
+  }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "SaaS CAC payback and LTV calculator",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      description: "Estimate customer acquisition cost, gross-margin payback, and lifetime value from your monthly SaaS assumptions.",
+      url: canonical,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer }
+      }))
+    }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">SaaS CAC and LTV calculator</span></nav>
+      <span class="eyebrow">Free SaaS metrics tool</span>
+      <h1>SaaS CAC payback and LTV calculator</h1>
+      <p class="lead">Estimate customer acquisition cost, gross-margin payback, and lifetime value from your monthly SaaS assumptions. See how retention and acquisition spending change the picture before you commit more budget. This is a simple planning model, not a forecast of actual cash recovery.</p>
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you calculate:</strong> Use the same currency and customer segment throughout. Enter monthly revenue per customer and monthly customer churn, not annual values or revenue churn. Payback assumes a customer stays and generates the same monthly gross profit; the LTV estimate uses a separate constant-churn assumption.</p>
+      </div>
+
+      <div data-record-tool>
+        <section class="card">
+          <h2>Calculate SaaS customer economics</h2>
+          <p>Enter acquisition costs and new customers for a consistent period, plus monthly revenue, gross margin, and churn for the segment you're evaluating. Use one currency for both cost and revenue.</p>
+          <form id="saas-calculator-form" class="tool-form">
+            <div class="tool-field">
+              <label for="saas-cost"><strong>Sales and marketing acquisition costs</strong></label>
+              <input id="saas-cost" name="cost" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" placeholder="12000" required aria-describedby="saas-cost-help">
+              <small id="saas-cost-help">Total costs in your chosen period, in your chosen currency.</small>
+            </div>
+            <div class="tool-field">
+              <label for="saas-customers"><strong>New paying customers</strong></label>
+              <input id="saas-customers" name="customers" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="10" required aria-describedby="saas-customers-help">
+              <small id="saas-customers-help">A whole number for the same period and segment as the costs.</small>
+            </div>
+            <div class="tool-field">
+              <label for="saas-revenue"><strong>Monthly revenue per customer</strong></label>
+              <input id="saas-revenue" name="revenue" type="number" min="0.000001" max="1000000000000" step="any" inputmode="decimal" placeholder="200" required aria-describedby="saas-revenue-help">
+              <small id="saas-revenue-help">Average monthly recurring revenue in the same currency.</small>
+            </div>
+            <div class="tool-field">
+              <label for="saas-margin"><strong>Gross margin (%)</strong></label>
+              <input id="saas-margin" name="margin" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="80" required aria-describedby="saas-margin-help">
+              <small id="saas-margin-help">Revenue left after the costs included in your gross-margin definition.</small>
+            </div>
+            <div class="tool-field">
+              <label for="saas-churn"><strong>Monthly customer churn (%)</strong></label>
+              <input id="saas-churn" name="churn" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="4" required aria-describedby="saas-churn-help">
+              <small id="saas-churn-help">Enter a monthly percentage, such as 4 for 4%.</small>
+            </div>
+            <p class="tool-form__note">The calculator uses a constant monthly margin and churn rate. It doesn't account for expansion, cash timing, or costs outside your inputs.</p>
+            <button class="btn btn--primary" type="submit">Calculate CAC, payback and LTV</button>
+          </form>
+          <p id="saas-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>The calculation runs in your browser. The calculator doesn't save or submit your inputs.</small></p>
+          <noscript><p>Enable JavaScript to calculate results.</p></noscript>
+        </section>
+      </div>
+
+      <div id="saas-results" class="callout" hidden>
+        <h2>Your estimated SaaS metrics</h2>
+        <p>Money amounts use the same currency as your inputs. Results are rounded to six significant digits.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Estimate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Customer acquisition cost</th><td id="saas-result-cac"></td></tr>
+              <tr><th scope="row">Monthly gross profit per customer</th><td id="saas-result-profit"></td></tr>
+              <tr><th scope="row">Simple CAC payback</th><td id="saas-result-payback"></td></tr>
+              <tr><th scope="row">Estimated customer lifetime</th><td id="saas-result-lifetime"></td></tr>
+              <tr><th scope="row">Gross-profit LTV before CAC</th><td id="saas-result-ltv"></td></tr>
+              <tr><th scope="row">LTV to CAC</th><td id="saas-result-ratio"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Payback doesn't account for churn, upfront payments, or collection timing. LTV is an estimate before CAC and other costs outside gross margin, not net profit.</p>
+      </div>
+
+      <h2>What does this SaaS CAC payback and LTV calculator tell you?</h2>
+      <p>The calculator puts three questions side by side: what you spent to acquire an average customer, how long that cost takes to recover at a fixed monthly gross profit, and what the customer might contribute over an estimated lifetime.</p>
+      <p>Those answers are useful only if the inputs belong together. A blended acquisition cost for all customers and a churn rate for enterprise accounts describe different populations. Choose a segment, write down the period and cost definition, and keep those boundaries with the result.</p>
+      <p>The payback figure is a simple per-customer estimate. It assumes the customer keeps paying at the same rate until acquisition cost has been recovered. It is not a survival-adjusted cohort payback, a cash-flow schedule, or a guarantee that every customer will break even.</p>
+      <p>The LTV figure is a separate estimate of lifetime gross profit before CAC. It assumes a constant customer churn rate and constant monthly gross profit. It doesn't predict which individual customer will leave or how long a particular contract will last.</p>
+
+      <h2>How do you calculate CAC, payback, LTV, and the LTV to CAC ratio?</h2>
+      <p>All four metrics depend on the same inputs, but they answer different questions. This calculator uses the formulas below. Percentages are converted to decimals before multiplication or division, so 80% becomes 0.80 and 4% becomes 0.04.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Formula used here</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><td>CAC</td><td>Acquisition costs ÷ new paying customers</td><td>Average cost per acquired customer under your chosen cost boundary.</td></tr>
+            <tr><td>Monthly gross profit</td><td>Monthly revenue per customer × gross margin</td><td>Revenue remaining after the costs included in the margin.</td></tr>
+            <tr><td>Simple CAC payback</td><td>CAC ÷ monthly gross profit per customer</td><td>Months to recover CAC if that customer continues at the same monthly gross profit.</td></tr>
+            <tr><td>Estimated lifetime</td><td>1 ÷ monthly customer churn rate</td><td>Average months under a constant monthly churn assumption.</td></tr>
+            <tr><td>Gross-profit LTV</td><td>Monthly gross profit per customer ÷ monthly customer churn rate</td><td>Estimated lifetime gross profit before CAC and excluded costs.</td></tr>
+            <tr><td>LTV to CAC</td><td>Gross-profit LTV ÷ CAC</td><td>Estimated gross-profit LTV as a multiple of acquisition cost.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>ChartMogul describes the same basic <a href="https://chartmogul.com/saas-metrics/cac-payback/">gross-margin payback formula</a> and a <a href="https://chartmogul.com/saas-metrics/ltv/">simple churn-based LTV formula</a>. Other reports and software may use different cost boundaries, churn windows, or margin adjustments. Check the definition before comparing results.</p>
+
+      <h2>What does a worked CAC and LTV example look like?</h2>
+      <p>Suppose a fictional SaaS team spends $12,000 on acquisition and wins 10 new paying customers. It estimates monthly revenue of $200 per customer, an 80% gross margin, and 4% monthly customer churn for the relevant segment.</p>
+      <p>CAC is $12,000 divided by 10, or $1,200. Monthly gross profit per customer is $200 multiplied by 0.80, or $160. Simple payback is $1,200 divided by $160, or 7.5 months, assuming the customer remains and produces that amount each month.</p>
+      <p>At a constant 4% monthly customer churn rate, the estimated average lifetime is 1 divided by 0.04, or 25 months. Estimated gross-profit LTV is $160 divided by 0.04, or $4,000. The LTV-to-CAC ratio is approximately 3.33 to 1.</p>
+      <p>These are hypothetical inputs, not a benchmark or a promise. The $4,000 estimate is before the $1,200 acquisition cost and excludes costs outside gross margin. The payback figure also doesn't adjust for customers who leave before month 7.5, so it isn't a cohort's actual recovery date.</p>
+
+      <h2>Which acquisition costs belong in CAC?</h2>
+      <p>Start by agreeing on the decision. A fully loaded company-wide CAC can include salaries, commissions, advertising, agency fees, events, and relevant sales and marketing software. A paid-channel test might use a narrower incremental cost. Both can be useful, but they shouldn't be presented as the same measure.</p>
+      <p>List what is included and what is not. For example, an advertising-only cost excludes sales staff and the work of converting leads. If a team compares that number with another team's fully loaded CAC, the apparent difference may reflect accounting boundaries rather than a better channel.</p>
+      <p>Count new paying customers using the same unit used for revenue and churn. If revenue is measured per company account, avoid dividing acquisition spend by individual contacts. Decide how to treat reactivations, free-to-paid conversions, and customers acquired through partners, then apply the rule consistently.</p>
+      <p>Timing needs care. Sales spending in one month may support deals that close months later. Dividing the month's expense by that month's wins can be a useful snapshot, but it doesn't prove the expense acquired those exact customers. For longer sales cycles, review cohorts and lagged spending with finance.</p>
+      <p>If costs are entered as zero, the tool reports no acquisition cost to recover and leaves the ratio undefined. That can be a valid incremental scenario, but first ask whether commissions, staff time, or partner fees were left out. A blank budget line isn't proof that acquisition was free.</p>
+
+      <h2>How should you choose monthly revenue and gross margin?</h2>
+      <p>Use monthly recurring revenue per paying customer for the same segment you want to analyze. For a simple average, divide the segment's monthly recurring revenue by its paying customer count using a consistent snapshot. Exclude one-time items if your definition of recurring revenue excludes them.</p>
+      <p>If contracts are quoted annually, convert the recurring amount to a monthly equivalent before entering it. For example, a hypothetical $2,400 annual subscription corresponds to $200 per month. That conversion describes recurring revenue, not the dates when a customer actually pays cash.</p>
+      <p>Gross margin represents the share of revenue left after the cost of goods or services included in your definition. Ask finance which hosting, payment, support, or other delivery costs belong there. Don't subtract those same costs again when interpreting the calculator's gross-profit estimate.</p>
+      <p>Enter the percentage as a number from 0 to 100. At 80%, each $100 of monthly revenue contributes $80 of gross profit under the selected definition. If gross margin is 0%, a positive acquisition cost cannot be recovered from that modeled monthly gross profit.</p>
+      <p>Averages can hide important differences. A high-touch customer may have a different margin from a self-serve customer, and discounts may change revenue at renewal. Calculate separate segments when the data supports them, then compare the results with the cost of acquiring each segment.</p>
+
+      <h2>How do you calculate monthly customer churn?</h2>
+      <p>Customer churn measures customers lost, not revenue lost. One starting point is the number of customers from the starting population who leave during a month divided by the customers active at the start. Treat new customers, reactivations, and cancellations consistently with your reporting definition.</p>
+      <p>For a hypothetical month, if 5 of the 100 customers active at the start leave and no other cases complicate the definition, monthly customer churn is 5%. Enter <strong>5</strong>, not 0.05, in the calculator. See <a href="https://chartmogul.com/saas-metrics/customer-churn/">ChartMogul's customer churn definition</a> for an example that accounts for joined-and-churned and reactivated customers.</p>
+      <p>Don't enter net revenue churn or net revenue retention in the customer churn field. Expansion revenue can offset revenue lost from cancellations, but it does not mean customers cannot leave. A negative net revenue churn value is not a valid input for this customer-churn formula.</p>
+      <p>Annual churn is not interchangeable with monthly churn. When the same monthly churn rate is assumed for every month, convert an annual loss rate using <strong>1 − (1 − annual churn rate)<sup>1/12</sup></strong>, with rates expressed as decimals. This conversion is an assumption, not a substitute for observed monthly cohort data.</p>
+      <p>A 0% observed churn rate over a short period does not establish an infinite customer lifetime. The tool leaves lifetime, LTV, and the ratio unavailable when churn is zero. Use a defined horizon and examine comparable cohorts rather than replacing missing evidence with a very large number.</p>
+
+      <h2>Why can simple payback differ from actual cash recovery?</h2>
+      <p>The calculator divides CAC by a fixed monthly gross-profit amount. It doesn't reduce that amount for customers who cancel, and it doesn't model the date acquisition costs were paid or when invoices are collected. Treat the result as a per-customer run-rate measure, not a cash balance.</p>
+      <p>Consider two fictional segments with identical CAC and monthly gross profit. The simple formula produces the same payback for both, even if one segment loses many customers early. A cohort view may show that the high-churn segment recovers much less of its total acquisition cost.</p>
+      <p>Annual prepayments create a different timing issue. The monthly revenue equivalent may be useful for comparing subscription economics, while actual cash arrives according to the contract and collection schedule. Refunds, payment terms, and implementation costs can change when cash is available.</p>
+      <p>For a cash decision, build a period-by-period cohort model. Record the acquisition spend and the timing of receipts, delivery costs, refunds, and churn. Compare cumulative gross profit or contribution with acquisition cost using a time horizon and cost treatment approved by finance.</p>
+
+      <h2>What can the LTV to CAC ratio miss?</h2>
+      <p>The ratio compares an estimated lifetime gross-profit amount with the acquisition cost you entered. It does not deduct all operating expenses, account for the time value of money, or prove that a particular campaign caused a customer to buy.</p>
+      <p>A high ratio can result from a very low assumed churn rate. If the business has limited history, a small change in that input can substantially change the estimate. A low ratio may also reflect a broad CAC definition or an acquisition program whose customers have not yet had time to mature.</p>
+      <p>Some teams cite a three-to-one ratio as a shorthand. Don't treat it as a pass-or-fail rule. Cash needs, contract length, service costs, growth stage, and the reliability of the data matter. A number calculated with one vendor's definition may not be comparable with another.</p>
+      <p>The ratio is undefined when CAC is zero, even if the calculator can estimate gross-profit LTV. Rather than describing the result as infinite or automatically excellent, check the cost boundary and explain the omission.</p>
+
+      <h2>How can you test CAC and churn scenarios?</h2>
+      <p>Run a base case using the best available evidence, then change one input at a time. Record each scenario outside the tool along with its segment, date, and source. The calculator doesn't store previous runs.</p>
+      <ol>
+        <li><strong>Test acquisition cost.</strong> Add the salaries, commissions, and tools that were excluded from a media-only estimate. See how the payback changes.</li>
+        <li><strong>Test margin.</strong> Include the delivery costs agreed with finance. A lower margin reduces modeled monthly gross profit even if revenue stays the same.</li>
+        <li><strong>Test churn.</strong> Compare the base rate with a plausible higher rate from a relevant cohort. Keep revenue and margin fixed first so you can see the effect of retention.</li>
+        <li><strong>Test revenue.</strong> Use the recurring revenue expected after discounts, not an unverified list price. Run another case if expansion is important, while recognizing that a fixed-input model cannot forecast its timing.</li>
+        <li><strong>Compare with reality.</strong> Review actual cohorts and cash flows at the same customer age. Investigate the gap instead of presenting the model as a measured result.</li>
+      </ol>
+      <p>For the hypothetical example above, increasing churn from 4% to 5% lowers estimated lifetime from 25 to 20 months and LTV from $4,000 to $3,200. Simple payback remains 7.5 months because this particular payback formula does not include churn. That contrast is a limitation to discuss, not a reason to ignore retention.</p>
+
+      <h2>How should you compare customer cohorts?</h2>
+      <p>Group customers by a meaningful starting event, such as the month their paid subscription began. Compare cohorts at the same age: a group acquired two years ago has had more time to renew, expand, or cancel than a group acquired last month.</p>
+      <p>Separate segments when their economics differ. Sales-assisted enterprise accounts may have longer acquisition cycles and different support needs from self-serve customers. Combining them can make an average look reasonable while hiding a problem in one group.</p>
+      <p>Record the definitions alongside every comparison: customer unit, acquisition costs, recurring revenue, gross margin, churn window, and how reactivations are treated. If those rules change, annotate the report rather than silently comparing old and new numbers.</p>
+      <p>Small cohorts need particular caution. One cancellation can materially change the percentage, and a short observation period may miss later churn. Review counts as well as rates, and use ranges or a fixed-horizon view when the evidence is limited.</p>
+
+      <h2>When should you use a more detailed LTV forecast?</h2>
+      <p>Use a more detailed model when the decision depends on changing retention, expansion, or the timing of cash flows. A constant-churn shortcut can be a helpful first conversation, but it cannot show a drop in retention after onboarding or an upgrade in a customer's second year.</p>
+      <p>A period-by-period forecast can estimate the number of active accounts, revenue, and relevant costs for each month of a defined horizon. Finance can apply a discount rate if appropriate. Compare the forecast with actual later cohorts and document where the assumptions came from.</p>
+      <p>For a newer product, a 12-month contribution estimate may be more defensible than a lifetime projection based on little history. Label the horizon honestly and revisit it as cohorts age. The right method is the one that supports the decision and can be checked, not necessarily the most complicated model.</p>
+      <p>Our <a href="/blog/customer-lifetime-value-prediction/">customer lifetime value prediction guide</a> explains cohort averages, fixed-horizon forecasts, data preparation, and validation. For the separate question of whether a software investment is worthwhile, use the <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
+
+      <h2>What should you check before changing the budget?</h2>
+      <ul>
+        <li><strong>Cost boundary:</strong> Can finance and the acquisition team explain which expenses are included and which are not?</li>
+        <li><strong>Matching units:</strong> Do CAC, monthly revenue, and churn describe the same type of paying customer?</li>
+        <li><strong>Time periods:</strong> Are revenue and churn monthly, and is the acquisition period documented?</li>
+        <li><strong>Retention evidence:</strong> Does the churn assumption reflect the age and segment of the customers you expect to acquire?</li>
+        <li><strong>Cash and risk:</strong> Have you checked payment timing, early cancellations, and costs outside gross margin?</li>
+        <li><strong>Next decision:</strong> Who will run the test, review actual cohorts, and decide whether to adjust spending?</li>
+      </ul>
+      <p>Start with one segment and a small set of assumptions you can defend. Calculate the base case, test a less favorable case, and compare both with actual cohort data. If a decision changes when one uncertain input moves, gather better evidence before scaling the spend.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#saas-calculator-form");
+  const results = document.querySelector<HTMLElement>("#saas-results");
+  const status = document.querySelector<HTMLElement>("#saas-status");
+  const outputs = {
+    cac: document.querySelector<HTMLElement>("#saas-result-cac"),
+    profit: document.querySelector<HTMLElement>("#saas-result-profit"),
+    payback: document.querySelector<HTMLElement>("#saas-result-payback"),
+    lifetime: document.querySelector<HTMLElement>("#saas-result-lifetime"),
+    ltv: document.querySelector<HTMLElement>("#saas-result-ltv"),
+    ratio: document.querySelector<HTMLElement>("#saas-result-ratio")
+  };
+
+  if (form && results && status && outputs.cac && outputs.profit && outputs.payback && outputs.lifetime && outputs.ltv && outputs.ratio) {
+    const format = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6 });
+
+    form.addEventListener("input", () => {
+      results.hidden = true;
+      status.textContent = "";
+    });
+
+    form.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      results.hidden = true;
+      const data = new FormData(form);
+      const names = ["cost", "customers", "revenue", "margin", "churn"] as const;
+      const values = names.map((name) => {
+        const value = data.get(name);
+        return typeof value === "string" && value.trim() !== "" ? Number(value) : NaN;
+      });
+      const [cost, customers, revenue, margin, churn] = values;
+      if (values.some((value) => !Number.isFinite(value)) ||
+        cost < 0 || cost > 1e12 || !Number.isInteger(customers) || customers < 1 || customers > 1e9 ||
+        revenue < 0.000001 || revenue > 1e12 || margin < 0 || margin > 100 || churn < 0 || churn > 100) {
+        status.textContent = "Enter valid amounts, a whole number of new customers, and percentages from 0 to 100.";
+        return;
+      }
+
+      const cac = cost / customers;
+      const grossProfit = revenue * (margin / 100);
+      const payback = cac > 0 && grossProfit > 0 ? cac / grossProfit : null;
+      const lifetime = churn > 0 ? 100 / churn : null;
+      const ltv = lifetime === null ? null : grossProfit * lifetime;
+      const ratio = cac > 0 && ltv !== null ? ltv / cac : null;
+      const calculated = [cac, grossProfit, payback, lifetime, ltv, ratio].filter((value): value is number => value !== null);
+      if (calculated.some((value) => !Number.isFinite(value)) ||
+        (margin > 0 && grossProfit === 0) || (cost > 0 && cac === 0) ||
+        (payback !== null && payback === 0) || (grossProfit > 0 && ltv === 0) ||
+        (ltv !== null && ltv > 0 && ratio === 0)) {
+        status.textContent = "These values are too large or small to calculate reliably. Enter values closer to your actual monthly figures.";
+        return;
+      }
+
+      outputs.cac.textContent = format.format(cac);
+      outputs.profit.textContent = format.format(grossProfit);
+      outputs.payback.textContent = cac === 0 ? "No acquisition cost to recover" :
+        payback === null ? "Not recoverable at zero gross profit" : `${format.format(payback)} months`;
+      outputs.lifetime.textContent = lifetime === null ? "Unavailable at zero churn" : `${format.format(lifetime)} months`;
+      outputs.ltv.textContent = ltv === null ? "Unavailable at zero churn" : format.format(ltv);
+      outputs.ratio.textContent = cac === 0 ? "Undefined when CAC is zero" :
+        ratio === null ? "Unavailable at zero churn" : `${format.format(ratio)} to 1`;
+      results.hidden = false;
+      status.textContent = "Estimates calculated. Review the assumptions before using them.";
+    });
+  }
+</script>

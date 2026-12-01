@@ -3,6 +3,11 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts = [
+  { title: "Enterprise email marketing platforms: how to choose one", description: "Choose an enterprise email platform by deliverability, governance, data, integrations, and realistic operating cost.", path: "/blog/enterprise-email-marketing-platforms/" },
+  { title: "Customer retention software: how to choose in 2026", description: "Choose retention software by the customer problem, data, channels, measurement, and team ownership.", path: "/blog/customer-retention-software/" },
+  { title: "GA4 alternatives for enterprise teams in 2026", description: "Compare analytics alternatives by data control, reporting, product analytics, privacy, implementation, and operating cost.", path: "/blog/ga4-alternatives-for-enterprise/" },
+  { title: "Dark social and customer journey analytics: a practical guide", description: "Use tagged links, self-reported attribution, CRM context, and privacy-aware journey analysis without overstating the evidence.", path: "/blog/dark-social-and-journey-analytics/" },
+  { title: "MarTech trends in 2026: decisions to review in your stack", description: "Review practical decisions on AI, measurement, search, customer data, and integration using current industry sources.", path: "/blog/martech-trends-2026/" },
   { title: "How to evaluate a MarTech vendor before you sign", description: "Evaluate MarTech vendors using real workflows, security and data checks, full contract costs, reference calls, and a scorecard your team can explain.", path: "/blog/martech-vendor-evaluation/" },
   { title: "MarTech consulting: how to hire help without losing ownership", description: "Choose a MarTech consultant with a clear scope, deliverables, secure data access, contract terms, knowledge transfer, and a plan for measuring results.", path: "/blog/martech-consulting-guide/" },
   { title: "Webinar platforms: how to choose and run a better event", description: "Evaluate webinar and virtual event platforms by accessibility, registration, speaker workflows, privacy, recording, integrations, and operating costs.", path: "/blog/webinar-virtual-event-platforms/" },

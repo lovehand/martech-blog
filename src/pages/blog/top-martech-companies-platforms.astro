@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+
+const title = "Top MarTech Companies and Platforms to Shortlist in 2026";
+const description = "Compare leading MarTech company categories and platforms by the work they support, trade-offs, integrations, and how to build a defensible shortlist.";
+const canonical = "https://martech.blog/blog/top-martech-companies-platforms/";
+const summary = "There is no useful universal ranking of MarTech companies. A CRM vendor, a content platform, an analytics provider, and an advertising system solve different jobs. This guide maps major platform categories, gives examples to research, and shows how to shortlist vendors against your workflows, data, team, and costs.";
+const faqs = [
+  ["Which companies are considered MarTech companies?", "MarTech companies sell software or services for marketing work such as customer records, campaign automation, content, analytics, advertising, and commerce. The label is broad, so assess the product's actual job rather than assuming two companies are direct competitors."],
+  ["What is the biggest MarTech platform?", "There is no single biggest platform for every use case. Company size, product breadth, customer count, and market share are different measures. For a buying decision, compare the capabilities and operating fit your team needs."],
+  ["How do I choose a MarTech company?", "Start with a workflow and requirements, then test products against your data, integrations, permissions, support, implementation effort, and exit needs. Use a matched quote and record trade-offs rather than relying on a vendor's category label."],
+  ["Are enterprise MarTech platforms better than specialist tools?", "Not automatically. A suite may reduce integration work and centralize governance, while a specialist product may fit a narrow job better. Compare the full cost and the ongoing work required to operate each option."],
+  ["How many MarTech tools should a company use?", "There is no fixed target. Keep the smallest set that supports the approved workflows, has accountable owners, and can be maintained. Remove duplication only after mapping dependencies and migration risks."]
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: "Top MarTech companies and platforms to shortlist in 2026", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech.blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech.blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech companies and platforms</span></nav>
+    <span class="eyebrow">Software selection</span>
+    <h1>Top MarTech companies and platforms to shortlist in 2026</h1>
+    <p class="lead">{summary}</p>
+    <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+    <AffiliateDisclosure />
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#why-no-ranking">Why a universal ranking misleads</a></li><li><a href="#categories">Map vendors by category</a></li><li><a href="#companies">Examples to include in a shortlist</a></li><li><a href="#suite">Suite or specialist?</a></li><li><a href="#requirements">Write the requirements</a></li><li><a href="#data">Check data and integration</a></li><li><a href="#security">Review governance and support</a></li><li><a href="#cost">Compare total cost</a></li><li><a href="#pilot">Run a vendor evaluation</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="why-no-ranking">Why shouldn't you trust a universal MarTech ranking?</h2>
+      <p>A list that puts a CRM, an analytics platform, and a CMS in rank order does not help you choose among them. Those products solve different jobs. Even within one category, the right option depends on your data, workflows, team skills, contract, and the systems you already operate.</p>
+      <p>Vendor lists can still help you discover names worth researching. Treat them as a starting point, not evidence that a product is the best or that its features match your needs. A ranking should disclose how candidates were selected, what was tested, how plans were compared, and whether the publisher has a commercial relationship with a vendor.</p>
+      <p>This guide uses category examples rather than a winner list. The companies below are not ordered by quality, revenue, or market share. Their own product pages describe what they sell; you still need to verify current capabilities and plan limits before shortlisting.</p>
+      <p>For a broader category map, see our <a href="/best-tools/">marketing software buying guides</a> and <a href="/blog/martech-stack-guide/">MarTech stack guide</a>. If you are assessing a specific supplier, use the process in our <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a>.</p>
+
+      <h2 id="categories">Which MarTech categories should you map first?</h2>
+      <p>Start with the work, not the vendor names. A company may market products across several categories, but your shortlist should be tied to the capability and owner you need.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Category</th><th scope="col">Best for</th><th scope="col">Pricing model (2026)</th><th scope="col">Typical strength</th><th scope="col">First question</th></tr></thead>
+        <tbody>
+          <tr><td>CRM and customer records</td><td>Track accounts, contacts, opportunities, and service history</td><td>Per-seat, contact, usage, or custom tiers</td><td>Centralizes records and sales or service workflows</td><td>Which team owns the fields and lifecycle definitions?</td></tr>
+          <tr><td>Marketing automation</td><td>Coordinate triggered messages, nurture, and campaign workflows</td><td>Contact, feature, usage, or custom tiers</td><td>Runs repeatable campaign logic across defined audiences</td><td>Can the system support the journeys and suppression rules we use?</td></tr>
+          <tr><td>Content and CMS</td><td>Plan, create, govern, publish, and maintain content</td><td>Seat, site, usage, or custom tiers</td><td>Organizes content creation and publishing permissions</td><td>Can editors publish safely without creating developer bottlenecks?</td></tr>
+          <tr><td>Analytics and measurement</td><td>Understand site activity, campaign performance, and outcomes</td><td>Free, event or usage tiers, or custom contracts</td><td>Reports activity against defined events and measures</td><td>Which events and business definitions can we validate?</td></tr>
+          <tr><td>Search and content research</td><td>Research topics, monitor visibility, and find technical issues</td><td>Subscription, seat, project, or add-on tiers</td><td>Helps investigate search demand and site visibility</td><td>Which data is observed, estimated, or limited by the plan?</td></tr>
+          <tr><td>Advertising and activation</td><td>Plan audiences and execute paid media across channels</td><td>Media spend, platform access, or management fees</td><td>Coordinates paid placements and campaign controls</td><td>What controls and reporting remain with the advertiser?</td></tr>
+        </tbody>
+      </table></div>
+      <p>The table combines broad categories for orientation. Several vendors operate across them, and actual pricing structures differ by product and contract. Confirm the exact product name, current positioning, plan limits, and capabilities from the vendor rather than inferring them from a corporate brand.</p>
+
+      <h2 id="companies">Which companies belong on a first research list?</h2>
+      <p>Choose candidates that are plausible for your use case and include at least one alternative that challenges the current assumption. For a CRM evaluation, that may mean one all-in-one platform and one sales-focused tool. For content publishing, compare a hosted suite with a system that gives the team more architectural control.</p>
+      <p>HubSpot describes products for CRM, marketing, sales, service, and content. Salesforce offers products across customer relationship management and marketing. Adobe Experience Cloud covers a range of digital experience and marketing products. Contentful focuses on a content platform used to structure and deliver digital content. Semrush and Ahrefs provide search and marketing research products, while Google Analytics provides web analytics. These examples describe broad product areas, not endorsements.</p>
+      <p>Do not assume that a company with a large portfolio is the best fit for a small team. A broad suite may be convenient if your workflows and support model align. It may also introduce more modules, seats, implementation, and administration than the team can use. A specialist may solve one problem well but require integration work that your team must own.</p>
+      <p>Review the products against your category and current requirements. Our <a href="/reviews/hubspot/">HubSpot review</a>, <a href="/reviews/semrush/">Semrush review</a>, and <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> illustrate how a focused evaluation can explain fit and limitations more usefully than a generic top-ten ranking.</p>
+
+      <h2 id="suite">Should you choose a suite or specialist tools?</h2>
+      <p>A suite can reduce the number of contracts and make customer records or permissions easier to share. That value is real only if the product supports the workflows you need and the teams will use it. A bundle can also make it harder to replace one module, compare products independently, or understand which features account for the bill.</p>
+      <p>A specialist tool may offer a more direct fit for a specific job, such as content research, experimentation, or customer data activation. The trade-off is integration and ownership. Someone has to monitor the connection, keep field definitions aligned, handle failures, and confirm that the data is still permitted for its intended use.</p>
+      <p>Compare a realistic workflow in each arrangement. For example, follow a new prospect from a landing page through CRM qualification, a marketing follow-up, and a report. Count the systems touched, the manual steps, the fields that can be lost, and the people needed to maintain the process. Do not compare a polished suite demo with a poorly configured specialist stack.</p>
+      <p>The decision may be mixed. A team can keep its current CRM, adopt a specialist CMS, and use the analytics system already approved by its privacy and data teams. Avoid a migration unless the business benefit outweighs training, data cleanup, contract overlap, and disruption.</p>
+
+      <h2 id="requirements">How do you write requirements vendors can answer?</h2>
+      <p>Describe the job as an outcome and a sequence. “We need AI” is not a requirement. “A marketer needs to draft a campaign brief from approved product facts, route it to a reviewer, and retain an edit history” is testable. Include the people, inputs, outputs, edge cases, and decision owner.</p>
+      <ul><li><strong>Required:</strong> The workflow stops or creates material risk without this capability.</li><li><strong>Preferred:</strong> The feature reduces manual work but has an acceptable workaround.</li><li><strong>Out of scope:</strong> The feature is not needed for this purchase and should not affect the score.</li></ul>
+      <p>Ask vendors to demonstrate both the normal case and a failure case. What happens when a contact has no email address? Can a reviewer reject a draft? Does the integration preserve the original source? Can an administrator reverse a change? A product walkthrough should answer these questions in the environment and plan under consideration.</p>
+      <p>Set an evaluation scorecard before the demo. Weight the criteria the business cares about, but keep evidence notes beside each score. A numeric score without a record of what was tested creates false precision. If an answer is “coming soon,” mark it as unavailable for the decision unless the contract includes a clear commitment.</p>
+      <p>A useful scorecard separates a must-have from a preference. A team that cannot publish without developer help may treat editor access and approval controls as required, while an advanced attribution model may be a later-stage need. Set the weights before seeing vendor presentations so a polished demo does not quietly change the criteria.</p>
+      <p>For each requirement, record the test, the result, the evidence, and any workaround. Ask the same question of every shortlisted supplier. If one vendor gets credit for a roadmap promise while another is scored only on what it can demonstrate today, the comparison is no longer fair. Keep a separate list of assumptions to validate during contracting and implementation.</p>
+
+      <h2 id="data">What data and integration questions matter?</h2>
+      <p>Inventory the data that the platform will receive and create. Include personal information, event data, campaign records, consent and preference signals, and any sensitive business information. Specify who may access it, the intended purpose, retention, export requirements, and the process for correction or deletion.</p>
+      <p>For each integration, identify the source of truth and the fields that move in each direction. Ask whether the connection is native, partner-built, or custom. Check synchronization frequency, rate limits, retries, duplicate handling, error logs, and support boundaries. “Integrates with your CRM” is not enough to prove that the fields and timing meet your needs.</p>
+      <p>Test an export before you sign. Confirm that records, attachments, metadata, campaign history, and permissions can be retrieved in a usable format. Ask what support is available during migration and what happens to the data after contract termination. Portability is easier to negotiate before the tool becomes critical.</p>
+      <p>For related platform and architecture questions, read our <a href="/blog/composable-and-headless-martech/">composable MarTech guide</a> and <a href="/blog/reverse-etl-and-data-clean-rooms/">guide to reverse ETL and data clean rooms</a>.</p>
+
+      <h2 id="security">How should you assess governance, security, and support?</h2>
+      <p>Ask for the current security documentation, data processing terms, subprocessor list, access model, and incident notification process. Involve the organization’s security and privacy owners early enough to evaluate the product. A marketing demo is not a substitute for review of data flows, permissions, or contractual commitments.</p>
+      <p>Check whether the platform supports single sign-on, role-based access, audit records, retention controls, and separate development or test environments when your use case requires them. Verify exactly which plan includes each control. Do not assume a feature is available because the vendor mentions it in a general product page.</p>
+      <p>Support matters when a broken integration interrupts a campaign. Ask about the support channels, service hours, escalation process, response commitments, and any fees for implementation assistance. Request a reference from a customer with a similar operating model, not just a large brand with a different scale and team.</p>
+
+      <h2 id="cost">How do you compare total cost fairly?</h2>
+      <p>Ask every vendor to quote the same scenario: number of users, records, brands, sending volume, integrations, environments, support, and expected growth. Separate the subscription from implementation, training, data migration, extra seats, add-ons, usage, and renewal increases. Make the pricing period and currency explicit.</p>
+      <p>Estimate internal effort too. A low subscription can still require an administrator, developer, or data engineer. A higher platform fee may include services or controls that reduce other costs. Compare all of the work the organization must fund, not just the first line of the proposal.</p>
+      <p>Write down assumptions about future scale. Model the invoice at today's size and at a plausible next stage. Ask which limits cause an upgrade, whether add-ons are optional, and how the vendor handles overages. Do not rely on an online price from an older article when the vendor's current terms are available.</p>
+
+      <h2 id="pilot">What should a practical vendor pilot include?</h2>
+      <p>Choose a bounded workflow with clear acceptance criteria. Use representative, non-sensitive data or an approved test environment. Include the staff who will configure, operate, and review the product. A pilot that only includes a sponsor and a vendor representative may miss the work that determines whether the system can be adopted.</p>
+      <p>Test the required path, the failure path, and the exit path. Record what works without assistance, what needs configuration, which gaps require a workaround, and how long each role spends. Keep a log of vendor promises and ask for evidence in writing before scoring them as delivered capabilities.</p>
+      <p>At the end, make a documented choice: buy, run a second test, renegotiate, improve the current tools, or stop. Include the reasons and the owner for the next step. A defensible decision is more valuable than a long shortlist with no evidence behind it.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <h2 id="sources">Sources and further reading</h2>
+      <ul>
+        <li><a href="https://www.hubspot.com/products">HubSpot products</a></li>
+        <li><a href="https://www.salesforce.com/products/">Salesforce products</a></li>
+        <li><a href="https://business.adobe.com/products/experience-cloud.html">Adobe Experience Cloud products</a></li>
+        <li><a href="https://www.contentful.com/">Contentful platform</a></li>
+        <li><a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

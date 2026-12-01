@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+
+const title = "Schema Markup for AI Search: What It Does in 2026";
+const description = "Learn what schema markup can do for search, which structured data to use, how to validate it, and why it cannot guarantee AI citations or rankings.";
+const canonical = "https://martech.blog/blog/schema-markup-for-ai-search/";
+const summary = "Structured data describes page content in a machine-readable format. It can help search engines understand supported entities and may make a page eligible for certain rich results. Google says there is no special schema required for AI Overviews or AI Mode, and valid markup does not guarantee a search appearance or citation.";
+const faqs = [
+  ["Does schema markup help a page appear in AI Overviews?", "Google says there is no special schema.org markup required for AI Overviews or AI Mode. Structured data should still accurately describe visible content and follow the documentation for any supported search feature."],
+  ["What schema should a blog article use?", "Use a supported type that reflects the page, such as Article or BlogPosting, and supply accurate properties. Do not mark up information that visitors cannot see or invent ratings, authors, or dates."],
+  ["Can FAQ schema improve AI search rankings?", "FAQ markup does not guarantee a ranking, citation, or rich result. Google limits which rich results it displays, and structured data must match visible content and applicable policies."],
+  ["How do I test structured data?", "Validate JSON-LD syntax, use the relevant Google rich results test for eligible features, inspect Search Console reports, and compare the markup with the rendered page. A valid test does not guarantee an appearance."],
+  ["Do I need separate schema for every AI search engine?", "Do not add speculative markup. Check each provider's official documentation for specific requirements. For Google AI features, Google says no special AI schema or machine-readable file is required."]
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: "Schema markup for AI search: what it does in 2026", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech.blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech.blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">Schema markup for AI search</span></nav>
+    <span class="eyebrow">Technical SEO</span>
+    <h1>Schema markup for AI search: what it does and what it cannot do</h1>
+    <p class="lead">{summary}</p>
+    <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+    <AffiliateDisclosure />
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">What structured data describes</a></li><li><a href="#ai-claims">What Google says about AI features</a></li><li><a href="#types">Choose a type that fits</a></li><li><a href="#visible">Keep markup aligned with the page</a></li><li><a href="#implementation">Plan an implementation</a></li><li><a href="#testing">Validate and monitor</a></li><li><a href="#mistakes">Mistakes that create risk</a></li><li><a href="#workflow">A review workflow</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What does schema markup describe?</h2>
+      <p>Schema markup is structured data that gives search engines a machine-readable description of information on a page. An article can be described as an article, a product as a product, and an organization as an organization. The vocabulary helps identify entities and relationships; it does not replace the visible text or make unsupported claims true.</p>
+      <p>On the web, structured data is commonly provided as JSON-LD in a script element. Other syntaxes exist, but the important editorial task is the same: use a type and properties that fit the page, then ensure the information agrees with what a person can see. A page that says one thing and marks up another creates confusion and may violate search policies.</p>
+      <p>Structured data is often discussed as if it were a ranking switch. That framing is misleading. Google explains that structured data can make eligible pages suitable for certain search features, but a valid implementation does not guarantee that the feature appears. A manual action for structured data can remove rich-result eligibility without directly changing ordinary web ranking.</p>
+      <p>For AI search, this distinction is more important. Google says no special schema.org markup is required for AI Overviews or AI Mode. Use markup for a supported purpose, not because a vendor claims it will force a model to cite your page.</p>
+
+      <h2 id="ai-claims">What does Google say about schema and AI search?</h2>
+      <p>Google's current Search Central guidance says the usual SEO practices remain relevant to its AI features. It says that a page must be indexed and eligible to appear with a snippet to be considered as a supporting link, but this does not guarantee indexing or serving. It also explicitly says there is no special schema or machine-readable file required for AI Overviews or AI Mode.</p>
+      <p>That guidance is specific to Google Search. Other assistants and answer products may have different retrieval systems or documentation. Check a provider's official technical guidance before adding an implementation. Do not treat a third-party blog post, an agency sales deck, or an unexplained scanner warning as a platform requirement.</p>
+      <p>There is still a valid use for structured data: describing content accurately and supporting features for which the search engine documents eligibility. If an Article schema helps characterize an article, implement it consistently. If a Product page is eligible for a product feature, use the required product information. The markup should reflect the page, not an imagined AI shortcut.</p>
+      <p>Read the current <a href="https://developers.google.com/search/docs/appearance/ai-features">Google AI features documentation</a> and <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies">structured data policies</a>. Our <a href="/blog/how-to-rank-in-ai-search-results/">AI search visibility guide</a> covers the wider content and measurement work.</p>
+
+      <h2 id="types">Which schema type should a page use?</h2>
+      <p>Start from what the page is. Article or BlogPosting may describe editorial content. Organization can identify the publisher. BreadcrumbList can describe a visible breadcrumb trail. A Product type may suit a product page when the page presents the required product information. Each type has specific properties and may or may not correspond to a Google search feature.</p>
+      <p>Do not add every type a plugin offers. A review article is not automatically an eligible review snippet for a company or service. A list of products is not automatically a valid Product record for each item. A local business schema should represent a real business with accurate visible details, not a fictional location created to capture searches.</p>
+      <p>Check documentation for the exact type and properties. Required fields can change, and the same schema.org property is not necessarily a Google rich-result requirement. Google documents its own feature eligibility separately from the broader vocabulary.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Page content</th><th scope="col">Possible schema to review</th><th scope="col">What to verify</th></tr></thead>
+        <tbody>
+          <tr><td>Editorial article</td><td>Article or BlogPosting</td><td>Headline, author, dates, and image match the visible page</td></tr>
+          <tr><td>Publisher or business identity</td><td>Organization</td><td>Name, URL, logo, and identity are accurate</td></tr>
+          <tr><td>Visible navigation trail</td><td>BreadcrumbList</td><td>Items follow the actual page hierarchy and destination URLs</td></tr>
+          <tr><td>Product detail page</td><td>Product, where supported</td><td>Product identity, offers, availability, and review data are genuine and current</td></tr>
+          <tr><td>How-to or FAQ content</td><td>Use only when current search documentation supports the intended feature</td><td>Markup matches visible content and eligibility rules for the specific feature</td></tr>
+        </tbody>
+      </table></div>
+      <p>Search feature eligibility changes. In particular, do not assume that a schema type will produce a display treatment because it did so for another site or in an older result. Read the current feature documentation and decide whether the implementation remains worth maintaining.</p>
+
+      <h2 id="visible">How do you keep markup aligned with visible content?</h2>
+      <p>Every value in the structured data should be supported by the page. If the markup names an author, the page should identify that author. If it says the article was modified on a certain date, the team should have reviewed it on that date. If an offer includes a price, that price should be current and visible under the stated conditions.</p>
+      <p>Do not put hidden FAQ answers into markup, fabricate a rating, or use structured data to describe content that is not available to the visitor. A markup validator may accept a syntactically valid but misleading field. Technical validity is not the same as editorial accuracy.</p>
+      <p>Make the page and its JSON-LD draw from the same data source where possible. If a CMS stores the article title, canonical, author, and updated date, generate those values from the CMS record rather than copying them by hand into separate places. This reduces drift, but a shared source does not remove the need for review.</p>
+      <p>When a page changes, check whether the markup also needs to change. Removing a product, editing its price, or replacing its author can leave old values in a JSON-LD block even when the visible copy has been updated. Include structured data in your regular content maintenance process.</p>
+
+      <h2 id="implementation">How should a team implement structured data?</h2>
+      <p>Start with one page template and a documented purpose. Identify the supported type, the visible fields, the data source, the owner, and the feature documentation. If the purpose is only “AI search,” stop and confirm whether the provider actually requires any special markup. Google's answer is no for its AI search features.</p>
+      <p>Implement the simplest correct description. Avoid complex graphs unless the site needs to express relationships that are not clear from a single entity. Keep canonical URLs consistent. Use absolute URLs where the schema documentation expects them. Ensure the content management system escapes text correctly and does not emit invalid JSON when an article contains quotation marks or special characters.</p>
+      <p>Review how the page renders. A schema snippet can be valid in a template but emit the wrong title, an empty property, or a stale URL on a specific route. Inspect at least one page from each template type, and include edge cases such as a missing image, multiple authors, or an article with a modified canonical.</p>
+      <p>Give someone ownership of future changes. Search features and validation tools evolve. Keep a note of why a schema type is present and who should revisit it if Google changes its requirements. A plugin that automatically adds markup still needs a named reviewer.</p>
+
+      <h2 id="testing">How do you validate and monitor schema?</h2>
+      <p>Use a staged check. First validate JSON syntax and required properties. Then use Google's Rich Results Test for a supported feature, where applicable. Inspect the live URL in Search Console and review enhancement reports if Google provides one for that type. Finally, compare the rendered page with the values in the markup.</p>
+      <p>A clean test is not a promise of a rich result. Search engines choose whether to display eligible features based on their systems and context. A valid schema type might not correspond to a feature Google currently shows for your pages. Explain that limit when reporting results to stakeholders.</p>
+      <p>When a test reports a warning, decide whether it matters. Some warnings indicate optional information; others indicate a missing requirement for a specific feature. Do not add a field with invented or inapplicable data merely to eliminate a warning. Fix errors that prevent a supported feature or make the description inaccurate.</p>
+      <p>Record the date, tool, tested URL, result, and any change made. Re-test after template or CMS changes. If a rich result disappears, check whether the page still meets the documented conditions and whether the search feature has changed before rewriting the entire page.</p>
+      <p>A practical check can be recorded in a small release note: the URL tested, the page template, the type of markup emitted, the validation result, and the person who compared it with visible content. If the template serves many pages, sample different cases rather than assuming every route emits the same data. Include a page with no image, one with an updated date, and one with optional properties absent.</p>
+      <p>After deployment, monitor the live page as well as the test output. A staging URL may use a different canonical, and production data can expose escaping or missing-field problems that a hand-built example does not. When a report changes, check the page and current feature documentation before adding properties to silence a warning.</p>
+
+      <h2 id="mistakes">Which schema mistakes create the most trouble?</h2>
+      <p><strong>Adding markup for its own sake.</strong> More properties do not mean more visibility. Only add information that describes the page and serves a supported purpose.</p>
+      <p><strong>Marking up invisible content.</strong> Hidden claims or FAQs create a mismatch between what a search engine receives and what a visitor can read. Keep content accessible and consistent.</p>
+      <p><strong>Inventing ratings or offers.</strong> Ratings must be genuine and represent the item being reviewed. Prices need a current source and clear conditions. A made-up aggregate rating can lead to policy problems and mislead a buyer.</p>
+      <p><strong>Copying sample code without checking context.</strong> A schema example from documentation may use a sample business, URL, or product. Replace those values with accurate data and remove fields that do not apply.</p>
+      <p><strong>Assuming validity equals ranking.</strong> Structured data can support eligibility for certain search features; it does not guarantee a ranking, rich result, AI citation, or business outcome. Report only what the test or search data actually shows.</p>
+
+      <h2 id="workflow">What should a practical markup review look like?</h2>
+      <p>Before publishing, ask the editor and developer to review the same checklist. Identify the page's actual content type. Confirm the schema reflects visible information. Check that the canonical URL, author, publisher, and dates match the page. Validate the output in a tool that supports the feature you intend to use.</p>
+      <p>For a template change, test a representative set of URLs rather than only the development example. Include an article with an updated date, one with an image, and one with optional properties absent. Check the browser output and the live validator after deployment.</p>
+      <p>For a page refresh, review whether any marked-up claims changed. This is especially important for product pages, pricing, availability, and reviews. Keep evidence for each price and rating. If the page no longer qualifies for a particular feature, remove the markup or update it according to current documentation.</p>
+      <p>Connect the work to the wider search process. Make the page crawlable, link it from relevant content, and provide an answer worth reading. Our <a href="/blog/google-search-console-monthly-review/">Search Console review workflow</a> explains how to monitor indexing and performance without treating one report as a complete explanation.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <h2 id="sources">Sources and further reading</h2>
+      <ul>
+        <li><a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central: AI features and your website</a></li>
+        <li><a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies">Google's general structured data guidelines</a></li>
+        <li><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">Google introduction to structured data</a></li>
+        <li><a href="/blog/how-to-rank-in-ai-search-results/">How to approach AI search visibility</a></li>
+        <li><a href="/blog/generative-engine-optimization-geo/">Generative engine optimization guide</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

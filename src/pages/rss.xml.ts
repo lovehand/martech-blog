@@ -3,6 +3,15 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts = [
+  { title: "MarTech vs AdTech in 2026: what each does and how they connect", description: "Understand the difference between MarTech and AdTech, how customer data moves between them, and what to check before connecting platforms.", path: "/blog/martech-vs-adtech/" },
+  { title: "Top MarTech companies and platforms to shortlist in 2026", description: "Map leading MarTech categories, compare platform trade-offs, and build a shortlist against real team requirements.", path: "/blog/top-martech-companies-platforms/" },
+  { title: "How to rank in AI search results: a practical guide", description: "Apply current search fundamentals to AI features with a realistic plan for content, indexing, and measurement.", path: "/blog/how-to-rank-in-ai-search-results/" },
+  { title: "Schema markup for AI search: what it does in 2026", description: "Learn what schema markup can do for search, which structured data to use, and why it cannot guarantee AI citations.", path: "/blog/schema-markup-for-ai-search/" },
+  { title: "Cookieless marketing strategies: a practical guide", description: "Plan cookieless marketing with consent-aware data, useful measurement, and tested workflows.", path: "/blog/cookieless-marketing-strategies/" },
+  { title: "GDPR and CCPA for marketing teams: a 2026 checklist", description: "Map marketing data, notices, choices, vendors, and request handling with privacy counsel.", path: "/blog/gdpr-ccpa-marketing-compliance/" },
+  { title: "Predictive marketing analytics in 2026: from model to decision", description: "Validate marketing forecasts and use scores responsibly without confusing prediction with causation.", path: "/blog/predictive-marketing-analytics/" },
+  { title: "Paid media automation tools in 2026: a practical guide", description: "Compare paid media automation by bidding, budget, creative, and reporting tasks.", path: "/blog/paid-media-automation-tools/" },
+  { title: "Programmatic SEO tools in 2026: build pages that help people", description: "Evaluate programmatic SEO workflows for data quality, useful page variation, technical checks, and maintenance.", path: "/blog/programmatic-seo-tools/" },
   { title: "Enterprise email marketing platforms: how to choose one", description: "Choose an enterprise email platform by deliverability, governance, data, integrations, and realistic operating cost.", path: "/blog/enterprise-email-marketing-platforms/" },
   { title: "Customer retention software: how to choose in 2026", description: "Choose retention software by the customer problem, data, channels, measurement, and team ownership.", path: "/blog/customer-retention-software/" },
   { title: "GA4 alternatives for enterprise teams in 2026", description: "Compare analytics alternatives by data control, reporting, product analytics, privacy, implementation, and operating cost.", path: "/blog/ga4-alternatives-for-enterprise/" },

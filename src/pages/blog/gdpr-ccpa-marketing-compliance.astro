@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
+
+const title = "GDPR and CCPA for Marketing Teams: 2026 Checklist";
+const description = "A practical GDPR and CCPA marketing operations checklist for data mapping, notices, preferences, vendors, campaigns, and request handling with counsel.";
+const canonical = "https://martech.blog/blog/gdpr-ccpa-marketing-compliance/";
+const summary = "GDPR and California privacy rules affect how marketing teams collect, use, share, and retain personal information. The details depend on the activity, people, jurisdiction, and current law. This guide helps teams map their workflows and prepare questions for privacy counsel; it is operational information, not legal advice.";
+const faqs = [
+  ["Does GDPR always require consent for marketing?", "No single lawful basis applies to every processing activity. GDPR lawful-basis requirements and electronic marketing rules can involve separate laws, including national implementations of the ePrivacy Directive. Have qualified counsel assess the specific channel, purpose, and jurisdiction."],
+  ["Does CCPA apply to every business?", "No. Applicability depends on statutory definitions, thresholds, exemptions, and the business's activities. Review current California law and regulations with counsel rather than assuming that a California visitor alone answers every question."],
+  ["Is a cookie banner enough for compliance?", "A banner is only one part of a data and preference process. Teams also need accurate notices, correct tag behavior, records where required, suppression and request handling, vendor controls, and testing across systems."],
+  ["What should marketers do when someone opts out?", "Follow the organization's approved procedures and applicable law. Make sure the preference reaches relevant systems and vendors, test suppression, retain only the necessary evidence, and involve the privacy owner when the request or data flow is unclear."],
+  ["Can marketing use legitimate interests under GDPR?", "That depends on the processing and legal context. Direct marketing can be a legitimate interest in some analyses, but it does not override the right to object, and electronic communications may have separate consent requirements. Get advice for the specific use."]
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: "GDPR and CCPA for marketing teams: a 2026 operations checklist", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech.blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech.blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/marketing-automation/">Marketing automation</a> / <span aria-current="page">Privacy operations</span></nav>
+    <span class="eyebrow">Privacy operations</span>
+    <h1>GDPR and CCPA for marketing teams: a 2026 checklist</h1>
+    <p class="lead">{summary}</p>
+    <div class="meta"><span>By <strong>MarTech.blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+    <AffiliateDisclosure />
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#scope">Why the laws do not map one-to-one</a></li><li><a href="#map">Map your marketing data</a></li><li><a href="#purpose">Document purpose and legal review</a></li><li><a href="#notice">Review notices and choices</a></li><li><a href="#campaigns">Control email and advertising campaigns</a></li><li><a href="#vendors">Check vendors and data transfers</a></li><li><a href="#requests">Handle preferences and requests</a></li><li><a href="#operations">Build operational controls</a></li><li><a href="#checklist">A team checklist</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Official sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <div class="callout"><p><strong>Important:</strong> This article is general operational information, not legal advice. GDPR, ePrivacy rules, CCPA, and other privacy requirements differ by jurisdiction and change over time. Ask qualified counsel to assess your organization's activities, notices, and legal obligations.</p></div>
+      <h2 id="scope">Why do GDPR and CCPA not map one-to-one?</h2>
+      <p>Marketing teams often talk about “privacy compliance” as if one consent banner could settle every question. In practice, a campaign may involve several laws and rules: data protection, electronic communications, consumer protection, advertising, and sector-specific requirements. A company's role, the data involved, the recipient, and the channel can all matter.</p>
+      <p>The EU General Data Protection Regulation sets rules for processing personal data and grants people rights, including a right to object to processing for direct marketing. Electronic marketing may also be governed by the ePrivacy Directive and national laws. A GDPR lawful-basis analysis does not automatically resolve whether a particular email, cookie, or text message may be sent.</p>
+      <p>California's CCPA, as amended by the CPRA, provides rights and duties concerning personal information for businesses that fall within its scope. The requirements include a right to opt out of sale or sharing in covered cases and rules for responding to certain requests. Applicability and exemptions depend on the statute and facts. Do not assume every US organization is subject to identical obligations.</p>
+      <p>The job for a marketing team is to make the actual data flow understandable to the privacy and legal owners. This page is a checklist for that conversation. It does not determine the legal basis for any company's processing.</p>
+
+      <h2 id="map">How should you map marketing data?</h2>
+      <p>List the systems and events involved in a campaign: web tags, app SDKs, form tools, CRM, email service provider, ad platform, analytics, data warehouse, enrichment service, and customer support tools. Include spreadsheets and one-off exports. Teams often miss the less formal transfer because it does not appear on an architecture diagram.</p>
+      <p>For each data item, record its source, purpose, destination, owner, retention, and whether it can identify a person directly or indirectly. Include inferred or derived fields such as interest segments and predicted likelihood to purchase. A field created by a model can still relate to an identifiable person.</p>
+      <p>Map the campaign from collection to deletion. A signup form may send data to a CRM, trigger an email journey, create a platform audience, and add events to analytics. Identify which systems store the preference and how that preference reaches each downstream destination. If a vendor retains event copies or logs, record that too.</p>
+      <p>Use a data-flow diagram that non-engineers can read. A simple table with the source, fields, recipient, purpose, and control is often more useful than a complex diagram that nobody maintains. Assign a named owner to each integration and set a review date.</p>
+
+      <h2 id="purpose">How do you document purpose and legal review?</h2>
+      <p>Describe the business purpose in plain language. “Improve marketing” is too broad. “Send a requested product update to customers who selected that topic” is more specific. The organization’s privacy owner or counsel can then assess the appropriate legal basis, notice, choice, and retention requirements.</p>
+      <p>Separate activities that have different purposes. A service message, a promotional email, analytics measurement, audience sharing, and fraud prevention may not have the same requirements. Do not combine them in a single “marketing consent” label if people cannot understand what they are choosing.</p>
+      <p>Keep evidence for the decisions made: the form version, notice, consent or preference record where applicable, time and method of collection, and the systems affected. The amount of evidence and retention period should be set with privacy counsel. Avoid keeping more personal information than needed just to prove a process occurred.</p>
+      <p>Review proposed new uses before launch. A campaign that reuses customer data for a different purpose, combines offline and online records, or shares data with a new advertising partner should trigger a review. A feature being available in a vendor interface does not mean the organization has approved that use.</p>
+
+      <h2 id="notice">What should marketing notices and choices explain?</h2>
+      <p>Notices should accurately reflect the data practices in production. Review the categories collected, reasons for use, recipients or categories of recipients, retention approach, rights, and how people can exercise those rights. The exact content and timing depend on applicable law and business circumstances.</p>
+      <p>Make choices understandable and testable. A preference center might separate email topics, channel choices, or measurement settings where the organization's approved design requires that distinction. Avoid visual patterns that make rejection harder than acceptance. Confirm that choices are retained and respected after a browser refresh, device change, or CRM update.</p>
+      <p>When a site uses a consent management platform, check the full behavior. Test in a clean browser profile, accept and reject optional categories, and inspect which tags and requests fire. Check how a withdrawal affects existing tags, server-side events, and advertising destinations. The banner's appearance is only one part of the system.</p>
+      <p>Our <a href="/blog/consent-management-platforms/">consent management platform guide</a> covers practical CMP testing. Keep a versioned copy of notices and the approved configuration so the team can explain what visitors saw when a campaign ran.</p>
+
+      <h2 id="campaigns">How should teams control email and advertising campaigns?</h2>
+      <p>Keep campaign eligibility rules connected to the recorded preference. Test an unsubscribe from the message through the email platform, CRM, and any connected audience. Make sure suppressed contacts do not re-enter through an import or a stale segment. Keep a monitored route for requests that cannot be handled automatically.</p>
+      <p>US commercial email campaigns also need review against the CAN-SPAM Act and other applicable requirements. The FTC's business guidance explains duties such as honoring opt-out requests within the stated time and not making the unsubscribe process unnecessarily difficult. Other jurisdictions can have different rules, including consent requirements for some electronic messages.</p>
+      <p>For advertising, review pixel and audience behavior by region, purpose, and platform. Check whether an audience upload uses personal data, how long it remains available, and what the vendor says about its use. A hashed identifier can still be personal data if it can be matched or linked.</p>
+      <p>Suppression and opt-out logic must be reliable across channels. A person who opts out of promotional email may still receive a necessary service notice under the organization's approved policy, but teams should not use that distinction to send promotions under a different label. Ask the privacy owner to define the categories and review edge cases.</p>
+      <p>If you are selecting a campaign platform, compare how it manages preferences, suppression, access, and exports. Our <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> can help with product evaluation, but it is not legal advice or a compliance certification.</p>
+
+      <h2 id="vendors">What should you ask vendors and partners?</h2>
+      <p>Identify the vendor's role in each processing activity and have counsel review the relevant contract terms. Ask what data the vendor receives, which subprocessors are involved, where data is handled, how it is secured, and how it responds to access, correction, deletion, or opt-out instructions.</p>
+      <p>Check whether a product feature changes the data flow. An AI writing tool may process drafts; a measurement feature may send user-level events; an audience connector may transfer identifiers. Ask whether data is used for model training, which controls are available, and how long prompts or logs remain.</p>
+      <p>Review export and deletion behavior before procurement. Ask what happens at termination, which records remain in backups, and whether the vendor can provide a deletion confirmation. Document which party is responsible for a request that reaches the wrong system or an old integration.</p>
+      <p>Vendor security certifications and privacy claims are useful evidence to review, not a substitute for assessing your use. Compare the product's actual configuration with the organization's requirements. A feature can be secure in general and still be inappropriate for a particular data flow.</p>
+
+      <h2 id="requests">How do you handle preferences and privacy requests?</h2>
+      <p>Define how requests arrive, who verifies them, what systems need to be checked, and who can approve an exception. Use a central record or case process that makes status and deadlines visible to the responsible team. Follow counsel-approved identity verification rules without collecting unnecessary information.</p>
+      <p>Test the downstream work. If someone objects to direct marketing, confirm that relevant processing stops according to the organization's instructions. If someone changes an email preference, check that the new setting reaches the campaign tool. If a California opt-out signal is in scope, ensure the site and connected systems handle it as required by the approved design.</p>
+      <p>Keep only the evidence needed to honor the request and prevent the contact from being re-added improperly. A suppression record may need to persist so future imports do not restart marketing, but the structure and retention should be reviewed by counsel. Do not delete a record in a way that causes the person to be re-imported and contacted again.</p>
+      <p>Run a periodic exercise with test records. Include an address already in an active journey, a record duplicated across systems, and a request that enters through a customer support channel. Record the time taken and failure points, then update the workflow.</p>
+
+      <h2 id="operations">How can marketing operations keep controls current?</h2>
+      <p>Assign a named owner for every form, tag, campaign integration, and audience feed. Record why it exists, the data it uses, the approved destination, and the person who can pause it. Review the inventory after product changes, acquisitions, vendor updates, or a change in campaign purpose.</p>
+      <p>Use change management for new trackers and destinations. Require a short request that explains purpose, data, audience, location, and measurement need. Route higher-risk changes to privacy and security owners before deployment. Keep a test plan that checks what happens when choices are accepted, rejected, or withdrawn.</p>
+      <p>Train marketers to recognize changes that need escalation: new data fields, a new partner, a new audience use, a change in region, or a different purpose. A short checklist at campaign intake can prevent the team from discovering a privacy issue after a campaign has already launched.</p>
+      <p>Review the rules on a schedule. California's CPPA publishes current statutes and regulations, and EU laws and guidance can change or be interpreted in national contexts. Bookmark primary sources and ask counsel to identify updates relevant to the business rather than relying on an old blog post.</p>
+
+      <h2 id="checklist">What should be on a marketing privacy checklist?</h2>
+      <ul><li>What business purpose does the activity serve?</li><li>Which data and identifiers are involved?</li><li>Which jurisdictions and channels are in scope?</li><li>Which notice, legal basis, consent, or preference applies, as determined by counsel?</li><li>Which systems and vendors receive the data?</li><li>How do choices, objections, and requests reach downstream systems?</li><li>What is retained, for how long, and how is deletion handled?</li><li>Who owns the configuration, monitoring, and incident response?</li><li>What test evidence is required before launch?</li></ul>
+      <p>Use this list to bring the right people into the conversation. It is not a universal legal checklist and cannot replace jurisdiction-specific advice. If the team cannot identify the data owner or explain what happens after an opt-out, pause the launch until that gap is resolved.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <h2 id="sources">Official sources and further reading</h2>
+      <ul>
+        <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504">EU General Data Protection Regulation, consolidated text</a></li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.L_.2002.201.01.0037.01.ENG&amp;toc=OJ:L:2002:201:TOC">EU ePrivacy Directive</a></li>
+        <li><a href="https://cppa.ca.gov/regulations/">California Privacy Protection Agency laws and regulations</a></li>
+        <li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">FTC CAN-SPAM Act compliance guide</a></li>
+        <li><a href="/blog/consent-management-platforms/">Consent management platform guide</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

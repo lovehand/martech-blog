@@ -6,6 +6,12 @@ export interface AffiliatePartner {
 }
 
 export const affiliates: Record<string, AffiliatePartner> = {
+  systeme: {
+    name: "Systeme.io",
+    url: "https://systeme.io/?sa=sa028794785814d38d39111a895a9f6f53967f1e48",
+    reviewHref: "/reviews/systeme-io/",
+    tagline: "Sales funnels, email marketing, and courses in one platform"
+  },
   instantly: {
     name: "Instantly.ai",
     url: "#AFFILIATE_LINK_INSTANTLY",

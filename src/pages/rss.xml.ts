@@ -2,7 +2,21 @@ import type { APIRoute } from "astro";
 
 const siteUrl = "https://martech.blog";
 
-const posts = [
+const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "Customer identity resolution", description: "Connect customer records for permission-aware marketing workflows.", path: "/blog/customer-identity-resolution/", category: "Customer identity" },
+  { title: "Deterministic vs probabilistic identity resolution", description: "Understand matching methods and the risks of incorrect links.", path: "/blog/deterministic-vs-probabilistic-identity-resolution/", category: "Customer identity" },
+  { title: "Identity resolution algorithms", description: "Explore identity graphs, clustering, and durable identifiers.", path: "/blog/identity-resolution-algorithms/", category: "Customer identity" },
+  { title: "Identity resolution technology", description: "Plan data sources, infrastructure, provenance, and governance.", path: "/blog/identity-resolution-technology/", category: "Customer identity" },
+  { title: "AI identity resolution", description: "Evaluate model-based matching, confidence scores, and human review.", path: "/blog/ai-identity-resolution/", category: "Customer identity" },
+  { title: "Identity resolution tools", description: "Compare identity platforms by architecture and operating requirements.", path: "/best-tools/identity-resolution-tools/", category: "Customer identity" },
+  { title: "Identity resolution services", description: "Evaluate managed identity, onboarding, and data services.", path: "/best-tools/identity-resolution-services/", category: "Customer identity" },
+  { title: "CDP vs dedicated identity resolution platform", description: "Compare built-in CDP matching and specialized identity systems.", path: "/comparisons/cdp-vs-identity-resolution-platforms/", category: "Customer identity" },
+  { title: "Deterministic vs hybrid identity resolution", description: "Compare matching approaches and operational trade-offs.", path: "/comparisons/deterministic-vs-hybrid-identity-resolution/", category: "Customer identity" },
+  { title: "Twilio Segment Unify review", description: "Assess identity rules and customer data workflows.", path: "/reviews/twilio-segment-unify/", category: "Customer identity" },
+  { title: "Amperity review", description: "Assess customer identity matching and data operations.", path: "/reviews/amperity/", category: "Customer identity" },
+  { title: "LiveRamp review", description: "Review identity resolution and data collaboration.", path: "/reviews/liveramp/", category: "Customer identity" },
+  { title: "AWS Entity Resolution review", description: "Explore AWS matching workflows, pricing, and fit.", path: "/reviews/aws-entity-resolution/", category: "Customer identity" },
+  { title: "Identity resolution stack and match-risk estimator", description: "Explore matching approaches without entering customer records.", path: "/tools/identity-resolution-stack-estimator/", category: "Customer identity" },
   { title: "MarTech vs AdTech in 2026: what each does and how they connect", description: "Understand the difference between MarTech and AdTech, how customer data moves between them, and what to check before connecting platforms.", path: "/blog/martech-vs-adtech/" },
   { title: "Top MarTech companies and platforms to shortlist in 2026", description: "Map leading MarTech categories, compare platform trade-offs, and build a shortlist against real team requirements.", path: "/blog/top-martech-companies-platforms/" },
   { title: "How to rank in AI search results: a practical guide", description: "Apply current search fundamentals to AI features with a realistic plan for content, indexing, and measurement.", path: "/blog/how-to-rank-in-ai-search-results/" },
@@ -28,7 +42,7 @@ const posts = [
   { title: "B2B SEO and topical authority: build a useful search strategy", description: "Build a B2B SEO strategy with audience research, clear page intent, useful topic clusters, technical checks, measurement, and ongoing content reviews.", path: "/blog/b2b-seo-topical-authority/" },
   { title: "Marketing technologist skills: what the role needs and how to build them", description: "Develop marketing technologist skills through workflow mapping, data quality, integration, measurement, governance, and practical cross-team projects.", path: "/blog/marketing-technologist-skills/" },
   { title: "Customer lifetime value prediction: how to build a useful forecast", description: "Learn how to estimate customer lifetime value, choose a forecast horizon, check model accuracy, and use predictions responsibly in marketing decisions.", path: "/blog/customer-lifetime-value-prediction/" },
-  { title: "Identity resolution platforms: how to evaluate customer matching", description: "Evaluate identity resolution platforms by match quality, data ownership, privacy controls, correction workflows, costs, and operational requirements.", path: "/blog/identity-resolution-platforms/" },
+  { title: "Identity resolution platforms: how to evaluate customer matching", description: "Evaluate identity resolution platforms by match quality, data ownership, privacy controls, correction workflows, costs, and operational requirements.", path: "/blog/identity-resolution-platforms/", category: "Customer identity" },
   { title: "Consent management platforms: what to test before you choose one", description: "Evaluate consent management platforms by consent choices, tag controls, testing, records, integrations, accessibility, costs, and ongoing ownership.", path: "/blog/consent-management-platforms/" },
   { title: "CRO and A/B testing software: how to choose a tool you can trust", description: "Choose conversion rate optimization and A/B testing software using experiment design, implementation checks, statistical safeguards, and operating costs.", path: "/blog/cro-and-ab-testing-software/" },
   { title: "Conversational marketing platforms: how to choose without losing the human handoff", description: "Evaluate conversational marketing platforms by customer needs, routing, human handoffs, data controls, integrations, measurement, and full operating costs.", path: "/blog/conversational-marketing-platforms/" },
@@ -283,6 +297,7 @@ export const GET: APIRoute = () => {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.description)}</description>
+      ${post.category ? `<category>${escapeXml(post.category)}</category>` : ""}
     </item>`;
     })
     .join("\n");

@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+const title = 'How Does AI Identity Resolution Work?';
+const description = 'Learn where machine learning can help identity resolution, how to test claims, and how to govern errors and customer data.';
+const canonical = 'https://martech.blog/blog/ai-identity-resolution/';
+const structuredData = {
+  "@context": "https://schema.org", "@type": "Article", headline: title, description,
+  mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-03",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+const toc = [
+  { id: 'definition', label: 'What does AI add to identity resolution?' },
+  { id: 'workflow', label: 'Where does a model fit in the workflow?' },
+  { id: 'comparison', label: 'When might rules be a better fit?' },
+  { id: 'scores', label: 'Can you trust a model confidence score?' },
+  { id: 'risk', label: 'What can make a model unsafe or unreliable?' },
+  { id: 'governance', label: 'What governance and privacy controls are needed?' },
+  { id: 'pilot', label: 'How should you evaluate an AI matching pilot?' },
+  { id: 'faq', label: 'What else should you know?' }
+];
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
+    <span class="eyebrow">Customer data</span>
+    <h1>How Does AI Identity Resolution Work?</h1>
+    <p class="lead">AI identity resolution uses machine learning to compare records and suggest which may belong to the same entity. It can consider patterns across fields, but a score is not proof of identity. Test it against reviewed records, assess errors and shared identifiers, and preserve human review and correction for consequential decisions.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <ArticleToc items={toc} />
+    <article class="article prose">
+      <h2 id="definition">What does AI add to identity resolution?</h2>
+<p>Machine learning can combine patterns in fields such as names, addresses or contact information when comparing records. A system may use a trained model to score or group candidates rather than relying only on explicit matching rules. The precise inputs, training process and interpretation depend on the implementation.</p>
+<p><a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html">AWS's Entity Resolution documentation</a>, accessed December 3, 2026, describes a preconfigured machine-learning approach alongside rule-based and provider-led matching. Its documentation is evidence of its product design, not independent proof of accuracy for your customer population.</p>
+<p>AI is not the same as a verified identity. A shared address, common name or recycled phone number can produce a plausible but wrong link. Don't use a model's marketing match by itself to authenticate someone or disclose private account details.</p>
+      <h2 id="workflow">Where does a model fit in the workflow?</h2>
+<p>First define the person, household, account or organization to be resolved, and the decision the result will support. Prepare authorized source fields and preserve their origins. Candidate selection narrows the pairs to compare; the model then scores available evidence, and a policy determines whether to link, review or leave records separate.</p>
+<p>For a hypothetical support workflow, a model suggests two accounts for a request using a shared inbox. An agent sees both as candidates, follows a separate verification process and links the request only if the evidence supports it. A suggestion must not automatically expose either account's private history.</p>
+<p>Record the model and policy version, evidence, decision and correction route. If a link is later reversed, check the reports and audiences that consumed it. The model is one component of the process, not a substitute for source controls or operational ownership.</p>
+      <h2 id="comparison">When might rules be a better fit?</h2>
+<p>Start with the task rather than the technology. An explicit rule using a reliable account reference can be easier to inspect and may meet a narrow need. A model may help surface candidates where fields vary, but it introduces validation and monitoring work. Both can fail on shared or erroneous values.</p>
+<div class="table-wrap"><table><caption>Questions for rules and machine learning</caption><thead><tr><th scope="col">Question</th><th scope="col">Explicit rule</th><th scope="col">Machine-learning approach</th></tr></thead><tbody><tr><th scope="row">What determines a candidate?</th><td>Defined conditions</td><td>Implementation-specific patterns and scores</td></tr><tr><th scope="row">What can go wrong?</th><td>Exact shared values create false links</td><td>Scores can look convincing for false links</td></tr><tr><th scope="row">What must be checked?</th><td>Identifier meaning and rule behavior</td><td>Training, validation, drift and score meaning</td></tr></tbody></table></div>
+<p>Some teams combine rules and models, reserving ambiguous candidates for review. The <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">matching-method comparison</a> explains why neither approach automatically guarantees accuracy.</p>
+      <p>If you are considering a combined approach, the <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic versus hybrid comparison</a> can help frame which decisions use rules and which need review.</p>
+      <h2 id="scores">Can you trust a model confidence score?</h2>
+<p>Only after you understand and validate it. A score can rank candidates without being a calibrated probability. Ask what it represents, which data informed its development and whether a score at a given level corresponds to observed correctness in a representative labeled sample.</p>
+<p>For a hypothetical test, reviewers confirm 90 of 100 proposed links: precision is 90%. If the reviewed set contains 120 true pairs and the system found those 90, recall is 75%. These results apply to that sample and assume reliable labels. They don't justify treating every score as a probability or promise future performance.</p>
+<p>Include accepted, rejected and never-generated candidates in evaluation so missed links are visible. Review shared identifiers, incomplete records and similar but distinct people. Examine performance by source and record type; a single aggregate can hide an important failure.</p>
+      <h2 id="risk">What can make a model unsafe or unreliable?</h2>
+<p>Source changes can alter the evidence a model sees. An import may introduce more shared inboxes; a schema change may move a field; stale addresses may be treated like current ones. Monitor feed quality and revalidate after material changes instead of relying on a one-time demonstration.</p>
+<p>Training or reference labels can also contain mistakes and reflect the populations represented in them. Investigate uneven error patterns where appropriate and lawful, while protecting the data used for testing. A model that produces fewer unmatched records isn't necessarily producing more correct links.</p>
+<p>The <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a>, released in 2023 and described by NIST as voluntary, addresses managing AI risks through design, use and evaluation; NIST notes that version 1.0 is being revised. Use it as a governance reference, not as a certification of a vendor.</p>
+      <h2 id="governance">What governance and privacy controls are needed?</h2>
+<p>Specify the use, approved fields, access, retention and downstream destinations. Ask whether data is used to train or improve a provider's models, what contractual controls apply and how changes or deletion requests are handled. Obtain answers for the actual product and agreement rather than assuming a vendor's policy.</p>
+<p>The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a> discusses limiting data to the stated purpose and is under review. Hashing does not automatically anonymize identifiers or authorize reuse. Consult qualified advisers about the applicable requirements and risks.</p>
+<p>Name an owner for model changes, an owner for each feed and a steward who can investigate incorrect links. Record decisions under an appropriate retention policy, give staff a reporting path and plan how to pause, split and correct links across destinations.</p>
+      <p>For vendor questions, the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a> and <a href="/reviews/amperity/">Amperity review</a> provide starting points. Test the actual model and correction path on authorized data instead of treating a review as proof of performance.</p>
+<p>Use the <a href="/tools/identity-resolution-stack-estimator/">stack and match-risk estimator</a> to organize inputs and constraints before the pilot. Its output cannot replace a measured evaluation.</p>
+      <h2 id="pilot">How should you evaluate an AI matching pilot?</h2>
+<p>Pick one use case with an explicit safe fallback and define the cost of a false link. Gather an authorized sample reflecting the actual sources. Have reviewers label known matches and non-matches using documented evidence; don't force uncertain cases into the reference set as though they were settled facts.</p>
+<p>Compare the model with the current process or a clear rule-based baseline using the same sample. Measure precision, recall, review workload and correction time. Ask to inspect a false match and its downstream reversal, and check whether the system can prevent the same mistake from recurring.</p>
+<p>Expand only when results and controls support the intended use. The <a href="/blog/identity-resolution-platforms/">platform evaluation guide</a> covers vendor questions, while <a href="/blog/identity-resolution-technology/">identity resolution technology</a> explains how matching fits into a wider stack.</p>
+<p>Set a monitoring schedule and an escalation threshold before launch. The owner should know which changes in false links, missed links or review backlog trigger investigation and who can stop automated actions. Recheck the reference set when a new source or a significant population change makes the old sample less representative.</p>
+<p>Keep a record of the model version used in each evaluation. If a provider updates the model, ask what changed and repeat the tests that support your decision. A vendor's improvement claim does not replace checking the effect on your own approved workflow.</p>
+      <h2 id="faq">What else should you know?</h2>
+      <div class="faq">
+        <details><summary>Is AI matching the same as authentication?</summary><p>No. A model can suggest a relationship between records, but access to an account requires its own verification process. A plausible score is not proof of identity.</p></details>
+        <details><summary>Does a higher model score mean a correct match?</summary><p>Not necessarily. The score may rank candidates without being a calibrated probability. Validate it using reviewed records from your actual workflow, including shared and incomplete identifiers.</p></details>
+        <details><summary>Can a model make mistakes with shared identifiers?</summary><p>Yes. A household email or business phone can connect different people. Test such cases explicitly and route ambiguous candidates to review or leave them unlinked.</p></details>
+        <details><summary>What should happen when a provider changes its model?</summary><p>Ask what changed, record the new version and repeat the evaluation against an appropriate reference set. Monitor errors and be ready to pause automated decisions if performance deteriorates.</p></details>
+        <details><summary>Does hashing remove the need for privacy review?</summary><p>No. Hashing does not automatically anonymize identifiers or authorize reuse. Assess the method, purpose, access and re-identification risks with qualified advisers.</p></details>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

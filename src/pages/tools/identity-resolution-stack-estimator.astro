@@ -1,0 +1,224 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+
+const canonical = "https://martech.blog/tools/identity-resolution-stack-estimator/";
+const title = "Identity Resolution Stack & Match-Risk Estimator";
+const description = "Compare identity matching approaches and stack options using your identifiers, business model, and privacy constraints without entering customer data.";
+const tocItems = [
+  { id: "estimator", label: "Use the estimator" },
+  { id: "results", label: "Understand the recommendations" },
+  { id: "identifiers", label: "Review identifier quality" },
+  { id: "approaches", label: "Compare matching approaches" },
+  { id: "architecture", label: "Choose an architecture" },
+  { id: "evaluation", label: "Evaluate match quality" },
+  { id: "privacy", label: "Privacy and governance" },
+  { id: "pilot", label: "Plan a pilot" },
+  { id: "faq", label: "Frequently asked questions" }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Identity resolution stack and match-risk estimator",
+  url: canonical,
+  description
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / <span aria-current="page">Identity resolution estimator</span></nav>
+    <span class="eyebrow">Free customer data tool</span>
+    <h1>Identity resolution stack and match-risk estimator</h1>
+    <p class="lead">Compare matching approaches for your business model, available identifier types and privacy constraints. This tool provides qualitative planning guidance, not a match accuracy score or a legal determination. Select categories only; never enter customer names, email addresses, phone numbers or other personal data.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      <h2 id="estimator">How should you configure your identity stack?</h2>
+      <p>Choose the types of evidence you can use, not the values themselves. The result explains a starting approach and questions for your team. It cannot assess your records, estimate error rates or determine whether a particular use is permitted.</p>
+      <div data-record-tool>
+        <section class="card">
+          <form id="identity-form" class="tool-form" hidden>
+            <div class="tool-field">
+              <label for="identity-model"><strong>Primary entity</strong></label>
+              <select id="identity-model" name="model" required>
+                <option value="">Select an entity</option>
+                <option value="consumer">Individual consumers</option>
+                <option value="business">Business contacts and accounts</option>
+                <option value="household">Households</option>
+              </select>
+            </div>
+            <div class="tool-field">
+              <label for="identity-stack"><strong>Current data environment</strong></label>
+              <select id="identity-stack" name="stack" required>
+                <option value="">Select an environment</option>
+                <option value="cdp">Existing customer data platform</option>
+                <option value="warehouse">Existing data warehouse</option>
+                <option value="none">Neither / not sure</option>
+              </select>
+            </div>
+            <fieldset class="tool-field tool-field--wide">
+              <legend><strong>Available identifier categories</strong></legend>
+              <label><input type="checkbox" name="identifier" value="verified"> Verified first-party account or customer ID</label>
+              <label><input type="checkbox" name="identifier" value="contact"> Email or phone number</label>
+              <label><input type="checkbox" name="identifier" value="shared"> Shared address, household or device signal</label>
+              <label><input type="checkbox" name="identifier" value="anonymous"> Anonymous browser or device identifier</label>
+            </fieldset>
+            <fieldset class="tool-field tool-field--wide">
+              <legend><strong>Privacy and review constraints</strong></legend>
+              <label><input type="checkbox" name="approved" value="yes"> The proposed purpose and data uses have been approved by the responsible privacy team</label>
+              <label><input type="checkbox" name="crossdevice" value="no"> Cross-device linking is not approved for this use</label>
+              <label><input type="checkbox" name="review" value="yes"> A person can review uncertain matches before action</label>
+            </fieldset>
+            <button type="submit" class="btn btn--primary">Show planning guidance</button>
+          </form>
+          <p id="identity-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>Selections are processed in your browser and are not submitted or saved by this tool. Site analytics may record form interaction metadata.</small></p>
+          <noscript><p>Enable JavaScript to see the guidance. The guide below remains available without it.</p></noscript>
+        </section>
+      </div>
+      <div id="identity-result" class="callout" hidden>
+        <h3>Your starting recommendation</h3>
+        <p id="identity-approach"></p>
+        <p id="identity-architecture"></p>
+        <p id="identity-guardrail"></p>
+        <p>Continue with the <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">matching methods guide</a>, <a href="/best-tools/identity-resolution-tools/">identity tools shortlist</a> and <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP versus dedicated platform comparison</a>.</p>
+      </div>
+
+      <h2 id="results">What do the recommendations mean?</h2>
+      <p>The estimator uses your selections to suggest a planning direction. It does not inspect records or measure any vendor's performance. A recommendation to begin with a rule means you should define and test that rule against your own approved data; it does not mean every exact match is correct.</p>
+      <p>When approval is unconfirmed, the result tells you to pause activation and resolve the intended purpose with the people responsible for privacy and data governance. A checkbox is not evidence that consent or another legal basis exists. Rules differ by jurisdiction, data source and intended use.</p>
+      <p>A result mentioning manual review means uncertain candidate links should remain separate until an authorized reviewer has enough evidence. If that capacity is unavailable, the safe option may be to leave records unlinked. Do not use this tool as an authentication or account-access decision.</p>
+
+      <h2 id="identifiers">Why does identifier quality matter?</h2>
+      <p>A verified account identifier can be a useful starting signal, but first ask what it identifies. A billing account may represent an organization or household rather than one person. Even an identifier that once belonged to one customer can be entered incorrectly, reassigned or used by several people.</p>
+      <p>Email addresses and phone numbers need context too. A family may share an inbox; a company can reassign a role-based address; a phone number can change hands. Record the source, collection date, verification method and relevant restrictions instead of treating an exact string as proof.</p>
+      <p>Anonymous browser and device identifiers represent an interaction, not necessarily a person. Connecting them to a known record or across devices can introduce additional privacy and accuracy concerns. Your team should establish whether the specific connection and purpose are approved before attempting it.</p>
+      <p>For more detail, the <a href="/blog/identity-resolution-technology/">identity resolution technology guide</a> explains first-party inputs, provenance and lifecycle decisions. Keep information you don't need out of the workflow.</p>
+
+      <h2 id="approaches">Should you use deterministic or probabilistic matching?</h2>
+      <p>Deterministic matching applies a defined condition, such as an approved exact account ID plus a source-system check. Its logic can be easier to inspect, but the result is only as reliable as the rule and evidence. Add conflict checks and a way to undo a link.</p>
+      <p>Probabilistic or fuzzy matching uses evidence across fields to propose possible connections when exact values differ. That can surface candidates for review, but a score is not automatically a calibrated probability. Test any threshold against a representative reviewed sample before making decisions.</p>
+      <p>A hybrid process can use high-quality rules for suitable links while sending ambiguous candidates to a separate review queue. Never promote a candidate to an automatic merge merely because the software displays a confidence number. Our <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic and probabilistic guide</a> shows the trade-offs.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Approach</th><th scope="col">Useful when</th><th scope="col">Check before acting</th></tr></thead>
+        <tbody>
+          <tr><td>Defined rule</td><td>Approved, dependable identifiers are available.</td><td>Shared or reused IDs, conflicting sources and reversals.</td></tr>
+          <tr><td>Candidate scoring</td><td>Records differ and a reviewer can investigate.</td><td>Representative validation, thresholds and permitted uses.</td></tr>
+          <tr><td>Leave unlinked</td><td>Evidence or permission is insufficient.</td><td>Safe fallback and a way to revisit the decision.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="architecture">Which architecture should you investigate first?</h2>
+      <p>If a customer data platform already supports the required rule, review process and destinations, test that capability before adding a specialist vendor. A CDP may keep collection and activation close together, but you still need to understand which system owns each identifier and customer preference.</p>
+      <p>If your warehouse is the trusted location for source data, evaluate whether matching there fits your refresh schedule, governance and team's skills. A warehouse-first approach can provide control over data flows, but connectors, review queues and downstream synchronization still need owners.</p>
+      <p>A dedicated identity service may be useful when the existing stack cannot handle a required graph, external linkage or operational workflow. Check data licensing, portability, total cost and correction procedures. The <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP versus dedicated platform comparison</a> provides a decision framework.</p>
+
+      <h2 id="evaluation">How should you measure match quality?</h2>
+      <p>Use an authorized, representative sample with independently reviewed matches and non-matches. Include shared identifiers, similar names, missing values and records from each important source. A demonstration using only easy examples cannot establish how the system behaves on difficult cases.</p>
+      <p>Precision is the share of proposed matches that are correct in the reviewed sample. Recall is the share of known matches that the system found. For a hypothetical sample, 90 confirmed matches among 100 proposed pairs gives 90% precision; if those 90 are among 120 known matching pairs, recall is 75%.</p>
+      <p>Those figures illustrate arithmetic, not a target or a prediction for your business. Report the sample, labeling method and uncertainty. Review false links and missed links separately, including whether a correction reaches every audience, report or service that received the original result.</p>
+
+      <h2 id="privacy">What privacy controls should you plan?</h2>
+      <p>Document the purpose, permitted inputs, access, retention, customer choices and destinations before expanding a graph. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/" rel="noopener noreferrer">UK ICO's data minimisation guidance</a>, checked December 3, 2026, explains the principle of limiting personal data to what is needed and notes that its guidance is under review.</p>
+      <p>Hashing can change how identifiers are handled, but it does not automatically make data anonymous or authorize a new use. Ask qualified privacy and security reviewers to assess your actual method. Make a preference change or correction traceable to downstream systems.</p>
+      <p>For business-to-business data, separate a company account from an individual contact. A shared company domain may suggest an organizational relationship, but it doesn't prove two people are the same person. Household signals have a similar limitation: a shared address does not establish individual identity.</p>
+
+      <h2 id="pilot">What should happen before a pilot goes live?</h2>
+      <ol>
+        <li><strong>Define one decision.</strong> Specify the entity, use, acceptable fallback and consequences of an incorrect link.</li>
+        <li><strong>Map evidence.</strong> List approved sources, identifier quality, refresh rates and the system responsible for each value.</li>
+        <li><strong>Test exceptions.</strong> Include shared accounts, stale data and conflicting identifiers in a restricted sample.</li>
+        <li><strong>Assign ownership.</strong> Name the people who can approve rules, review candidates and reverse a connection.</li>
+        <li><strong>Check downstream effects.</strong> Confirm how a correction or preference change reaches each destination.</li>
+        <li><strong>Measure and revisit.</strong> Review accepted and rejected candidates, errors and operational costs before expanding.</li>
+      </ol>
+      <p>Use the <a href="/blog/identity-resolution-platforms/">identity resolution pillar guide</a> for a fuller evaluation checklist and the <a href="/best-tools/identity-resolution-services/">services guide</a> if you need help with implementation or onboarding.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Does this tool calculate a match accuracy percentage?</summary><p>No. It gives qualitative guidance based on the categories you select. Actual accuracy requires a representative reviewed sample and an appropriate evaluation method.</p></details>
+        <details><summary>Does the tool collect customer records?</summary><p>No customer record fields are requested. The selections are processed in the browser and are not submitted or stored by the estimator. Site analytics may record form interaction metadata.</p></details>
+        <details><summary>Is an exact email match always safe?</summary><p>No. Email addresses can be shared, mistyped or reassigned. Verify the source and context before linking or merging records.</p></details>
+        <details><summary>Can probabilistic matching be used without manual review?</summary><p>That depends on the decision, evidence, validation and applicable controls. If the consequences of an error are significant and uncertainty cannot be reviewed, leaving records unlinked may be safer.</p></details>
+        <details><summary>Does checking the approval box establish legal permission?</summary><p>No. The checkbox only tells the tool what you selected. Your organization must assess the actual purpose, data and applicable requirements with qualified reviewers.</p></details>
+        <details><summary>Is an identity graph the same as a CDP?</summary><p>No. An identity graph represents entities and links; a CDP can contain an identity graph as one part of a broader data collection and activation system.</p></details>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  #identity-form[hidden] {
+    display: none;
+  }
+
+  #identity-form .tool-field input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#identity-form");
+  const status = document.querySelector<HTMLElement>("#identity-status");
+  const result = document.querySelector<HTMLElement>("#identity-result");
+  const approach = document.querySelector<HTMLElement>("#identity-approach");
+  const architecture = document.querySelector<HTMLElement>("#identity-architecture");
+  const guardrail = document.querySelector<HTMLElement>("#identity-guardrail");
+
+  if (form && status && result && approach && architecture && guardrail) {
+    form.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const identifiers = data.getAll("identifier");
+      if (identifiers.length === 0) {
+        result.hidden = true;
+        status.textContent = "Select at least one identifier category to receive guidance.";
+        return;
+      }
+
+      const approved = data.get("approved") === "yes";
+      const hasVerifiedId = identifiers.includes("verified");
+      const canReview = data.get("review") === "yes";
+      const crossDeviceRestricted = data.get("crossdevice") === "no";
+      const model = data.get("model");
+      const stack = data.get("stack");
+
+      if (!approved) {
+        approach.textContent = "Pause matching and activation until the intended purpose, identifiers and data uses have been reviewed by the responsible privacy team.";
+      } else if (hasVerifiedId) {
+        approach.textContent = "Start by testing a deterministic rule around the verified first-party ID. Check whether it identifies a person, account or household, and build conflict and reversal controls.";
+      } else if (canReview) {
+        approach.textContent = "Treat possible matches as candidates for human review; no selected identifier alone establishes that two records belong to the same entity.";
+      } else {
+        approach.textContent = "Keep uncertain records unlinked until the team has stronger evidence or a safe review process. An automated merge would require separately validated rules and controls.";
+      }
+
+      if (stack === "cdp") {
+        architecture.textContent = "Architecture to investigate: first test your existing CDP's matching rules, review workflow and data destinations against the specific use case.";
+      } else if (stack === "warehouse") {
+        architecture.textContent = "Architecture to investigate: assess a warehouse-centered matching workflow, including permissions, refresh timing, review and downstream corrections.";
+      } else {
+        architecture.textContent = "Architecture to investigate: map your source systems and decision first, then compare CDP-native, warehouse-centered and dedicated approaches.";
+      }
+
+      const entityAdvice = model === "business"
+        ? "Keep company accounts separate from individual contacts; a shared domain is not proof of individual identity."
+        : model === "household"
+          ? "Treat household and individual identities as separate entities; a shared address is not proof of one person."
+          : "Check shared and reassigned identifiers before linking individual profiles.";
+      guardrail.textContent = crossDeviceRestricted
+        ? `${entityAdvice} Do not use cross-device linking for this workflow unless the restriction is reviewed and changed.`
+        : `${entityAdvice} Review any proposed cross-device linking separately before use.`;
+      status.textContent = "Planning guidance updated.";
+      result.hidden = false;
+    });
+    form.hidden = false;
+  }
+</script>

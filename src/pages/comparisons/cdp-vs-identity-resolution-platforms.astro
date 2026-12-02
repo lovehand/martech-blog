@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+
+const canonical = "https://martech.blog/comparisons/cdp-vs-identity-resolution-platforms/";
+const title = "CDP vs Identity Resolution Platform: Key Differences";
+const description = "Compare a customer data platform with an identity resolution platform by use case, data flow, matching controls, activation, ownership, and cost.";
+const tocItems = [
+  { id: "verdict", label: "Quick verdict" },
+  { id: "difference", label: "Core difference" },
+  { id: "table", label: "Side-by-side comparison" },
+  { id: "cdp", label: "When a CDP fits" },
+  { id: "resolution", label: "When resolution platform fits" },
+  { id: "overlap", label: "Where they overlap" },
+  { id: "decision", label: "Decision guide" },
+  { id: "pilot", label: "Evaluate safely" },
+  { id: "faq", label: "Frequently asked questions" },
+  { id: "sources", label: "Sources and review date" }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "CDP vs. identity resolution platform: which do you need?",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-12-03",
+  dateModified: "2026-12-03",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  mentions: [{ "@type": "Thing", name: "Customer data platform" }, { "@type": "Thing", name: "Identity resolution platform" }]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">CDP vs identity resolution</span></nav>
+    <span class="eyebrow">Category comparison</span>
+    <h1>CDP vs. identity resolution platform: which do you need?</h1>
+    <p class="lead">A CDP manages customer data for uses such as profile building and activation; identity resolution connects records that may describe the same entity. Some CDPs include resolution, so choose by the workflow you need rather than treating these categories as mutually exclusive.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+    <p>Based on vendor docs; not hands-on tested, Dec. 3, 2026.</p>
+  </div></section>
+  <section class="section"><div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      <h2 id="verdict">Quick verdict: buy the workflow, not the label</h2>
+      <p>Choose a customer data platform when the job includes collecting or connecting customer data, maintaining usable profiles, and making those profiles available to marketing or service systems. Choose a narrower identity resolution platform or service when you need to link records and can operate the matching, stewardship, and downstream activation separately. If profiles and activation already depend on a CDP, check whether its resolution feature covers your use case before adding another provider.</p>
+      <p>For example, Twilio Segment documents Identity Resolution inside Unify, a CDP package; Amperity documents Stitch as the component that resolves customer records into profiles; and AWS offers Entity Resolution as a distinct matching service. The products overlap in the match itself, but their surrounding workflow and buying model differ.</p>
+      <p>For platform options, see our <a href="/best-tools/identity-resolution-tools/">identity resolution tools comparison</a>. For provider delivery models, read <a href="/best-tools/identity-resolution-services/">identity resolution services</a>.</p>
+
+      <h2 id="difference">What is the core difference between a CDP and identity resolution?</h2>
+      <p>A CDP is typically considered for a broader data workflow: bringing sources together, maintaining profiles, managing audiences, and sending data to other systems. A CDP may include identity resolution as one step in that workflow. It may also include integrations and activation functions that a dedicated matcher does not.</p>
+      <p>Identity resolution is a narrower capability: compare identifiers or records and decide whether they should be linked to the same entity. Its output could be a profile, a graph, a match group, or a persistent ID. Resolution alone does not determine which marketing message to send, whether a customer has consented, or whether the output can safely be used in a destination.</p>
+      <p>These categories overlap. Confirm the named product’s inputs, included SKU, and output; do not buy based only on a “CDP” or “identity platform” label.</p>
+      <p>Map the source of truth before adding a second system. Decide which platform owns profile attributes, which one publishes the resolved ID, how conflicts are handled, and where customer preferences are enforced. Otherwise, separate tools can produce competing profiles without clarifying which is authoritative.</p>
+
+      <h2 id="table">CDP vs. identity resolution platform: side-by-side comparison</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Decision factor</th><th scope="col">CDP</th><th scope="col">Identity resolution platform or service</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Primary job</th><td>Manage customer data and profiles for downstream use; may include resolution.</td><td>Connect records or identifiers using configured or provider methods.</td></tr>
+          <tr><th scope="row">Typical output</th><td>Profiles, audiences, traits, or data sent to destinations.</td><td>Links, match groups, persistent or pseudonymous IDs, or resolved records.</td></tr>
+          <tr><th scope="row">Activation</th><td>May include audiences, destinations, journeys, or integrations.</td><td>May need a separate CDP, warehouse, or activation system.</td></tr>
+          <tr><th scope="row">Control to inspect</th><td>Source lineage, profile rules, consent and destination controls.</td><td>Match evidence, thresholds, graph changes, correction and output controls.</td></tr>
+          <tr><th scope="row">Implementation owner</th><td>Marketing/data operations plus engineering and governance.</td><td>Often data engineering and stewardship; network use also needs partner oversight.</td></tr>
+          <tr><th scope="row">Pricing to verify</th><td>Package, tracked users or data volume, modules, contract, and support.</td><td>Records or usage, licensed data, provider fees, cloud costs, services, and destinations.</td></tr>
+          <tr><th scope="row">Best when</th><td>You need a maintained profile workflow and consumer-facing activation.</td><td>You need matching as a distinct capability and can manage the rest of the flow.</td></tr>
+          <tr><th scope="row">Potential mismatch</th><td>You pay for broad platform features that the project will not use.</td><td>You underestimate integration, governance, and review work around the match.</td></tr>
+        </tbody>
+      </table></div>
+      <p>These are category-level tendencies, not guarantees. Compare current package documentation and the proposed contract. A product may sell a feature as an add-on or restrict it to a particular tier.</p>
+
+      <h2 id="cdp">When should you choose a CDP?</h2>
+      <p>A CDP is a sensible starting point if the desired outcome requires more than reconciling duplicate rows. You may need to collect events, connect known and anonymous activity, maintain customer traits, build audiences, and route them to messaging or analytics tools. The operational value comes from the full journey, provided the platform supports your sources and destinations.</p>
+      <p>Twilio’s customer-data page distinguishes Customer Data Pipeline from Customer Data Platform and describes Unify and Engage in the latter package. Its Unify documentation says the identity graph can bring together web, mobile, server, and partner touchpoints and supports user-to-account relationships for B2B. It also says Unify requires a Business-tier account and is included with Engage. Confirm plan availability and price with Twilio; its CDP price is sales-led.</p>
+      <p>Amperity positions Stitch within its customer-data platform; verify the included profile and activation workflow.</p>
+      <p><strong>Best for:</strong> Teams that need profiles plus activation, use the platform’s supported connectors, and have an owner for data quality. <strong>Skip if:</strong> You only need to generate a match file once, already have a capable profile layer, or would pay for unused orchestration and audience features. An existing CDP may already meet the need; test its match controls first.</p>
+
+      <h2 id="resolution">When should you choose a dedicated resolution platform?</h2>
+      <p>A separate matcher can fit when your data is in a warehouse or cloud environment and you want to decide how the output enters existing systems. It may also make sense when the task is a specialized identity-network connection for measurement or activation rather than operating a complete customer profile.</p>
+      <p>AWS documents rule, ML, and provider matching using Glue inputs and S3 outputs. It publishes per-record rates, but provider licensing is additional. Your team still prepares data, reviews matches, and connects outputs.</p>
+      <p>LiveRamp RampID connects known or pseudonymous IDs across digital, mobile, and connected-TV workflows. Its API and cloud methods suit some partner use cases, but do not automatically replace CRM deduplication.</p>
+      <p><strong>Best for:</strong> Teams with a clear match-only requirement, established pipeline skills, or a defined identity-network use case. <strong>Skip if:</strong> Your team expects the service to provide complete customer profiles, consent management, campaign journeys, and exception handling without additional systems.</p>
+
+      <h2 id="overlap">Where do CDPs and resolution products overlap?</h2>
+      <p>Overlap occurs when a CDP includes matching or a resolution vendor adds profiles and activation. Segment places Unify in its CDP package; Amperity’s Stitch is part of its customer-data platform. AWS focuses on entity-matching workflows.</p>
+      <p>Avoid paying twice for one match without a reason. Map which system owns profiles, publishes IDs, and enforces preferences; parallel graphs can disagree and require reconciliation.</p>
+
+      <h2 id="decision">A practical decision guide</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">If your answer is…</th><th scope="col">Start with…</th><th scope="col">Do not skip…</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">“We need a customer profile and campaigns.”</th><td>CDP shortlist</td><td>Source coverage, consent, destinations, package price, reversibility.</td></tr>
+          <tr><th scope="row">“We need to link warehouse rows.”</th><td>Identity match service</td><td>Schema setup, match review, recurring processing, downstream integration.</td></tr>
+          <tr><th scope="row">“We need pseudonymous IDs for partner activation.”</th><td>Identity network shortlist</td><td>Eligibility, partner coverage, rights, geography, permitted use, contract.</td></tr>
+          <tr><th scope="row">“We are unsure what is broken.”</th><td>Data quality assessment</td><td>Baseline duplicates, false matches, use case, accountable business owner.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Best for:</strong> A CDP is best for a team buying an operational profile-and-activation workflow; a dedicated service is best for a bounded matching need with a capable downstream owner. <strong>Skip if:</strong> There is no agreed purpose, no baseline, or no plan to handle wrong links. Those gaps are requirements work, not problems software can solve by default.</p>
+
+      <h2 id="pilot">Evaluate both options with the same test</h2>
+      <p>Use an approved sample of known matches, non-matches, shared IDs, stale details, and incomplete records. Set labels independently and define evidence required for automatic links.</p>
+      <p>Ask vendors to show evidence, uncertainty handling, and profile-split workflows. Follow a correction into a destination and confirm it took effect.</p>
+      <p>Compare total workflow costs: software, usage, data licenses, cloud, integration, implementation, review, and exit. CDP quotes may include activation that a matcher excludes.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Can a CDP do identity resolution?</h3>
+      <p>Yes. Some CDPs include identity resolution as part of profile creation. Whether a specific package includes the capability depends on the vendor’s current plan and configuration.</p>
+      <h3>Is a CDP an identity graph?</h3>
+      <p>No. A CDP is a broader customer-data platform; an identity graph is one possible representation or capability within a system used to connect identifiers.</p>
+      <h3>Which is better for a small team?</h3>
+      <p>It depends on existing skills and systems. A CDP may reduce integration work if its activation tools fit, while a cloud matching service may suit a team that already operates the data pipeline.</p>
+      <h3>Does identity resolution include consent management?</h3>
+      <p>Do not assume it does. Verify how preferences and permitted uses are collected, passed to matching, and enforced at each destination.</p>
+      <h3>Can I use a match as proof of identity?</h3>
+      <p>No. A marketing or analytics match is not authentication. Use a separate, appropriately designed verification process before granting access to sensitive information.</p>
+
+      <h2 id="sources">Sources and review date</h2>
+      <p>Vendor documentation reviewed December 3, 2026: <a href="https://www.twilio.com/docs/segment/unify/identity-resolution.md" rel="noopener noreferrer">Twilio Segment Identity Resolution</a>; <a href="https://www.twilio.com/en-us/pricing/customer-data" rel="noopener noreferrer">Twilio customer data pricing</a>; <a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity Stitch results</a>; <a href="https://docs.liveramp.com/identity/en/rampid-identity-resolution.html" rel="noopener noreferrer">LiveRamp RampID resolution</a>; <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">LiveRamp methodology</a>; and <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution</a>. Reconfirm current plans and contract scope before purchase. Review by March 3, 2027.</p>
+      <p>Read the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, <a href="/best-tools/identity-resolution-services/">services guide</a>, or <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a>.</p>
+    </article>
+  </div></section>
+</BaseLayout>

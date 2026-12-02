@@ -6,6 +6,31 @@ export interface AffiliatePartner {
 }
 
 export const affiliates: Record<string, AffiliatePartner> = {
+  // Official destinations; no affiliate tracking has been verified for these vendors.
+  segmentUnify: {
+    name: "Twilio Segment Unify",
+    url: "https://www.twilio.com/en-us/customer-data-platform",
+    reviewHref: "/reviews/twilio-segment-unify/",
+    tagline: "Customer data collection and identity-resolved profiles"
+  },
+  amperity: {
+    name: "Amperity",
+    url: "https://amperity.com/",
+    reviewHref: "/reviews/amperity/",
+    tagline: "Customer identity resolution and data activation"
+  },
+  liveramp: {
+    name: "LiveRamp",
+    url: "https://liveramp.com/",
+    reviewHref: "/reviews/liveramp/",
+    tagline: "Identity resolution and data collaboration"
+  },
+  awsEntityResolution: {
+    name: "AWS Entity Resolution",
+    url: "https://aws.amazon.com/entity-resolution/",
+    reviewHref: "/reviews/aws-entity-resolution/",
+    tagline: "Rule-based, machine-learning and provider-based record matching"
+  },
   systeme: {
     name: "Systeme.io",
     url: "https://systeme.io/?sa=sa028794785814d38d39111a895a9f6f53967f1e48",

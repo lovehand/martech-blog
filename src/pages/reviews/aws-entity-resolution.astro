@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+
+const canonical = "https://martech.blog/reviews/aws-entity-resolution/";
+const title = "AWS Entity Resolution Review: Pricing and Fit";
+const description = "Review AWS Entity Resolution’s matching workflows, AWS data requirements, published per-record rates, trade-offs, and evaluation steps.";
+const tocItems = [
+  { id: "verdict", label: "Verdict and fit" },
+  { id: "how-it-works", label: "How the service works" },
+  { id: "methods", label: "Matching methods" },
+  { id: "workflow", label: "Data and output workflow" },
+  { id: "pricing", label: "Pricing and cost" },
+  { id: "strengths-limits", label: "Strengths and limitations" },
+  { id: "evaluation", label: "How to evaluate" },
+  { id: "faq", label: "Frequently asked questions" },
+  { id: "sources", label: "Sources and review date" }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "AWS Entity Resolution review: features, pricing, and fit",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-12-03",
+  dateModified: "2026-12-03",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  about: { "@type": "Thing", name: "AWS Entity Resolution" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">AWS Entity Resolution</span></nav>
+    <span class="eyebrow">Product review</span>
+    <h1>AWS Entity Resolution review: matching records in AWS</h1>
+    <p class="lead">AWS Entity Resolution is worth considering when your data team already stages records in AWS and wants configurable matching workflows. It supports rule-based, machine-learning, and provider-led methods, but your team still owns data preparation, workflow design, output integration, and match review.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+    <p>Vendor docs; no hands-on testing; checked Dec. 3, 2026.</p>
+  </div></section>
+  <section class="section"><div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      <h2 id="verdict">Verdict: who should consider AWS Entity Resolution?</h2>
+      <p>Consider AWS Entity Resolution if you have the engineering capability to prepare data in AWS and want to run configurable record-matching workflows alongside your existing data environment. AWS documents rule-based matching, ML matching, and provider-led matching, with outputs written to S3. That can suit teams looking to add resolution to a cloud data pipeline rather than buy a full customer data platform.</p>
+      <p>Skip or delay it if you expect a ready-made marketing profile interface, audience builder, or turnkey CRM deduplication workflow. A managed matching service still requires decisions about schemas, evidence, data freshness, output consumers, exceptions, and the consequences of false matches. The product’s infrastructure fit does not eliminate the operating work.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Decision point</th><th scope="col">What AWS documents</th><th scope="col">What to verify</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Matching options</th><td>Rule-based, machine-learning, and data-service-provider matching.</td><td>Method limits, provider availability, and suitability for your records.</td></tr>
+          <tr><th scope="row">Data workflow</th><td>Inputs from AWS Glue; matching outputs can be written to S3.</td><td>Schema setup, permissions, refresh cadence, and downstream integrations.</td></tr>
+          <tr><th scope="row">Input capacity</th><td>User guide documents up to 20 data inputs.</td><td>Current service limits in your Region and workflow configuration.</td></tr>
+          <tr><th scope="row">Published pricing</th><td>$0.25 per 1,000 records for rule-based or ML; $0.10 per 1,000 for provider matching.</td><td>Confirm current rates, Region availability, provider license, and other AWS charges.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Compare the broader shortlist in our <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, or see <a href="/best-tools/identity-resolution-services/">identity resolution services</a> for other delivery models.</p>
+
+      <h2 id="how-it-works">What does AWS Entity Resolution do?</h2>
+      <p>AWS describes Entity Resolution as a service for matching, linking, and enhancing related records across data stores and applications. Teams configure a matching workflow to process input tables and produce consolidated output with a common match ID. The service is intended for customer information, product codes, and business data codes, not only marketing profiles.</p>
+      <p>Prepare AWS Glue inputs with schema mappings, choose fields and a matching method, then set the output location. AWS documents up to 20 inputs and encryption. Your team owns schemas, access, and consumers.</p>
+      <p>Outputs can feed applications or analysis, but the service does not determine whether a match is correct or appropriate for a campaign. Your organization remains responsible for its use.</p>
+      <p>Define a stable source key for each row and document field meaning before mapping inputs. Normalize only values that are safe to standardize: punctuation or case can be irrelevant in one identifier and meaningful in another. Keep a test set that exposes those differences.</p>
+
+      <h2 id="methods">How do the matching methods differ?</h2>
+      <p><strong>Rule-based matching</strong> applies configurable field criteria. AWS lets users customize and reorder rules; outputs identify the rule used. Exact values can still be shared, stale, or mis-mapped.</p>
+      <p><strong>Machine-learning matching</strong> uses a preconfigured consumer model with name, email, phone, address, and birth-date fields. It returns confidence scores from 0.0 to 1.0, which AWS describes as indicating relative match precision. Treat the score as vendor-defined, not a calibrated probability unless validated on your data.</p>
+      <p><strong>Data-service-provider matching</strong> can append attributes or support interoperability, but requires a separate provider license. Verify data rights, coverage, and costs in that agreement.</p>
+      <p>Choose by entity and risk. An account ID may suit account matching; fuzzy person records may need review. Product codes require different fields. Test methods separately.</p>
+
+      <h2 id="workflow">What will your team build around the service?</h2>
+      <p>Map source fields to a schema, set a record key, and choose normalization and rules. AWS documents default cleanup of special characters and spaces and lowercasing; normalization can be disabled.</p>
+      <p>Normalization may also remove meaningful distinctions. Test it on representative identifiers, scripts, and punctuation; AWS documents a library for teams that need custom behavior.</p>
+      <p>AWS documents manual bulk runs, incremental rule-based processing, and near-real-time GetMatchId lookup. Confirm update behavior for changed records and how S3 consumers refresh.</p>
+      <p>Security controls and regional operation should be part of the design. AWS documents encryption capabilities and says workflows process data in the Region where the service is used. Confirm encryption keys, IAM permissions, logging, S3 bucket policy, retention, and any cross-region movement for your exact architecture.</p>
+
+      <h2 id="pricing">AWS Entity Resolution pricing and total cost</h2>
+      <p>AWS’s Entity Resolution pricing page, checked December 3, 2026, lists $0.25 per 1,000 records processed for rule-based or ML-powered matching. Data-service-provider matching is listed at $0.10 per 1,000 records processed, in addition to the provider’s license cost. These are service processing rates; they are not an all-in cost for building and operating a matching workflow.</p>
+      <p>Estimate processed records by workflow and confirm how reruns are counted. AWS examples do not recharge previously processed records in incremental runs. Check current rates and separately confirm service availability in your Region.</p>
+      <p>Budget for storage, ETL, permissions, monitoring, cleanup, engineering, privacy review, and ongoing support. Provider matching also has separate licensing and possible usage terms.</p>
+      <p>For illustration, 100,000 records at the published $0.25-per-1,000 rule-based rate works out to $25 in matching-service charges for that processing volume. It is not a full pipeline estimate: confirm how your workflow counts records, then add storage, preparation, reruns, and operating labor.</p>
+      <p>Model low, expected, and high volumes, including tests and reprocessing. Validate the estimate with cloud finance.</p>
+
+      <h2 id="strengths-limits">Potential strengths and limitations</h2>
+      <p>AWS Entity Resolution may be attractive if your data lake and pipelines already use Glue and S3. The workflow model allows teams to configure matching methods and use outputs within an existing AWS architecture. AWS also documents both manual processing and incremental approaches, so buyers can investigate how refresh needs map to operational cadence.</p>
+      <p>Technical configuration is a trade-off, not automatically a drawback. A data team may prefer control of schemas and outputs; a small marketing team may view the same steps as unplanned engineering burden. Evaluate who will own the system after launch, not only who can create the first workflow.</p>
+      <p><strong>Best for:</strong> AWS-native teams with data engineering capacity and a clear match-output consumer. <strong>Skip if:</strong> You need a turnkey CDP, do not have an AWS data foundation, or cannot staff schema maintenance and review. For high-impact use, do not automatically act on ambiguous match groups.</p>
+
+      <h2 id="evaluation">How should you evaluate AWS Entity Resolution?</h2>
+      <p>Choose one bounded use case and define the entity: customer, household, account, product, or another record type. Inventory every input table, field, update schedule, and owner. Decide which identifiers are authoritative and which fields can be shared or reassigned.</p>
+      <p>Use independently reviewed matches and non-matches, missing fields, shared contacts, conflicting addresses, and common names. Test rules and ML on the same sample; inspect false joins and misses.</p>
+      <p>Measure precision and recall using reviewed labels, and make the sample limitations explicit. Ask how model confidence relates to observed accuracy, which fields drive a result, and whether the score is comparable across populations. Test correction and rollback: fix a deliberately wrong relationship, regenerate the output, and see how downstream applications consume the change.</p>
+      <p>Before connecting a consumer, check the output schema and join key end to end. Confirm whether downstream jobs expect one row per source record, one per match group, or a flattened profile, and how they handle unmatched rows and late updates.</p>
+      <p>Estimate AWS and labor costs; confirm Region availability, quotas, storage, permissions, logs, and provider terms. Name the workflow owner and response plan for bad data or delayed jobs.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>What is AWS Entity Resolution used for?</h3>
+      <p>AWS describes it as a service for matching and linking related records, including customer information, product codes, and business data codes.</p>
+      <h3>Does AWS Entity Resolution support machine learning?</h3>
+      <p>Yes. AWS documents a preconfigured ML matching method for consumer data and also offers rule-based and data-provider-led workflows.</p>
+      <h3>How much does AWS Entity Resolution cost?</h3>
+      <p>The pricing page lists $0.25 per 1,000 records processed for rule-based or ML matching and $0.10 per 1,000 for provider matching. Provider licensing and other AWS services are additional.</p>
+      <h3>Does AWS Entity Resolution replace a CDP?</h3>
+      <p>Not by itself. It is a matching service; profile management, activation, campaign orchestration, and related workflows may require other products.</p>
+      <h3>Can AWS match data incrementally?</h3>
+      <p>AWS documents automatic incremental processing for rule-based matching scenarios and near-real-time lookup through the GetMatchId API. Confirm availability and behavior for the workflow you plan to use.</p>
+
+      <h2 id="sources">Sources and review date</h2>
+      <p>Reviewed December 3, 2026: <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a> and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">AWS Entity Resolution pricing</a>. Rates and quotas may change; verify current rates, Region availability, and provider fees before deployment. Review by March 3, 2027.</p>
+      <p>Related reading: <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a>, <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic vs. hybrid matching</a>, the <a href="/tools/identity-resolution-stack-estimator/">identity stack estimator</a>, and our <a href="/blog/identity-resolution-platforms/">identity matching guide</a>.</p>
+    </article>
+  </div></section>
+</BaseLayout>

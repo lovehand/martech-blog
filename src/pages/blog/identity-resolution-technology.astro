@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+const title = 'What Is Identity Resolution Technology?';
+const description = 'Explore identity resolution technology, architecture, integration choices, operational costs, and safeguards for customer data.';
+const canonical = 'https://martech.blog/blog/identity-resolution-technology/';
+const structuredData = {
+  "@context": "https://schema.org", "@type": "Article", headline: title, description,
+  mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-03",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+const toc = [
+  { id: 'stack', label: 'What components make up an identity stack?' },
+  { id: 'architecture', label: 'Where should matching happen?' },
+  { id: 'inputs', label: 'What data and identifiers can the technology use?' },
+  { id: 'speed', label: 'Do you need real-time matching?' },
+  { id: 'measurement', label: 'How do you validate a technology choice?' },
+  { id: 'privacy', label: 'What security and governance controls matter?' },
+  { id: 'cost', label: 'How should you budget for the stack?' },
+  { id: 'faq', label: 'What else should you know?' }
+];
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
+    <span class="eyebrow">Customer data</span>
+    <h1>What Is Identity Resolution Technology?</h1>
+    <p class="lead">Identity resolution technology connects records or identifiers that may refer to the same person, household, account, or organization. The technology includes data preparation, matching, storage, and delivery to other systems. Its usefulness depends on source quality, controlled access, measured precision, and a practical way to correct mistakes.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <ArticleToc items={toc} />
+    <article class="article prose">
+      <h2 id="stack">What components make up an identity stack?</h2>
+<p>An identity stack usually starts with source systems such as a CRM, service platform, transaction database or warehouse. A preparation layer maps fields, checks quality and normalizes formats. A matching process then proposes links or groups; a store keeps the resulting relationships and their evidence.</p>
+<p>A delivery layer makes approved results available to an application, report or audience. Review and governance sit across the workflow: someone must understand the source of each attribute, decide who may use a link and correct it when wrong.</p>
+<p>Products combine these pieces differently. <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html">AWS describes</a> schema mapping, matching workflows and output storage in its Entity Resolution service. This describes one architecture, not a requirement to use that service or proof of its performance for your records.</p>
+      <h2 id="architecture">Where should matching happen?</h2>
+<p>Matching can be performed inside an application, within a customer data platform, in a warehouse-oriented workflow or by a dedicated service. Choose based on where the authorized data lives, who owns it, how quickly an action needs the result and how corrections will propagate.</p>
+<div class="table-wrap"><table><caption>Architecture questions to ask</caption><thead><tr><th scope="col">Approach</th><th scope="col">Useful question</th><th scope="col">Trade-off</th></tr></thead><tbody><tr><th scope="row">Application feature</th><td>Does it solve this specific workflow?</td><td>Other systems may not receive corrections.</td></tr><tr><th scope="row">CDP workflow</th><td>Can it separate identity decisions from activation?</td><td>Scope and controls vary by product.</td></tr><tr><th scope="row">Warehouse or service</th><td>Who operates the pipelines and policies?</td><td>Integration and stewardship still require work.</td></tr></tbody></table></div>
+<p>A CDP and an identity platform are not synonyms: a CDP may provide matching alongside other customer data capabilities. The <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP versus identity platform comparison</a> helps frame the overlap. Don't assume a category label proves a particular correction feature exists.</p>
+      <p>The <a href="/blog/identity-resolution-platforms/">identity resolution platform guide</a> sets out the wider vendor evaluation, from source provenance to correction and operating ownership.</p>
+      <h2 id="inputs">What data and identifiers can the technology use?</h2>
+<p>Inputs might include account references, names, email addresses, phone numbers or event identifiers, provided the use is authorized and appropriate. Identify whether each field describes a person, household, business or contract. A shared email or device can connect multiple people, and a phone number can be reassigned.</p>
+<p>Capture source, collection time, verification status and refresh schedule. Preserve raw values where policy allows and test formatting changes before broad use. Lowercasing or trimming spaces can help compare text, but a transformation that erases meaningful differences can produce false matches.</p>
+<p>Decide what happens when values conflict or are missing. A stale record may require review or a limited view rather than a confident automatic link. A matching system should expose the evidence and the version of the rule that produced the decision.</p>
+      <h2 id="speed">Do you need real-time matching?</h2>
+<p>Only if the decision requires it. A daily reporting workflow may tolerate a scheduled batch, while a support interaction may need a current candidate during a conversation. Define the maximum acceptable delay from source change through matching to destination, including corrections.</p>
+<p>In a hypothetical example, an account correction reaches the matching store immediately but an audience refreshes the next morning. The audience remains out of date until that refresh succeeds. Ask how failures are reported, retried and reconciled; ?real time? for one step doesn't guarantee end-to-end freshness.</p>
+<p>For a sensitive request, recognition should lead to a separate verification step, not automatic disclosure. If a feed is late or identity is uncertain, provide a safe fallback such as an unlinked request or human review.</p>
+<p>Ask what happens when two updates arrive out of order. An older email should not silently overwrite a newer verified value just because it was processed later. Agree on source precedence, timestamps and an exception route for conflicts, then test these choices using realistic records.</p>
+<p>Also distinguish a request to remove a relationship from a request to update an attribute. They can require different downstream actions. Document the systems that receive each change and how the team will verify completion when a destination is temporarily unavailable.</p>
+      <h2 id="measurement">How do you validate a technology choice?</h2>
+<p>Give each option the same authorized sample and a defined task. Include known duplicates, hard non-matches, shared identifiers and incomplete records. Measure precision, the share of proposed links that reviewers confirm, and recall, the share of known true links found.</p>
+<p>For a hypothetical sample, 90 correct links among 100 proposed mean 90% precision; if those 90 are found among 120 known true pairs, recall is 75%. Both depend on reliable labels. Review missed candidates as well as accepted ones and inspect results by source.</p>
+<p>Ask for a demonstration of an incorrect link being split, prevented from recurring and corrected in every downstream destination. Evaluate the reviewer experience and audit trail, not only a graph display. See <a href="/blog/identity-resolution-algorithms/">how identity algorithms work</a> for the technical stages.</p>
+      <h2 id="privacy">What security and governance controls matter?</h2>
+<p>Define the purpose, permitted fields, access roles, retention and customer choices before linking. Restrict sample access during evaluation and document disposal. Track where results go so preference changes, deletion requests and corrections can be handled under the applicable policy.</p>
+<p>The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a> is under review and discusses limiting personal data to what is needed for the purpose. Its <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/pseudonymisation/">pseudonymisation guidance</a>, also under review, distinguishes pseudonymisation from anonymisation. Hashing alone doesn't make a new use lawful or automatically make data anonymous.</p>
+<p>Get qualified advice on the actual jurisdiction and processing. Assign owners for source quality, matching policy, review and downstream corrections. Plan to pause a problematic feed or rule without losing the evidence needed to investigate.</p>
+      <h2 id="cost">How should you budget for the stack?</h2>
+<p>Ask providers how charges relate to records, events, processing, destinations and support, and check the current terms. Also estimate engineering, data cleanup, privacy review, reviewer time and ongoing correction. A license quote alone is not the full cost of operating the workflow.</p>
+<p>Use the <a href="/tools/identity-resolution-stack-estimator/">identity resolution stack estimator</a> to organize assumptions, not as a substitute for provider quotes. Compare that estimate with the value of the specific problem and the cost of errors. If an existing CRM search and review process solves the problem, a new platform may not be necessary.</p>
+<p>Start with a reversible pilot and a named owner. Use the <a href="/best-tools/identity-resolution-tools/">identity tools guide</a> when you're ready to compare options against the same requirements.</p>
+<p>For a product-specific starting point, the <a href="/reviews/amperity/">Amperity review</a> provides more context on one platform. Treat any review as a starting point for your own requirements, not a substitute for checking current terms, permissions, integration details and the actual correction workflow with the provider.</p>
+<p>Before signing, identify who owns the exported links and how you would retrieve the evidence behind them if you later change systems. An exit plan should cover both routine exports and the treatment of corrections already sent to other destinations.</p>
+      <h2 id="faq">What else should you know?</h2>
+      <div class="faq">
+        <details><summary>Is identity resolution a CRM or a CDP?</summary><p>It is a matching capability, not a synonym for either system. A CRM or CDP may include it, but you still need to verify the evidence, controls and correction workflow for your use.</p></details>
+        <details><summary>Do all workflows need real-time matching?</summary><p>No. Choose the acceptable delay for the actual decision, including how long corrections take to reach destinations. A scheduled report may have different needs from a support interaction.</p></details>
+        <details><summary>What should a matching system retain?</summary><p>Keep the evidence and provenance needed to explain and correct a decision, subject to your retention and privacy policies. Avoid retaining unnecessary personal data merely because the system can store it.</p></details>
+        <details><summary>What happens if a downstream feed fails?</summary><p>The correction or update may not reach its destination. Assign an owner to monitor failures, retry delivery and confirm that the receiving system reflects the change.</p></details>
+        <details><summary>Does an identity graph prove the customer is authenticated?</summary><p>No. A graph represents relationships among records or identifiers; authentication follows a separate process. Do not disclose account details solely because a matching system found a link.</p></details>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

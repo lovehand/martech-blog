@@ -1,0 +1,126 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+
+const canonical = "https://martech.blog/best-tools/identity-resolution-services/";
+const title = "Identity Resolution Services: Providers and Selection";
+const description = "Compare identity resolution services, from managed matching to identity networks and cloud tools, with practical questions for evaluating fit, cost, and risk.";
+const tocItems = [
+  { id: "verdict", label: "Quick verdict" },
+  { id: "service-types", label: "What services include" },
+  { id: "providers", label: "Provider approaches" },
+  { id: "decision", label: "Decision table" },
+  { id: "scope", label: "Define the engagement" },
+  { id: "quality", label: "Validate match quality" },
+  { id: "governance", label: "Data, privacy, and operations" },
+  { id: "faq", label: "Frequently asked questions" },
+  { id: "sources", label: "Sources and review date" }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Identity resolution services: providers and selection",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-12-03",
+  dateModified: "2026-12-03",
+  author: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "Martech.blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Identity resolution services</span></nav>
+    <span class="eyebrow">Buyer’s guide</span>
+    <h1>Identity resolution services: provider types and selection</h1>
+    <p class="lead">An identity resolution service may mean a managed data project, a customer graph inside a platform, or a network that returns pseudonymous identifiers. First define what should be linked and where the result will go; then choose a provider whose service model fits your data controls.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+    <p>Vendor sources checked against primary docs, Dec. 3, 2026.</p>
+  </div></section>
+  <section class="section"><div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      <h2 id="verdict">Quick verdict: what kind of identity service do you need?</h2>
+      <p>For first-party customer profiles used by marketing teams, evaluate a CDP or customer data platform with identity controls, such as Segment Unify or Amperity Stitch. For pseudonymous resolution across activation and measurement contexts, evaluate LiveRamp RampID and confirm the exact partner, identifier, and use-case terms. For batch or incremental matching inside an AWS data pipeline, consider AWS Entity Resolution. These choices represent different services, not a rank order.</p>
+      <p>If you need outside help cleaning records, defining matching rules, implementing a tool, or governing a graph, you may also need a consulting or managed-service engagement. Separate that professional service from the software or identity data being purchased. Compare scope, ownership, access, and exit rights before comparing headline prices.</p>
+      <p>Put the deliverable in writing: data mapping, rules, implementation, or ongoing review. Specify access, handoff, training, ownership after the engagement, and deletion of working copies. A managed service should not leave your team unable to explain or change its own match policy.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Service model</th><th scope="col">Best for</th><th scope="col">What it usually leaves you to own</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CDP identity capability</th><td>Profiles and activation connected to customer event/data workflows</td><td>Instrumentation, data governance, profile rules, destination permissions</td></tr>
+          <tr><th scope="row">Identity network / pseudonymous ID</th><td>Specified cross-channel activation, collaboration, or measurement</td><td>Eligibility, permitted uses, partner coverage, suppression, contract controls</td></tr>
+          <tr><th scope="row">Cloud matching service</th><td>Technical teams matching records in their cloud data environment</td><td>Data preparation, schema design, pipeline, output handling, human review</td></tr>
+          <tr><th scope="row">Consulting or managed service</th><td>Teams that need implementation or ongoing stewardship help</td><td>Business decisions, evidence approval, data access, ongoing accountability</td></tr>
+        </tbody>
+      </table></div>
+      <p>For specific platform features, see our <a href="/best-tools/identity-resolution-tools/">identity resolution tools comparison</a>. Its product pages link to the <a href="/reviews/twilio-segment-unify/">Segment Unify</a>, <a href="/reviews/amperity/">Amperity</a>, <a href="/reviews/liveramp/">LiveRamp</a>, and <a href="/reviews/aws-entity-resolution/">AWS Entity Resolution</a> documentation-based reviews.</p>
+
+      <h2 id="service-types">What does an identity resolution service include?</h2>
+      <p>A service defines how records are compared and how the output represents an entity. Inputs may include customer, device, transaction, or account data; outputs may be profiles, source-record links, match groups, or pseudonymous IDs.</p>
+      <p>Some offerings package identity resolution within customer-data software. Twilio’s documentation places Identity Resolution in Segment Unify and says Unify requires a Business tier account and is included with Engage. Amperity describes Stitch as the component that creates customer profiles and Amperity IDs. These are platform capabilities, so implementation and activation fit matter alongside matching.</p>
+      <p>Other services focus on identity networks or cloud workflows. LiveRamp documents API, cloud, and mapping-file RampID resolution; AWS uses configured workflows with Glue inputs and S3 outputs. Neither is a full CDP by default.</p>
+
+      <h2 id="providers">How do the main provider approaches compare?</h2>
+      <h3>Twilio Segment Unify</h3>
+      <p>Segment documents a graph that can associate web, mobile, server, and partner touchpoints with identifiers such as cookie IDs, device IDs, emails, and custom external IDs. It describes user-to-account relationships and configurable identifier rules. Consider it when Segment event collection and downstream activation are already part of your architecture.</p>
+      <p>Unify is sales-led; confirm package, profile access, retention, correction, and destination behavior. <strong>Best for:</strong> Segment-centered profiles and activation. <strong>Skip if:</strong> You need a standalone batch match or have not verified eligibility and price.</p>
+
+      <h3>Amperity Stitch</h3>
+      <p>Amperity Stitch uses documented deterministic, probabilistic, and transitive strategies, configurable rules, and graph-change summaries. It may fit teams that need ongoing visibility into how profiles evolve.</p>
+      <p>Amperity measures usage in Amps and quotes by use case; verify sources, processing, storage, and services. <strong>Best for:</strong> Customer-data programs with a graph steward. <strong>Skip if:</strong> You only need one-time deduplication or cannot own corrections.</p>
+
+      <h3>LiveRamp RampID</h3>
+      <p>LiveRamp documents RampID as a pseudonymous identifier for digital, mobile, and connected-TV workflows, with API, cloud, mapping-file, and local-encoding methods. Its methodology describes deterministic linking and a precision-over-reach priority; these are vendor claims, not results measured on your data.</p>
+      <p>Confirm accepted data, partner coverage, permitted use, and market availability. <strong>Best for:</strong> Defined activation or measurement that depends on identity-network interoperability. <strong>Skip if:</strong> You only need CRM deduplication or cannot document an allowed use.</p>
+
+      <h3>AWS Entity Resolution</h3>
+      <p>AWS offers rule, ML, and provider matching using Glue inputs and S3 outputs. Engineering and cloud operations remain part of the service model. Published per-record rates exclude the provider license.</p>
+      <p><strong>Best for:</strong> AWS teams operating their own matching workflow. <strong>Skip if:</strong> You need profiles or campaigns without building integrations and governance.</p>
+
+      <h2 id="decision">Which service fits your use case?</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Need</th><th scope="col">Likely service model</th><th scope="col">Questions that settle fit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Unify event identities for customer journeys</th><td>CDP identity capability</td><td>Which events and IDs are supported? Does the plan include profile access and activation?</td></tr>
+          <tr><th scope="row">Connect customer graph across channels or partners</th><td>Pseudonymous identity network</td><td>Which partners, regions, identifiers, and permitted purposes apply?</td></tr>
+          <tr><th scope="row">Resolve records already in a cloud warehouse</th><td>Cloud matching service</td><td>Who builds schemas, schedules runs, reviews exceptions, and manages output?</td></tr>
+          <tr><th scope="row">Repair data or set up process ownership</th><td>Consulting / managed service</td><td>What deliverables, access, documentation, handover, and ongoing charges are included?</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Best for:</strong> Choose a CDP feature when identity is one part of a live profile-and-activation workflow; a network when reach across a defined partner ecosystem is the actual requirement; a cloud service when your engineering team wants control over processing in its existing stack; and professional services when a team needs time-bounded help with a clearly owned deliverable.</p>
+      <p><strong>Skip if:</strong> You are buying a generic “single customer view” without a decision to support, or the provider cannot explain how you review and reverse an incorrect link. A service that resolves records but cannot transfer the result to your systems, honor suppression, or expose provenance may create more operating work than it removes.</p>
+
+      <h2 id="scope">Define the engagement before requesting a quote</h2>
+      <p>Brief the entity, purpose, source systems, data volume, refresh cadence, environment, and destinations. Support, analytics, advertising, or personalization may carry different data and partner requirements.</p>
+      <p>Compare providers on setup, inputs, normalization, methods, review, outputs, service levels, implementation, and ongoing tuning. For managed work, request sample deliverables and decision boundaries.</p>
+      <p>Separate subscription, usage, licensed data, cloud processing, connectors, services, support, overages, retention, and exit costs. Request low, expected, and high estimates with assumptions stated.</p>
+      <p>Confirm data location, access, retention, deletion, audit, permitted use, and contract terms with internal reviewers. A security page alone does not establish that a use is permitted.</p>
+
+      <h2 id="quality">Validate quality before choosing a service</h2>
+      <p>Label known matches and non-matches, including shared phones, role-based emails, stale details, household members, and missing values. Clean-only samples hide the hardest errors.</p>
+      <p>Measure precision and recall; state sample size and how labels were set. Ask vendors to explain scores and thresholds. A confidence value is not a probability without calibration evidence for your data.</p>
+      <p>Assess operations alongside those metrics: can a reviewer see the evidence, split an incorrect profile, block a recurring rule, and identify affected destinations? Track review time, reruns, correction ownership, and the cost of resolving exceptions.</p>
+
+      <h2 id="governance">Plan ownership and change control</h2>
+      <p>Name owners for business use, pipelines, and stewardship. They approve purpose and error tolerance, maintain access, and review ambiguous links. One person may hold multiple roles, but each duty needs an owner.</p>
+      <p>Retain source lineage, version rules, and track material changes. Define how corrections and suppressions reach the graph and destinations; monitor late feeds and unusual match or review volumes.</p>
+      <p>Agree on a pause procedure before launch. The team should know who stops a feed after a schema change, who reviews sudden match-volume shifts, and how affected outputs are rechecked before activation resumes.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>What are identity resolution services?</h3>
+      <p>They connect records believed to describe the same entity. Services may be software, a data network, a cloud matching job, or professional help implementing and governing the process.</p>
+      <h3>Is identity resolution the same as data enrichment?</h3>
+      <p>No. Resolution links records or identifiers. Enrichment adds attributes from another source. Some providers offer both, but confirm the data source, rights, and charges separately.</p>
+      <h3>Should I buy a CDP or a standalone identity service?</h3>
+      <p>Choose based on whether you need broader profile management and activation or a narrower matching workflow. A CDP may bundle resolution, while a standalone service can require separate pipeline and activation work.</p>
+      <h3>How do identity resolution services charge?</h3>
+      <p>Pricing can be sales-led, usage-based, or a combination. AWS publishes per-record rates for its matching workflows; Amperity measures usage in Amps; specific Segment and LiveRamp packages require direct scope confirmation.</p>
+      <h3>How do I avoid incorrect identity matches?</h3>
+      <p>Test known matches and non-matches, include shared and stale identifiers, inspect match evidence, and define a correction process before activation. Do not use a marketing match alone as authentication.</p>
+
+      <h2 id="sources">Sources and review date</h2>
+      <p>Vendor sources reviewed December 3, 2026: <a href="https://www.twilio.com/docs/segment/unify/identity-resolution.md" rel="noopener noreferrer">Twilio Segment Identity Resolution</a>; <a href="https://www.twilio.com/en-us/pricing/customer-data" rel="noopener noreferrer">Twilio customer data pricing</a>; <a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity Stitch results</a>; <a href="https://amperity.com/pricing" rel="noopener noreferrer">Amperity pricing</a>; <a href="https://docs.liveramp.com/identity/en/rampid-identity-resolution.html" rel="noopener noreferrer">LiveRamp RampID resolution</a>; <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">LiveRamp methodology</a>; <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a>; and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">AWS Entity Resolution pricing</a>. Recheck terms directly with providers; review by March 3, 2027.</p>
+      <p>More context: <a href="/blog/customer-identity-resolution/">customer identity resolution</a>, <a href="/blog/identity-resolution-platforms/">platform evaluation</a>, and <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic vs. hybrid matching</a>.</p>
+    </article>
+  </div></section>
+</BaseLayout>

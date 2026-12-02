@@ -1,7 +1,27 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
 import { affiliates } from "../../data/affiliates";
 
+const tocItems = [
+  { id: "verdict", label: "Quick verdict" },
+  { id: "pricing", label: "Starting prices" },
+  { id: "funnel-email", label: "Funnel and email fit" },
+  { id: "integrations", label: "People and integrations" },
+  { id: "total-cost", label: "Total cost" },
+  { id: "entry-plans", label: "Entry plans" },
+  { id: "page-builder", label: "Page builders" },
+  { id: "automation", label: "Email and automation" },
+  { id: "courses", label: "Selling a course" },
+  { id: "team", label: "Team access and ownership" },
+  { id: "payments", label: "Checkout and payment" },
+  { id: "reporting", label: "Reporting" },
+  { id: "migration", label: "Moving or leaving" },
+  { id: "scenarios", label: "Which fits your situation?" },
+  { id: "trial", label: "Side-by-side trial" },
+  { id: "decision", label: "Which should you choose?" },
+  { id: "faq", label: "Frequently asked questions" }
+];
 const canonical = "https://martech.blog/comparisons/systeme-io-vs-clickfunnels/";
 const title = "Systeme.io vs ClickFunnels: Pricing & Fit";
 const description = "Compare Systeme.io and ClickFunnels on free plans, pricing, contacts, funnels, email and team needs before choosing a platform.";
@@ -29,9 +49,11 @@ const structuredData = {
       <p>Prices and features checked against each vendor's published pages on December 2, 2026. This comparison is based on vendor documentation, not hands-on testing.</p>
     </div>
   </section>
-  <section class="section"><div class="container article-layout article-layout--single"><article class="article prose">
-    <h2>Quick verdict</h2>
-    <p><strong>Consider Systeme.io</strong> if you want to test a small offer with a free plan and can work within its limits. <strong>Consider ClickFunnels</strong> if its published contact capacity, team access or higher-tier features fit your workflow and justify the added cost.</p>
+  <section class="section"><div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+    <h2 id="verdict">Quick verdict</h2>
+    <p><strong>Consider <a href={affiliates.systeme.url} rel="sponsored nofollow">Systeme.io's free plan</a></strong> if you want to test a small offer and can work within its limits. <strong>Consider ClickFunnels</strong> if its published contact capacity, team access or higher-tier features fit your workflow and justify the added cost.</p>
     <p>Neither a free plan nor an expensive funnel builder guarantees sales. The right choice depends on your offer, your list, and whether the tools support the journey you need.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Decision</th><th scope="col">Systeme.io</th><th scope="col">ClickFunnels</th></tr></thead>
@@ -48,76 +70,76 @@ const structuredData = {
     </table></div>
     <p>US-dollar monthly prices and limits above were checked December 2, 2026, against <a href="https://systeme.io/pricing" rel="noopener noreferrer">Systeme.io</a>, its <a href="https://systeme.io/terms-and-conditions" rel="noopener noreferrer">terms</a>, and <a href="https://www.clickfunnels.com/pricing" rel="noopener noreferrer">ClickFunnels</a>. Plans and promotions can change. Review again by March 2, 2027.</p>
 
-    <h2>Which costs less for a small business?</h2>
+    <h2 id="pricing">Which costs less for a small business?</h2>
     <p>Systeme.io's free plan costs $0 and its published Startup plan costs $17 per month. ClickFunnels lists Launch at $97 per month on monthly billing. Those prices don't represent identical allowances, so compare the contact count, domains, courses and people you need before deciding what the difference buys.</p>
     <p>For example, a hypothetical creator with fewer than 2,000 contacts, one course and one funnel may be able to test on Systeme.io Free. A team needing two named users, five custom domains and a larger list may find ClickFunnels Launch's listed allowances more relevant. Verify that every required feature is available on the specific plan.</p>
     <p>The Systeme.io free plan's lifetime sales limit matters even when your contact list is small. Its terms say that after $10,000 in lifetime sales, excluding affiliate commissions, there is a three-day upgrade window before payment pages stop accepting new sales. Processor fees may also apply on either platform.</p>
 
-    <h2>Which has the better funnel and email fit?</h2>
+    <h2 id="funnel-email">Which has the better funnel and email fit?</h2>
     <p>Both vendors describe tools for funnels, pages and email. Systeme.io's free funnel allowance suits a constrained pilot; ClickFunnels lists unlimited funnels on Launch as a limited-time offer. Check what happens when that offer changes rather than assuming it is permanent.</p>
     <p>For email, the meaningful comparison is more than send volume. Map your signup, tags, welcome series, segmentation and reporting. Systeme.io's Free plan lists one automation rule; ClickFunnels' plan table distinguishes basic and advanced workflows. Test the steps you need before transferring an established list.</p>
 
-    <h2>What if you need more people or integrations?</h2>
+    <h2 id="integrations">What if you need more people or integrations?</h2>
     <p>ClickFunnels lists two team members on Launch and five on Scale, plus a custom code editor and full API access on Scale. That can matter for a team that needs those specific capabilities. Its Launch plan does not list the same custom code and API access as Scale, so verify your integration requirements rather than assuming every plan supports them.</p>
     <p>Systeme.io lists integrations and sub-accounts, but don't treat a feature list as proof that your exact CRM, payment or reporting workflow is supported. Ask both vendors about the connection, data ownership, export and support you require. Our <a href="/blog/martech-vendor-evaluation/">vendor evaluation guide</a> has a practical checklist.</p>
 
-    <h2>How do you compare the real cost of each platform?</h2>
+    <h2 id="total-cost">How do you compare the real cost of each platform?</h2>
     <p>Compare the least expensive plan from each vendor that actually supports your workflow, not just the cheapest plan on the pricing page. A solo creator who needs one funnel has a different decision from a team that needs several domains, named users and an external CRM connection.</p>
     <p>At the published monthly prices, the difference between Systeme.io Startup at $17 and ClickFunnels Launch at $97 is $80 a month. Over 12 months at those unchanged rates, that is $960 in subscription cost. This is arithmetic, not a forecast: it excludes taxes, payment fees, annual discounts and any other services you need.</p>
     <p>Now test whether the plans are equivalent for your use. Launch lists 10,000 contacts and two team members; Startup lists 5,000 contacts. A team needing more than Startup's contact allowance must compare another Systeme.io plan, while a buyer who needs Launch's larger capacity may reasonably value it.</p>
     <p>Add the expenses neither headline price settles: payment processing, a domain, advertising, implementation help and tools you cannot replace. If you already have a platform under contract, include overlap during migration. Use the same assumptions for both options, and ask vendors to confirm any uncertain fees before signing.</p>
     <p>For annual billing, compare the total charged and the cancellation terms, not only the monthly equivalent. The ClickFunnels page shows annual and monthly choices; Systeme.io's terms say its subscription plans are non-refundable. Verify the current offer and terms at checkout because promotions and plan conditions can change.</p>
 
-    <h2>How do their entry plans fit a new offer?</h2>
-    <p>Systeme.io Free is a practical candidate for validating a small offer without a software subscription charge. Its published allowances include 2,000 contacts, three funnels and one course. The free account's lifetime sales limit also matters: a small list can still generate enough revenue to reach it.</p>
+    <h2 id="entry-plans">How do their entry plans fit a new offer?</h2>
+    <p><a href={affiliates.systeme.url} rel="sponsored nofollow">Systeme.io Free</a> is a practical candidate for validating a small offer without a software subscription charge. Its published allowances include 2,000 contacts, three funnels and one course. The free account's lifetime sales limit also matters: a small list can still generate enough revenue to reach it.</p>
     <p>ClickFunnels advertises a trial rather than the ongoing free plan listed by Systeme.io. Launch's published allowances include 10,000 contacts, five custom domains and two team members. Those allowances can be useful from the start if several people or brands participate in the project.</p>
     <p>Neither set of allowances establishes which editor your team will prefer. Build the same page in each trial or account: a headline, a form, a confirmation page and a link to the next step. Ask the person who will maintain it to make a routine change without relying on a vendor demonstration.</p>
     <p>Check what you must provide to begin a trial, when it ends and what you will be charged afterward. For Systeme.io Free, decide in advance what you will do when lifetime sales approach the limit. For either product, record the plan and price that will apply after the evaluation, not just the initial offer.</p>
 
-    <h2>Which page builder suits your actual funnel?</h2>
+    <h2 id="page-builder">Which page builder suits your actual funnel?</h2>
     <p>Both vendors describe a visual approach to building funnel pages. <a href="https://systeme.io/sales-funnels" rel="noopener noreferrer">Systeme.io's funnel page</a> describes templates, connected steps and statistics; <a href="https://www.clickfunnels.com/features/funnel-builder" rel="noopener noreferrer">ClickFunnels' funnel page</a> describes access to pages, workflows and funnel statistics from its builder.</p>
     <p>Those descriptions tell you what to investigate, not how quickly your team will finish a project. Take one real page design and try to reproduce the essential elements in both products. Look at headings, form labels, images, mobile layout and the process for making a correction after publication.</p>
     <p>Then follow the visitor's route. Can you tell which page comes next? Does a confirmation page give clear instructions? Can the person responsible for support identify where a visitor got stuck? Check any required analytics or custom-code capability on the exact plan instead of assuming it is included.</p>
     <p>If you need experimentation, ask how each plan handles page variations, what counts as a conversion and how long reports remain available. ClickFunnels lists unlimited funnels on Launch as a limited-time offer; Systeme.io Free lists three. Confirm the current offer before treating either number as a permanent entitlement.</p>
 
-    <h2>How should you compare email and automation?</h2>
+    <h2 id="automation">How should you compare email and automation?</h2>
     <p>Start with the subscriber experience, not a list of automation features. Write down what happens when someone signs up, when a buyer purchases, and when a person asks to stop receiving promotional emails. Then ask each vendor to show those steps on the plan you are considering.</p>
     <p>Systeme.io describes simple trigger-and-action rules as well as visual workflows. Its pricing FAQ lists one automation rule on Free; verify the separate campaign and workflow allowances before designing a sequence that relies on several branches. ClickFunnels distinguishes workflow capabilities by plan, so request a demonstration of your exact logic.</p>
     <p>The send allowances also differ in how they are presented. Systeme.io advertises unlimited email sends, subject to its terms; ClickFunnels Launch lists 50,000 emails per month. Estimate your own sends by multiplying the number of recipients by the messages you expect to send, then add a sensible margin for transactional or other messages where applicable.</p>
     <p>For example, a hypothetical list of 4,000 people receiving four broadcasts would produce 16,000 broadcast sends before any other messages. That calculation alone doesn't establish deliverability or eligibility for a plan. Confirm how each vendor counts sends and what happens if you approach a limit.</p>
     <p>Check sender authentication, consent records, unsubscribes and the ability to suppress an existing customer from the wrong campaign. Test messages using addresses you control before importing a full list. Our <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> covers preparation that matters whichever platform you choose.</p>
 
-    <h2>Which works better for selling a course?</h2>
+    <h2 id="courses">Which works better for selling a course?</h2>
     <p>The published course allowances favor different starting situations: Systeme.io Free lists one course and Startup lists five, while ClickFunnels Launch lists three. A single course may be enough for a first launch; a business with several distinct products should count them before comparing prices.</p>
     <p>Course count is not the whole buyer experience. Test a purchase, the confirmation email, access instructions and the first lesson on a phone. Check that the learner can find support if a payment succeeds but access fails. If you need lesson scheduling, certificates or a community, ask each vendor to show the feature on the intended plan.</p>
     <p>Systeme.io's pricing page contains conflicting statements about student allowances on Free. Confirm the current limit directly before committing to an enrollment target. For ClickFunnels, ask how students and contacts are counted against the plan you choose and whether any relevant limits apply to your intended course setup.</p>
     <p>Also check the parts the software cannot decide for you: your course promise, refund policy, support coverage and payment provider. A platform comparison should include the work needed after the sale, not only the pages that generate it.</p>
 
-    <h2>What should teams check about access and ownership?</h2>
+    <h2 id="team">What should teams check about access and ownership?</h2>
     <p>ClickFunnels lists two team members and one workspace on Launch, with five team members and five workspaces on Scale. Systeme.io describes assistant accounts and sub-accounts, but those terms shouldn't be assumed to mean the same thing as ClickFunnels' team members or workspaces.</p>
     <p>Draw a simple ownership map: who can edit pages, send email, view customer data, change payment settings and handle support? Ask both vendors whether each role can be restricted as needed. Check how access is removed when a contractor leaves and whether an owner can recover the account.</p>
     <p>If you manage multiple clients or brands, ask whether their contacts, domains and billing need separate workspaces or accounts. Confirm what is shared and what is isolated. Systeme.io's pricing page describes sub-accounts as separate accounts with their own limits; confirm how that arrangement affects access and management for your use case.</p>
     <p>A larger stated user allowance is useful only if it matches the people and permissions you require. Likewise, an inexpensive plan isn't a saving if the team must share credentials or use a separate tool to complete a necessary task.</p>
 
-    <h2>How should you evaluate checkout and payment?</h2>
+    <h2 id="payments">How should you evaluate checkout and payment?</h2>
     <p>Begin with your country, currency, offer and payment provider. Systeme.io lists supported payment integrations and says it charges no platform transaction fees; your processor may have its own fees and availability rules. Ask ClickFunnels for the current payment options and charges that apply to your account and region.</p>
     <p>Compare the complete buyer journey: the order summary, required information, successful payment, failure message and confirmation. If you sell a subscription, ask how renewals, failed payments, cancellation and access are handled. Don't assume that a single test purchase answers every billing question.</p>
     <p>Check taxes, refunds and customer support responsibilities with the appropriate provider or adviser for your circumstances. The funnel builder can present an offer, but you still need an accurate price and a process for resolving payment problems. Keep written answers about important restrictions before migrating an existing checkout.</p>
     <p>If either tool offers an add-on or additional offer at checkout, test whether the buyer can understand the total and decline it. An optional extra should be clearly optional; a confusing order form can undermine confidence before a customer ever sees the course or service.</p>
 
-    <h2>Which reporting features matter for your decision?</h2>
+    <h2 id="reporting">Which reporting features matter for your decision?</h2>
     <p>Ask both vendors to show how a visit becomes an opt-in and how an opt-in becomes a completed order in their reports. The useful question is not simply whether a dashboard exists, but whether you can explain what each number counts and investigate a discrepancy.</p>
     <p>For a hypothetical campaign, suppose 200 people visit a landing page and 30 complete the form. That is a 15% signup rate for the measured period. If six purchases are recorded, reconcile them against payment records before assuming every purchase came from the same campaign or that all six came from those 30 signups.</p>
     <p>Check whether your chosen plan supports the tracking, attribution and exports your team needs. Use consistent campaign tags and a naming convention across channels; our <a href="/tools/bulk-utm-builder/">bulk UTM builder</a> can help. Test how parameters survive the path from landing page to checkout rather than assuming every system passes them through.</p>
     <p>For a team with an established analytics stack, a confirmed integration or export may matter more than an attractive built-in dashboard. For a first offer, a few trustworthy counts can be enough to identify a broken page or follow-up. Neither dashboard replaces a clear definition of success.</p>
 
-    <h2>What happens if you want to leave later?</h2>
+    <h2 id="migration">What happens if you want to leave later?</h2>
     <p>Before investing in either platform, ask what you can export and what would need rebuilding. Contacts, consent information, unsubscribes, page content, course materials and purchase history are different kinds of data. A contact export alone may not preserve the full relationship with a customer.</p>
     <p>Request a sample export and check the fields your team relies on. If an external CRM is involved, verify which system owns the current record and how changes move between them. Ask about access to reports and assets after cancellation, and confirm any deadlines in writing.</p>
     <p>For an existing funnel, document page addresses, email sequences, payment connections and access rules before migration. Run a small test using records you're permitted to move, preserve suppression information and keep the old setup available until the new journey is verified.</p>
     <p>The right switching decision includes transition time as well as subscription price. If a change saves a monthly fee but interrupts an important campaign or requires a difficult reconstruction, include that work in your comparison. Our <a href="/blog/martech-consolidation-strategy/">consolidation guide</a> outlines questions to resolve before replacing tools.</p>
 
-    <h2>Which option fits three common buying situations?</h2>
+    <h2 id="scenarios">Which option fits three common buying situations?</h2>
     <h3>A solo creator testing one paid workshop</h3>
     <p>Consider Systeme.io Free first if the published limits support your signup, follow-up and delivery process. The absence of a monthly subscription makes a small pilot easier to budget. Plan for the lifetime sales cap and verify the automation and student limits before promising access to buyers.</p>
     <p>ClickFunnels can still be worth a trial if its editing or workflow suits the creator better. The question is whether the specific benefit is worth the ongoing paid plan after the trial. Neither choice proves that the workshop itself has demand.</p>
@@ -128,7 +150,7 @@ const structuredData = {
     <p>Start with integration and data requirements rather than the page editor. List the events and fields that must move to the CRM, who owns consent and how sales data reaches reporting. Ask each vendor to demonstrate the connection and provide the plan and any third-party cost required.</p>
     <p>If neither platform can support the necessary handoffs without fragile workarounds, keeping the current stack may be the better decision. A comparison should leave room for that outcome, even when both products look attractive on a feature table.</p>
 
-    <h2>How can you run a fair side-by-side trial?</h2>
+    <h2 id="trial">How can you run a fair side-by-side trial?</h2>
     <ol>
       <li><strong>Set the same task.</strong> Give both products one offer, one signup page, one follow-up and one checkout or equivalent test. Use the same copy and the same acceptance criteria.</li>
       <li><strong>Use the intended plan.</strong> Record the price, contact allowance, team access and any trial conditions. If a required feature is available only on a higher tier, compare that tier's cost.</li>
@@ -139,7 +161,7 @@ const structuredData = {
     </ol>
     <p>Record the date, plan and terms used for your trial. Vendor pricing and promotional allowances can change after this comparison's December 2, 2026 check, so a fresh confirmation matters more than an old screenshot.</p>
 
-    <h2>Which should you choose?</h2>
+    <h2 id="decision">Which should you choose?</h2>
     <ul>
       <li><strong>Choose Systeme.io for a low-cost pilot</strong> if one course, a small list and its free-plan limits cover the first version of your offer.</li>
       <li><strong>Consider ClickFunnels Launch</strong> if its larger published contact allowance, team access and domains matter enough to justify the monthly cost.</li>
@@ -148,7 +170,7 @@ const structuredData = {
     </ul>
     <p><a class="btn btn--primary" href={affiliates.systeme.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a> <a class="link-arrow" href="/reviews/systeme-io/">Read our Systeme.io review</a></p>
 
-    <h2>Frequently asked questions</h2>
+    <h2 id="faq">Frequently asked questions</h2>
     <div class="faq">
       <details><summary>Is Systeme.io cheaper than ClickFunnels?</summary><p>At the published entry level, yes: Systeme.io has a free plan and Startup at $17 per month; ClickFunnels Launch is $97 per month on monthly billing. Their limits differ.</p></details>
       <details><summary>Does ClickFunnels have a free plan?</summary><p>ClickFunnels advertises a free trial on its pricing page. The listed Launch plan is paid; check the current trial terms before signing up.</p></details>

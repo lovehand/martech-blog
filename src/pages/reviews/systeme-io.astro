@@ -1,8 +1,29 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
 import { affiliates } from "../../data/affiliates";
 
 const partner = affiliates.systeme;
+const tocItems = [
+  { id: "verdict", label: "Our verdict" },
+  { id: "features", label: "What Systeme.io does" },
+  { id: "pricing", label: "Pricing and free-plan limits" },
+  { id: "capabilities", label: "Funnels, email and courses" },
+  { id: "pros-cons", label: "Pros and cons" },
+  { id: "comparison", label: "Systeme.io vs ClickFunnels" },
+  { id: "first-funnel", label: "A first funnel example" },
+  { id: "choose-plan", label: "Choosing a plan" },
+  { id: "free-costs", label: "Other costs" },
+  { id: "email", label: "Email follow-up" },
+  { id: "courses", label: "Course launch checks" },
+  { id: "tracking", label: "Funnel tracking" },
+  { id: "migration", label: "Moving an existing list" },
+  { id: "troubleshooting", label: "Troubleshooting" },
+  { id: "alternatives", label: "When to consider alternatives" },
+  { id: "evaluation", label: "Free-plan evaluation" },
+  { id: "faq", label: "Frequently asked questions" },
+  { id: "next-step", label: "Next step" }
+];
 const canonical = "https://martech.blog/reviews/systeme-io/";
 const title = "Systeme.io Review: Pricing, Features & Fit";
 const description = "See what Systeme.io includes, its free plan limits, pricing, trade-offs, and who should consider it before building a funnel.";
@@ -33,14 +54,15 @@ const structuredData = {
   </section>
 
   <section class="section">
-    <div class="container article-layout article-layout--single">
+    <div class="container article-layout">
+      <ArticleToc items={tocItems} />
       <article class="article prose">
-        <h2>Our verdict: who is Systeme.io for?</h2>
-        <p>Systeme.io is worth considering if you're a creator, coach or small business that wants to collect leads, follow up by email and sell a course or digital offer without managing several subscriptions. Start with one real funnel and check whether its limits fit the way you sell.</p>
+        <h2 id="verdict">Our verdict: who is Systeme.io for?</h2>
+        <p>Systeme.io is worth considering if you're a creator, coach or small business that wants to collect leads, follow up by email and sell a course or digital offer without managing several subscriptions. <a href={partner.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a>, then start with one real funnel and check whether its limits fit the way you sell.</p>
         <p>Look elsewhere if your decision depends on a specific CRM integration, complex sales operations or functionality you haven't confirmed in the product. A low subscription price doesn't compensate for a workflow you can't run. Compare its published features with your requirements before moving your list or checkout.</p>
         <div class="callout"><p><strong>The decision in one sentence:</strong> Choose Systeme.io for a compact funnel and email setup with a free entry point; compare alternatives if your team needs capabilities or capacity that the plan doesn't offer.</p></div>
 
-        <h2>What does Systeme.io actually do?</h2>
+        <h2 id="features">What does Systeme.io actually do?</h2>
         <p>It combines a funnel builder, email marketing, automation, course delivery and other tools. Rather than sending a signup from a page builder into a separate email service, you can build those steps within the same account. The vendor describes its <a href="https://systeme.io/sales-funnels" rel="noopener noreferrer">funnel builder</a> and <a href="https://systeme.io/marketing-automation" rel="noopener noreferrer">automation features</a> in detail.</p>
         <p>Imagine a consultant offering a paid workshop. A visitor signs up for a useful checklist, receives a short email sequence and sees an invitation to the workshop. The consultant can then connect a checkout and a thank-you page. That is a hypothetical workflow, not a result we measured.</p>
         <p>The important distinction is between having these tools available and having a working business. You'll still need an offer, permission to email, useful follow-up and a way to bring relevant visitors to the page.</p>
@@ -62,7 +84,7 @@ const structuredData = {
         <p>Paid plans have a different rule: the terms describe a notification and three days to reduce usage after exceeding plan limits, followed by an automatic upgrade if usage remains above them. Subscription plans are listed as non-refundable. Read the current terms for the details before paying.</p>
         <p><a class="btn btn--primary" href={partner.url} rel="sponsored nofollow">See if the free plan fits your offer</a></p>
 
-        <h2>Where does Systeme.io help—and where should you check?</h2>
+        <h2 id="capabilities">Where does Systeme.io help—and where should you check?</h2>
         <h3>Landing pages and sales funnels</h3>
         <p>A funnel connects the pages a visitor needs to take one action: subscribe, register or buy. Systeme.io describes a visual page editor, templates, checkout steps and funnel statistics. That combination can be practical when you want to get a single offer online before investing in a larger stack.</p>
         <p>Before replacing your existing site, test the page layouts, mobile experience, domain setup and any tracking you depend on. A template is a starting point, not evidence that your offer will convert.</p>
@@ -73,7 +95,7 @@ const structuredData = {
         <p>The vendor lists course delivery, payment integrations and an affiliate program among its features. If you sell a course, check how students access lessons, whether your payment processor is supported in your country, and how refunds and taxes will be handled in your own process.</p>
         <p>The free plan includes one course and one affiliate program according to the pricing FAQ. Confirm current student and account limits directly: vendor pages can change and not every limit is equally easy to find.</p>
 
-        <h2>Systeme.io pros and cons</h2>
+        <h2 id="pros-cons">Systeme.io pros and cons</h2>
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Potential advantages</th><th scope="col">Trade-offs to check</th></tr></thead>
           <tbody>
@@ -84,64 +106,64 @@ const structuredData = {
           </tbody>
         </table></div>
 
-        <h2>How does Systeme.io compare with ClickFunnels?</h2>
+        <h2 id="comparison">How does Systeme.io compare with ClickFunnels?</h2>
         <p>Systeme.io offers a free plan and a lower published entry price. ClickFunnels' Launch plan starts at $97 per month on monthly billing, but lists a larger contact allowance and more team members than a solo buyer may need. ClickFunnels also lists advanced capabilities on higher plans. Compare the exact plan, not just the headline price.</p>
         <p>Our <a href="/comparisons/systeme-io-vs-clickfunnels/">Systeme.io vs ClickFunnels comparison</a> breaks down the plan limits, team needs and reasons to choose either product. For broader email needs, see our <a href="/best-tools/email-marketing/">email marketing software guide</a>.</p>
 
-        <h2>What would a first funnel look like?</h2>
+        <h2 id="first-funnel">What would a first funnel look like?</h2>
         <p>Start with a single journey rather than trying to recreate every part of your business. A hypothetical nutrition educator, for example, might offer a meal-planning worksheet, send a short welcome sequence and invite interested subscribers to a paid class. The offer and results in this example are illustrative; we haven't tested this funnel.</p>
         <p>Write the promise of the worksheet in one sentence, then build an opt-in page that explains what readers receive. The next page should tell them where to find it and what to expect by email. Ask for the minimum information you need; extra form fields should have a clear purpose.</p>
         <p>Plan the follow-up before configuring automation. The first message can deliver the worksheet, the next can explain how to use it, and a later message can describe the class. If you include a sales link, say what the class costs and what buyers receive rather than relying on a vague promise.</p>
-        <p>Finally, check the handoff from payment to access. Use an appropriate test transaction or the vendor's supported testing method, and verify the receipt, access instructions and support contact. A good-looking funnel isn't finished until a buyer can complete the journey and get help when something goes wrong.</p>
+        <p>Finally, check the handoff from payment to access. Use an appropriate test transaction or the vendor's supported testing method, and verify the receipt, access instructions and support contact. A good-looking funnel isn't finished until a buyer can complete the journey and get help when something goes wrong. If this workflow fits your offer, you can <a href={partner.url} rel="sponsored nofollow">try building it with Systeme.io</a>.</p>
 
-        <h2>How should you choose a plan?</h2>
+        <h2 id="choose-plan">How should you choose a plan?</h2>
         <p>Count the resources your actual workflow needs, then check every relevant allowance on the vendor's current plan table. Contact count is only one part of the decision. Funnels, courses, automation rules, campaigns, domains and any team access may each create a reason to move up.</p>
         <p>Start with the plan that supports your first offer and gives you room to test it. If you need separate journeys for several audiences, sketch each one before deciding whether the free plan's allowances are sufficient. Don't assume that an email campaign, a workflow and an automation rule are interchangeable: check how the vendor defines each item.</p>
         <p>Make a small capacity worksheet with today's count, the next likely milestone and the plan that covers it. Put a recurring reminder on your calendar to check usage and revenue, especially near the free-plan sales cap. For a paid plan, leave enough room to respond to the three-day overage notice described in the terms.</p>
         <p>If multiple people will use the account, ask about roles, permissions and the difference between assistant accounts and sub-accounts. The <a href="https://systeme.io/pricing" rel="noopener noreferrer">pricing page</a> describes sub-accounts separately; don't assume that a separate account gives a teammate the precise access needed in your main one.</p>
 
-        <h2>What does the free plan cost beyond the subscription?</h2>
+        <h2 id="free-costs">What does the free plan cost beyond the subscription?</h2>
         <p>The software subscription may be free, but running a funnel can still involve other costs. These might include a domain, payment processing, advertising, creative work, professional advice or a separate tool for a requirement the plan doesn't meet. Your own mix will depend on the offer and the way you acquire customers.</p>
         <p>Model those expenses before comparing Systeme.io with a collection of separate tools. List each existing subscription, its renewal date and whether you can actually cancel it. A platform that replaces one landing page doesn't automatically replace the reporting, CRM or customer support process attached to it.</p>
         <p>Also put a value on transition work: moving content, checking links, recreating forms and testing customer access all require attention. If a specialist will help, get an estimate rather than assuming migration is free. The vendor advertises migration assistance; confirm its scope, eligibility and responsibilities before relying on it.</p>
         <p>For a simple decision, compare the cost of the same working journey under each option: subscription, known third-party fees and the people needed to maintain it. Keep uncertain costs in a separate line and update them after vendor confirmation. A lower price is useful only when the required steps still work.</p>
 
-        <h2>How can you make email follow-up useful?</h2>
+        <h2 id="email">How can you make email follow-up useful?</h2>
         <p>Match each message to what the subscriber asked for. If someone requested a checklist, send it promptly and explain how to use it before asking for a purchase. A short sequence with a clear purpose is easier to assess than a long series of generic reminders.</p>
         <p>Draft the messages outside the builder first. Identify the event that starts the sequence, the intended recipient, the next action and the condition that should stop or change follow-up. For example, decide whether a buyer should continue receiving the same sales emails after purchasing; then verify the relevant behavior in your selected plan.</p>
         <p>Keep consent and list hygiene separate from the software choice. Record how contacts opted in, honor unsubscribe requests, and check whether your intended sending practices meet the rules that apply to your business. Importing an old list without reviewing permission and suppression records can create problems regardless of the platform.</p>
         <p>Before sending broadly, test the signup and unsubscribe journey using addresses you control. Check the sender name, replies, links and mobile presentation. Review your domain authentication and monitor deliverability over time; an advertised sending allowance is a capacity statement, not a promise of inbox placement.</p>
 
-        <h2>What should course sellers test before launch?</h2>
+        <h2 id="courses">What should course sellers test before launch?</h2>
         <p>A course sale has two jobs: collect payment and deliver what was promised. Start by writing down the buyer's path from the sales page to the first lesson. Include the confirmation message, login or access instructions, where students ask questions and what happens if they cannot get in.</p>
         <p>Next, test the actual formats you plan to use. Check how a learner reaches videos, downloads and lesson instructions on a phone as well as a desktop. If you need scheduled releases, certificates, community access or a particular accessibility feature, ask the vendor to demonstrate it on the plan you would buy.</p>
         <p>Make your commercial terms clear before accepting payment: what's included, when access begins and how buyers can contact you about a refund. Whether and how a particular refund is handled depends on your policy, applicable requirements and payment provider; the platform's subscription terms don't replace your own customer terms.</p>
         <p>Systeme.io's pricing page lists one course on Free. Its page also contains inconsistent statements about the number of students included on that plan, so confirm the current student limit with support before making enrollment commitments. Keep a copy of that answer with your launch checklist.</p>
 
-        <h2>How do you track a funnel without confusing the numbers?</h2>
+        <h2 id="tracking">How do you track a funnel without confusing the numbers?</h2>
         <p>Define a small set of events before you start: a page visit, a completed signup, a checkout start and a completed purchase. Make sure everyone using the report knows what each number represents. A contact count is not the same thing as a purchase, and a checkout start is not completed revenue.</p>
         <p>Use consistent campaign parameters when sharing links, so you can distinguish a newsletter from a paid campaign or a partner referral. Our <a href="/tools/bulk-utm-builder/">bulk UTM builder</a> can help create consistent links. Check that the reporting tools you use can receive and interpret those parameters across the journey.</p>
         <p>For a hypothetical example, 100 landing-page visits and 20 completed signups produce a 20% signup rate for that period. If four of those visitors complete a purchase, the purchase count is four; don't assume those buyers all came from the same source without evidence. Small samples are especially easy to misread.</p>
         <p>Reconcile purchase counts against your payment records and investigate missing or duplicate events before making budget decisions. Track refunds separately, and check how each report handles dates and currency. See our <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> for a practical naming approach.</p>
 
-        <h2>What should you check before moving an existing list?</h2>
+        <h2 id="migration">What should you check before moving an existing list?</h2>
         <p>Make an inventory before you export anything: contact fields, tags, consent records, unsubscribes, active sequences and the systems that receive updates. Decide which information must remain available and which contacts should not receive marketing messages. Test a small, permitted sample before a larger import.</p>
         <p>For each automated journey, write down its trigger, messages, delays and stopping conditions. Identify any external system that creates or updates contacts. If a connection cannot be reproduced, decide whether a manual process is acceptable and who will own it; don't discover that gap after disabling the old tool.</p>
         <p>Keep the old setup available until you've checked the new one. Compare sample records and suppression status, then run end-to-end tests with addresses you control. Plan the cutover around active campaigns and record who can pause sending or revert a change if a problem appears.</p>
         <p>Ask both vendors how exports work and whether important data, such as historical activity or course access, can be transferred. A downloadable contact file may not recreate the full customer history. Our <a href="/blog/martech-consolidation-strategy/">MarTech consolidation guide</a> covers the wider trade-offs of replacing tools.</p>
 
-        <h2>How do you diagnose a funnel that isn't working?</h2>
+        <h2 id="troubleshooting">How do you diagnose a funnel that isn't working?</h2>
         <p>Find the first step where the expected action stops. If visitors reach the page but don't submit the form, check the offer, page clarity and form behavior on a phone. If signups appear but the welcome email doesn't, inspect the trigger, campaign status and the address used for testing before rewriting the entire page.</p>
         <p>For a checkout problem, separate a technical failure from a decision not to buy. Ask whether the payment form loaded, whether the processor returned an error and whether the price and terms were visible. Don't collect card details in a support email; use the payment provider's approved support process.</p>
         <p>When someone pays but cannot access a course, verify the order and the access instructions using the records available to your team. Document the steps to restore access and the person responsible. After fixing the immediate problem, repeat the journey with a test account to check that the handoff works for the next buyer.</p>
         <p>Change one part at a time where practical and record the date. That gives you a clearer basis for comparing results than making several edits at once and guessing which one helped.</p>
 
-        <h2>When might a different setup be a better fit?</h2>
+        <h2 id="alternatives">When might a different setup be a better fit?</h2>
         <p>If your business depends on a complex CRM, detailed permission controls or a connection to a particular payment or reporting system, make those requirements non-negotiable in your evaluation. Ask for a demonstration with your own example and verify the feature on the plan you can justify. An attractive entry price doesn't resolve an unsupported dependency.</p>
         <p>You may also prefer separate products if one part of your workflow requires capabilities the combined platform doesn't offer. That can mean more integrations and subscriptions, but it may be worthwhile when a specialist tool handles a critical task better. Compare the full operating cost rather than counting products alone.</p>
         <p>On the other hand, if you need a small, connected funnel and your existing subscriptions overlap, Systeme.io's free plan offers a low-cost way to assess the fit. Keep the experiment narrow, document what works and what doesn't, and make the purchase decision after the test—not before it.</p>
 
-        <h2>How to evaluate the free plan before you migrate</h2>
+        <h2 id="evaluation">How to evaluate the free plan before you migrate</h2>
         <ol>
           <li><strong>Choose one offer.</strong> Decide what a visitor should do and what happens after they subscribe or purchase.</li>
           <li><strong>Map the sequence.</strong> List the pages, emails, tags and automation rules you need. Compare that list with the current plan limits.</li>
@@ -152,7 +174,7 @@ const structuredData = {
         </ol>
         <p>For a wider decision framework, use our <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a>. It helps you compare operating costs and responsibilities as well as features.</p>
 
-        <h2>Systeme.io frequently asked questions</h2>
+        <h2 id="faq">Systeme.io frequently asked questions</h2>
         <div class="faq">
           <details><summary>Is Systeme.io free?</summary><p>It has a free plan with limits, including 2,000 contacts and three funnels as published on its pricing page. Free accounts are also subject to a $10,000 lifetime sales cap under its terms.</p></details>
           <details><summary>Do I need a credit card for the free plan?</summary><p>The vendor says no credit card is required to get started. Check the current signup page for any changes.</p></details>
@@ -162,7 +184,7 @@ const structuredData = {
           <details><summary>What happens when I exceed a paid plan's limits?</summary><p>The current terms describe an email notice and three days to reduce usage, after which an automatic upgrade may occur. Check the vendor's current terms before relying on this summary.</p></details>
         </div>
 
-        <h2>Ready to test one funnel?</h2>
+        <h2 id="next-step">Ready to test one funnel?</h2>
         <p>Start with a genuine offer and a simple signup-to-follow-up journey. If the free plan covers the first version and its sales cap is acceptable, try the workflow before committing your whole business to it.</p>
         <p><a class="btn btn--primary" href={partner.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a></p>
         <p><small>Research: <a href="https://systeme.io/pricing" rel="noopener noreferrer">Systeme.io pricing</a>, <a href="https://systeme.io/terms-and-conditions" rel="noopener noreferrer">terms</a>, <a href="https://systeme.io/sales-funnels" rel="noopener noreferrer">funnels</a>, <a href="https://systeme.io/marketing-automation" rel="noopener noreferrer">automation</a>, and <a href="https://www.clickfunnels.com/pricing" rel="noopener noreferrer">ClickFunnels pricing</a>, checked December 2, 2026.</small></p>

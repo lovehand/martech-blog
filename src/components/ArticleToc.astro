@@ -1,0 +1,40 @@
+---
+interface Props {
+  items: { id: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<aside class="toc toc--expandable" aria-label="On this page">
+  <details class="toc__inner" open>
+    <summary>On this page</summary>
+    <ol>
+      {items.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
+    </ol>
+  </details>
+</aside>
+
+<style>
+  summary {
+    margin-bottom: var(--space-2);
+    color: var(--c-ink);
+    cursor: pointer;
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 1100px) {
+    .toc__inner {
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .toc--expandable { display: block; }
+    .toc__inner { position: static; }
+  }
+</style>

@@ -42,8 +42,8 @@ const structuredData = {
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <h2 id="verdict">Verdict: who should consider LiveRamp?</h2>
-      <p>Consider LiveRamp if you have a clearly scoped need to connect known or pseudonymous identifiers across digital, mobile, connected-TV, or other supported identity workflows. LiveRamp documents RampID as a person-based pseudonymous identifier and describes several ways to resolve or map IDs, including APIs, cloud environments, mapping files, and local encoding.</p>
-      <p>Skip or defer it if you only need to deduplicate a small first-party CRM list, cannot identify the permitted use or destination, or expect a ready-made customer data platform with profile and campaign management. RampID is part of an identity ecosystem; eligibility, partner participation, data rights, and implementation details are central to whether it fits.</p>
+      <p>Consider LiveRamp if you need to connect known or pseudonymous IDs across digital, mobile, or connected-TV workflows. LiveRamp describes RampID as a pseudonymous person-based ID. Its documented methods include APIs, cloud workflows, mapping files, and local encoding.</p>
+      <p>Skip or defer it if you only need to remove duplicate records from a small CRM list. The same applies if you cannot confirm the permitted use or destination. RampID is part of an identity network, not a ready-made CDP with campaign management. Check eligibility, partner coverage, data rights, and implementation needs before deciding.</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Decision point</th><th scope="col">What LiveRamp documents</th><th scope="col">What to verify</th></tr></thead>
         <tbody>
@@ -56,13 +56,19 @@ const structuredData = {
       <p>Compare providers in our <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, or review the buyer considerations in <a href="/best-tools/identity-resolution-services/">identity resolution services</a>.</p>
 
       <h2 id="rampid">What is LiveRamp RampID?</h2>
-      <p>LiveRamp describes RampID as a pseudonymous identity that can connect known and pseudonymous identifiers into a view of customer interactions across digital, mobile, and connected-TV contexts. The identity resolution documentation references known personally identifiable information, device IDs, and customer IDs as possible inputs for different workflows. The exact data and method depend on the product path and customer arrangement.</p>
+      <p>LiveRamp describes RampID as a pseudonymous ID that can connect known and pseudonymous IDs across digital, mobile, and connected-TV activity. Its documentation lists personal information, device IDs, and customer IDs as possible inputs. The exact data and method depend on the product and customer arrangement.</p>
       <p>That scope is different from a simple duplicate finder. A marketing team may be trying to reconcile offline customer data with online touchpoints or activate a segment with a partner. A product team may need a stable internal customer profile. The same identifier should not be assumed to solve both jobs, and a pseudonymous ID should not be treated as an authenticated account credential.</p>
       <p>Specify the source, identifiers, destination, geography, and action. Confirm whether the output is a RampID link, mapping file, API response, or audience.</p>
 
       <h2 id="methods">How does LiveRamp provide identity resolution?</h2>
-      <p>LiveRamp’s documentation describes multiple access patterns. The RampID API accepts consumer information and returns RampIDs. Identity resolution in cloud environments can resolve eligible data within the customer’s cloud. Mapping files provide a mapping between an external identifier and RampID. The broader documentation also describes identity envelope decryption for eligible ATS customers, local encoding, and other product workflows.</p>
-      <p>These methods serve different data flows: API for application integrations, cloud resolution for eligible cloud data, mapping files for batch work, and local encoding for specific onboarding workflows. Confirm supported systems, identifiers, and prerequisites.</p>
+      <p>LiveRamp documents several ways to resolve or map IDs:</p>
+      <ul>
+        <li><strong>API:</strong> Send consumer information and receive RampIDs.</li>
+        <li><strong>Cloud resolution:</strong> Resolve eligible data within a supported customer cloud.</li>
+        <li><strong>Mapping files:</strong> Match an external ID to RampID for batch work.</li>
+        <li><strong>Local encoding:</strong> Encode data for specific onboarding workflows.</li>
+      </ul>
+      <p>Its documentation also describes identity-envelope decryption for eligible ATS customers and other product workflows. Confirm the supported systems, identifiers, and prerequisites for the method you need.</p>
       <p>LiveRamp describes deterministic offline-to-online linkage and says it prioritizes precision over reach. These are vendor statements, not independent benchmarks. Ask what coverage is unavailable when evidence is insufficient.</p>
       <p>For a pilot, compare the response shape with the task: does the workflow return a mapping, an identifier, or an activation-ready audience? Specify how unmatched rows are represented and whether repeated inputs produce stable results, then test those conditions with a small authorized sample.</p>
       <p>Test missing, shared, stale, and contradictory identifiers. A precision-oriented method may leave records unresolved, which affects measurement, activation, and deduplication differently.</p>
@@ -70,11 +76,14 @@ const structuredData = {
       <h2 id="strengths">Potential strengths for cross-channel programs</h2>
       <p>Its API, cloud, and mapping-file workflows may suit teams coordinating media, devices, and partner destinations. Confirm that the ecosystem supports your specific channels.</p>
       <p>LiveRamp says its deterministic method prioritizes correctness over reach. That positioning may suit buyers wary of inferred links, but coverage depends on eligible evidence and partner data.</p>
-      <p><strong>Best for:</strong> Enterprises with a defined cross-channel activation, measurement, or identity interoperability need and the staff to manage partner and data controls. <strong>Skip if:</strong> You only need first-party profile deduplication or are seeking a low-cost self-service tool with simple public pricing.</p>
+      <ul>
+        <li><strong>Best for:</strong> Enterprises with a clear cross-channel activation, measurement, or identity-sharing need, and staff to manage partners and data controls.</li>
+        <li><strong>Skip if:</strong> You only need to deduplicate first-party profiles or want a low-cost self-service tool with public pricing.</li>
+      </ul>
 
       <h2 id="limits">Limitations, pricing, and buying questions</h2>
       <p>Public product docs give no universal RampID price. Request an itemized quote for modules, usage, data, destinations, activation, support, and services; do not infer identity costs from corporate pricing pages.</p>
-      <p>Another trade-off is ecosystem dependence. The usefulness of a network identity can rely on matching partners, eligible identifiers, destination integrations, and commercial terms. Ask which partners are available for the countries and channels that matter, whether each supports your intended use, and what happens when a destination or identifier becomes unavailable.</p>
+      <p>RampID also depends on its partner network. Fit can vary by identifier, destination, country, and contract. Ask which partners support your channels and intended use. Find out what happens if a partner, destination, or identifier becomes unavailable.</p>
       <p>Identity graphs and third-party connections introduce operational complexity. Document who is responsible for data quality, consent signals, suppression, correction, and deletion. Confirm whether a correction in a source system causes an update to RampID mappings and downstream destinations, or whether separate work is required.</p>
       <p>Claims about precision, reach, and privacy need context. Do not treat vendor language as an independent audit or as a legal conclusion. Review contract, data processing, retention, access, and use restrictions with the appropriate internal specialists before sending records.</p>
 
@@ -87,7 +96,7 @@ const structuredData = {
       <h2 id="evaluation">How should you evaluate LiveRamp?</h2>
       <p>Write a one-sentence use case, name the identity being resolved, and list the data sources and destinations. Specify whether the goal is measurement, campaign activation, customer analytics, or identity interoperability. Ask LiveRamp to confirm in writing that the product and data sources are available for that scenario, geography, and contract.</p>
       <p>Test with an authorized sample containing known matches, non-matches, and difficult cases. Include shared identifiers, stale records, sparse data, and devices without a reliable known-person link. Measure precision and coverage against reviewed labels and discuss unresolved records. Do not treat a vendor-reported match rate as a substitute for checking quality and representativeness.</p>
-      <p>Separate coverage from correctness in the readout. A larger matched population is not automatically better if it includes false links; a smaller set can also be unusable if it misses the channels your use case depends on. Agree on acceptable error and unresolved-record handling before the pilot begins.</p>
+      <p>Separate coverage from correctness in the results. A larger matched group is not better if it includes false links. A smaller group may also fail if it misses the channels you need. Agree on acceptable errors and how to handle unresolved records before the pilot.</p>
       <p>Have technical and privacy reviewers trace a record from ingestion to output. Confirm the data location, fields transmitted, transformations applied, log and audit access, retention, deletion, and partner delivery. Verify that a correction or suppression reaches every downstream destination used in the pilot.</p>
       <p>Compare software, usage, data, destinations, services, implementation, and internal governance. Ask for written assumptions on volume, renewal, overages, and product changes.</p>
 

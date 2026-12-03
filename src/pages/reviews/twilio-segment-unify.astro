@@ -42,7 +42,7 @@ const structuredData = {
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <h2 id="verdict">Verdict: who should consider Twilio Segment Unify?</h2>
-      <p>Consider Segment Unify when your organization already uses Segment for customer data collection and needs to connect identifiers across web, mobile, server, and other supported touchpoints. Twilio documents an identity graph with custom external IDs, account-level relationships, and configurable association rules. Those capabilities make it a plausible CDP identity layer, not a general-purpose deduplication service that can be dropped into any stack without integration work.</p>
+      <p>Consider Segment Unify if your organization already uses Segment to collect customer data and connect IDs across web, mobile, server, or partner sources. Twilio documents an identity graph, custom external IDs, account relationships, and configurable association rules. It can serve as an identity layer in a CDP. It is not a general-purpose deduplication service that works without integration.</p>
       <p>Skip or delay evaluation if you have not confirmed the product package, cannot maintain event instrumentation, or need a simple match export rather than profile activation. Twilio’s documentation says Unify requires a Business-tier account and is included with Engage. A buyer should confirm current eligibility and pricing directly, along with limits, support, and data-processing terms.</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Decision point</th><th scope="col">What the documentation indicates</th><th scope="col">What to verify</th></tr></thead>
@@ -56,7 +56,7 @@ const structuredData = {
       <p>For more options, compare <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a> or read <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs. identity resolution platforms</a>.</p>
 
       <h2 id="what-it-does">What does Segment Unify do?</h2>
-      <p>Twilio describes Segment Identity Resolution as a graph that merges customer histories into profiles. The documentation says it can link activity from web, mobile, server, and third-party partner touchpoints using identifiers such as cookie IDs, device IDs, emails, and custom external IDs. For business-to-business scenarios, it documents relationships between users and accounts.</p>
+      <p>Twilio describes Segment Identity Resolution as a graph that combines customer activity into profiles. It can link web, mobile, server, and partner data. Documented identifiers include cookie IDs, device IDs, email, and custom external IDs. For B2B, Twilio documents relationships between users and accounts.</p>
       <p>Stitching depends on the events and identifiers you send. Shared, stale, missing, or reused IDs can produce unintended links, so align instrumentation and ID meaning across teams.</p>
       <p>Twilio documents anonymous session stitching and a persistent ID across external IDs. Test how anonymous activity joins a signed-in profile and how conflicts can be inspected.</p>
       <p>A useful test follows one browser from an anonymous visit through sign-in and a later server event. Confirm which identifier is retained, whether event history joins as expected, and what happens if a second person uses the same device. Do not assume every session belongs to the most recent account.</p>
@@ -81,7 +81,7 @@ const structuredData = {
       <h2 id="pricing">Twilio Segment Unify pricing and plan requirements</h2>
       <p>As checked December 3, 2026, Twilio’s Identity Resolution documentation says Unify requires a Business-tier account and is included with Engage. The Customer Data Platform pricing page lists Connections, Unify, and Engage together in the CDP package and sends customers to sales for pricing. It does not publish a single fixed price for Unify that can be applied to every deployment.</p>
       <p>Do not use Connections pricing as a proxy. Request a quote for Unify and Engage with volume, throughput, destinations, support, contract, and overage assumptions; compare renewal pricing too.</p>
-      <p>Ask the quote to separate platform charges from any implementation or data work. Clarify how tracked-user counts are defined, whether destination or support needs change the package, and what happens to pricing if event volume or profile coverage grows during the term.</p>
+      <p>Ask for platform, implementation, and data charges separately. Clarify how Twilio counts tracked users and whether destinations or support change the package. Also ask how the price changes if event volume or profile coverage grows.</p>
       <p>Budget for instrumentation, event QA, data cleanup, privacy review, and exception handling. Ask for an implementation plan based on your sources and team.</p>
 
       <h2 id="evaluation">How should you evaluate Segment Unify?</h2>

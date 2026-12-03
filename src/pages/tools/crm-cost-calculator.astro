@@ -1,0 +1,465 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+import { affiliates } from "../../data/affiliates";
+
+const title = "CRM Cost Calculator: Compare 3-Year TCO";
+const description = "Compare CRM quotes over three years, including seats, contact assumptions, onboarding, add-ons, and possible renewal increases.";
+const canonical = "https://martech.blog/tools/crm-cost-calculator/";
+const vendors = [
+  { id: "hubspot", name: "HubSpot CRM", review: "/reviews/hubspot/", model: "Sales seats; marketing contacts may cost extra" },
+  { id: "salesforce", name: "Salesforce Sales Cloud", review: "/reviews/salesforce/", model: "Sales seats; additional products may cost extra" },
+  { id: "zoho", name: "Zoho CRM", review: "https://www.zoho.com/crm/zohocrm-pricing.html", model: "CRM seats; check marketing product costs" },
+  { id: "pipedrive", name: "Pipedrive", review: "/reviews/pipedrive/", model: "CRM seats; check campaign add-ons" },
+  { id: "activecampaign", name: "ActiveCampaign", review: affiliates.activecampaign.reviewHref, model: "Marketing contacts and plan seats; CRM may be extra" }
+];
+const extras = [
+  { id: "automation", label: "Marketing automation & email sequences" },
+  { id: "ai", label: "AI assistant / predictive scoring" },
+  { id: "reporting", label: "Advanced reporting & custom objects" },
+  { id: "support", label: "Dedicated support / SLA" }
+];
+const faqs = [
+  { question: "How do you calculate the true 3-year total cost of ownership of a CRM?", answer: "Add the software and selected recurring add-ons for each of three years, apply your assumed renewal increases, and add one-time implementation. Include taxes, integrations, staff time, and other costs separately if your quote excludes them." },
+  { question: "Why do CRM costs jump significantly after year one?", answer: "A promotional price may expire, a contract may renew at a higher rate, or the team may need more seats, contacts, modules, or support. A price increase is not inevitable; check the contract and model the terms you actually expect." },
+  { question: "Which CRMs charge by contact volume instead of user seats?", answer: "Pricing can combine both. ActiveCampaign's marketing plans scale with contact volume and include a number of users. HubSpot Sales Hub uses seats, while its separate Marketing Hub pricing can depend on marketing contacts. Check each product and package rather than assuming an entire vendor charges one way." },
+  { question: "How much should a company budget for CRM onboarding and data migration?", answer: "There is no universal amount. Ask for a written scope covering required vendor onboarding, migration, integrations, training, internal labor, and ongoing support. Enter the one-time amount you expect to pay rather than assuming it is free." },
+  { question: "Are the results a vendor quote or a recommendation?", answer: "No. They compare the assumptions you enter. They do not verify plan availability, calculate a live vendor quote, or establish that a lower-cost platform meets your requirements." },
+  { question: "Does annual billing always save 15 to 20 percent?", answer: "No. Discounts differ by vendor and product, and some editions require an annual commitment. Enter the actual monthly-equivalent annual price and monthly price when both are available." }
+];
+const toc = [
+  { id: "calculator", label: "Compare CRM costs" },
+  { id: "method", label: "Method and assumptions" },
+  { id: "pricing", label: "Seats, contacts and plans" },
+  { id: "onboarding", label: "Implementation and add-ons" },
+  { id: "renewal", label: "Renewals and billing" },
+  { id: "compare", label: "Compare offers fairly" },
+  { id: "faq", label: "Frequently asked questions" }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "SoftwareApplication", name: "CRM cost calculator", url: canonical, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "Compare CRM cost scenarios using your own quotes and assumptions.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / <span aria-current="page">CRM cost calculator</span></nav>
+    <span class="eyebrow">Free CRM planning tool</span>
+    <h1>CRM cost calculator: compare three-year ownership costs</h1>
+    <p class="lead">A CRM's advertised seat price is only part of its cost. Your total may also include marketing contacts, required onboarding, optional modules, support, and renewal changes. Compare the quotes and assumptions you have, then check what each plan actually includes before choosing a system.</p>
+    <div class="meta"><span>By <strong>Martech.blog</strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <ArticleToc items={toc} />
+    <article class="article prose">
+      <h2 id="calculator">What could your CRM cost over three years?</h2>
+      <p>Start with your team's needs, then enter the prices from each vendor's quote. The calculator does not supply or invent vendor prices. Blank fields mean a quote is incomplete, not that a cost is zero. Use USD throughout and enter <strong>0</strong> only when a charge is confirmed absent or included.</p>
+      <div class="callout"><p><strong>Compare like for like:</strong> The results are estimates from your inputs, not verified prices or feature recommendations. Contact tiers, seat minimums, commitments and add-ons vary by contract; update the assumptions when a quote changes.</p></div>
+      <div data-record-tool id="crm-tool">
+        <form id="crm-form" class="card" hidden>
+          <div class="crm-grid">
+            <div class="tool-field"><label for="crm-seats"><strong>Team seats</strong></label><div class="crm-range"><input id="crm-seats-range" type="range" min="1" max="250" step="1" value="10" aria-label="Team seats slider" /><input id="crm-seats" type="number" min="1" max="250" step="1" value="10" inputmode="numeric" /></div></div>
+            <div class="tool-field"><label for="crm-contacts"><strong>Marketing / active contacts</strong></label><div class="crm-range"><input id="crm-contacts-range" type="range" min="1000" max="250000" step="1000" value="15000" aria-label="Marketing contacts slider" /><input id="crm-contacts" type="text" inputmode="numeric" value="15,000" aria-describedby="crm-contacts-help" /></div><small id="crm-contacts-help">1,000–250,000 in steps of 1,000. Use the vendor's definition of billable contacts.</small></div>
+          </div>
+          <fieldset><legend><strong>Plan tier</strong></legend><div class="crm-pills">
+            <label><input type="radio" name="tier" value="Starter / Essentials" checked /> Starter / Essentials</label><label><input type="radio" name="tier" value="Professional / Growth" /> Professional / Growth</label><label><input type="radio" name="tier" value="Enterprise" /> Enterprise</label>
+          </div><small>These are planning labels, not equivalent vendor editions. Update each quote after changing tier.</small></fieldset>
+          <fieldset><legend><strong>Billing cycle</strong></legend><div class="crm-pills">
+            <label><input type="radio" name="billing" value="annual" checked /> Annual billing</label><label><input type="radio" name="billing" value="monthly" /> Monthly billing</label>
+          </div><small>Annual savings vary; some plans do not offer monthly billing.</small></fieldset>
+          <fieldset><legend><strong>Assumed renewal increase per year</strong></legend><div class="crm-pills">
+            <label><input type="radio" name="increase" value="0" checked /> +0%</label><label><input type="radio" name="increase" value="0.07" /> +7%</label><label><input type="radio" name="increase" value="0.15" /> +15%</label>
+          </div><small>A scenario, not a prediction or a stated vendor increase.</small></fieldset>
+          <fieldset><legend><strong>Costs to include</strong></legend><div class="crm-options">
+            <label><input type="checkbox" name="setup" /> Onboarding &amp; data migration</label>
+            {extras.map((extra) => <label><input type="checkbox" name="extra" value={extra.id} /> {extra.label}</label>)}
+          </div><small>For each selected item, enter its incremental cost for each vendor. Enter zero if the item is included in that vendor's base quote.</small></fieldset>
+          <h3>Enter vendor quote assumptions</h3>
+          <p>Expand each vendor. Enter the monthly equivalent for annual billing, the month-to-month price where offered, and a simple contact-block model from your quote. To use a flat quote at your current contact volume, put that volume in “contacts included” and enter 0 for the extra-block price. A fixed per-block model may not match a vendor's actual tiers.</p>
+          {vendors.map((vendor) => (
+            <details class="crm-vendor" data-vendor={vendor.id} data-name={vendor.name} data-review={vendor.review}>
+              <summary>{vendor.name} <span class="crm-quote-state">Quote needed</span></summary>
+              <p>{vendor.model}. All amounts are USD. Leave unknown values blank; enter zero only when confirmed.</p>
+              <div class="crm-quote-grid">
+                <label>Annual seat price / month<input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-field="annualSeat" /></label>
+                <label>Monthly seat price / month<input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-field="monthlySeat" /></label>
+                <label>Annual fixed platform / month<input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-field="annualBase" /></label>
+                <label>Monthly fixed platform / month<input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-field="monthlyBase" /></label>
+                <label>Contacts included in fixed price<input type="number" min="0" max="250000" step="1" inputmode="numeric" data-field="included" /></label>
+                <label>Extra contact block size<input type="number" min="1" max="250000" step="1" inputmode="numeric" data-field="blockSize" /></label>
+                <label>Annual price / extra block / month<input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-field="annualBlock" /></label>
+                <label>Monthly price / extra block / month<input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-field="monthlyBlock" /></label>
+                <label data-conditional="setup" hidden>One-time onboarding / migration<input type="number" min="0" max="100000000" step="0.01" inputmode="decimal" data-field="setup" /></label>
+                {extras.map((extra) => <label data-conditional={extra.id} hidden>{extra.label}: additional monthly cost<input type="number" min="0" max="10000000" step="0.01" inputmode="decimal" data-field={extra.id} /></label>)}
+              </div>
+              <p><small>Recurring add-on prices are assumed to be the same in both billing scenarios and to rise at the selected renewal rate. Verify whether your quote differs.</small></p>
+            </details>
+          ))}
+          <div class="crm-actions"><button type="button" class="btn btn--ghost" id="crm-copy">Copy summary</button><button type="button" class="btn btn--ghost" id="crm-download">Download CSV</button><button type="reset" class="btn btn--ghost">Reset defaults</button></div>
+          <p id="crm-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>Calculations run in your browser; the calculator does not submit or store the amounts. Site analytics may record form interaction metadata.</small></p>
+        </form>
+        <noscript><p>Enable JavaScript to use the calculator. The guide and methodology remain available below.</p></noscript>
+        <section class="card" aria-labelledby="crm-results-heading">
+          <h2 id="crm-results-heading">Your comparison</h2>
+          <p id="crm-coverage" aria-live="polite" aria-atomic="true">Enter complete quote assumptions for at least one vendor to see estimates.</p>
+          <div class="crm-kpis" aria-live="polite" aria-atomic="true">
+            <div><strong>Lowest year-one estimate</strong><span id="crm-low-year">Not available</span></div>
+            <div><strong>Lowest three-year estimate</strong><span id="crm-low-three">Not available</span></div>
+            <div><strong>Average effective cost / seat / month</strong><span id="crm-average">Not available</span></div>
+            <div><strong>Year-one annual billing savings</strong><span id="crm-savings">Not available</span></div>
+          </div>
+          <h3>Three-year cost breakdown</h3>
+          <p>Bars show year-one software, one-time onboarding and years two–three software. Subtract the year-one total from three-year TCO in the table for the exact years two–three amount.</p>
+          <div class="crm-legend"><span>Year-one software</span><span>One-time onboarding</span><span>Years two–three software</span></div>
+          <div id="crm-chart" aria-hidden="true">
+            {vendors.map((vendor) => <div class="crm-chart-row" data-chart={vendor.id}><span>{vendor.name}</span><div class="crm-bar"><span data-part="year"></span><span data-part="setup"></span><span data-part="later"></span></div></div>)}
+          </div>
+          <div class="table-wrap"><table id="crm-table">
+            <caption>CRM quote comparison. Select a column heading to sort ascending or descending.</caption>
+            <thead><tr><th scope="col">CRM platform</th><th scope="col">Pricing model</th><th scope="col">Monthly software</th><th scope="col">Onboarding</th><th scope="col" aria-sort="none"><button type="button" data-sort="year">Year-one total</button></th><th scope="col" aria-sort="ascending"><button type="button" data-sort="three">Three-year TCO</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="effective">Effective / seat / month</button></th><th scope="col">Review / link</th></tr></thead>
+            <tbody>{vendors.map((vendor) => <tr data-row={vendor.id}><th scope="row">{vendor.name} <span class="crm-best" hidden>Lowest quoted</span></th><td>{vendor.model}</td><td data-cell="monthly">Quote needed</td><td data-cell="setup">Quote needed</td><td data-cell="year">Quote needed</td><td data-cell="three">Quote needed</td><td data-cell="effective">Quote needed</td><td><a href={vendor.review}>{vendor.id === "zoho" ? "Zoho pricing" : "Read review"}</a></td></tr>)}</tbody>
+          </table></div>
+          <div class="callout"><h3>Cost comparison, not a feature verdict</h3><p id="crm-recommendation">Complete a quote to compare costs. Confirm the plan supports your required workflows before treating any lower total as a better fit.</p></div>
+        </section>
+      </div>
+
+      <h2 id="method">How does this CRM cost calculator work?</h2>
+      <p>The calculator multiplies the number of seats by the seat price you enter. It adds the fixed monthly platform charge and any extra contact blocks above your included allowance. Selected add-ons are additional monthly amounts you enter; onboarding is a one-time amount. The result is a scenario based on your quotes, not a current price feed.</p>
+      <p>For example, suppose a hypothetical offer is $20 per seat per month, with 10 seats, a $100 fixed monthly charge, and no contact overage or optional add-ons. The monthly software assumption is $300. At a 0% renewal increase, year-one software is $3,600 and three-year software is $10,800; a $1,000 setup charge makes the totals $4,600 and $11,800.</p>
+      <p>Enter the monthly equivalent of an annual contract, not the annual invoice amount. With monthly billing selected, use the quoted month-to-month price. Annual contracts often require the year's subscription to be paid up front; the table's monthly figure is for comparison and is not your payment schedule.</p>
+      <p>The selected renewal percentage compounds once at the start of year two and again at the start of year three. The model assumes seats, contacts, the underlying prices and add-on amounts stay constant apart from that increase. It does not predict contract terms or account for taxes, financing, lost productivity or employee time unless you incorporate them into your inputs.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Output</th><th scope="col">Calculation</th><th scope="col">Important boundary</th></tr></thead><tbody>
+        <tr><th scope="row">Monthly software</th><td>Seats × seat price + fixed fee + contact blocks + selected add-ons</td><td>Uses the chosen billing cycle and your assumptions.</td></tr>
+        <tr><th scope="row">Year-one total</th><td>12 × monthly software + one-time setup</td><td>Excludes costs you did not enter.</td></tr>
+        <tr><th scope="row">Three-year TCO</th><td>Year-one total + year-two and year-three software</td><td>Renewal buffer compounds on recurring amounts only.</td></tr>
+        <tr><th scope="row">Effective seat cost</th><td>Three-year TCO ÷ 36 ÷ seats</td><td>Spreads shared and setup costs across seats.</td></tr>
+      </tbody></table></div>
+      <p>Average effective cost is the arithmetic mean across completed estimates, not a weighted market average. Annual billing savings compare year-one monthly and annual software assumptions for the lowest quoted three-year option. If the other billing cycle is not quoted, savings are unavailable. A negative figure means the entered annual scenario costs more.</p>
+      <h2 id="pricing">How do seats and contact tiers affect CRM pricing?</h2>
+      <p>Seat-based pricing generally changes with the number and type of paid users. A sales representative, an administrator and a marketing user may not need the same permissions or license. Ask whether view-only access is free, whether there is a minimum purchase, and whether every seat receives the same features. The calculator uses one rate for all seats, so combine mixed seat types into an equivalent rate or add a fixed amount.</p>
+      <p>Contact-based marketing prices can depend on a particular definition of an active, billable or marketing contact. A CRM record is not automatically a billable marketing contact. Ask the vendor whether archived, unsubscribed or inactive records count and how often your tier can change. Decide which database you are counting before moving the slider.</p>
+      <p>The contact-block input is a simplified planning rule: additional blocks are rounded up and multiplied by your assumed per-block amount. Real price schedules can have uneven tiers, minimum commitments and changing per-block prices. For an exact quote at a specific volume, enter the quoted platform and contact charge in the fixed fee, set included contacts to that volume and set the block charge to zero. Revisit the quote if your volume changes.</p>
+      <p>HubSpot's <a href="https://www.hubspot.com/pricing/sales">Sales Hub pricing</a> uses seat prices; its <a href="https://www.hubspot.com/pricing/marketing">Marketing Hub pricing</a> should be checked separately for marketing contacts. <a href="https://www.activecampaign.com/pricing">ActiveCampaign's marketing pricing</a> describes plan prices that scale with contact list size and includes different user allowances. These pages were checked December 3, 2026; package and usage terms can change.</p>
+      <p>For a seat-based sales CRM, a large contact-to-seat ratio may make the base seat quote look attractive, but that does not make email marketing free. You may need a separate campaign product, an integration or a higher plan. Compare the complete workflow, not just the first subscription. The <a href="/best-tools/crm-software/">CRM buying guide</a> explains how to shortlist systems by team needs.</p>
+      <h3>What if your quote has multiple seat types?</h3>
+      <p>List each license type and quantity in a separate worksheet before entering a single seat rate. For example, a hypothetical quote with eight sales seats at $30 and two administrator seats at $50 totals $340 a month. Divide $340 by 10 seats and enter $34 as the equivalent seat rate. Keep a copy of the original breakdown so you can revise it when the mix changes.</p>
+      <p>If only some users need a paid marketing license, add that incremental amount to the fixed platform charge or to a selected add-on. Do not also include those same licenses in the average seat rate. A minimum seat commitment should be reflected in the number of paid seats, even if fewer people currently use them.</p>
+      <h3>What happens at a contact boundary?</h3>
+      <p>Suppose a fictional quote includes 10,000 contacts and charges $5 for each extra block of 1,000. At 15,000 contacts, the calculator adds five blocks, or $25 per month. At 16,000 contacts it adds six blocks. A vendor whose price jumps to an entirely new tier may calculate the charge differently, so use the actual quote instead of treating this example as a pricing schedule.</p>
+      <h2 id="onboarding">What belongs in onboarding and add-on costs?</h2>
+      <p>Separate a vendor's required onboarding fee from the actual work your organization must do. A migration can require mapping fields, cleaning duplicate records, testing permissions, rebuilding automations and training users. Some of that work may be performed by a partner or your own staff rather than appearing on the software invoice.</p>
+      <p>Ask for a statement of work with deliverables, data sources, record volumes, ownership, acceptance criteria and an estimate for changes. If a partner quotes a fixed implementation fee, enter it as onboarding. If you also expect internal labor, add its budget to the one-time amount or track it separately; don't count the same expense twice.</p>
+      <p>For automation, AI, custom reporting and support, enter only the incremental monthly amount beyond the base quote. A feature included in the edition should have an additional cost of zero, but confirm any usage caps or credit limits first. The same label does not guarantee equivalent capabilities across products. For example, “AI” can refer to drafting, scoring, agents or credits with separate limits.</p>
+      <p>If an add-on has a separate annual fee, divide it by 12 for a monthly equivalent. The calculator applies the chosen renewal buffer to every recurring input; if an add-on has a different renewal schedule, model it separately. The <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a> helps identify work that a license comparison can miss.</p>
+      <h3>Which migration questions should you ask?</h3>
+      <ul>
+        <li>Which objects, notes, attachments and activity histories are included in the migration?</li>
+        <li>Who cleans duplicate records, maps fields and checks the imported data?</li>
+        <li>Does the quote cover rebuilding reports, forms, integrations and automations?</li>
+        <li>What training, testing and post-launch support are included, and what costs extra?</li>
+        <li>What happens if the source data needs more work than the original scope allowed?</li>
+      </ul>
+      <p>Record the answers next to the quoted cost. Two implementation proposals with the same price can involve very different amounts of work for your team. If one excludes cleanup or integrations, budget that separately before comparing the totals.</p>
+      <h2 id="renewal">How should you compare annual billing and renewals?</h2>
+      <p>Ask for both the payment interval and the contract commitment. A monthly invoice is not necessarily a month-to-month contract: a vendor may bill monthly while requiring an annual commitment. If no comparable monthly price is available, leave that field blank and the calculator will not claim savings.</p>
+      <p>Compare the first year's price with the renewal price stated in the agreement. An introductory offer may end, but renewal increases are not guaranteed. The +7% and +15% choices are stress-test assumptions, not vendor forecasts. Check whether a cap applies and whether extra seats purchased during the term renew at the same rate.</p>
+      <p>A three-year total also depends on timing. This model assumes a full year at each rate and keeps headcount and contacts constant. If you plan to double the team or change products midway through the period, make separate scenarios and combine them outside the calculator. The <a href="/blog/martech-vendor-evaluation/">vendor evaluation guide</a> covers commercial terms to check before signing.</p>
+      <h3>How do you read the annual savings figure?</h3>
+      <p>The savings figure compares the first year's recurring software cost at the two rates you entered for the lowest three-year estimate. It is not a vendor-wide discount, and it excludes one-time setup. If the monthly option has a different feature bundle or commitment, the difference is not an apples-to-apples saving.</p>
+      <p>Leave the unavailable billing-cycle fields blank when a vendor will not quote that option. The selected cycle can still produce a result, but the savings figure will say it is unavailable. A negative result means the annual scenario you entered is more expensive, which is a useful prompt to check the scope and arithmetic in both quotes.</p>
+      <h2 id="compare">How can you compare CRM offers fairly?</h2>
+      <p>Write one short requirements list before opening the quote forms: who needs access, which records need to move, which automations are essential and which reports must work. Ask each vendor to price that same workload, including any required companion product. A low estimate is useful only when the quoted plan meets the job.</p>
+      <p>Then test a realistic task. Can a salesperson update a deal without administrator help? Can a marketer suppress an unsubscribed contact? Can a manager find the report they need? A demo should use representative workflows and permission levels. Confirm the result with the team that will own the system, not just the person who receives the invoice.</p>
+      <p>Review exports and exit conditions as well as setup. Ask what data can be exported, which custom fields and attachments are included, and what happens to integrations at the end of the contract. A cheap first year can be a poor trade if the cost of changing systems is not visible.</p>
+      <p>Use the table's sort controls to inspect year one, three-year cost or effective cost per seat. Copy or download the assumptions with the results, then attach the vendor's dated proposal to your decision record. When only some quotes are complete, the lowest value is only the lowest among those entered; it is not a market-wide best-value claim.</p>
+      <p>For product trade-offs, read <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a> and <a href="/comparisons/pipedrive-vs-hubspot/">Pipedrive vs HubSpot</a>. Their features, contract terms and operating requirements matter as much as the calculator's arithmetic.</p>
+      <h3>Make the comparison usable after the meeting</h3>
+      <p>Name an owner for each assumption and add a date to the vendor proposal you save. Note whether taxes, data storage, support, API usage and third-party integrations are included. When a quote changes, update the inputs rather than assuming an older export still reflects the deal.</p>
+      <p>Run a second scenario with more seats or contacts to expose costs near a threshold. Then ask each vendor for a written quote at that volume: the calculator's fixed contact-block approximation cannot reproduce every contract. Keep both scenarios with your feature checklist so the buying decision remains understandable when the team revisits it.</p>
+      <p>Before you share the comparison, check the selected billing cycle and renewal buffer at the top of the form. A saved CSV includes the quote inputs as well as the results, but it does not replace the agreement or capture every contract condition. Add the proposal's expiration date and any negotiated terms to your decision record separately.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  #crm-tool [hidden] { display: none; }
+  .crm-grid, .crm-quote-grid, .crm-kpis { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .crm-range { display: flex; align-items: center; gap: var(--space-3); }
+  #crm-tool .crm-range input[type="range"] { flex: 1; width: auto; min-height: auto; padding: 0; accent-color: var(--c-brand); }
+  #crm-tool .crm-range input:not([type="range"]) { width: 7rem; }
+  #crm-form fieldset { margin: var(--space-5) 0; padding: var(--space-4); border: 1px solid var(--c-line); border-radius: var(--radius); }
+  #crm-form small { color: var(--c-muted); }
+  .crm-pills, .crm-options, .crm-actions, .crm-legend { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .crm-pills label, .crm-options label { padding: var(--space-2) var(--space-3); border: 1px solid var(--c-line); border-radius: var(--radius); color: var(--c-ink); background: var(--c-soft); }
+  .crm-pills label:has(input:checked) { border-color: var(--c-brand); background: var(--c-tint); }
+  .crm-pills input, .crm-options input { accent-color: var(--c-brand); }
+  .crm-vendor { margin: var(--space-3) 0; padding: var(--space-4); border: 1px solid var(--c-line); border-radius: var(--radius); }
+  .crm-vendor summary { color: var(--c-ink); cursor: pointer; font-weight: 700; }
+  .crm-quote-state { color: var(--c-muted); font-size: var(--fs-xs); font-weight: 400; }
+  .crm-quote-grid label { display: grid; gap: var(--space-1); font-size: var(--fs-sm); }
+  .crm-quote-grid input { width: 100%; min-width: 0; min-height: 44px; padding: var(--space-2); border: 1px solid var(--c-line); border-radius: var(--radius-sm); color: var(--c-ink); background: var(--c-bg); font: inherit; }
+  .crm-actions { margin-top: var(--space-5); }
+  .crm-kpis > div { padding: var(--space-4); border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-soft); }
+  .crm-kpis strong, .crm-kpis span { display: block; }
+  .crm-kpis span { margin-top: var(--space-2); color: var(--c-ink); font-weight: 700; }
+  .crm-legend span { font-size: var(--fs-xs); }
+  .crm-legend span::before { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: var(--space-1); background: var(--c-brand); content: ""; }
+  .crm-legend span:nth-child(2)::before { background: var(--c-accent); }
+  .crm-legend span:nth-child(3)::before { background: var(--c-navy-2); }
+  .crm-chart-row { display: grid; grid-template-columns: 10rem minmax(0, 1fr); align-items: center; gap: var(--space-2); margin: var(--space-2) 0; font-size: var(--fs-xs); }
+  .crm-bar { display: flex; min-height: 1.2rem; background: var(--c-soft); }
+  .crm-bar [data-part="year"] { background: var(--c-brand); }
+  .crm-bar [data-part="setup"] { background: var(--c-accent); }
+  .crm-bar [data-part="later"] { background: var(--c-navy-2); }
+  #crm-table button { padding: 0; border: 0; color: var(--c-brand-dark); background: transparent; font: inherit; cursor: pointer; text-decoration: underline; }
+  .crm-best { display: inline-block; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--c-tint); color: var(--c-brand-dark); font-size: var(--fs-xs); }
+  @media (max-width: 700px) {
+    .crm-grid, .crm-quote-grid, .crm-kpis { grid-template-columns: minmax(0, 1fr); }
+    .crm-chart-row { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#crm-form");
+  const status = document.querySelector<HTMLElement>("#crm-status");
+  const coverage = document.querySelector<HTMLElement>("#crm-coverage");
+  const recommendation = document.querySelector<HTMLElement>("#crm-recommendation");
+  const table = document.querySelector<HTMLTableElement>("#crm-table");
+  const seatsInput = document.querySelector<HTMLInputElement>("#crm-seats");
+  const seatsRange = document.querySelector<HTMLInputElement>("#crm-seats-range");
+  const contactsInput = document.querySelector<HTMLInputElement>("#crm-contacts");
+  const contactsRange = document.querySelector<HTMLInputElement>("#crm-contacts-range");
+  const copy = document.querySelector<HTMLButtonElement>("#crm-copy");
+  const download = document.querySelector<HTMLButtonElement>("#crm-download");
+
+  interface Estimate {
+    id: string;
+    name: string;
+    monthly: number;
+    setup: number;
+    year: number;
+    three: number;
+    effective: number;
+    savings: number | null;
+  }
+  type SortKey = "year" | "three" | "effective";
+  const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+  const formatCount = new Intl.NumberFormat("en-US");
+  const quoteFields = [
+    ["annualSeat", "Annual seat price / month"], ["monthlySeat", "Monthly seat price / month"],
+    ["annualBase", "Annual fixed platform / month"], ["monthlyBase", "Monthly fixed platform / month"],
+    ["included", "Contacts included"], ["blockSize", "Contact block size"],
+    ["annualBlock", "Annual price / extra block / month"], ["monthlyBlock", "Monthly price / extra block / month"],
+    ["setup", "Onboarding / migration"], ["automation", "Automation / month"], ["ai", "AI / month"],
+    ["reporting", "Reporting / month"], ["support", "Support / month"]
+  ] as const;
+  let estimates: Estimate[] = [];
+  let sortKey: SortKey = "three";
+  let sortAscending = true;
+
+  if (form && status && coverage && recommendation && table && seatsInput && seatsRange && contactsInput && contactsRange && copy && download) {
+    const quotes = Array.from(form.querySelectorAll<HTMLDetailsElement>("[data-vendor]"));
+    const rows = Array.from(table.querySelectorAll<HTMLTableRowElement>("[data-row]"));
+    const body = table.tBodies.item(0);
+    const radio = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value || "";
+    const activeExtras = () => Array.from(form.querySelectorAll<HTMLInputElement>('input[name="extra"]:checked')).map((input) => input.value);
+    const numberFrom = (quote: HTMLElement, field: string): number | null => {
+      const input = quote.querySelector<HTMLInputElement>(`[data-field="${field}"]`);
+      if (!input || input.value.trim() === "" || !input.validity.valid || !Number.isFinite(input.valueAsNumber)) return null;
+      return input.valueAsNumber;
+    };
+    const setText = (selector: string, value: string) => {
+      const element = document.querySelector<HTMLElement>(selector);
+      if (element) element.textContent = value;
+    };
+    const selectedContacts = (): number | null => {
+      const raw = contactsInput.value.trim();
+      if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw)) return null;
+      const value = Number(raw.replaceAll(",", ""));
+      return Number.isInteger(value) && value >= 1000 && value <= 250000 && value % 1000 === 0 ? value : null;
+    };
+    const estimateQuote = (quote: HTMLDetailsElement, seats: number, contacts: number, billing: "annual" | "monthly", increase: number): Estimate | null => {
+      const name = quote.dataset.name;
+      const id = quote.dataset.vendor;
+      const included = numberFrom(quote, "included");
+      const blockSize = numberFrom(quote, "blockSize");
+      const setup = form.querySelector<HTMLInputElement>('input[name="setup"]')?.checked ? numberFrom(quote, "setup") : 0;
+      const additions = activeExtras().map((id) => numberFrom(quote, id));
+      if (!id || !name || included === null || blockSize === null || setup === null || additions.some((value) => value === null)) return null;
+      const addonTotal = additions.reduce<number>((total, value) => total + (value ?? 0), 0);
+      const blocks = Math.ceil(Math.max(contacts - included, 0) / blockSize);
+      const rateFor = (cycle: "annual" | "monthly"): number | null => {
+        const seat = numberFrom(quote, `${cycle}Seat`);
+        const base = numberFrom(quote, `${cycle}Base`);
+        const block = numberFrom(quote, `${cycle}Block`);
+        if (seat === null || base === null || block === null) return null;
+        return seats * seat + base + blocks * block + addonTotal;
+      };
+      const monthly = rateFor(billing);
+      if (monthly === null) return null;
+      const annualRate = rateFor("annual");
+      const monthRate = rateFor("monthly");
+      const firstYear = 12 * monthly;
+      const later = firstYear * ((1 + increase) + (1 + increase) ** 2);
+      const three = firstYear + later + setup;
+      return { id, name, monthly, setup, year: firstYear + setup, three, effective: three / (36 * seats), savings: annualRate !== null && monthRate !== null ? 12 * (monthRate - annualRate) : null };
+    };
+    const render = () => {
+      const seats = seatsInput.valueAsNumber;
+      const contacts = selectedContacts();
+      const validSeats = seatsInput.validity.valid && Number.isInteger(seats) && seats >= 1 && seats <= 250;
+      contactsInput.setAttribute("aria-invalid", String(contacts === null));
+      seatsInput.setAttribute("aria-invalid", String(!validSeats));
+      const selectedBilling = radio("billing") === "monthly" ? "monthly" : "annual";
+      const increase = Number(radio("increase"));
+      const setupEnabled = form.querySelector<HTMLInputElement>('input[name="setup"]')?.checked === true;
+      const selected = activeExtras();
+      for (const quote of quotes) {
+        quote.querySelectorAll<HTMLElement>("[data-conditional]").forEach((label) => {
+          const field = label.dataset.conditional;
+          label.hidden = field === "setup" ? !setupEnabled : !field || !selected.includes(field);
+        });
+      }
+      estimates = validSeats && contacts !== null
+        ? quotes.map((quote) => estimateQuote(quote, seats, contacts, selectedBilling, increase)).filter((result): result is Estimate => result !== null)
+        : [];
+      const byId = new Map(estimates.map((result) => [result.id, result]));
+      const byYear = [...estimates].sort((a, b) => a.year - b.year);
+      const byThree = [...estimates].sort((a, b) => a.three - b.three);
+      const winner = byThree[0];
+      const max = Math.max(0, ...estimates.map((result) => result.three));
+      for (const quote of quotes) {
+        const state = quote.querySelector<HTMLElement>(".crm-quote-state");
+        if (state) state.textContent = byId.has(quote.dataset.vendor || "") ? "Estimate ready" : "Quote incomplete";
+      }
+      for (const row of rows) {
+        const result = byId.get(row.dataset.row || "");
+        for (const key of ["monthly", "setup", "year", "three", "effective"] as const) {
+          const cell = row.querySelector<HTMLElement>(`[data-cell="${key}"]`);
+          if (cell) cell.textContent = result ? currency.format(result[key]) : "Quote needed";
+        }
+        const badge = row.querySelector<HTMLElement>(".crm-best");
+        if (badge) badge.hidden = !result || result.three !== winner?.three;
+        const chart = document.querySelector<HTMLElement>(`[data-chart="${row.dataset.row}"]`);
+        if (chart) {
+          const parts = { year: result ? result.monthly * 12 : 0, setup: result?.setup ?? 0, later: result ? result.three - result.year : 0 };
+          for (const key of ["year", "setup", "later"] as const) {
+            const part = chart.querySelector<HTMLElement>(`[data-part="${key}"]`);
+            if (part) part.style.width = max > 0 ? `${parts[key] / max * 100}%` : "0%";
+          }
+        }
+      }
+      rows.sort((a, b) => {
+        const left = byId.get(a.dataset.row || "");
+        const right = byId.get(b.dataset.row || "");
+        if (!left) return right ? 1 : 0;
+        if (!right) return -1;
+        return (left[sortKey] - right[sortKey]) * (sortAscending ? 1 : -1);
+      });
+      if (body) rows.forEach((row) => body.append(row));
+      table.querySelectorAll<HTMLButtonElement>("[data-sort]").forEach((button) => {
+        button.parentElement?.setAttribute("aria-sort", button.dataset.sort === sortKey ? (sortAscending ? "ascending" : "descending") : "none");
+      });
+      setText("#crm-low-year", byYear[0] ? `${currency.format(byYear[0].year)} · ${byYear[0].name}` : "Not available");
+      setText("#crm-low-three", winner ? `${currency.format(winner.three)} · ${winner.name}` : "Not available");
+      setText("#crm-average", estimates.length ? currency.format(estimates.reduce((sum, item) => sum + item.effective, 0) / estimates.length) : "Not available");
+      setText("#crm-savings", winner?.savings !== null && winner?.savings !== undefined ? `${currency.format(winner.savings)} · ${winner.name}` : "Not available");
+      if (!validSeats || contacts === null) {
+        coverage.textContent = "Enter 1–250 whole seats and 1,000–250,000 contacts in steps of 1,000.";
+      } else {
+        coverage.textContent = estimates.length ? `${estimates.length} of 5 quotes complete. Rankings cover only completed quotes; confirm features and omitted costs.` : "Enter complete quote assumptions for at least one vendor to see estimates.";
+      }
+      recommendation.textContent = winner
+        ? `${winner.name} has the lowest entered three-year estimate${estimates.length < 5 ? ` among ${estimates.length} completed quote${estimates.length === 1 ? "" : "s"}` : ""}. This is a cost comparison, not proof of fit. Confirm ${radio("tier")} features, contact limits and the selected add-ons before choosing.`
+        : "Complete a quote to compare costs. Confirm the plan supports your required workflows before treating any lower total as a better fit.";
+    };
+    const summary = () => {
+      const options = activeExtras().map((id) => form.querySelector<HTMLInputElement>(`input[name="extra"][value="${id}"]`)?.parentElement?.textContent?.trim() || id);
+      if (form.querySelector<HTMLInputElement>('input[name="setup"]')?.checked) options.unshift("Onboarding & data migration");
+      const lines = [
+        "CRM cost comparison (user-entered assumptions; not vendor quotes)",
+        `Seats: ${seatsInput.value}; contacts: ${contactsInput.value}; tier: ${radio("tier")}; billing: ${radio("billing")}; annual renewal increase: ${Number(radio("increase")) * 100}%`,
+        `Included costs: ${options.length ? options.join(", ") : "No optional costs selected"}`,
+        `Completed quotes: ${estimates.length} of 5`,
+        ...quotes.map((quote) => {
+          const result = estimates.find((item) => item.id === quote.dataset.vendor);
+          const resultText = result ? `monthly ${currency.format(result.monthly)}; onboarding ${currency.format(result.setup)}; year one ${currency.format(result.year)}; three years ${currency.format(result.three)}; effective seat/month ${currency.format(result.effective)}` : "incomplete quote";
+          const inputs = quoteFields.map(([key, label]) => `${label}: ${quote.querySelector<HTMLInputElement>(`[data-field="${key}"]`)?.value || "not entered"}`).join("; ");
+          return `${quote.dataset.name}: ${resultText}\n  Quote inputs (including unselected costs): ${inputs}`;
+        })
+      ];
+      return lines.join("\n");
+    };
+    form.addEventListener("input", (event) => {
+      const target = event.target;
+      if (target === seatsRange) seatsInput.value = seatsRange.value;
+      if (target === seatsInput && seatsInput.validity.valid) seatsRange.value = seatsInput.value;
+      if (target === contactsRange) contactsInput.value = formatCount.format(Number(contactsRange.value));
+      if (target === contactsInput) {
+        const contacts = selectedContacts();
+        if (contacts !== null) contactsRange.value = String(contacts);
+      }
+      render();
+    });
+    contactsInput.addEventListener("blur", () => {
+      const contacts = selectedContacts();
+      if (contacts !== null) contactsInput.value = formatCount.format(contacts);
+    });
+    form.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        sortKey = "three";
+        sortAscending = true;
+        status.textContent = "Defaults restored and quote inputs cleared.";
+        render();
+      }, 0);
+    });
+    table.querySelectorAll<HTMLButtonElement>("[data-sort]").forEach((button) => button.addEventListener("click", () => {
+      const key = button.dataset.sort;
+      if (key !== "year" && key !== "three" && key !== "effective") return;
+      sortAscending = sortKey === key ? !sortAscending : true;
+      sortKey = key;
+      render();
+      status.textContent = `Sorted by ${button.textContent?.trim()} ${sortAscending ? "ascending" : "descending"}.`;
+    }));
+    copy.addEventListener("click", async () => {
+      if (!estimates.length) { status.textContent = "Complete at least one quote before copying."; return; }
+      try {
+        await navigator.clipboard.writeText(summary());
+        status.textContent = "Comparison copied to your clipboard.";
+      } catch {
+        status.textContent = "Copy failed. Check clipboard permission or use the CSV download.";
+      }
+    });
+    download.addEventListener("click", () => {
+      if (!estimates.length) { status.textContent = "Complete at least one quote before downloading."; return; }
+      const escape = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
+      const csv = [
+        ["Seats", "Contacts", "Plan tier", "Billing", "Renewal increase", "Selected optional costs"],
+        [seatsInput.value, contactsInput.value.replaceAll(",", ""), radio("tier"), radio("billing"), `${Number(radio("increase")) * 100}%`, [...(form.querySelector<HTMLInputElement>('input[name="setup"]')?.checked ? ["Onboarding"] : []), ...activeExtras()].join("; ")],
+        [],
+        ["CRM platform", "Pricing model", "Monthly software", "Onboarding", "Year-one total", "Three-year TCO", "Effective per seat per month", "Review / link", ...quoteFields.map(([, label]) => `Input: ${label}`)],
+        ...rows.map((row) => {
+          const result = estimates.find((item) => item.id === row.dataset.row);
+          const quote = quotes.find((item) => item.dataset.vendor === row.dataset.row);
+          return [quote?.dataset.name || "", row.cells[1]?.textContent?.trim() || "", result?.monthly ?? "Quote needed", result?.setup ?? "Quote needed", result?.year ?? "Quote needed", result?.three ?? "Quote needed", result?.effective ?? "Quote needed", quote?.dataset.review || "", ...quoteFields.map(([key]) => quote?.querySelector<HTMLInputElement>(`[data-field="${key}"]`)?.value || "")];
+        })
+      ].map((line) => line.map(escape).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "crm-cost-comparison.csv";
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = "CSV download started.";
+    });
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.hidden = false;
+    render();
+  }
+</script>

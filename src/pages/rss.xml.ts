@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "CRM cost and three-year TCO calculator", description: "Compare CRM quotes, seats, contact assumptions, onboarding, and renewal scenarios.", path: "/tools/crm-cost-calculator/", category: "CRM" },
   { title: "Customer identity resolution", description: "Connect customer records for permission-aware marketing workflows.", path: "/blog/customer-identity-resolution/", category: "Customer identity" },
   { title: "Deterministic vs probabilistic identity resolution", description: "Understand matching methods and the risks of incorrect links.", path: "/blog/deterministic-vs-probabilistic-identity-resolution/", category: "Customer identity" },
   { title: "Identity resolution algorithms", description: "Explore identity graphs, clustering, and durable identifiers.", path: "/blog/identity-resolution-algorithms/", category: "Customer identity" },

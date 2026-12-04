@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Social Media Content Strategy for Marketing Teams";
+const description = "Build a social media content strategy around audience questions, channel choices, useful posts, clear approvals, and measurement your team can maintain.";
+const canonical = "https://martech.blog/blog/social-media-content-strategy/";
+const faqs = [
+  { question: "What is a social media content strategy?", answer: "A social media content strategy explains which audience questions your organization will address on social channels, why those questions matter, what you will publish, and how the work will be reviewed and measured." },
+  { question: "How is a social content strategy different from a calendar?", answer: "The strategy sets the audience, purpose, channel choices, and editorial boundaries. The calendar turns those decisions into specific posts, owners, review stages, and dates." },
+  { question: "How many social platforms should a small team use?", answer: "There is no required number. Start with the channels where you can reach a relevant audience and respond responsibly, then consider the effort needed to create, review, and maintain the content. One well-supported channel can be a sensible starting point." },
+  { question: "What should a B2B company post on social media?", answer: "Start with questions your buyers and customers ask. A useful post might explain one decision, show a verified example, answer a common implementation question, or introduce a relevant guide. Choose the subject and format for the audience rather than copying another company's schedule." },
+  { question: "Should you remove negative comments?", answer: "Use a documented moderation policy and follow the platform's rules. Distinguish a genuine complaint or criticism from spam, harassment, or a request involving private information. Route customer issues to an appropriate owner and avoid requesting sensitive details in public." },
+  { question: "How do you measure a social content strategy?", answer: "Choose signals that match the purpose of each activity, such as relevant discussion, visits to a useful resource, qualified requests, or feedback from customer-facing teams. Interpret platform metrics and tracked conversions alongside attribution gaps and production effort." }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "martech.blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Social media content strategy</span></nav>
+    <span class="eyebrow">Social content</span>
+    <h1>Social media content strategy: make each post useful</h1>
+    <p class="lead">A social media content strategy connects the questions your audience asks with posts your team can create, review, and support. It sets a purpose for each channel, explains what you will publish and how you will respond, and leaves room to improve when the audience or the information changes.</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#strategy">Strategy versus calendar</a></li><li><a href="#audience">Research audience questions</a></li>
+      <li><a href="#channels">Choose channels</a></li><li><a href="#themes">Plan useful themes</a></li>
+      <li><a href="#posts">Create individual posts</a></li><li><a href="#example">A worked example</a></li>
+      <li><a href="#workflow">Approve and publish</a></li><li><a href="#conversation">Handle conversations</a></li>
+      <li><a href="#accessibility">Check accessibility and rights</a></li><li><a href="#measurement">Measure and adjust</a></li>
+      <li><a href="#start">A practical starting plan</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="strategy">What is a social media content strategy?</h2>
+      <p>A social media content strategy sets out who you want to help, which questions you will address, and why particular channels and formats are worth your team's time. It also names the people responsible for publishing, answering replies, checking claims, and making changes when something is wrong.</p>
+      <p>A calendar is the schedule that puts those decisions into practice. It might say that an editor will publish a short explanation of CRM field ownership on Tuesday. The strategy explains why that question matters, who the post is for, what a useful answer looks like, and what the team will do if readers have follow-up questions.</p>
+      <p>Without that direction, a calendar can become a queue of disconnected announcements. Each post might be polished, yet the audience still cannot tell what the account is useful for. A good strategy gives the team a reason to decline a post that does not serve the audience or fit the available evidence.</p>
+      <p>Social content is part of a wider program. Use the <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a> for overall priorities and the <a href="/blog/content-distribution-strategy/">distribution guide</a> for coordinating social with email, search, and other channels. For access controls and larger teams, see <a href="/blog/enterprise-social-media-management/">enterprise social media management</a>.</p>
+
+      <h2 id="audience">How do you find questions worth answering?</h2>
+      <p>Start with the people your organization already serves. Review support themes, sales questions, customer feedback, and comments where you have permission to use them. Ask the teams handling those conversations which questions are difficult to answer briefly and which resources they currently share.</p>
+      <p>Record the reader's task as well as the topic. “CRM integration” is a topic; “how can I decide which system owns a contact field?” is a question that can lead to a useful post. A marketer comparing options and an administrator troubleshooting a sync may both be interested in the subject, but they need different detail.</p>
+      <p>Pay attention to the limits of your evidence. A few comments can reveal a problem worth investigating, but they do not establish how common it is across your entire market. Do not quote a private conversation or publish customer details without appropriate permission.</p>
+      <p>Check whether your existing site already answers the question. If it does, a post can introduce one practical point and link to the current resource. If the answer is missing or outdated, fix the underlying resource first rather than sending people to an unhelpful destination.</p>
+      <p>Keep a small research log: question, source, reader's task, evidence available, and potential owner. Review it regularly with customer-facing colleagues. This keeps the account connected to real work instead of relying only on a list of broad topics.</p>
+
+      <h2 id="channels">How should you choose social channels?</h2>
+      <p>Choose channels based on audience fit and your ability to participate, not on the assumption that every organization needs an account everywhere. Look at where relevant people actually ask or discuss questions, what forms of content the channel supports, and whether your team can respond when someone needs help.</p>
+      <p>Consider the full operating cost: account access, content production, approvals, moderation, accessibility, reporting, and changes to the platform's features or rules. A channel can be attractive in theory but unsuitable if nobody is available to monitor messages or keep its profile information current.</p>
+      <p>Define a distinct job for each channel you keep. One might share concise operational advice with practitioners; another might support event announcements and follow-up. Those are examples, not universal platform rules. Verify where your own audience participates before assigning a role.</p>
+      <p>Do not rely exclusively on a rented channel for essential information. Keep a maintained destination on your own site where appropriate, and link to it from the post. A platform's presentation or distribution can change, while the responsibility to correct your claims remains with your team.</p>
+      <p>A small team can start with one channel, one or two recurring reader questions, and a manageable review process. Expand only when the team has a reason and the capacity to support the new account.</p>
+
+      <h2 id="themes">What should you include in a social content plan?</h2>
+      <p>Group questions into a small number of themes that help the audience recognize what you cover. A marketing technology team might answer implementation questions, explain buying trade-offs, and share maintenance advice. Each theme needs a reader benefit, a source of evidence, and a person who can review it.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Theme</th><th scope="col">Reader's question</th><th scope="col">Possible post</th><th scope="col">Review needed</th></tr></thead><tbody>
+        <tr><td>Implementation</td><td>Who owns a shared data field?</td><td>A short example of an ownership decision</td><td>Operations specialist checks the terminology</td></tr>
+        <tr><td>Evaluation</td><td>What should I ask before choosing a tool?</td><td>Three specific questions and a link to a checklist</td><td>Editor checks that the questions fit the destination</td></tr>
+        <tr><td>Maintenance</td><td>How do I spot an outdated instruction?</td><td>A prompt to review version and source dates</td><td>Documentation owner checks the advice</td></tr>
+        <tr><td>Customer learning</td><td>What changed in a workflow?</td><td>An approved explanation of the change and its limits</td><td>Product owner confirms current behavior</td></tr>
+      </tbody></table></div>
+      <p>The table is illustrative. Your themes should come from your audience and expertise, not from a fixed ratio of educational, promotional, and entertaining posts. A promotional announcement can be useful when it clearly explains who is affected, what changed, and where to find details.</p>
+      <p>Document what you will not publish. You may decide against unverified product comparisons, private customer examples, or reactions to news your team cannot evaluate. A boundary protects both the reader and the people responsible for approving the content.</p>
+
+      <h2 id="posts">How do you turn a theme into a useful post?</h2>
+      <p>Give each post one clear job. Start with the question or situation, make a specific point, and provide enough context for the reader to interpret it. A short post about a product limit should state which product or plan it concerns and link to the current source if that detail can change.</p>
+      <p>Write for someone who has not seen the previous post. Define an unfamiliar abbreviation and avoid relying on a graphic to carry the only explanation. If a reader must open a long guide to discover what the post is about, the introduction may be too vague.</p>
+      <p>Use a link when it is a useful next step. A checklist can help someone apply the idea; documentation can clarify current behavior; a comparison can expose trade-offs. Match the link text and surrounding promise to the actual destination. Do not describe a sales form as a free guide if it does not provide one.</p>
+      <p>Adapt existing material carefully. A guide's conclusion may be useful in a post, but a survey number or quotation can lose its meaning when its sample or context is removed. Check the original evidence and any reuse permission. Our <a href="/blog/content-repurposing/">repurposing guide</a> covers the review process.</p>
+      <p>Before scheduling, ask a colleague to answer: what will the reader learn, what action is possible, and which claim needs checking? If the answer is only “the brand will be visible,” rethink the post. Visibility is not the same as usefulness.</p>
+
+      <h2 id="example">What might a B2B social strategy look like?</h2>
+      <p>Imagine a fictional company that sells a CRM integration. Its audience includes marketing operations staff who need to coordinate field mappings with sales and IT. The team hears that ownership of shared contact fields is a recurring source of confusion.</p>
+      <p>The team chooses one professional discussion channel it can monitor. Its initial theme is data handoffs. A product specialist checks the advice, a marketing editor prepares the post, and support is responsible for routing any account-specific questions through a private, approved process.</p>
+      <p>One post explains the difference between selecting a source of truth and deciding who can change a field. It includes a hypothetical example and links to a maintained planning guide. Another post answers a follow-up question about documenting exceptions, rather than repeating the first post with different wording.</p>
+      <p>The team reviews replies and notices that some readers need help identifying the people who approve mappings. It adds that explanation to the guide and shares the update. The team does not claim that a post generated revenue simply because a tracked visitor later requested a demonstration. This example is hypothetical.</p>
+
+      <h2 id="workflow">How can a team publish consistently without rushing review?</h2>
+      <p>Use a brief for each post: audience, question, key answer, evidence, format, destination, owner, reviewer, and response plan. The brief can be short, but it should make the important checks visible before the post enters the calendar.</p>
+      <p>Separate factual approval from scheduling approval. A product owner may confirm the feature; an editor may check clarity and context; a communications owner may decide whether the timing is appropriate. A small team can combine roles, but it should still know who can stop publication when a claim is uncertain.</p>
+      <p>Keep a record of source links and approvals with the post. If a feature changes or a source corrects a figure, the owner can find what needs attention. Decide whether each platform allows editing, correction, or removal, and be prepared to link to a corrected explanation when an old post cannot be updated.</p>
+      <p>Plan a sustainable cadence rather than promising a universal posting frequency. Include time to answer replies and maintain the destination pages. If the team has only enough capacity for one well-checked post and its follow-up, that is a more useful plan than a full schedule no one can support.</p>
+      <p>Use the <a href="/blog/how-to-create-a-content-calendar/">content calendar guide</a> to assign dates and owners, and the <a href="/blog/content-creation-workflow/">workflow guide</a> for review and handoff details. The calendar should make work visible, not replace the judgment behind it.</p>
+
+      <h2 id="conversation">Who owns comments, questions, and corrections?</h2>
+      <p>Publishing starts a possible conversation. Decide which team monitors replies, what hours or response expectations you can reasonably support, and how a public question reaches the right subject expert. Make sure a post does not promise immediate help if nobody is available to provide it.</p>
+      <p>Distinguish a public explanation from account-specific support. A general question about field ownership can be answered publicly; a request involving a customer's records should move to an approved private support route. Do not ask someone to post credentials, account identifiers, or sensitive details in a comment.</p>
+      <p>Write a moderation policy that explains how the team handles spam, abusive material, and genuine criticism. Follow applicable platform rules and your organization's policies. An inconvenient complaint is not automatically spam; route it to someone who can understand and address the issue.</p>
+      <p>If a post contains an error, assess who may have relied on it and correct the information in a way readers can find. Update linked resources and notify the responsible teams. The appropriate response depends on the platform and the significance of the error, but silence should not be the default plan.</p>
+
+      <h2 id="accessibility">What accessibility and permission checks matter?</h2>
+      <p>Plan for people who encounter the post in different ways. Provide meaningful text alternatives for images where supported, write readable text, and avoid using color as the only way to distinguish information. If a chart is central to the point, explain its important values and labels in text as well.</p>
+      <p>For video, review captions and consider how someone who cannot see an important visual step will understand it. W3C's <a href="https://www.w3.org/WAI/media/av/">accessible audio and video guidance</a> explains captions, transcripts, and description of visual information. The appropriate alternatives depend on the material and requirements that apply.</p>
+      <p>Check rights to photographs, charts, music, customer names, and quotations before publishing. A file in a shared folder is not necessarily licensed for every social use. Record the permission and ask the responsible owner when the intended use is unclear.</p>
+      <p>If a post includes a material commercial relationship or endorsement, consult the rules that apply to the channel and jurisdiction with the appropriate compliance owner. Make disclosures clear where required; do not assume that a link to a general policy resolves every individual post's obligations.</p>
+      <p>Check the destination as well. A post with a useful text alternative can still lead to an inaccessible form or a page that no longer exists. Test the complete path on the devices and assistive technology available to your team.</p>
+
+      <h2 id="measurement">How should you measure and improve the strategy?</h2>
+      <p>Choose measures based on the purpose. If a post introduces a technical guide, you might examine relevant visits and questions that follow. If it announces a change to an existing customer process, support feedback may be more informative than a general engagement total.</p>
+      <p>Platform views, reactions, and clicks can describe activity, but each has limitations. A reaction does not prove that a reader understood the advice. A tracked visit may miss people who share the link privately or return on another device. A later conversion does not by itself prove the post caused the decision.</p>
+      <p>Compare feedback with the effort to create and maintain the work. Look for questions that recur, destinations that fail to answer the promise, and posts that lead to useful conversations. Ask customer-facing teams whether the material helps them explain a real issue, and record examples without exposing private information.</p>
+      <p>Change one decision at a time when practical. You might revise the opening question, improve a destination, or choose a more suitable format. Record what changed and the conditions you can observe; avoid treating a single comparison as a controlled experiment when other factors also changed.</p>
+      <p>For link naming, use a consistent approach such as the one in our <a href="/blog/utm-campaign-tracking-guide/">UTM guide</a>, subject to your privacy and analytics setup. The <a href="/blog/content-marketing-measurement/">content measurement guide</a> explains how to select signals for a wider program.</p>
+
+      <h2 id="start">What should a small team do first?</h2>
+      <p>Choose one audience and one question you can answer accurately. Identify the channel where that audience is relevant, confirm that someone can monitor it, and select a format that fits the answer. Write one post with a clear point and a useful destination.</p>
+      <p>Have the subject owner check the claim, test the link and accessibility, and assign someone to handle follow-up. After publishing, review the questions and maintenance effort. Use what you learn to refine the next post rather than expanding into channels your team cannot support.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <h2 id="sources">Sources and further reading</h2>
+      <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li><li><a href="https://www.w3.org/WAI/media/av/">W3C WAI: making audio and video media accessible</a>.</li></ul>
+    </article>
+  </div>
+</BaseLayout>

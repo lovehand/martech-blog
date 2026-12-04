@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Website Content Development: Plan Pages People Can Use";
+const description = "Plan and maintain website content around user tasks, clear page ownership, accessible publishing, reliable evidence, and useful next steps for readers.";
+const canonical = "https://martech.blog/blog/website-content-development/";
+const faqs = [
+  { question: "What is website content development?", answer: "Website content development is the work of planning, creating, reviewing, publishing, and maintaining the information people use on a website. It includes page structure, copy, media, links, ownership, and checks for accuracy and accessibility." },
+  { question: "How is website content development different from writing blog posts?", answer: "Blog writing focuses on individual articles. Website content development also considers product, service, help, and other pages as a connected experience, including navigation, handoffs, publishing controls, and maintenance." },
+  { question: "What should a website content brief include?", answer: "Include the page's audience and task, its purpose, the main answer, evidence, required sections, related pages, reviewer, accessibility needs, and review trigger. A brief should resolve the important decisions without prescribing filler." },
+  { question: "How do you decide whether to create a new page?", answer: "First check whether an existing page can answer the question clearly. Create a separate page when it serves a distinct task or audience and has enough useful information and an owner. Avoid splitting closely related answers solely to target keyword variations." },
+  { question: "How often should website content be updated?", answer: "Set a sustainable review schedule and also review when a product, price, process, source, or customer need changes. High-consequence instructions and frequently changing details may need more frequent checks than stable background information." },
+  { question: "Who should own website content?", answer: "Give each page an accountable owner who can coordinate accuracy, approval, and maintenance. Writers, subject experts, designers, developers, accessibility reviewers, and legal or privacy specialists may contribute different checks." }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "martech.blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Website content development</span></nav>
+    <span class="eyebrow">Website content</span>
+    <h1>Website content development: plan pages people can use</h1>
+    <p class="lead">Website content development turns reader questions into pages that people can find, understand, and use. It includes deciding what belongs on each page, checking evidence, connecting related information, publishing accessibly, and assigning an owner to keep the answer accurate after the launch date.</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">What the work includes</a></li><li><a href="#inventory">Audit existing pages</a></li>
+      <li><a href="#tasks">Map tasks to pages</a></li><li><a href="#structure">Build the page structure</a></li>
+      <li><a href="#brief">Write a useful brief</a></li><li><a href="#evidence">Gather evidence</a></li>
+      <li><a href="#experience">Connect the experience</a></li><li><a href="#example">A worked example</a></li>
+      <li><a href="#launch">Review before launch</a></li><li><a href="#maintenance">Maintain and measure</a></li>
+      <li><a href="#start">Start with one task</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What does website content development include?</h2>
+      <p>Website content development covers the information and decisions that make pages useful: what the page answers, how it is organized, where its facts come from, how it connects to related pages, and who updates it. Writing is important, but it is one part of a larger publishing process.</p>
+      <p>Think about a visitor evaluating a marketing platform. They may move between an overview, integration documentation, pricing information, and a help article. If those pages use different names for the same feature or point to outdated instructions, polished copy on one page will not fix the experience.</p>
+      <p>The work spans marketing pages, guides, product information, support resources, and other content your organization publishes. Different teams may own each area. A shared inventory and clear handoffs help those teams make the experience coherent without requiring one person to write everything.</p>
+      <p>This guide focuses on pages as a connected website. For the broader decisions about audience and priorities, see our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. For assigning production and review work, use the <a href="/blog/content-creation-workflow/">content creation workflow</a>.</p>
+
+      <h2 id="inventory">What should you learn from the pages you already have?</h2>
+      <p>Before proposing a new page, make a small inventory of the pages involved in the reader's task. Record each URL, purpose, audience, owner, last meaningful review, key sources, and related pages. Add status notes such as current, needs verification, overlapping, or no known owner.</p>
+      <p>Read the pages as a visitor would. Can you understand the offer or instruction without knowing the team's internal terminology? Can you find the next step? Do two pages give conflicting answers? Is a useful detail available only inside a downloadable document or an old sales presentation?</p>
+      <p>Use analytics and search-query data as clues, not a complete account of intent. A page with visits may still frustrate readers; a page with few visits may solve an important support problem. Talk with colleagues who answer customer questions and inspect the actual requests when you have permission to do so.</p>
+      <p>Note technical constraints as well as editorial issues. A page may be difficult to update because several teams share a component, because an image contains essential text, or because the content management system has no field for an accessible description. Record the constraint and the person who can resolve it.</p>
+      <p>Do not delete or redirect a page merely because it looks old. First establish whether it still serves a task, receives links, supports customers, or contains information not available elsewhere. If it needs to move, preserve a useful destination and coordinate the change with the people who depend on it.</p>
+
+      <h2 id="tasks">How do you decide what belongs on each page?</h2>
+      <p>Define one primary reader task for each page. A service page might help someone decide whether the service addresses their problem; a setup guide helps an existing customer complete an action; a comparison helps a buyer weigh alternatives. Each can link to the others without repeating the full answer.</p>
+      <p>Describe the audience in terms of what they need to do, not only a job title. A marketing operations manager may be comparing data flows today and troubleshooting an integration tomorrow. Those tasks can require different levels of detail even though the same person performs them.</p>
+      <p>Look for an existing page before creating another. If a guide already answers the question, add the missing section or clarify its heading. If a proposed page requires a substantially different decision, audience, or maintenance owner, a separate page may make sense. Record the boundary in the brief so future updates do not erase it.</p>
+      <p>Consider the question a visitor is likely to ask next, but do not assume everyone follows a fixed funnel. Someone may arrive directly on a help page before speaking with sales. Provide links that make sense from that location and give enough context for the page to stand on its own.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Page type</th><th scope="col">Primary reader task</th><th scope="col">Information to verify</th><th scope="col">Possible next step</th></tr></thead><tbody>
+        <tr><td>Service overview</td><td>Decide whether the service fits</td><td>Scope, exclusions, process, and contact route</td><td>Review requirements or contact the team</td></tr>
+        <tr><td>Product page</td><td>Understand a product and its limits</td><td>Current functionality, availability, and terms</td><td>Compare plans or inspect documentation</td></tr>
+        <tr><td>Guide</td><td>Learn or carry out a task</td><td>Explanations, examples, and current instructions</td><td>Use a checklist or related tutorial</td></tr>
+        <tr><td>Comparison</td><td>Choose between approaches</td><td>Consistent criteria, sources, and limitations</td><td>Shortlist options for review</td></tr>
+        <tr><td>Support article</td><td>Resolve a specific problem</td><td>Prerequisites, steps, and failure handling</td><td>Confirm the result or request help</td></tr>
+      </tbody></table></div>
+      <p>The table describes common purposes, not a required site structure. A small site may combine related answers on one page. A large product may need separate documentation for different roles. Use the structure that makes the task clear and maintainable.</p>
+
+      <h2 id="structure">How should a page be structured?</h2>
+      <p>Start with a descriptive title and a heading that tells the reader what the page covers. Give the main answer early, then organize supporting detail around the questions or steps that follow. A visitor should be able to scan the headings and recognize where to find the information they need.</p>
+      <p>Use a logical heading hierarchy and meaningful link text. “Review the integration requirements” tells a reader more than “click here.” When a link opens a document or takes the reader away from the task, make that clear in the surrounding context when it matters.</p>
+      <p>Tables work well for consistent comparisons, but not every decision fits in a table. Explain the conclusion in prose and identify qualifications that would be easy to miss in a cell. On a tutorial, use ordered steps where order matters and show what a successful result looks like.</p>
+      <p>Write for the actual experience, not a keyword count. Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a> asks publishers to assess usefulness, sourcing, originality, and whether a page gives readers a satisfying answer. It specifically warns against producing content to meet a preferred word count rather than the reader's needs.</p>
+      <p>A useful page can be long or short. Include the detail required for the decision, but do not repeat a point merely to occupy space. If the answer depends on a product version or a condition, put that qualification close enough to the instruction that it will not be missed.</p>
+
+      <h2 id="brief">What belongs in a website content brief?</h2>
+      <p>A brief makes the important decisions visible before drafting. It should identify the reader, their task, the page's purpose, the main answer, evidence available, and what the page will not cover. Add the owner, reviewers, related pages, and any required approval before work begins.</p>
+      <p>For a service page, the brief might ask the service owner to confirm what is included, what is excluded, the conditions for engagement, and the next step. For a tutorial, it might identify the current product version, prerequisites, test environment, and person who can verify each instruction.</p>
+      <p>Capture the source for every material claim. A link to an authoritative source is useful, but a reviewer should also know what statement it supports and when it was checked. For internal product claims, identify the documentation or owner who can confirm current behavior.</p>
+      <p>Include accessibility and publishing requirements. If the page needs a diagram, decide what text will convey its essential information. If it contains a form, identify who will test the labels, keyboard interaction, validation messages, and submission path. Do not leave those decisions until after the copy is approved.</p>
+      <p>Keep the brief proportionate to the risk. An update to a clearly sourced definition may need a short record. A page about a complex integration or a sensitive customer outcome needs more detailed review and explicit approvals. The goal is to prevent avoidable confusion, not to create paperwork for its own sake.</p>
+
+      <h2 id="evidence">How do you make website claims reliable?</h2>
+      <p>Separate facts you can verify from interpretation and recommendations. A product documentation page may state that an integration supports a particular field; your guide can explain what that could mean for an operations team. If the documentation does not resolve a limitation, say what remains unclear.</p>
+      <p>Use primary sources when possible for product details, official procedures, and research methods. Check the date and scope of the source. A statement that was accurate for one plan, region, or version may not apply to another. Avoid turning a vendor claim into an independently verified result.</p>
+      <p>Customer stories need permission and careful context. Confirm what the customer approved, what the result measures, and whether the timeframe and baseline can be shown. If the information cannot be verified or published, explain the workflow without inventing a statistic or presenting an example as a real case.</p>
+      <p>Keep a record of what was checked. That helps a future editor update the page when a feature or source changes. It also makes review more efficient: a reviewer can see the claim and supporting evidence together rather than reconstructing the research from memory.</p>
+      <p>For technical material, invite the person responsible for implementation to review failure cases as well as the ideal path. An instruction that works only with a particular permission, configuration, or data quality assumption should tell the reader that before they begin.</p>
+
+      <h2 id="experience">How do links, navigation, and calls to action work together?</h2>
+      <p>Navigation helps people understand the site's main areas; contextual links help them continue a task from the page they are reading. A product page might link to an integration guide where it discusses data movement. A guide might link back to the product overview when the reader needs to understand scope.</p>
+      <p>Choose links because they help the reader, not to inflate a count. The anchor should describe the destination, and the destination should deliver what the wording promises. If a page links to a comparison, verify that the comparison is current and uses criteria relevant to the passage.</p>
+      <p>A call to action is a proposed next step, not a replacement for the answer. Someone learning a basic concept may benefit from a related guide; a buyer who has a defined requirement may want a conversation. Explain what happens after a form is submitted and ask only for information the team will use.</p>
+      <p>Review the complete path. A clear button that leads to an inaccessible form or an unrelated page still creates a poor experience. Test the link, the destination, the form behavior, and the confirmation message. Coordinate with the team that will respond so the promise on the page matches the actual process.</p>
+
+      <h2 id="example">What does a website content project look like?</h2>
+      <p>Imagine a fictional marketing software company whose sales team receives repeated questions about connecting its platform to a CRM. The company already has a product page, a technical setup guide, and a blog article, but each uses a different name for the connection and none explains who should approve field mappings.</p>
+      <p>The content owner inventories the three pages and asks support and engineering which questions are recurring. The team decides that the product page should describe what the connection does and its limits, the setup guide should cover verified steps, and the blog article should help readers plan ownership and decisions.</p>
+      <p>An editor writes a brief for each update. The product owner checks current feature behavior; the support specialist checks the terminology; a developer confirms that the navigation and forms work. The team adds contextual links rather than copying the entire setup guide onto the product page.</p>
+      <p>After publication, the owner records the pages, supporting sources, and review trigger. When the integration changes, the team checks all three pages rather than updating only the one closest to the engineering team. This example is hypothetical and does not describe a measured customer result.</p>
+
+      <h2 id="launch">What should you check before a page goes live?</h2>
+      <p>Review the page in its rendered form, not only in a document. Check the title, main heading, source links, formatting, images, forms, and relevant next steps. Test at different screen sizes and with a keyboard. Confirm that important information remains available if an image or interactive element cannot be used.</p>
+      <p>The <a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C accessibility principles</a> describe the importance of text alternatives, meaningful structure, and different ways of accessing content. Their guidance is a starting point for review, not a substitute for testing the specific experience and applicable requirements.</p>
+      <p>Check that an appropriate reviewer has approved claims, screenshots, quotations, and product details. Verify that links lead to the intended current destinations and that permissions cover the use. If a required fact or approval is missing, narrow the statement or delay publication rather than guessing.</p>
+      <p>For search, make sure the page can be discovered through useful internal links and that its title and description accurately describe its content. Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a> explains search fundamentals, including descriptive links and page organization. Search visibility is not guaranteed by a checklist.</p>
+
+      <h2 id="maintenance">How do you keep website content accurate?</h2>
+      <p>Assign a named owner and a review trigger to each important page. A trigger might be a product release, a changed price, a correction to a source, a recurring support issue, or a scheduled review. Different pages can have different cadences; an integration guide may change more often than an explanation of a stable concept.</p>
+      <p>Make corrections visible to the people who maintain related material. If a product name or process changes, search the inventory for dependent pages, downloads, images, and emails. Record what was updated and what remains pending. A single corrected page cannot fix a contradictory screenshot elsewhere.</p>
+      <p>Measure against the page's task. A setup guide might be reviewed alongside support feedback and completion signals; a comparison might be assessed for whether readers can find the criteria they need. Visits and clicks are useful observations but do not establish understanding or causation on their own.</p>
+      <p>Include qualitative feedback. Ask support what remains confusing, review form questions for missing information, and observe a willing user attempting the task where appropriate. Protect personal information and avoid treating one person's experience as representative of every visitor.</p>
+      <p>When a page no longer serves a useful purpose, decide whether to improve it, consolidate it with another page, or retire it with an appropriate destination. Coordinate the change with content and technical owners so readers and existing links are not stranded. Our <a href="/blog/content-marketing-measurement/">measurement guide</a> covers broader reporting choices.</p>
+
+      <h2 id="start">What is a sensible first step?</h2>
+      <p>Choose one task that crosses more than one page: evaluating an integration, preparing a purchase, or completing a setup. Inventory the relevant pages, identify conflicting or missing information, and assign an owner to the highest-impact fix. Agree on the source and reviewer before changing the copy.</p>
+      <p>Publish the improvement, test the next step, and record a trigger for rechecking it. Once the team can maintain that small path, apply the same approach to another task. A coherent set of accurate pages is more useful than a large publishing schedule without clear ownership.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <h2 id="sources">Sources and further reading</h2>
+      <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li></ul>
+    </article>
+  </div>
+</BaseLayout>

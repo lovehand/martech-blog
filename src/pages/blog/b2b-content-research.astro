@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "B2B Content Research: A Practical Method";
+const description = "Research B2B content with buyer questions, interviews, support evidence, search data, and a practical method for checking claims and setting priorities.";
+const canonical = "https://martech.blog/blog/b2b-content-research/";
+const faqs = [
+  { question: "What is B2B content research?", answer: "B2B content research is the process of finding and checking the questions, context, and evidence needed to create useful information for people making decisions at organizations. It can draw on customer conversations, support, product documentation, search data, and other appropriate sources." },
+  { question: "How is content research different from keyword research?", answer: "Keyword research examines the language and demand visible in search data. Content research also investigates the reader's task, buying context, evidence, and unanswered questions. Search terms are useful clues, but they do not reveal every conversation or explain intent on their own." },
+  { question: "How many customer interviews do you need?", answer: "There is no universal number that makes research sufficient. Choose participants who reflect the roles and tasks you need to understand, document who you could and could not reach, and continue until you have enough evidence for the specific decision or clearly identify the remaining uncertainty." },
+  { question: "Can sales and support teams provide research?", answer: "Yes. They can identify recurring questions and share the context in which those questions arise. Treat their feedback as a valuable source rather than a complete or automatically representative view, and protect confidential customer information." },
+  { question: "How do you turn research into a content brief?", answer: "State the reader's task, the main question, the evidence available, and the decision the piece should support. Identify the existing page to update or the distinct new page needed, name reviewers, and record gaps and a maintenance owner." },
+  { question: "How often should B2B content research be refreshed?", answer: "Refresh it when product capabilities, customer questions, the market, or the available evidence changes. A regular review can catch older assumptions, while an unexpected objection or support issue may justify an earlier investigation." }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "martech.blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">B2B content research</span></nav>
+    <span class="eyebrow">B2B audience research</span>
+    <h1>B2B content research: find the questions worth answering</h1>
+    <p class="lead">B2B content research combines the questions buyers and customers ask with evidence your team can verify. Start with a specific decision, listen across sales, support, and customer conversations, and check search data for additional language. Then turn the findings into a focused brief with clear gaps and reviewers.</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#purpose">Define the decision</a></li><li><a href="#sources">Choose research sources</a></li>
+      <li><a href="#interviews">Ask better interview questions</a></li><li><a href="#internal">Use sales and support evidence</a></li>
+      <li><a href="#search">Interpret search data</a></li><li><a href="#example">A worked example</a></li>
+      <li><a href="#synthesis">Synthesize without overclaiming</a></li><li><a href="#priority">Prioritize questions</a></li>
+      <li><a href="#brief">Build the brief</a></li><li><a href="#privacy">Protect people and information</a></li>
+      <li><a href="#review">Refresh the research</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#references">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="purpose">What decision should the research support?</h2>
+      <p>Begin with a decision your team needs to make, such as whether to update an integration guide, create an evaluation checklist, or improve a trial onboarding page. A research project that starts with “find more topics” can produce a long list without showing which question matters or whether the business can answer it.</p>
+      <p>Write down the intended reader, their task, and the uncertainty. For example: “We need to understand what operations managers check before connecting a CRM to an email system.” That is narrower and more useful than “research B2B buyers.” It gives the team a reason to speak with people who do that work and a way to judge the evidence.</p>
+      <p>Research is not the same as a content strategy. It supplies evidence for choices about audience, priorities, and gaps. Our <a href="/blog/b2b-content-marketing-strategy/">B2B content strategy guide</a> covers those decisions; this article focuses on how to collect and interpret information before a brief is written.</p>
+      <p>Set a practical boundary. Decide which markets, products, or customer types are in scope, what time is available, and which questions you will not answer in this cycle. If you cannot reach a relevant role, record that gap instead of presenting the available conversations as a complete picture.</p>
+
+      <h2 id="sources">Which sources can reveal a B2B reader's questions?</h2>
+      <p>Use several sources where possible because each one sees a different part of the experience. Customer interviews can explain a decision in detail. Support tickets can expose implementation problems. Sales notes can surface evaluation questions. Search data can show some of the language people use when looking for information.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Source</th><th scope="col">What it can reveal</th><th scope="col">Important limitation</th></tr></thead>
+        <tbody>
+          <tr><td>Customer interviews</td><td>Tasks, context, decision criteria, and remembered difficulties.</td><td>Participants may not represent every buyer or recall every step.</td></tr>
+          <tr><td>Sales and support</td><td>Questions encountered during evaluation or use.</td><td>Reported frequency can be selective or depend on who contacts the team.</td></tr>
+          <tr><td>Search and site search</td><td>Words people use and pages they reach.</td><td>A query does not fully explain the user's intent or capture all demand.</td></tr>
+          <tr><td>Product documentation</td><td>Current stated features, prerequisites, and instructions.</td><td>Documentation may be incomplete, version-specific, or awaiting an update.</td></tr>
+          <tr><td>Existing content</td><td>Answers already available and places where readers may get stuck.</td><td>Traffic or age alone does not establish accuracy or usefulness.</td></tr>
+        </tbody>
+      </table></div>
+      <p>For each source, record when it was reviewed, who or what it covers, and any restrictions on use. A support note may contain personal information; a product page may apply only to a particular plan. Those details affect how confidently the team can use the finding.</p>
+      <p>Do not treat a vendor's marketing page as independent evidence of customer results. It can show what the vendor says it offers. A claim about impact needs appropriate supporting evidence and context, ideally checked with the people who can verify the underlying data.</p>
+
+      <h2 id="interviews">How do you ask questions that uncover useful context?</h2>
+      <p>Ask people to describe a recent task rather than inviting them to predict what an abstract audience might do. “Tell me about the last time you reviewed an integration” can reveal who was involved, what information was missing, and how the decision was made. “Would you read a guide about integrations?” is more likely to produce a vague preference.</p>
+      <p>Follow the sequence without forcing it into a funnel. What prompted the work? What did the person check first? Who else needed information? What was confusing? What happened after the decision? If the person did not use your content, that is still useful context rather than a failed interview.</p>
+      <p>Ask for examples only when the participant is comfortable and authorized to share them. Do not request confidential account data when a description of the process will answer the question. Explain how notes will be used, whether anything may be quoted, and how the participant can raise concerns or correct a misunderstanding.</p>
+      <p>Avoid leading questions. “Did our checklist save your team time?” suggests the answer the interviewer wants. “What happened when you used the checklist?” allows the person to describe a benefit, a problem, or no noticeable change. Ask for clarification instead of supplying an explanation on their behalf.</p>
+      <p>Recruit for the task, not just for a job title. The person who manages a workflow may have a different title in each company. Include perspectives relevant to the question, such as a user and an approver, when you can. Be explicit about whose perspective is missing.</p>
+      <p>Take notes that separate a participant's words from your interpretation. If you record a conversation, follow your organization's policies and applicable requirements for permission and storage. A clear note such as “participant described difficulty finding a field owner” is more useful than turning the account into an unsupported market-wide statistic.</p>
+
+      <h2 id="internal">How can sales, support, and product teams contribute?</h2>
+      <p>Ask each team for specific recent examples. Sales can identify questions that delayed an evaluation; support can identify instructions customers found confusing; product or implementation specialists can explain prerequisites and failure cases. These perspectives can reveal different needs within the same account.</p>
+      <p>Give colleagues a short prompt they can answer without preparing a presentation: “What question did you answer recently? What was the person trying to do? Which resource did you share, and what was still missing?” Ask for an existing link or approved documentation where possible.</p>
+      <p>Treat internal feedback as evidence with context, not a census. A salesperson may hear from people who agreed to a meeting, while support hears from people who needed help. Neither necessarily represents visitors who leave without contacting the company. Compare the accounts and record disagreements instead of averaging them into a false consensus.</p>
+      <p>Look at the answer as well as the question. If different teams give different explanations for the same feature, the content task may be to resolve the underlying product or policy question first. Publishing a polished version of an unsettled claim will not make it reliable.</p>
+      <p>Keep customer-specific information in approved systems. An editorial brief can describe the general problem without copying a private ticket. When a real quotation or account story would improve the piece, obtain the appropriate permission and confirm exactly what may be published.</p>
+
+      <h2 id="search">How should you use search data without letting it dictate the answer?</h2>
+      <p>Search data can reveal wording, topics, and pages that already receive attention. Start with your own reports when available, then examine the page and the query together where your reporting permits. A search phrase is a clue about a need, not a transcript of the person's full decision.</p>
+      <p>Consider more than one interpretation. “CRM integration cost” might mean a buyer wants vendor pricing, a technical team wants implementation effort, or a customer needs to understand an add-on. Review the existing page and relevant search results before assigning the phrase to a new URL.</p>
+      <p>Google explains the reports available in <a href="https://support.google.com/webmasters/answer/7576553">Search Console's performance documentation</a>. Use the data according to its scope and privacy limitations. Do not claim that a report represents every query or that an estimated volume guarantees traffic.</p>
+      <p>Search can also show that a useful page already exists. If a guide answers the same primary question, improve its missing sections and link to it from related resources. A separate page is justified when the reader's task or decision is meaningfully different, not merely because the wording changes.</p>
+      <p>Do not force a question into content simply because a tool reports a large number. Check whether it fits your audience, whether you have a useful answer, and whether someone can keep that answer accurate. Our <a href="/blog/data-driven-content-marketing/">data-driven content marketing guide</a> explains how to turn evidence into decisions without treating a metric as the strategy.</p>
+
+      <h2 id="example">What might a research cycle look like?</h2>
+      <p>Imagine a hypothetical software company whose sales team says prospects are unsure who owns data when a CRM and an email platform are connected. The marketing team wants to know whether to write another integration overview or improve its existing implementation guide.</p>
+      <p>The team speaks with an operations user about a recent setup, asks support for approved examples of field-mapping questions, and reviews the current product documentation. A salesperson shares the questions raised during evaluation. The team removes account-specific details before putting any notes into the editorial workspace.</p>
+      <p>The observations point to two different tasks. Before purchase, one reader wants to compare implementation approaches and responsibilities. During setup, another needs a field-by-field ownership checklist. The team checks the site and finds that its existing guide covers setup but does not explain ownership clearly.</p>
+      <p>Rather than create a second generic integration article, the team updates the existing guide with an ownership worksheet and links it from a distinct evaluation page. A product specialist checks the field behavior; support reviews the troubleshooting explanation; marketing confirms that the title and links describe the reader's task.</p>
+      <p>The team records what it did not learn. It spoke with a limited set of people and did not verify every possible connector. The brief therefore avoids claims about all integrations and asks the reader to check the documentation for their own systems. The scenario is hypothetical and does not report a real customer outcome.</p>
+      <p>At the next review, the team asks whether the worksheet answers the original question and whether support still sees confusion. It can improve the page based on that feedback without pretending that one interview or a handful of page views proved the research complete.</p>
+
+      <h2 id="synthesis">How do you turn notes into a defensible finding?</h2>
+      <p>Group observations by the task or question, not simply by the most memorable quotation. Keep the original context available to authorized reviewers so they can check whether a summary changes the meaning. Record who supplied the information and whether it is an observation, an opinion, a product fact, or your interpretation.</p>
+      <p>Look for disagreement as well as repetition. A buyer may consider a setup straightforward while an administrator reports a difficult permission step. Those accounts may describe different stages or configurations. The useful content may need to explain that variation rather than choose one quote and call it the universal experience.</p>
+      <p>Do not turn a small set of interviews into a numerical claim about the market. If three participants mention a concern, say that three participants in your research mentioned it only when the number and context are relevant and approved for use. Do not present the ratio as a representative industry statistic.</p>
+      <p>Identify the confidence you need for the decision. A general editorial idea may need a conversation and a check of existing content; a claim about a security control or product limit needs an authoritative source and a qualified reviewer. Where evidence is missing, narrow the claim or defer it.</p>
+      <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a> asks publishers to consider sourcing, accuracy, and original value. A research process helps only if the resulting page gives readers an accurate answer rather than repeating an unsupported conclusion with more confidence.</p>
+
+      <h2 id="priority">Which findings should become content first?</h2>
+      <p>Prioritize a question when it matters to a reader, affects a decision or task, relates to your audience, and can be answered with credible evidence. Then consider the work required to publish and maintain the answer. A narrow question with a reliable source may be more useful than a broad topic your team cannot substantiate.</p>
+      <p>Check whether another page already answers the question. Updating it may preserve a clear route for readers and avoid splitting the same answer across multiple URLs. If there are two genuinely different tasks, define each page's boundary and link between them.</p>
+      <p>Consider the consequences of an error. An inaccurate price, security statement, or integration instruction can affect a real decision. Give those topics a named reviewer and a source that matches the version and context described. Do not prioritize them solely because a search tool reports demand.</p>
+      <p>Record the reason for the choice and the reason for deferring other questions. When the product changes or a new specialist becomes available, the team can revisit the decision without losing the earlier evidence. A short prioritized list is more useful than a backlog with no owner or rationale.</p>
+
+      <h2 id="brief">What should the research brief contain?</h2>
+      <p>Start with the reader's question in plain language and the decision the answer should support. Add the audience's context, the primary answer, and the major subquestions. Specify what the page will not cover so a writer does not turn a focused task into a generic overview.</p>
+      <p>List evidence beside the claims it supports. Include the source, date reviewed, applicable plan or version, and any uncertainty. Identify which statements require a product, legal, security, or customer reviewer. A link to a general homepage is not enough to substantiate a precise feature claim.</p>
+      <p>Identify the existing page to update or the distinct new page needed, the relevant internal links, and a next step that fits the reader. Assign an editor, reviewers, and a maintenance owner. Our <a href="/blog/content-strategy-template/">content strategy template</a> can help capture the broader planning decisions.</p>
+      <p>Finally, note what would make the research more reliable next time. Perhaps the team could not interview an administrator, could not verify a competitor's current plan, or lacks a way to observe a support task. Those gaps help the next reviewer understand the limits of the brief.</p>
+
+      <h2 id="privacy">How do you protect participants and confidential information?</h2>
+      <p>Collect only what the research decision needs and use the approved systems and processes your organization provides. A general description of a problem is often enough for an editorial brief; a customer's full account history is rarely necessary. Remove identifying details before sharing notes more widely.</p>
+      <p>Explain the intended use to participants and obtain appropriate permission for recordings, quotations, or public case studies. Permission to participate in research does not automatically mean permission to publish a name or result. Confirm the wording and scope before making a customer-specific claim.</p>
+      <p>Check access, retention, and deletion responsibilities with the people who own your organization's data policies. If you use an external research or drafting tool, follow approved rules for what can be uploaded. Seek qualified advice for legal requirements rather than treating a content checklist as legal guidance.</p>
+      <p>Use safe examples when publishing. If a real scenario cannot be shared, write a clearly labeled hypothetical one that illustrates the task without revealing a customer. Avoid reconstructing a recognizable account from several supposedly anonymous details.</p>
+
+      <h2 id="review">When should you revisit the research?</h2>
+      <p>Set a review cadence your team can sustain and add event-based triggers. A new product capability, a changed integration, a repeated support problem, or a shift in the audience may invalidate an older assumption before the next scheduled meeting.</p>
+      <p>Compare the original question with the published answer and the feedback that followed. Did the reader get the information needed? Did a reviewer identify a missing condition? Did sales or support find the link useful? Use these observations to decide whether to update, consolidate, or retire the resource.</p>
+      <p>Keep the distinction between research and measurement clear. A rise in visits can show that more people reached a page; it does not explain whether the answer helped or caused a deal. Pair available analytics with qualitative feedback and document what the data cannot see.</p>
+      <p>Choose one research question for the next cycle, name the people who can contribute, and decide what would change your decision. Research earns its place when it leads to a better answer or a clearer decision not to publish.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      <h2 id="references">Sources and further reading</h2>
+      <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://support.google.com/webmasters/answer/7576553">Google Search Console: performance report documentation</a>.</li></ul>
+    </article>
+  </div>
+</BaseLayout>

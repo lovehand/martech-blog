@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Content Marketing Campaign: How to Plan and Measure One";
+const description = "Plan a content marketing campaign with a clear audience, useful assets, distribution, ownership, and measurement your whole team can actually use.";
+const canonical = "https://martech.blog/blog/content-marketing-campaign/";
+const published = "2026-12-05";
+const faqs = [
+  ["What is a content marketing campaign?", "A content marketing campaign is a coordinated set of useful content and distribution activities built around a defined audience, purpose, and period or decision."],
+  ["How is a campaign different from a content strategy?", "A strategy sets the audience, priorities, and overall direction. A campaign applies that direction to a particular audience need and a defined set of activities."],
+  ["How many assets should a campaign include?", "There is no required number. Start with the smallest set that answers the audience's question, reaches them in appropriate places, and can be maintained by the team."],
+  ["What should a content marketing campaign measure?", "Choose measures that match the decision: delivery and engagement for a distribution question, qualified follow-up for a lead question, or supported customer actions for an onboarding campaign. Explain tracking limitations."],
+  ["Can a small team run a content marketing campaign?", "Yes. A small team can begin with one useful asset, a small number of distribution channels, one accountable owner, and a manageable review process."],
+  ["How do you know whether a campaign caused a result?", "A tracked visit or conversion does not by itself establish causation. Where practical, compare a campaign with an appropriate control or other credible counterfactual, and document uncertainty and competing influences."]
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing campaign</span></nav>
+    <span class="eyebrow">Content campaigns</span>
+    <h1>How to plan a content marketing campaign people can use</h1>
+    <p class="lead">A content marketing campaign brings useful answers to a particular audience around a shared goal. Start with the decision your readers need to make, then choose the content, channels, owners, and measures that support it. You do not need a large launch to make the plan coherent.</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#definition">What is a campaign?</a></li><li><a href="#brief">What belongs in the brief?</a></li><li><a href="#audience">How do you choose an audience?</a></li><li><a href="#assets">Which assets should you create?</a></li><li><a href="#channels">Where should you distribute them?</a></li><li><a href="#operations">How do you organize the work?</a></li><li><a href="#measurement">What should you measure?</a></li><li><a href="#example">A worked example</a></li><li><a href="#review">What happens after launch?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="definition">What is a content marketing campaign?</h2>
+      <p>A content marketing campaign is a coordinated group of content and distribution activities aimed at a defined audience and outcome. It might help buyers evaluate an unfamiliar category, help existing customers complete a task, or give partners a practical resource to share. A campaign can have a launch date and an end date, but its useful assets may live longer.</p>
+      <p>The distinction matters because a list of blog posts is not automatically a campaign. The pieces need a reason to exist together: a shared audience problem, a consistent promise, and a next step that makes sense for the reader. A series of unrelated posts scheduled in the same month may be useful work, but it does not necessarily answer a shared question.</p>
+      <p>Your <a href="/blog/content-marketing-strategy/">content marketing strategy</a> sets the broader direction; a <a href="/blog/content-marketing-plan/">content marketing plan</a> allocates work and resources across that direction. This guide focuses on one coordinated initiative. The <a href="/blog/content-distribution-strategy/">distribution guide</a> covers channel choices in greater depth.</p>
+      <p>Content Marketing Institute's <a href="https://contentmarketinginstitute.com/strategy-planning/content-strategy-pillars">campaign strategy discussion</a>, published October 16, 2025, organizes planning around why the work exists, whom it serves, and how the brand's perspective reaches that audience. Those questions are useful whether your campaign contains a single guide or a larger set of assets.</p>
+
+      <h2 id="brief">What should a campaign brief contain?</h2>
+      <p>A good brief gives contributors enough information to make consistent decisions without making every decision for them. If a designer, writer, analyst, and sales colleague read it, each should understand the audience, the promised help, the constraints, and the next decision they own.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Brief field</th><th scope="col">Question to answer</th><th scope="col">Useful output</th></tr></thead><tbody>
+        <tr><td>Audience and need</td><td>Who is trying to do what?</td><td>A specific reader and problem, informed by real questions.</td></tr>
+        <tr><td>Campaign objective</td><td>What change are we trying to support?</td><td>One business objective and a reader action that could contribute.</td></tr>
+        <tr><td>Promise and evidence</td><td>Why would the audience trust this?</td><td>The answer, source requirements, and unresolved claims.</td></tr>
+        <tr><td>Assets and distribution</td><td>What will we publish and where will people encounter it?</td><td>A short asset list, channel owners, and destination links.</td></tr>
+        <tr><td>Measurement and review</td><td>What will we learn, and when?</td><td>Definitions, data owners, limitations, and a review date.</td></tr>
+      </tbody></table></div>
+      <p>Write the objective in plain language before choosing a metric. “Help operations managers compare onboarding requirements” describes a purpose; “get downloads” describes an action that may or may not serve it. If the team cannot explain why the action matters to the reader and the business, reconsider the offer before building a form.</p>
+      <p>Include a decision that the report will support. You might decide whether to maintain a guide, revise its distribution, or stop promoting it. A campaign can produce interesting numbers without providing a basis for any of those choices. State the decision in advance, then decide what evidence would change it.</p>
+
+      <h2 id="audience">How do you choose an audience and useful problem?</h2>
+      <p>Choose an audience by the question or situation that brings people to the content, not only by job title. Two people with the same title may need different answers if one is replacing a system and the other is trying to improve an existing workflow. Describe the decision, the information available to them, and the obstacle that makes the decision difficult.</p>
+      <p>Look at support conversations, sales questions, customer interviews, site search, and search performance when you have permission to use them. A question repeated in one channel is a lead to investigate, not proof that every buyer shares it. Note which audience supplied the question and where your evidence is thin. Our <a href="/blog/b2b-content-research/">B2B content research guide</a> explains how to work from those sources without treating them as a representative survey.</p>
+      <p>Next, identify the reader's alternatives. Someone evaluating marketing automation might need a checklist, a plain-language comparison, and a way to ask a specific technical question. They might also decide that their current process needs repair before they buy anything. A helpful campaign leaves room for that conclusion instead of presenting a purchase as the only sensible outcome.</p>
+      <p>Choose a narrow first audience if contributors disagree about scope. A page for “all marketers” can become a collection of generic statements. A guide for a small team reviewing its first CRM can explain a concrete choice: which users need access, what data must move, and which recurring costs to check. You can adapt the approach later if another audience has different needs.</p>
+
+      <h2 id="assets">Which campaign assets should you create?</h2>
+      <p>Begin with the information the reader needs, then choose formats that make it easier to use. A comparison table may help someone weigh options; a checklist may support a live review meeting; a short demonstration can show a workflow that is difficult to explain in text. The <a href="/blog/content-marketing-formats/">content formats guide</a> offers a way to make that decision.</p>
+      <p>Map each proposed asset to a job. If two articles answer the same question for the same reader, combine them or make their boundaries explicit. An overview can point to a detailed implementation guide; it should not repeat that guide in slightly different words simply to create another URL.</p>
+      <p>A practical minimum may be a useful destination page, an email or social introduction, and a relevant follow-up. Larger teams might add a webinar, a partner resource, or sales guidance. Each additional format creates review, accessibility, distribution, and maintenance work. Budget for those responsibilities before calling the asset a deliverable.</p>
+      <p>Decide whether access should be open or require a form. A form can help a team follow up, but it also asks readers to trade information and may reduce access to the material. Explain what happens after submission, collect only what the process needs, and review the form and subsequent communication with the appropriate privacy team. Do not promise that gating will produce qualified demand.</p>
+      <p>Make the content useful even when a reader never contacts you. Give enough context to evaluate a choice, explain meaningful limitations, and separate a vendor's claim from a verified fact. A practical next step might be a worksheet, a related guide, or a conversation with a specialist; it need not be the same button on every page.</p>
+
+      <h2 id="channels">Where should you distribute the campaign?</h2>
+      <p>Choose channels based on where the audience can reasonably encounter the answer and what they are trying to do there. An existing customer may find an onboarding resource through an in-product message or support email; a buyer comparing tools may find a public guide through search or a partner recommendation. Confirm access and permissions for any list or partner channel you use.</p>
+      <p>Give each channel a specific role rather than posting the same introduction everywhere. An email can explain why a resource matters to that list, while a social post can offer one useful point and link to the fuller explanation. A sales colleague may need a short note describing when to share a resource and what question it helps answer.</p>
+      <p>Plan the destination before the promotion. Check the URL, page load, mobile rendering, form behavior if present, and what the reader sees after the action. If several channels lead to the same page, use consistent campaign naming so the team can compare observations without inventing separate destinations for reporting convenience.</p>
+      <p>Tracking labels can help identify tagged traffic, but they do not capture every conversation or explain why a person acted. Google's <a href="https://support.google.com/analytics/answer/10917952?hl=en">campaign URL documentation</a> describes how UTM parameters identify referral campaigns in Analytics. Set a naming convention, test a real link, and avoid placing personal information in URLs. Our <a href="/blog/utm-campaign-tracking-guide/">UTM tracking guide</a> covers practical setup.</p>
+
+      <h2 id="operations">How do you organize the work and avoid a rushed launch?</h2>
+      <p>Assign one campaign owner to coordinate decisions and handoffs, even if contributors report to different teams. The owner does not have to approve specialist claims; their job is to make the work visible, route questions to the right people, and flag when the plan needs to change.</p>
+      <p>For each asset, record the writer or creator, factual reviewer, editor, publisher, and person responsible for updates. Small teams can combine roles. What matters is that someone knows who checks a claim, who resolves conflicting feedback, and who verifies the live destination. The <a href="/blog/content-creation-workflow/">content creation workflow</a> provides a fuller handoff model.</p>
+      <p>Schedule from the required checks backward. Allow time for research, the draft, specialist review where relevant, editing, implementation, accessibility, and link testing. If a dependency is not available, reduce scope or move the date rather than quietly removing a necessary review. A launch deadline does not make an unsupported statement true.</p>
+      <p>Keep source material with the working draft and record permissions for quotes, imagery, and partner contributions. For visuals, the <a href="https://www.w3.org/WAI/tutorials/images/">W3C image tutorial</a> explains that text alternatives depend on an image's purpose. A chart carrying an important result also needs its information available in an accessible form, not just a decorative caption.</p>
+
+      <h2 id="measurement">What should you measure, and what can the numbers tell you?</h2>
+      <p>Match measurement to the campaign's stated job. For a discovery campaign, useful observations may include whether intended audiences reached the resource and which questions they pursued. For an onboarding campaign, the team may care whether people could complete a task or where they asked for help. Neither example has a universal success threshold.</p>
+      <p>Define every measure before launch: the event or record, the population, the time window, the system, the owner, and known gaps. If a “qualified lead” means different things to marketing and sales, agree on the definition and review sample records together. Otherwise a chart can look precise while its underlying label changes between teams.</p>
+      <p>Separate activity, observed outcomes, and causal impact. A tagged visit tells you that a link was used under the conditions recorded by the analytics system; a form submission tells you that someone completed a form. Neither alone proves the content caused a later purchase. Consent choices, blocked measurement, offline conversations, and multiple touches can leave gaps.</p>
+      <p>When the decision warrants it and the team can run a fair test, compare outcomes against a suitable control or counterfactual. Document how groups were selected, what else changed, and whether the available data can support the conclusion. If you cannot make that comparison, report what you observed and avoid presenting attribution as proof of incremental revenue. See <a href="/blog/content-marketing-measurement/">content marketing measurement</a> and <a href="/blog/incrementality-testing-in-marketing/">incrementality testing</a> for the distinction.</p>
+      <p>Add qualitative evidence to the report. Ask customer-facing colleagues which questions the resource answered, where readers remained confused, and whether follow-up was useful. These observations can identify edits, but a handful of comments should not be presented as a representative result. Keep the original question and the limits of the feedback visible.</p>
+
+      <h2 id="example">What does a small campaign look like in practice?</h2>
+      <p>Imagine a fictional software company whose customers frequently ask how to prepare for a CRM migration. The team's objective is to help existing customers understand the decisions required before migration and reduce avoidable confusion during the handoff. This example is illustrative; it does not describe a real customer or reported outcome.</p>
+      <p>The owner interviews support and implementation colleagues, checks the current migration documentation, and identifies three recurring questions: what data to export, who owns mapping, and how to verify the result. A specialist confirms the guide's technical scope. The team creates one public preparation checklist and a short email that points customers to the relevant section.</p>
+      <p>Support shares the checklist when the question arises; the implementation team adds it to the onboarding handoff. The campaign owner tests both links and asks the support lead to record repeated questions that the guide does not answer. If the process changes, the technical owner updates the page and tells the teams that share it.</p>
+      <p>At the review date, the team looks at tagged visits where available, support feedback, and whether customers can locate the preparation steps. It does not claim that fewer support requests were caused by the guide unless the comparison can support that conclusion. If the checklist is unclear, the next action is to revise the relevant step, not automatically produce another asset.</p>
+
+      <h2 id="review">What should happen after the campaign launches?</h2>
+      <p>Check that the experience works as planned before analyzing performance. Visit the destination from each channel, test any form and confirmation, verify the measurement events that should fire, and make sure the person receiving inquiries knows what to do. Catching a broken handoff early can matter more than adding another promotion.</p>
+      <p>At the agreed review, compare the observations with the original objective and decide what to keep, change, or stop. Record the decision and its evidence. A resource may be useful even if one channel underperformed; a well-clicked post may bring the wrong audience. Look at the full path rather than treating one number as the verdict.</p>
+      <p>Finally, assign ownership beyond the launch. Keep evergreen pages current, remove outdated promotions, and tell sales, support, or partners if a resource moves. If the content no longer reflects the product or process, revise it or make its limitations clear. The next campaign starts from what this one taught you, not from a blank calendar.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
+      <h2 id="sources">Sources</h2>
+      <ul><li><a href="https://contentmarketinginstitute.com/strategy-planning/content-strategy-pillars">Content Marketing Institute: Strategic pillars for campaigns</a>, October 16, 2025.</li><li><a href="https://support.google.com/analytics/answer/10917952?hl=en">Google Analytics: URL builders and campaign parameters</a>, accessed December 5, 2026.</li><li><a href="https://www.w3.org/WAI/tutorials/images/">W3C Web Accessibility Initiative: Images tutorial</a>, accessed December 5, 2026.</li></ul>
+    </article>
+  </div>
+</BaseLayout>

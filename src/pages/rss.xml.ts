@@ -3,6 +3,9 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "Content marketing campaign: how to plan and measure one", description: "Plan a focused campaign around reader needs, distribution, and measurement.", path: "/blog/content-marketing-campaign/", category: "Content campaigns" },
+  { title: "Content marketing storytelling: a practical guide", description: "Use stories to explain real decisions without losing the facts.", path: "/blog/content-marketing-storytelling/", category: "Content creation" },
+  { title: "Content marketing case studies: how to build credible stories", description: "Collect customer evidence, verify outcomes, and explain their limits.", path: "/blog/content-marketing-case-studies/", category: "Customer evidence" },
   { title: "CRM cost and three-year TCO calculator", description: "Compare CRM quotes, seats, contact assumptions, onboarding, and renewal scenarios.", path: "/tools/crm-cost-calculator/", category: "CRM" },
   { title: "Customer identity resolution", description: "Connect customer records for permission-aware marketing workflows.", path: "/blog/customer-identity-resolution/", category: "Customer identity" },
   { title: "Deterministic vs probabilistic identity resolution", description: "Understand matching methods and the risks of incorrect links.", path: "/blog/deterministic-vs-probabilistic-identity-resolution/", category: "Customer identity" },

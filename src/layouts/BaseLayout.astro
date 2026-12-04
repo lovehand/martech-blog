@@ -20,7 +20,7 @@ interface Props {
 }
 
 const {
-  title = "Martech.blog",
+  title = "MarTech Blog",
   description = "",
   canonical,
   openGraphType = "website",
@@ -52,8 +52,8 @@ const {
 </script>
 <!-- End Google Tag Manager -->
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="alternate" type="application/rss+xml" title="Martech.blog Editorial" href="/rss.xml" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="alternate" type="application/rss+xml" title="MarTech Blog Editorial" href="/rss.xml" />
 
 <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
@@ -72,6 +72,7 @@ const {
 {canonical && (
   <>
     <meta property="og:type" content={openGraphType} />
+    <meta property="og:site_name" content="MarTech Blog" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -86,10 +87,11 @@ const {
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "martech.blog",
+  "@id": "https://martech.blog/#organization",
+  "name": "MarTech Blog",
   "url": "https://martech.blog",
   "logo": "https://martech.blog/favicon.svg",
-  "description": "Vendor-neutral MarTech reviews, comparisons, and buying guides for email marketing, CRM, automation, and analytics software.",
+  "description": "Mar-Tech Reviews, MarTech Stack Comparisons, and Marketing Technology Guides.",
   "sameAs": [
     "https://www.facebook.com/martech.blog",
     "https://twitter.com/martechblog",

@@ -1,19 +1,37 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://martech.blog/#website",
+  name: "MarTech Blog",
+  alternateName: "MarTech Blog",
+  url: "https://martech.blog/",
+  publisher: { "@id": "https://martech.blog/#organization" },
+  about: [
+    { "@type": "Thing", name: "CRM software" },
+    { "@type": "Thing", name: "Marketing automation software" },
+    { "@type": "Thing", name: "Marketing analytics" },
+    { "@type": "Thing", name: "Customer identity resolution" },
+    { "@type": "Thing", name: "AI tools for marketing" }
+  ]
+};
 ---
 
 <BaseLayout
-  title="Marketing Software Reviews & Buying Guides | Martech.blog"
-  description="Compare marketing software by price, plan limits, and team fit. Browse buying guides, reviews, comparisons, and practical workflows."
+  title="MarTech Blog | Marketing Technology Reviews & Guides"
+  description="MarTech Blog is a marketing technology blog with software reviews, comparisons, and buying guides to help you choose tools that fit your team and budget."
   canonical="https://martech.blog/"
+  structuredData={structuredData}
 >
   <section class="hero home-hero">
     <div class="container hero__grid">
       <div class="home-hero__copy">
-        <p class="eyebrow">Marketing software reviews and guides</p>
-        <h1>Find marketing software that fits the way you work.</h1>
+        <p class="eyebrow">Independent marketing software reviews and guides</p>
+        <h1>Choose marketing technology that fits your team</h1>
         <p class="hero__lead">
-          A tool can look affordable until your contact list grows or your team needs another integration. Compare what each plan includes, where it falls short, and what it takes to put it to work.
+          The right software should fit the way you work, not the other way around. MarTech Blog helps you compare features, pricing, and plan limits so you can build a MarTech stack with confidence.
         </p>
         <form class="search" id="search-form" role="search" action="/search/" method="get">
           <label class="visually-hidden" for="q">Search reviews and guides</label>
@@ -21,8 +39,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <button class="btn btn--primary" type="submit">Search</button>
         </form>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="/best-tools/">Compare marketing software</a>
-          <a class="link-arrow" href="/blog/">Explore practical guides <span aria-hidden="true">→</span></a>
+          <a class="btn btn--primary" href="/best-tools/">Explore MarTech buying guides</a>
+          <a class="link-arrow" href="/blog/">Read marketing guides <span aria-hidden="true">→</span></a>
         </div>
         <p class="home-hero__proof">No paid rankings · Pricing checked at source · Testing limits disclosed</p>
       </div>
@@ -37,8 +55,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         />
         <span class="home-feature__copy">
           <span class="eyebrow">Featured checklist · CRM rollout</span>
-          <span class="home-feature__title">Plan a CRM rollout your team can use</span>
-          <span class="home-feature__link">Read the CRM rollout checklist <span aria-hidden="true">→</span></span>
+          <span class="home-feature__title">Make your next CRM rollout easier to manage</span>
+          <span class="home-feature__link">Get the CRM implementation checklist <span aria-hidden="true">→</span></span>
         </span>
       </a>
     </div>
@@ -48,14 +66,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="container">
       <div class="section__head">
         <span class="eyebrow">Customer data</span>
-        <h2 id="identity-hub">Customer identity resolution hub</h2>
-        <p>Understand how records are linked, compare the architecture choices, and plan a privacy-aware pilot.</p>
+        <h2 id="identity-hub">Make sense of customer identity resolution</h2>
+        <p>Customer records don't always tell the whole story. Learn how identity resolution connects them, what to look for in a platform, and how to plan a privacy-aware pilot.</p>
       </div>
       <div class="grid grid--2">
-        <a class="card" href="/blog/identity-resolution-platforms/"><h3>Understand identity resolution</h3><p>Learn how matching works and how to identify and correct errors.</p></a>
-        <a class="card" href="/best-tools/identity-resolution-tools/"><h3>Compare identity tools</h3><p>Shortlist platforms by architecture, workflow, and operating needs.</p></a>
-        <a class="card" href="/comparisons/cdp-vs-identity-resolution-platforms/"><h3>CDP or dedicated platform?</h3><p>Compare the trade-offs before adding another system.</p></a>
-        <a class="card" href="/tools/identity-resolution-stack-estimator/"><h3>Explore your matching approach</h3><p>Use identifier categories and privacy constraints to plan a safe starting point.</p></a>
+        <a class="card" href="/blog/identity-resolution-platforms/"><h3>How identity resolution works</h3><p>Start with the basics of matching records and spotting errors.</p></a>
+        <a class="card" href="/best-tools/identity-resolution-tools/"><h3>Compare identity resolution tools</h3><p>See how platforms differ in architecture, workflows, and operating needs.</p></a>
+        <a class="card" href="/comparisons/cdp-vs-identity-resolution-platforms/"><h3>CDP or dedicated identity platform?</h3><p>Understand what each approach does before adding another system.</p></a>
+        <a class="card" href="/tools/identity-resolution-stack-estimator/"><h3>Plan your matching approach</h3><p>Explore identifier categories and privacy constraints for your use case.</p></a>
       </div>
     </div>
   </section>
@@ -64,44 +82,44 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="container">
       <div class="section__head">
         <span class="eyebrow">Find your starting point</span>
-        <h2 id="decisions">What are you choosing or working on?</h2>
-        <p>Compare software for a specific job, or find a guide to help you put it to work.</p>
+        <h2 id="decisions">Find the best MarTech tools for the job</h2>
+        <p>Start with what you need to do. Our MarTech buying guides help you weigh the options, and our <a href="/tools/">free marketing tools and calculators</a> help you work through the numbers.</p>
       </div>
       <div class="home-decision-list">
         <a class="home-decision" href="/tools/crm-cost-calculator/">
           <span class="home-decision__label">Free planning tool</span>
-          <span class="home-decision__title">Compare CRM costs over three years</span>
-          <span class="home-decision__detail">Model your quotes, onboarding, contacts, and renewals before choosing.</span>
+          <span class="home-decision__title">Work out the cost of a CRM</span>
+          <span class="home-decision__detail">Compare your quotes, onboarding costs, contact growth, and renewals over three years.</span>
           <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/crm-software/">
           <span class="home-decision__label">Choosing software</span>
-          <span class="home-decision__title">A CRM for your sales process</span>
-          <span class="home-decision__detail">Compare pipeline features, plan limits, and setup needs before you choose.</span>
+          <span class="home-decision__title">Find CRM software that fits your sales process</span>
+          <span class="home-decision__detail">Compare pipeline features, plan limits, and the work involved in getting started.</span>
           <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/email-marketing/">
           <span class="home-decision__label">Choosing software</span>
-          <span class="home-decision__title">An email marketing platform</span>
-          <span class="home-decision__detail">Check contact limits, automation, deliverability features, and price.</span>
+          <span class="home-decision__title">Choose an email marketing platform</span>
+          <span class="home-decision__detail">Look beyond the starting price to contact limits, automation, and deliverability features.</span>
           <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/marketing-automation/">
           <span class="home-decision__label">Choosing software</span>
-          <span class="home-decision__title">Marketing automation</span>
-          <span class="home-decision__detail">Compare workflow triggers, CRM connections, and the cost of scaling.</span>
+          <span class="home-decision__title">Compare marketing automation software</span>
+          <span class="home-decision__detail">See which tools support your workflows, connect to your CRM, and fit your budget as you grow.</span>
           <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/analytics-attribution/">
           <span class="home-decision__label">Measuring campaigns</span>
-          <span class="home-decision__title">Analytics and attribution</span>
-          <span class="home-decision__detail">Compare web analytics, revenue attribution, and campaign reporting.</span>
+          <span class="home-decision__title">Make sense of marketing analytics</span>
+          <span class="home-decision__detail">Explore tools for web analytics, attribution, and campaign reporting.</span>
           <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/ai-marketing-tools/">
           <span class="home-decision__label">Choosing software</span>
-          <span class="home-decision__title">AI tools for marketing work</span>
-          <span class="home-decision__detail">Match tools to recurring tasks, then check data rules and usage limits.</span>
+          <span class="home-decision__title">Find AI tools for marketing tasks</span>
+          <span class="home-decision__detail">Choose tools for the work you actually do, with a close look at data rules and usage limits.</span>
           <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -113,28 +131,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="section__row">
         <div class="section__head">
           <span class="eyebrow">Marketing operations</span>
-          <h2 id="workflows">Set up and maintain the systems behind your marketing</h2>
-          <p>Buying the tool is only the start. These guides help you roll it out, keep it working, and understand the results.</p>
+          <h2 id="workflows">Get more from the tools you already use</h2>
+          <p>Good software still needs a thoughtful setup. These marketing technology guides help you put your tools to work and make sense of the results.</p>
         </div>
-        <a class="link-arrow" href="/blog/">Browse all guides <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/blog/">Browse marketing technology guides <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-article-list">
         <a class="home-article" href="/blog/email-deliverability-checklist/">
           <span class="home-article__topic">Email operations</span>
           <span class="home-article__title">Email deliverability checklist</span>
-          <span class="home-article__detail">Review authentication, subscriber expectations, and monitoring before sending.</span>
+          <span class="home-article__detail">Check authentication, subscriber expectations, and monitoring before your next send.</span>
           <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-article" href="/blog/google-search-console-monthly-review/">
           <span class="home-article__topic">Search measurement</span>
           <span class="home-article__title">A monthly Google Search Console review</span>
-          <span class="home-article__detail">Turn query and page data into a short list of useful next actions.</span>
+          <span class="home-article__detail">Use your search queries and page data to decide what to improve next.</span>
           <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-article" href="/blog/utm-campaign-tracking-guide/">
           <span class="home-article__topic">Campaign measurement</span>
           <span class="home-article__title">A practical guide to UTM campaign tracking</span>
-          <span class="home-article__detail">Keep campaign links consistent so reports are easier to interpret.</span>
+          <span class="home-article__detail">Build consistent campaign links and make your reports easier to read.</span>
           <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -145,26 +163,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="container">
       <div class="section__row">
         <div class="section__head">
-          <span class="eyebrow">Comparing two finalists?</span>
-          <h2 id="comparisons">See where the products differ</h2>
-          <p>Already have a shortlist? Compare setup, features, and costs side by side, then open a review for the details.</p>
+          <span class="eyebrow">Choosing between two tools?</span>
+          <h2 id="comparisons">See how your options stack up</h2>
+          <p>Our marketing technology comparisons put features, setup, and costs side by side, so you can see which trade-offs matter to your team.</p>
         </div>
-        <a class="link-arrow" href="/comparisons/">Browse all comparisons <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/comparisons/">Browse MarTech comparisons <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-comparison-list">
         <a class="home-comparison" href="/comparisons/hubspot-vs-salesforce/">
           <span class="home-comparison__title">HubSpot vs Salesforce</span>
-          <span class="home-comparison__detail">Compare setup, customization, and costs for teams with different sales needs.</span>
+          <span class="home-comparison__detail">Weigh ease of setup, customization, and costs for your sales team.</span>
           <span class="home-comparison__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-comparison" href="/comparisons/activecampaign-vs-hubspot/">
           <span class="home-comparison__title">ActiveCampaign vs HubSpot</span>
-          <span class="home-comparison__detail">See how an automation-focused platform compares with a broader CRM suite.</span>
+          <span class="home-comparison__detail">See how an automation-focused platform stacks up against a broader CRM suite.</span>
           <span class="home-comparison__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-comparison" href="/comparisons/semrush-vs-ahrefs/">
           <span class="home-comparison__title">Semrush vs Ahrefs</span>
-          <span class="home-comparison__detail">Compare SEO research, reporting, and plan costs.</span>
+          <span class="home-comparison__detail">Compare SEO research tools, reporting, and plan costs.</span>
           <span class="home-comparison__arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -175,11 +193,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="container home-method__inner">
       <div>
         <span class="eyebrow">How we review software</span>
-        <h2 id="method">See how we reach each recommendation.</h2>
+        <h2 id="method">How we make our recommendations</h2>
       </div>
       <div class="home-method__copy">
-        <p>We compare tools using a consistent framework and check published prices at the source. If an assessment relies on vendor documentation rather than hands-on testing, we say so. Vendors can't pay for a higher ranking.</p>
-        <a class="link-arrow" href="/about/#research-process">Read our research process <span aria-hidden="true">→</span></a>
+        <p>Our independent MarTech reviews and software comparisons look at features, pricing, integrations, and the teams a product may suit. We check published pricing against vendor sources and show when it was verified.</p>
+        <p>When we rely on vendor documentation instead of hands-on testing, we say so. Vendors can't pay for a higher ranking.</p>
+        <p>Explore our <a href="/reviews/">marketing software reviews</a> or see how we research each recommendation.</p>
+        <a class="link-arrow" href="/about/#research-process">Read our review process <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

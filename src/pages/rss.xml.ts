@@ -3,6 +3,9 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "Marketing KPIs: choose numbers that help you decide", description: "Choose and define measures that support real marketing decisions.", path: "/blog/marketing-kpis/", category: "Marketing measurement" },
+  { title: "SEO project plan: turn a search audit into work you can ship", description: "Prioritize search work, assign owners, and verify changes after release.", path: "/blog/seo-project-plan/", category: "Search operations" },
+  { title: "SEO visibility: what your search reports do and don't show", description: "Interpret search visibility metrics and investigate changes in context.", path: "/blog/seo-visibility/", category: "Search measurement" },
   { title: "Backlink building strategy: earn relevant references", description: "Earn relevant references, recover broken links, and avoid manipulative tactics.", path: "/blog/backlink-building-strategy/", category: "Search and digital PR" },
   { title: "SEO-friendly website design: a practical launch checklist", description: "Plan navigation, mobile layouts, technical access, and safer launches.", path: "/blog/seo-friendly-website-design/", category: "Website planning" },
   { title: "SEO vs SEM: organic and paid search compared", description: "Compare organic and paid search costs, control, timing, and measurement.", path: "/blog/seo-vs-sem/", category: "Search strategy" },

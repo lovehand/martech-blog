@@ -3,6 +3,9 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "AI content marketing: a practical editorial workflow", description: "Use AI assistance with a clear brief, source checks, and human review.", path: "/blog/ai-content-marketing/", category: "Content operations" },
+  { title: "Global content strategy: plan and localize for each market", description: "Adapt useful content for each market and coordinate local review.", path: "/blog/global-content-strategy/", category: "Content strategy" },
+  { title: "Content marketing for professional services: a practical guide", description: "Answer client questions and show expertise while protecting confidentiality.", path: "/blog/content-marketing-for-professional-services/", category: "Professional services" },
   { title: "Benefits of content marketing: what to expect and measure", description: "Assess potential benefits, the work involved, and the evidence behind results.", path: "/blog/benefits-of-content-marketing/", category: "Content strategy" },
   { title: "Content marketing vs advertising: how to choose and combine them", description: "Compare costs, control, and measurement before choosing how to reach readers.", path: "/blog/content-marketing-vs-advertising/", category: "Marketing decisions" },
   { title: "Content marketing vs digital marketing: how they fit together", description: "See how content fits into a broader digital marketing program.", path: "/blog/content-marketing-vs-digital-marketing/", category: "Marketing strategy" },

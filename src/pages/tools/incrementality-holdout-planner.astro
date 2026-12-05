@@ -3,17 +3,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const title = "Incrementality & Holdout Test Planner | Free Tool";
-const description = "Plan and run holdout (geo-lift) or audience tests to measure lift from paid media spend. Calculate required sample size, test duration, and minimum detectable effect before changing budgets.";
+const description = "Plan a paid media holdout test with estimated sample size, test duration, minimum detectable lift, and projected contribution using your own assumptions.";
 const canonical = "https://martech.blog/tools/incrementality-holdout-planner/";
 
 const tocItems = [
   { id: "overview", label: "Overview of incrementality testing" },
-  { id: "how-it-works", label: "How it works (holdouts, geo-lift)" },
+  { id: "how-it-works", label: "How holdout tests work" },
   { id: "inputs", label: "Inputs needed" },
   { id: "sample-size", label: "Sample size & duration calculator" },
   { id: "detect-effect", label: "Minimum detectable effect" },
   { id: "impact", label: "Projected impact" },
-  { id: "interpretation", label: "Interpret results" }
+  { id: "interpretation", label: "Interpret results" },
+  { id: "faq", label: "Frequently asked questions" }
 ];
 
 const faqs = [
@@ -31,6 +32,7 @@ const structuredData = {
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
+---
 
 <BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
   <section class="page-hero">
@@ -38,7 +40,7 @@ const structuredData = {
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Incrementality &amp; Holdout Test Planner</span></nav>
       <span class="eyebrow">Free incrementality planner</span>
       <h1>Incrementality &amp; Holdout Test Planner</h1>
-      <p class="lead">Plan holdout and geo-lift tests to prove paid media lift before you scale the budget. Enter your assumptions to get a required test duration and minimum detectable effect.</p>
+      <p class="lead">Estimate the audience and time needed to test whether paid media causes more conversions. Enter your baseline conversion rate, expected lift, eligible monthly traffic, and holdout split to plan a test before changing your budget.</p>
       <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
     </div>
   </section>
@@ -47,39 +49,47 @@ const structuredData = {
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <div class="callout">
-        <p><strong>Before you plan:</strong> This tool runs from your own inputs and does not fetch live data or run a statistical analysis on results. It helps you size a holdout experiment and find a break-even point for a typical order, before you change budget or traffic routing.</p>
+        <p><strong>Before you plan:</strong> This tool uses your assumptions to estimate a sample size and duration. It does not access your analytics, assign visitors, or analyze completed experiment results. A sample-size estimate is not a guarantee that a test will detect a real effect.</p>
       </div>
 
       <h2 id="overview">Overview of incrementality testing</h2>
-      <p>Incrementality testing answers a specific question: <strong "did paid media cause this increase in sales, conversions, or revenue?"</strong> Attribution models assign credit to touchpoints, but they cannot observe every influence on a purchase. Holdout tests, geo-lift tests, and other incrementality approaches isolate true causal impact instead of association.</p>
-      <p>Brands use these tests to decide whether to scale paid spend in a channel or region, to justify changing bids, and to compare campaign changes (creative, offer, pricing) against baseline.</p>
+      <p>Incrementality testing asks whether an advertising treatment caused outcomes that would not otherwise have happened. The practical comparison is between a group eligible to receive a campaign and a comparable control group that is deliberately held out. The difference in conversion rates is an estimate of lift, subject to the quality of the assignment and the assumptions of the analysis.</p>
+      <p>Attribution systems assign credit to touchpoints according to a chosen rule. That can help describe a customer journey, but it does not by itself show what would have happened without an ad. A person may see an ad and later purchase for another reason. A randomized holdout creates a counterfactual comparison; a geographic test can provide one when random assignment is not feasible.</p>
+      <p>Use an incrementality test when a budget decision depends on causal impact: whether to scale a channel, change a bid strategy, launch a promotion, or keep advertising in a region. Define the decision and the primary outcome before the test. This planner is a starting point for audience-size planning, not a substitute for an experiment design, implementation, or analysis.</p>
 
-      <h2 id="how-it-works">How it works (holdouts, geo-lift)</h2>
+      <h2 id="how-it-works">How does a holdout or geo-lift test work?</h2>
       <ul>
-        <li><strong>Holdout test:</strong> Randomly assign a control fraction of traffic that does not see the campaign. Compare control vs. campaign group conversion rates and revenue. The lift is the difference in conversion rates, adjusted for the traffic split.</li>
-        <li><strong>Geo-lift test:</strong> Switch off paid ads in one region (city, state, country) for a defined period and compare that region's organic sales with a matching region where paid media remained on. The difference is attributed to paid media.</li>
-        <li>Both require a defined observation period, a control group that sees the same underlying site behavior, and a comparison of the same reporting definition (orders, revenue, conversion events, dates).</li>
+        <li><strong>Audience holdout:</strong> Randomly assign eligible people or households to a treatment group and a control group. The treatment group can receive the campaign; the control group is suppressed from it. Compare outcomes for both groups on an intention-to-treat basis when possible.</li>
+        <li><strong>Geographic test:</strong> Select treatment and control regions that are similar enough to compare, then change media exposure in the treatment regions. Geo tests may use matched markets or a pre/post model; they need more care than a simple comparison because regions can differ and outside events can affect them.</li>
+        <li><strong>Outcome definition:</strong> Use the same conversion event, attribution window, eligibility rules, and observation period for both groups. Keep the assignment stable and record exclusions before looking at results.</li>
       </ul>
+      <p>A holdout split is the share of the total eligible audience assigned to control. For example, a 10% holdout leaves about 90% in treatment. A smaller control group preserves more treatment reach but reduces the information available from the control arm. This planner accounts for the uneven split in its approximate sample estimate; it does not decide which split is operationally or commercially appropriate.</p>
 
       <h2 id="inputs">Inputs needed</h2>
-      <p>Enter your planning assumptions below. You can also load a worked example with the <em>Load example</em> button.</p>
+      <p>Use a consistent audience, conversion event, and time period. Monthly eligible traffic should be the number of unique people or units that can actually be assigned to the experiment, not page views or total site sessions unless those are your true randomization units. Ad spend should represent the treatment media spend for one month. An average contribution value is optional; leave it blank if you only want audience planning.</p>
+      <p>Enter your planning assumptions below. Use <em>Load example inputs</em> to see a fictional scenario; it does not represent a benchmark or a forecast for your account.</p>
       <div data-record-tool id="ipl-planner">
         <section class="card">
           <form id="ipl-form" class="tool-form" novalidate>
             <div class="tool-field">
-              <label for="ipl-ad-spend"><strong>Monthly ad spend (total, one period)</strong></label>
+              <label for="ipl-ad-spend"><strong>Monthly treatment ad spend</strong></label>
               <input id="ipl-ad-spend" name="adSpend" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" placeholder="2000" required aria-describedby="ipl-ad-spend-help">
-              <small id="ipl-ad-spend-help">Total ad spend for the period you are testing.</small>
+              <small id="ipl-ad-spend-help">Spend for the campaign or treatment group in one month, in the selected currency.</small>
             </div>
             <div class="tool-field">
-              <label for="ipl-baseline-cvr"><strong>Baseline conversion rate (0 to 1)</strong></label>
-              <input id="ipl-baseline-cvr" name="baselineCvr" type="number" min="0" max="1" step="0.000001" placeholder="0.04" required aria-describedby="ipl-baseline-cvr-help">
-              <small id="ipl-baseline-cvr-help">Organic or control-group conversion rate for the same period.</small>
+              <label for="ipl-baseline-cvr"><strong>Baseline conversion rate (%)</strong></label>
+              <input id="ipl-baseline-cvr" name="baselineCvr" type="number" min="0.000001" max="99.999999" step="any" inputmode="decimal" placeholder="4" required aria-describedby="ipl-baseline-cvr-help">
+              <small id="ipl-baseline-cvr-help">The control or comparable audience conversion rate. Enter 4 for 4%.</small>
             </div>
             <div class="tool-field">
               <label for="ipl-expected-lift"><strong>Expected lift %</strong></label>
-              <input id="ipl-expected-lift" name="expectedLift" type="number" min="0" max="500" step="0.1" placeholder="25" aria-describedby="ipl-expected-lift-help">
-              <small id="ipl-expected-lift-help">The lift you expect from the paid media, in percent.</small>
+              <input id="ipl-expected-lift" name="expectedLift" type="number" min="0.1" max="500" step="any" inputmode="decimal" placeholder="25" required aria-describedby="ipl-expected-lift-help">
+              <small id="ipl-expected-lift-help">Relative increase over baseline. A 25% lift on a 4% baseline is a 5% treatment rate.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ipl-monthly-traffic"><strong>Eligible visitors per month</strong></label>
+              <input id="ipl-monthly-traffic" name="monthlyTraffic" type="number" min="1" max="1000000000000" step="1" inputmode="numeric" placeholder="50000" required aria-describedby="ipl-monthly-traffic-help">
+              <small id="ipl-monthly-traffic-help">Unique eligible experiment units available to both arms combined in a typical month.</small>
             </div>
             <div class="tool-field">
               <label for="ipl-confidence"><strong>Confidence level</strong></label>
@@ -91,9 +101,25 @@ const structuredData = {
               <small>Lower levels need smaller samples. Most test planners use 80% or 90%.</small>
             </div>
             <div class="tool-field">
+              <label for="ipl-currency"><strong>Currency</strong></label>
+              <select id="ipl-currency" name="currency">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="CAD">CAD</option>
+                <option value="AUD">AUD</option>
+              </select>
+              <small>Use the same currency for ad spend and contribution per conversion.</small>
+            </div>
+            <div class="tool-field">
               <label for="ipl-holdout-split"><strong>Holdout traffic split (%)</strong></label>
-              <input id="ipl-holdout-split" name="holdoutSplit" type="number" min="0" max="99" step="0.1" placeholder="10" aria-describedby="ipl-holdout-split-help">
-              <small id="ipl-holdout-split-help">The fraction of total traffic assigned to the control group (e.g., 10 = 10%).</small>
+              <input id="ipl-holdout-split" name="holdoutSplit" type="number" min="1" max="99" step="any" inputmode="decimal" placeholder="10" required aria-describedby="ipl-holdout-split-help">
+              <small id="ipl-holdout-split-help">Share of eligible traffic assigned to control, from 1% to 99%.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ipl-contribution"><strong>Contribution per conversion (optional)</strong></label>
+              <input id="ipl-contribution" name="contribution" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" placeholder="80" aria-describedby="ipl-contribution-help">
+              <small id="ipl-contribution-help">Contribution after variable costs, in the selected currency. Used only for the illustrative impact estimate.</small>
             </div>
 
             <p class="tool-form__note">All calculations run in your browser. Nothing you enter is submitted or saved by this tool.</p>
@@ -101,33 +127,74 @@ const structuredData = {
             <button type="button" class="btn btn--ghost" id="ipl-load-example">Load example inputs</button>
           </form>
           <p id="ipl-status" class="tool-status" role="status" aria-live="polite"></p>
-          <p class="tool-note"><small>Outputs are illustrative planning estimates based on simple normal approximations.</small></p>
+          <p class="tool-note"><small>Outputs use a two-sided normal approximation and assume 80% statistical power. Real tests can require more sample because of clustering, repeated looks, noncompliance, seasonality, or other design effects.</small></p>
           <noscript><p>Enable JavaScript to run the planner.</p></noscript>
         </section>
-        <section class="card" hidden>
-          <h2>Plan results</h2>
-          <div id="ipl-results"></div>
+        <section class="card" id="ipl-results" aria-labelledby="ipl-results-heading" hidden>
+          <h2 id="ipl-results-heading">Your holdout test plan</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Planning estimate</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Total eligible sample needed</th><td id="ipl-result-total"></td></tr>
+                <tr><th scope="row">Control group sample</th><td id="ipl-result-control"></td></tr>
+                <tr><th scope="row">Treatment group sample</th><td id="ipl-result-treatment"></td></tr>
+                <tr><th scope="row">Estimated test duration</th><td id="ipl-result-duration"></td></tr>
+                <tr><th scope="row">Approximate one-month minimum detectable lift</th><td id="ipl-result-mde"></td></tr>
+                <tr><th scope="row">Expected incremental conversions during test</th><td id="ipl-result-conversions"></td></tr>
+                <tr><th scope="row">Estimated treatment spend during test</th><td id="ipl-result-spend"></td></tr>
+                <tr><th scope="row">Estimated incremental contribution</th><td id="ipl-result-contribution"></td></tr>
+                <tr><th scope="row">Contribution after treatment spend</th><td id="ipl-result-net"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tool-note">The lift and contribution rows are scenarios based on your expected lift, not measured experiment outcomes. The MDE is for one month of the traffic you entered.</p>
         </section>
       </div>
 
-      <h2 id= sample-size>Sample size &amp; duration calculator</h2>
-      <p>The planner estimates a required visitor count per arm using a normal approximation with a simple z-score for the chosen confidence level. More traffic gives you a shorter test at the same detectable effect.</p>
+      <h2>How should you choose a holdout percentage?</h2>
+      <p>Choose the control share based on the decision's value, the available audience, and the risk of withholding media from control. A larger control group usually improves the precision of the control-rate estimate, but it also means fewer eligible units receive the campaign. A smaller control group preserves more treatment reach, while the reduced control sample can increase the total audience needed to detect the same lift.</p>
+      <p>There is no universally correct holdout percentage. A mature, high-volume program may support a modest control share, while a low-volume campaign or a small expected effect may need a larger control group or a longer test. Discuss the trade-off with the campaign owner and whoever is responsible for measurement. If the audience is split by household or account, use that real assignment unit in your traffic estimate rather than counting individual devices or sessions.</p>
+      <p>Keep random assignment separate from ad delivery where possible. If users assigned to control can still receive the campaign through another device, channel, or account, contamination can make the groups more alike and hide the true effect. Suppression lists, identity resolution, eligibility rules, and campaign overlap should be checked before launch. Document exceptions instead of removing inconvenient records after seeing the results.</p>
 
-      <h2 id=detect-effect>Minimum detectable effect</h2>
-      <p>If order-level contribution (net revenue minus variable costs) is known, you can compare it with your ad spend. The break-even point is the ad cost per order that consumes all contribution, and break-even ROAS is net revenue per order divided by contribution.</p>
+      <h2 id="sample-size">How many visitors and how much time does a holdout test need?</h2>
+      <p>The planner estimates a total eligible audience large enough to compare a baseline conversion rate with the treatment conversion rate implied by your expected relative lift. It then splits that total according to your holdout percentage and divides it by eligible monthly traffic to estimate duration. A 10% holdout therefore assigns 10% of the planned sample to control and 90% to treatment.</p>
+      <p>The sample estimate uses a two-sided normal approximation for two independent proportions, your selected confidence level, and a fixed 80% power assumption. It estimates the sample required if the treatment rate is baseline conversion rate multiplied by one plus the expected lift. For example, a 4% baseline and 25% relative lift imply a 5% treatment conversion rate; the absolute difference is one percentage point.</p>
+      <p>Smaller expected lifts need larger samples because the groups' conversion rates are harder to distinguish. Lower baseline conversion rates can also mean that more eligible visitors are needed to observe enough conversions. A more uneven holdout split generally requires more total visitors because one arm contains less information. The duration calculation assumes the traffic you entered is consistently available each month and can be split without additional loss.</p>
+      <p>The estimate does not include a ramp-up period, delayed conversions, repeat visitors, cross-device identity gaps, or the possibility that some people assigned to treatment do not actually receive an ad. If you have a clustered design, such as assigning whole stores, households, or regions, the effective sample size may be much smaller than the number of visitors. Use a design effect or consult an experiment analyst before relying on this simple estimate.</p>
+      <p>Consider the run time as a planning floor, not a calendar promise. Campaign delivery can vary by weekday, auction conditions, season, or budget pacing. A test that spans too few full business cycles can produce a misleading result even if the calculator's visitor count is met. Predefine the test end date or stopping rule rather than checking significance repeatedly and stopping as soon as the result looks favorable.</p>
+      <p>For a simplified two-arm calculation, the total sample estimate is approximately the square of the sum of the confidence and power z-scores, multiplied by the estimated conversion-rate variance in each arm, divided by the squared difference between the baseline and treatment rates. The control and treatment variance terms are adjusted for their shares of the total sample. This approximation explains why lower expected lift and more uneven allocation tend to increase the sample size.</p>
+      <p>For example, if the baseline is 4% and the expected relative lift is 25%, the implied treatment rate is 5%. The absolute difference is one percentage point, not 25 percentage points. The planner uses that difference, the selected confidence level, the fixed power assumption, and the requested holdout split to estimate the visitor count. The example only describes the inputs; your own traffic quality and test setup determine whether the estimate is useful.</p>
 
-      <h2 id=impact>Projected impact</h2>
-      <p>Using the expected lift and baseline conversion, estimate the additional conversions and revenue you would need to see to support your decision to scale budget.</p>
+      <h2 id="detect-effect">What is the minimum detectable effect?</h2>
+      <p>The minimum detectable effect (MDE) is the smallest difference this plan is designed to distinguish from the baseline under its assumptions. The page estimates a one-month MDE from the monthly traffic you entered, your holdout split, your baseline conversion rate, the selected confidence level, and 80% power. It reports the result as a relative lift over baseline, which makes it easier to compare with the expected-lift input.</p>
+      <p>MDE is not the lift your campaign will produce and is not a threshold that proves a campaign worked. If the true effect is smaller than the MDE, a test may not detect it even when the effect is real. If the test detects a difference, statistical evidence alone does not establish that the impact is profitable or that the campaign caused it; implementation and measurement quality still matter.</p>
+      <p>A planned MDE should be tied to the smallest business effect that would change your decision. If a smaller lift would still justify the spend, plan for a smaller MDE by increasing eligible sample, extending the observation period, or improving the design. Avoid choosing an unrealistically large effect just to make a short test appear adequately powered.</p>
+      <p>Confidence and power answer different questions. The selected confidence level controls the two-sided threshold used by this approximation; power is the assumed chance of detecting the specified effect if that effect is real. The planner fixes power at 80% so the input form stays simple. Raising confidence or power generally increases the required audience. A formal analysis plan may choose different values and account for sequential testing or multiple comparisons.</p>
 
-      <h2 id=interpretation>Interpret results</h2>
+      <h2>What assumptions can make a holdout estimate misleading?</h2>
+      <p>A useful experiment needs more than enough visitors. Assignment should be random and implemented consistently, the outcome should be measured the same way in both groups, and the treatment should be sufficiently distinct from the control. If other campaigns reach both groups, if people cross between arms, or if tracking changes mid-test, the observed difference may not answer the original question.</p>
+      <p>Conversion rates can also vary over time. Holidays, promotions, inventory changes, pricing updates, weather, or a product launch can change purchase behavior independently of the ad. Randomization helps balance shared influences on average, but a very short test or a small audience can still be imbalanced. Plan a window that covers the normal buying cycle and note major events that overlap it.</p>
+      <p>Use the actual unit of randomization when counting traffic. If a family, company account, or geographic market is assigned as one unit, its members are not independent observations. A visitor-level calculation can overstate the effective sample in those settings. Clustered and geo experiments need specialized design and analysis; treat this page's result as an initial estimate only.</p>
+      <p>Finally, decide whether the outcome is a click, lead, purchase, or contribution event before launch. Avoid changing the primary metric after examining the results. Secondary metrics can explain the mechanism or reveal a guardrail issue, but testing many outcomes increases the chance that one appears favorable by coincidence. Record the chosen metric, exclusion rules, test dates, and decision threshold in advance.</p>
+
+      <h2 id="impact">How should you interpret the projected impact?</h2>
+      <p>When you enter contribution per conversion, the planner multiplies it by the expected incremental conversions in the treatment audience over the estimated test duration. It also scales monthly treatment spend by that duration and subtracts that spend from the modeled contribution. These figures are a scenario, not a forecast or a result from your ad account. Without a contribution input, the planner leaves the financial impact unavailable.</p>
+      <p>Use contribution after variable costs rather than gross order value when the decision is whether media is economically worthwhile. Keep the amount and spend in the same currency and use a contribution definition that includes the costs relevant to your business, such as discounts, refunds, payment fees, and fulfillment where appropriate. If contribution is uncertain, test a conservative and an optimistic case outside this page.</p>
+      <p>The impact estimate assumes the expected relative lift applies to all treatment traffic for the entire test and that the baseline rate is stable. It does not include spillover into the holdout, delayed purchases, budget saturation, customer lifetime value, or a change in ad delivery as the campaign scales. Do not treat projected contribution as causal evidence or as a substitute for reading the completed experiment.</p>
+
+      <h2 id="interpretation">How should you interpret completed test results?</h2>
       <ul>
-        <li>Compare the observed lift from your test against the expected lift and significance before scaling spend.</li>
-        <li>Report results with the reporting definition you used (orders, revenue, conversion events) and the observation period.</li>
-        <li>Check fixed overhead, excluded costs, and attribution definitions before setting a budget target.</li>
+        <li><strong>Read the design first:</strong> Confirm who was eligible, how assignment worked, which units were excluded, and whether the control was actually suppressed from the campaign.</li>
+        <li><strong>Compare like with like:</strong> Use the same conversion definition and observation window for both arms. Account for delayed conversions consistently.</li>
+        <li><strong>Report uncertainty:</strong> Include the effect estimate and an uncertainty interval, not only a significance label or a point estimate.</li>
+        <li><strong>Check execution:</strong> Look for imbalanced assignment, tracking changes, spillover, missing events, and changes in campaign delivery during the test.</li>
+        <li><strong>Connect results to economics:</strong> Apply relevant contribution, media cost, and operational constraints before deciding whether to scale.</li>
+        <li><strong>Keep the decision rule:</strong> Document the test window and stopping rule. Do not repeatedly peek and stop early unless the analysis plan explicitly supports sequential testing.</li>
       </ul>
 
-      <h2 id=faq>Frequently asked questions</h2>
-      <div class=faq>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
         {faqs.map(({ question, answer }) => (
           <details>
             <summary>{question}</summary>
@@ -138,3 +205,192 @@ const structuredData = {
     </article>
   </div>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#ipl-form");
+  const results = document.querySelector<HTMLElement>("#ipl-results");
+  const status = document.querySelector<HTMLElement>("#ipl-status");
+  const outputs = {
+    total: document.querySelector<HTMLElement>("#ipl-result-total"),
+    control: document.querySelector<HTMLElement>("#ipl-result-control"),
+    treatment: document.querySelector<HTMLElement>("#ipl-result-treatment"),
+    duration: document.querySelector<HTMLElement>("#ipl-result-duration"),
+    mde: document.querySelector<HTMLElement>("#ipl-result-mde"),
+    conversions: document.querySelector<HTMLElement>("#ipl-result-conversions"),
+    spend: document.querySelector<HTMLElement>("#ipl-result-spend"),
+    contribution: document.querySelector<HTMLElement>("#ipl-result-contribution"),
+    net: document.querySelector<HTMLElement>("#ipl-result-net")
+  };
+  type OutputId = keyof typeof outputs;
+
+  const zScores: Record<string, number> = {
+    "0.8": 1.2816,
+    "0.9": 1.6449,
+    "0.95": 1.96
+  };
+  const zPower = 0.8416;
+  const numberFormat = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6 });
+
+  if (form && results && status && Object.values(outputs).every((output) => output !== null)) {
+    form.addEventListener("input", () => {
+      results.hidden = true;
+      status.textContent = "";
+    });
+
+    form.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      results.hidden = true;
+      status.textContent = "";
+
+      const data = new FormData(form);
+      const readNumber = (name: string) => {
+        const value = data.get(name);
+        return typeof value === "string" && value.trim() !== "" ? Number(value) : NaN;
+      };
+      const adSpend = readNumber("adSpend");
+      const baselinePercent = readNumber("baselineCvr");
+      const expectedLift = readNumber("expectedLift");
+      const monthlyTraffic = readNumber("monthlyTraffic");
+      const holdoutPercent = readNumber("holdoutSplit");
+      const contributionPerConversion = readNumber("contribution");
+      const confidence = data.get("confidence");
+      const currency = data.get("currency");
+      const zAlpha = typeof confidence === "string" ? zScores[confidence] : undefined;
+      const baseline = baselinePercent / 100;
+      const treatmentRate = baseline * (1 + expectedLift / 100);
+      const controlShare = holdoutPercent / 100;
+      const treatmentShare = 1 - controlShare;
+      const invalid = (value: number, min: number, max: number) =>
+        !Number.isFinite(value) || value < min || value > max;
+
+      if (
+        invalid(adSpend, 0, 1e12) ||
+        invalid(baselinePercent, 0.000001, 99.999999) ||
+        invalid(expectedLift, 0.1, 500) ||
+        invalid(monthlyTraffic, 1, 1e12) ||
+        !Number.isInteger(monthlyTraffic) ||
+        invalid(holdoutPercent, 1, 99) ||
+        (Number.isFinite(contributionPerConversion) && invalid(contributionPerConversion, 0, 1e12)) ||
+        typeof currency !== "string" ||
+        !["USD", "EUR", "GBP", "CAD", "AUD"].includes(currency) ||
+        !zAlpha ||
+        !Number.isFinite(treatmentRate) ||
+        treatmentRate >= 1
+      ) {
+        status.textContent = "Enter valid values in every required field. The implied treatment conversion rate must be below 100%; leave optional contribution blank or enter a non-negative amount.";
+        return;
+      }
+
+      const difference = treatmentRate - baseline;
+      const varianceTerm =
+        baseline * (1 - baseline) / controlShare +
+        treatmentRate * (1 - treatmentRate) / treatmentShare;
+      const requiredTotal = ((zAlpha + zPower) ** 2 * varianceTerm) / difference ** 2;
+      const roundedTotal = Math.ceil(requiredTotal);
+      const controlCount = Math.ceil(roundedTotal * controlShare);
+      const treatmentCount = roundedTotal - controlCount;
+      const durationMonths = roundedTotal / monthlyTraffic;
+      const monthlyControl = monthlyTraffic * controlShare;
+      const monthlyTreatment = monthlyTraffic * treatmentShare;
+      const standardError = Math.sqrt(
+        baseline * (1 - baseline) * (1 / monthlyControl + 1 / monthlyTreatment)
+      );
+      const mdeAbsolute = (zAlpha + zPower) * standardError;
+      const mdeRelative = mdeAbsolute < 1 - baseline ? (mdeAbsolute / baseline) * 100 : null;
+      const incrementalConversions = monthlyTraffic * treatmentShare * difference * durationMonths;
+      const totalSpend = adSpend * durationMonths;
+      const hasContribution = Number.isFinite(contributionPerConversion);
+      const incrementalContribution = hasContribution
+        ? incrementalConversions * contributionPerConversion
+        : null;
+      const contributionAfterSpend = incrementalContribution === null
+        ? null
+        : incrementalContribution - totalSpend;
+      const calculatedValues = [
+        requiredTotal,
+        durationMonths,
+        standardError,
+        incrementalConversions,
+        totalSpend,
+        incrementalContribution,
+        contributionAfterSpend
+      ].filter((value): value is number => value !== null);
+
+      if (
+        calculatedValues.some((value) => !Number.isFinite(value)) ||
+        roundedTotal > 1e15 ||
+        controlCount < 1 ||
+        treatmentCount < 1
+      ) {
+        status.textContent = "These assumptions produce an estimate outside the reliable calculation range. Try a larger expected lift or a baseline conversion rate closer to your observed data.";
+        return;
+      }
+
+      const write = (id: OutputId, value: string) => {
+        const output = outputs[id];
+        if (output) output.textContent = value;
+      };
+      const formatCurrency = (value: number) =>
+        new Intl.NumberFormat(undefined, {
+          style: "currency",
+          currency,
+          maximumSignificantDigits: 6
+        }).format(value);
+      write("total", numberFormat.format(roundedTotal));
+      write("control", `${numberFormat.format(controlCount)} (${numberFormat.format(holdoutPercent)}%)`);
+      write("treatment", `${numberFormat.format(treatmentCount)} (${numberFormat.format(treatmentShare * 100)}%)`);
+      write("duration", `${numberFormat.format(durationMonths)} months`);
+      write(
+        "mde",
+        mdeRelative === null
+          ? "Not detectable within the possible conversion-rate range at this traffic level"
+          : `${numberFormat.format(mdeRelative)}% relative lift`
+      );
+      write("conversions", numberFormat.format(incrementalConversions));
+      write("spend", formatCurrency(totalSpend));
+      write(
+        "contribution",
+        incrementalContribution === null
+          ? "Enter contribution per conversion to estimate"
+          : formatCurrency(incrementalContribution)
+      );
+      write(
+        "net",
+        contributionAfterSpend === null
+          ? "Unavailable without contribution per conversion"
+          : formatCurrency(contributionAfterSpend)
+      );
+      results.hidden = false;
+      status.textContent = "Planning estimates calculated. Review the assumptions and experiment design before using them.";
+    });
+
+    const exampleButton = document.querySelector<HTMLButtonElement>("#ipl-load-example");
+    exampleButton?.addEventListener("click", () => {
+      const exampleValues: Record<string, string> = {
+        adSpend: "2000",
+        baselineCvr: "4",
+        expectedLift: "25",
+        monthlyTraffic: "50000",
+        confidence: "0.9",
+        currency: "USD",
+        holdoutSplit: "10",
+        contribution: "80"
+      };
+      for (const [name, value] of Object.entries(exampleValues)) {
+        const field = form.elements.namedItem(name);
+        if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) {
+          field.value = value;
+        }
+      }
+      results.hidden = true;
+      status.textContent = "Example inputs loaded. Select Run incrementality planner to calculate estimates.";
+      form.querySelector<HTMLInputElement>("#ipl-ad-spend")?.focus();
+    });
+  }
+</script>
+
+<style>
+  #ipl-results[hidden] {
+    display: none;
+  }
+</style>

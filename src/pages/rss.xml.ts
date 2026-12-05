@@ -3,6 +3,9 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "How to choose keywords for SEO", description: "Map audience questions and search queries to useful, distinct pages.", path: "/blog/how-to-choose-keywords-for-seo/", category: "Search research" },
+  { title: "Content optimization: how to improve an existing page", description: "Audit and improve an existing page without guessing at the problem.", path: "/blog/content-optimization/", category: "Content maintenance" },
+  { title: "How to choose a content strategy agency", description: "Compare agencies and define deliverables, ownership, and handoff.", path: "/blog/content-strategy-agency/", category: "Content services" },
   { title: "AI content marketing: a practical editorial workflow", description: "Use AI assistance with a clear brief, source checks, and human review.", path: "/blog/ai-content-marketing/", category: "Content operations" },
   { title: "Global content strategy: plan and localize for each market", description: "Adapt useful content for each market and coordinate local review.", path: "/blog/global-content-strategy/", category: "Content strategy" },
   { title: "Content marketing for professional services: a practical guide", description: "Answer client questions and show expertise while protecting confidentiality.", path: "/blog/content-marketing-for-professional-services/", category: "Professional services" },

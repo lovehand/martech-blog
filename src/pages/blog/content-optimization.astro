@@ -1,0 +1,111 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Content Optimization: How to Improve an Existing Page";
+const description = "Use content optimization to improve existing pages with an audit, accurate sources, useful updates, accessible formatting, and a plan to review results.";
+const canonical = "https://martech.blog/blog/content-optimization/";
+const published = "2026-12-05";
+const summary = "Content optimization means improving an existing page so it better serves the people who use it. Start by identifying its purpose and what is missing or outdated, then make the smallest useful changes to the answer, evidence, navigation, and search presentation. Measure what you can without promising a ranking increase.";
+const faqs = [
+  ["What is content optimization?", "Content optimization is the process of improving existing content for its intended audience, including its answer, accuracy, usability, links, and search presentation."],
+  ["Does content optimization only mean adding keywords?", "No. Relevant language helps describe a subject, but optimization also includes answering the reader's question, checking evidence, improving accessibility, and maintaining useful links."],
+  ["Should you change the URL when updating a page?", "Usually there is no need to change a working URL solely because the content is updated. If a move is necessary, plan an appropriate redirect, update links, and verify the destination."],
+  ["How do you choose a page to optimize?", "Start with a page that serves an important audience need and has a specific, observable problem, such as outdated instructions, missing context, or a confusing title. Check technical access before assuming a content rewrite is needed."],
+  ["Should you update the publication date after a small edit?", "Do not change dates merely to make a page look fresh. Follow your site's date policy and make any updated date reflect a meaningful revision."],
+  ["How long does an optimization take to affect search?", "There is no fixed time or guaranteed improvement. Google says changes can take from hours to months to be reflected, and not every change produces a noticeable effect."]
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content optimization</span></nav>
+    <span class="eyebrow">Content maintenance</span>
+    <h1>Content optimization: how to improve a page that already exists</h1>
+    <p class="lead">{summary}</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#meaning">What does optimization involve?</a></li><li><a href="#choose">Which page should you improve?</a></li><li><a href="#diagnose">How do you diagnose it?</a></li><li><a href="#answer">How do you improve the answer?</a></li><li><a href="#evidence">How do you check evidence?</a></li><li><a href="#presentation">What should you change in search presentation?</a></li><li><a href="#access">How do you check access and links?</a></li><li><a href="#publish">How do you publish safely?</a></li><li><a href="#example">A worked example</a></li><li><a href="#review">How do you evaluate the update?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="meaning">What is content optimization?</h2>
+      <p>Content optimization is a deliberate improvement to a page that already exists. The work may involve correcting instructions, clarifying an answer, updating sources, improving a table, fixing a broken link, or revising a title that misrepresents the page. The right change depends on the reader's task and the problem you can establish.</p>
+      <p>It is broader than inserting a target phrase or chasing a tool's content score. A page may mention a keyword repeatedly and still fail to explain an important choice. Conversely, a useful page may need only a specific correction rather than a full rewrite. There is no universal word count or keyword density that makes a page rank.</p>
+      <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a>, accessed December 5, 2026, asks publishers to assess usefulness, sourcing, expertise, and original value. Treat these as editorial questions. They do not guarantee that any change will improve traffic or generate an AI citation.</p>
+      <p>This guide walks through one page-level revision. For choosing the reader question and representative wording, see <a href="/blog/how-to-choose-keywords-for-seo/">how to choose SEO keywords</a>. For a broader evidence and decision process, read <a href="/blog/data-driven-content-marketing/">data-driven content marketing</a>.</p>
+
+      <h2 id="choose">Which existing page should you improve first?</h2>
+      <p>Choose a page with an important job and a concrete reason to inspect it. A customer setup guide with an outdated step may deserve immediate attention even if it has little search traffic. A high-impression article may be worth reviewing if its answer does not match the queries associated with it. The priority is the problem, not the size of a dashboard number alone.</p>
+      <p>Collect signals from sources appropriate to the page: customer-facing teams, usability observations, site search, Search Console, and the page's own source history. Check permission before using customer material. A small number of comments can reveal a problem to investigate, but it does not establish how common that problem is across the audience.</p>
+      <p>Compare the page with its purpose. Is it supposed to teach a process, help a buyer compare choices, or answer an existing customer's question? Write the intended reader and task in one sentence. If the team cannot agree on the task, decide that before revising headings or metadata.</p>
+      <p>Do not assume every page with falling traffic needs more text. A technical issue, changed demand, a different query mix, or a reporting change may be relevant. Inspect the page and available evidence first. Our <a href="/blog/google-search-console-monthly-review/">Search Console review workflow</a> explains how to examine changes by page and query.</p>
+
+      <h2 id="diagnose">How do you diagnose the page before editing?</h2>
+      <p>Save the current URL, title, description, main answer, sources, important links, and any known measurement baseline. Read the rendered page as a visitor would, including on a narrow screen. Try the task it describes and note exactly where a reader may lack an input, encounter an outdated step, or need a different explanation.</p>
+      <p>Separate observations from hypotheses. “The setup button in the article does not match the current interface” is an observable issue. “The outdated button caused the drop in conversions” is a hypothesis that needs additional evidence. Write down what you can verify and what remains uncertain.</p>
+      <p>Check whether another page already answers the same question. If it does, decide whether the two have distinct jobs or create a confusing duplicate. Do not remove a working resource just because two pages share a query. Where consolidation is appropriate, preserve valuable information and plan a relevant redirect and link updates with the site owner.</p>
+      <p>Prioritize issues by impact and dependency. Correcting a misleading product claim comes before polishing a paragraph. A page that cannot be accessed may need a technical investigation before a content edit can help. The table below is a starting point, not an automated diagnosis.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Observed issue</th><th scope="col">Check before editing</th><th scope="col">Possible action</th></tr></thead><tbody>
+        <tr><td>A step no longer matches the product.</td><td>Current documentation and expert review.</td><td>Correct the instructions and retest the task.</td></tr>
+        <tr><td>Readers ask a question the page omits.</td><td>Whether the question fits the page's purpose.</td><td>Add a clear answer or link to a suitable resource.</td></tr>
+        <tr><td>Search impressions rise while clicks stay flat.</td><td>Query mix, period, position, and result presentation.</td><td>Clarify title or content only if the page needs it.</td></tr>
+        <tr><td>A key URL is not accessible.</td><td>Status, redirects, indexing directives, and permissions.</td><td>Resolve the confirmed access issue before rewriting.</td></tr>
+      </tbody></table></div>
+
+      <h2 id="answer">How do you improve the actual answer?</h2>
+      <p>Put the answer where the reader can find it, then provide the detail needed to act. A guide to comparing tools should explain the important criteria and trade-offs; a setup tutorial should specify prerequisites, ordered steps, and what to do if a step fails. A longer introduction is not useful if it delays the answer.</p>
+      <p>Identify what is missing from the reader's decision. A checklist may say “review data quality” without explaining who checks duplicates or how to record exceptions. Add the responsible role, an example of the decision, and an appropriate next action. When steps depend on a particular configuration, make that condition visible.</p>
+      <p>Remove repetition and claims the team cannot support, but preserve accurate information that readers rely on. If an old section answers a different important question, consider moving it carefully to a suitable resource and updating links rather than deleting it without a replacement. Ask the page owner and subject expert to review substantive removals.</p>
+      <p>Make headings describe the sections rather than stuffing them with variations of the same term. A reader should be able to scan the outline and locate the relevant step. Use a table for a real comparison and explain the conclusion in words; do not add one merely because a checklist says a table is desirable.</p>
+      <p>Give examples their proper status. A hypothetical scenario can clarify a decision if labeled as such. A real case needs permission and verified context. Do not add a fabricated statistic, quote, customer result, or first-hand experience to make an updated page appear more authoritative.</p>
+
+      <h2 id="evidence">How do you check facts and sources?</h2>
+      <p>List material claims and the source that supports each one. Check product behavior against current vendor documentation, standards against the relevant specification, and research findings against the original study. Read the conditions: a feature may depend on a plan or setting, and a study may describe a narrow sample rather than a whole market.</p>
+      <p>Open each source and verify the exact statement. A working link is not enough if the destination no longer supports the claim. If a source has moved, find the current official document and compare the wording. If a claim cannot be verified, remove it, narrow it to the supported facts, or hold the update for expert review.</p>
+      <p>Keep source dates and review responsibilities with the editorial record. A technical expert can check a configuration, while the editor checks that the explanation preserves the expert's caveats. Pricing, policies, and interfaces may change independently, so assign a trigger for an earlier review when an important dependency changes.</p>
+      <p>Be clear about authorship and review. Use real names or roles only when the organization has confirmed them. A visible date should reflect the site's actual publication and update policy. Changing a date without a substantive update does not make the underlying information more reliable.</p>
+
+      <h2 id="presentation">What should you change in the title and description?</h2>
+      <p>Write a title that describes the page's actual answer in language the intended reader can recognize. If the page is a checklist for preparing a CRM migration, say so; do not promise a complete migration service or a result the page cannot deliver. Include the main phrase naturally when it fits.</p>
+      <p>Google's <a href="https://developers.google.com/search/docs/appearance/title-link">title-link guidance</a>, accessed December 5, 2026, recommends descriptive, concise titles and says Google can use several sources to determine the displayed title link. A title element is an important signal, not a guarantee of the exact text shown in every result.</p>
+      <p>Write a distinct meta description that summarizes the page and its value. Google's <a href="https://developers.google.com/search/docs/appearance/snippet">snippet guidance</a>, accessed the same day, says snippets are primarily generated from page content and may use a meta description when it better describes the page. A preview tool can help you inspect wording, but the live result may differ.</p>
+      <p>Keep the heading and opening aligned with the title. If a page promises a comparison but starts with a long generic history, the reader may struggle to find the decision criteria. Use the <a href="/tools/serp-title-meta-pixel-checker/">title and meta description pixel checker</a> to preview copy, then check the actual page and search report rather than treating a preview as a ranking test.</p>
+
+      <h2 id="access">How do you check access, accessibility, and links?</h2>
+      <p>Confirm the intended URL loads successfully, the main content is available to readers, and navigation reaches the page. If the page should be indexed, investigate relevant robots rules, noindex directives, canonical signals, and rendering issues. Use the appropriate diagnostic tool and fix a confirmed problem rather than changing sitewide settings on a guess.</p>
+      <p>Check the page with keyboard navigation and a narrow viewport, and make sure headings, links, images, and tables have clear purposes. The <a href="https://www.w3.org/WAI/tips/writing/">W3C's web accessibility writing guidance</a>, accessed December 5, 2026, recommends meaningful headings and informative page titles. A well-labeled link should make sense without “click here.”</p>
+      <p>Review internal links in both directions. Link from the updated page to the next useful resource, and consider adding a contextual link from a related guide if readers would benefit. Verify the destination rather than adding a keyword-rich anchor to an unrelated page. Fix or replace external links only after checking whether the new source supports the same claim.</p>
+      <p>There is usually no reason to change a working URL simply to make it look more optimized. If a move is necessary, preserve the old-to-new mapping, use an appropriate redirect, update internal references, and check the new destination. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">canonicalization documentation</a> explains that redirects and canonical links are signals rather than commands.</p>
+
+      <h2 id="publish">How do you publish an update without losing useful work?</h2>
+      <p>Prepare the revision in a reviewable draft. Record the original page, the reason for the change, sources checked, sections removed or added, and the people who approved specialist claims. Ask reviewers to focus on specific questions rather than sending a long draft with no indication of what changed.</p>
+      <p>Check that tables, forms, images, links, structured data, and any table-of-contents fragments still work in the rendered page. If an FAQ is marked up, the questions and answers in the markup should match the visible content. Structured data describes supported page facts; it does not guarantee a rich result or a citation.</p>
+      <p>Publish through the normal workflow and verify the live URL, not just the draft. Confirm the page is reachable, the title and canonical are correct, and important links still resolve. If an update removes a feature or changes a step, notify the team that relies on the page and record any follow-up issue.</p>
+      <p>Keep the old version or a diff in your content system so the team can understand the change. A rollback plan is especially useful for an important customer instruction or a page linked from campaigns. Preservation does not mean continuing to display an inaccurate claim; it means retaining an accountable record.</p>
+
+      <h2 id="example">What might one optimization look like?</h2>
+      <p>Imagine a fictional CRM provider with a migration checklist. Support colleagues report that some readers cannot tell who should approve field mappings. The team checks the current page and finds that it lists “review mappings” without naming a decision owner. This is a hypothetical illustration, not a measured result.</p>
+      <p>The editor asks an implementation specialist to explain the handoff. Together they add a small table for source field, destination field, transformation, owner, and unresolved issue. The specialist checks that the table is suitable as general guidance and notes where a particular system may require a different process.</p>
+      <p>The editor checks the page's Search Console queries, but the report does not establish why a reader struggled. The team clarifies the heading, verifies links to documentation, and keeps the existing URL. It records the update and plans to ask the support team whether the revised explanation answers the question.</p>
+      <p>If clicks rise afterward, the team can report that observation with the period and data limitations. It cannot attribute the entire change to the new table without a suitable comparison. If readers still cannot identify an owner, the team has a specific reason to revise the explanation again.</p>
+
+      <h2 id="review">How do you evaluate the update?</h2>
+      <p>Review the outcome against the original problem. For an instruction page, can a reader find the prerequisite and complete the step? For a comparison, are the relevant criteria and conditions clear? Combine appropriate feedback with recorded search or site data, and document what each source cannot show.</p>
+      <p>Compare similar time periods and consider seasonality, query mix, distribution, and tracking changes. A click is not proof of comprehension, and a conversion following a visit is not automatically caused by the page. If your analytics or consent configuration excludes some activity, avoid presenting the recorded count as a complete picture.</p>
+      <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5, 2026, says changes can take from hours to months to be reflected and may not produce a noticeable search effect. Choose a sensible review window for the page and the available data rather than promising a fixed result date.</p>
+      <p>Decide whether to keep, revise, or investigate further. Write down the observation and the next owner. A successful update may be a corrected instruction or a clearer answer even when there is too little data to measure a search change reliably.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
+      <h2 id="sources">Sources</h2>
+      <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: People-first content</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/appearance/title-link">Google Search Central: Influencing title links</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/appearance/snippet">Google Search Central: Control your snippets</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google Search Central: Canonical URLs</a>, accessed December 5, 2026.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: Writing for web accessibility</a>, accessed December 5, 2026.</li></ul>
+    </article>
+  </div>
+</BaseLayout>

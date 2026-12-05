@@ -3,6 +3,9 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "Benefits of content marketing: what to expect and measure", description: "Assess potential benefits, the work involved, and the evidence behind results.", path: "/blog/benefits-of-content-marketing/", category: "Content strategy" },
+  { title: "Content marketing vs advertising: how to choose and combine them", description: "Compare costs, control, and measurement before choosing how to reach readers.", path: "/blog/content-marketing-vs-advertising/", category: "Marketing decisions" },
+  { title: "Content marketing vs digital marketing: how they fit together", description: "See how content fits into a broader digital marketing program.", path: "/blog/content-marketing-vs-digital-marketing/", category: "Marketing strategy" },
   { title: "Content marketing campaign: how to plan and measure one", description: "Plan a focused campaign around reader needs, distribution, and measurement.", path: "/blog/content-marketing-campaign/", category: "Content campaigns" },
   { title: "Content marketing storytelling: a practical guide", description: "Use stories to explain real decisions without losing the facts.", path: "/blog/content-marketing-storytelling/", category: "Content creation" },
   { title: "Content marketing case studies: how to build credible stories", description: "Collect customer evidence, verify outcomes, and explain their limits.", path: "/blog/content-marketing-case-studies/", category: "Customer evidence" },

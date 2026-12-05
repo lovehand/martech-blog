@@ -3,6 +3,14 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "SEO software: compare tools, pricing, and team fit", description: "Compare search research, site audits, reporting, and published plan limits.", path: "/best-tools/seo-software/", category: "Search tools" },
+  { title: "Types of keywords in SEO: examples for marketers", description: "Understand intent, branded and long-tail terms, and how to map them to pages.", path: "/blog/types-of-keywords-in-seo/", category: "Search research" },
+  { title: "Social media campaign examples: three approaches worth studying", description: "Study participation, shareable experiences, and brand commitments.", path: "/blog/social-media-campaign-examples/", category: "Campaign analysis" },
+  { title: "Content marketing statistics: what the research says", description: "Read survey findings in context and avoid overstating what they prove.", path: "/blog/content-marketing-statistics/", category: "Marketing research" },
+  { title: "B2C content marketing strategy", description: "Help customers compare, choose, use, and maintain products.", path: "/blog/b2c-content-marketing-strategy/", category: "Consumer marketing" },
+  { title: "SEO content writing", description: "Turn a search question into a useful, sourced page.", path: "/blog/seo-content-writing/", category: "Search writing" },
+  { title: "Email content strategy", description: "Plan useful messages around a clear subscriber promise.", path: "/blog/email-content-strategy/", category: "Email editorial planning" },
+  { title: "Content engagement strategy", description: "Help readers complete useful tasks and investigate friction.", path: "/blog/content-engagement-strategy/", category: "Content experience" },
   { title: "Marketing KPIs: choose numbers that help you decide", description: "Choose and define measures that support real marketing decisions.", path: "/blog/marketing-kpis/", category: "Marketing measurement" },
   { title: "SEO project plan: turn a search audit into work you can ship", description: "Prioritize search work, assign owners, and verify changes after release.", path: "/blog/seo-project-plan/", category: "Search operations" },
   { title: "SEO visibility: what your search reports do and don't show", description: "Interpret search visibility metrics and investigate changes in context.", path: "/blog/seo-visibility/", category: "Search measurement" },

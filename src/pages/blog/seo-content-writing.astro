@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "SEO Content Writing: A Practical People-First Workflow";
+const description = "Learn SEO content writing with a practical workflow for search intent, original evidence, clear page structure, useful links, and careful review.";
+const canonical = "https://martech.blog/blog/seo-content-writing/";
+const published = "2026-12-05";
+const summary = "SEO content writing helps a reader find and understand an answer without turning the page into a list of keywords. Start with the question and the existing search context, gather evidence you can verify, and write the useful answer first. Then check the page's title, structure, links, and accessibility before publishing.";
+const faqs = [
+  ["What is SEO content writing?", "SEO content writing is the work of creating useful, accurate content that answers a reader's question and is structured so search engines can discover and understand it. It is not a guarantee of ranking."],
+  ["How many times should a keyword appear?", "There is no required keyword count or density. Use the words people would naturally use where they help describe the page, and avoid repetition that makes the text less useful."],
+  ["How long should SEO content be?", "Use the length needed to answer the question well. Google's people-first guidance says it does not have a preferred word count; padding a page does not make the answer more useful."],
+  ["Should you create a new page for every keyword?", "Not automatically. Group related queries that share the same reader task and check whether an existing page can answer them. Create a separate page when it serves a genuinely distinct need."],
+  ["Can AI help write search content?", "Tools can assist with tasks such as organizing a brief or editing, but a responsible person must verify claims, sources, permissions, and the final text. Publishing unreviewed output or content made mainly to manipulate search is risky."],
+  ["How do you know whether an SEO article helped?", "First verify that it is live, accessible, and useful for the intended task. Then review appropriate search data and feedback over a suitable period, noting reporting limits and other changes that may affect the result."]
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO content writing</span></nav>
+    <span class="eyebrow">Search writing</span><h1>SEO content writing: answer the question before chasing the keyword</h1>
+    <p class="lead">{summary}</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#meaning">What is SEO content writing?</a></li><li><a href="#task">What does the reader need?</a></li><li><a href="#page">Does the site already have an answer?</a></li><li><a href="#brief">What belongs in the brief?</a></li><li><a href="#evidence">How do you gather evidence?</a></li><li><a href="#draft">How do you write the page?</a></li><li><a href="#metadata">What should metadata and links do?</a></li><li><a href="#review">How do you review before publishing?</a></li><li><a href="#example">A worked example</a></li><li><a href="#measure">How do you follow up?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside><article class="article prose">
+    <h2 id="meaning">What is SEO content writing?</h2>
+    <p>SEO content writing means creating an answer that serves a real reader and can be found and understood in search. It includes research, evidence, page structure, and a clear presentation. The writer's job is not to repeat a target phrase until a tool reports a favorable score.</p>
+    <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a>, accessed December 5, 2026, asks creators to consider whether their work offers useful information and value beyond a simple rewrite of other sources. It also says Google does not have a preferred word count. Neither a long page nor a particular heading pattern guarantees a result.</p>
+    <p>A good writing workflow connects search research to editorial judgment. The query suggests a possible need; it does not automatically tell you everything the reader expects. Talk to subject experts, inspect the existing page and relevant sources, and explain what you can actually verify.</p>
+    <p>For finding and grouping queries, use our <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a>. For improving an existing page, see <a href="/blog/content-optimization/">content optimization</a>. If you need research or audit software, compare the options in our <a href="/best-tools/seo-software/">SEO software guide</a>. This guide focuses on the handoff from a search question to a draft that is ready to publish.</p>
+
+    <h2 id="task">How do you understand the reader's question?</h2>
+    <p>Write a one-sentence task: “Help a marketing operations manager compare the costs of moving to a new CRM.” Then identify what the person needs to decide and what information would make that decision safer. The wording gives the writer a reader, a problem, and a boundary.</p>
+    <p>Review the language in permitted customer questions, site search, and Search Console reports where available. Search queries are useful clues, but the report omits some data and cannot tell you every reason a person searched. Talk to customer-facing colleagues and check whether their observations apply to the intended audience.</p>
+    <p>Inspect a representative search-results page in the relevant market and record when and where you looked. Note whether the visible results mostly offer explanations, product comparisons, tools, or services. Results vary, so one manual search is a snapshot rather than proof of a universal intent.</p>
+    <p>Do not copy the outline of the first page you see. Ask what that page helps the reader do, which questions remain unanswered, and whether your organization can provide a useful, accurate contribution. A source may be popular without being suitable evidence for your specific claim.</p>
+
+    <h2 id="page">Should you update an existing page or create a new one?</h2>
+    <p>Search your own site before requesting another article. If an existing guide already answers the same task, improve that resource rather than splitting the explanation across nearly identical pages. Preserve useful material and URLs unless there is a sound reason to change them.</p>
+    <p>A separate page can be appropriate when the reader's decision differs. A general CRM cost explanation and an interactive calculator may complement each other: one explains the categories and trade-offs, while the other lets a reader enter assumptions. Each should have a distinct purpose and a useful path to the other.</p>
+    <p>Map related phrases to the page that best serves the shared need. Do not force every variation into a heading. If two proposed pages require the same evidence, audience, and answer, combine the briefs or explain the difference before drafting.</p>
+    <p>Check existing inbound links and important non-search uses before changing a page. An article may be referenced in onboarding emails or used by sales even if search traffic is modest. Coordinate significant edits with the people who rely on it.</p>
+
+    <h2 id="brief">What should the writing brief contain?</h2>
+    <p>A useful brief gives the writer enough direction to make decisions without dictating every sentence. Include the audience, task, short answer, page purpose, scope, evidence, reviewer, and the action or resource that genuinely helps next.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Brief field</th><th scope="col">Question to answer</th><th scope="col">Example</th></tr></thead><tbody>
+      <tr><td>Reader and task</td><td>Who needs to decide what?</td><td>An operations manager comparing CRM migration costs</td></tr>
+      <tr><td>Core answer</td><td>What should they understand first?</td><td>Include setup and ongoing costs, not just seats</td></tr>
+      <tr><td>Evidence</td><td>Which facts need verification?</td><td>Current vendor terms and the user's own quote</td></tr>
+      <tr><td>Scope and exclusions</td><td>What is this page not claiming?</td><td>No universal implementation price or guaranteed savings</td></tr>
+      <tr><td>Review and next step</td><td>Who checks it and what can the reader do?</td><td>Subject expert reviews; reader compares their assumptions</td></tr>
+    </tbody></table></div>
+    <p>List the main question and supporting questions in the order that helps a reader. A comparison may need a table and a conclusion by use case; an implementation guide may need prerequisites and warnings before the steps. Do not add a section merely because another page has one.</p>
+    <p>Record the source and date for facts likely to change. If a necessary fact cannot be confirmed, identify it as a gap and leave it out or explain the uncertainty. A brief should not ask the writer to invent customer outcomes or claim firsthand testing that did not occur.</p>
+
+    <h2 id="evidence">How do you build an answer worth trusting?</h2>
+    <p>Start with sources closest to the claim. Official product documentation is appropriate for a vendor's published feature or price; a regulator's guidance may explain a legal requirement; your own approved records may support an actual project example. Check dates, conditions, and whether the source applies to the reader's situation.</p>
+    <p>Add the value your organization is qualified to provide. That might be a carefully explained workflow, an original calculation, a transparent comparison of options, or practical questions to ask a vendor. An example can be hypothetical, but label it and make its assumptions visible.</p>
+    <p>When using external material, link to the original source near the relevant claim and describe it accurately. Do not copy a competitor's wording or present a vendor's promotional statement as an independent test. If a source changes, the page owner needs a way to revisit the affected passage.</p>
+    <p>Ask a qualified reviewer to check the answer, not merely approve the tone. They should be able to identify missing prerequisites, exceptions, and claims that exceed the evidence. If the team lacks the expertise or permission to support a claim, narrow the claim or do not publish it.</p>
+
+    <h2 id="draft">How do you turn the brief into a readable page?</h2>
+    <p>Open with the direct answer and why it matters. Follow with the conditions, trade-offs, and steps a reader needs. A person looking for a cost comparison should not have to read several paragraphs about the history of marketing technology before learning which costs to include.</p>
+    <p>Use headings that describe the information beneath them. A question-shaped heading can be useful when it reflects a real question, but headings do not all need to be questions. Break up a long procedure into steps and use a table when a comparison is easier to understand side by side.</p>
+    <p>Write naturally with the terms a reader uses. Google's <a href="https://developers.google.com/search/docs/essentials">Search Essentials</a>, accessed December 5, 2026, recommends using descriptive words people would use to find the content in prominent places. That is different from forcing every variation into every paragraph.</p>
+    <p>Explain the conclusion in words as well as a table. If one approach requires more maintenance and another offers less control, tell the reader when each trade-off matters. Give enough context that a passage remains understandable when read away from the rest of the page.</p>
+    <p>Use a labeled example to make a calculation or workflow concrete. Check arithmetic and units, identify excluded costs, and avoid suggesting that an invented outcome is a real customer result. A specific fictional scenario can teach a method without manufacturing evidence.</p>
+
+    <h2 id="metadata">What should the title, description, and links do?</h2>
+    <p>The title should describe the specific page and help a person decide whether it answers their question. A concise, accurate title is more useful than a repeated list of keyword variants. Google's <a href="https://developers.google.com/search/docs/appearance/title-link">title-link guidance</a>, accessed December 5, 2026, explains that Search can use several sources when creating a displayed title link.</p>
+    <p>Write a description that summarizes the value and scope of the page. Google may generate a different snippet from the page when it better fits the query, so the description is not a guaranteed advertisement. Do not promise features, prices, or outcomes the page cannot support.</p>
+    <p>Link to the next useful resource with descriptive text. A reader comparing cost assumptions may need a calculator, a vendor-evaluation guide, or a source explaining a pricing condition. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">link guidance</a>, accessed December 5, 2026, recommends crawlable links and natural, descriptive anchor text.</p>
+    <p>Make sure the linked page exists and matches the description. Cite external sources when they support a claim, and keep affiliate or commercial relationships appropriately disclosed and qualified. Links should help a reader verify or act on information, not merely satisfy a target count.</p>
+
+    <h2 id="review">What should you check before publication?</h2>
+    <p>Read the page as someone trying to complete the task. Is the answer easy to find? Are the steps in the right order? Are important conditions visible before the reader acts? Remove paragraphs that repeat a point without adding useful information.</p>
+    <p>Verify sources, dates, links, arithmetic, examples, and any product-specific details. Confirm that the visible author and date are accurate and that structured data describes the page rather than inventing a rating or review. A valid schema check does not guarantee a search feature.</p>
+    <p>Check the rendered page, including mobile layout, accessible links, tables, and any interactive components. If a table requires horizontal scrolling, make sure it remains usable. A correct source file is not enough if the final page hides the answer or breaks navigation.</p>
+    <p>Assign a maintenance owner and review trigger. A vendor price, software interface, policy, or linked source may change before a scheduled review. Record who can verify a correction and where the evidence is kept.</p>
+
+    <h2 id="example">What does the workflow look like in practice?</h2>
+    <p>Imagine a fictional CRM consultancy preparing a guide for teams comparing implementation costs. It finds an existing article explaining seat pricing but no clear discussion of migration and training. The team decides to expand that page rather than publish a second article with the same general cost intent.</p>
+    <p>The brief identifies an operations manager as the reader and lists the decisions: what costs to request, which assumptions vary, and how to compare quotes. A subject expert reviews the categories. The writer uses a clearly labeled hypothetical comparison and avoids presenting it as a real vendor quote.</p>
+    <p>The editor adds a table of cost categories, a short explanation of exclusions, and a link to a relevant calculator. Before release, the team verifies the arithmetic, checks the link and mobile table, and records the changes. No actual traffic or business result is implied.</p>
+    <p>After publication, the owner reviews relevant search queries and customer questions. If readers still ask about training costs, the team checks whether the explanation is missing or unclear before adding another section. It does not interpret one change in traffic as proof of causation.</p>
+
+    <h2 id="measure">How do you maintain and evaluate the page?</h2>
+    <p>Confirm the update is live and accessible before reviewing outcomes. Record the date, affected URL, and intended change. Search processing can take time, and Google's SEO Starter Guide notes that changes may take hours to months to be reflected.</p>
+    <p>Use the measures that fit the page's job. Search Console can show relevant Google Search impressions and clicks; direct feedback can reveal whether the answer is understandable. A recorded visit or an attributed conversion does not automatically prove that the article caused a business outcome.</p>
+    <p>Compare consistent periods and filters, and note changes in demand, query mix, campaigns, and tracking. If the data is thin, focus on a verified issue or collect more evidence rather than rewriting the page to chase a fluctuating average.</p>
+    <p>Maintain the source list and revisit claims when their conditions change. If the page no longer answers the reader's task, update it or coordinate a retirement decision. The <a href="/blog/seo-project-plan/">SEO project plan</a> can help assign the work and verify the release.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+    <h2 id="sources">Sources and further reading</h2>
+    <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Creating helpful, reliable, people-first content</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/essentials">Google Search Central: Search Essentials</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/appearance/title-link">Google Search Central: Title links</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5, 2026.</li></ul>
+  </article></div>
+</BaseLayout>

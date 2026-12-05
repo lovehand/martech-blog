@@ -94,21 +94,6 @@ export const affiliates: Record<string, AffiliatePartner> = {
     url: "#AFFILIATE_LINK_PROFITWELL",
     tagline: "Free automated SaaS subscription reporting and retention tools"
   },
-  tripleWhale: {
-    name: "Triple Whale",
-    url: "#AFFILIATE_LINK_TRIPLE_WHALE",
-    tagline: "Real-time MER, first-party pixel & multi-touch e-commerce attribution"
-  },
-  hyros: {
-    name: "Hyros",
-    url: "#AFFILIATE_LINK_HYROS",
-    tagline: "AI ad tracking & print-level attribution for high-ticket funnels & SaaS"
-  },
-  northbeam: {
-    name: "Northbeam",
-    url: "#AFFILIATE_LINK_NORTHBEAM",
-    tagline: "Machine-learning media mix modeling & multi-touch ad attribution"
-  },
   seRanking: {
     name: "SE Ranking",
     url: "#AFFILIATE_LINK_SE_RANKING",

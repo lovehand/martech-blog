@@ -1,0 +1,936 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+
+const title = "Ad Copy & Landing Page Message-Match Checker | Free Tool";
+const description = "Check alignment between your ad headlines, offers, CTAs, and target keywords and your landing page hero copy in your browser before launching paid campaigns.";
+const canonical = "https://martech.blog/tools/ad-copy-landing-page-message-match-checker/";
+
+const tocItems = [
+  { id: "checker", label: "Check message match" },
+  { id: "how-it-works", label: "How the checker works" },
+  { id: "what-is-message-match", label: "Why message match matters" },
+  { id: "dimensions", label: "Four alignment checks" },
+  { id: "examples", label: "Worked example" },
+  { id: "limits", label: "What text checks miss" },
+  { id: "checklist", label: "Pre-launch QA checklist" },
+  { id: "faq", label: "Frequently asked questions" }
+];
+
+const faqs = [
+  {
+    question: "What is message match between an ad and a landing page?",
+    answer: "Message match is how clearly a landing page continues the specific promise, terminology, offer, and next step stated in the ad that sent the visitor there. Strong message match helps visitors confirm immediately that they arrived on the right page."
+  },
+  {
+    question: "Does a high score in this tool guarantee a higher Google Ads Quality Score?",
+    answer: "No. Ad platforms evaluate landing page experience using their own systems and live signals such as relevance, navigation, page speed, mobile usability, and historical performance. This tool measures text alignment in your browser as a pre-launch editing check."
+  },
+  {
+    question: "Should my landing page H1 be word-for-word identical to my ad headline?",
+    answer: "Not necessarily. Exact word-for-word repetition is not required, especially when multiple responsive search ad headlines rotate into the same page. What matters is that the core topic, audience, offer, and promised action remain consistent and visible above the fold."
+  },
+  {
+    question: "Why does the checker flag numbers, prices, and trial lengths separately?",
+    answer: "Specific figures such as discounts, starting prices, trial lengths, or timeframes are often the main reason someone clicks an ad. If an ad promises a 14-day free trial or 20% off and the landing page omits that detail or shows a different offer, visitors lose trust."
+  },
+  {
+    question: "What counts as a CTA intent mismatch?",
+    answer: "A CTA mismatch occurs when the ad sets one expectation—such as trying a self-serve tool for free or downloading a checklist—while the landing page hero button asks for a different commitment, such as booking a sales call or requesting a custom quote."
+  },
+  {
+    question: "Is the ad copy or landing page text I enter saved or sent anywhere?",
+    answer: "No. All tokenization, comparison, and preview rendering run locally in your browser. The checker does not transmit, store, or log your copy on a server."
+  }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "Ad Copy & Landing Page Message-Match Checker",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      description,
+      url: canonical,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer }
+      }))
+    }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Ad copy &amp; landing page message-match checker</span></nav>
+      <span class="eyebrow">Free paid media &amp; CRO tool</span>
+      <h1>Ad copy &amp; landing page message-match checker</h1>
+      <p class="lead">Compare your ad headlines, body copy, offers, and calls to action against your landing page hero copy. Spot missing promises, conflicting CTAs, and keyword gaps before sending paid traffic to a page.</p>
+      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+    </div>
+  </section>
+
+  <div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you check:</strong> This tool runs an editorial text-alignment audit in your browser. It does not fetch live URLs, inspect page speed or mobile rendering, or predict ad platform Quality Score or conversion rates.</p>
+      </div>
+
+      <h2 id="checker">Check ad and landing page message match</h2>
+      <p>Paste your ad copy and your landing page hero text below, or load an example to see how the diagnostic works.</p>
+
+      <div data-record-tool id="mm-tool">
+        <section class="card">
+          <div class="mm-example-bar">
+            <span><strong>Quick start:</strong></span>
+            <button type="button" class="btn btn--ghost btn--sm" id="mm-load-mismatch">Load mismatch example</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="mm-load-aligned">Load aligned example</button>
+          </div>
+          <form id="mm-form" class="tool-form" novalidate>
+            <div class="tool-field">
+              <label for="mm-channel"><strong>Ad channel or format</strong></label>
+              <select id="mm-channel" name="channel">
+                <option value="search">Paid search (RSA / text ad)</option>
+                <option value="social">Paid social (LinkedIn / Meta)</option>
+                <option value="display">Display / native ad</option>
+              </select>
+              <small>Adjusts preview labeling; checks apply to all channels.</small>
+            </div>
+            <div class="tool-field">
+              <label for="mm-keyword"><strong>Target keyword or intent (optional)</strong></label>
+              <input id="mm-keyword" name="keyword" type="text" maxlength="200" placeholder="b2b crm software">
+              <small>Checks whether your core topic appears in both ad and landing page.</small>
+            </div>
+
+            <div class="mm-split-head tool-field--wide">
+              <h3>1. Ad copy</h3>
+              <p>Enter the headline(s), description, and promised offer a visitor sees before clicking.</p>
+            </div>
+
+            <div class="tool-field tool-field--wide">
+              <label for="mm-ad-headlines"><strong>Ad headline(s)</strong></label>
+              <textarea id="mm-ad-headlines" name="adHeadlines" rows="3" maxlength="2000" placeholder={"B2B CRM Built for Lean Sales Teams\n14-Day Free Trial — No Credit Card\nTrack Pipelines Without Admin Overhead"} required></textarea>
+              <small>Enter one headline, or multiple responsive search ad (RSA) headlines one per line.</small>
+            </div>
+            <div class="tool-field tool-field--wide">
+              <label for="mm-ad-description"><strong>Ad description / primary text (optional)</strong></label>
+              <textarea id="mm-ad-description" name="adDescription" rows="3" maxlength="3000" placeholder="Manage deals, automate follow-up sequences, and forecast revenue in one workspace. Start a 14-day free trial from $29/user/month."></textarea>
+            </div>
+            <div class="tool-field tool-field--wide">
+              <label for="mm-ad-cta"><strong>Ad CTA or promised next step (optional)</strong></label>
+              <input id="mm-ad-cta" name="adCta" type="text" maxlength="200" placeholder="Start 14-day free trial">
+            </div>
+
+            <div class="mm-split-head tool-field--wide">
+              <h3>2. Landing page hero (above the fold)</h3>
+              <p>Paste the copy a visitor sees immediately after clicking, before scrolling.</p>
+            </div>
+
+            <div class="tool-field tool-field--wide">
+              <label for="mm-lp-h1"><strong>Landing page H1 / main headline</strong></label>
+              <input id="mm-lp-h1" name="lpH1" type="text" maxlength="500" placeholder="Simple B2B CRM for Lean Sales Teams" required>
+            </div>
+            <div class="tool-field tool-field--wide">
+              <label for="mm-lp-body"><strong>Hero subheadline &amp; above-the-fold copy (optional)</strong></label>
+              <textarea id="mm-lp-body" name="lpBody" rows="4" maxlength="5000" placeholder="Keep pipelines clean, automate follow-up, and forecast deals without heavy setup. Try every feature free for 14 days—plans start at $29/user/month with no credit card required."></textarea>
+            </div>
+            <div class="tool-field">
+              <label for="mm-lp-cta"><strong>Primary CTA button text (optional)</strong></label>
+              <input id="mm-lp-cta" name="lpCta" type="text" maxlength="200" placeholder="Start 14-day free trial">
+            </div>
+            <div class="tool-field">
+              <label for="mm-lp-meta"><strong>Page title tag or URL slug (optional)</strong></label>
+              <input id="mm-lp-meta" name="lpMeta" type="text" maxlength="300" placeholder="B2B CRM Software | 14-Day Free Trial">
+              <small>Shown as text only; no external page is fetched.</small>
+            </div>
+
+            <p class="tool-form__note">Copy is normalized locally for comparison. Stop words (such as “the”, “and”, “for”) are excluded from keyword overlap.</p>
+            <div class="mm-actions tool-field--wide">
+              <button type="submit" class="btn btn--primary">Check message match</button>
+              <button type="reset" class="btn btn--ghost">Clear fields</button>
+            </div>
+          </form>
+
+          <p id="mm-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>All checks run in your browser. Nothing you enter is submitted or saved by this tool.</small></p>
+          <noscript><p>Enable JavaScript to run the message-match checker. The guide below remains available without it.</p></noscript>
+        </section>
+        <section id="mm-results" class="card" hidden aria-labelledby="mm-results-heading">
+          <div class="mm-results-head">
+            <div>
+              <span class="eyebrow">Diagnostic summary</span>
+              <h2 id="mm-results-heading">Message-match report</h2>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="mm-copy">Copy audit summary</button>
+          </div>
+          <p id="mm-copy-status" class="tool-note" role="status" aria-live="polite"></p>
+
+          <div class="mm-kpis" aria-live="polite">
+            <div>
+              <strong>Illustrative match index</strong>
+              <span id="mm-kpi-score">—</span>
+            </div>
+            <div>
+              <strong>Headline-to-H1 overlap</strong>
+              <span id="mm-kpi-headline">—</span>
+            </div>
+            <div>
+              <strong>Numbers &amp; offer promises</strong>
+              <span id="mm-kpi-offers">—</span>
+            </div>
+            <div>
+              <strong>CTA &amp; next-step intent</strong>
+              <span id="mm-kpi-cta">—</span>
+            </div>
+          </div>
+
+          <h3>Score breakdown by dimension</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Check</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">What the text shows</th>
+                </tr>
+              </thead>
+              <tbody id="mm-breakdown-body"></tbody>
+            </table>
+          </div>
+
+          <h3>Key terms &amp; offer audit</h3>
+          <div class="grid grid--2 mm-token-grid">
+            <div class="mm-token-box">
+              <h4>Shared key terms</h4>
+              <p class="mm-token-help">Meaningful terms from your ad that appear in your landing page hero copy.</p>
+              <div id="mm-matched-terms" class="mm-chips"></div>
+            </div>
+            <div class="mm-token-box">
+              <h4>Ad terms missing above the fold</h4>
+              <p class="mm-token-help">Prominent ad concepts not found in your landing page H1, hero body, or CTA.</p>
+              <div id="mm-missing-terms" class="mm-chips"></div>
+            </div>
+          </div>
+
+          <div class="mm-token-box">
+            <h4>Numbers, prices &amp; commercial offer tokens</h4>
+            <p id="mm-offer-detail"></p>
+            <div id="mm-offer-chips" class="mm-chips"></div>
+          </div>
+
+          <h3>Prioritized pre-launch fixes</h3>
+          <ul id="mm-recommendations" class="mm-fix-list"></ul>
+
+          <h3>Side-by-side message scent preview</h3>
+          <div class="grid grid--2 mm-preview-grid">
+            <div class="mm-preview-card">
+              <span class="tag tag--compare" id="mm-preview-channel">Paid search ad</span>
+              <p class="mm-preview-meta" id="mm-preview-ad-url"></p>
+              <p class="mm-preview-title" id="mm-preview-ad-headline"></p>
+              <p class="mm-preview-copy" id="mm-preview-ad-desc"></p>
+              <p class="mm-preview-cta-line" id="mm-preview-ad-cta"></p>
+            </div>
+            <div class="mm-preview-card">
+              <span class="tag tag--review">Landing page hero</span>
+              <p class="mm-preview-meta" id="mm-preview-lp-meta"></p>
+              <p class="mm-preview-title" id="mm-preview-lp-h1"></p>
+              <p class="mm-preview-copy" id="mm-preview-lp-body"></p>
+              <span class="mm-preview-btn" id="mm-preview-lp-cta"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <h2 id="how-it-works">How does this message-match checker work?</h2>
+      <p>The checker splits your ad copy and landing page hero copy into normalized words, numbers, and commercial offer signals, then evaluates four weighted dimensions on a 0–100 illustrative scale:</p>
+      <ul>
+        <li><strong>Headline-to-hero alignment (35%):</strong> Measures how well your ad headline(s) carry over into the landing page H1 and hero subheadline, using light word-stem normalization so minor plural or verb-form changes still count.</li>
+        <li><strong>Numbers, prices &amp; offer consistency (25%):</strong> Extracts numbers, percentages, dollar/currency amounts, trial durations, and offer words (such as <code>free</code>, <code>trial</code>, <code>demo</code>, <code>discount</code>, or <code>quote</code>) from the ad and flags any promise that disappears on the landing page.</li>
+        <li><strong>CTA &amp; next-step intent (20%):</strong> Compares your ad CTA against the landing page primary button across five action buckets: self-serve trial, sales demo/quote, content download, direct purchase, and interactive tool.</li>
+        <li><strong>Keyword &amp; body copy coverage (20%):</strong> Verifies whether your target keyword appears in both the ad and landing page hero, and measures overall non-stopword topic overlap.</li>
+      </ul>
+      <p>Because it uses deterministic text rules rather than an external API or ad-platform data feed, the score is a structured editing prompt—not an official Google Ads or Meta relevance rating.</p>
+
+      <h2 id="what-is-message-match">Why does ad-to-landing-page message match matter?</h2>
+      <p>Paid clicks carry very little patience. When someone clicks an ad promising a specific outcome, price, or trial, they immediately scan the landing page headline and primary button to confirm they are in the right place.</p>
+      <p>If the ad says <em>“SOC 2 Compliance Checklist for Startups”</em> and the landing page opens with a generic <em>“The Modern Security Cloud for Enterprise Teams,”</em> visitors have to work to figure out whether the checklist exists on that page. Even small discontinuities—like advertising a 14-day free trial while showing only a “Request a demo” form—create hesitation.</p>
+      <p>Strong message match reduces cognitive friction, helps preserve “information scent” across the click, and makes A/B tests cleaner because you are not losing visitors to basic expectation mismatches before they read your offer. For experiment planning after fixing copy alignment, see our <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing guide</a>.</p>
+
+      <h2 id="dimensions">What are the four parts of message match?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">Common failure pattern</th>
+              <th scope="col">Practical fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Headline &amp; H1 scent</strong></td>
+              <td>Ad targets a narrow use case, while traffic lands on a broad homepage tagline.</td>
+              <td>Mirror the ad’s core noun phrase and audience in the landing page H1 or immediate eyebrow/subheadline.</td>
+            </tr>
+            <tr>
+              <td><strong>Offers &amp; numbers</strong></td>
+              <td>Ad advertises “From $29/mo” or “20% off annual,” but the landing page hides pricing or changes the terms.</td>
+              <td>Repeat the exact price, discount, or trial duration above the fold and keep qualifiers consistent.</td>
+            </tr>
+            <tr>
+              <td><strong>CTA intent</strong></td>
+              <td>Ad invites a low-friction action (“Try free” or “Calculate TCO”) that leads to a high-friction sales form (“Talk to sales”).</td>
+              <td>Match the commitment level of the landing page primary button to the action promised in the ad.</td>
+            </tr>
+            <tr>
+              <td><strong>Keyword &amp; vocabulary</strong></td>
+              <td>Ad uses buyer language (“email deliverability audit”), while the page uses internal jargon (“outbound infrastructure suite”).</td>
+              <td>Adopt the query’s plain-language terminology in the hero subheadline and section headings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="examples">Worked example: generic homepage vs. aligned campaign page</h2>
+      <p>Suppose a B2B SaaS team runs a paid search campaign targeting <code>b2b crm software</code> with the headline <em>“B2B CRM for Lean Sales Teams — 14-Day Free Trial”</em> and description <em>“Track deals and automate follow-up from $29/user/month.”</em></p>
+      <ul>
+        <li><strong>Weak message match:</strong> Sending clicks to a homepage whose H1 reads <em>“Accelerate Revenue Growth Across Your Enterprise”</em> with a <em>“Book a demo”</em> button and no mention of the 14-day trial or $29 starting price. Visitors looking for a self-serve CRM immediately question whether pricing is transparent or whether a free trial exists.</li>
+        <li><strong>Strong message match:</strong> Sending clicks to a dedicated landing page whose H1 reads <em>“Simple B2B CRM for Lean Sales Teams,”</em> whose subheadline confirms <em>“Try every feature free for 14 days — plans from $29/user/month,”</em> and whose primary button says <em>“Start 14-day free trial.”</em></li>
+      </ul>
+      <p>You can test both scenarios directly in the tool above using the <strong>Load mismatch example</strong> and <strong>Load aligned example</strong> buttons.</p>
+
+      <h2 id="limits">What can text matching not verify?</h2>
+      <p>Copy alignment is necessary, but it is only one layer of landing page quality. A text-only checker cannot inspect:</p>
+      <ul>
+        <li><strong>Visual hierarchy &amp; fold placement:</strong> A phrase might exist in your CMS copy yet sit below a tall hero banner or navigation bar on mobile screens.</li>
+        <li><strong>Responsive Search Ad (RSA) combinations:</strong> If you test 10–15 unpinned headlines in Google Ads, check your strongest and most frequent combinations—not only one ideal pairing. See our <a href="/blog/paid-media-automation-tools/">paid media automation guide</a> for creative governance workflows.</li>
+        <li><strong>Page speed, layout shift &amp; accessibility:</strong> Slow scripts, unreadable contrast, or broken form validation will hurt performance even with a 100/100 text match.</li>
+        <li><strong>Tracking &amp; UTM persistence:</strong> Confirm campaign tags survive redirects before launch using the <a href="/tools/bulk-utm-builder/">Bulk UTM builder</a> and our <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a>.</li>
+      </ul>
+
+      <h2 id="checklist">Pre-launch landing page QA checklist</h2>
+      <ol>
+        <li><strong>Check the H1 on mobile and desktop:</strong> Confirm the primary promise from your top ad headlines is visible without scrolling.</li>
+        <li><strong>Verify every number and deadline:</strong> Cross-check prices, discounts, percentages, and trial lengths between ad copy, hero text, and checkout/signup forms.</li>
+        <li><strong>Audit CTA friction:</strong> Make sure the button text and form fields reflect the exact step promised in the ad.</li>
+        <li><strong>Verify tracking parameters:</strong> Test final tagged URLs in a clean browser session to ensure UTMs and click IDs are preserved through any redirects.</li>
+        <li><strong>Check snippet &amp; metadata consistency:</strong> If your page is also indexed organically, review title and description framing with the <a href="/tools/serp-title-meta-pixel-checker/">SERP pixel checker</a>.</li>
+      </ol>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+<style>
+  #mm-tool [hidden] { display: none; }
+  .mm-example-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .mm-split-head {
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--c-line);
+  }
+  .mm-split-head h3 { margin: 0 0 var(--space-1); font-size: 1.1rem; }
+  .mm-split-head p { margin: 0; color: var(--c-muted); font-size: var(--fs-xs); }
+  .mm-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .mm-results-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+  .mm-results-head h2 { margin: 0; }
+  .mm-results-head .eyebrow { margin-bottom: var(--space-1); }
+  .mm-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+  }
+  .mm-kpis > div {
+    padding: var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: var(--c-soft);
+  }
+  .mm-kpis strong {
+    display: block;
+    color: var(--c-muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  .mm-kpis span {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--c-ink);
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .mm-token-grid { margin-bottom: var(--space-4); }
+  .mm-token-box {
+    padding: var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: var(--c-soft);
+    margin-bottom: var(--space-4);
+  }
+  .mm-token-grid .mm-token-box { margin-bottom: 0; }
+  .mm-token-box h4 { margin: 0 0 var(--space-1); font-size: 1rem; }
+  .mm-token-help { margin: 0 0 var(--space-3); color: var(--c-muted); font-size: var(--fs-xs); }
+  .mm-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .mm-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    border: 1px solid var(--c-line);
+    background: #fff;
+    color: var(--c-ink);
+  }
+  .mm-chip--match {
+    border-color: #b7decb;
+    background: #edf8f2;
+    color: var(--c-good);
+  }
+  .mm-chip--miss {
+    border-color: #f0cab3;
+    background: #fff4ed;
+    color: var(--c-warn);
+  }
+  .mm-chip--neutral {
+    border-color: var(--c-line);
+    background: #fff;
+    color: var(--c-muted);
+  }
+  .mm-status-pill {
+    display: inline-block;
+    padding: 0.18rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .mm-status-pill--good { background: #edf8f2; color: var(--c-good); }
+  .mm-status-pill--partial { background: var(--c-tint); color: var(--c-brand-dark); }
+  .mm-status-pill--warn { background: #fff4ed; color: var(--c-warn); }
+  .mm-fix-list { margin: 0 0 var(--space-5); padding-left: 1.25rem; }
+  .mm-fix-list li + li { margin-top: 0.45rem; }
+  .mm-preview-grid { margin-top: var(--space-3); }
+  .mm-preview-card {
+    padding: var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  .mm-preview-card .tag { margin-bottom: var(--space-3); }
+  .mm-preview-meta {
+    margin: 0 0 var(--space-1);
+    color: var(--c-muted);
+    font-size: var(--fs-xs);
+    overflow-wrap: anywhere;
+  }
+  .mm-preview-title {
+    margin: 0 0 var(--space-2);
+    color: var(--c-ink);
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .mm-preview-copy {
+    margin: 0 0 var(--space-3);
+    color: var(--c-text);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .mm-preview-cta-line {
+    margin: 0;
+    color: var(--c-brand-dark);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  .mm-preview-btn {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--c-brand);
+    color: #fff;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  .mm-preview-btn:empty { display: none; }
+  @media (max-width: 639px) {
+    .mm-kpis { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#mm-form");
+  const statusEl = document.querySelector<HTMLElement>("#mm-status");
+  const resultsEl = document.querySelector<HTMLElement>("#mm-results");
+  const copyBtn = document.querySelector<HTMLButtonElement>("#mm-copy");
+  const copyStatusEl = document.querySelector<HTMLElement>("#mm-copy-status");
+  const loadMismatchBtn = document.querySelector<HTMLButtonElement>("#mm-load-mismatch");
+  const loadAlignedBtn = document.querySelector<HTMLButtonElement>("#mm-load-aligned");
+
+  const channelInput = document.querySelector<HTMLSelectElement>("#mm-channel");
+  const keywordInput = document.querySelector<HTMLInputElement>("#mm-keyword");
+  const adHeadlinesInput = document.querySelector<HTMLTextAreaElement>("#mm-ad-headlines");
+  const adDescriptionInput = document.querySelector<HTMLTextAreaElement>("#mm-ad-description");
+  const adCtaInput = document.querySelector<HTMLInputElement>("#mm-ad-cta");
+  const lpH1Input = document.querySelector<HTMLInputElement>("#mm-lp-h1");
+  const lpBodyInput = document.querySelector<HTMLTextAreaElement>("#mm-lp-body");
+  const lpCtaInput = document.querySelector<HTMLInputElement>("#mm-lp-cta");
+  const lpMetaInput = document.querySelector<HTMLInputElement>("#mm-lp-meta");
+
+  const kpiScore = document.querySelector<HTMLElement>("#mm-kpi-score");
+  const kpiHeadline = document.querySelector<HTMLElement>("#mm-kpi-headline");
+  const kpiOffers = document.querySelector<HTMLElement>("#mm-kpi-offers");
+  const kpiCta = document.querySelector<HTMLElement>("#mm-kpi-cta");
+  const breakdownBody = document.querySelector<HTMLTableSectionElement>("#mm-breakdown-body");
+  const matchedTermsEl = document.querySelector<HTMLElement>("#mm-matched-terms");
+  const missingTermsEl = document.querySelector<HTMLElement>("#mm-missing-terms");
+  const offerDetailEl = document.querySelector<HTMLElement>("#mm-offer-detail");
+  const offerChipsEl = document.querySelector<HTMLElement>("#mm-offer-chips");
+  const recommendationsEl = document.querySelector<HTMLUListElement>("#mm-recommendations");
+
+  const previewChannel = document.querySelector<HTMLElement>("#mm-preview-channel");
+  const previewAdUrl = document.querySelector<HTMLElement>("#mm-preview-ad-url");
+  const previewAdHeadline = document.querySelector<HTMLElement>("#mm-preview-ad-headline");
+  const previewAdDesc = document.querySelector<HTMLElement>("#mm-preview-ad-desc");
+  const previewAdCta = document.querySelector<HTMLElement>("#mm-preview-ad-cta");
+  const previewLpMeta = document.querySelector<HTMLElement>("#mm-preview-lp-meta");
+  const previewLpH1 = document.querySelector<HTMLElement>("#mm-preview-lp-h1");
+  const previewLpBody = document.querySelector<HTMLElement>("#mm-preview-lp-body");
+  const previewLpCta = document.querySelector<HTMLElement>("#mm-preview-lp-cta");
+
+  const STOP_WORDS = new Set([
+    "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are", "as", "at",
+    "be", "because", "been", "before", "being", "below", "between", "both", "but", "by",
+    "can", "could", "did", "do", "does", "doing", "down", "during", "each", "few", "for", "from", "further",
+    "had", "has", "have", "having", "he", "her", "here", "hers", "herself", "him", "himself", "his", "how",
+    "i", "if", "in", "into", "is", "it", "its", "itself", "just", "me", "more", "most", "my", "myself",
+    "no", "nor", "not", "now", "of", "off", "on", "once", "only", "or", "other", "our", "ours", "ourselves", "out", "over", "own",
+    "same", "she", "should", "so", "some", "such", "than", "that", "the", "their", "theirs", "them", "themselves", "then", "there",
+    "these", "they", "this", "those", "through", "to", "too", "under", "until", "up", "very",
+    "was", "we", "were", "what", "when", "where", "which", "while", "who", "whom", "why", "will", "with", "would",
+    "you", "your", "yours", "yourself", "yourselves"
+  ]);
+
+  const OFFER_WORDS = new Set([
+    "free", "trial", "demo", "quote", "discount", "save", "off", "bonus", "guarantee", "guaranteed",
+    "audit", "checklist", "template", "ebook", "guide", "webinar", "calculator", "pricing", "price",
+    "instant", "today", "limited", "nocard", "annual", "monthly"
+  ]);
+
+  const CTA_BUCKETS = [
+    { id: "trial", label: "Self-serve trial / signup", patterns: [/\b(free\s+trial|try\s+free|start\s+.*trial|sign\s*up|create\s+.*account|get\s+started\s+free|try\s+it|test\s+free)\b/i] },
+    { id: "sales", label: "Sales demo / custom quote", patterns: [/\b(book\s+.*demo|schedule\s+.*demo|request\s+.*demo|request\s+.*quote|get\s+.*quote|talk\s+to\s+sales|contact\s+sales|speak\s+with|consultation)\b/i] },
+    { id: "content", label: "Content / resource download", patterns: [/\b(download|get\s+the\s+(guide|checklist|template|ebook|report)|read\s+the|watch\s+the|register\s+for)\b/i] },
+    { id: "purchase", label: "Direct purchase / pricing", patterns: [/\b(buy\s+now|shop\s+now|order\s+now|add\s+to\s+cart|subscribe|view\s+pricing|see\s+plans|compare\s+plans|checkout)\b/i] },
+    { id: "tool", label: "Interactive tool / assessment", patterns: [/\b(calculate|calculator|check\s+your|estimate|run\s+.*audit|analyze|score\s+your)\b/i] }
+  ];
+
+  const normalizeSpace = (val: string) => val.replace(/\s+/gu, " ").trim();
+  const stemToken = (token: string): string => {
+    let w = token.toLowerCase();
+    if (w.length > 4 && w.endsWith("ies")) return `${w.slice(0, -3)}y`;
+    if (w.length > 4 && w.endsWith("ing")) return w.slice(0, -3);
+    if (w.length > 3 && w.endsWith("ed")) return w.slice(0, -2);
+    if (w.length > 3 && w.endsWith("es") && !/(ss|us)$/.test(w)) return w.slice(0, -2);
+    if (w.length > 3 && w.endsWith("s") && !/(ss|us)$/.test(w)) return w.slice(0, -1);
+    return w;
+  };
+
+  interface TokenEntry {
+    raw: string;
+    stem: string;
+  }
+
+  const tokenize = (text: string): TokenEntry[] => {
+    const cleaned = text
+      .toLowerCase()
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9$%.-]+/g, " ");
+    const parts = cleaned.split(/\s+/).filter(Boolean);
+    const seen = new Set<string>();
+    const entries: TokenEntry[] = [];
+    for (const part of parts) {
+      const trimmed = part.replace(/^[.-]+|[.-]+$/g, "");
+      if (!trimmed || trimmed.length < 2) continue;
+      if (STOP_WORDS.has(trimmed)) continue;
+      const stem = stemToken(trimmed);
+      if (!seen.has(stem)) {
+        seen.add(stem);
+        entries.push({ raw: trimmed, stem });
+      }
+    }
+    return entries;
+  };
+
+  const extractOffersAndNumbers = (text: string): string[] => {
+    const found = new Set<string>();
+    const numericMatches = text.match(/(?:[$€£]\s?\d+(?:[.,]\d+)?(?:\s?(?:k|m|\/mo|\/month|\/yr|\/year|\/user))?|\d+(?:[.,]\d+)?%|\b\d+(?:-\s?|\s+)(?:day|days|week|weeks|month|months|year|years|minute|minutes|min|hrs|hours)\b|\b\d{4}\b)/gi);
+    if (numericMatches) {
+      for (const m of numericMatches) found.add(normalizeSpace(m.toLowerCase()));
+    }
+    if (/\bno\s+credit\s+card\b/i.test(text)) found.add("no credit card");
+    if (/\bmoney[-\s]back\b/i.test(text)) found.add("money-back");
+    const words = text.toLowerCase().replace(/[^a-z0-9%$]+/g, " ").split(/\s+/);
+    for (const word of words) {
+      if (OFFER_WORDS.has(word)) found.add(word);
+    }
+    return Array.from(found);
+  };
+
+  const detectCtaBucket = (text: string): { id: string; label: string } | null => {
+    if (!text.trim()) return null;
+    for (const bucket of CTA_BUCKETS) {
+      if (bucket.patterns.some((p) => p.test(text))) {
+        return { id: bucket.id, label: bucket.label };
+      }
+    }
+    return null;
+  };
+
+  const createChip = (text: string, variant: "match" | "miss" | "neutral"): HTMLSpanElement => {
+    const span = document.createElement("span");
+    span.className = `mm-chip mm-chip--${variant}`;
+    span.textContent = text;
+    return span;
+  };
+
+  let lastSummaryText = "";
+  interface MatchInput {
+    keyword: string;
+    headlinesRaw: string[];
+    adDesc: string;
+    adCta: string;
+    lpH1: string;
+    lpBody: string;
+    lpCta: string;
+    lpMeta: string;
+  }
+
+  const computeMatchReport = (input: MatchInput) => {
+    const { keyword, headlinesRaw, adDesc, adCta, lpH1, lpBody, lpCta, lpMeta } = input;
+    const allAdText = [...headlinesRaw, adDesc, adCta].filter(Boolean).join(" ");
+    const lpHeroText = [lpH1, lpBody, lpCta].filter(Boolean).join(" ");
+    const allLpText = [lpH1, lpBody, lpCta, lpMeta].filter(Boolean).join(" ");
+
+    const lpH1Stems = new Set(tokenize(lpH1).map((t) => t.stem));
+    const lpHeroStems = new Set(tokenize(lpHeroText).map((t) => t.stem));
+    let bestHeadlineRatio = 0;
+    let bestHeadlineText = headlinesRaw[0];
+    const adHeadlineTokens = tokenize(headlinesRaw.join(" "));
+
+    for (const h of headlinesRaw) {
+      const hTokens = tokenize(h);
+      if (hTokens.length === 0) continue;
+      const h1Hits = hTokens.filter((t) => lpH1Stems.has(t.stem)).length;
+      const heroHits = hTokens.filter((t) => lpHeroStems.has(t.stem) && !lpH1Stems.has(t.stem)).length;
+      const ratio = Math.min(1, (h1Hits + heroHits * 0.65) / hTokens.length);
+      if (ratio > bestHeadlineRatio) {
+        bestHeadlineRatio = ratio;
+        bestHeadlineText = h;
+      }
+    }
+
+    const headlineH1Matches = adHeadlineTokens.filter((t) => lpH1Stems.has(t.stem)).length;
+    const headlineHeroMatches = adHeadlineTokens.filter((t) => lpHeroStems.has(t.stem)).length;
+    const combinedHeadlineRatio = adHeadlineTokens.length > 0 ? headlineHeroMatches / adHeadlineTokens.length : 0;
+    const headlineScore = Math.round(35 * (bestHeadlineRatio * 0.65 + combinedHeadlineRatio * 0.35));
+
+    const adOffers = extractOffersAndNumbers(allAdText);
+    const lpOffers = extractOffersAndNumbers(allLpText);
+    const lpOfferSet = new Set(lpOffers);
+    const matchedOffers = adOffers.filter((item) => lpOfferSet.has(item));
+    const missingOffers = adOffers.filter((item) => !lpOfferSet.has(item));
+
+    let offerScore = 25;
+    let offerStatus: "good" | "partial" | "warn" = "good";
+    let offerSummary = "None detected";
+    let offerNote = "No specific prices, percentages, timeframes, or commercial offer terms were detected in the ad copy.";
+    if (adOffers.length > 0) {
+      offerScore = Math.round(25 * (matchedOffers.length / adOffers.length));
+      if (missingOffers.length === 0) {
+        offerStatus = "good";
+        offerSummary = `All ${adOffers.length} aligned`;
+        offerNote = "Every number, price, or commercial offer detected in the ad also appears on the landing page.";
+      } else if (matchedOffers.length > 0) {
+        offerStatus = "partial";
+        offerSummary = `${missingOffers.length} missing on page`;
+        offerNote = `Found ${matchedOffers.length} of ${adOffers.length} ad offer/number tokens; ${missingOffers.join(", ")} did not appear above the fold.`;
+      } else {
+        offerStatus = "warn";
+        offerSummary = `${missingOffers.length} missing on page`;
+        offerNote = `None of the ad's numbers or offer terms (${missingOffers.join(", ")}) were found on the landing page.`;
+      }
+    }
+    const adCtaSource = adCta || [headlinesRaw.join(" "), adDesc].join(" ");
+    const adBucket = detectCtaBucket(adCtaSource);
+    const lpBucket = detectCtaBucket(lpCta || lpHeroText);
+    const adCtaTokens = tokenize(adCta);
+    const lpCtaTokens = tokenize(lpCta);
+    const lpCtaStems = new Set(lpCtaTokens.map((t) => t.stem));
+    const ctaTokenOverlap =
+      adCtaTokens.length > 0 && lpCtaTokens.length > 0
+        ? adCtaTokens.filter((t) => lpCtaStems.has(t.stem)).length / Math.max(adCtaTokens.length, lpCtaTokens.length)
+        : 0;
+
+    let ctaScore = 14;
+    let ctaStatus: "good" | "partial" | "warn" = "partial";
+    let ctaSummary = "Not specified";
+    let ctaNote = "Enter both an Ad CTA and a Landing Page button text for a direct intent comparison.";
+    if (adBucket && lpBucket) {
+      if (adBucket.id === lpBucket.id) {
+        ctaScore = Math.round(16 + 4 * ctaTokenOverlap);
+        ctaStatus = "good";
+        ctaSummary = `Aligned (${lpBucket.label})`;
+        ctaNote = `Both the ad and landing page point toward the same next step (${lpBucket.label.toLowerCase()}).`;
+      } else {
+        ctaScore = 4;
+        ctaStatus = "warn";
+        ctaSummary = `Friction: ${adBucket.id} vs. ${lpBucket.id}`;
+        ctaNote = `Ad signals "${adBucket.label}", while the landing page emphasizes "${lpBucket.label}".`;
+      }
+    } else if (adCta && lpCta) {
+      ctaScore = Math.round(10 + 10 * ctaTokenOverlap);
+      ctaStatus = ctaTokenOverlap >= 0.5 ? "good" : "partial";
+      ctaSummary = ctaTokenOverlap >= 0.5 ? "Wording aligned" : "Different CTA wording";
+      ctaNote = ctaTokenOverlap >= 0.5
+        ? "Ad CTA and landing page button share core action wording."
+        : "Ad CTA and landing page button use different phrasing; verify they ask for the same commitment.";
+    } else if (lpCta) {
+      ctaSummary = `LP: "${lpCta}"`;
+      ctaNote = `Landing page button is "${lpCta}". Add an ad CTA or offer promise to check for friction.`;
+    }
+
+    const adAllTokens = tokenize(allAdText);
+    const lpAllStems = new Set(tokenize(allLpText).map((t) => t.stem));
+    const matchedAdTokens = adAllTokens.filter((t) => lpAllStems.has(t.stem));
+    const missingAdTokens = adAllTokens.filter((t) => !lpAllStems.has(t.stem));
+    const bodyRatio = adAllTokens.length > 0 ? matchedAdTokens.length / adAllTokens.length : 0;
+
+    let keywordScoreRatio = bodyRatio;
+    let keywordNote = `${matchedAdTokens.length} of ${adAllTokens.length} unique ad key terms appear on the landing page.`;
+    let keywordMissingInLp = false;
+    if (keyword) {
+      const kwTokens = tokenize(keyword);
+      const adStems = new Set(adAllTokens.map((t) => t.stem));
+      const kwInAd = kwTokens.length > 0 ? kwTokens.filter((t) => adStems.has(t.stem)).length / kwTokens.length : 0;
+      const kwInLp = kwTokens.length > 0 ? kwTokens.filter((t) => lpAllStems.has(t.stem)).length / kwTokens.length : 0;
+      const kwInH1 = kwTokens.length > 0 ? kwTokens.filter((t) => lpH1Stems.has(t.stem)).length / kwTokens.length : 0;
+      keywordMissingInLp = kwInLp < 1;
+      keywordScoreRatio = bodyRatio * 0.55 + kwInLp * 0.3 + kwInH1 * 0.15;
+      keywordNote = `Target keyword coverage: ${Math.round(kwInAd * 100)}% in ad, ${Math.round(kwInLp * 100)}% on LP (${Math.round(kwInH1 * 100)}% in H1). ${matchedAdTokens.length}/${adAllTokens.length} ad terms overlap.`;
+    }
+
+    const bodyScore = Math.round(20 * Math.min(1, keywordScoreRatio));
+    const totalScore = Math.min(100, headlineScore + offerScore + ctaScore + bodyScore);
+    const bandLabel = totalScore >= 75 ? "Strong alignment" : totalScore >= 50 ? "Partial alignment" : "Weak alignment";
+
+    const fixes: string[] = [];
+    if (headlineScore < 25) fixes.push(`Align your landing page H1 ("${lpH1}") more closely with your lead ad promise ("${bestHeadlineText}") so visitors recognize the topic immediately.`);
+    if (missingOffers.length > 0) fixes.push(`Add or verify the ad's specific offer/numeric details (${missingOffers.join(", ")}) in the landing page hero copy above the fold.`);
+    if (ctaStatus === "warn") fixes.push(`Resolve the CTA friction: your ad points to ${adBucket?.label.toLowerCase()}, while your landing page asks visitors for ${lpBucket?.label.toLowerCase()}.`);
+    else if (!lpCta) fixes.push("Add your landing page primary button copy to confirm the action matches what your ad promises.");
+    if (keyword && keywordMissingInLp) fixes.push(`Include your target keyword ("${keyword}") naturally in the landing page H1 or immediate subheadline.`);
+    if (missingAdTokens.length >= 4 && headlineScore >= 25) fixes.push(`Review missing ad concepts (${missingAdTokens.slice(0, 5).map((t) => t.raw).join(", ")}) and ensure any core benefit promised in the ad appears near the top of the page.`);
+    if (fixes.length === 0) fixes.push("Copy alignment looks solid across headlines, offers, and CTA intent. Next, verify mobile above-the-fold framing, page speed, and UTM parameter persistence on the live URL.");
+
+    return {
+      totalScore, bandLabel, headlineScore, bestHeadlineText, headlineH1Matches, headlineHeroMatches,
+      adHeadlineCount: adHeadlineTokens.length, offerScore, offerStatus, offerSummary, offerNote,
+      adOffers, lpOffers, matchedOffers, missingOffers, ctaScore, ctaStatus, ctaSummary, ctaNote,
+      bodyScore, keywordNote, matchedAdTokens, missingAdTokens, fixes
+    };
+  };
+  if (
+    form && statusEl && resultsEl && copyBtn && copyStatusEl && loadMismatchBtn && loadAlignedBtn &&
+    channelInput && keywordInput && adHeadlinesInput && adDescriptionInput && adCtaInput &&
+    lpH1Input && lpBodyInput && lpCtaInput && lpMetaInput &&
+    kpiScore && kpiHeadline && kpiOffers && kpiCta && breakdownBody &&
+    matchedTermsEl && missingTermsEl && offerDetailEl && offerChipsEl && recommendationsEl &&
+    previewChannel && previewAdUrl && previewAdHeadline && previewAdDesc && previewAdCta &&
+    previewLpMeta && previewLpH1 && previewLpBody && previewLpCta
+  ) {
+    const runAnalysis = (announce: boolean) => {
+      const headlinesRaw = adHeadlinesInput.value.split(/\r?\n/).map(normalizeSpace).filter(Boolean);
+      const lpH1 = normalizeSpace(lpH1Input.value);
+      if (headlinesRaw.length === 0 || !lpH1) {
+        resultsEl.hidden = true;
+        if (announce) statusEl.textContent = "Enter at least one ad headline and a landing page H1 to run the check.";
+        return;
+      }
+
+      const keyword = normalizeSpace(keywordInput.value);
+      const adDesc = normalizeSpace(adDescriptionInput.value);
+      const adCta = normalizeSpace(adCtaInput.value);
+      const lpBody = normalizeSpace(lpBodyInput.value);
+      const lpCta = normalizeSpace(lpCtaInput.value);
+      const lpMeta = normalizeSpace(lpMetaInput.value);
+      const r = computeMatchReport({ keyword, headlinesRaw, adDesc, adCta, lpH1, lpBody, lpCta, lpMeta });
+
+      kpiScore.textContent = `${r.totalScore} / 100 (${r.bandLabel})`;
+      kpiHeadline.textContent = `${r.headlineHeroMatches} of ${r.adHeadlineCount} headline terms`;
+      kpiOffers.textContent = r.offerSummary;
+      kpiCta.textContent = r.ctaSummary;
+
+      const hStatus: "good" | "partial" | "warn" = r.headlineScore >= 25 ? "good" : r.headlineScore >= 15 ? "partial" : "warn";
+      const bStatus: "good" | "partial" | "warn" = r.bodyScore >= 14 ? "good" : r.bodyScore >= 9 ? "partial" : "warn";
+      const rows = [
+        { name: "Headline-to-hero alignment", status: hStatus, label: hStatus === "good" ? "Aligned" : hStatus === "partial" ? "Partial" : "Gap", score: `${r.headlineScore} / 35`, note: `${r.headlineH1Matches} headline terms in H1 (${r.headlineHeroMatches} across H1 + hero body). Closest ad headline: "${r.bestHeadlineText}".` },
+        { name: "Numbers & offer consistency", status: r.offerStatus, label: r.offerStatus === "good" ? "Aligned" : r.offerStatus === "partial" ? "Partial" : "Mismatch", score: `${r.offerScore} / 25`, note: r.offerNote },
+        { name: "CTA & next-step intent", status: r.ctaStatus, label: r.ctaStatus === "good" ? "Aligned" : r.ctaStatus === "partial" ? "Review" : "Friction", score: `${r.ctaScore} / 20`, note: r.ctaNote },
+        { name: "Keyword & body coverage", status: bStatus, label: bStatus === "good" ? "Aligned" : bStatus === "partial" ? "Partial" : "Thin", score: `${r.bodyScore} / 20`, note: r.keywordNote }
+      ];
+
+      breakdownBody.replaceChildren();
+      for (const row of rows) {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = row.name;
+        const tdS = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = `mm-status-pill mm-status-pill--${row.status}`;
+        pill.textContent = row.label;
+        tdS.append(pill);
+        const tdSc = document.createElement("td");
+        tdSc.textContent = row.score;
+        const tdN = document.createElement("td");
+        tdN.textContent = row.note;
+        tr.append(th, tdS, tdSc, tdN);
+        breakdownBody.append(tr);
+      }
+
+      matchedTermsEl.replaceChildren(...(r.matchedAdTokens.length ? r.matchedAdTokens.map((t) => createChip(t.raw, "match")) : [createChip("No overlapping key terms detected", "neutral")]));
+      missingTermsEl.replaceChildren(...(r.missingAdTokens.length ? r.missingAdTokens.map((t) => createChip(t.raw, "miss")) : [createChip("None — all ad key terms appear above the fold", "match")]));
+
+      offerDetailEl.textContent = r.offerNote;
+      offerChipsEl.replaceChildren();
+      if (r.adOffers.length === 0 && r.lpOffers.length === 0) {
+        offerChipsEl.append(createChip("No numbers or offer terms detected", "neutral"));
+      } else {
+        for (const o of r.matchedOffers) offerChipsEl.append(createChip(`Aligned: ${o}`, "match"));
+        for (const o of r.missingOffers) offerChipsEl.append(createChip(`Missing on LP: ${o}`, "miss"));
+        for (const o of r.lpOffers.filter((x) => !r.adOffers.includes(x))) offerChipsEl.append(createChip(`LP only: ${o}`, "neutral"));
+      }
+
+      recommendationsEl.replaceChildren();
+      for (const fix of r.fixes) {
+        const li = document.createElement("li");
+        li.textContent = fix;
+        recommendationsEl.append(li);
+      }
+      const channelLabels: Record<string, string> = {
+        search: "Paid search ad",
+        social: "Paid social ad",
+        display: "Display / native ad"
+      };
+      previewChannel.textContent = channelLabels[channelInput.value] || "Ad preview";
+      previewAdUrl.textContent = keyword ? `Target query / intent: ${keyword}` : "Ad unit";
+      previewAdHeadline.textContent = headlinesRaw.join(" | ");
+      previewAdDesc.textContent = adDesc || "No ad description entered.";
+      previewAdCta.textContent = adCta ? `Promised CTA: ${adCta}` : "";
+
+      previewLpMeta.textContent = lpMeta || "Landing page hero";
+      previewLpH1.textContent = lpH1;
+      previewLpBody.textContent = lpBody || "No above-the-fold hero subheadline entered.";
+      previewLpCta.textContent = lpCta || "";
+
+      lastSummaryText = [
+        `Ad Copy & Landing Page Message-Match Audit`,
+        `Illustrative Match Index: ${r.totalScore}/100 (${r.bandLabel})`,
+        `Headline-to-H1 Overlap: ${r.headlineHeroMatches}/${r.adHeadlineCount} terms`,
+        `Numbers & Offers: ${r.offerSummary}`,
+        `CTA Intent: ${r.ctaSummary}`,
+        r.missingAdTokens.length > 0 ? `Ad terms missing on LP: ${r.missingAdTokens.map((t) => t.raw).join(", ")}` : `Ad terms missing on LP: None`,
+        ``,
+        `Prioritized Fixes:`,
+        ...r.fixes.map((f, i) => `${i + 1}. ${f}`)
+      ].join("\n");
+
+      resultsEl.hidden = false;
+      copyStatusEl.textContent = "";
+      if (announce) {
+        statusEl.textContent = `Message-match check complete: ${r.totalScore}/100 (${r.bandLabel}). Note: browser-side text alignment check, not an ad platform score.`;
+      }
+    };
+
+    form.addEventListener("submit", (e) => { e.preventDefault(); runAnalysis(true); });
+    form.addEventListener("input", () => { if (!resultsEl.hidden) runAnalysis(false); else statusEl.textContent = ""; });
+    form.addEventListener("change", () => { if (!resultsEl.hidden) runAnalysis(false); });
+    form.addEventListener("reset", () => { resultsEl.hidden = true; statusEl.textContent = ""; copyStatusEl.textContent = ""; lastSummaryText = ""; });
+
+    loadMismatchBtn.addEventListener("click", () => {
+      channelInput.value = "search";
+      keywordInput.value = "b2b crm software";
+      adHeadlinesInput.value = "B2B CRM Built for Lean Sales Teams\n14-Day Free Trial — No Credit Card\nPlans Starting at $29/User/Month";
+      adDescriptionInput.value = "Track deals, automate follow-ups, and forecast revenue without heavy admin overhead. Start your 14-day free trial today.";
+      adCtaInput.value = "Start 14-day free trial";
+      lpH1Input.value = "The All-in-One Revenue Growth Platform for Modern Enterprises";
+      lpBodyInput.value = "Unify go-to-market operations, connect global teams, and scale predictable pipeline across every business unit.";
+      lpCtaInput.value = "Book an enterprise demo";
+      lpMetaInput.value = "Acme Cloud | Enterprise Revenue Platform";
+      runAnalysis(true);
+    });
+
+    loadAlignedBtn.addEventListener("click", () => {
+      channelInput.value = "search";
+      keywordInput.value = "b2b crm software";
+      adHeadlinesInput.value = "B2B CRM Built for Lean Sales Teams\n14-Day Free Trial — No Credit Card\nPlans Starting at $29/User/Month";
+      adDescriptionInput.value = "Track deals, automate follow-ups, and forecast revenue without heavy admin overhead. Start your 14-day free trial from $29/user/month.";
+      adCtaInput.value = "Start 14-day free trial";
+      lpH1Input.value = "Simple B2B CRM Software for Lean Sales Teams";
+      lpBodyInput.value = "Track deals, automate follow-up sequences, and forecast revenue without admin overhead. Try every feature with a 14-day free trial—plans start at $29/user/month with no credit card required.";
+      lpCtaInput.value = "Start 14-day free trial";
+      lpMetaInput.value = "B2B CRM Software | 14-Day Free Trial";
+      runAnalysis(true);
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!lastSummaryText) return;
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        copyStatusEl.textContent = "Audit summary copied to clipboard.";
+      } catch {
+        copyStatusEl.textContent = "Clipboard access failed. Copy the summary from the table and list above.";
+      }
+    });
+  }
+</script>

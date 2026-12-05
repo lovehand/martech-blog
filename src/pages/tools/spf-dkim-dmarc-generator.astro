@@ -242,7 +242,7 @@ const structuredData = {
       <p>DMARC checks whether a passing SPF or DKIM identity aligns with the domain in the visible From address. A message needs at least one of those paths to pass and align for DMARC to pass. SPF or DKIM can pass on its own without producing an aligned DMARC pass.</p>
       <p>Alignment depends on the domains involved and the applicable strict or relaxed setting. Don't assume every subdomain relationship qualifies, or that a third-party provider's signing domain automatically aligns with yours. Check the actual message and your provider's current instructions.</p>
       <p>As a hypothetical example, a message displays <code><!--email_off-->updates@news.example.com<!--/email_off--></code>, but a provider signs it with a separate vendor domain. The signature may verify, yet that signature may not align with the visible From domain. The provider may offer a custom signing domain; confirm its setup rather than guessing from the visible address.</p>
-      <p>DMARC policy is a request to receiving systems, not a guarantee of how every message will be handled. The current <a href="https://www.rfc-editor.org/rfc/rfc9989">DMARC specification</a> describes policy discovery and alignment in more detail. This tool doesn't implement the full policy-discovery process for subdomains.</p>
+      <p>DMARC policy is a request to receiving systems, not a guarantee of how every message will be handled. The current <a href="https://datatracker.ietf.org/doc/html/rfc9989">DMARC specification</a> describes policy discovery and alignment in more detail. This tool doesn't implement the full policy-discovery process for subdomains.</p>
 
       <h2>When should you move from DMARC monitoring to enforcement?</h2>
       <p>Move only after the people responsible for your mail understand which legitimate services send for the domain and how those messages authenticate. A monitoring policy gives you a place to start collecting information without asking receivers to quarantine or reject failing mail solely because of that policy.</p>
@@ -292,9 +292,9 @@ const structuredData = {
       <h2>Technical references</h2>
       <ul>
         <li><a href="https://developers.google.com/speed/public-dns/docs/doh">Google Public DNS-over-HTTPS documentation</a></li>
-        <li><a href="https://www.rfc-editor.org/rfc/rfc7208">RFC 7208: Sender Policy Framework (SPF)</a></li>
-        <li><a href="https://www.rfc-editor.org/rfc/rfc6376">RFC 6376: DomainKeys Identified Mail (DKIM)</a></li>
-        <li><a href="https://www.rfc-editor.org/rfc/rfc9989">RFC 9989: Domain-based Message Authentication, Reporting, and Conformance (DMARC)</a></li>
+        <li><a href="https://datatracker.ietf.org/doc/html/rfc7208">RFC 7208: Sender Policy Framework (SPF)</a></li>
+        <li><a href="https://datatracker.ietf.org/doc/html/rfc6376">RFC 6376: DomainKeys Identified Mail (DKIM)</a></li>
+        <li><a href="https://datatracker.ietf.org/doc/html/rfc9989">RFC 9989: Domain-based Message Authentication, Reporting, and Conformance (DMARC)</a></li>
       </ul>
     </article>
   </div>

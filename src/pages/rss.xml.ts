@@ -3,6 +3,9 @@ import type { APIRoute } from "astro";
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "Backlink building strategy: earn relevant references", description: "Earn relevant references, recover broken links, and avoid manipulative tactics.", path: "/blog/backlink-building-strategy/", category: "Search and digital PR" },
+  { title: "SEO-friendly website design: a practical launch checklist", description: "Plan navigation, mobile layouts, technical access, and safer launches.", path: "/blog/seo-friendly-website-design/", category: "Website planning" },
+  { title: "SEO vs SEM: organic and paid search compared", description: "Compare organic and paid search costs, control, timing, and measurement.", path: "/blog/seo-vs-sem/", category: "Search strategy" },
   { title: "How to choose keywords for SEO", description: "Map audience questions and search queries to useful, distinct pages.", path: "/blog/how-to-choose-keywords-for-seo/", category: "Search research" },
   { title: "Content optimization: how to improve an existing page", description: "Audit and improve an existing page without guessing at the problem.", path: "/blog/content-optimization/", category: "Content maintenance" },
   { title: "How to choose a content strategy agency", description: "Compare agencies and define deliverables, ownership, and handoff.", path: "/blog/content-strategy-agency/", category: "Content services" },

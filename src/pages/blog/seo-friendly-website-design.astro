@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "SEO-Friendly Website Design: A Practical Launch Checklist";
+const description = "Plan SEO-friendly website design with crawlable navigation, accessible layouts, clear page structure, mobile checks, and a safer launch checklist.";
+const canonical = "https://martech.blog/blog/seo-friendly-website-design/";
+const published = "2026-12-05";
+const summary = "SEO-friendly website design makes important pages easy for people to find and use, while giving search engines a reliable way to discover and understand them. Plan the page structure, navigation, mobile experience, and technical behavior together. Then test real journeys and URLs before launch rather than assuming a polished design is searchable.";
+const faqs = [
+  ["What is SEO-friendly website design?", "It is the practice of designing a site so people can find and use its content and search engines can discover, access, and understand the intended pages. It combines information architecture, accessible design, content, and technical checks."],
+  ["Does a website have to be static to be SEO-friendly?", "No. Google can process JavaScript, but teams should verify that important content and links are accessible and that rendering, resource access, and error handling work as intended."],
+  ["Does responsive design guarantee better rankings?", "No. Google recommends responsive web design as an easier pattern to implement and maintain, but a responsive layout alone does not guarantee indexing or rankings."],
+  ["Should every page be reachable from the homepage?", "Not necessarily directly. Important pages should be discoverable through relevant navigation and crawlable links, with an understandable path for readers. Avoid adding unrelated homepage links solely to manipulate search."],
+  ["Is a sitemap enough to make pages discoverable?", "No. A sitemap can help communicate important URLs, but it does not replace usable navigation or guarantee crawling and indexing."],
+  ["What should you test after a redesign?", "Check important journeys and URLs, redirects, status codes, canonical and indexing signals, mobile content, navigation, forms, accessibility, and whether the published pages match the approved designs."]
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+  ]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO-friendly website design</span></nav>
+    <span class="eyebrow">Website planning</span>
+    <h1>SEO-friendly website design: make the useful parts easy to find</h1>
+    <p class="lead">{summary}</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      <li><a href="#meaning">What does SEO-friendly mean?</a></li><li><a href="#architecture">How should you organize pages?</a></li><li><a href="#navigation">Can people follow the navigation?</a></li><li><a href="#templates">What belongs in a page template?</a></li><li><a href="#mobile">How should you test mobile layouts?</a></li><li><a href="#rendering">What about JavaScript?</a></li><li><a href="#urls">How should URLs behave?</a></li><li><a href="#performance">How do you make pages usable?</a></li><li><a href="#example">A redesign example</a></li><li><a href="#launch">What should you check at launch?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="meaning">What makes website design SEO-friendly?</h2>
+      <p>An SEO-friendly design gives the site's important information a clear place, a reachable address, and a usable presentation. Visitors can understand where they are and find the next step. Search engines can discover the intended pages through links, access their content, and interpret the signals the site provides.</p>
+      <p>Design is not just color and layout. Navigation, templates, mobile behavior, links, forms, images, page speed, and how the server responds all shape the experience. A visually attractive redesign can create a search problem if it hides important information behind a broken interaction or moves URLs without a plan.</p>
+      <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5, 2026, describes SEO as helping search engines understand content and people find it. It also says no technique automatically guarantees first place. Use the checklist here to reduce avoidable friction, not to promise a position.</p>
+      <p>This page focuses on the design and technical handoffs around a site. Our <a href="/blog/website-content-development/">website content development guide</a> covers editorial ownership and page content; the <a href="/blog/content-optimization/">content optimization guide</a> covers improving one existing page.</p>
+
+      <h2 id="architecture">How should you organize pages around real tasks?</h2>
+      <p>Start with the questions visitors bring, then decide which page helps with each task. A buyer evaluating a CRM may need an overview, current plan information, and an implementation guide. An existing customer may arrive directly on a support article. Map those paths before deciding which cards or menus look best.</p>
+      <p>Inventory existing pages with their URL, purpose, owner, important inbound links, and proposed destination. Mark pages that must remain, need a substantive update, or may be retired. Ask customer-facing teams which resources people actually use; a page with modest search traffic can still be important to onboarding or support.</p>
+      <p>Group related pages in language readers recognize. A category page should explain its purpose and offer meaningful paths, not just a grid of identical labels. Avoid making a separate page for every keyword variation when one page can answer the same question clearly.</p>
+      <p>Test the proposed structure with a few realistic tasks: “Find the integration requirements,” “Compare the plans,” or “Get help with a failed import.” Ask participants to explain where they expect to find the answer. A few sessions can reveal confusing labels; they do not prove how every visitor will behave.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Design decision</th><th scope="col">Reader check</th><th scope="col">Technical check</th></tr></thead><tbody>
+        <tr><td>Navigation</td><td>Can someone identify the relevant section?</td><td>Do links expose real destinations?</td></tr>
+        <tr><td>Page template</td><td>Can the visitor find the answer and next step?</td><td>Are titles, headings, and primary content available?</td></tr>
+        <tr><td>Mobile layout</td><td>Can the visitor read, navigate, and use forms?</td><td>Are important content and metadata consistent?</td></tr>
+        <tr><td>Changed URL</td><td>Does the old link reach an equivalent answer?</td><td>Does the redirect resolve without loops?</td></tr>
+      </tbody></table></div>
+
+      <h2 id="navigation">Can readers and crawlers follow the navigation?</h2>
+      <p>Use links with meaningful destinations for navigation between pages. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">link best practices</a>, accessed December 5, 2026, explain that Google can generally parse links implemented as anchor elements with an <code>href</code>. A visual card that only responds to a script click may not provide the same discoverable link.</p>
+      <p>Give links descriptive text. “Compare CRM plans” tells a visitor more than three identical “Learn more” links. The label should match the destination, whether it appears in a menu, a card, or the body of an article. Do not repeat a commercial phrase unnaturally in every link just because it is a target keyword.</p>
+      <p>Check that menus work with a keyboard and that expanded items remain understandable to assistive technology. A page may be linked in the markup but still be hard for a person to reach if a menu closes unexpectedly or focus disappears. Test the actual interaction, not only the visual mockup.</p>
+      <p>A sitemap is useful for communicating important URLs, but it is not a replacement for navigation. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">sitemap guidance</a>, accessed December 5, 2026, describes it as a discovery aid rather than a guarantee of crawling or indexing. A person should not need an XML file to find a service page.</p>
+      <p>For filtered listings, decide which views serve a distinct need and which are just temporary combinations. Make sure pagination and useful category pages remain reachable. Coordinate crawling and indexing decisions with the technical owner; an uncontrolled set of filter URLs can make maintenance harder, while blocking the wrong path can hide important content.</p>
+
+      <h2 id="templates">What should a reusable page template provide?</h2>
+      <p>A useful template gives editors the fields and structure needed for the page's job. A service page may need a clear offer, scope, exclusions, evidence, and contact route. A tutorial may need prerequisites, steps, warnings, and a way to get help. One generic template can be convenient, but it should not force every page into the same empty sections.</p>
+      <p>Provide a descriptive title element, a clear main heading, meaningful subheadings, and space for the actual answer. Google's <a href="https://developers.google.com/search/docs/appearance/title-link">title-link guidance</a>, accessed December 5, 2026, recommends descriptive and concise titles; Google can use multiple sources when choosing the displayed title. A template should allow the editor to describe the specific page rather than repeating the same boilerplate everywhere.</p>
+      <p>Support text alternatives for meaningful images and captions or transcripts where the content requires them. Do not place the only copy of a price, instruction, or comparison inside an image. If the visual carries information, someone who cannot see it still needs an equivalent way to understand the message.</p>
+      <p>Make structured data match visible content and generate it from the same maintained source where practical. For example, an article's author and dates should agree with what the page shows. Markup can describe information, but it does not create facts that are missing from the page or guarantee a rich result.</p>
+      <p>Include a clear owner for updates and a way to flag stale material. If a product name changes, the template may need to update several pages and structured data together. An editor should be able to correct the page without asking a developer to modify a hard-coded component for every ordinary change.</p>
+
+      <h2 id="mobile">How should you design and test for mobile?</h2>
+      <p>Check that the full task works on a narrow screen, not merely that the page fits inside the viewport. Read the opening, open navigation, scroll a table, use the form, and follow the next link. A fixed banner or oversized illustration can cover the content even when the page technically adapts to the screen.</p>
+      <p>Google's <a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing">mobile-first indexing guidance</a>, accessed December 5, 2026, says Google uses the mobile version of content for indexing and ranking and recommends responsive design as an easier pattern to implement and maintain. Responsive design is not itself a ranking guarantee.</p>
+      <p>Check that important text, images, metadata, and links are present and usable on the mobile experience. If desktop and mobile versions differ, verify the intended content and indexing directives on both. Avoid requiring a click or swipe before primary content can load for a crawler; design the interaction so readers can still access the information.</p>
+      <p>Look at reflow and touch targets. A wide comparison table may need a clearly indicated horizontal scroll or another accessible presentation; do not make columns unreadably small to avoid scrolling. Test with actual devices where possible, along with browser emulation and assistive technology appropriate to your audience.</p>
+
+      <h2 id="rendering">How should you handle JavaScript and dynamic content?</h2>
+      <p>JavaScript can power a useful site, but the team needs to know where the essential content and links appear and how they are rendered. Google describes a process of crawling, rendering, and indexing in its <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">JavaScript SEO documentation</a>, accessed December 5, 2026. Other crawlers may behave differently, so test the systems that matter to your site.</p>
+      <p>Inspect the initial HTML and the rendered page for a representative template. Is the main answer present? Do navigation links have usable destinations? Does a product detail appear only after an interaction or an API request that can fail? Record the difference and ask the development team whether server rendering, prerendering, or another approach is appropriate.</p>
+      <p>Do not assume that “view source” alone proves how Google sees the final page. It shows the response HTML, not every effect of rendering. Use an appropriate inspection tool and browser tests as well, and confirm that required scripts, styles, and API responses are accessible to the relevant crawler.</p>
+      <p>Design failure states. If a comparison table depends on an API, what does a visitor see when the request fails? If a route does not exist, does the server or application return an appropriate error rather than showing a generic success page? A recoverable experience helps people and makes diagnosis more straightforward.</p>
+
+      <h2 id="urls">How should URLs and page moves be handled?</h2>
+      <p>Use stable, understandable URLs and keep one clear preferred address for each intended page. A short descriptive path can help people recognize a destination, but changing a working URL solely to insert another keyword creates migration work without a guaranteed benefit.</p>
+      <p>Before a redesign, map old URLs to their intended new destinations. Preserve a page at the same address where practical. When a move is necessary, use a suitable permanent redirect to an equivalent resource, update internal links and the sitemap, and test the final response. Do not send unrelated retired pages to the homepage just to eliminate errors.</p>
+      <p>Check canonical and indexing signals on the final page. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">canonicalization guidance</a>, accessed December 5, 2026, describes redirects and canonical annotations as signals of a preferred URL. Google can select a different canonical, so inspect the actual result if there is a discrepancy.</p>
+      <p>Keep a record of exceptions. A discontinued product may have no equivalent replacement; a historical guide may need an archive notice rather than a redirect. The right outcome is a truthful destination and a clear experience, not a blanket rule applied to every old URL.</p>
+
+      <h2 id="performance">How do accessibility and speed fit into the design?</h2>
+      <p>Design for people who navigate and perceive content in different ways. Check contrast, keyboard focus, readable labels, heading structure, error messages, and whether information is conveyed by more than color alone. The <a href="https://www.w3.org/WAI/tips/designing/">W3C accessibility design tips</a>, accessed December 5, 2026, provide a starting point; they are not a complete conformance assessment.</p>
+      <p>Budget for performance while designing, not only after launch. A large hero image, several third-party scripts, or a complex interactive component can make the page slower or shift content as it loads. Ask whether each element helps the task and whether a lighter implementation can preserve the same value.</p>
+      <p>Use field data when available to understand real visitors' experiences, and lab tests to investigate reproducible issues. Google's <a href="https://web.dev/articles/vitals">Web Vitals guidance</a>, accessed December 5, 2026, explains the user-experience metrics and their context. A single lab run is not a complete account of every device, connection, or page visit.</p>
+      <p>Make trade-offs explicit. An interactive comparison may be worth the cost if it solves a real problem, but it still needs a usable fallback and a maintenance owner. Accessibility and performance work should be tested alongside content and navigation rather than reduced to a decorative score.</p>
+
+      <h2 id="example">What might a safer redesign look like?</h2>
+      <p>Imagine a fictional CRM provider redesigning its resource section. Its current setup guide is linked from onboarding emails and several partner pages. The new design proposes moving it under a different category and replacing the text with a short video. This scenario illustrates decisions; it is not a report of a real redesign.</p>
+      <p>The team inventories the old URL and confirms that customers use the written steps. It keeps the guide's text, adds the video as an optional aid with a transcript, and tests the guide on mobile. If the URL must change, the developer maps a permanent redirect to the equivalent new guide and tests the final destination.</p>
+      <p>The designer changes a card that only responds to a click handler into a real link with descriptive text. The editor checks the title and instructions against current documentation. The team tests the menu with a keyboard and verifies that the page's main answer is present in the published output.</p>
+      <p>After launch, the owner checks the old link from the onboarding email, inspects the new page, and records any errors or unresolved issues. The team can then review search reports and customer feedback, but it does not attribute every change in traffic to the redesign without investigating other causes.</p>
+
+      <h2 id="launch">What belongs in a launch and review checklist?</h2>
+      <p>Test representative pages from each template before release: an overview, an article, a product page, a listing, and a support page if the site has them. Confirm navigation, primary content, responsive behavior, forms, headings, links, and expected status codes. Give every issue an owner and a decision deadline.</p>
+      <p>Test the URL map with a sample of important old addresses and then the full agreed list where feasible. Check redirects, canonical signals, robots and noindex settings, sitemap entries, and whether analytics and consent behavior still match the approved setup. Prevent staging-only restrictions from reaching production unintentionally.</p>
+      <p>After release, visit the live pages and test the same tasks again. Monitor relevant error logs and search reports, but allow for reporting delays and incomplete data. Keep a rollback or correction path for a broken navigation component, redirect rule, or customer-facing instruction.</p>
+      <p>Finally, assign ownership beyond launch. A design system can keep templates consistent, but someone still needs to review content changes, new components, and page moves. A site stays useful when editorial and technical teams share that responsibility.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
+      <h2 id="sources">Sources</h2>
+      <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google Search Central: Sitemaps</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing">Google Search Central: Mobile-first indexing</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">Google Search Central: JavaScript SEO basics</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google Search Central: Canonical URLs</a>, accessed December 5, 2026.</li><li><a href="https://www.w3.org/WAI/tips/designing/">W3C: Designing for web accessibility</a>, accessed December 5, 2026.</li><li><a href="https://web.dev/articles/vitals">web.dev: Web Vitals</a>, accessed December 5, 2026.</li></ul>
+    </article>
+  </div>
+</BaseLayout>

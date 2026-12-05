@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+
+const title = "Incrementality & Holdout Test Planner | Free Tool";
+const description = "Plan and run holdout (geo-lift) or audience tests to measure lift from paid media spend. Calculate required sample size, test duration, and minimum detectable effect before changing budgets.";
+const canonical = "https://martech.blog/tools/incrementality-holdout-planner/";
+
+const tocItems = [
+  { id: "overview", label: "Overview of incrementality testing" },
+  { id: "how-it-works", label: "How it works (holdouts, geo-lift)" },
+  { id: "inputs", label: "Inputs needed" },
+  { id: "sample-size", label: "Sample size & duration calculator" },
+  { id: "detect-effect", label: "Minimum detectable effect" },
+  { id: "impact", label: "Projected impact" },
+  { id: "interpretation", label: "Interpret results" }
+];
+
+const faqs = [
+  { question: "What is incrementality testing?", answer: "Incrementality testing answers whether marketing actually caused an increase in sales, conversions, or revenue, rather than merely being associated with sales by attribution rules." },
+  { question: "What is a holdout test?", answer: "A holdout test assigns a randomly selected control group that does not see the paid campaign changes, while the rest of the audience sees them. Comparing the two groups isolates the true lift from the campaign." },
+  { question: "What is a geo-lift test?", answer: "A geo-lift test compares regions where paid media was on with regions where it was off (for the same baseline period). Any difference is attributed to paid media." },
+  { question: "How long should the test run?", answer: "The required duration depends on baseline conversion, the expected lift, and the significance level. The calculator estimates a minimum duration based on your inputs." },
+  { question: "Does this tool replace experiment results?", answer: "No. The tool calculates planning inputs from your assumptions. The result only counts if you run the experiment and the lift appears in your data with acceptable statistical uncertainty." }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "SoftwareApplication", name: "Incrementality & Holdout Test Planner", applicationCategory: "BusinessApplication", operatingSystem: "Any", description: "Plan holdout or geo-lift tests to isolate true paid media lift before scaling budget.", url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Incrementality &amp; Holdout Test Planner</span></nav>
+      <span class="eyebrow">Free incrementality planner</span>
+      <h1>Incrementality &amp; Holdout Test Planner</h1>
+      <p class="lead">Plan holdout and geo-lift tests to prove paid media lift before you scale the budget. Enter your assumptions to get a required test duration and minimum detectable effect.</p>
+      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+    </div>
+  </section>
+
+  <div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you plan:</strong> This tool runs from your own inputs and does not fetch live data or run a statistical analysis on results. It helps you size a holdout experiment and find a break-even point for a typical order, before you change budget or traffic routing.</p>
+      </div>
+
+      <h2 id="overview">Overview of incrementality testing</h2>
+      <p>Incrementality testing answers a specific question: <strong "did paid media cause this increase in sales, conversions, or revenue?"</strong> Attribution models assign credit to touchpoints, but they cannot observe every influence on a purchase. Holdout tests, geo-lift tests, and other incrementality approaches isolate true causal impact instead of association.</p>
+      <p>Brands use these tests to decide whether to scale paid spend in a channel or region, to justify changing bids, and to compare campaign changes (creative, offer, pricing) against baseline.</p>
+
+      <h2 id="how-it-works">How it works (holdouts, geo-lift)</h2>
+      <ul>
+        <li><strong>Holdout test:</strong> Randomly assign a control fraction of traffic that does not see the campaign. Compare control vs. campaign group conversion rates and revenue. The lift is the difference in conversion rates, adjusted for the traffic split.</li>
+        <li><strong>Geo-lift test:</strong> Switch off paid ads in one region (city, state, country) for a defined period and compare that region's organic sales with a matching region where paid media remained on. The difference is attributed to paid media.</li>
+        <li>Both require a defined observation period, a control group that sees the same underlying site behavior, and a comparison of the same reporting definition (orders, revenue, conversion events, dates).</li>
+      </ul>
+
+      <h2 id="inputs">Inputs needed</h2>
+      <p>Enter your planning assumptions below. You can also load a worked example with the <em>Load example</em> button.</p>
+      <div data-record-tool id="ipl-planner">
+        <section class="card">
+          <form id="ipl-form" class="tool-form" novalidate>
+            <div class="tool-field">
+              <label for="ipl-ad-spend"><strong>Monthly ad spend (total, one period)</strong></label>
+              <input id="ipl-ad-spend" name="adSpend" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" placeholder="2000" required aria-describedby="ipl-ad-spend-help">
+              <small id="ipl-ad-spend-help">Total ad spend for the period you are testing.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ipl-baseline-cvr"><strong>Baseline conversion rate (0 to 1)</strong></label>
+              <input id="ipl-baseline-cvr" name="baselineCvr" type="number" min="0" max="1" step="0.000001" placeholder="0.04" required aria-describedby="ipl-baseline-cvr-help">
+              <small id="ipl-baseline-cvr-help">Organic or control-group conversion rate for the same period.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ipl-expected-lift"><strong>Expected lift %</strong></label>
+              <input id="ipl-expected-lift" name="expectedLift" type="number" min="0" max="500" step="0.1" placeholder="25" aria-describedby="ipl-expected-lift-help">
+              <small id="ipl-expected-lift-help">The lift you expect from the paid media, in percent.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ipl-confidence"><strong>Confidence level</strong></label>
+              <select id="ipl-confidence" name="confidence">
+                <option value="0.8">80%</option>
+                <option value="0.9">90%</option>
+                <option value="0.95">95%</option>
+              </select>
+              <small>Lower levels need smaller samples. Most test planners use 80% or 90%.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ipl-holdout-split"><strong>Holdout traffic split (%)</strong></label>
+              <input id="ipl-holdout-split" name="holdoutSplit" type="number" min="0" max="99" step="0.1" placeholder="10" aria-describedby="ipl-holdout-split-help">
+              <small id="ipl-holdout-split-help">The fraction of total traffic assigned to the control group (e.g., 10 = 10%).</small>
+            </div>
+
+            <p class="tool-form__note">All calculations run in your browser. Nothing you enter is submitted or saved by this tool.</p>
+            <button class="btn btn--primary" type="submit">Run incrementality planner</button>
+            <button type="button" class="btn btn--ghost" id="ipl-load-example">Load example inputs</button>
+          </form>
+          <p id="ipl-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>Outputs are illustrative planning estimates based on simple normal approximations.</small></p>
+          <noscript><p>Enable JavaScript to run the planner.</p></noscript>
+        </section>
+        <section class="card" hidden>
+          <h2>Plan results</h2>
+          <div id="ipl-results"></div>
+        </section>
+      </div>
+
+      <h2 id= sample-size>Sample size &amp; duration calculator</h2>
+      <p>The planner estimates a required visitor count per arm using a normal approximation with a simple z-score for the chosen confidence level. More traffic gives you a shorter test at the same detectable effect.</p>
+
+      <h2 id=detect-effect>Minimum detectable effect</h2>
+      <p>If order-level contribution (net revenue minus variable costs) is known, you can compare it with your ad spend. The break-even point is the ad cost per order that consumes all contribution, and break-even ROAS is net revenue per order divided by contribution.</p>
+
+      <h2 id=impact>Projected impact</h2>
+      <p>Using the expected lift and baseline conversion, estimate the additional conversions and revenue you would need to see to support your decision to scale budget.</p>
+
+      <h2 id=interpretation>Interpret results</h2>
+      <ul>
+        <li>Compare the observed lift from your test against the expected lift and significance before scaling spend.</li>
+        <li>Report results with the reporting definition you used (orders, revenue, conversion events) and the observation period.</li>
+        <li>Check fixed overhead, excluded costs, and attribution definitions before setting a budget target.</li>
+      </ul>
+
+      <h2 id=faq>Frequently asked questions</h2>
+      <div class=faq>
+        {faqs.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </article>
+  </div>
+</BaseLayout>

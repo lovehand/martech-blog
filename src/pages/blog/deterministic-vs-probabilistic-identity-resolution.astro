@@ -12,6 +12,7 @@ const structuredData = {
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
 const toc = [
+ { id: 'quick-answer', label: 'Quick answer' },
  { id: 'difference', label: 'How do the two approaches differ?' },
  { id: 'compare', label: 'What are the practical trade-offs?' },
  { id: 'evidence', label: 'How should you assess evidence?' },
@@ -33,7 +34,9 @@ const toc = [
  <div class="container article-layout">
  <ArticleToc items={toc} />
  <article class="article prose">
- <h2 id="difference">How do the two approaches differ?</h2>
+  <h2 id="quick-answer">The short version</h2>
+  <p>Deterministic matching applies explicit rules to link records; probabilistic matching weighs evidence from multiple fields to estimate whether records belong together. Neither method guarantees a correct link, and both can produce false and missed links. Choose the decision threshold for the use case, test on reviewed examples, and send ambiguous records to review rather than treating a shared identifier as proof.</p>
+  <h2 id="difference">How do the two approaches differ?</h2>
 <p>A deterministic rule specifies conditions that must be met. For instance, two records might be candidates when they carry the same account identifier from an authoritative system. The rule is easy to describe, but its quality depends on whether that identifier actually identifies the intended entity.</p>
 <p>A probabilistic approach combines evidence from multiple fields and uses a score or estimated likelihood to rank potential matches. Similarity in names and addresses might contribute; conflicting values might reduce the evidence. Implementations vary, and a score should not be assumed to be a calibrated probability.</p>
 <p>Both approaches can produce false links and missed links. A shared inbox can fool an exact rule; similar household members can look alike to a model. The useful question is not which method wins universally, but which evidence and decision process are appropriate for the action.</p>

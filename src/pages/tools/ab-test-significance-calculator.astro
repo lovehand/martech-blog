@@ -1,0 +1,359 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+
+const title = "A/B Test Significance Calculator | Free Tool";
+const description = "Check whether an A/B test result is statistically significant. Enter control and treatment visitors and conversions to get conversion rates, lift, p-value, and confidence interval.";
+const canonical = "https://martech.blog/tools/ab-test-significance-calculator/";
+
+const tocItems = [
+  { id: "calculator", label: "Check A/B test significance" },
+  { id: "how-it-works", label: "How the calculator works" },
+  { id: "inputs", label: "Inputs needed" },
+  { id: "interpretation", label: "Interpret results" },
+  { id: "pitfalls", label: "Common A/B testing pitfalls" },
+  { id: "faq", label: "Frequently asked questions" }
+];
+
+const faqs = [
+  {
+    question: "What does statistical significance mean in an A/B test?",
+    answer: "Statistical significance means the observed difference between control and treatment is unlikely to have happened by random chance alone, under the assumption that there is no real difference. It does not prove the treatment caused the difference or that the effect is practically important."
+  },
+  {
+    question: "What confidence level should I use?",
+    answer: "95% is the common default for A/B tests. It means that, if there were truly no difference, a result at least this extreme would occur about 5% of the time by chance. Use 90% for faster directional reads and 99% when the cost of a false positive is high."
+  },
+  {
+    question: "Does significance mean the result is important for the business?",
+    answer: "No. A statistically significant result can be too small to matter commercially. Always check the absolute lift, confidence interval, and expected revenue or conversion impact before rolling out a change."
+  },
+  {
+    question: "Can I check significance repeatedly and stop when it looks significant?",
+    answer: "No. Repeatedly peeking at results and stopping as soon as p drops below 0.05 inflates the false-positive rate. Predefine the sample size, test duration, or stopping rule, and analyze according to that plan."
+  },
+  {
+    question: "What if my test has more than two variants?",
+    answer: "This calculator compares one control group with one treatment group. For multiple variants, adjust for multiple comparisons or analyze each variant against control separately with a corrected significance threshold."
+  },
+  {
+    question: "Does this calculator account for sequential testing?",
+    answer: "No. It uses a fixed-sample two-proportion z-test. Sequential or group-sequential designs need different stopping boundaries and alpha-spending functions."
+  }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "A/B Test Significance Calculator",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      description: "Check whether an A/B test result is statistically significant using a two-proportion z-test.",
+      url: canonical,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer }
+      }))
+    }
+  ]
+};
+
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">A/B Test Significance Calculator</span></nav>
+      <span class="eyebrow">Free A/B testing tool</span>
+      <h1>A/B Test Significance Calculator</h1>
+      <p class="lead">Check whether your A/B test result is statistically significant. Enter visitors and conversions for control and treatment to get conversion rates, relative lift, p-value, and confidence interval.</p>
+      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+    </div>
+  </section>
+
+  <div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you calculate:</strong> This tool uses a fixed-sample two-proportion z-test. It does not collect your data, run your experiment, or decide when to stop. Define your sample size, primary metric, and decision rule before you look at results.</p>
+      </div>
+
+      <h2 id="calculator">Check A/B test significance</h2>
+      <p>Enter the visitors and conversions observed in each arm during the same test period. Use the same conversion definition, attribution window, and eligibility rules for both groups.</p>
+      <div data-record-tool id="ab-test-tool">
+        <section class="card">
+          <form id="ab-form" class="tool-form" novalidate>
+            <div class="tool-field">
+              <label for="ab-control-visitors"><strong>Control visitors</strong></label>
+              <input id="ab-control-visitors" name="controlVisitors" type="number" min="1" max="1000000000000" step="1" inputmode="numeric" placeholder="10000" required aria-describedby="ab-control-visitors-help">
+              <small id="ab-control-visitors-help">Total visitors or users assigned to the control group.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ab-control-conversions"><strong>Control conversions</strong></label>
+              <input id="ab-control-conversions" name="controlConversions" type="number" min="0" max="1000000000000" step="1" inputmode="numeric" placeholder="400" required aria-describedby="ab-control-conversions-help">
+              <small id="ab-control-conversions-help">Conversion events in the control group. Must not exceed control visitors.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ab-treatment-visitors"><strong>Treatment visitors</strong></label>
+              <input id="ab-treatment-visitors" name="treatmentVisitors" type="number" min="1" max="1000000000000" step="1" inputmode="numeric" placeholder="10000" required aria-describedby="ab-treatment-visitors-help">
+              <small id="ab-treatment-visitors-help">Total visitors or users assigned to the treatment group.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ab-treatment-conversions"><strong>Treatment conversions</strong></label>
+              <input id="ab-treatment-conversions" name="treatmentConversions" type="number" min="0" max="1000000000000" step="1" inputmode="numeric" placeholder="500" required aria-describedby="ab-treatment-conversions-help">
+              <small id="ab-treatment-conversions-help">Conversion events in the treatment group. Must not exceed treatment visitors.</small>
+            </div>
+            <div class="tool-field">
+              <label for="ab-confidence"><strong>Confidence level</strong></label>
+              <select id="ab-confidence" name="confidence">
+                <option value="0.9">90%</option>
+                <option value="0.95" selected>95%</option>
+                <option value="0.99">99%</option>
+              </select>
+              <small>Higher confidence requires stronger evidence to declare significance.</small>
+            </div>
+
+            <p class="tool-form__note">All calculations run in your browser. Nothing you enter is submitted or saved by this tool.</p>
+            <button class="btn btn--primary" type="submit">Check significance</button>
+            <button type="button" class="btn btn--ghost" id="ab-load-example">Load example inputs</button>
+          </form>
+          <p id="ab-status" class="tool-status" role="status" aria-live="polite"></p>
+          <p class="tool-note"><small>Results use a two-sided two-proportion z-test with normal approximation. Small samples or extreme conversion rates may need an exact test instead.</small></p>
+          <noscript><p>Enable JavaScript to run the calculator.</p></noscript>
+        </section>
+        <section class="card" id="ab-results" aria-labelledby="ab-results-heading" hidden>
+          <h2 id="ab-results-heading">Your A/B test result</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Control conversion rate</th><td id="ab-result-control-rate"></td></tr>
+                <tr><th scope="row">Treatment conversion rate</th><td id="ab-result-treatment-rate"></td></tr>
+                <tr><th scope="row">Absolute difference</th><td id="ab-result-difference"></td></tr>
+                <tr><th scope="row">Relative lift</th><td id="ab-result-lift"></td></tr>
+                <tr><th scope="row">Z-score</th><td id="ab-result-z"></td></tr>
+                <tr><th scope="row">P-value</th><td id="ab-result-p"></td></tr>
+                <tr><th scope="row">Confidence interval for difference</th><td id="ab-result-ci"></td></tr>
+                <tr><th scope="row">Statistically significant</th><td id="ab-result-significant"></td></tr>
+                <tr><th scope="row">Verdict</th><td id="ab-result-verdict"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tool-note">The p-value is the probability of observing a difference at least this extreme if there were truly no difference between control and treatment. A confidence interval that excludes zero supports a real difference under the model assumptions.</p>
+        </section>
+      </div>
+
+      <h2 id="how-it-works">How does the A/B test significance calculator work?</h2>
+      <p>The calculator compares two independent conversion rates using a two-proportion z-test. It estimates the conversion rate in each arm, computes the pooled standard error under the null hypothesis of no difference, and derives a z-score and two-sided p-value from the normal distribution.</p>
+      <p>Formulas used:</p>
+      <ul>
+        <li>Control rate: <em>p<sub>c</sub> = control conversions ÷ control visitors</em></li>
+        <li>Treatment rate: <em>p<sub>t</sub> = treatment conversions ÷ treatment visitors</em></li>
+        <li>Pooled rate: <em>p = (control conversions + treatment conversions) ÷ (control visitors + treatment visitors)</em></li>
+        <li>Standard error: <em>SE = √[p × (1 − p) × (1 ÷ control visitors + 1 ÷ treatment visitors)]</em></li>
+        <li>Z-score: <em>z = (p<sub>t</sub> − p<sub>c</sub>) ÷ SE</em></li>
+        <li>P-value: two-sided probability from the standard normal distribution for the observed |z|</li>
+        <li>Confidence interval: <em>(p<sub>t</sub> − p<sub>c</sub>) ± z<sub>α/2</sub> × √[p<sub>c</sub>(1 − p<sub>c</sub>) ÷ control visitors + p<sub>t</sub>(1 − p<sub>t</sub>) ÷ treatment visitors]</em></li>
+      </ul>
+      <p>The result is declared statistically significant when the two-sided p-value is below 1 minus the selected confidence level (for example, below 0.05 at 95% confidence). The confidence interval uses unpooled standard error because it estimates the difference under the observed data, not the null hypothesis.</p>
+      <p>This is a fixed-sample test. It assumes the visitors were randomly assigned, the observations are independent, and the sample size was fixed before looking at the results. It does not adjust for multiple variants, sequential peeking, or novelty effects.</p>
+
+      <h2 id="inputs">What inputs do you need?</h2>
+      <ul>
+        <li><strong>Visitors per arm:</strong> the number of unique users or sessions randomly assigned to control and treatment. Use the randomization unit, not page views, unless page views are your true unit of analysis.</li>
+        <li><strong>Conversions per arm:</strong> the number of conversion events in each arm during the same observation period. A user who converts multiple times should be counted according to your pre-defined conversion rule.</li>
+        <li><strong>Confidence level:</strong> the threshold for declaring significance. 95% is standard; 90% accepts more false positives for faster reads, and 99% requires stronger evidence.</li>
+      </ul>
+      <p>Keep the test period, audience definition, and conversion event identical for both arms. If treatment traffic was exposed to a different device mix, time of day, or campaign source, the difference may reflect those factors instead of the tested change.</p>
+
+      <h2 id="interpretation">How should you interpret the results?</h2>
+      <ul>
+        <li><strong>Read the effect size first:</strong> relative lift and absolute difference tell you how large the change is. A tiny but statistically significant lift may not justify the rollout cost.</li>
+        <li><strong>Check the confidence interval:</strong> if it includes zero, the data are compatible with no effect even when the point estimate looks favorable. A wide interval means the test is imprecise.</li>
+        <li><strong>Do not treat p as the probability the treatment works:</strong> p is the probability of the data (or more extreme) under the assumption of no effect. It is not the probability that the null hypothesis is true.</li>
+        <li><strong>Declare a winner only after the planned sample is reached:</strong> do not stop early because p dropped below 0.05 during an intermediate check. Repeated peeking inflates the false-positive rate.</li>
+        <li><strong>Consider practical significance:</strong> apply the lift to expected volume, revenue, and implementation cost before deciding whether to roll out the treatment to all traffic.</li>
+      </ul>
+
+      <h2 id="pitfalls">Common A/B testing pitfalls to avoid</h2>
+      <ul>
+        <li><strong>Peeking and optional stopping:</strong> checking significance after every hundred visitors and stopping when it looks significant produces false positives. Fix the sample size or use a sequential testing method with proper boundaries.</li>
+        <li><strong>Multiple comparisons:</strong> testing many variants or many metrics increases the chance that one looks significant by luck. Adjust for multiplicity or designate one primary metric.</li>
+        <li><strong>Sample ratio mismatch:</strong> if control and treatment visitor counts differ materially from the intended split, assignment may be broken. Investigate before trusting the result.</li>
+        <li><strong>Novelty and primacy effects:</strong> early results can be distorted by users reacting to something new rather than the change itself. Run tests long enough to cover full business cycles.</li>
+        <li><strong>Segment hunting:</strong> slicing results by device, geography, or traffic source after the test can find spurious winners. Predefine segments or validate them in a follow-up test.</li>
+        <li><strong>Non-independent observations:</strong> if one user can generate multiple conversions or users influence each other, the standard error is understated and p-values are too optimistic.</li>
+      </ul>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#ab-form");
+  const results = document.querySelector<HTMLElement>("#ab-results");
+  const status = document.querySelector<HTMLElement>("#ab-status");
+  const outputs = {
+    controlRate: document.querySelector<HTMLElement>("#ab-result-control-rate"),
+    treatmentRate: document.querySelector<HTMLElement>("#ab-result-treatment-rate"),
+    difference: document.querySelector<HTMLElement>("#ab-result-difference"),
+    lift: document.querySelector<HTMLElement>("#ab-result-lift"),
+    z: document.querySelector<HTMLElement>("#ab-result-z"),
+    p: document.querySelector<HTMLElement>("#ab-result-p"),
+    ci: document.querySelector<HTMLElement>("#ab-result-ci"),
+    significant: document.querySelector<HTMLElement>("#ab-result-significant"),
+    verdict: document.querySelector<HTMLElement>("#ab-result-verdict")
+  };
+
+  const zScores: Record<string, number> = {
+    "0.9": 1.6449,
+    "0.95": 1.96,
+    "0.99": 2.5758
+  };
+  const numberFormat = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6 });
+  const percentFormat = new Intl.NumberFormat(undefined, { style: "percent", maximumSignificantDigits: 6 });
+
+  function normalCdf(x: number): number {
+    return 0.5 * (1 + erf(x / Math.sqrt(2)));
+  }
+
+  function erf(x: number): number {
+    const sign = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    const a = 0.147;
+    const sq = x * x;
+    return sign * Math.sqrt(1 - Math.exp(-sq * (4 / Math.PI + a * sq) / (1 + a * sq)));
+  }
+
+  if (form && results && status && Object.values(outputs).every((output) => output !== null)) {
+    const write = (id: keyof typeof outputs, value: string) => {
+      const output = outputs[id];
+      if (output) output.textContent = value;
+    };
+
+    form.addEventListener("input", () => {
+      results.hidden = true;
+      status.textContent = "";
+    });
+
+    form.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      results.hidden = true;
+      status.textContent = "";
+
+      const data = new FormData(form);
+      const readInteger = (name: string) => {
+        const value = data.get(name);
+        return typeof value === "string" && value.trim() !== "" ? Number(value) : NaN;
+      };
+      const controlVisitors = readInteger("controlVisitors");
+      const controlConversions = readInteger("controlConversions");
+      const treatmentVisitors = readInteger("treatmentVisitors");
+      const treatmentConversions = readInteger("treatmentConversions");
+      const confidence = data.get("confidence");
+      const zAlpha = typeof confidence === "string" ? zScores[confidence] : undefined;
+
+      const invalid = (value: number, min: number, max: number) =>
+        !Number.isFinite(value) || value < min || value > max || !Number.isInteger(value);
+
+      if (
+        invalid(controlVisitors, 1, 1e12) ||
+        invalid(controlConversions, 0, 1e12) ||
+        invalid(treatmentVisitors, 1, 1e12) ||
+        invalid(treatmentConversions, 0, 1e12) ||
+        controlConversions > controlVisitors ||
+        treatmentConversions > treatmentVisitors ||
+        !zAlpha
+      ) {
+        status.textContent = "Enter whole numbers for visitors and conversions. Conversions must not exceed visitors in each arm.";
+        return;
+      }
+
+      const controlRate = controlConversions / controlVisitors;
+      const treatmentRate = treatmentConversions / treatmentVisitors;
+      const difference = treatmentRate - controlRate;
+      const lift = controlRate > 0 ? (difference / controlRate) * 100 : null;
+      const pooled = (controlConversions + treatmentConversions) / (controlVisitors + treatmentVisitors);
+      const standardError = Math.sqrt(pooled * (1 - pooled) * (1 / controlVisitors + 1 / treatmentVisitors));
+      const z = standardError > 0 ? difference / standardError : 0;
+      const p = 2 * (1 - normalCdf(Math.abs(z)));
+
+      const unpooledSE = Math.sqrt(
+        controlRate * (1 - controlRate) / controlVisitors +
+        treatmentRate * (1 - treatmentRate) / treatmentVisitors
+      );
+      const margin = zAlpha * unpooledSE;
+      const ciLower = difference - margin;
+      const ciUpper = difference + margin;
+      const alpha = 1 - Number(confidence);
+      const isSignificant = p < alpha;
+
+      const calculated = [controlRate, treatmentRate, difference, z, p, ciLower, ciUpper];
+      if (calculated.some((value) => !Number.isFinite(value))) {
+        status.textContent = "These values produce a result outside the reliable calculation range. Try larger visitor counts or less extreme conversion rates.";
+        return;
+      }
+
+      write("controlRate", percentFormat.format(controlRate));
+      write("treatmentRate", percentFormat.format(treatmentRate));
+      write("difference", `${difference >= 0 ? "+" : ""}${numberFormat.format(difference * 100)} percentage points`);
+      write("lift", lift === null ? "Undefined at zero control rate" : `${lift >= 0 ? "+" : ""}${numberFormat.format(lift)}%`);
+      write("z", numberFormat.format(z));
+      write("p", p < 0.0001 ? "< 0.0001" : numberFormat.format(p));
+      write("ci", `[${numberFormat.format(ciLower * 100)}%, ${numberFormat.format(ciUpper * 100)}%]`);
+      write("significant", isSignificant ? "Yes" : "No");
+      write(
+        "verdict",
+        isSignificant
+          ? difference > 0
+            ? "Treatment outperformed control at the selected confidence level."
+            : "Treatment underperformed control at the selected confidence level."
+          : "No statistically significant difference detected at the selected confidence level."
+      );
+      results.hidden = false;
+      status.textContent = "Significance calculated. Review the assumptions and test design before acting on the result.";
+    });
+
+    const exampleButton = document.querySelector<HTMLButtonElement>("#ab-load-example");
+    exampleButton?.addEventListener("click", () => {
+      const exampleValues: Record<string, string> = {
+        controlVisitors: "10000",
+        controlConversions: "400",
+        treatmentVisitors: "10000",
+        treatmentConversions: "500",
+        confidence: "0.95"
+      };
+      for (const [name, value] of Object.entries(exampleValues)) {
+        const field = form.elements.namedItem(name);
+        if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) {
+          field.value = value;
+        }
+      }
+      results.hidden = true;
+      status.textContent = "Example inputs loaded. Select Check significance to calculate.";
+      form.querySelector<HTMLInputElement>("#ab-control-visitors")?.focus();
+    });
+  }
+</script>
+
+<style>
+  #ab-results[hidden] {
+    display: none;
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "A/B Test Statistical Significance: How to Read Results";
+const description = "Learn how to interpret A/B test results, including conversion rates, lift, p-value, confidence interval, and when to declare a winner.";
+const canonical = "https://martech.blog/blog/a-b-test-statistical-significance/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "A/B test statistical significance: how to read results",
+  description,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-12-06",
+  dateModified: "2026-12-06",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
+
+const tocItems = [
+  { id: "what-is-significance", label: "What does statistical significance mean?" },
+  { id: "how-to-read", label: "How to read an A/B test result" },
+  { id: "formulas", label: "Formulas behind the calculator" },
+  { id: "confidence-level", label: "Which confidence level should you use?" },
+  { id: "pitfalls", label: "Common mistakes when checking significance" },
+  { id: "when-to-declare", label: "When to declare a winner" },
+  { id: "faq", label: "Frequently asked questions" }
+];
+
+const faqs = [
+  {
+    question: "What does statistical significance mean in an A/B test?",
+    answer: "It means the observed difference between control and treatment is unlikely to have happened by random chance alone, assuming there is no real difference. It does not prove the treatment caused the change or that the effect is large enough to matter for the business."
+  },
+  {
+    question: "What is a p-value?",
+    answer: "A p-value is the probability of observing a difference at least as extreme as the one you saw, if there were truly no difference between control and treatment. A small p-value (below your alpha threshold) suggests the result is unlikely to be noise alone."
+  },
+  {
+    question: "What confidence level should I use?",
+    answer: "95% is the common default. It means the false-positive threshold is 5%. Use 90% for faster directional reads and 99% when the cost of a false positive is high."
+  },
+  {
+    question: "Does a significant result mean the change is important for the business?",
+    answer: "No. A statistically significant result can be too small to justify rollout costs. Always check the absolute lift, confidence interval, expected revenue impact, and implementation cost before deciding."
+  },
+  {
+    question: "Can I check results repeatedly and stop when they look significant?",
+    answer: "No. Repeatedly peeking at a fixed-sample test and stopping when p drops below 0.05 inflates the false-positive rate. Predefine the sample size, duration, or stopping rule and follow it."
+  },
+  {
+    question: "What if my confidence interval includes zero?",
+    answer: "The data are compatible with no effect, even if the point estimate looks favorable. A wide interval means the test is imprecise and you likely need more data or a longer run."
+  },
+  {
+    question: "Does this guide cover tests with more than two variants?",
+    answer: "No. It focuses on one control versus one treatment. Multiple variants require adjustments for multiple comparisons or a corrected significance threshold."
+  }
+];
+
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">A/B test statistical significance</span></nav>
+    <span class="eyebrow">Experimentation guide</span>
+    <h1>A/B test statistical significance: how to read results</h1>
+    <p class="lead">Learn how to interpret A/B test results, including conversion rates, relative lift, p-value, confidence interval, and when it is safe to declare a winner. Use the free <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a> to check your own numbers.</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout">
+    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+      {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+    </ol></div></aside>
+    <article class="article prose">
+      <h2 id="what-is-significance">What does statistical significance mean in an A/B test?</h2>
+      <p>Statistical significance answers one narrow question: if there were truly no difference between your control and treatment experiences, how likely is it that you would see a difference at least this large by random chance?</p>
+      <p>An A/B testing tool assigns eligible visitors to control or treatment and records conversions for each. The comparison produces an observed difference, but random variation means even identical experiences can show different conversion rates in a given period. Significance testing estimates whether the observed gap is large enough to be unlikely under the assumption of no real effect.</p>
+      <p>Significance does not prove causation by itself. It also does not tell you whether the effect is big enough to justify a rollout. A tiny lift can be statistically significant with enough traffic, yet too small to cover engineering or licensing costs. Always read the effect size and uncertainty together.</p>
+      <p>For a wider view of causal comparisons, see our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>, which explains holdout and geo-lift tests alongside A/B tests.</p>
+
+      <h2 id="how-to-read">How do you read an A/B test result?</h2>
+      <p>Start with the raw numbers before looking at any significance badge. A dashboard may show a green "significant" label while hiding that the lift is 0.1% or that the test ran for only six hours.</p>
+      <ul>
+        <li><strong>Control conversion rate:</strong> conversions ÷ visitors in the control group.</li>
+        <li><strong>Treatment conversion rate:</strong> conversions ÷ visitors in the treatment group.</li>
+        <li><strong>Absolute difference:</strong> treatment rate minus control rate, in percentage points.</li>
+        <li><strong>Relative lift:</strong> absolute difference ÷ control rate, expressed as a percent.</li>
+        <li><strong>P-value:</strong> probability of seeing a difference at least this extreme if there were truly no effect.</li>
+        <li><strong>Confidence interval:</strong> a range of differences compatible with the observed data under the model's assumptions.</li>
+      </ul>
+      <p>Suppose control converts 400 of 10,000 visitors (4%) and treatment converts 500 of 10,000 (5%). The absolute difference is 1 percentage point. Relative to the 4% baseline, the lift is 25%. Those two figures describe the same gap differently and should not be confused.</p>
+      <p>A p-value below your alpha threshold (for example, 0.05 at 95% confidence) means the result is statistically significant. A confidence interval that excludes zero supports a real difference under the assumptions. If the interval includes zero, the data are compatible with no effect even when the point estimate looks favorable.</p>
+      <p>You can check your own numbers with the <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a>, which reports rates, lift, z-score, p-value, and confidence interval from your visitors and conversions.</p>
+
+      <h2 id="formulas">What formulas does the calculator use?</h2>
+      <p>The calculator uses a fixed-sample two-proportion z-test with a normal approximation. The steps are:</p>
+      <ul>
+        <li>Control rate: <em>p<sub>c</sub> = control conversions ÷ control visitors</em></li>
+        <li>Treatment rate: <em>p<sub>t</sub> = treatment conversions ÷ treatment visitors</em></li>
+        <li>Pooled rate: <em>p = (control conversions + treatment conversions) ÷ (control visitors + treatment visitors)</em></li>
+        <li>Standard error under the null: <em>SE = √[p × (1 − p) × (1 ÷ control visitors + 1 ÷ treatment visitors)]</em></li>
+        <li>Z-score: <em>z = (p<sub>t</sub> − p<sub>c</sub>) ÷ SE</em></li>
+        <li>Two-sided p-value: probability from the standard normal distribution for the observed |z|</li>
+        <li>Confidence interval: <em>(p<sub>t</sub> − p<sub>c</sub>) ± z<sub>α/2</sub> × √[p<sub>c</sub>(1 − p<sub>c</sub>) ÷ control visitors + p<sub>t</sub>(1 − p<sub>t</sub>) ÷ treatment visitors]</em></li>
+      </ul>
+      <p>The result is declared significant when the two-sided p-value is below 1 minus the selected confidence level (below 0.05 at 95% confidence). The confidence interval uses unpooled standard error because it estimates the difference under the observed data, not the null hypothesis.</p>
+      <p>This approximation works best with moderate to large samples and conversion rates not too close to 0% or 100%. Small samples or extreme rates may need an exact test instead.</p>
+
+      <h2 id="confidence-level">Which confidence level should you use?</h2>
+      <p>The confidence level sets the threshold for declaring significance. At 95% confidence, alpha is 0.05: if there were truly no difference, a result at least this extreme would occur about 5% of the time by chance.</p>
+      <table>
+        <thead><tr><th scope="col">Confidence level</th><th scope="col">Alpha threshold</th><th scope="col">When to use it</th></tr></thead>
+        <tbody>
+          <tr><td>90%</td><td>0.10</td><td>Faster directional reads when a false positive is relatively cheap.</td></tr>
+          <tr><td>95%</td><td>0.05</td><td>Common default for A/B tests; balances false positives and sensitivity.</td></tr>
+          <tr><td>99%</td><td>0.01</td><td>High-stakes changes where a false positive is costly.</td></tr>
+        </tbody>
+      </table>
+      <p>Higher confidence requires stronger evidence and generally a larger sample. Lower confidence declares significance more easily but accepts more false positives. Choose before the test starts, not after seeing the result.</p>
+
+      <h2 id="pitfalls">What are the most common mistakes when checking significance?</h2>
+      <ul>
+        <li><strong>Peeking and optional stopping:</strong> checking significance after every hundred visitors and stopping when it looks significant produces false positives. Fix the sample size or use a sequential testing method with proper boundaries.</li>
+        <li><strong>Multiple comparisons:</strong> testing many variants or many metrics increases the chance that one looks significant by luck. Adjust for multiplicity or designate one primary metric.</li>
+        <li><strong>Sample ratio mismatch:</strong> if control and treatment visitor counts differ materially from the intended split, assignment may be broken. Investigate before trusting the result.</li>
+        <li><strong>Novelty and primacy effects:</strong> early results can be distorted by users reacting to something new rather than the change itself. Run tests long enough to cover full business cycles.</li>
+        <li><strong>Segment hunting:</strong> slicing results by device, geography, or traffic source after the test can find spurious winners. Predefine segments or validate them in a follow-up test.</li>
+        <li><strong>Non-independent observations:</strong> if one user can generate multiple conversions or users influence each other, the standard error is understated and p-values are too optimistic.</li>
+        <li><strong>Confusing significance with importance:</strong> a statistically significant result can be too small to justify rollout. Check absolute lift, confidence interval, and business value.</li>
+      </ul>
+
+      <h2 id="when-to-declare">When should you declare a winner?</h2>
+      <p>Declare a winner only after the planned sample is reached and the result meets your pre-agreed decision rule. Before acting, confirm:</p>
+      <ul>
+        <li>Assignment was random and consistent throughout the test.</li>
+        <li>The conversion definition, attribution window, and eligibility rules were identical for both arms.</li>
+        <li>No sample ratio mismatch or tracking changes appeared during the test.</li>
+        <li>The test covered full business cycles, not just an unusual promotion or holiday.</li>
+        <li>The p-value is below your alpha threshold and the confidence interval excludes zero.</li>
+        <li>The absolute lift and relative lift are large enough to justify implementation and operating costs.</li>
+      </ul>
+      <p>If the test is inconclusive, "we don't know yet" is a useful result. The team may need more data, a different question, or a decision based on cost and risk. Do not describe an uncertain result as a proven win.</p>
+      <p>After rolling out a winner, monitor the live experience. A different traffic mix or an implementation change can produce a different outcome than the test showed.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </article>
+  </div>
+</BaseLayout>

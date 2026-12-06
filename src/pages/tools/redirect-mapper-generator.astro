@@ -1,0 +1,209 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Redirect Mapper &amp; .htaccess Generator | Free Tool";
+const description = "Turn a list of old and new URLs into 301 redirect rules for Apache .htaccess or Nginx. Paste your mapping, generate the config, and copy it before you ship a site migration.";
+const canonical = "https://martech.blog/tools/redirect-mapper-generator/";
+
+const faqs = [
+  { question: "What does this generator produce?", answer: "It converts a list of old-to-new URL pairs into 301 redirect rules for either Apache .htaccess or Nginx server blocks. You paste the mapping, pick a server, and copy the generated config." },
+  { question: "What is a 301 redirect?", answer: "A 301 is a permanent redirect. It tells browsers and search engines that a page has moved for good and that signals like links should transfer to the new URL. Use 302 for temporary moves instead." },
+  { question: "Why does the order of rules matter?", answer: "Redirect rules are evaluated top to bottom. A broad rule placed above a specific one can capture requests meant for the specific rule, so put exact matches before patterns and test the final order." },
+  { question: "Does the generator check for redirect loops?", answer: "It flags pairs where the old and new URL are identical and warns about duplicate sources, but it cannot fully validate a live site. Test the generated rules in a staging environment before deploying." },
+  { question: "Are my URLs saved?", answer: "No. The generator runs in your browser and does not submit or store the mappings you enter." }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "SoftwareApplication", name: "Redirect mapper and .htaccess generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Redirect mapper generator</span></nav>
+      <span class="eyebrow">Free SEO tool</span>
+      <h1>Redirect mapper &amp; .htaccess generator</h1>
+      <p class="lead">Paste your old and new URLs, choose Apache or Nginx, and generate 301 redirect rules you can copy into your server config. Catch duplicate sources and accidental loops before a migration goes live.</p>
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you start:</strong> Redirect rules are evaluated in order and can break a site if a broad rule shadows a specific one. Generate the config, then test it in a staging environment before deploying to production.</p>
+      </div>
+
+      <div data-record-tool>
+        <section class="card">
+          <h2>Generate redirect rules</h2>
+          <form id="redir-form" class="tool-form" novalidate>
+            <div class="tool-field tool-field--wide">
+              <label for="redir-map"><strong>URL mapping</strong></label>
+              <textarea id="redir-map" name="map" rows="8" maxlength="20000" placeholder="/old-page -> /new-page&#10;/old-post => /new-post&#10;/contact.html, /contact" aria-describedby="redir-map-help"></textarea>
+              <small id="redir-map-help">One pair per line. Separate old and new with -&gt;, =&gt;, or a comma.</small>
+            </div>
+            <div class="tool-field">
+              <label for="redir-server"><strong>Server type</strong></label>
+              <select id="redir-server" name="server">
+                <option value="apache">Apache (.htaccess)</option>
+                <option value="nginx">Nginx</option>
+              </select>
+            </div>
+            <p class="tool-form__note">All generation runs in your browser. Nothing you enter is submitted or saved.</p>
+            <button class="btn btn--primary" type="submit">Generate rules</button>
+            <button type="button" class="btn btn--ghost" id="redir-example">Load example</button>
+          </form>
+          <p id="redir-status" class="tool-status" role="status" aria-live="polite"></p>
+          <noscript><p>Enable JavaScript to generate redirect rules.</p></noscript>
+        </section>
+        <section class="card" id="redir-output" aria-labelledby="redir-output-heading" hidden>
+          <h2 id="redir-output-heading">Generated config</h2>
+          <textarea id="redir-code" rows="14" readonly aria-label="Generated redirect config"></textarea>
+          <div class="tool-field">
+            <label for="redir-warnings"><strong>Warnings</strong></label>
+            <ul id="redir-warnings"></ul>
+          </div>
+          <button type="button" class="btn btn--ghost" id="redir-copy">Copy config</button>
+        </section>
+      </div>
+
+      <h2>What is a redirect and when do you need one?</h2>
+      <p>A redirect forwards a visitor and search engines from one URL to another. You need them when you move or delete a page, change a URL structure, migrate a site, or consolidate duplicates. A permanent redirect, a 301, tells everyone the move is for good and that ranking signals should follow to the new address.</p>
+      <p>Redirects are not optional cleanup after a migration. Without them, old links break, visitors hit 404 pages, and the authority an old URL earned is lost. Mapping old URLs to their closest new equivalents preserves both traffic and search equity.</p>
+      <p>Map to the most relevant new page, not always the homepage. Sending every old URL to the homepage is a common shortcut that frustrates visitors and gives search engines a weak signal about where the content actually moved.</p>
+
+      <h2>How does the generator work?</h2>
+      <p>Paste one mapping per line with the old and new URL separated by a right arrow, a double arrow, or a comma. The tool parses each pair, then outputs either Apache rewrite rules for an .htaccess file or Nginx rewrite directives, depending on the server you select.</p>
+      <p>For Apache, it emits redirect lines using the 301 status. For Nginx, it emits rewrite directives with the permanent flag. In both cases the rules are written in the order you entered them, because order changes which rule matches first.</p>
+      <p>The generator flags pairs where the source and destination are identical and warns about duplicate sources. It cannot test your live server, so always validate the output in staging and check that no broad rule accidentally captures a more specific path.</p>
+
+      <h2>How should you order and test redirect rules?</h2>
+      <p>Put exact, specific rules above broad or pattern-based ones. A general rule placed too early can swallow requests that a later, more precise rule was meant to handle. If you use pattern matching, anchor patterns carefully so they do not match unintended URLs.</p>
+      <p>Test with real URLs from your old site, including ones with query strings, trailing slashes, and uppercase letters. Confirm each returns a single 301 to the correct destination with no chain and no loop. A redirect chain, where one redirect leads to another, slows load time and dilutes signals.</p>
+      <p>Keep the redirect map in version control alongside your site. When you add or remove pages later, update the map so the rules stay accurate instead of drifting out of sync with the live content.</p>
+
+      <h2>Which mistakes should you avoid?</h2>
+      <ul>
+        <li><strong>Redirecting everything to the homepage:</strong> map to the closest relevant page instead.</li>
+        <li><strong>Chaining redirects:</strong> point each old URL directly at its final destination.</li>
+        <li><strong>Ignoring order:</strong> a broad rule above a specific one can break the specific match.</li>
+        <li><strong>Skipping staging tests:</strong> validate before deploying to production.</li>
+        <li><strong>Forgetting query strings:</strong> confirm links with parameters still resolve correctly.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">{faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector("#redir-form");
+  const mapInput = document.querySelector("#redir-map");
+  const server = document.querySelector("#redir-server");
+  const output = document.querySelector("#redir-output");
+  const code = document.querySelector("#redir-code");
+  const warnings = document.querySelector("#redir-warnings");
+  const status = document.querySelector("#redir-status");
+  const copyBtn = document.querySelector("#redir-copy");
+
+  function parsePairs(text) {
+    const pairs = [];
+    for (const raw of text.split("\n")) {
+      const line = raw.trim();
+      if (!line) continue;
+      let oldUrl;
+      let newUrl;
+      const arrow = line.indexOf("->") !== -1 ? "->" : line.indexOf("=>") !== -1 ? "=>" : null;
+      if (arrow) {
+        const idx = line.indexOf(arrow);
+        oldUrl = line.slice(0, idx).trim();
+        newUrl = line.slice(idx + arrow.length).trim();
+      } else if (line.includes(",")) {
+        const idx = line.indexOf(",");
+        oldUrl = line.slice(0, idx).trim();
+        newUrl = line.slice(idx + 1).trim();
+      } else {
+        continue;
+      }
+      if (oldUrl && newUrl) pairs.push([oldUrl, newUrl]);
+    }
+    return pairs;
+  }
+
+  if (form && mapInput && server && output && code && warnings && status) {
+    form.addEventListener("input", () => {
+      output.hidden = true;
+      status.textContent = "";
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      output.hidden = true;
+      status.textContent = "";
+      const pairs = parsePairs(mapInput.value);
+      if (!pairs.length) {
+        status.textContent = "Enter at least one mapping, for example /old -> /new.";
+        return;
+      }
+
+      const notes = [];
+      const seen = new Set();
+      for (const [oldUrl, newUrl] of pairs) {
+        if (oldUrl === newUrl) notes.push(`Source and destination are identical: ${oldUrl}`);
+        if (seen.has(oldUrl)) notes.push(`Duplicate source mapped more than once: ${oldUrl}`);
+        seen.add(oldUrl);
+      }
+
+      let lines;
+      if (server.value === "nginx") {
+        lines = pairs.map(([oldUrl, newUrl]) => `rewrite ^${oldUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$ ${newUrl} permanent;`);
+      } else {
+        lines = pairs.map(([oldUrl, newUrl]) => `Redirect 301 ${oldUrl} ${newUrl}`);
+      }
+
+      code.value = lines.join("\n");
+      warnings.innerHTML = "";
+      if (notes.length) {
+        for (const note of notes) {
+          const li = document.createElement("li");
+          li.textContent = note;
+          warnings.appendChild(li);
+        }
+      } else {
+        const li = document.createElement("li");
+        li.textContent = "No duplicate sources or identical pairs detected.";
+        warnings.appendChild(li);
+      }
+      output.hidden = false;
+      status.textContent = "Rules generated. Test in staging before deploying.";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.value);
+        status.textContent = "Copied to clipboard.";
+      } catch {
+        code.select();
+        status.textContent = "Select the config and copy manually.";
+      }
+    });
+
+    document.getElementById("redir-example")?.addEventListener("click", () => {
+      mapInput.value = "/old-page -> /new-page\n/old-post => /new-post\n/contact.html, /contact";
+      output.hidden = true;
+      status.textContent = "Example loaded. Select Generate rules.";
+    });
+  }
+</script>
+
+<style>
+  #redir-output[hidden] { display: none; }
+  #redir-code { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+  #redir-warnings { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+</style>

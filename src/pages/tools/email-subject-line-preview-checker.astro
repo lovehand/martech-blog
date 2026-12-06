@@ -1,0 +1,228 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Email Subject Line & Preview Text Checker | Free Tool";
+const description = "Check email subject line and preview text length, pixel width, spam-trigger words, and all-caps before you send. Preview how your inbox snippet reads on desktop and mobile.";
+const canonical = "https://martech.blog/tools/email-subject-line-preview-checker/";
+
+const faqs = [
+  { question: "How long should an email subject line be?", answer: "Around 40 to 60 characters is a common target, but the real constraint is pixel width on the device your audience uses. This tool measures both characters and sample pixel width so you can see when important words fall late." },
+  { question: "What is preview text?", answer: "Preview text is the snippet inbox providers show next to the subject. If you do not set it, the client pulls the first lines of your email body, which often reads poorly. Good preview text extends the subject instead of repeating it." },
+  { question: "Does this checker guarantee inbox placement?", answer: "No. Spam filtering depends on sender reputation, authentication, content, and many signals. The checker flags common risky patterns like all-caps and repeated punctuation, but it cannot predict whether a message lands in the inbox." },
+  { question: "Why flag all-caps and exclamation marks?", answer: "They are common patterns associated with promotional bulk mail, and some filters and readers react to them. They are signals to review, not hard rules, so use judgment for your audience and brand voice." },
+  { question: "Are the subject and preview text saved?", answer: "No. The checker runs in your browser and does not save or submit what you enter." }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "SoftwareApplication", name: "Email subject line and preview text checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Email subject line checker</span></nav>
+      <span class="eyebrow">Free email tool</span>
+      <h1>Email subject line &amp; preview text checker</h1>
+      <p class="lead">Measure subject and preview length and pixel width, catch risky patterns like all-caps and spammy punctuation, and preview how your inbox snippet reads before you send.</p>
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you start:</strong> Inbox layouts differ by provider and device. Character and pixel counts are editing guides, not guarantees of how a message renders or whether it reaches the inbox.</p>
+      </div>
+
+      <div data-record-tool>
+        <section class="card">
+          <h2>Check your subject line and preview text</h2>
+          <form id="subj-form" class="tool-form" novalidate>
+            <div class="tool-field tool-field--wide">
+              <label for="subj-subject"><strong>Subject line</strong></label>
+              <input id="subj-subject" name="subject" type="text" maxlength="300" placeholder="Your June report is ready">
+            </div>
+            <div class="tool-field tool-field--wide">
+              <label for="subj-preview"><strong>Preview text</strong></label>
+              <textarea id="subj-preview" name="preview" rows="2" maxlength="500" placeholder="Open to see the numbers behind this month's growth."></textarea>
+            </div>
+            <div class="tool-field">
+              <label for="subj-from"><strong>Sender name (optional)</strong></label>
+              <input id="subj-from" name="from" type="text" maxlength="100" placeholder="Acme Weekly">
+            </div>
+            <div class="tool-field">
+              <label for="subj-device"><strong>Illustrative budget</strong></label>
+              <select id="subj-device" name="device">
+                <option value="desktop">Desktop example</option>
+                <option value="mobile">Mobile example</option>
+              </select>
+              <small>Desktop: 600px subject, 800px preview. Mobile: 350px subject, 500px preview. Sample values only.</small>
+            </div>
+            <p class="tool-form__note">Widths are measured in your browser with sample fonts. Nothing you enter is saved or submitted.</p>
+            <button class="btn btn--primary" type="submit">Check subject and preview</button>
+            <button type="button" class="btn btn--ghost" id="subj-example">Load example</button>
+          </form>
+          <p id="subj-status" class="tool-status" role="status" aria-live="polite"></p>
+          <noscript><p>Enable JavaScript to run the checker.</p></noscript>
+        </section>
+      </div>
+
+      <div id="subj-results" class="callout" hidden>
+        <h2>Measurements and flags</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Text</th><th scope="col">Characters</th><th scope="col">Sample width</th><th scope="col">Budget comparison</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Subject</th><td id="subj-subject-count"></td><td id="subj-subject-width"></td><td id="subj-subject-budget"></td></tr>
+              <tr><th scope="row">Preview text</th><td id="subj-preview-count"></td><td id="subj-preview-width"></td><td id="subj-preview-budget"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Pattern flags</h3>
+        <ul id="subj-flags"></ul>
+        <h3>Inbox preview</h3>
+        <div class="tool-results" data-record-tool>
+          <p data-record-message><strong id="subj-preview-from"></strong> <span id="subj-preview-subject"></span></p>
+          <p id="subj-preview-text" data-record-message></p>
+        </div>
+        <p>This preview shows your full text. It does not simulate provider truncation.</p>
+      </div>
+
+      <h2>Why subject lines and preview text matter</h2>
+      <p>The subject line is the first thing a reader sees, and the preview text is the second. Together they decide whether the email gets opened or archived unread. A clear subject sets an accurate expectation, and preview text that extends it gives the reader a reason to continue instead of repeating the same words.</p>
+      <p>Length is only part of the story. A subject can fit the character budget and still bury the useful part behind a long brand prefix. Measuring pixel width in a sample font helps you notice when the meaningful words sit far to the right, where a narrow screen may cut them off.</p>
+      <p>Preview text is easy to forget. When it is missing, inbox providers fall back to the first lines of the body, which are often an unsubscribe line or a tracking blurb. Writing it deliberately is one of the cheapest open-rate improvements available.</p>
+
+      <h2>How does the checker work?</h2>
+      <p>The tool counts Unicode characters and measures the text in your browser using the canvas API with a 20px sample font for the subject and 14px for the preview. It compares those widths against illustrative desktop and mobile budgets and flags common risky patterns such as all-caps words, repeated exclamation or dollar signs, and a high proportion of capital letters.</p>
+      <p>The budgets are editing assumptions, not published inbox limits. Real providers use different fonts, layouts, and truncation rules, and the same subject can render differently on a phone and a desktop client. Treat the comparison as a prompt to review, not a pass or fail grade.</p>
+      <p>Flags are signals, not verdicts. A legitimate all-caps acronym or a single exclamation mark in an on-brand message is not automatically a problem. Use the flags to start a review, then decide with your audience and brand voice in mind.</p>
+
+      <h2>What makes a subject line work?</h2>
+      <p>Be specific about what is inside and why it matters to the reader. "Your June report is ready" is clearer than "Important update." Front-load the topic so the useful part survives truncation, and keep the promise consistent with the email content so the subject does not feel like a bait and switch.</p>
+      <p>Personalization can help when it is accurate and relevant, but forced tokens like a bare first name at the start often add little. Clarity about the content usually beats a clever hook that the email does not deliver on.</p>
+      <p>Write the preview text as a continuation, not a repeat. If the subject is the headline, the preview is the supporting sentence that adds the detail the subject could not fit.</p>
+
+      <h2>Which patterns should you review?</h2>
+      <ul>
+        <li><strong>All-caps words:</strong> common in bulk promotions and sometimes filtered, so review before sending.</li>
+        <li><strong>Repeated punctuation:</strong> "!!!" or "$$$" reads as promotional and can trip filters.</li>
+        <li><strong>Spam-adjacent phrases:</strong> "free money," "act now," "100% guaranteed" are worth rephrasing unless truly accurate.</li>
+        <li><strong>Vague subjects:</strong> "Don't miss this" tells the reader nothing about the content.</li>
+        <li><strong>Missing preview text:</strong> leaving it blank hands the snippet to the body's first lines.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">{faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#subj-form");
+  const results = document.querySelector<HTMLElement>("#subj-results");
+  const status = document.querySelector<HTMLElement>("#subj-status");
+  const subjectInput = document.querySelector<HTMLInputElement>("#subj-subject");
+  const previewInput = document.querySelector<HTMLTextAreaElement>("#subj-preview");
+  const fromInput = document.querySelector<HTMLInputElement>("#subj-from");
+  const device = document.querySelector<HTMLSelectElement>("#subj-device");
+  const flagsList = document.querySelector<HTMLElement>("#subj-flags");
+
+  if (form && results && status && subjectInput && previewInput && fromInput && device && flagsList) {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    const normalize = (v: string) => v.replace(/\s+/gu, " ").trim();
+
+    const measure = (text: string, font: string, budget: number, countId: string, widthId: string, budgetId: string) => {
+      const count = document.getElementById(countId);
+      const width = document.getElementById(widthId);
+      const comparison = document.getElementById(budgetId);
+      if (count) count.textContent = String(Array.from(text).length);
+      if (!text) {
+        if (width) width.textContent = "Not entered";
+        if (comparison) comparison.textContent = "Not entered";
+        return;
+      }
+      if (!ctx) {
+        if (width) width.textContent = "Unavailable";
+        if (comparison) comparison.textContent = "Unavailable";
+        return;
+      }
+      ctx.font = font;
+      const px = ctx.measureText(text).width;
+      if (width) width.textContent = `${px.toFixed(1)} px`;
+      if (comparison) comparison.textContent = `${px <= budget ? "Within" : "Over"} ${budget} px example`;
+    };
+
+    const buildFlags = (subject: string, preview: string) => {
+      const flags: string[] = [];
+      const all = `${subject} ${preview}`;
+      if (/\b[A-Z]{4,}\b/.test(subject)) flags.push("Subject contains an all-caps word of four or more letters.");
+      const capsRatio = subject.replace(/[^A-Za-z]/g, "");
+      if (capsRatio.length > 0) {
+        const upper = (subject.match(/[A-Z]/g) || []).length;
+        if (upper / capsRatio.length > 0.6 && subject.length > 8) flags.push("Subject is mostly uppercase.");
+      }
+      if (/[!]{2,}|\?{2,}|\${2,}|%{2,}/.test(all)) flags.push("Repeated punctuation such as !!, ??, $$ or %% detected.");
+      if (/\b(act now|free money|100% free|guaranteed|risk[- ]free|winner|click here)\b/i.test(all)) flags.push("Contains a phrase often associated with promotional bulk mail.");
+      if (!subject) flags.push("No subject line entered.");
+      if (subject && !preview) flags.push("No preview text: the inbox may pull the first body lines instead.");
+      if (subject && preview && normalize(subject).toLowerCase() === normalize(preview).toLowerCase()) flags.push("Preview text repeats the subject instead of extending it.");
+      if (!flags.length) flags.push("No risky patterns detected. Review for clarity and accuracy.");
+      return flags;
+    };
+
+    const update = () => {
+      const subject = normalize(subjectInput.value);
+      const preview = normalize(previewInput.value);
+      const budgets = device.value === "mobile" ? [350, 500] : [600, 800];
+      if (!subject && !preview) {
+        results.hidden = true;
+        status.textContent = "Enter a subject line, preview text, or both.";
+        return;
+      }
+      measure(subject, "20px Arial", budgets[0], "subj-subject-count", "subj-subject-width", "subj-subject-budget");
+      measure(preview, "14px Arial", budgets[1], "subj-preview-count", "subj-preview-width", "subj-preview-budget");
+
+      flagsList.innerHTML = "";
+      for (const flag of buildFlags(subject, preview)) {
+        const li = document.createElement("li");
+        li.textContent = flag;
+        flagsList.appendChild(li);
+      }
+
+      const fromEl = document.getElementById("subj-preview-from");
+      const subjEl = document.getElementById("subj-preview-subject");
+      const textEl = document.getElementById("subj-preview-text");
+      if (fromEl) fromEl.textContent = normalize(fromInput.value) || "Sender";
+      if (subjEl) subjEl.textContent = subject || "No subject entered";
+      if (textEl) textEl.textContent = preview || "No preview text entered";
+      results.hidden = false;
+      status.textContent = "";
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      update();
+      if (!results.hidden) status.textContent = "Checks updated. Budgets are illustrative, not inbox rules.";
+    });
+    form.addEventListener("input", () => { if (!results.hidden) update(); else status.textContent = ""; });
+    form.addEventListener("change", () => { if (!results.hidden) update(); });
+
+    document.getElementById("subj-example")?.addEventListener("click", () => {
+      subjectInput.value = "Your June report is ready";
+      previewInput.value = "Open to see the numbers behind this month's growth.";
+      fromInput.value = "Acme Weekly";
+      results.hidden = true;
+      status.textContent = "Example loaded. Select Check subject and preview.";
+    });
+  }
+</script>
+
+<style>
+  #subj-results[hidden] { display: none; }
+</style>

@@ -1,0 +1,236 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Schema Markup (JSON-LD) Generator | Free Tool";
+const description = "Generate JSON-LD structured data for Article, Product, FAQ, LocalBusiness, Organization, and BreadcrumbList. Fill the fields, copy the markup, and paste it into your page head.";
+const canonical = "https://martech.blog/tools/schema-markup-generator/";
+
+const faqs = [
+  { question: "What is JSON-LD structured data?", answer: "JSON-LD is a script format for describing a page's content in a machine-readable way using schema.org vocabulary. Search engines read it to understand entities like articles, products, and FAQs. It does not change your page content or guarantee a rich result." },
+  { question: "Where do I put the generated markup?", answer: "Paste the script tag into the head of the page it describes, or anywhere in the body. Keep it on the page whose visible content it represents, and update it when that content changes." },
+  { question: "Does structured data guarantee rich results?", answer: "No. Eligibility depends on the type, content quality, and search engine policies. The generator produces valid JSON-LD shapes, but whether a result is enhanced is decided by the search engine." },
+  { question: "Should the markup match the visible page?", answer: "Yes. Structured data should describe content that is actually visible to users. Marking up hidden or unrelated content violates search engine guidelines and can lead to manual action." },
+  { question: "Is my input saved?", answer: "No. The generator builds and displays the markup in your browser and does not submit or store what you enter." }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "SoftwareApplication", name: "Schema markup JSON-LD generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+
+const schemaTypes = [
+  { value: "Article", label: "Article", fields: [
+    { name: "headline", label: "Headline", placeholder: "How to plan a marketing budget" },
+    { name: "description", label: "Description", placeholder: "A short summary of the article", textarea: true },
+    { name: "author", label: "Author", placeholder: "Jane Doe" },
+    { name: "datePublished", label: "Date published", placeholder: "2026-12-06" },
+    { name: "image", label: "Image URL", placeholder: "https://example.com/image.jpg" }
+  ] },
+  { value: "Product", label: "Product", fields: [
+    { name: "name", label: "Product name", placeholder: "Acme Widget" },
+    { name: "description", label: "Description", placeholder: "What the product is", textarea: true },
+    { name: "brand", label: "Brand", placeholder: "Acme" },
+    { name: "sku", label: "SKU", placeholder: "SKU-123" },
+    { name: "price", label: "Price", placeholder: "49.99" },
+    { name: "priceCurrency", label: "Currency", placeholder: "USD" }
+  ] },
+  { value: "FAQPage", label: "FAQ page", fields: [
+    { name: "pairs", label: "Questions and answers", placeholder: "How do I start? | Sign up and connect a source.\nIs it free? | Yes, the core plan is free.", textarea: true, wide: true }
+  ] },
+  { value: "LocalBusiness", label: "Local business", fields: [
+    { name: "name", label: "Business name", placeholder: "Acme Coffee" },
+    { name: "address", label: "Address", placeholder: "123 Main St, Springfield" },
+    { name: "telephone", label: "Phone", placeholder: "+1-555-0100" },
+    { name: "url", label: "Website", placeholder: "https://example.com" },
+    { name: "priceRange", label: "Price range", placeholder: "$$" }
+  ] },
+  { value: "Organization", label: "Organization", fields: [
+    { name: "name", label: "Organization name", placeholder: "Acme Inc" },
+    { name: "url", label: "Website", placeholder: "https://example.com" },
+    { name: "logo", label: "Logo URL", placeholder: "https://example.com/logo.png" }
+  ] },
+  { value: "BreadcrumbList", label: "Breadcrumb list", fields: [
+    { name: "pairs", label: "Breadcrumbs", placeholder: "Home | https://example.com/\nGuides | https://example.com/guides/\nCurrent page | https://example.com/guides/post", textarea: true, wide: true }
+  ] }
+];
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Schema markup generator</span></nav>
+      <span class="eyebrow">Free SEO tool</span>
+      <h1>Schema markup (JSON-LD) generator</h1>
+      <p class="lead">Pick a schema type, fill in the fields, and copy clean JSON-LD for Article, Product, FAQ, LocalBusiness, Organization, or BreadcrumbList. Paste it into your page head and keep it in sync with what visitors see.</p>
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you start:</strong> Structured data should describe content that is visible on the page. The generator produces valid JSON-LD, but it does not guarantee a rich result, and search engines decide whether to display enhanced results.</p>
+      </div>
+
+      <div data-record-tool>
+        <section class="card">
+          <h2>Generate JSON-LD markup</h2>
+          <form id="schema-form" class="tool-form" novalidate>
+            <div class="tool-field">
+              <label for="schema-type"><strong>Schema type</strong></label>
+              <select id="schema-type" name="type">
+                {schemaTypes.map((t) => <option value={t.value}>{t.label}</option>)}
+              </select>
+            </div>
+            <div id="schema-fields" class="tool-fields"></div>
+            <p class="tool-form__note">All generation runs in your browser. Nothing you enter is submitted or saved.</p>
+            <button class="btn btn--primary" type="submit">Generate markup</button>
+          </form>
+          <p id="schema-status" class="tool-status" role="status" aria-live="polite"></p>
+          <noscript><p>Enable JavaScript to generate markup.</p></noscript>
+        </section>
+        <section class="card" id="schema-output" aria-labelledby="schema-output-heading" hidden>
+          <h2 id="schema-output-heading">Your JSON-LD</h2>
+          <textarea id="schema-code" rows="12" readonly aria-label="Generated JSON-LD markup"></textarea>
+          <button type="button" class="btn btn--ghost" id="schema-copy">Copy markup</button>
+          <p class="tool-note">Paste this inside a script tag of type application/ld+json in your page head.</p>
+        </section>
+      </div>
+
+      <h2>What is JSON-LD structured data?</h2>
+      <p>JSON-LD is a way to describe the content of a page using a small script of machine-readable data. It follows the schema.org vocabulary, a shared set of types like Article, Product, and FAQPage that search engines understand. The data lives in a script tag and does not change what a human visitor sees.</p>
+      <p>Search engines use structured data to understand entities and relationships on a page. That understanding can support enhanced results, such as a product price in a listing or an FAQ accordion, but eligibility and display are always the search engine's decision.</p>
+      <p>The generator here produces the JSON-LD shape for common types. You fill the fields, copy the markup, and paste it into the head of the page it describes. Because the markup should mirror visible content, treat it as part of the page and update it whenever the page changes.</p>
+
+      <h2>How do you use the generated markup?</h2>
+      <p>Select a type, complete the fields, and generate. The output is a script block you can drop into your page. For example, an Article block looks like a script tag with type application/ld+json containing an object with a headline, author, and dates.</p>
+      <p>Keep one primary type per page where it makes sense, and add others only when the page genuinely contains that content. A product page can be a Product; a tutorial can be an Article with a BreadcrumbList; a support page can be an FAQPage. Do not mark up content that is not on the page.</p>
+      <p>After adding the markup, validate it with a structured data testing tool and check the rendered page. A correct spreadsheet entry is not enough if the CMS outputs the wrong tag or the content it describes is missing.</p>
+
+      <h2>Which types does the generator support?</h2>
+      <ul>
+        <li><strong>Article:</strong> headline, description, author, date published, and image for news and blog content.</li>
+        <li><strong>Product:</strong> name, description, brand, SKU, price, and currency for product pages.</li>
+        <li><strong>FAQPage:</strong> question and answer pairs entered one per line, separated by a vertical bar.</li>
+        <li><strong>LocalBusiness:</strong> name, address, phone, website, and price range for a physical location.</li>
+        <li><strong>Organization:</strong> name, website, and logo for a brand or company entity.</li>
+        <li><strong>BreadcrumbList:</strong> ordered name and URL pairs entered one per line.</li>
+      </ul>
+
+      <h2>Which mistakes should you avoid?</h2>
+      <ul>
+        <li><strong>Marking up hidden content:</strong> the data must match what users can see.</li>
+        <li><strong>Guaranteeing rich results:</strong> the generator makes valid markup, not a promise of enhanced display.</li>
+        <li><strong>Stale dates and prices:</strong> update the markup when the visible content changes.</li>
+        <li><strong>One page, many unrelated types:</strong> only add types the page actually contains.</li>
+        <li><strong>Skipping validation:</strong> test the markup before relying on it.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">{faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </article>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ schemaTypes }}>
+  const typeSelect = document.querySelector("#schema-type");
+  const fieldsWrap = document.querySelector("#schema-fields");
+  const form = document.querySelector("#schema-form");
+  const output = document.querySelector("#schema-output");
+  const code = document.querySelector("#schema-code");
+  const status = document.querySelector("#schema-status");
+  const copyBtn = document.querySelector("#schema-copy");
+
+  const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function renderFields() {
+    const type = schemaTypes.find((t) => t.value === typeSelect.value) || schemaTypes[0];
+    fieldsWrap.innerHTML = type.fields.map((f) => {
+      const id = `schema-${f.name}`;
+      const control = f.textarea
+        ? `<textarea id="${id}" name="${f.name}" rows="3" maxlength="2000" placeholder="${escapeHtml(f.placeholder || "")}"></textarea>`
+        : `<input id="${id}" name="${f.name}" type="text" maxlength="500" placeholder="${escapeHtml(f.placeholder || "")}">`;
+      return `<div class="tool-field${f.wide ? " tool-field--wide" : ""}"><label for="${id}"><strong>${escapeHtml(f.label)}</strong></label>${control}</div>`;
+    }).join("");
+    output.hidden = true;
+    status.textContent = "";
+  }
+
+  function parsePairs(text) {
+    return text.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+      const idx = line.indexOf("|");
+      if (idx === -1) return [line, ""];
+      return [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
+    });
+  }
+
+  function build() {
+    const type = schemaTypes.find((t) => t.value === typeSelect.value) || schemaTypes[0];
+    const data = new FormData(form);
+    const val = (name) => {
+      const v = data.get(name);
+      return typeof v === "string" ? v.trim() : "";
+    };
+    let obj;
+    if (type.value === "Article") {
+      obj = { "@context": "https://schema.org", "@type": "Article" };
+      if (val("headline")) obj.headline = val("headline");
+      if (val("description")) obj.description = val("description");
+      if (val("author")) obj.author = { "@type": "Person", name: val("author") };
+      if (val("datePublished")) obj.datePublished = val("datePublished");
+      if (val("image")) obj.image = val("image");
+    } else if (type.value === "Product") {
+      obj = { "@context": "https://schema.org", "@type": "Product", name: val("name") };
+      if (val("description")) obj.description = val("description");
+      if (val("brand")) obj.brand = { "@type": "Brand", name: val("brand") };
+      if (val("sku")) obj.sku = val("sku");
+      if (val("price") || val("priceCurrency")) {
+        obj.offers = { "@type": "Offer", price: val("price") || "0", priceCurrency: val("priceCurrency") || "USD" };
+      }
+    } else if (type.value === "FAQPage") {
+      const pairs = parsePairs(val("pairs"));
+      obj = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pairs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+    } else if (type.value === "LocalBusiness") {
+      obj = { "@context": "https://schema.org", "@type": "LocalBusiness", name: val("name") };
+      if (val("address")) obj.address = { "@type": "PostalAddress", streetAddress: val("address") };
+      if (val("telephone")) obj.telephone = val("telephone");
+      if (val("url")) obj.url = val("url");
+      if (val("priceRange")) obj.priceRange = val("priceRange");
+    } else if (type.value === "Organization") {
+      obj = { "@context": "https://schema.org", "@type": "Organization", name: val("name") };
+      if (val("url")) obj.url = val("url");
+      if (val("logo")) obj.logo = val("logo");
+    } else if (type.value === "BreadcrumbList") {
+      const pairs = parsePairs(val("pairs"));
+      obj = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: pairs.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: url })) };
+    }
+    return obj;
+  }
+
+  typeSelect.addEventListener("change", renderFields);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const obj = build();
+    code.value = JSON.stringify(obj, null, 2);
+    output.hidden = false;
+    status.textContent = "Markup generated. Validate it before relying on it.";
+  });
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.value);
+      status.textContent = "Copied to clipboard.";
+    } catch {
+      code.select();
+      status.textContent = "Press copy again or select the markup and copy manually.";
+    }
+  });
+  renderFields();
+</script>
+
+<style>
+  #schema-output[hidden] { display: none; }
+  #schema-fields { display: contents; }
+  #schema-code { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+</style>

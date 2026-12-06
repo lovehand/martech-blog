@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "ROAS & Break-Even Ad Calculator | Free Tool";
+const description = "Calculate return on ad spend, gross profit, and your break-even ROAS from gross margin. See whether a campaign is actually profitable before you scale spend.";
+const canonical = "https://martech.blog/tools/roas-break-even-calculator/";
+
+const faqs = [
+  { question: "What is ROAS?", answer: "ROAS (return on ad spend) is attributed revenue divided by ad spend. A ROAS of 4 means you earned $4 in revenue for every $1 you spent on ads. It measures revenue efficiency, not profit." },
+  { question: "What is break-even ROAS?", answer: "Break-even ROAS is the ROAS at which your gross profit exactly covers your ad spend. It equals 1 divided by your gross margin. At a 40% margin, break-even ROAS is 2.5, so any ROAS below 2.5 loses money after product costs." },
+  { question: "Why is break-even ROAS not 1.0?", answer: "Because ad spend has to be covered by gross profit, not revenue. If your margin is 40%, only $0.40 of every revenue dollar is available to pay for ads, so you need $2.50 in revenue to cover $1 of spend." },
+  { question: "Does ROAS include product costs and returns?", answer: "No. Standard ROAS uses revenue only. This calculator subtracts your gross margin to estimate profit, but it does not model returns, refunds, payment fees, or fixed overhead unless you build them into your margin input." },
+  { question: "Is a higher ROAS always better?", answer: "Not necessarily. A very high ROAS on tiny spend may mean you are leaving growth on the table. Compare ROAS against your break-even point and your margin goals, not against zero." },
+  { question: "Are my inputs saved?", answer: "No. Every calculation runs in your browser and nothing you enter is submitted or stored by this tool." }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "SoftwareApplication", name: "ROAS and break-even ad calculator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">ROAS &amp; break-even calculator</span></nav>
+      <span class="eyebrow">Free paid media tool</span>
+      <h1>ROAS &amp; break-even ad calculator</h1>
+      <p class="lead">Enter your ad spend, attributed revenue, and gross margin to see return on ad spend, estimated gross profit, and the break-even ROAS your campaign has to clear before it makes money.</p>
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--single">
+    <article class="article prose">
+      <div class="callout">
+        <p><strong>Before you start:</strong> ROAS measures revenue efficiency, not profit. This calculator adds a gross-margin step so you can see whether a campaign clears its real break-even point. It does not model returns, fees, or overhead unless you include them in your margin.</p>
+      </div>
+
+      <div data-record-tool>
+        <section class="card">
+          <h2>Calculate your ROAS and break-even point</h2>
+          <form id="roas-form" class="tool-form" novalidate>
+            <div class="tool-field">
+              <label for="roas-spend"><strong>Ad spend</strong></label>
+              <input id="roas-spend" name="spend" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" placeholder="5000" required aria-describedby="roas-spend-help">
+              <small id="roas-spend-help">Total amount you spent on the campaign.</small>
+            </div>
+            <div class="tool-field">
+              <label for="roas-revenue"><strong>Attributed revenue</strong></label>
+              <input id="roas-revenue" name="revenue" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" placeholder="18000" required aria-describedby="roas-revenue-help">
+              <small id="roas-revenue-help">Revenue your attribution window credits to these ads.</small>
+            </div>
+            <div class="tool-field">
+              <label for="roas-margin"><strong>Gross margin (%)</strong></label>
+              <input id="roas-margin" name="margin" type="number" min="1" max="100" step="0.1" inputmode="decimal" placeholder="40" required aria-describedby="roas-margin-help">
+              <small id="roas-margin-help">Revenue left after cost of goods sold. 40 means 40%.</small>
+            </div>
+            <p class="tool-form__note">All calculations run in your browser. Nothing you enter is submitted or saved.</p>
+            <button class="btn btn--primary" type="submit">Calculate ROAS</button>
+            <button type="button" class="btn btn--ghost" id="roas-example">Load example</button>
+          </form>
+          <p id="roas-status" class="tool-status" role="status" aria-live="polite"></p>
+          <noscript><p>Enable JavaScript to run the calculator.</p></noscript>
+        </section>
+        <section class="card" id="roas-results" aria-labelledby="roas-results-heading" hidden>
+          <h2 id="roas-results-heading">Your campaign economics</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ROAS</th><td id="roas-result-roas"></td></tr>
+                <tr><th scope="row">Gross profit</th><td id="roas-result-profit"></td></tr>
+                <tr><th scope="row">Net profit after ad spend</th><td id="roas-result-net"></td></tr>
+                <tr><th scope="row">Break-even ROAS</th><td id="roas-result-breakeven"></td></tr>
+                <tr><th scope="row">Revenue needed to break even</th><td id="roas-result-needed"></td></tr>
+                <tr><th scope="row">Verdict</th><td id="roas-result-verdict"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tool-note">Break-even ROAS = 1 ÷ gross margin. A campaign is profitable only when its ROAS is above that value.</p>
+        </section>
+      </div>
+
+      <h2>What do ROAS and break-even ROAS mean?</h2>
+      <p>Return on ad spend is a simple ratio: attributed revenue divided by ad spend. A ROAS of 4 means every dollar of ad spend returned four dollars of revenue. It is a fast way to compare campaigns, but it ignores the cost of the product you sold, so a high ROAS can still lose money.</p>
+      <p>Break-even ROAS fixes that. It is the ROAS at which gross profit exactly covers your ad spend. The formula is one divided by your gross margin. With a 40% margin, only forty cents of each revenue dollar is gross profit, so you need 2.50 in revenue to cover one dollar of ads. That makes 2.5 your break-even ROAS. Below it, the campaign destroys margin; above it, the campaign contributes profit.</p>
+      <p>This is why two brands with the same ROAS can have opposite outcomes. A high-margin software company might be very happy at a ROAS of 3, while a low-margin retailer with the same ROAS is quietly losing money on every order.</p>
+
+      <h2>How is the calculation done?</h2>
+      <ul>
+        <li><strong>ROAS:</strong> attributed revenue ÷ ad spend</li>
+        <li><strong>Gross profit:</strong> attributed revenue × (gross margin ÷ 100)</li>
+        <li><strong>Net profit after ad spend:</strong> gross profit − ad spend</li>
+        <li><strong>Break-even ROAS:</strong> 1 ÷ (gross margin ÷ 100)</li>
+        <li><strong>Revenue needed to break even:</strong> ad spend × break-even ROAS</li>
+      </ul>
+      <p>The verdict compares your actual ROAS to your break-even ROAS. If actual ROAS is higher, the campaign is contribution-positive after product costs. If it is lower, the campaign is running at a loss even if revenue looks healthy.</p>
+
+      <h2>How should you use the result?</h2>
+      <p>Start by checking which side of break-even you are on. If you are below it, do not scale. Fix the offer, tighten targeting, or improve conversion rate before adding budget, because more spend multiplies a loss.</p>
+      <p>If you are above break-even, the next question is how far above. A campaign that barely clears break-even has little cushion for returns, refunds, or rising costs. Build those into your margin input so the break-even point reflects reality rather than an optimistic guess.</p>
+      <p>Finally, treat ROAS as one input, not the goal. Pair it with volume and margin so you do not starve a profitable campaign just because a smaller, higher-ROAS campaign looks better on a ratio. The healthiest read is profit at a sustainable spend level, not the biggest number.</p>
+
+      <h2>Which mistakes should you avoid?</h2>
+      <ul>
+        <li><strong>Comparing ROAS across different margins:</strong> the same ROAS means different things for a 20% margin business and an 80% margin business.</li>
+        <li><strong>Using revenue ROAS as profit:</strong> without the margin step, a 2.0 ROAS looks fine while it is actually below a 2.5 break-even.</li>
+        <li><strong>Ignoring returns and fees:</strong> if you refund a chunk of orders, lower your effective margin so break-even ROAS rises.</li>
+        <li><strong>Scaling a below-break-even campaign:</strong> more budget amplifies losses, not just revenue.</li>
+        <li><strong>Trusting a single attribution window:</strong> a 7-day click and a 1-day view model can report very different ROAS for the same spend.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">{faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#roas-form");
+  const results = document.querySelector<HTMLElement>("#roas-results");
+  const status = document.querySelector<HTMLElement>("#roas-status");
+  const money = new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+  const num = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+
+  if (form && results && status) {
+    const out = (id: string, value: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+
+    form.addEventListener("input", () => {
+      results.hidden = true;
+      status.textContent = "";
+    });
+
+    form.addEventListener("submit", (event: SubmitEvent) => {
+      event.preventDefault();
+      results.hidden = true;
+      status.textContent = "";
+      const data = new FormData(form);
+      const read = (name: string) => {
+        const v = data.get(name);
+        return typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+      };
+      const spend = read("spend");
+      const revenue = read("revenue");
+      const margin = read("margin");
+
+      if (!Number.isFinite(spend) || spend < 0 || !Number.isFinite(revenue) || revenue < 0 || !Number.isFinite(margin) || margin <= 0 || margin > 100) {
+        status.textContent = "Enter a non-negative spend and revenue, and a gross margin between 1 and 100.";
+        return;
+      }
+
+      const marginFrac = margin / 100;
+      const roas = spend > 0 ? revenue / spend : NaN;
+      const grossProfit = revenue * marginFrac;
+      const net = grossProfit - spend;
+      const breakEvenRoas = 1 / marginFrac;
+      const needed = spend * breakEvenRoas;
+
+      out("roas-result-roas", Number.isFinite(roas) ? `${num.format(roas)}x` : "Undefined (zero spend)");
+      out("roas-result-profit", money.format(grossProfit));
+      out("roas-result-net", money.format(net));
+      out("roas-result-breakeven", `${num.format(breakEvenRoas)}x`);
+      out("roas-result-needed", money.format(needed));
+
+      let verdict: string;
+      if (!Number.isFinite(roas)) {
+        verdict = "Enter ad spend greater than zero to compute ROAS.";
+      } else if (roas > breakEvenRoas) {
+        verdict = `Profitable: ROAS is above the ${num.format(breakEvenRoas)}x break-even.`;
+      } else if (roas === breakEvenRoas) {
+        verdict = "Exactly at break-even: no profit after product costs.";
+      } else {
+        verdict = `Loss-making: ROAS is below the ${num.format(breakEvenRoas)}x break-even.`;
+      }
+      out("roas-result-verdict", verdict);
+
+      results.hidden = false;
+      status.textContent = "Results calculated. Confirm your margin includes real product and fulfillment costs.";
+    });
+
+    document.getElementById("roas-example")?.addEventListener("click", () => {
+      const values: Record<string, string> = { spend: "5000", revenue: "18000", margin: "40" };
+      for (const [name, value] of Object.entries(values)) {
+        const field = form.elements.namedItem(name);
+        if (field instanceof HTMLInputElement) field.value = value;
+      }
+      results.hidden = true;
+      status.textContent = "Example loaded. Select Calculate ROAS.";
+    });
+  }
+</script>
+
+<style>
+  #roas-results[hidden] { display: none; }
+</style>

@@ -3,6 +3,35 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const title = "Customer Data Management: Collect, Store, and Use Customer Data Responsibly";
 const description = "Learn how to manage customer data across systems: collection, storage, quality, privacy, and activation for marketing teams.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://martech.blog/blog/customer-data-management/#article",
+  "url": "https://martech.blog/blog/customer-data-management/",
+  "headline": "Customer Data Management: Collect, Store, and Use Customer Data Responsibly",
+  "description": "Learn how to manage customer data across systems: collection, storage, quality, privacy, and activation for marketing teams.",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "MarTech Blog",
+    "url": "https://martech.blog"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MarTech Blog",
+    "url": "https://martech.blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://martech.blog/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://martech.blog/blog/customer-data-management/"
+  }
+};
 ---
 
 <BaseLayout
@@ -10,6 +39,7 @@ const description = "Learn how to manage customer data across systems: collectio
   description={description}
   canonical="https://martech.blog/blog/customer-data-management/"
   openGraphType="article"
+  structuredData={structuredData}
 >
   <section class="page-hero">
     <div class="container">

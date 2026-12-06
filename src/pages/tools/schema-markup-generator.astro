@@ -1,13 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "Schema Markup (JSON-LD) Generator | Free Tool";
-const description = "Generate JSON-LD structured data for Article, Product, FAQ, LocalBusiness, Organization, and BreadcrumbList. Fill the fields, copy the markup, and paste it into your page head.";
+const title = "Free Schema Markup Generator (JSON-LD) for FAQ, Product & Local Business";
+const description = "Free schema markup generator: build JSON-LD for Article, Product, FAQ, LocalBusiness, Organization, and BreadcrumbList. Fill the fields, copy the markup, and validate it before adding it to your page.";
 const canonical = "https://martech.blog/tools/schema-markup-generator/";
 
 const faqs = [
   { question: "What is JSON-LD structured data?", answer: "JSON-LD is a script format for describing a page's content in a machine-readable way using schema.org vocabulary. Search engines read it to understand entities like articles, products, and FAQs. It does not change your page content or guarantee a rich result." },
   { question: "Where do I put the generated markup?", answer: "Paste the script tag into the head of the page it describes, or anywhere in the body. Keep it on the page whose visible content it represents, and update it when that content changes." },
+  { question: "How do I validate schema markup?", answer: "Run the live page through a structured data testing tool or the Rich Results Test to confirm the JSON-LD is well formed and has the required fields. Validation checks the markup, not whether a rich result will display, and it should be done on the deployed page so you catch CMS output issues." },
   { question: "Does structured data guarantee rich results?", answer: "No. Eligibility depends on the type, content quality, and search engine policies. The generator produces valid JSON-LD shapes, but whether a result is enhanced is decided by the search engine." },
   { question: "Should the markup match the visible page?", answer: "Yes. Structured data should describe content that is actually visible to users. Marking up hidden or unrelated content violates search engine guidelines and can lead to manual action." },
   { question: "Is my input saved?", answer: "No. The generator builds and displays the markup in your browser and does not submit or store what you enter." }
@@ -63,8 +64,8 @@ const schemaTypes = [
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Schema markup generator</span></nav>
       <span class="eyebrow">Free SEO tool</span>
-      <h1>Schema markup (JSON-LD) generator</h1>
-      <p class="lead">Pick a schema type, fill in the fields, and copy clean JSON-LD for Article, Product, FAQ, LocalBusiness, Organization, or BreadcrumbList. Paste it into your page head and keep it in sync with what visitors see.</p>
+      <h1>Schema Markup Generator (JSON-LD)</h1>
+      <p class="lead">Generate JSON-LD structured data in seconds. Pick Article, Product, FAQ, Local Business, Organization, or BreadcrumbList, fill the fields, and copy clean schema markup you can validate and paste into your page.</p>
     </div>
   </section>
 
@@ -118,6 +119,15 @@ const schemaTypes = [
         <li><strong>Organization:</strong> name, website, and logo for a brand or company entity.</li>
         <li><strong>BreadcrumbList:</strong> ordered name and URL pairs entered one per line.</li>
       </ul>
+
+      <h2>How to add schema markup to your site</h2>
+      <p>Once you generate the markup, add it to the page it describes. Paste the script block into the head of that page, or anywhere in the body. In most content management systems you can drop it into a custom HTML or head-injection field. The key rule is that the markup must match content that is actually visible on the page.</p>
+      <p>Keep one primary type per page where it makes sense, then add supporting types only when the page genuinely contains them. A product page can be a Product, a tutorial can be an Article with a BreadcrumbList, and a help center page can be an FAQPage. Update the markup whenever the visible content changes so dates and prices do not drift.</p>
+      <p>After adding it, validate the markup and check the rendered page. A correct paste is not enough if the content it describes is missing or the CMS strips the tag on output.</p>
+
+      <h2>How to validate schema markup</h2>
+      <p>Validation catches syntax errors and missing required fields before search engines do. Run the page through a structured data testing tool or the Rich Results Test to confirm the markup is well formed and eligible for the result type you expect. These validators check the markup, not whether you will get a rich result, since eligibility and display are always the search engine's decision.</p>
+      <p>Also confirm the markup matches the visible page. A validator can pass while the content is hidden or unrelated, which violates search engine guidelines. Test the live URL after deployment, not just the snippet in isolation, so you catch cases where the CMS outputs different markup than intended.</p>
 
       <h2>Which mistakes should you avoid?</h2>
       <ul>

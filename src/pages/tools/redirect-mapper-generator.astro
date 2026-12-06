@@ -1,12 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "Redirect Mapper &amp; .htaccess Generator | Free Tool";
-const description = "Turn a list of old and new URLs into 301 redirect rules for Apache .htaccess or Nginx. Paste your mapping, generate the config, and copy it before you ship a site migration.";
+const title = "Redirect Mapper & 301 Redirect Generator (htaccess, Nginx) | Free Tool";
+const description = "Free redirect mapper and 301 redirect generator. Paste old and new URLs to create htaccess or Nginx 301 rules, spot redirect chains and loops, and generate a redirect file before a site migration.";
 const canonical = "https://martech.blog/tools/redirect-mapper-generator/";
 
 const faqs = [
   { question: "What does this generator produce?", answer: "It converts a list of old-to-new URL pairs into 301 redirect rules for either Apache .htaccess or Nginx server blocks. You paste the mapping, pick a server, and copy the generated config." },
+  { question: "What is a redirect chain?", answer: "A redirect chain is when a URL redirects to another URL that redirects again before reaching the final page. Chains add load time and weaken signals, so point each old URL directly at its final destination to keep a single hop." },
+  { question: "How do I redirect a URL?", answer: "Map the old URL to a relevant new destination with a 301. On Apache, add a Redirect line to .htaccess; on Nginx, add a rewrite with the permanent flag. Generate the rule here, then test it in staging before deploying." },
   { question: "What is a 301 redirect?", answer: "A 301 is a permanent redirect. It tells browsers and search engines that a page has moved for good and that signals like links should transfer to the new URL. Use 302 for temporary moves instead." },
   { question: "Why does the order of rules matter?", answer: "Redirect rules are evaluated top to bottom. A broad rule placed above a specific one can capture requests meant for the specific rule, so put exact matches before patterns and test the final order." },
   { question: "Does the generator check for redirect loops?", answer: "It flags pairs where the old and new URL are identical and warns about duplicate sources, but it cannot fully validate a live site. Test the generated rules in a staging environment before deploying." },
@@ -27,8 +29,8 @@ const structuredData = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Redirect mapper generator</span></nav>
       <span class="eyebrow">Free SEO tool</span>
-      <h1>Redirect mapper &amp; .htaccess generator</h1>
-      <p class="lead">Paste your old and new URLs, choose Apache or Nginx, and generate 301 redirect rules you can copy into your server config. Catch duplicate sources and accidental loops before a migration goes live.</p>
+      <h1>Redirect Mapper &amp; 301 Redirect Generator</h1>
+      <p class="lead">Paste your old and new URLs, choose Apache htaccess or Nginx, and generate 301 redirect rules you can copy into your server config. Catch redirect chains, duplicate sources, and loops before a migration goes live.</p>
     </div>
   </section>
 
@@ -86,6 +88,15 @@ const structuredData = {
       <p>Put exact, specific rules above broad or pattern-based ones. A general rule placed too early can swallow requests that a later, more precise rule was meant to handle. If you use pattern matching, anchor patterns carefully so they do not match unintended URLs.</p>
       <p>Test with real URLs from your old site, including ones with query strings, trailing slashes, and uppercase letters. Confirm each returns a single 301 to the correct destination with no chain and no loop. A redirect chain, where one redirect leads to another, slows load time and dilutes signals.</p>
       <p>Keep the redirect map in version control alongside your site. When you add or remove pages later, update the map so the rules stay accurate instead of drifting out of sync with the live content.</p>
+
+      <h2>What are redirect chains and redirect loops?</h2>
+      <p>A redirect chain happens when one URL redirects to a second URL that redirects again before reaching the final destination. Each extra hop slows the request and dilutes the signal passed to search engines. Point every old URL straight at its final destination to keep chains to a single hop.</p>
+      <p>A redirect loop is worse: two or more URLs redirect to each other and the request never resolves, so the browser returns an error. Loops often appear after a migration when an old rule was not removed. This generator flags pairs where the source and destination are identical and warns about duplicate sources, but you should still test the full rule set in staging, because loops can form across rules that look fine on their own.</p>
+      <p>Check for chains and loops with a redirect checker after deploying. Crawl your old URLs, confirm each lands on the correct page in one hop, and fix any rule that points to another redirect instead of the final URL.</p>
+
+      <h2>How to redirect a URL</h2>
+      <p>To redirect a URL, decide the permanent destination, then add a 301 rule that maps the old path to the new one. For an Apache server, that is a Redirect line in your .htaccess file. For Nginx, it is a rewrite directive with the permanent flag. Generate both formats here and paste the one that matches your server.</p>
+      <p>Map to the closest relevant page rather than always the homepage, keep the destination free of redirects itself, and test the rule with a real request before you rely on it. For a full site move, build the complete redirect map first, then deploy it in one pass so no old URL is left behind.</p>
 
       <h2>Which mistakes should you avoid?</h2>
       <ul>

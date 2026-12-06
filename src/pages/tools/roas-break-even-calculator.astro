@@ -1,11 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "ROAS & Break-Even Ad Calculator | Free Tool";
-const description = "Calculate return on ad spend, gross profit, and your break-even ROAS from gross margin. See whether a campaign is actually profitable before you scale spend.";
+const title = "ROAS Calculator & Break-Even ROAS Calculator | Free Tool";
+const description = "Free ROAS calculator: enter ad spend, revenue, and gross margin to calculate return on ad spend, the ROAS formula, gross profit, and break-even ROAS. See what a good ROAS looks like before you scale.";
 const canonical = "https://martech.blog/tools/roas-break-even-calculator/";
 
 const faqs = [
+  { question: "How do you calculate ROAS?", answer: "ROAS is attributed revenue divided by ad spend. If a campaign spent $1,000 and returned $4,000 in attributed revenue, the ROAS is 4.0. Multiply by 100 if you prefer a percentage. This calculator does that step and then compares the result to your break-even ROAS so you know whether the number is profitable." },
+  { question: "What is a good ROAS?", answer: "A good ROAS depends on your gross margin. A ROAS of 4.0 is often healthy at a 25% margin, but the same 4.0 loses money at a 10% margin where break-even is 10.0. Set your target from your own break-even ROAS plus the profit you want to keep, rather than a generic benchmark." },
+  { question: "What is a target ROAS?", answer: "A target ROAS is the return you aim for, set above break-even so the campaign contributes profit after product costs. Start at your break-even ROAS (1 divided by gross margin) and add the margin you want, then optimize toward that number." },
   { question: "What is ROAS?", answer: "ROAS (return on ad spend) is attributed revenue divided by ad spend. A ROAS of 4 means you earned $4 in revenue for every $1 you spent on ads. It measures revenue efficiency, not profit." },
   { question: "What is break-even ROAS?", answer: "Break-even ROAS is the ROAS at which your gross profit exactly covers your ad spend. It equals 1 divided by your gross margin. At a 40% margin, break-even ROAS is 2.5, so any ROAS below 2.5 loses money after product costs." },
   { question: "Why is break-even ROAS not 1.0?", answer: "Because ad spend has to be covered by gross profit, not revenue. If your margin is 40%, only $0.40 of every revenue dollar is available to pay for ads, so you need $2.50 in revenue to cover $1 of spend." },
@@ -28,8 +31,8 @@ const structuredData = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">ROAS &amp; break-even calculator</span></nav>
       <span class="eyebrow">Free paid media tool</span>
-      <h1>ROAS &amp; break-even ad calculator</h1>
-      <p class="lead">Enter your ad spend, attributed revenue, and gross margin to see return on ad spend, estimated gross profit, and the break-even ROAS your campaign has to clear before it makes money.</p>
+      <h1>ROAS Calculator &amp; Break-Even ROAS Calculator</h1>
+      <p class="lead">Enter your ad spend, attributed revenue, and gross margin to calculate return on ad spend (ROAS), gross profit, and the break-even ROAS your campaign has to clear before it makes money. Free, instant, and private to your browser.</p>
     </div>
   </section>
 
@@ -89,7 +92,8 @@ const structuredData = {
       <p>Break-even ROAS fixes that. It is the ROAS at which gross profit exactly covers your ad spend. The formula is one divided by your gross margin. With a 40% margin, only forty cents of each revenue dollar is gross profit, so you need 2.50 in revenue to cover one dollar of ads. That makes 2.5 your break-even ROAS. Below it, the campaign destroys margin; above it, the campaign contributes profit.</p>
       <p>This is why two brands with the same ROAS can have opposite outcomes. A high-margin software company might be very happy at a ROAS of 3, while a low-margin retailer with the same ROAS is quietly losing money on every order.</p>
 
-      <h2>How is the calculation done?</h2>
+      <h2>How to calculate ROAS: the formula step by step</h2>
+      <p>To calculate ROAS, divide attributed revenue by ad spend, then multiply by 100 if you want a percentage. The ROAS formula is simple, but the break-even step is what tells you whether the number is actually good:</p>
       <ul>
         <li><strong>ROAS:</strong> attributed revenue ÷ ad spend</li>
         <li><strong>Gross profit:</strong> attributed revenue × (gross margin ÷ 100)</li>
@@ -98,6 +102,12 @@ const structuredData = {
         <li><strong>Revenue needed to break even:</strong> ad spend × break-even ROAS</li>
       </ul>
       <p>The verdict compares your actual ROAS to your break-even ROAS. If actual ROAS is higher, the campaign is contribution-positive after product costs. If it is lower, the campaign is running at a loss even if revenue looks healthy.</p>
+
+      <h2>What is a good ROAS?</h2>
+      <p>There is no universal good ROAS, because the answer depends on your gross margin. A common rule of thumb is that a ROAS of 4.0 is healthy for many ecommerce businesses, but that only holds when margins are around 25%. With a 40% margin, your break-even is 2.5, so a 4.0 ROAS is strong; with a 10% margin, break-even is 10.0 and a 4.0 ROAS is a heavy loss.</p>
+      <p>Instead of chasing a generic benchmark, set a target ROAS from your own economics. Start at your break-even ROAS, then add the margin you want to keep after ad spend. If break-even is 2.5 and you want a 20% profit margin on revenue, your target ROAS climbs above 3.0. That target, not an industry average, is the number to optimize toward.</p>
+      <p>Averages vary widely by channel and model. A blended ROAS across brand and prospecting can look very different from a single prospecting campaign, and a last-click attribution window will report a higher ROAS than a view-through model. Compare like with like before deciding whether a result is good.</p>
+      <p>If you need a wider view than paid media alone, this calculator focuses on ROAS. For full-funnel return that includes organic, lifecycle, and offline contribution, see our <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
 
       <h2>How should you use the result?</h2>
       <p>Start by checking which side of break-even you are on. If you are below it, do not scale. Fix the offer, tighten targeting, or improve conversion rate before adding budget, because more spend multiplies a loss.</p>

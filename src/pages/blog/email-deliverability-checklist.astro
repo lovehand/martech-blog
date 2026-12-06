@@ -64,7 +64,7 @@ const description = "Use this email deliverability checklist to review SPF, DKIM
  <p>For this site's Brevo newsletter, configure the sending domain and authentication in Brevo before sending. The signup form collecting an address does not itself authenticate the domain used for outgoing mail. See our <a href="/best-tools/email-marketing/">email marketing software guide</a> for platform selection, and follow the current instructions from your chosen provider.</p>
 
  <h3>Know which sender rules apply to your volume</h3>
- <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on November 27,, Google requires all senders to Gmail to authenticate with SPF or DKIM.</p>
+ <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on November 27, Google requires all senders to Gmail to authenticate with SPF or DKIM.</p>
  <p>For senders sending more than 5,000 messages per day to personal Gmail accounts, Google requires SPF, DKIM, and DMARC; direct mail must also meet DMARC alignment, and marketing or subscribed messages need one-click unsubscribe plus a visible unsubscribe link.</p>
  <p>Yahoo sets requirements for all senders and additional requirements for its bulk-sender category; do not assume Google's volume threshold applies to Yahoo.</p>
  <p>Google says DMARC can use a policy of <code>p=none</code> for the bulk-sender requirement, but that does not mean you should publish a record without understanding it. Start with a verified inventory of your sending services and a plan to review reports with whoever manages your domain.</p>
@@ -106,6 +106,28 @@ const description = "Use this email deliverability checklist to review SPF, DKIM
  <tr><td>Monitoring</td><td>Someone will review bounces, complaints, and unsubscribe activity after sending.</td></tr>
  </tbody>
  </table></div>
+
+ <h2 id="warmup">How to warm up a new sending domain</h2>
+ <p>A brand-new sending domain has no reputation, and mailbox providers treat unknown senders cautiously. If you start by mailing your whole list on day one, you can trigger complaints and bounces that take months to recover from. Warm-up is the practice of starting with a small, engaged segment and increasing volume gradually, so the providers learn that your mail is wanted before you ask for their full attention.</p>
+ <p>Begin with the subscribers who open and click most often. Send them a few times a week, then widen the segment as your complaint and bounce rates stay low. The schedule depends on your total volume; a small newsletter might warm up over a couple of weeks, while a large program can take a month or more. The point is not a fixed formula but a steady ramp that never outruns your engagement.</p>
+ <p>Watch the signals during warm-up. A spike in spam complaints or hard bounces means you are pushing too fast or mailing people who do not want the message. Pause, clean the segment, and resume more slowly. A dedicated IP does not skip this process; it just means the reputation you build is yours alone, which is an asset worth protecting.</p>
+
+ <h2 id="underperform">What to do when a campaign underperforms</h2>
+ <p>First, separate a deliverability problem from a content problem. If opens are fine but clicks are low, the issue is likely the message or the offer, not the inbox. If opens themselves are low, or the campaign shows high bounces and complaints, look at authentication, list quality, and recent sending behavior. Diagnose the metric that moved before you change anything.</p>
+ <p>Check the recent sends, not just the current one. A list that was imported without confirmation, a segment that has not been mailed in a year, or a frequency spike can all suppress a campaign. Pause the problematic segment, remove invalid addresses, and review the collection process before resending. Mailing the same audience again to fix a complaint problem usually makes it worse.</p>
+ <p>Make one change at a time and measure. If you rewrite the subject, clean the list, and change the send time all at once, you will not know what helped. Use the symptoms table above to pick the most likely cause, address it, and watch the next send. The goal is a repeatable diagnosis, not a lucky fix.</p>
+
+ <h2 id="separate">Keep transactional and marketing email separate</h2>
+ <p>Transactional mail, such as receipts and password resets, is expected by the recipient and tends to have strong engagement. Marketing mail is often less expected and carries more complaint risk. Mixing them on one sending stream means a marketing complaint can drag down the reputation of the receipts your customers rely on. Separating the streams protects the mail that must arrive.</p>
+ <p>Many email platforms support separate sending domains or subdomains for transactional and marketing mail, which lets each build its own reputation. The setup depends on your provider and your volume, so make the decision with the platform and whoever manages your domain authentication. A small program may not need the complexity yet, but the separation becomes more valuable as marketing volume grows.</p>
+ <p>Whichever way you split it, keep the authentication and unsubscribe handling correct for each stream. Marketing mail needs the unsubscribe behavior your providers require; transactional mail should still be authenticated and monitored. The split is about protecting reputation, not about avoiding the rules that apply to each kind of message.</p>
+
+ <h2 id="mistakes">Common deliverability mistakes</h2>
+ <p>The first mistake is buying or scraping a list. It feels like a shortcut to reach, but it is the fastest way to generate spam complaints and destroy a sending reputation. Mailbox providers watch how recipients respond, and a list of people who never asked for your email produces the worst possible signal. Build the list from people who chose to hear from you.</p>
+ <p>The second mistake is ignoring authentication until something breaks. SPF, DKIM, and DMARC are not optional polish; they are how providers decide whether to trust your mail. Set them up before the first campaign, verify them in the sending platform, and revisit them whenever you add a new sending service. A missing record is a silent reason your mail never arrives.</p>
+ <p>The third mistake is mailing the whole database on a schedule. Sending to people who have not engaged in a long time drags down your engagement signals and increases complaints. Segment by activity, send to the engaged first, and suppress or sunset the persistently inactive. A smaller, responsive list outperforms a large, indifferent one.</p>
+ <p>The fourth mistake is making unsubscribe hard. A hidden or broken opt-out link does not reduce unsubscribes; it converts them into spam complaints, which are far more damaging. Make the link visible, honor it promptly, and carry suppression data across platforms so an earlier opt-out never becomes an active subscriber again.</p>
+ <p>The last mistake is not monitoring after a send. Bounces, complaints, and unsubscribes are the feedback that tells you whether the list and the message are healthy. Review them after each campaign and investigate a spike before the next send. Deliverability is maintained by attention, not by a one-time setup. A few minutes of review after each send is the cheapest insurance your program has.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  <div class="faq">

@@ -92,9 +92,9 @@ const tocItems = [
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#quick-answer">Quick answer</a></li>{tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
 </ol></div></aside>
+<article class="article prose">
 <h2 id="quick-answer">The short version</h2>
 <p>Read an A/B test result by checking sample size, p-value, and confidence interval—not just a dashboard checkmark. Statistical significance means an effect is probably not zero; it does not prove the variant will increase revenue. Decide your sample size before launch and avoid stopping early.</p>
-<article class="article prose">
  <h2 id="why-math-matters">Why your A/B test dashboard is misleading you</h2>
  <p>Experimentation platforms are built to give you a verdict. They want you to feel sure, click ship, and move on to the next test. That is good for engagement and bad for accuracy, because the default reporting hides the statistical hazards that trip up most growth teams. The green checkmark is a design choice, not a guarantee.</p>
  <p>Here is a scenario that plays out constantly. A B2B SaaS team tests a new headline on a high-intent landing page. A paid campaign kicks off 72 hours in, traffic spikes, and the tool flags a 12% lift at 96% significance. The team ships it. A quarter later, pipeline is softer than before the test. The problem was never the headline. The test ran through a weekend traffic anomaly, absorbed bot-heavy ad clicks, and called a winner on a sample that did not represent steady-state buyers.</p>

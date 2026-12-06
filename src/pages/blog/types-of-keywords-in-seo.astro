@@ -7,121 +7,121 @@ const canonical = "https://martech.blog/blog/types-of-keywords-in-seo/";
 const published = "2026-12-05";
 const summary = "SEO keywords can describe a searcher's likely task, the specificity of a phrase, or its relationship to a brand or location. These categories overlap: a long-tail query can also be commercial and branded. Use them to understand what a reader needs, then choose the page that can answer it.";
 const faqs = [
-  ["What are the main types of keywords in SEO?", "A useful starting point is informational, navigational, commercial investigation, and transactional intent. Branded, local, broad, and long-tail labels describe other characteristics, so a query can have several labels."],
-  ["What is a long-tail keyword?", "A long-tail keyword is a relatively specific query in the less common tail of search demand. It is not defined by a fixed word count, and an individual query's actual demand may be unknown."],
-  ["Are commercial and transactional keywords the same?", "Not quite. A commercial-investigation query suggests a comparison or evaluation; a transactional query suggests a person may be ready to take an action. Actual intent can be mixed."],
-  ["Should each keyword have its own page?", "No. Put related queries on the same page when they represent the same reader task and can be answered well together. Create a separate page when the need and answer are meaningfully different."],
-  ["Do informational keywords lead to sales?", "They can introduce useful information to prospective customers, but a search query alone does not establish a person's buying stage or prove a sale resulted from the page."],
-  ["Does using a keyword type guarantee a ranking?", "No. Categories help organize research and page decisions; they do not guarantee crawling, indexing, a position, traffic, or a sale."]
+ ["What are the main types of keywords in SEO?", "A useful starting point is informational, navigational, commercial investigation, and transactional intent. Branded, local, broad, and long-tail labels describe other characteristics, so a query can have several labels."],
+ ["What is a long-tail keyword?", "A long-tail keyword is a relatively specific query in the less common tail of search demand. It is not defined by a fixed word count, and an individual query's actual demand may be unknown."],
+ ["Are commercial and transactional keywords the same?", "Not quite. A commercial-investigation query suggests a comparison or evaluation; a transactional query suggests a person may be ready to take an action. Actual intent can be mixed."],
+ ["Should each keyword have its own page?", "No. Put related queries on the same page when they represent the same reader task and can be answered well together. Create a separate page when the need and answer are meaningfully different."],
+ ["Do informational keywords lead to sales?", "They can introduce useful information to prospective customers, but a search query alone does not establish a person's buying stage or prove a sale resulted from the page."],
+ ["Does using a keyword type guarantee a ranking?", "No. Categories help organize research and page decisions; they do not guarantee crawling, indexing, a position, traffic, or a sale."]
 ];
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
-    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+ ]
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Types of SEO keywords</span></nav>
-    <span class="eyebrow">Search research</span><h1>Types of keywords in SEO, with examples for marketers</h1>
-    <p class="lead">{summary}</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-    <li><a href="#overview">How do keyword types work?</a></li><li><a href="#informational">Informational queries</a></li><li><a href="#navigational">Navigational queries</a></li><li><a href="#commercial">Commercial investigation</a></li><li><a href="#transactional">Transactional queries</a></li><li><a href="#branded">Branded and non-branded terms</a></li><li><a href="#length">Broad and long-tail queries</a></li><li><a href="#local">Local and contextual queries</a></li><li><a href="#mapping">How do you map them to pages?</a></li><li><a href="#example">A worked example</a></li><li><a href="#measurement">How do you review the map?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
-  </ol></div></aside><article class="article prose">
-    <h2 id="overview">How do keyword types work?</h2>
-    <p>Keyword types are labels that help a team discuss different search needs. Four common intent labels are informational, navigational, commercial investigation, and transactional. Other labels describe different dimensions: whether a phrase names a brand, relates to a place, or expresses a broad or specific need.</p>
-    <p>There is no single required taxonomy or fixed number of types. “Example CRM integration pricing” could be branded, specific, and commercial at the same time. A label is an editorial hypothesis about a query, not a fact about the individual who typed it.</p>
-    <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5, 2026, recommends considering the words people might use to find content. It also says no technique automatically puts a site first. The categories below are a practical planning aid, not Google's published ranking categories.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Illustrative query</th><th scope="col">Possible reader task</th><th scope="col">Useful response</th></tr></thead><tbody>
-      <tr><td>Informational</td><td>what is CRM data migration</td><td>Understand a concept</td><td>A clear explanation and next steps</td></tr>
-      <tr><td>Navigational</td><td>Example CRM documentation</td><td>Find a known resource</td><td>The relevant official destination</td></tr>
-      <tr><td>Commercial investigation</td><td>CRM migration services comparison</td><td>Evaluate choices</td><td>Criteria, trade-offs, and evidence</td></tr>
-      <tr><td>Transactional</td><td>request CRM migration quote</td><td>Take an action</td><td>Relevant service details and a clear request process</td></tr>
-      <tr><td>Branded</td><td>Example CRM migration guide</td><td>Find information about a named product</td><td>An accurate, appropriately maintained answer</td></tr>
-      <tr><td>Long-tail</td><td>how to map CRM fields before migration</td><td>Solve a specific problem</td><td>Instructions with prerequisites and a field map</td></tr>
-    </tbody></table></div>
-    <p>“Example CRM” is a fictional product name, and the queries throughout this article are illustrative. They are not claims about measured search volumes or real customer behavior. For deciding which opportunities to pursue, use our <a href="/blog/how-to-choose-keywords-for-seo/">guide to choosing SEO keywords</a>.</p>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Types of SEO keywords</span></nav>
+ <span class="eyebrow">Search research</span><h1>Types of keywords in SEO, with examples for marketers</h1>
+ <p class="lead">{summary}</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#overview">How do keyword types work?</a></li><li><a href="#informational">Informational queries</a></li><li><a href="#navigational">Navigational queries</a></li><li><a href="#commercial">Commercial investigation</a></li><li><a href="#transactional">Transactional queries</a></li><li><a href="#branded">Branded and non-branded terms</a></li><li><a href="#length">Broad and long-tail queries</a></li><li><a href="#local">Local and contextual queries</a></li><li><a href="#mapping">How do you map them to pages?</a></li><li><a href="#example">A worked example</a></li><li><a href="#measurement">How do you review the map?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ </ol></div></aside><article class="article prose">
+ <h2 id="overview">How do keyword types work?</h2>
+ <p>Keyword types are labels that help a team discuss different search needs. Four common intent labels are informational, navigational, commercial investigation, and transactional. Other labels describe different dimensions: whether a phrase names a brand, relates to a place, or expresses a broad or specific need.</p>
+ <p>There is no single required taxonomy or fixed number of types. “Example CRM integration pricing” could be branded, specific, and commercial at the same time. A label is an editorial hypothesis about a query, not a fact about the individual who typed it.</p>
+ <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5,, recommends considering the words people might use to find content. It also says no technique automatically puts a site first. The categories below are a practical planning aid, not Google's published ranking categories.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Illustrative query</th><th scope="col">Possible reader task</th><th scope="col">Useful response</th></tr></thead><tbody>
+ <tr><td>Informational</td><td>what is CRM data migration</td><td>Understand a concept</td><td>A clear explanation and next steps</td></tr>
+ <tr><td>Navigational</td><td>Example CRM documentation</td><td>Find a known resource</td><td>The relevant official destination</td></tr>
+ <tr><td>Commercial investigation</td><td>CRM migration services comparison</td><td>Evaluate choices</td><td>Criteria, trade-offs, and evidence</td></tr>
+ <tr><td>Transactional</td><td>request CRM migration quote</td><td>Take an action</td><td>Relevant service details and a clear request process</td></tr>
+ <tr><td>Branded</td><td>Example CRM migration guide</td><td>Find information about a named product</td><td>An accurate, appropriately maintained answer</td></tr>
+ <tr><td>Long-tail</td><td>how to map CRM fields before migration</td><td>Solve a specific problem</td><td>Instructions with prerequisites and a field map</td></tr>
+ </tbody></table></div>
+ <p>“Example CRM” is a fictional product name, and the queries throughout this article are illustrative. They are not claims about measured search volumes or real customer behavior. For deciding which opportunities to pursue, use our <a href="/blog/how-to-choose-keywords-for-seo/">guide to choosing SEO keywords</a>.</p>
 
-    <h2 id="informational">What are informational keywords?</h2>
-    <p>Informational queries suggest that someone wants an explanation, instructions, or an answer. “What is CRM data migration?” and “how do I map CRM fields?” both seek information, but they call for different levels of detail. The first might need definitions and context; the second needs a usable procedure.</p>
-    <p>Answer the actual question early, then provide the supporting steps, conditions, and evidence. A field-mapping tutorial should identify source and destination fields, transformations, and responsible owners. It should also explain what to check before moving records, rather than presenting a product pitch as the answer.</p>
-    <p>Don't assume that every informational searcher is new to the subject or far from a purchase. An experienced buyer may be researching a technical limitation immediately before signing a contract. Conversely, someone reading an introductory article may never need the product you sell.</p>
-    <p>Choose the format that fits the task: a definition, checklist, example, troubleshooting guide, or comparison of approaches. If the answer already exists on your site, improve that page instead of making a second guide for a slight wording variation. The <a href="/blog/seo-content-writing/">SEO content writing workflow</a> covers the move from question to sourced draft.</p>
+ <h2 id="informational">What are informational keywords?</h2>
+ <p>Informational queries suggest that someone wants an explanation, instructions, or an answer. “What is CRM data migration?” and “how do I map CRM fields?” both seek information, but they call for different levels of detail. The first might need definitions and context; the second needs a usable procedure.</p>
+ <p>Answer the actual question early, then provide the supporting steps, conditions, and evidence. A field-mapping tutorial should identify source and destination fields, transformations, and responsible owners. It should also explain what to check before moving records, rather than presenting a product pitch as the answer.</p>
+ <p>Don't assume that every informational searcher is new to the subject or far from a purchase. An experienced buyer may be researching a technical limitation immediately before signing a contract. Conversely, someone reading an introductory article may never need the product you sell.</p>
+ <p>Choose the format that fits the task: a definition, checklist, example, troubleshooting guide, or comparison of approaches. If the answer already exists on your site, improve that page instead of making a second guide for a slight wording variation. The <a href="/blog/seo-content-writing/">SEO content writing workflow</a> covers the move from question to sourced draft.</p>
 
-    <h2 id="navigational">What are navigational keywords?</h2>
-    <p>Navigational queries suggest that the searcher wants a particular site, page, or product resource. A person searching “Example CRM documentation” may already know where they want to go; a broad explanation of CRM software may not help them find it.</p>
-    <p>If you own the destination, make its purpose clear and provide a working path from relevant areas of your site. Use an accurate title and descriptive link text. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">link guidance</a>, accessed December 5, 2026, explains how crawlable links and clear anchor text help people and search engines understand linked pages.</p>
-    <p>If you don't own the named destination, consider whether an independent article has a distinct purpose. A verified review or integration guide can help a reader make a decision, but it should not impersonate official support or imply that it is the vendor's login page. Send readers to the official destination when that is what they need.</p>
-    <p>Some queries are ambiguous: a product name plus “pricing” might mean “take me to the official pricing page” or “help me understand costs.” Look at the available evidence and the page's actual purpose rather than assigning a label based on the brand name alone.</p>
+ <h2 id="navigational">What are navigational keywords?</h2>
+ <p>Navigational queries suggest that the searcher wants a particular site, page, or product resource. A person searching “Example CRM documentation” may already know where they want to go; a broad explanation of CRM software may not help them find it.</p>
+ <p>If you own the destination, make its purpose clear and provide a working path from relevant areas of your site. Use an accurate title and descriptive link text. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">link guidance</a>, accessed December 5,, explains how crawlable links and clear anchor text help people and search engines understand linked pages.</p>
+ <p>If you don't own the named destination, consider whether an independent article has a distinct purpose. A verified review or integration guide can help a reader make a decision, but it should not impersonate official support or imply that it is the vendor's login page. Send readers to the official destination when that is what they need.</p>
+ <p>Some queries are ambiguous: a product name plus “pricing” might mean “take me to the official pricing page” or “help me understand costs.” Look at the available evidence and the page's actual purpose rather than assigning a label based on the brand name alone.</p>
 
-    <h2 id="commercial">What are commercial-investigation keywords?</h2>
-    <p>Commercial-investigation queries suggest a reader is evaluating options, costs, or suitability. Examples include “CRM migration services comparison” and “CRM integration cost.” The task is usually to weigh choices, not merely learn a definition or submit an order.</p>
-    <p>A useful comparison states who each option may suit, the criteria that matter, and where the evidence is limited. For software, those criteria might include data requirements, implementation workload, security review, support, contract terms, and total cost. A list of names without those details leaves the decision unfinished.</p>
-    <p>Verify product-specific claims against current primary sources and show when you checked them. If a vendor publishes no price, say that instead of guessing. If two products solve different problems, explain that difference rather than declaring a universal winner. Our <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a> provides a practical set of questions.</p>
-    <p>Commercial wording doesn't prove the person is ready to buy. A consultant might be researching for a client, or an existing customer might be checking contract alternatives. Make the evidence useful without forcing an immediate sales step.</p>
+ <h2 id="commercial">What are commercial-investigation keywords?</h2>
+ <p>Commercial-investigation queries suggest a reader is evaluating options, costs, or suitability. Examples include “CRM migration services comparison” and “CRM integration cost.” The task is usually to weigh choices, not merely learn a definition or submit an order.</p>
+ <p>A useful comparison states who each option may suit, the criteria that matter, and where the evidence is limited. For software, those criteria might include data requirements, implementation workload, security review, support, contract terms, and total cost. A list of names without those details leaves the decision unfinished.</p>
+ <p>Verify product-specific claims against current primary sources and show when you checked them. If a vendor publishes no price, say that instead of guessing. If two products solve different problems, explain that difference rather than declaring a universal winner. Our <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a> provides a practical set of questions.</p>
+ <p>Commercial wording doesn't prove the person is ready to buy. A consultant might be researching for a client, or an existing customer might be checking contract alternatives. Make the evidence useful without forcing an immediate sales step.</p>
 
-    <h2 id="transactional">What are transactional keywords?</h2>
-    <p>Transactional queries suggest a person may want to complete an action, such as requesting a quote, starting a trial, or purchasing a service. “Request CRM migration quote” points toward an action, but it doesn't tell you what price, timing, or level of support the reader expects.</p>
-    <p>The destination should explain what the action involves. For a quote request, describe the information needed, what happens after submission, and any relevant limitations. Ask only for information you need and handle it according to your organization's privacy commitments.</p>
-    <p>Don't send a reader to a form before explaining the offer, and don't imply a free trial or guaranteed outcome unless those terms are verified. If your site is an independent publisher rather than the provider, identify that relationship and send readers to the appropriate destination without pretending to fulfill the service yourself.</p>
-    <p>Commercial and transactional intent can overlap. “CRM migration pricing” could be a request for a general cost breakdown, a comparison of providers, or a route to a quote. Check the context and make the page's actual next step clear.</p>
+ <h2 id="transactional">What are transactional keywords?</h2>
+ <p>Transactional queries suggest a person may want to complete an action, such as requesting a quote, starting a trial, or purchasing a service. “Request CRM migration quote” points toward an action, but it doesn't tell you what price, timing, or level of support the reader expects.</p>
+ <p>The destination should explain what the action involves. For a quote request, describe the information needed, what happens after submission, and any relevant limitations. Ask only for information you need and handle it according to your organization's privacy commitments.</p>
+ <p>Don't send a reader to a form before explaining the offer, and don't imply a free trial or guaranteed outcome unless those terms are verified. If your site is an independent publisher rather than the provider, identify that relationship and send readers to the appropriate destination without pretending to fulfill the service yourself.</p>
+ <p>Commercial and transactional intent can overlap. “CRM migration pricing” could be a request for a general cost breakdown, a comparison of providers, or a route to a quote. Check the context and make the page's actual next step clear.</p>
 
-    <h2 id="branded">How are branded and non-branded keywords different?</h2>
-    <p>A branded query names an organization, product, or recognizable brand. A non-branded query describes the problem or category without naming one. “Example CRM migration guide” is branded; “CRM migration checklist” is not. Either can be informational, commercial, or transactional.</p>
-    <p>For your own brand, make official resources easy to distinguish and keep product details current. For another company's brand, identify it accurately and be clear whether the page is an independent review, comparison, or tutorial. Don't imply a partnership or firsthand testing that has not been verified.</p>
-    <p>Brand reporting needs a documented rule. A simple filter may miss abbreviations, misspellings, product names, or queries where the name is ambiguous. Check a sample manually and keep the inclusion rules with the report; a change in those rules can change the totals.</p>
-    <p>Search Console doesn't display every query. Google's <a href="https://support.google.com/webmasters/answer/17011259?hl=en">data-grouping documentation</a>, accessed December 5, 2026, explains that some queries are anonymized and additional rows can be omitted. A visible non-branded query list is therefore not a complete record of all non-branded searches.</p>
+ <h2 id="branded">How are branded and non-branded keywords different?</h2>
+ <p>A branded query names an organization, product, or recognizable brand. A non-branded query describes the problem or category without naming one. “Example CRM migration guide” is branded; “CRM migration checklist” is not. Either can be informational, commercial, or transactional.</p>
+ <p>For your own brand, make official resources easy to distinguish and keep product details current. For another company's brand, identify it accurately and be clear whether the page is an independent review, comparison, or tutorial. Don't imply a partnership or firsthand testing that has not been verified.</p>
+ <p>Brand reporting needs a documented rule. A simple filter may miss abbreviations, misspellings, product names, or queries where the name is ambiguous. Check a sample manually and keep the inclusion rules with the report; a change in those rules can change the totals.</p>
+ <p>Search Console doesn't display every query. Google's <a href="https://support.google.com/webmasters/answer/17011259?hl=en">data-grouping documentation</a>, accessed December 5,, explains that some queries are anonymized and additional rows can be omitted. A visible non-branded query list is therefore not a complete record of all non-branded searches.</p>
 
-    <h2 id="length">What is the difference between broad and long-tail keywords?</h2>
-    <p>Broad queries express a general topic, such as “CRM,” while more specific queries can express a narrower task, such as “how to map CRM fields before migration.” Long-tail describes queries in the less common tail of demand, often associated with specific wording. It is not defined by a fixed number of words.</p>
-    <p>Specificity can make the task easier to interpret, but it doesn't prove low competition, high conversion, or even a particular search volume. Some short phrases are uncommon; some longer phrases are searched frequently. A keyword tool's estimates depend on its data and methods, and an unavailable estimate is not zero.</p>
-    <p>A broad query may represent several different needs: definitions, vendor comparisons, implementation help, or support. Trying to answer all of them on one page can make it difficult for readers to find the answer they came for. A focused guide can address one task and link to resources for the others.</p>
-    <p>Don't create hundreds of thin pages for tiny phrase variations. If the same field-mapping instructions answer several similar questions, one useful page can cover them naturally. Create a separate resource when the audience, decision, or required evidence genuinely differs.</p>
+ <h2 id="length">What is the difference between broad and long-tail keywords?</h2>
+ <p>Broad queries express a general topic, such as “CRM,” while more specific queries can express a narrower task, such as “how to map CRM fields before migration.” Long-tail describes queries in the less common tail of demand, often associated with specific wording. It is not defined by a fixed number of words.</p>
+ <p>Specificity can make the task easier to interpret, but it doesn't prove low competition, high conversion, or even a particular search volume. Some short phrases are uncommon; some longer phrases are searched frequently. A keyword tool's estimates depend on its data and methods, and an unavailable estimate is not zero.</p>
+ <p>A broad query may represent several different needs: definitions, vendor comparisons, implementation help, or support. Trying to answer all of them on one page can make it difficult for readers to find the answer they came for. A focused guide can address one task and link to resources for the others.</p>
+ <p>Don't create hundreds of thin pages for tiny phrase variations. If the same field-mapping instructions answer several similar questions, one useful page can cover them naturally. Create a separate resource when the audience, decision, or required evidence genuinely differs.</p>
 
-    <h2 id="local">When do location and context change the answer?</h2>
-    <p>Local queries include a place or suggest a nearby need, such as “CRM implementation consultant in Chicago.” The useful answer depends on the service area and the reader's situation, not just a city name repeated in a template.</p>
-    <p>If you serve a location, describe the actual service, coverage, contact method, and relevant conditions. Don't invent offices, staff, customer projects, or local expertise. An online service may be available across regions but still have differences in hours, contract terms, or support languages that matter to a buyer.</p>
-    <p>Other context can be just as important as geography. “CRM migration for a nonprofit” and “CRM migration for an enterprise” may involve different stakeholder needs or constraints. Before making separate pages, identify which instructions or evidence would actually differ and whether you can support those differences.</p>
-    <p>Search results vary by time, place, device, and other factors. Google's <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console performance documentation</a>, accessed December 5, 2026, notes this variability. Treat a manual search as a dated observation, not a permanent rule for every reader.</p>
+ <h2 id="local">When do location and context change the answer?</h2>
+ <p>Local queries include a place or suggest a nearby need, such as “CRM implementation consultant in Chicago.” The useful answer depends on the service area and the reader's situation, not just a city name repeated in a template.</p>
+ <p>If you serve a location, describe the actual service, coverage, contact method, and relevant conditions. Don't invent offices, staff, customer projects, or local expertise. An online service may be available across regions but still have differences in hours, contract terms, or support languages that matter to a buyer.</p>
+ <p>Other context can be just as important as geography. “CRM migration for a nonprofit” and “CRM migration for an enterprise” may involve different stakeholder needs or constraints. Before making separate pages, identify which instructions or evidence would actually differ and whether you can support those differences.</p>
+ <p>Search results vary by time, place, device, and other factors. Google's <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console performance documentation</a>, accessed December 5,, notes this variability. Treat a manual search as a dated observation, not a permanent rule for every reader.</p>
 
-    <h2 id="mapping">How do you map keyword types to useful pages?</h2>
-    <p>Start with the task rather than the label. Write down what the reader needs to understand or decide, what a satisfactory answer would include, and which page currently provides it. Then record likely intent and other useful characteristics as separate fields.</p>
-    <ol>
-      <li><strong>Collect phrases responsibly.</strong> Use permitted support themes, customer questions, site search, and Search Console where available. Remove confidential details before sharing a brief.</li>
-      <li><strong>Describe the task.</strong> Distinguish understanding a concept, finding a known resource, evaluating choices, and taking an action. Mark mixed or uncertain cases rather than forcing certainty.</li>
-      <li><strong>Inspect existing pages.</strong> Read the page, not just its title. Decide whether it already answers the task or needs a useful addition.</li>
-      <li><strong>Group overlapping questions.</strong> Keep variants together when one answer serves the same need. Split only when the reader's task, evidence, or format materially differs.</li>
-      <li><strong>Assign an owner and review.</strong> Record the preferred URL, evidence, next step, and person who will maintain the answer. Revisit the map when the site or audience changes.</li>
-    </ol>
-    <p>Use a sheet with columns for query, source, likely task, brand or location where relevant, existing URL, proposed action, and uncertainty. This makes the decision reviewable without pretending a single label captures the reader's entire journey.</p>
-    <p>Where the existing page and new proposal overlap, compare their intended readers and evidence before commissioning work. You can update an existing guide, add a section, or link to a genuinely different resource. A category label alone is not a reason to create a new URL.</p>
+ <h2 id="mapping">How do you map keyword types to useful pages?</h2>
+ <p>Start with the task rather than the label. Write down what the reader needs to understand or decide, what a satisfactory answer would include, and which page currently provides it. Then record likely intent and other useful characteristics as separate fields.</p>
+ <ol>
+ <li><strong>Collect phrases responsibly.</strong> Use permitted support themes, customer questions, site search, and Search Console where available. Remove confidential details before sharing a brief.</li>
+ <li><strong>Describe the task.</strong> Distinguish understanding a concept, finding a known resource, evaluating choices, and taking an action. Mark mixed or uncertain cases rather than forcing certainty.</li>
+ <li><strong>Inspect existing pages.</strong> Read the page, not just its title. Decide whether it already answers the task or needs a useful addition.</li>
+ <li><strong>Group overlapping questions.</strong> Keep variants together when one answer serves the same need. Split only when the reader's task, evidence, or format materially differs.</li>
+ <li><strong>Assign an owner and review.</strong> Record the preferred URL, evidence, next step, and person who will maintain the answer. Revisit the map when the site or audience changes.</li>
+ </ol>
+ <p>Use a sheet with columns for query, source, likely task, brand or location where relevant, existing URL, proposed action, and uncertainty. This makes the decision reviewable without pretending a single label captures the reader's entire journey.</p>
+ <p>Where the existing page and new proposal overlap, compare their intended readers and evidence before commissioning work. You can update an existing guide, add a section, or link to a genuinely different resource. A category label alone is not a reason to create a new URL.</p>
 
-    <h2 id="example">What does a keyword map look like in practice?</h2>
-    <p>Imagine a fictional CRM company preparing migration content. Its support team reports recurring questions about field mapping, while sales colleagues ask for a resource explaining quote requirements. These are hypothetical observations, not real customer data or measured search demand.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Query</th><th scope="col">Possible labels</th><th scope="col">Page decision</th><th scope="col">What to verify</th></tr></thead><tbody>
-      <tr><td>what is CRM migration</td><td>Informational, broad</td><td>Improve an existing overview</td><td>Definitions and scope</td></tr>
-      <tr><td>CRM migration field mapping checklist</td><td>Informational, specific</td><td>Add a practical checklist or a distinct guide</td><td>Field examples and prerequisites</td></tr>
-      <tr><td>Example CRM migration documentation</td><td>Branded, navigational</td><td>Link to the official documentation</td><td>Destination and current product name</td></tr>
-      <tr><td>CRM migration service comparison</td><td>Commercial</td><td>Consider a sourced evaluation guide</td><td>Provider claims and review date</td></tr>
-      <tr><td>request CRM migration quote</td><td>Transactional</td><td>Use the relevant provider's quote page</td><td>Offer, process, and disclosure</td></tr>
-    </tbody></table></div>
-    <p>The team checks whether the existing overview can hold the checklist without obscuring its main answer. If field mapping requires substantial detail and serves a different task, a separate guide with reciprocal links may be clearer. The decision depends on the actual pages and the evidence available, not the number of labels.</p>
-    <p>For the comparison, the team waits until it can verify provider claims and explain limitations fairly. For the quote page, it checks that the destination matches the promised action. Neither page should claim a price, service area, or customer result that has not been confirmed.</p>
-    <p>Finally, the team records a reviewer and a trigger for updating product details. It doesn't assume that readers will follow the rows in order. A person can arrive at any page first and should receive a useful answer there.</p>
+ <h2 id="example">What does a keyword map look like in practice?</h2>
+ <p>Imagine a fictional CRM company preparing migration content. Its support team reports recurring questions about field mapping, while sales colleagues ask for a resource explaining quote requirements. These are hypothetical observations, not real customer data or measured search demand.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Query</th><th scope="col">Possible labels</th><th scope="col">Page decision</th><th scope="col">What to verify</th></tr></thead><tbody>
+ <tr><td>what is CRM migration</td><td>Informational, broad</td><td>Improve an existing overview</td><td>Definitions and scope</td></tr>
+ <tr><td>CRM migration field mapping checklist</td><td>Informational, specific</td><td>Add a practical checklist or a distinct guide</td><td>Field examples and prerequisites</td></tr>
+ <tr><td>Example CRM migration documentation</td><td>Branded, navigational</td><td>Link to the official documentation</td><td>Destination and current product name</td></tr>
+ <tr><td>CRM migration service comparison</td><td>Commercial</td><td>Consider a sourced evaluation guide</td><td>Provider claims and review date</td></tr>
+ <tr><td>request CRM migration quote</td><td>Transactional</td><td>Use the relevant provider's quote page</td><td>Offer, process, and disclosure</td></tr>
+ </tbody></table></div>
+ <p>The team checks whether the existing overview can hold the checklist without obscuring its main answer. If field mapping requires substantial detail and serves a different task, a separate guide with reciprocal links may be clearer. The decision depends on the actual pages and the evidence available, not the number of labels.</p>
+ <p>For the comparison, the team waits until it can verify provider claims and explain limitations fairly. For the quote page, it checks that the destination matches the promised action. Neither page should claim a price, service area, or customer result that has not been confirmed.</p>
+ <p>Finally, the team records a reviewer and a trigger for updating product details. It doesn't assume that readers will follow the rows in order. A person can arrive at any page first and should receive a useful answer there.</p>
 
-    <h2 id="measurement">How do you check whether your keyword map is useful?</h2>
-    <p>First check whether the intended pages are live, accessible, and answering the tasks they were assigned. If a page promised a checklist, verify that a reader can find and use it. If the destination changed, update the map and its links before interpreting traffic.</p>
-    <p>Use Search Console with consistent date, country, device, and page filters when you review Google Search performance. The <a href="https://support.google.com/webmasters/answer/7576553?hl=en">performance report</a> defines clicks, impressions, click-through rate, and average position; an average is not a fixed rank for every person or search.</p>
-    <p>Compare a suitable period with a comparable earlier period, while noting reporting limits, seasonal demand, other site changes, and query mix. A rise in clicks doesn't by itself prove that your keyword labels caused the change. A low count may mean you need more time or another source of feedback, not an immediate rewrite.</p>
-    <p>Ask whether readers can complete the next step and whether support or sales colleagues hear unresolved questions. Use that feedback to improve an answer or revise an uncertain classification. The <a href="/blog/google-search-console-monthly-review/">monthly Search Console review</a> offers a repeatable reporting process without treating estimates as guarantees.</p>
+ <h2 id="measurement">How do you check whether your keyword map is useful?</h2>
+ <p>First check whether the intended pages are live, accessible, and answering the tasks they were assigned. If a page promised a checklist, verify that a reader can find and use it. If the destination changed, update the map and its links before interpreting traffic.</p>
+ <p>Use Search Console with consistent date, country, device, and page filters when you review Google Search performance. The <a href="https://support.google.com/webmasters/answer/7576553?hl=en">performance report</a> defines clicks, impressions, click-through rate, and average position; an average is not a fixed rank for every person or search.</p>
+ <p>Compare a suitable period with a comparable earlier period, while noting reporting limits, seasonal demand, other site changes, and query mix. A rise in clicks doesn't by itself prove that your keyword labels caused the change. A low count may mean you need more time or another source of feedback, not an immediate rewrite.</p>
+ <p>Ask whether readers can complete the next step and whether support or sales colleagues hear unresolved questions. Use that feedback to improve an answer or revise an uncertain classification. The <a href="/blog/google-search-console-monthly-review/">monthly Search Console review</a> offers a repeatable reporting process without treating estimates as guarantees.</p>
 
-    <h2 id="faq">Frequently asked questions</h2>
-    {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
-    <h2 id="sources">Sources and further reading</h2>
-    <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5, 2026.</li><li><a href="https://support.google.com/webmasters/answer/17011259?hl=en">Google Search Console: Dimensions and data grouping</a>, accessed December 5, 2026.</li><li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console: Performance report</a>, accessed December 5, 2026.</li></ul>
-  </article></div>
+ <h2 id="faq">Frequently asked questions</h2>
+ {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+ <h2 id="sources">Sources and further reading</h2>
+ <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/17011259?hl=en">Google Search Console: Dimensions and data grouping</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console: Performance report</a>, accessed December 5.</li></ul>
+ </article></div>
 </BaseLayout>

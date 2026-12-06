@@ -7,103 +7,103 @@ const canonical = "https://martech.blog/blog/content-engagement-strategy/";
 const published = "2026-12-05";
 const summary = "A page can attract visits and still leave readers without a useful next step. A content engagement strategy starts with what people came to do, then makes that task easier to complete. Measure the interactions that fit the purpose, investigate friction, and avoid treating every click or minute as proof of interest.";
 const faqs = [
-  ["What is a content engagement strategy?", "It is a plan for helping a defined audience use, respond to, or act on content. It connects a reader's task with the design, distribution, follow-up, and measurements needed to improve the experience."],
-  ["What counts as content engagement?", "The appropriate interaction depends on the content's purpose. A reader might complete a calculation, find an answer, ask a question, share a useful resource, or take an optional next step. A recorded action alone does not establish intent or satisfaction."],
-  ["Is a higher engagement rate always better?", "No. A rate depends on the platform's definition and the population measured. An increase may reflect a changed audience, tracking, or page design, and a quick successful answer can be valuable without a long session."],
-  ["How does Google Analytics define an engaged session?", "Google Analytics describes an engaged session as one that lasts longer than 10 seconds, has a key event, or has at least two page or screen views. Check the current documentation and your configuration before interpreting the metric."],
-  ["Should every content page have a form?", "No. A form should serve the reader's task and be proportionate to the information requested. An answer, link, calculator, or contact option may be a more useful next step."],
-  ["How can a small team improve engagement?", "Choose one important reader task, check whether people can complete it, and fix a confirmed obstacle. Assign an owner and review the result using both appropriate data and direct feedback."]
+ ["What is a content engagement strategy?", "It is a plan for helping a defined audience use, respond to, or act on content. It connects a reader's task with the design, distribution, follow-up, and measurements needed to improve the experience."],
+ ["What counts as content engagement?", "The appropriate interaction depends on the content's purpose. A reader might complete a calculation, find an answer, ask a question, share a useful resource, or take an optional next step. A recorded action alone does not establish intent or satisfaction."],
+ ["Is a higher engagement rate always better?", "No. A rate depends on the platform's definition and the population measured. An increase may reflect a changed audience, tracking, or page design, and a quick successful answer can be valuable without a long session."],
+ ["How does Google Analytics define an engaged session?", "Google Analytics describes an engaged session as one that lasts longer than 10 seconds, has a key event, or has at least two page or screen views. Check the current documentation and your configuration before interpreting the metric."],
+ ["Should every content page have a form?", "No. A form should serve the reader's task and be proportionate to the information requested. An answer, link, calculator, or contact option may be a more useful next step."],
+ ["How can a small team improve engagement?", "Choose one important reader task, check whether people can complete it, and fix a confirmed obstacle. Assign an owner and review the result using both appropriate data and direct feedback."]
 ];
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
-    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+ ]
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content engagement strategy</span></nav>
-    <span class="eyebrow">Content experience</span><h1>Content engagement strategy: help readers do what they came to do</h1>
-    <p class="lead">{summary}</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-    <li><a href="#meaning">What does engagement mean?</a></li><li><a href="#task">What task should content support?</a></li><li><a href="#friction">Where do readers get stuck?</a></li><li><a href="#interaction">Which interactions are useful?</a></li><li><a href="#design">How should you design the experience?</a></li><li><a href="#conversation">How do you handle responses?</a></li><li><a href="#measurement">What should you measure?</a></li><li><a href="#experiment">How do you test an improvement?</a></li><li><a href="#example">A worked example</a></li><li><a href="#plan">What should you do first?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
-  </ol></div></aside><article class="article prose">
-    <h2 id="meaning">What does content engagement mean?</h2>
-    <p>Engagement is a useful interaction between a person and your content. Depending on the task, that might mean understanding an answer, comparing options, completing a worksheet, asking a question, or using the information to make a decision. A visitor does not have to perform all of those actions for a page to be useful.</p>
-    <p>Start with the person's purpose rather than the metric you want to raise. A support article that answers a question quickly can work well even if the visitor does not view another page. A calculator may need more time and several inputs because the task is more involved.</p>
-    <p>Recorded behavior is evidence, not a mind-reading tool. A click on a link might indicate interest, confusion, or an accidental tap. Pair the behavior you can observe with user feedback and a clear understanding of what the page is supposed to help someone do.</p>
-    <p>Our <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a> explains how to build a broader measurement plan. This guide focuses on the interaction itself: what makes it useful, where it breaks down, and how to improve it without pressuring the reader.</p>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content engagement strategy</span></nav>
+ <span class="eyebrow">Content experience</span><h1>Content engagement strategy: help readers do what they came to do</h1>
+ <p class="lead">{summary}</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#meaning">What does engagement mean?</a></li><li><a href="#task">What task should content support?</a></li><li><a href="#friction">Where do readers get stuck?</a></li><li><a href="#interaction">Which interactions are useful?</a></li><li><a href="#design">How should you design the experience?</a></li><li><a href="#conversation">How do you handle responses?</a></li><li><a href="#measurement">What should you measure?</a></li><li><a href="#experiment">How do you test an improvement?</a></li><li><a href="#example">A worked example</a></li><li><a href="#plan">What should you do first?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ </ol></div></aside><article class="article prose">
+ <h2 id="meaning">What does content engagement mean?</h2>
+ <p>Engagement is a useful interaction between a person and your content. Depending on the task, that might mean understanding an answer, comparing options, completing a worksheet, asking a question, or using the information to make a decision. A visitor does not have to perform all of those actions for a page to be useful.</p>
+ <p>Start with the person's purpose rather than the metric you want to raise. A support article that answers a question quickly can work well even if the visitor does not view another page. A calculator may need more time and several inputs because the task is more involved.</p>
+ <p>Recorded behavior is evidence, not a mind-reading tool. A click on a link might indicate interest, confusion, or an accidental tap. Pair the behavior you can observe with user feedback and a clear understanding of what the page is supposed to help someone do.</p>
+ <p>Our <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a> explains how to build a broader measurement plan. This guide focuses on the interaction itself: what makes it useful, where it breaks down, and how to improve it without pressuring the reader.</p>
 
-    <h2 id="task">How do you identify the reader's task?</h2>
-    <p>Choose one audience and a specific reason they would use the content. “Marketing teams” is a broad audience; “an operations manager comparing CRM implementation costs before requesting a quote” gives you a clearer problem to solve.</p>
-    <p>Look at the questions your sales, support, and customer-success teams hear, then check whether the people represented are the people you want to help. Review site search terms, permitted feedback, and search reports where available. Each source shows only part of the picture, so do not claim a query list represents everyone.</p>
-    <p>Describe what a useful outcome looks like from the reader's point of view. A buyer may need to understand which cost assumptions to request from vendors. A customer may need a missing setup step. A team using a template may need to know who approves the finished work.</p>
-    <p>Map the likely starting point and the next decision, while allowing for people who arrive elsewhere. A visitor might land directly on an FAQ rather than follow your planned sequence. Make important explanations understandable on their own and provide a relevant path for more detail.</p>
-    <p>Separate the reader's task from the business outcome. A form submission can help a company follow up, but the person may first need a clear answer about scope or pricing. If the form interrupts that answer, it can create friction rather than a meaningful interaction.</p>
+ <h2 id="task">How do you identify the reader's task?</h2>
+ <p>Choose one audience and a specific reason they would use the content. “Marketing teams” is a broad audience; “an operations manager comparing CRM implementation costs before requesting a quote” gives you a clearer problem to solve.</p>
+ <p>Look at the questions your sales, support, and customer-success teams hear, then check whether the people represented are the people you want to help. Review site search terms, permitted feedback, and search reports where available. Each source shows only part of the picture, so do not claim a query list represents everyone.</p>
+ <p>Describe what a useful outcome looks like from the reader's point of view. A buyer may need to understand which cost assumptions to request from vendors. A customer may need a missing setup step. A team using a template may need to know who approves the finished work.</p>
+ <p>Map the likely starting point and the next decision, while allowing for people who arrive elsewhere. A visitor might land directly on an FAQ rather than follow your planned sequence. Make important explanations understandable on their own and provide a relevant path for more detail.</p>
+ <p>Separate the reader's task from the business outcome. A form submission can help a company follow up, but the person may first need a clear answer about scope or pricing. If the form interrupts that answer, it can create friction rather than a meaningful interaction.</p>
 
-    <h2 id="friction">Where should you look for friction?</h2>
-    <p>Walk through the experience as a first-time visitor. Can you tell what the page is for? Is the answer easy to find? Does a link describe its destination? Does an interactive tool explain the inputs and what its result means?</p>
-    <p>Use a few representative devices and interaction methods. A comparison table may be readable on a wide screen but difficult to use on a narrow one. A control may work with a mouse yet be unreachable or confusing by keyboard. Test the actual published experience, not only a design mockup.</p>
-    <p>Ask people to attempt a realistic task without coaching them through it. Observe where they pause and ask what they expected; do not infer a universal conversion rate from a handful of sessions. A small test can identify a concrete obstacle even when it cannot quantify its prevalence.</p>
-    <p>Review feedback and support questions for recurring misunderstandings. Protect personal and sensitive information when sharing examples internally. If you have analytics, use a change in a relevant event or exit pattern to identify where to investigate, not as the only evidence of why a person left.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Reader task</th><th scope="col">Possible obstacle</th><th scope="col">Useful check</th></tr></thead><tbody>
-      <tr><td>Compare software costs</td><td>Assumptions are hidden or unclear</td><td>Can a reader identify what each estimate includes?</td></tr>
-      <tr><td>Follow an implementation guide</td><td>Prerequisites appear after the steps</td><td>Can a new user identify what they need before starting?</td></tr>
-      <tr><td>Ask a follow-up question</td><td>The contact route is difficult to find</td><td>Does the link describe where the message goes?</td></tr>
-      <tr><td>Use a mobile comparison</td><td>Columns or controls are inaccessible</td><td>Can the task be completed at a narrow viewport and by keyboard?</td></tr>
-    </tbody></table></div>
+ <h2 id="friction">Where should you look for friction?</h2>
+ <p>Walk through the experience as a first-time visitor. Can you tell what the page is for? Is the answer easy to find? Does a link describe its destination? Does an interactive tool explain the inputs and what its result means?</p>
+ <p>Use a few representative devices and interaction methods. A comparison table may be readable on a wide screen but difficult to use on a narrow one. A control may work with a mouse yet be unreachable or confusing by keyboard. Test the actual published experience, not only a design mockup.</p>
+ <p>Ask people to attempt a realistic task without coaching them through it. Observe where they pause and ask what they expected; do not infer a universal conversion rate from a handful of sessions. A small test can identify a concrete obstacle even when it cannot quantify its prevalence.</p>
+ <p>Review feedback and support questions for recurring misunderstandings. Protect personal and sensitive information when sharing examples internally. If you have analytics, use a change in a relevant event or exit pattern to identify where to investigate, not as the only evidence of why a person left.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Reader task</th><th scope="col">Possible obstacle</th><th scope="col">Useful check</th></tr></thead><tbody>
+ <tr><td>Compare software costs</td><td>Assumptions are hidden or unclear</td><td>Can a reader identify what each estimate includes?</td></tr>
+ <tr><td>Follow an implementation guide</td><td>Prerequisites appear after the steps</td><td>Can a new user identify what they need before starting?</td></tr>
+ <tr><td>Ask a follow-up question</td><td>The contact route is difficult to find</td><td>Does the link describe where the message goes?</td></tr>
+ <tr><td>Use a mobile comparison</td><td>Columns or controls are inaccessible</td><td>Can the task be completed at a narrow viewport and by keyboard?</td></tr>
+ </tbody></table></div>
 
-    <h2 id="interaction">Which interactions deserve a place on the page?</h2>
-    <p>Choose the lightest interaction that helps the reader. A short checklist might be enough for a simple task. A calculator can be useful when the inputs, formula, and limitations are clear. A downloadable worksheet may help a team collaborate if it provides something the page cannot conveniently offer.</p>
-    <p>Make the interaction optional when possible. A visitor who only needs the answer should not have to complete a quiz, create an account, or provide a phone number to read the explanation. If a form is necessary for a requested service, explain why the information is needed and what happens next.</p>
-    <p>Match the next step to the visitor's stage without assuming everyone is ready to buy. A buyer comparing approaches might appreciate a relevant comparison; an existing customer may need a setup guide. Use descriptive link text that sets an accurate expectation for the destination.</p>
-    <p>Be honest about the result. A calculator produces an estimate based on inputs and assumptions, not a verified vendor quote. A quiz can help organize a decision, but it should not imply a diagnosis or personalized recommendation that the questions cannot support.</p>
-    <p>Avoid adding polls, pop-ups, or comment boxes solely because they produce more trackable events. Each element adds design, maintenance, accessibility, and response obligations. If the team cannot use or answer the responses, a simpler experience may be better.</p>
+ <h2 id="interaction">Which interactions deserve a place on the page?</h2>
+ <p>Choose the lightest interaction that helps the reader. A short checklist might be enough for a simple task. A calculator can be useful when the inputs, formula, and limitations are clear. A downloadable worksheet may help a team collaborate if it provides something the page cannot conveniently offer.</p>
+ <p>Make the interaction optional when possible. A visitor who only needs the answer should not have to complete a quiz, create an account, or provide a phone number to read the explanation. If a form is necessary for a requested service, explain why the information is needed and what happens next.</p>
+ <p>Match the next step to the visitor's stage without assuming everyone is ready to buy. A buyer comparing approaches might appreciate a relevant comparison; an existing customer may need a setup guide. Use descriptive link text that sets an accurate expectation for the destination.</p>
+ <p>Be honest about the result. A calculator produces an estimate based on inputs and assumptions, not a verified vendor quote. A quiz can help organize a decision, but it should not imply a diagnosis or personalized recommendation that the questions cannot support.</p>
+ <p>Avoid adding polls, pop-ups, or comment boxes solely because they produce more trackable events. Each element adds design, maintenance, accessibility, and response obligations. If the team cannot use or answer the responses, a simpler experience may be better.</p>
 
-    <h2 id="design">How can the page make participation easier?</h2>
-    <p>Put the answer and essential context where the reader can find them. Use clear headings, short explanations, meaningful labels, and a visible route to related detail. A table should explain the comparison, not rely on color alone to communicate the conclusion.</p>
-    <p>For forms and tools, label every input and explain requirements before an error occurs. Give a clear error message that identifies the problem and how to correct it. Preserve entered information when practical so a person does not have to repeat the whole task.</p>
-    <p>Test keyboard access, focus order, text alternatives, contrast, and reflow. The <a href="https://www.w3.org/WAI/tips/designing/">W3C's accessibility design tips</a>, accessed December 5, 2026, provide a starting point for inclusive design. They are not a substitute for a full accessibility assessment.</p>
-    <p>Check performance and third-party dependencies too. If a video or embedded form fails, can the reader still access the important information or a suitable alternative? An interaction that only works after several external scripts load creates a failure point that the content owner should understand.</p>
-    <p>Do not hide important conditions behind a promotional control. If an offer has eligibility requirements or a guide depends on a particular software version, explain that near the relevant instruction. A clear limitation helps the right person decide whether to continue.</p>
+ <h2 id="design">How can the page make participation easier?</h2>
+ <p>Put the answer and essential context where the reader can find them. Use clear headings, short explanations, meaningful labels, and a visible route to related detail. A table should explain the comparison, not rely on color alone to communicate the conclusion.</p>
+ <p>For forms and tools, label every input and explain requirements before an error occurs. Give a clear error message that identifies the problem and how to correct it. Preserve entered information when practical so a person does not have to repeat the whole task.</p>
+ <p>Test keyboard access, focus order, text alternatives, contrast, and reflow. The <a href="https://www.w3.org/WAI/tips/designing/">W3C's accessibility design tips</a>, accessed December 5,, provide a starting point for inclusive design. They are not a substitute for a full accessibility assessment.</p>
+ <p>Check performance and third-party dependencies too. If a video or embedded form fails, can the reader still access the important information or a suitable alternative? An interaction that only works after several external scripts load creates a failure point that the content owner should understand.</p>
+ <p>Do not hide important conditions behind a promotional control. If an offer has eligibility requirements or a guide depends on a particular software version, explain that near the relevant instruction. A clear limitation helps the right person decide whether to continue.</p>
 
-    <h2 id="conversation">Who responds when readers participate?</h2>
-    <p>An engagement plan needs a response plan. Decide who monitors replies, comments, questions, and corrections; what information they may share; and when a specialist should review an answer. Publishing a question without assigning an owner can leave people waiting.</p>
-    <p>Set expectations for the channel. A public comment may need a general answer and an invitation to use a private support route for account details. Do not ask someone to post personal or confidential information in a public thread just to demonstrate responsiveness.</p>
-    <p>Record recurring questions and route them to the person responsible for the content. If several readers misunderstand a calculation, improve the explanation rather than answering the same question repeatedly. When a correction is needed, verify the source and document the update.</p>
-    <p>Respect boundaries. A reader who declines an offer or unsubscribes should not be treated as an engagement failure that needs more pressure. A useful interaction leaves the person able to choose the next step.</p>
+ <h2 id="conversation">Who responds when readers participate?</h2>
+ <p>An engagement plan needs a response plan. Decide who monitors replies, comments, questions, and corrections; what information they may share; and when a specialist should review an answer. Publishing a question without assigning an owner can leave people waiting.</p>
+ <p>Set expectations for the channel. A public comment may need a general answer and an invitation to use a private support route for account details. Do not ask someone to post personal or confidential information in a public thread just to demonstrate responsiveness.</p>
+ <p>Record recurring questions and route them to the person responsible for the content. If several readers misunderstand a calculation, improve the explanation rather than answering the same question repeatedly. When a correction is needed, verify the source and document the update.</p>
+ <p>Respect boundaries. A reader who declines an offer or unsubscribes should not be treated as an engagement failure that needs more pressure. A useful interaction leaves the person able to choose the next step.</p>
 
-    <h2 id="measurement">How should you measure content engagement?</h2>
-    <p>Match the measure to the task. For a calculator, a completed calculation and a test of whether the result is understandable may be useful. For a guide, a relevant follow-up question or successful task completion may matter more than the length of the visit.</p>
-    <p>Google Analytics defines <a href="https://support.google.com/analytics/answer/12195621">engagement rate</a> as the percentage of sessions that meet its engaged-session criteria; documentation accessed December 5, 2026. A session can qualify by lasting longer than 10 seconds, having a key event, or including at least two page or screen views. That definition is a reporting rule, not proof that the visitor understood or valued the page.</p>
-    <p>Record the numerator, denominator, date range, filters, source, and tracking changes. If an event was added partway through a period, the before-and-after counts may not be comparable. Consent choices, blocked scripts, and other collection limits can also leave activity unrecorded.</p>
-    <p>Include a quality check when the outcome matters. For a lead form, distinguish recorded submissions from valid and qualified inquiries under an agreed definition. For a support resource, combine observed behavior with feedback from people who actually attempted the task, where appropriate.</p>
-    <p>Show counts alongside rates. A change from one completion out of five attempts to two out of five is a large percentage-point movement but still represents a small number of observations. Avoid presenting a small sample as a reliable prediction.</p>
+ <h2 id="measurement">How should you measure content engagement?</h2>
+ <p>Match the measure to the task. For a calculator, a completed calculation and a test of whether the result is understandable may be useful. For a guide, a relevant follow-up question or successful task completion may matter more than the length of the visit.</p>
+ <p>Google Analytics defines <a href="https://support.google.com/analytics/answer/12195621">engagement rate</a> as the percentage of sessions that meet its engaged-session criteria; documentation accessed December 5. A session can qualify by lasting longer than 10 seconds, having a key event, or including at least two page or screen views. That definition is a reporting rule, not proof that the visitor understood or valued the page.</p>
+ <p>Record the numerator, denominator, date range, filters, source, and tracking changes. If an event was added partway through a period, the before-and-after counts may not be comparable. Consent choices, blocked scripts, and other collection limits can also leave activity unrecorded.</p>
+ <p>Include a quality check when the outcome matters. For a lead form, distinguish recorded submissions from valid and qualified inquiries under an agreed definition. For a support resource, combine observed behavior with feedback from people who actually attempted the task, where appropriate.</p>
+ <p>Show counts alongside rates. A change from one completion out of five attempts to two out of five is a large percentage-point movement but still represents a small number of observations. Avoid presenting a small sample as a reliable prediction.</p>
 
-    <h2 id="experiment">How can you test an improvement responsibly?</h2>
-    <p>Write down the suspected obstacle and the change before publishing. For example: “Readers may not know which cost inputs to use; add a short explanation beside each field.” Decide what would count as evidence that the explanation helps, and check whether the existing tracking can answer that question.</p>
-    <p>Test the basic task first. If the form is broken or the result is incorrect, fix that confirmed defect instead of running a copy experiment around it. Verify the change on the devices and browsers that matter to your audience.</p>
-    <p>When using a controlled experiment, define the audience, comparison, outcome, and duration with someone who understands the method. Check for changes to traffic mix, concurrent releases, and insufficient observations. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains why observed attribution is not the same as a causal comparison.</p>
-    <p>If a formal experiment is not practical, be clear about the limitation. An observed increase after an edit may have several explanations. Use the result as a reason to investigate or continue monitoring, not as proof that the change caused every additional interaction.</p>
+ <h2 id="experiment">How can you test an improvement responsibly?</h2>
+ <p>Write down the suspected obstacle and the change before publishing. For example: “Readers may not know which cost inputs to use; add a short explanation beside each field.” Decide what would count as evidence that the explanation helps, and check whether the existing tracking can answer that question.</p>
+ <p>Test the basic task first. If the form is broken or the result is incorrect, fix that confirmed defect instead of running a copy experiment around it. Verify the change on the devices and browsers that matter to your audience.</p>
+ <p>When using a controlled experiment, define the audience, comparison, outcome, and duration with someone who understands the method. Check for changes to traffic mix, concurrent releases, and insufficient observations. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains why observed attribution is not the same as a causal comparison.</p>
+ <p>If a formal experiment is not practical, be clear about the limitation. An observed increase after an edit may have several explanations. Use the result as a reason to investigate or continue monitoring, not as proof that the change caused every additional interaction.</p>
 
-    <h2 id="example">What might a small engagement improvement look like?</h2>
-    <p>Imagine a fictional CRM consultancy with a cost worksheet. Visitors reach the page, but customer-facing staff report that prospects often ask whether implementation fees belong in the estimate. The team treats this as a hypothesis about the worksheet, not as proof of a widespread problem.</p>
-    <p>The editor adds a short explanation beside the implementation field and a note that the total depends on the user's own quote. A developer checks the calculation, labels, keyboard navigation, and narrow-screen layout. A colleague attempts the task using a fictional quote and identifies one unclear term.</p>
-    <p>The team corrects that term before release. It records the version, tests that the completion event fires if the user has permitted analytics, and asks the customer-facing team to note whether the same question still arises. No real customer result is implied by this scenario.</p>
-    <p>At the review, the team looks at the recorded completions and the questions it received, alongside any changes to traffic or tracking. If the evidence is inconclusive, it can interview more users or continue monitoring. It does not claim that every completed worksheet produced a sale.</p>
+ <h2 id="example">What might a small engagement improvement look like?</h2>
+ <p>Imagine a fictional CRM consultancy with a cost worksheet. Visitors reach the page, but customer-facing staff report that prospects often ask whether implementation fees belong in the estimate. The team treats this as a hypothesis about the worksheet, not as proof of a widespread problem.</p>
+ <p>The editor adds a short explanation beside the implementation field and a note that the total depends on the user's own quote. A developer checks the calculation, labels, keyboard navigation, and narrow-screen layout. A colleague attempts the task using a fictional quote and identifies one unclear term.</p>
+ <p>The team corrects that term before release. It records the version, tests that the completion event fires if the user has permitted analytics, and asks the customer-facing team to note whether the same question still arises. No real customer result is implied by this scenario.</p>
+ <p>At the review, the team looks at the recorded completions and the questions it received, alongside any changes to traffic or tracking. If the evidence is inconclusive, it can interview more users or continue monitoring. It does not claim that every completed worksheet produced a sale.</p>
 
-    <h2 id="plan">What should a small team do first?</h2>
-    <p>Pick one important page and write down the reader's task, the desired next step, and the owner. Walk through the task on a phone and with a keyboard. Record any confirmed obstacle and the evidence behind it.</p>
-    <p>Fix one meaningful issue and verify it after release. Then review a measure appropriate to the task, plus any available direct feedback. Keep the definition and limitations with the result so the next team can understand what the number means.</p>
-    <p>Use the <a href="/blog/content-creation-workflow/">content creation workflow</a> to assign reviews and maintenance, and the <a href="/blog/marketing-kpis/">marketing KPI guide</a> when the decision spans more than one channel. The goal is not to maximize activity; it is to make the content more useful to the people it is meant to serve.</p>
+ <h2 id="plan">What should a small team do first?</h2>
+ <p>Pick one important page and write down the reader's task, the desired next step, and the owner. Walk through the task on a phone and with a keyboard. Record any confirmed obstacle and the evidence behind it.</p>
+ <p>Fix one meaningful issue and verify it after release. Then review a measure appropriate to the task, plus any available direct feedback. Keep the definition and limitations with the result so the next team can understand what the number means.</p>
+ <p>Use the <a href="/blog/content-creation-workflow/">content creation workflow</a> to assign reviews and maintenance, and the <a href="/blog/marketing-kpis/">marketing KPI guide</a> when the decision spans more than one channel. The goal is not to maximize activity; it is to make the content more useful to the people it is meant to serve.</p>
 
-    <h2 id="faq">Frequently asked questions</h2>
-    {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
-    <h2 id="sources">Sources and further reading</h2>
-    <ul><li><a href="https://support.google.com/analytics/answer/12195621">Google Analytics: Engagement rate and bounce rate</a>, accessed December 5, 2026.</li><li><a href="https://www.w3.org/WAI/tips/designing/">W3C: Designing for web accessibility</a>, accessed December 5, 2026.</li></ul>
-  </article></div>
+ <h2 id="faq">Frequently asked questions</h2>
+ {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+ <h2 id="sources">Sources and further reading</h2>
+ <ul><li><a href="https://support.google.com/analytics/answer/12195621">Google Analytics: Engagement rate and bounce rate</a>, accessed December 5.</li><li><a href="https://www.w3.org/WAI/tips/designing/">W3C: Designing for web accessibility</a>, accessed December 5.</li></ul>
+ </article></div>
 </BaseLayout>

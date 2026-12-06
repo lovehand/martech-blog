@@ -7,100 +7,100 @@ const canonical = "https://martech.blog/blog/seo-project-plan/";
 const published = "2026-12-05";
 const summary = "An SEO project plan turns a long list of possible fixes into a small set of work your team can actually deliver. Define the outcome, check the current site, prioritize the constraints, and give every task an owner. Build in testing and follow-up; publishing a change is not the same as proving it helped.";
 const faqs = [
-  ["What is an SEO project plan?", "An SEO project plan defines the search-related problem, scope, deliverables, owners, dependencies, checks, and review process for a specific piece of work. It should connect tasks to an audience and a business decision."],
-  ["How long does an SEO project take?", "The delivery schedule depends on the scope, dependencies, resources, and approvals. Search effects can take a different amount of time, and Google says changes may take hours to months to be reflected."],
-  ["What should you fix first in an SEO project?", "Start with issues that prevent important pages or customer tasks from working, then prioritize improvements using evidence, expected usefulness, effort, dependencies, and risk. Verify the problem before assigning a fix."],
-  ["Does an XML sitemap guarantee indexing?", "No. A sitemap can help communicate URLs to search engines, but it does not guarantee crawling or indexing and does not replace useful internal navigation."],
-  ["Can a small team run an SEO project?", "Yes. A small team can limit the scope, assign clear ownership, and use existing site and search data. Bring in specialized help when a technical, editorial, or measurement task exceeds the team's capabilities."],
-  ["How do you know whether an SEO change worked?", "First confirm that the intended change is live and accessible. Then compare relevant search and business measures over an appropriate period, note other changes and data limits, and avoid treating correlation as proof of causation."]
+ ["What is an SEO project plan?", "An SEO project plan defines the search-related problem, scope, deliverables, owners, dependencies, checks, and review process for a specific piece of work. It should connect tasks to an audience and a business decision."],
+ ["How long does an SEO project take?", "The delivery schedule depends on the scope, dependencies, resources, and approvals. Search effects can take a different amount of time, and Google says changes may take hours to months to be reflected."],
+ ["What should you fix first in an SEO project?", "Start with issues that prevent important pages or customer tasks from working, then prioritize improvements using evidence, expected usefulness, effort, dependencies, and risk. Verify the problem before assigning a fix."],
+ ["Does an XML sitemap guarantee indexing?", "No. A sitemap can help communicate URLs to search engines, but it does not guarantee crawling or indexing and does not replace useful internal navigation."],
+ ["Can a small team run an SEO project?", "Yes. A small team can limit the scope, assign clear ownership, and use existing site and search data. Bring in specialized help when a technical, editorial, or measurement task exceeds the team's capabilities."],
+ ["How do you know whether an SEO change worked?", "First confirm that the intended change is live and accessible. Then compare relevant search and business measures over an appropriate period, note other changes and data limits, and avoid treating correlation as proof of causation."]
 ];
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
-    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+ ]
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO project plan</span></nav>
-    <span class="eyebrow">Search operations</span><h1>SEO project plan: turn a search audit into work you can ship</h1>
-    <p class="lead">{summary}</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-    <li><a href="#scope">What is the project?</a></li><li><a href="#baseline">What should you check first?</a></li><li><a href="#priorities">How do you prioritize?</a></li><li><a href="#workstreams">What work belongs in the plan?</a></li><li><a href="#owners">Who owns the work?</a></li><li><a href="#schedule">How do you schedule it?</a></li><li><a href="#launch">What do you test before release?</a></li><li><a href="#measurement">How do you measure?</a></li><li><a href="#example">A worked project</a></li><li><a href="#handoff">How do you maintain the result?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
-  </ol></div></aside><article class="article prose">
-    <h2 id="scope">What should an SEO project plan accomplish?</h2>
-    <p>A useful SEO project plan explains which search problem the team is addressing, why it matters to readers, and how the work will be delivered. It is not a promise of a particular ranking. It is an agreement about scope, evidence, responsibility, and the next decision.</p>
-    <p>For example, a company may have useful implementation guides that customers cannot find through its navigation. A project could improve the guides, make the relevant links discoverable, and check whether search engines can access the intended pages. That is more actionable than a goal to “do SEO.”</p>
-    <p>Write down what the project will not cover. If the team is improving a resource section, an advertising account rebuild or a full site migration may be outside the scope. Note those dependencies rather than silently assuming someone else will handle them.</p>
-    <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5, 2026, says there is no automatic way to rank first and not every suggested change applies to every site. Use the plan to make sensible improvements, not to sell a guaranteed outcome.</p>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO project plan</span></nav>
+ <span class="eyebrow">Search operations</span><h1>SEO project plan: turn a search audit into work you can ship</h1>
+ <p class="lead">{summary}</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#scope">What is the project?</a></li><li><a href="#baseline">What should you check first?</a></li><li><a href="#priorities">How do you prioritize?</a></li><li><a href="#workstreams">What work belongs in the plan?</a></li><li><a href="#owners">Who owns the work?</a></li><li><a href="#schedule">How do you schedule it?</a></li><li><a href="#launch">What do you test before release?</a></li><li><a href="#measurement">How do you measure?</a></li><li><a href="#example">A worked project</a></li><li><a href="#handoff">How do you maintain the result?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ </ol></div></aside><article class="article prose">
+ <h2 id="scope">What should an SEO project plan accomplish?</h2>
+ <p>A useful SEO project plan explains which search problem the team is addressing, why it matters to readers, and how the work will be delivered. It is not a promise of a particular ranking. It is an agreement about scope, evidence, responsibility, and the next decision.</p>
+ <p>For example, a company may have useful implementation guides that customers cannot find through its navigation. A project could improve the guides, make the relevant links discoverable, and check whether search engines can access the intended pages. That is more actionable than a goal to “do SEO.”</p>
+ <p>Write down what the project will not cover. If the team is improving a resource section, an advertising account rebuild or a full site migration may be outside the scope. Note those dependencies rather than silently assuming someone else will handle them.</p>
+ <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5,, says there is no automatic way to rank first and not every suggested change applies to every site. Use the plan to make sensible improvements, not to sell a guaranteed outcome.</p>
 
-    <h2 id="baseline">What should you establish before assigning tasks?</h2>
-    <p>List the relevant pages, their purpose, their owners, and the customer task each supports. Include the current URL and proposed action: keep, investigate, improve, move, or retire. A page that attracts little search traffic may still be important to onboarding, support, or existing links.</p>
-    <p>Check whether the pages load and whether the intended content and links are present. Review status codes, indexing instructions, canonical signals, mobile presentation, and important journeys. When a tool reports a problem, inspect a representative example before turning its label into a sitewide task.</p>
-    <p>Record the baseline using sources your team can access. Search Console can show Google Search clicks, impressions, and average position for selected dimensions. Site analytics may show recorded behavior after a visit. Neither source alone explains every customer interaction or proves why a page performed as it did.</p>
-    <p>Document the scope of each export: property, search type, country or device filters, date range, and extraction date. Note known measurement gaps and other campaigns or site changes underway. This makes later comparisons more useful and prevents a filtered chart from being treated as the whole site.</p>
-    <p>Review existing coverage before creating new pages. The <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> can help map related questions to an appropriate existing page instead of creating several nearly identical URLs.</p>
+ <h2 id="baseline">What should you establish before assigning tasks?</h2>
+ <p>List the relevant pages, their purpose, their owners, and the customer task each supports. Include the current URL and proposed action: keep, investigate, improve, move, or retire. A page that attracts little search traffic may still be important to onboarding, support, or existing links.</p>
+ <p>Check whether the pages load and whether the intended content and links are present. Review status codes, indexing instructions, canonical signals, mobile presentation, and important journeys. When a tool reports a problem, inspect a representative example before turning its label into a sitewide task.</p>
+ <p>Record the baseline using sources your team can access. Search Console can show Google Search clicks, impressions, and average position for selected dimensions. Site analytics may show recorded behavior after a visit. Neither source alone explains every customer interaction or proves why a page performed as it did.</p>
+ <p>Document the scope of each export: property, search type, country or device filters, date range, and extraction date. Note known measurement gaps and other campaigns or site changes underway. This makes later comparisons more useful and prevents a filtered chart from being treated as the whole site.</p>
+ <p>Review existing coverage before creating new pages. The <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> can help map related questions to an appropriate existing page instead of creating several nearly identical URLs.</p>
 
-    <h2 id="priorities">How do you choose which SEO work comes first?</h2>
-    <p>Separate confirmed obstacles from ideas. A broken important URL or an unintended indexing restriction needs investigation before an editor spends time rewriting a title. A suggested new section may be valuable, but its impact is less certain until you understand the audience and existing content.</p>
-    <p>Consider reader impact, confidence in the evidence, implementation effort, dependencies, and the risk of leaving the issue unresolved. A simple relative label can support a discussion; it is not a mathematical prediction of traffic. Write down why an item is urgent and what evidence would change that judgment.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Example issue</th><th scope="col">First check</th><th scope="col">Possible action</th></tr></thead><tbody>
-      <tr><td>Important page returns an error</td><td>Confirm the response and intended destination</td><td>Restore the page or plan a relevant redirect</td></tr>
-      <tr><td>Useful page is difficult to find</td><td>Follow navigation and inspect crawlable links</td><td>Add a relevant internal path and test it</td></tr>
-      <tr><td>Article no longer answers the question</td><td>Compare its content with current primary sources</td><td>Revise the answer and assign a review owner</td></tr>
-      <tr><td>Reported search performance declines</td><td>Check dates, filters, pages, and recent changes</td><td>Investigate plausible causes before choosing a fix</td></tr>
-    </tbody></table></div>
-    <p>A small team can choose a few high-confidence tasks and defer the rest. A backlog of hundreds of unowned recommendations is not a plan. If a necessary technical change has no developer capacity, record the constraint and decide what can safely proceed without it.</p>
+ <h2 id="priorities">How do you choose which SEO work comes first?</h2>
+ <p>Separate confirmed obstacles from ideas. A broken important URL or an unintended indexing restriction needs investigation before an editor spends time rewriting a title. A suggested new section may be valuable, but its impact is less certain until you understand the audience and existing content.</p>
+ <p>Consider reader impact, confidence in the evidence, implementation effort, dependencies, and the risk of leaving the issue unresolved. A simple relative label can support a discussion; it is not a mathematical prediction of traffic. Write down why an item is urgent and what evidence would change that judgment.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Example issue</th><th scope="col">First check</th><th scope="col">Possible action</th></tr></thead><tbody>
+ <tr><td>Important page returns an error</td><td>Confirm the response and intended destination</td><td>Restore the page or plan a relevant redirect</td></tr>
+ <tr><td>Useful page is difficult to find</td><td>Follow navigation and inspect crawlable links</td><td>Add a relevant internal path and test it</td></tr>
+ <tr><td>Article no longer answers the question</td><td>Compare its content with current primary sources</td><td>Revise the answer and assign a review owner</td></tr>
+ <tr><td>Reported search performance declines</td><td>Check dates, filters, pages, and recent changes</td><td>Investigate plausible causes before choosing a fix</td></tr>
+ </tbody></table></div>
+ <p>A small team can choose a few high-confidence tasks and defer the rest. A backlog of hundreds of unowned recommendations is not a plan. If a necessary technical change has no developer capacity, record the constraint and decide what can safely proceed without it.</p>
 
-    <h2 id="workstreams">Which workstreams belong in the plan?</h2>
-    <p><strong>Technical access:</strong> Confirm that important pages and resources can be reached, that responses and indexing instructions are intentional, and that navigation exposes meaningful links. Treat migrations and template changes as engineering work requiring testing, not as a list of metadata edits.</p>
-    <p><strong>Content:</strong> Decide which page answers each significant reader need. Define the editorial changes, evidence required, source checks, reviewer, and publication criteria. Existing pages often deserve a careful update before a team creates another page on the same question.</p>
-    <p><strong>Internal paths:</strong> Identify where a reader should go next and add descriptive links in relevant context. A sitemap can communicate URLs, but it does not replace navigation. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">sitemap guidance</a>, accessed December 5, 2026, explains that submission is a hint rather than a guarantee of crawling.</p>
-    <p><strong>Measurement:</strong> Specify the reports, filters, baseline, and review owner before release. If a conversion is important, test its collection and clarify what it represents. A form event and a qualified sales opportunity are different outcomes.</p>
-    <p>These workstreams overlap. A new article may need an editor, subject expert, developer, and analytics owner. A project item should name the final deliverable and its dependencies, rather than assigning each team a disconnected activity.</p>
+ <h2 id="workstreams">Which workstreams belong in the plan?</h2>
+ <p><strong>Technical access:</strong> Confirm that important pages and resources can be reached, that responses and indexing instructions are intentional, and that navigation exposes meaningful links. Treat migrations and template changes as engineering work requiring testing, not as a list of metadata edits.</p>
+ <p><strong>Content:</strong> Decide which page answers each significant reader need. Define the editorial changes, evidence required, source checks, reviewer, and publication criteria. Existing pages often deserve a careful update before a team creates another page on the same question.</p>
+ <p><strong>Internal paths:</strong> Identify where a reader should go next and add descriptive links in relevant context. A sitemap can communicate URLs, but it does not replace navigation. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">sitemap guidance</a>, accessed December 5,, explains that submission is a hint rather than a guarantee of crawling.</p>
+ <p><strong>Measurement:</strong> Specify the reports, filters, baseline, and review owner before release. If a conversion is important, test its collection and clarify what it represents. A form event and a qualified sales opportunity are different outcomes.</p>
+ <p>These workstreams overlap. A new article may need an editor, subject expert, developer, and analytics owner. A project item should name the final deliverable and its dependencies, rather than assigning each team a disconnected activity.</p>
 
-    <h2 id="owners">Who needs to participate?</h2>
-    <p>Give each deliverable one accountable owner even when several people contribute. The owner coordinates the work and reports its status; the person implementing a fix may be different. Identify who can approve technical changes, content claims, and any customer-facing wording.</p>
-    <p>For a page update, an editor might own the brief, a subject expert verify the explanation, and a developer implement a template change. A measurement owner can check the baseline and collection. Agree on the handoff so the editor does not assume the developer will publish unapproved copy.</p>
-    <p>Ask reviewers for specific decisions. “Confirm whether this redirect maps to an equivalent resource” is easier to resolve than “Please review SEO.” Record the answer and any outstanding risk. Where a claim needs legal or specialist review, allow time for the responsible expert rather than improvising an answer.</p>
-    <p>If an agency is involved, define access, deliverable formats, acceptance criteria, and who owns the site after the engagement. A recommendation document alone may be appropriate, but only if the internal team has the capacity and authority to implement it.</p>
+ <h2 id="owners">Who needs to participate?</h2>
+ <p>Give each deliverable one accountable owner even when several people contribute. The owner coordinates the work and reports its status; the person implementing a fix may be different. Identify who can approve technical changes, content claims, and any customer-facing wording.</p>
+ <p>For a page update, an editor might own the brief, a subject expert verify the explanation, and a developer implement a template change. A measurement owner can check the baseline and collection. Agree on the handoff so the editor does not assume the developer will publish unapproved copy.</p>
+ <p>Ask reviewers for specific decisions. “Confirm whether this redirect maps to an equivalent resource” is easier to resolve than “Please review SEO.” Record the answer and any outstanding risk. Where a claim needs legal or specialist review, allow time for the responsible expert rather than improvising an answer.</p>
+ <p>If an agency is involved, define access, deliverable formats, acceptance criteria, and who owns the site after the engagement. A recommendation document alone may be appropriate, but only if the internal team has the capacity and authority to implement it.</p>
 
-    <h2 id="schedule">How do you create a realistic schedule?</h2>
-    <p>Work backward from the decisions and dependencies. A redirect map must be reviewed before a URL move; a source-dependent article needs verified information before editorial approval. Allow for implementation, testing, correction, and release rather than scheduling only the initial draft.</p>
-    <p>Use milestones that represent observable progress: baseline agreed, issue reproduced, change approved, release tested, and follow-up reviewed. A task marked “complete” should identify the URL or artifact and the evidence that the acceptance criteria were met.</p>
-    <p>Separate the delivery schedule from the search observation period. Google says changes can take hours to months to be reflected, and some may have no noticeable effect. A team can promise to ship and check a change by a date it controls; it cannot promise when a search engine will show a result.</p>
-    <p>Reserve capacity for unexpected findings. If testing reveals that a redirect points to an unrelated page, the right response may be to pause the move. A schedule that leaves no room for correction encourages people to hide problems or release work they have not verified.</p>
+ <h2 id="schedule">How do you create a realistic schedule?</h2>
+ <p>Work backward from the decisions and dependencies. A redirect map must be reviewed before a URL move; a source-dependent article needs verified information before editorial approval. Allow for implementation, testing, correction, and release rather than scheduling only the initial draft.</p>
+ <p>Use milestones that represent observable progress: baseline agreed, issue reproduced, change approved, release tested, and follow-up reviewed. A task marked “complete” should identify the URL or artifact and the evidence that the acceptance criteria were met.</p>
+ <p>Separate the delivery schedule from the search observation period. Google says changes can take hours to months to be reflected, and some may have no noticeable effect. A team can promise to ship and check a change by a date it controls; it cannot promise when a search engine will show a result.</p>
+ <p>Reserve capacity for unexpected findings. If testing reveals that a redirect points to an unrelated page, the right response may be to pause the move. A schedule that leaves no room for correction encourages people to hide problems or release work they have not verified.</p>
 
-    <h2 id="launch">What should you test before and after release?</h2>
-    <p>Test the changed pages in a representative environment. Check the visible answer, headings, links, metadata, mobile layout, and any form or interactive element affected by the work. Compare the rendered result with the approved content, not only the source file.</p>
-    <p>If URLs move, maintain a mapping from old address to intended destination. Test responses, redirect chains and loops, final content, internal links, and canonical signals. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">site move guidance</a>, accessed December 5, 2026, describes planning and monitoring URL changes.</p>
-    <p>Check staging-only restrictions and settings before production release. An accidental noindex instruction or blocked resource can undermine a correct page. Structured data should describe what is actually visible; passing a markup check does not guarantee a search feature.</p>
-    <p>After deployment, visit the live URLs and repeat the critical checks. Confirm that the release includes the intended changes and that unrelated customer journeys still work. Record defects and a correction or rollback owner before declaring the delivery complete.</p>
+ <h2 id="launch">What should you test before and after release?</h2>
+ <p>Test the changed pages in a representative environment. Check the visible answer, headings, links, metadata, mobile layout, and any form or interactive element affected by the work. Compare the rendered result with the approved content, not only the source file.</p>
+ <p>If URLs move, maintain a mapping from old address to intended destination. Test responses, redirect chains and loops, final content, internal links, and canonical signals. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">site move guidance</a>, accessed December 5,, describes planning and monitoring URL changes.</p>
+ <p>Check staging-only restrictions and settings before production release. An accidental noindex instruction or blocked resource can undermine a correct page. Structured data should describe what is actually visible; passing a markup check does not guarantee a search feature.</p>
+ <p>After deployment, visit the live URLs and repeat the critical checks. Confirm that the release includes the intended changes and that unrelated customer journeys still work. Record defects and a correction or rollback owner before declaring the delivery complete.</p>
 
-    <h2 id="measurement">How should you assess the results?</h2>
-    <p>Start by verifying the intervention: was the page published, accessible, and linked as intended? If the change never reached production, a traffic chart cannot evaluate it. Keep a dated record of what changed and which pages were affected.</p>
-    <p>Choose measures appropriate to the objective. For search discovery, inspect relevant impressions, clicks, and query or page groupings. For a customer task, consider whether the intended action is recorded and whether it is useful. Our <a href="/blog/seo-visibility/">SEO visibility guide</a> explains why those metrics are not a complete market share measure.</p>
-    <p>Compare a suitable period and account for seasonality, reporting delay, demand, other releases, and changing query mix. Small counts can move sharply. A before-and-after increase is an observation worth investigating, not proof that your project alone caused it.</p>
-    <p>Set a review date rather than a guaranteed result date. If data is thin, extend observation, check qualitative feedback, or focus on a confirmed usability problem. Report an inconclusive outcome honestly and decide whether further work is justified.</p>
+ <h2 id="measurement">How should you assess the results?</h2>
+ <p>Start by verifying the intervention: was the page published, accessible, and linked as intended? If the change never reached production, a traffic chart cannot evaluate it. Keep a dated record of what changed and which pages were affected.</p>
+ <p>Choose measures appropriate to the objective. For search discovery, inspect relevant impressions, clicks, and query or page groupings. For a customer task, consider whether the intended action is recorded and whether it is useful. Our <a href="/blog/seo-visibility/">SEO visibility guide</a> explains why those metrics are not a complete market share measure.</p>
+ <p>Compare a suitable period and account for seasonality, reporting delay, demand, other releases, and changing query mix. Small counts can move sharply. A before-and-after increase is an observation worth investigating, not proof that your project alone caused it.</p>
+ <p>Set a review date rather than a guaranteed result date. If data is thin, extend observation, check qualitative feedback, or focus on a confirmed usability problem. Report an inconclusive outcome honestly and decide whether further work is justified.</p>
 
-    <h2 id="example">What might a small SEO project look like?</h2>
-    <p>Imagine a fictional CRM consultancy with several implementation resources. Customers say they struggle to find the migration checklist, and the team discovers that an old link returns an error. This example illustrates a planning process; it does not describe a real project or result.</p>
-    <p>The team defines a narrow outcome: make the current checklist accessible from relevant service and onboarding pages. The developer investigates the old URL, the editor verifies the current checklist, and a subject expert confirms that the destination addresses the same task.</p>
-    <p>The plan includes a tested permanent redirect if the destination is equivalent, two contextual links, a mobile check, and a record of the Search Console baseline. The owner schedules a production verification and a later review of relevant search and customer feedback.</p>
-    <p>If the old resource turns out to cover a different task, the team does not force the redirect. It revises the mapping or restores the missing information. The project is complete only when the agreed work is live and checked; whether search traffic changes is a separate observation.</p>
+ <h2 id="example">What might a small SEO project look like?</h2>
+ <p>Imagine a fictional CRM consultancy with several implementation resources. Customers say they struggle to find the migration checklist, and the team discovers that an old link returns an error. This example illustrates a planning process; it does not describe a real project or result.</p>
+ <p>The team defines a narrow outcome: make the current checklist accessible from relevant service and onboarding pages. The developer investigates the old URL, the editor verifies the current checklist, and a subject expert confirms that the destination addresses the same task.</p>
+ <p>The plan includes a tested permanent redirect if the destination is equivalent, two contextual links, a mobile check, and a record of the Search Console baseline. The owner schedules a production verification and a later review of relevant search and customer feedback.</p>
+ <p>If the old resource turns out to cover a different task, the team does not force the redirect. It revises the mapping or restores the missing information. The project is complete only when the agreed work is live and checked; whether search traffic changes is a separate observation.</p>
 
-    <h2 id="handoff">How do you keep the improvements working?</h2>
-    <p>Leave the next owner a concise record: affected URLs, accepted changes, tests performed, known limitations, source links, and the date of the next review. Include unresolved issues and who can make the decision. A handoff without access or ownership is a backlog in disguise.</p>
-    <p>Build maintenance into existing editorial and release routines. When a product or policy changes, the person responsible should know which pages and structured data need review. When a template changes, test a representative set of pages rather than assuming every route behaves identically.</p>
-    <p>Close the project with a decision, not a victory claim. The team may continue monitoring, expand the work, fix a newly discovered problem, or stop because the evidence does not justify more effort. The record should explain why.</p>
+ <h2 id="handoff">How do you keep the improvements working?</h2>
+ <p>Leave the next owner a concise record: affected URLs, accepted changes, tests performed, known limitations, source links, and the date of the next review. Include unresolved issues and who can make the decision. A handoff without access or ownership is a backlog in disguise.</p>
+ <p>Build maintenance into existing editorial and release routines. When a product or policy changes, the person responsible should know which pages and structured data need review. When a template changes, test a representative set of pages rather than assuming every route behaves identically.</p>
+ <p>Close the project with a decision, not a victory claim. The team may continue monitoring, expand the work, fix a newly discovered problem, or stop because the evidence does not justify more effort. The record should explain why.</p>
 
-    <h2 id="faq">Frequently asked questions</h2>
-    {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
-    <h2 id="sources">Sources and further reading</h2>
-    <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google Search Central: Sitemaps overview</a>, accessed December 5, 2026.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google Search Central: Site moves with URL changes</a>, accessed December 5, 2026.</li></ul>
-  </article></div>
+ <h2 id="faq">Frequently asked questions</h2>
+ {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+ <h2 id="sources">Sources and further reading</h2>
+ <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google Search Central: Sitemaps overview</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google Search Central: Site moves with URL changes</a>, accessed December 5.</li></ul>
+ </article></div>
 </BaseLayout>

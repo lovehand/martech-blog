@@ -6,298 +6,298 @@ const description = "Compare B2B lead scoring models and learn how to combine fi
 ---
 
 <BaseLayout
-  title={title}
-  description={description}
-  canonical="https://martech.blog/blog/b2b-lead-scoring-models/"
-  openGraphType="article"
+ title={title}
+ description={description}
+ canonical="https://martech.blog/blog/b2b-lead-scoring-models/"
+ openGraphType="article"
 >
-  <section class="page-hero">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">B2B Lead Scoring Models</span></nav>
-      <span class="eyebrow">Sales & marketing alignment</span>
-      <h1>B2B lead scoring models: a practical guide</h1>
-      <p class="lead">A lead reaches the top of the queue because someone opened three emails, while a direct pricing question waits. Lead scoring helps teams prioritize inquiries, but the rules need to reflect what sales can act on. Compare four approaches and test a sample model before relying on its scores.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Reviewed <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
-    </div>
-  </section>
-
-  <div class="container article-layout">
-    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-      <li><a href="#what-is">What is lead scoring?</a></li>
-      <li><a href="#why-it-matters">Why it matters in B2B</a></li>
-      <li><a href="#models">4 lead scoring models</a></li>
-      <li><a href="#build-your-own">How to build a model</a></li>
-      <li><a href="#implementation">Implementation mistakes</a></li>
-      <li><a href="#tools">Tools that do scoring</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ol></div></aside>
-
-    <article class="article prose">
-      <h2 id="what-is">What is lead scoring?</h2>
-
-      <p>Lead scoring ranks leads using signals such as company fit and engagement. Teams can use the score to prioritize follow-up or choose an appropriate nurture path, while continuing to handle direct requests and communication preferences separately.</p>
-
-      <p>A score is an estimate based on available data, not a guarantee that someone will buy. Review it alongside the prospect's request and the sales team's judgment.</p>
-
-      <h3>Explicit vs implicit scoring</h3>
-      <p><strong>Explicit scoring:</strong> Information the prospect told you. Company size, budget, timeline. If they said "we have $100K to spend in Q1," that's explicit data.</p>
-
-      <p><strong>Implicit scoring:</strong> Observed behavior, such as a resource download or a visit to a pricing page. Tracking can be incomplete, and email opens can be unreliable, so treat these as signals rather than proof of intent.</p>
-
-      <p>Good lead scoring uses both.</p>
-
-      <h2 id="why-it-matters">Why lead scoring matters in B2B</h2>
-
-      <h3>Help a busy team prioritize</h3>
-      <p>When inquiries arrive from several sources, a shared scoring framework gives sales and marketing a starting point for deciding what needs attention. Representatives should still be able to override a score when the context warrants it.</p>
-
-      <h3>Keep fit and interest visible</h3>
-      <p>B2B decisions may involve several people and a lengthy evaluation. A fit signal can help identify an appropriate account; an engagement signal can show that someone has interacted with your content. Neither proves that a purchase is imminent.</p>
-
-      <h3>Use time deliberately</h3>
-      <p>If your team spends substantial time on qualification, a scoring model may help it focus. Compare outcomes and workload before and after rollout to see whether it is worth maintaining.</p>
-
-      <h2 id="models">4 B2B lead scoring models</h2>
-
-      <h3>1. Rule-based scoring</h3>
-      <p><strong>How it works:</strong> You write rules. "If job title is VP and company size is 100+, add 50 points. If they downloaded a case study, add 10 points. If company is in healthcare, subtract 10 points."</p>
-
-      <p><strong>Pros:</strong></p>
-      <ul>
-        <li>Simple to understand</li>
-        <li>Easy to adjust when you learn something</li>
-        <li>No data science required</li>
-      </ul>
-
-      <p><strong>Cons:</strong></p>
-      <ul>
-        <li>Time-consuming to build and maintain</li>
-        <li>Scoring rules can become outdated. What worked six months ago might not work now.</li>
-        <li>Your bias gets baked in (you might overweight factors that don't matter)</li>
-      </ul>
-
-      <p><strong>Best for:</strong> Companies just starting out. Small teams where someone can manually check scoring weekly.</p>
-
-      <h3>2. Demographic + behavioral scoring</h3>
-      <p><strong>How it works:</strong> Keep separate scores for fit and behavior. For example, an account could receive 30 fit points for matching your target profile and 30 engagement points for a combination of observed actions. Keeping the two visible helps sales distinguish a good fit from strong activity.</p>
-
-      <p><strong>Pros:</strong></p>
-      <ul>
-        <li>Reflects two different things (fit vs interest)</li>
-        <li>Easier to debug when scoring breaks</li>
-        <li>Your team understands it quickly</li>
-      </ul>
-
-      <p><strong>Cons:</strong></p>
-      <ul>
-        <li>Still requires manual rule-writing</li>
-        <li>Can miss interactions between demographics and behavior</li>
-      </ul>
-
-      <p><strong>Best for:</strong> Mid-size teams that want more sophistication than pure rule-based but aren't ready for machine learning.</p>
-
-      <h3>3. Propensity scoring (predictive)</h3>
-      <p><strong>How it works:</strong> You feed historical data to a machine learning model. The model learns: "Leads with these characteristics converted at 40% rate. Leads with those characteristics converted at 2%." Then it scores new leads based on what it learned.</p>
-
-      <p><strong>Pros:</strong></p>
-      <ul>
-        <li>Can identify patterns that a simple rule set misses</li>
-        <li>Can be evaluated against a rule-based baseline</li>
-        <li>May be retrained as new data becomes available</li>
-      </ul>
-
-      <p><strong>Cons:</strong></p>
-      <ul>
-        <li>Requires enough relevant historical outcomes; the amount depends on the model and sales cycle</li>
-        <li>May require data science expertise or a vendor</li>
-        <li>Harder for your team to understand why a lead scored high</li>
-      </ul>
-
-      <p><strong>Best for:</strong> Mature sales organizations with large lead volume and data infrastructure.</p>
-
-      <h3>4. Account-based scoring (ABM)</h3>
-      <p><strong>How it works:</strong> Instead of scoring individual leads, you score accounts. You pick target accounts (companies you want to close), then you rank leads within those accounts by seniority and relevance.</p>
-
-      <p><strong>Pros:</strong></p>
-      <ul>
-        <li>Aligns sales and marketing on target accounts</li>
-        <li>Works well for enterprise sales</li>
-        <li>Can reflect buying groups rather than evaluating each contact in isolation</li>
-      </ul>
-
-      <p><strong>Cons:</strong></p>
-      <ul>
-        <li>Requires clear target account list upfront</li>
-        <li>Harder to implement</li>
-        <li>Can narrow the audience and requires careful account matching</li>
-      </ul>
-
-      <p><strong>Best for:</strong> Enterprise sales teams targeting specific accounts. High ACV, long sales cycles.</p>
-
-      <h2 id="build-your-own">How to build a lead scoring model</h2>
-
-      <h3>Step 1: Define what a "good" lead looks like</h3>
-      <p>Talk to your sales team. Ask: "What do your best customers have in common before they became customers?"</p>
-
-      <p>Write down 3-5 characteristics:</p>
-      <ul>
-        <li>What industry? What company size?</li>
-        <li>What job titles?</li>
-        <li>What problems do they have?</li>
-        <li>What's their budget range?</li>
-      </ul>
-
-      <p>Compare these assumptions with won and lost opportunities, as well as leads that did not become opportunities. Check how complete the data is and whether your sales process gave each group a fair chance. Use the patterns as hypotheses, not proof that a particular characteristic caused a sale.</p>
-
-      <h3>Step 2: Score demographic fit</h3>
-      <p>Create rules for who you want to sell to. Example:</p>
-
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Factor</th>
-            <th scope="col">Points</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Company has 50-499 employees</td>
-            <td>+20</td>
-          </tr>
-          <tr>
-            <td>Company has 500-5000 employees</td>
-            <td>+30</td>
-          </tr>
-          <tr>
-            <td>Contact is in C-suite or VP</td>
-            <td>+25</td>
-          </tr>
-          <tr>
-            <td>Contact is manager (no C-suite)</td>
-            <td>+15</td>
-          </tr>
-          <tr>
-            <td>Company is in target industry</td>
-            <td>+20</td>
-          </tr>
-          <tr>
-            <td>Company uses competitor's product</td>
-            <td>+15</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>In this example, company-size bands and job-title groups are mutually exclusive. The maximum fit score is 90 points: 30 for company size, 25 for title, 20 for industry, and 15 for competitor use. Unknown values receive no points until verified; they are not automatically a poor fit.</p>
-
-      <h3>Step 3: Score engagement/behavior</h3>
-      <p>Track what they do. Example:</p>
-
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Behavior</th>
-            <th scope="col">Points</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Email opens (2 points each, capped at 10)</td>
-            <td>+2</td>
-          </tr>
-          <tr>
-            <td>Clicked link in email</td>
-            <td>+5</td>
-          </tr>
-          <tr>
-            <td>Downloaded resource (whitepaper, case study)</td>
-            <td>+10</td>
-          </tr>
-          <tr>
-            <td>Visited pricing page</td>
-            <td>+15</td>
-          </tr>
-          <tr>
-            <td>Requested demo</td>
-            <td>+20</td>
-          </tr>
-          <tr>
-            <td>Replied to your email</td>
-            <td>+25</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p>For this illustration, count each other behavior once in the chosen review period. With email opens capped at 10 points, the maximum engagement score is 85 points. Open data can be unreliable; consider using it as a weak signal or leaving it out. Define how points expire and obtain appropriate permission for the data you use.</p>
-
-      <h3>Step 4: Set sales thresholds</h3>
-      <p>The example has a maximum combined score of 175 points. These illustrative thresholds are starting hypotheses, not recommended universal cutoffs:</p>
-
-      <ul>
-        <li><strong>110-175:</strong> Sales reviews the inquiry and its context.</li>
-        <li><strong>60-109:</strong> Review for an appropriate next step, including nurture where permitted.</li>
-        <li><strong>Below 60:</strong> Review fit and missing data before deciding on follow-up.</li>
-      </ul>
-
-      <p>Route a direct demo or contact request to an owner even if the score is low. Review examples with sales after launch and adjust thresholds as sufficient outcomes become available.</p>
-
-      <h3>Step 5: Monitor and adjust</h3>
-      <p>Every month, check scoring accuracy.</p>
-
-      <ul>
-        <li>What percentage of high-scoring leads converted?</li>
-        <li>Did you miss any deals (leads that converted but scored low)?</li>
-        <li>Are there patterns in the ones you missed?</li>
-      </ul>
-
-      <p>Adjust rules based on what you learn. Lead scoring isn't a "set and forget" system.</p>
-
-      <h2 id="implementation">Common implementation mistakes</h2>
-
-      <h3>Mistake 1: Not aligning sales and marketing on scoring</h3>
-      <p>Marketing thinks a 60-point lead is "ready to sell." Sales thinks they need 100+ points. Result: conflict.</p>
-
-      <p><strong>Fix:</strong> Agree on the handoff, the role of the score, and the response to direct requests before launch. Document who can override a score and how feedback returns to the team maintaining it.</p>
-
-      <h3>Mistake 2: Scoring too many factors</h3>
-      <p>You end up scoring 25 different things. Your model becomes impossible to maintain. When leads stop converting, you can't figure out why.</p>
-
-      <p><strong>Fix:</strong> Start with a manageable set of fit and engagement signals. Add rules only when they help a decision and your team can maintain the data behind them.</p>
-
-      <h3>Mistake 3: Not tracking conversions</h3>
-      <p>If you do not compare scores with eventual outcomes, you cannot tell whether the model is helping the team prioritize.</p>
-
-      <p><strong>Fix:</strong> Record the score and model version at the handoff, then track outcomes over a suitable period. Review sample size and sales-cycle length before drawing conclusions.</p>
-
-      <h3>Mistake 4: Ignoring negative scoring</h3>
-      <p>A model that counts every email open without a cap can overstate interest, even when the account is outside your target market. This is a risk in uncapped models, not the capped example above.</p>
-
-      <p><strong>Fix:</strong> Consider negative fit signals when they are relevant and reliable. Treat an unsubscribe as a communication preference that must be honored, not merely as a point deduction.</p>
-
-      <h3>Mistake 5: Static scoring (never updating)</h3>
-      <p>A model left unchanged for years can drift away from your current market, products, or sales process.</p>
-
-      <p><strong>Fix:</strong> Review scoring rules every quarter. Ask sales: "Are these rules still working?" Adjust as needed. What worked 6 months ago might not work now.</p>
-
-      <h2 id="tools">Tools that do lead scoring</h2>
-
-      <p>Some CRM and marketing automation platforms offer rule-based scoring, predictive features, or both. Availability and limits vary by product and plan. Ask vendors to demonstrate fit and engagement scores, expiration rules, CRM handoffs, reporting, and how sales can override a result.</p>
-      <p>Compare the options in our <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
-
-      <h2 id="faq">Frequently asked questions</h2>
-
-      <div class="faq">
-        <details><summary>Can I use lead scoring if I have low lead volume?</summary><p>Yes, though a manual review may be simpler when your team receives few inquiries. Compare the time needed to maintain a model with the decisions it would improve.</p></details>
-
-        <details><summary>How long before lead scoring starts working?</summary><p>A rule-based model can be used after testing, but evaluating whether it improves outcomes takes enough observations across your sales cycle. Review early feedback without treating a small sample as conclusive.</p></details>
-
-        <details><summary>What if my sales team ignores scoring?</summary><p>Ask representatives where the scores disagree with their experience. Review examples together, check the data behind them, and adjust the model if it misses useful context. Share outcomes without presenting small samples as definitive proof.</p></details>
-
-        <details><summary>Should account scoring replace lead scoring?</summary><p>Not necessarily. Account scoring can help prioritize organizations, while individual scoring can provide context about a contact's activity. Teams of different sizes may use either or both depending on their sales process.</p></details>
-
-        <details><summary>How do I score someone from an existing customer?</summary><p>Decide whether the inquiry belongs with the account owner and whether a separate expansion model would help. Keep account context when a customer introduces a new contact, and avoid resetting scores without a clear process.</p></details>
-
-        <details><summary>What if my lead scoring is too harsh?</summary><p>If useful leads fall below the handoff threshold, consider lowering it or revising the scoring rules. If too many leads qualify for the team's capacity, consider raising it after checking the evidence. Keep a direct-request override in either case.</p></details>
-      </div>
-    </article>
-  </div>
+ <section class="page-hero">
+ <div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">B2B Lead Scoring Models</span></nav>
+ <span class="eyebrow">Sales & marketing alignment</span>
+ <h1>B2B lead scoring models: a practical guide</h1>
+ <p class="lead">A lead reaches the top of the queue because someone opened three emails, while a direct pricing question waits. Lead scoring helps teams prioritize inquiries, but the rules need to reflect what sales can act on. Compare four approaches and test a sample model before relying on its scores.</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Reviewed <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+ </div>
+ </section>
+
+ <div class="container article-layout">
+ <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#what-is">What is lead scoring?</a></li>
+ <li><a href="#why-it-matters">Why it matters in B2B</a></li>
+ <li><a href="#models">4 lead scoring models</a></li>
+ <li><a href="#build-your-own">How to build a model</a></li>
+ <li><a href="#implementation">Implementation mistakes</a></li>
+ <li><a href="#tools">Tools that do scoring</a></li>
+ <li><a href="#faq">FAQ</a></li>
+ </ol></div></aside>
+
+ <article class="article prose">
+ <h2 id="what-is">What is lead scoring?</h2>
+
+ <p>Lead scoring ranks leads using signals such as company fit and engagement. Teams can use the score to prioritize follow-up or choose an appropriate nurture path, while continuing to handle direct requests and communication preferences separately.</p>
+
+ <p>A score is an estimate based on available data, not a guarantee that someone will buy. Review it alongside the prospect's request and the sales team's judgment.</p>
+
+ <h3>Explicit vs implicit scoring</h3>
+ <p><strong>Explicit scoring:</strong> Information the prospect told you. Company size, budget, timeline. If they said "we have $100K to spend in Q1," that's explicit data.</p>
+
+ <p><strong>Implicit scoring:</strong> Observed behavior, such as a resource download or a visit to a pricing page. Tracking can be incomplete, and email opens can be unreliable, so treat these as signals rather than proof of intent.</p>
+
+ <p>Good lead scoring uses both.</p>
+
+ <h2 id="why-it-matters">Why lead scoring matters in B2B</h2>
+
+ <h3>Help a busy team prioritize</h3>
+ <p>When inquiries arrive from several sources, a shared scoring framework gives sales and marketing a starting point for deciding what needs attention. Representatives should still be able to override a score when the context warrants it.</p>
+
+ <h3>Keep fit and interest visible</h3>
+ <p>B2B decisions may involve several people and a lengthy evaluation. A fit signal can help identify an appropriate account; an engagement signal can show that someone has interacted with your content. Neither proves that a purchase is imminent.</p>
+
+ <h3>Use time deliberately</h3>
+ <p>If your team spends substantial time on qualification, a scoring model may help it focus. Compare outcomes and workload before and after rollout to see whether it is worth maintaining.</p>
+
+ <h2 id="models">4 B2B lead scoring models</h2>
+
+ <h3>1. Rule-based scoring</h3>
+ <p><strong>How it works:</strong> You write rules. "If job title is VP and company size is 100+, add 50 points. If they downloaded a case study, add 10 points. If company is in healthcare, subtract 10 points."</p>
+
+ <p><strong>Pros:</strong></p>
+ <ul>
+ <li>Simple to understand</li>
+ <li>Easy to adjust when you learn something</li>
+ <li>No data science required</li>
+ </ul>
+
+ <p><strong>Cons:</strong></p>
+ <ul>
+ <li>Time-consuming to build and maintain</li>
+ <li>Scoring rules can become outdated. What worked six months ago might not work now.</li>
+ <li>Your bias gets baked in (you might overweight factors that don't matter)</li>
+ </ul>
+
+ <p><strong>Best for:</strong> Companies just starting out. Small teams where someone can manually check scoring weekly.</p>
+
+ <h3>2. Demographic + behavioral scoring</h3>
+ <p><strong>How it works:</strong> Keep separate scores for fit and behavior. For example, an account could receive 30 fit points for matching your target profile and 30 engagement points for a combination of observed actions. Keeping the two visible helps sales distinguish a good fit from strong activity.</p>
+
+ <p><strong>Pros:</strong></p>
+ <ul>
+ <li>Reflects two different things (fit vs interest)</li>
+ <li>Easier to debug when scoring breaks</li>
+ <li>Your team understands it quickly</li>
+ </ul>
+
+ <p><strong>Cons:</strong></p>
+ <ul>
+ <li>Still requires manual rule-writing</li>
+ <li>Can miss interactions between demographics and behavior</li>
+ </ul>
+
+ <p><strong>Best for:</strong> Mid-size teams that want more sophistication than pure rule-based but aren't ready for machine learning.</p>
+
+ <h3>3. Propensity scoring (predictive)</h3>
+ <p><strong>How it works:</strong> You feed historical data to a machine learning model. The model learns: "Leads with these characteristics converted at 40% rate. Leads with those characteristics converted at 2%." Then it scores new leads based on what it learned.</p>
+
+ <p><strong>Pros:</strong></p>
+ <ul>
+ <li>Can identify patterns that a simple rule set misses</li>
+ <li>Can be evaluated against a rule-based baseline</li>
+ <li>May be retrained as new data becomes available</li>
+ </ul>
+
+ <p><strong>Cons:</strong></p>
+ <ul>
+ <li>Requires enough relevant historical outcomes; the amount depends on the model and sales cycle</li>
+ <li>May require data science expertise or a vendor</li>
+ <li>Harder for your team to understand why a lead scored high</li>
+ </ul>
+
+ <p><strong>Best for:</strong> Mature sales organizations with large lead volume and data infrastructure.</p>
+
+ <h3>4. Account-based scoring (ABM)</h3>
+ <p><strong>How it works:</strong> Instead of scoring individual leads, you score accounts. You pick target accounts (companies you want to close), then you rank leads within those accounts by seniority and relevance.</p>
+
+ <p><strong>Pros:</strong></p>
+ <ul>
+ <li>Aligns sales and marketing on target accounts</li>
+ <li>Works well for enterprise sales</li>
+ <li>Can reflect buying groups rather than evaluating each contact in isolation</li>
+ </ul>
+
+ <p><strong>Cons:</strong></p>
+ <ul>
+ <li>Requires clear target account list upfront</li>
+ <li>Harder to implement</li>
+ <li>Can narrow the audience and requires careful account matching</li>
+ </ul>
+
+ <p><strong>Best for:</strong> Enterprise sales teams targeting specific accounts. High ACV, long sales cycles.</p>
+
+ <h2 id="build-your-own">How to build a lead scoring model</h2>
+
+ <h3>Step 1: Define what a "good" lead looks like</h3>
+ <p>Talk to your sales team. Ask: "What do your best customers have in common before they became customers?"</p>
+
+ <p>Write down 3-5 characteristics:</p>
+ <ul>
+ <li>What industry? What company size?</li>
+ <li>What job titles?</li>
+ <li>What problems do they have?</li>
+ <li>What's their budget range?</li>
+ </ul>
+
+ <p>Compare these assumptions with won and lost opportunities, as well as leads that did not become opportunities. Check how complete the data is and whether your sales process gave each group a fair chance. Use the patterns as hypotheses, not proof that a particular characteristic caused a sale.</p>
+
+ <h3>Step 2: Score demographic fit</h3>
+ <p>Create rules for who you want to sell to. Example:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th scope="col">Factor</th>
+ <th scope="col">Points</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Company has 50-499 employees</td>
+ <td>+20</td>
+ </tr>
+ <tr>
+ <td>Company has 500-5000 employees</td>
+ <td>+30</td>
+ </tr>
+ <tr>
+ <td>Contact is in C-suite or VP</td>
+ <td>+25</td>
+ </tr>
+ <tr>
+ <td>Contact is manager (no C-suite)</td>
+ <td>+15</td>
+ </tr>
+ <tr>
+ <td>Company is in target industry</td>
+ <td>+20</td>
+ </tr>
+ <tr>
+ <td>Company uses competitor's product</td>
+ <td>+15</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <p>In this example, company-size bands and job-title groups are mutually exclusive. The maximum fit score is 90 points: 30 for company size, 25 for title, 20 for industry, and 15 for competitor use. Unknown values receive no points until verified; they are not automatically a poor fit.</p>
+
+ <h3>Step 3: Score engagement/behavior</h3>
+ <p>Track what they do. Example:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th scope="col">Behavior</th>
+ <th scope="col">Points</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Email opens (2 points each, capped at 10)</td>
+ <td>+2</td>
+ </tr>
+ <tr>
+ <td>Clicked link in email</td>
+ <td>+5</td>
+ </tr>
+ <tr>
+ <td>Downloaded resource (whitepaper, case study)</td>
+ <td>+10</td>
+ </tr>
+ <tr>
+ <td>Visited pricing page</td>
+ <td>+15</td>
+ </tr>
+ <tr>
+ <td>Requested demo</td>
+ <td>+20</td>
+ </tr>
+ <tr>
+ <td>Replied to your email</td>
+ <td>+25</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <p>For this illustration, count each other behavior once in the chosen review period. With email opens capped at 10 points, the maximum engagement score is 85 points. Open data can be unreliable; consider using it as a weak signal or leaving it out. Define how points expire and obtain appropriate permission for the data you use.</p>
+
+ <h3>Step 4: Set sales thresholds</h3>
+ <p>The example has a maximum combined score of 175 points. These illustrative thresholds are starting hypotheses, not recommended universal cutoffs:</p>
+
+ <ul>
+ <li><strong>110-175:</strong> Sales reviews the inquiry and its context.</li>
+ <li><strong>60-109:</strong> Review for an appropriate next step, including nurture where permitted.</li>
+ <li><strong>Below 60:</strong> Review fit and missing data before deciding on follow-up.</li>
+ </ul>
+
+ <p>Route a direct demo or contact request to an owner even if the score is low. Review examples with sales after launch and adjust thresholds as sufficient outcomes become available.</p>
+
+ <h3>Step 5: Monitor and adjust</h3>
+ <p>Every month, check scoring accuracy.</p>
+
+ <ul>
+ <li>What percentage of high-scoring leads converted?</li>
+ <li>Did you miss any deals (leads that converted but scored low)?</li>
+ <li>Are there patterns in the ones you missed?</li>
+ </ul>
+
+ <p>Adjust rules based on what you learn. Lead scoring isn't a "set and forget" system.</p>
+
+ <h2 id="implementation">Common implementation mistakes</h2>
+
+ <h3>Mistake 1: Not aligning sales and marketing on scoring</h3>
+ <p>Marketing thinks a 60-point lead is "ready to sell." Sales thinks they need 100+ points. Result: conflict.</p>
+
+ <p><strong>Fix:</strong> Agree on the handoff, the role of the score, and the response to direct requests before launch. Document who can override a score and how feedback returns to the team maintaining it.</p>
+
+ <h3>Mistake 2: Scoring too many factors</h3>
+ <p>You end up scoring 25 different things. Your model becomes impossible to maintain. When leads stop converting, you can't figure out why.</p>
+
+ <p><strong>Fix:</strong> Start with a manageable set of fit and engagement signals. Add rules only when they help a decision and your team can maintain the data behind them.</p>
+
+ <h3>Mistake 3: Not tracking conversions</h3>
+ <p>If you do not compare scores with eventual outcomes, you cannot tell whether the model is helping the team prioritize.</p>
+
+ <p><strong>Fix:</strong> Record the score and model version at the handoff, then track outcomes over a suitable period. Review sample size and sales-cycle length before drawing conclusions.</p>
+
+ <h3>Mistake 4: Ignoring negative scoring</h3>
+ <p>A model that counts every email open without a cap can overstate interest, even when the account is outside your target market. This is a risk in uncapped models, not the capped example above.</p>
+
+ <p><strong>Fix:</strong> Consider negative fit signals when they are relevant and reliable. Treat an unsubscribe as a communication preference that must be honored, not merely as a point deduction.</p>
+
+ <h3>Mistake 5: Static scoring (never updating)</h3>
+ <p>A model left unchanged for years can drift away from your current market, products, or sales process.</p>
+
+ <p><strong>Fix:</strong> Review scoring rules every quarter. Ask sales: "Are these rules still working?" Adjust as needed. What worked 6 months ago might not work now.</p>
+
+ <h2 id="tools">Tools that do lead scoring</h2>
+
+ <p>Some CRM and marketing automation platforms offer rule-based scoring, predictive features, or both. Availability and limits vary by product and plan. Ask vendors to demonstrate fit and engagement scores, expiration rules, CRM handoffs, reporting, and how sales can override a result.</p>
+ <p>Compare the options in our <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
+
+ <h2 id="faq">Frequently asked questions</h2>
+
+ <div class="faq">
+ <details><summary>Can I use lead scoring if I have low lead volume?</summary><p>Yes, though a manual review may be simpler when your team receives few inquiries. Compare the time needed to maintain a model with the decisions it would improve.</p></details>
+
+ <details><summary>How long before lead scoring starts working?</summary><p>A rule-based model can be used after testing, but evaluating whether it improves outcomes takes enough observations across your sales cycle. Review early feedback without treating a small sample as conclusive.</p></details>
+
+ <details><summary>What if my sales team ignores scoring?</summary><p>Ask representatives where the scores disagree with their experience. Review examples together, check the data behind them, and adjust the model if it misses useful context. Share outcomes without presenting small samples as definitive proof.</p></details>
+
+ <details><summary>Should account scoring replace lead scoring?</summary><p>Not necessarily. Account scoring can help prioritize organizations, while individual scoring can provide context about a contact's activity. Teams of different sizes may use either or both depending on their sales process.</p></details>
+
+ <details><summary>How do I score someone from an existing customer?</summary><p>Decide whether the inquiry belongs with the account owner and whether a separate expansion model would help. Keep account context when a customer introduces a new contact, and avoid resetting scores without a clear process.</p></details>
+
+ <details><summary>What if my lead scoring is too harsh?</summary><p>If useful leads fall below the handoff threshold, consider lowering it or revising the scoring rules. If too many leads qualify for the team's capacity, consider raising it after checking the evidence. Keep a direct-request override in either case.</p></details>
+ </div>
+ </article>
+ </div>
 </BaseLayout>

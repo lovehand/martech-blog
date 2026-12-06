@@ -5,73 +5,97 @@ const title = 'How Do Identity Resolution Algorithms Work?';
 const description = 'Understand identity resolution algorithms, from candidate generation and scoring to testing, review, and correcting links.';
 const canonical = 'https://martech.blog/blog/identity-resolution-algorithms/';
 const structuredData = {
-  "@context": "https://schema.org", "@type": "Article", headline: title, description,
-  mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-03",
-  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
-  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+ "@context": "https://schema.org", "@type": "Article", headline: title, description,
+ mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-03",
+ author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+ publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
 const toc = [
-  { id: 'process', label: 'What steps does an identity algorithm perform?' },
-  { id: 'candidates', label: 'How are candidate pairs selected?' },
-  { id: 'comparison', label: 'How are records compared and scored?' },
-  { id: 'graphs', label: 'What happens when links form a graph?' },
-  { id: 'measure', label: 'How do you measure algorithm quality?' },
-  { id: 'decisions', label: 'How do you turn scores into safe decisions?' },
-  { id: 'govern', label: 'How should you govern changes to the algorithm?' },
-  { id: 'faq', label: 'What else should you know?' }
+ { id: 'process', label: 'What steps does an identity algorithm perform?' },
+ { id: 'candidates', label: 'How are candidate pairs selected?' },
+ { id: 'comparison', label: 'How are records compared and scored?' },
+ { id: 'graphs', label: 'What happens when links form a graph?' },
+ { id: 'measure', label: 'How do you measure algorithm quality?' },
+ { id: 'decisions', label: 'How do you turn scores into safe decisions?' },
+ { id: 'govern', label: 'How should you govern changes to the algorithm?' },
+ { id: 'faq', label: 'What else should you know?' }
 ];
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
-    <span class="eyebrow">Customer data</span>
-    <h1>How Do Identity Resolution Algorithms Work?</h1>
-    <p class="lead">Identity resolution algorithms compare records and propose links between those that may describe the same entity. They typically select candidates, evaluate evidence, and apply a decision rule. Good results depend on representative testing, careful handling of shared identifiers, and a way to review and reverse incorrect links.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout">
-    <ArticleToc items={toc} />
-    <article class="article prose">
-      <h2 id="process">What steps does an identity algorithm perform?</h2>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
+ <span class="eyebrow">Customer data</span>
+ <h1>How Do Identity Resolution Algorithms Work?</h1>
+ <p class="lead">Identity resolution algorithms compare records and propose links between those that may describe the same entity. They typically select candidates, evaluate evidence, and apply a decision rule. Good results depend on representative testing, careful handling of shared identifiers, and a way to review and reverse incorrect links.</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout">
+ <ArticleToc items={toc} />
+ <article class="article prose">
+ <h2 id="process">What steps does an identity algorithm perform?</h2>
 <p>An identity algorithm starts with an entity definition and approved fields. It prepares records, finds plausible pairs, compares their attributes and decides whether to link, reject or request review. The output may be a mapping between source records rather than a destructive merge.</p>
 <p>Each step can introduce error. A phone number normalized incorrectly can hide a valid connection; a broad candidate rule can produce many unrelated pairs. A scoring threshold can then amplify an earlier mistake. Keep source values and transformation details so a steward can investigate.</p>
 <p><a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html">AWS Entity Resolution documentation</a> describes normalization and rule-based and machine-learning workflows in its service. Those features are examples, not evidence that any particular setup is accurate on your data.</p>
-      <h2 id="candidates">How are candidate pairs selected?</h2>
+ <h2 id="candidates">How are candidate pairs selected?</h2>
 <p>Candidate generation narrows the records to compare. For example, a process might consider records with the same account identifier, or records whose approved name and address fields share a suitable key. This narrowing is often called blocking. Its rules influence which pairs can ever reach the scoring stage.</p>
 <p>Blocking can miss a genuine match if the field used for the key is absent or entered differently. It can also create large groups when a value is common or shared. Evaluate candidate generation separately from the later matching decision and account for pairs that never become candidates.</p>
 <p>In a hypothetical support dataset, two records with the same role inbox enter one candidate group. That does not establish that the contacts are the same person. A separate comparison and possibly a human review must decide whether any link is appropriate.</p>
-      <h2 id="comparison">How are records compared and scored?</h2>
+ <h2 id="comparison">How are records compared and scored?</h2>
 <p>Some algorithms apply explicit conditions: a verified account ID must agree, for example. Others compare multiple fields for exact agreement, partial similarity, missing values and conflicts, then combine the results. Different systems define these scores differently; request the explanation for the specific implementation.</p>
 <div class="table-wrap"><table><caption>Evidence in a record comparison</caption><thead><tr><th scope="col">Signal</th><th scope="col">Potential interpretation</th><th scope="col">Caution</th></tr></thead><tbody><tr><th scope="row">Exact account ID</th><td>Evidence of an account relationship</td><td>May represent a shared contract, not one person.</td></tr><tr><th scope="row">Similar name</th><td>Candidate for further checks</td><td>Different people can have similar names.</td></tr><tr><th scope="row">Conflicting verified ID</th><td>Reason to reject or review</td><td>Source errors still need investigation.</td></tr><tr><th scope="row">Missing field</th><td>Less available evidence</td><td>Absence is not a match.</td></tr></tbody></table></div>
 <p>A confidence score is not necessarily a calibrated probability. Ask how it was produced and whether its interpretation holds for labeled records resembling yours. A number shown as 95 doesn't establish that 95% of your own links will be correct.</p>
-      <h2 id="graphs">What happens when links form a graph?</h2>
+ <h2 id="graphs">What happens when links form a graph?</h2>
 <p>A graph can represent records or entities as nodes and relationships as edges. That structure can preserve separate records while making connections visible. It can also propagate an error: if a shared identifier connects otherwise unrelated people, an automatic grouping rule may bring them into the same cluster.</p>
 <p>Ask whether a proposed pairwise link changes a whole group, how conflicting evidence is handled and whether edges can be removed independently. Store provenance and the reason for a link. A reviewer needs to see which source and decision caused a connection before correcting it.</p>
 <p>Separate individual, household and account relationships when the purpose requires it. A relationship between two people and one account is not proof that the people are identical. Avoid carrying a preference or sensitive attribute across that boundary without an explicit, authorized policy.</p>
-      <h2 id="measure">How do you measure algorithm quality?</h2>
+ <h2 id="measure">How do you measure algorithm quality?</h2>
 <p>Use an authorized reference set with reviewed true matches and non-matches, including hard cases, shared values and incomplete records. Define what counts as a correct link for the entity and use case. Labels are evidence too: uncertain or wrong labels can distort the measurement.</p>
 <p>Precision is correct proposed links divided by all proposed links; recall is found true links divided by all known true links. In a hypothetical sample, 90 confirmed links among 100 proposed give 90% precision. If the set contains 120 true links and the system found those 90, recall is 75%. These are sample results, not benchmarks.</p>
 <p>Review rejected and never-generated pairs as well as accepted ones. Otherwise the team can overlook missed matches. Compare results by source, data completeness and relevant record types; an overall figure can hide a poor rule for one feed.</p>
-      <p>Algorithm choice is only part of a platform evaluation. Compare matching and stewardship requirements in the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>; the <a href="/reviews/amperity/">Amperity review</a> offers a product-specific starting point for questions about graph changes.</p>
-      <h2 id="decisions">How do you turn scores into safe decisions?</h2>
+ <p>Algorithm choice is only part of a platform evaluation. Compare matching and stewardship requirements in the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>; the <a href="/reviews/amperity/">Amperity review</a> offers a product-specific starting point for questions about graph changes.</p>
+ <h2 id="decisions">How do you turn scores into safe decisions?</h2>
 <p>Define distinct outcomes for strong evidence, ambiguity and insufficient evidence. Automatic linking may be suitable for a low-impact action with validated rules; a candidate associated with sensitive account history may need a separate verification process. Matching is not authentication.</p>
 <p>Give reviewers the fields they need, a way to record uncertainty and a path to correct an earlier decision. Don't let a pending candidate inherit another person's data or preferences. The <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic and probabilistic comparison</a> explains the trade-offs between rule and score-based approaches.</p>
 <p>Test reversibility before production. Splitting a link in the matching interface is only part of the task if audiences, reports or exports have already consumed it. Identify those destinations and decide who corrects each one.</p>
-      <p>The <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic versus hybrid comparison</a> examines a related implementation decision. For an initial inventory of identifier risks and stack assumptions, use the <a href="/tools/identity-resolution-stack-estimator/">stack and match-risk estimator</a>; it cannot establish algorithm accuracy.</p>
-      <h2 id="govern">How should you govern changes to the algorithm?</h2>
+ <p>The <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic versus hybrid comparison</a> examines a related implementation decision. For an initial inventory of identifier risks and stack assumptions, use the <a href="/tools/identity-resolution-stack-estimator/">stack and match-risk estimator</a>; it cannot establish algorithm accuracy.</p>
+ <h2 id="govern">How should you govern changes to the algorithm?</h2>
 <p>Version normalization, candidate rules, scoring and thresholds. Assign an owner to source quality and another to the overall policy. Monitor feed delays, match volumes, review backlogs and reversals; investigate abrupt changes rather than assuming more links mean better results.</p>
 <p>Revalidate after a new source, schema change or population shift. Plan a pause and rollback if an unsafe rule begins creating links. Log enough evidence to investigate without retaining unnecessary personal data.</p>
 <p>Decide how long review decisions remain valid. A customer may change employers, a business may reassign an inbox, or an account may close. A link based on an identifier observed years ago may need a fresh check before it supports a new action. Retention and refresh rules should reflect that possibility.</p>
 <p>When evaluating a change, compare the old and new decisions on the same reference set and inspect disagreements. A threshold adjustment that increases the number of links may also increase the work required to correct them. Roll out only after the owner accepts the observed trade-off.</p>
 <p>The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a> discusses collecting data limited to the purpose and is under review. Work with qualified advisers on jurisdiction-specific requirements. For the buying and ownership questions surrounding this algorithm, see the <a href="/blog/identity-resolution-platforms/">platform guide</a>.</p>
-      <h2 id="faq">What else should you know?</h2>
-      <div class="faq">
-        <details><summary>What is blocking in identity resolution?</summary><p>Blocking narrows the records compared by placing plausible candidates together. Check its missed pairs as well as later scoring errors: a true match omitted at this stage may never be considered.</p></details>
-        <details><summary>What is the difference between precision and recall?</summary><p>Precision is the share of proposed links that are correct; recall is the share of known true links found. Both depend on representative, reliable labels.</p></details>
-        <details><summary>Can pairwise matches create a wrong group?</summary><p>Yes. A shared identifier can connect otherwise unrelated records if a grouping rule propagates the link. Inspect resulting groups and make individual relationships reversible.</p></details>
-        <details><summary>Are missing fields evidence of a match?</summary><p>No. Missing information reduces the evidence available; it is not agreement. Define how the algorithm handles absence and test incomplete records separately.</p></details>
-        <details><summary>How often should matching rules be reviewed?</summary><p>Set a regular review schedule and revalidate after material source, schema or population changes. Investigate shifts in errors, reversals and unmatched records rather than relying only on total match volume.</p></details>
-      </div>
-    </article>
-  </div>
+ <h2 id="shared">How should you handle shared identifiers?</h2>
+ <p>Shared identifiers are the hardest part of identity resolution, because they look like strong evidence and often are not. A role inbox such as <code>support@company.com</code> can belong to a dozen people. A main office phone number can route to a whole building. A generic web-to-lead form address can be reused. If your algorithm treats any exact match on these fields as a link, it will confidently merge people who have nothing to do with each other. The fix is to classify identifiers by how reliably they point to one entity, and to weight or block the weak ones rather than trusting them blindly.</p>
+ <p>A practical approach is to keep a list of known shared values and treat them as low-weight or non-matching evidence. Role-based email patterns, switchboard numbers, and certain domains can be flagged and routed to review instead of an automatic link. This is not perfect, because a shared value today may be personal tomorrow, but it prevents the most common false merges. The key is that the classification is explicit and testable, not buried in a model no one can inspect.</p>
+ <p>When a shared identifier is the only evidence, the safest outcome is often no link plus a review task. That keeps the two records separate while still surfacing the possible connection for a human. The cost is review volume, so pair this with a way to prioritize: a shared value on two high-value accounts may deserve a faster look than the same value on two dormant ones.</p>
+ <p>Finally, monitor how often shared values drive decisions. If a single role inbox is responsible for a large share of your links, that is a signal the rule is too aggressive. Track the sources of your links, not just the total, so a noisy identifier does not quietly degrade the whole graph.</p>
+
+ <h2 id="review">What does a review queue look like in practice?</h2>
+ <p>A review queue is where ambiguous candidates go instead of being merged or discarded. Good queues are built around the decision a reviewer has to make, not around a raw list of records. Each item should show the two (or more) records, the evidence that proposed the link, the conflicting fields, and a clear set of actions: confirm, reject, or defer. If a reviewer has to open three other systems to understand the case, the queue will not get used.</p>
+ <p>Prioritize the queue by impact and uncertainty. A candidate that would merge two customers with active orders is more urgent than one linking two old leads. A candidate with one strong identifier and one conflict is easier to decide than one with several weak signals pointing both ways. Sorting by these factors keeps the queue moving and puts reviewer attention where a mistake would hurt most.</p>
+ <p>Record the outcome and the reason. A reviewer who confirms a link should note which evidence was decisive, because that note becomes training data and audit evidence. When the same pattern shows up repeatedly, it is a candidate for a rule change rather than a permanent manual review. The queue is not just a backlog to clear; it is a feedback loop that tells you where the algorithm needs work.</p>
+ <p>Watch the queue over time. A growing backlog means the rules are producing more ambiguity than the team can handle, and widening automatic matching to compensate would be a mistake. A shrinking backlog with stable quality is the sign the system is in a healthy place. Track review time and reversal rates alongside volume so you can tell the difference between a queue that is under control and one that is simply being ignored.</p>
+
+ <h2 id="test">How do you test an algorithm before launch?</h2>
+ <p>Testing starts with a reference set: records where you already know the right answer, including matches, non-matches, and the hard cases in between. Assemble it from the real sources the algorithm will see, with shared identifiers, missing fields, and similar-but-different people represented. Without a representative set, a test only proves the algorithm works on easy data, which is not the data that causes problems.</p>
+ <p>Run the algorithm against the set and measure precision and recall, but also look at the errors one by one. A single number can hide a rule that fails badly for one source while looking fine overall. Break results down by source, record type, and completeness. If one feed drives most of the false links, fixing that feed matters more than tuning a global threshold.</p>
+ <p>Test the reversal path, not just the matching path. Confirm that a confirmed wrong link can be split, that the split propagates to downstream systems, and that the same records are not immediately re-linked by the next run. A link that cannot be undone is not a safe automatic decision, no matter how accurate the score looks.</p>
+ <p>Finally, test with the reviewers who will use the system. A queue that is technically correct but confusing will produce bad decisions under time pressure. Watch a few real reviews, note where people hesitate, and simplify the evidence or the actions. The best algorithm in the world still depends on a human being able to make the call when it matters.</p>
+
+ <h2 id="links-vs-merges">Links versus merges: why the output shape matters</h2>
+ <p>A subtle but important design choice is whether the algorithm produces links between records or destructive merges into a single profile. A link keeps the source records intact and adds a relationship on top. A merge collapses them, often discarding the original structure. Links are easier to reverse and easier to explain, because you can always point to the two records and the evidence that joined them. Merges are tidier for downstream systems but harder to undo, especially once other tools have consumed the merged profile.</p>
+ <p>For most teams, a link-based output with a separate resolved view is the safer default. The source systems stay authoritative, the graph holds the relationships, and a downstream application reads the resolved view without losing the underlying records. When a link turns out to be wrong, you remove the edge and the resolved view updates. When a merge is wrong, you may have to reconstruct what was lost.</p>
+ <p>The choice also affects governance. With links, you can store the reason and the rule version on each edge, which makes review and audit straightforward. With merges, the history can be flattened, and a reviewer may not be able to tell which records were combined or why. If you must merge for performance reasons, keep a separate log of what was merged so the decision remains traceable.</p>
+ <p>Whichever shape you choose, test the reversal before launch. A design that looks clean on a whiteboard often reveals a painful correction path once real data and downstream dependencies are involved. The question to answer is simple: if this link is wrong in six months, how hard is it to fix, and who has to be involved? Write the answer down before you commit to the design, because the correction path is part of the feature, not an afterthought. A design that is easy to reverse is worth more than one that is marginally more accurate and impossible to unwind.</p>
+
+ <h2 id="faq">What else should you know?</h2>
+ <div class="faq">
+ <details><summary>What is blocking in identity resolution?</summary><p>Blocking narrows the records compared by placing plausible candidates together. Check its missed pairs as well as later scoring errors: a true match omitted at this stage may never be considered.</p></details>
+ <details><summary>What is the difference between precision and recall?</summary><p>Precision is the share of proposed links that are correct; recall is the share of known true links found. Both depend on representative, reliable labels.</p></details>
+ <details><summary>Can pairwise matches create a wrong group?</summary><p>Yes. A shared identifier can connect otherwise unrelated records if a grouping rule propagates the link. Inspect resulting groups and make individual relationships reversible.</p></details>
+ <details><summary>Are missing fields evidence of a match?</summary><p>No. Missing information reduces the evidence available; it is not agreement. Define how the algorithm handles absence and test incomplete records separately.</p></details>
+ <details><summary>How often should matching rules be reviewed?</summary><p>Set a regular review schedule and revalidate after material source, schema or population changes. Investigate shifts in errors, reversals and unmatched records rather than relying only on total match volume.</p></details>
+ </div>
+ </article>
+ </div>
 </BaseLayout>

@@ -6,74 +6,74 @@ const title = 'What Is Customer Identity Resolution?';
 const description = 'Learn how customer identity resolution connects records, how to measure quality, and how to prevent and correct false links.';
 const canonical = 'https://martech.blog/blog/customer-identity-resolution/';
 const structuredData = {
-  "@context": "https://schema.org", "@type": "Article", headline: title, description,
-  mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-03",
-  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
-  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+ "@context": "https://schema.org", "@type": "Article", headline: title, description,
+ mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-03",
+ author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+ publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
 const toc = [
-  { id: 'meaning', label: 'What does customer identity resolution actually do?' },
-  { id: 'workflow', label: 'How does a record become a customer view?' },
-  { id: 'example', label: 'What would this look like in practice?' },
-  { id: 'methods', label: 'Which identifiers and methods are useful?' },
-  { id: 'measure', label: 'How do you know the links are useful?' },
-  { id: 'governance', label: 'What controls should protect customers?' },
-  { id: 'start', label: 'How should you start a pilot?' },
-  { id: 'faq', label: 'What else should you know?' }
+ { id: 'meaning', label: 'What does customer identity resolution actually do?' },
+ { id: 'workflow', label: 'How does a record become a customer view?' },
+ { id: 'example', label: 'What would this look like in practice?' },
+ { id: 'methods', label: 'Which identifiers and methods are useful?' },
+ { id: 'measure', label: 'How do you know the links are useful?' },
+ { id: 'governance', label: 'What controls should protect customers?' },
+ { id: 'start', label: 'How should you start a pilot?' },
+ { id: 'faq', label: 'What else should you know?' }
 ];
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
-    <span class="eyebrow">Customer data</span>
-    <h1>What Is Customer Identity Resolution?</h1>
-    <p class="lead">Customer identity resolution connects records that may refer to the same customer so a team can use information in context. It is not proof of identity, and a shared email can link different people. Start with one permitted use, test the matches, and keep a way to undo them.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout">
-    <ArticleToc items={toc} />
-    <article class="article prose">
-      <h2 id="meaning">What does customer identity resolution actually do?</h2>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
+ <span class="eyebrow">Customer data</span>
+ <h1>What Is Customer Identity Resolution?</h1>
+ <p class="lead">Customer identity resolution connects records that may refer to the same customer so a team can use information in context. It is not proof of identity, and a shared email can link different people. Start with one permitted use, test the matches, and keep a way to undo them.</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout">
+ <ArticleToc items={toc} />
+ <article class="article prose">
+ <h2 id="meaning">What does customer identity resolution actually do?</h2>
 <p>Customer information often arrives as separate records: a purchase, a support request and a contact in a CRM. Resolution compares approved identifiers and decides whether records should be linked to the same customer entity. It may create a mapping without erasing the original records; the resulting view should still show where each fact came from.</p>
 <p>The entity matters. A household, an individual and a business account are not interchangeable. Two employees can belong to one company without being the same person. A family can share an inbox without every purchase representing one individual's preferences.</p>
 <p>This is not authentication. A link can help an agent find a candidate account, but access to account details should follow a separate verification process. Read the <a href="/blog/identity-resolution-platforms/">platform evaluation guide</a> for the broader buying decision.</p>
-      <h2 id="workflow">How does a record become a customer view?</h2>
+ <h2 id="workflow">How does a record become a customer view?</h2>
 <p>First identify the purpose and the systems involved. Then map each field to its meaning, source and update schedule. A contract number might identify an account; an email entered on a form might be unverified. Keep these distinctions instead of treating every value as equally trustworthy.</p>
 <p>Next standardize formats carefully and compare records using approved rules or a model. An exact account ID might be strong evidence in one system, while similar names and addresses may only justify a review. Normalization can make comparisons easier, but removing too much information can create collisions.</p>
 <p>Finally, route the outcome: link when the evidence meets the relevant policy, queue uncertain cases, or leave records separate. Record the evidence and rule version. A downstream audience or report should receive only the fields and links permitted for its purpose.</p>
 <p><a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html">AWS's Entity Resolution documentation</a> describes rule-based, machine-learning and provider-led matching workflows. That is a description of AWS's service, not a guarantee of matching quality in your organization.</p>
-      <h2 id="example">What would this look like in practice?</h2>
+ <h2 id="example">What would this look like in practice?</h2>
 <p>Imagine a retailer receiving a support message from a shared household email. This is a hypothetical example, not a customer result. Two purchase records use that address, but the orders belong to different people.</p>
 <p>A matching process may return both records as candidates rather than merging them. The agent follows the retailer's verification procedure and identifies the relevant order. If the evidence remains ambiguous, the agent can continue without connecting the request to a customer profile.</p>
 <p>Suppose a link is later found to be wrong. The team removes or splits it, corrects the originating record if necessary and checks any audience or report that used it. A correction history helps explain the decision without retaining more sensitive detail than the policy allows.</p>
-      <h2 id="methods">Which identifiers and methods are useful?</h2>
+ <h2 id="methods">Which identifiers and methods are useful?</h2>
 <p>Exact rules can be understandable, but even an exact value can be shared, mistyped or reassigned. Fuzzy or probabilistic comparisons can consider several fields when records vary, but a similarity score remains an inference. Ask what conflicting evidence blocks a link and whether a score has been calibrated against reliable labels.</p>
 <div class="table-wrap"><table><caption>Examples of identity evidence</caption><thead><tr><th scope="col">Evidence</th><th scope="col">Possible use</th><th scope="col">Question before linking</th></tr></thead><tbody><tr><th scope="row">Account identifier</th><td>Find a candidate account</td><td>Does it identify a person or a shared contract?</td></tr><tr><th scope="row">Email address</th><td>Find matching contact records</td><td>Is it shared, verified or reassigned?</td></tr><tr><th scope="row">Name and address</th><td>Suggest candidates</td><td>Could different household members share them?</td></tr></tbody></table></div>
 <p>For the trade-offs between methods and review thresholds, see <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic versus probabilistic identity resolution</a>. Don't treat a larger graph or a higher match count as evidence that the result is correct.</p>
-      <p>When comparing products for this workflow, use the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a> to frame matching and stewardship requirements. The <a href="/reviews/amperity/">Amperity review</a> provides a product-specific starting point; verify its current capabilities against your own sample.</p>
-      <h2 id="measure">How do you know the links are useful?</h2>
+ <p>When comparing products for this workflow, use the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a> to frame matching and stewardship requirements. The <a href="/reviews/amperity/">Amperity review</a> provides a product-specific starting point; verify its current capabilities against your own sample.</p>
+ <h2 id="measure">How do you know the links are useful?</h2>
 <p>Build a reference set of reviewed matches and non-matches drawn from the actual workflow. Include shared identifiers, incomplete records and people with similar names. Assign reviewers enough context to make decisions, and document uncertain labels rather than forcing them into the test set as facts.</p>
 <p>Precision measures the fraction of proposed links that reviewers confirm; recall measures the fraction of known true links found. For a hypothetical set, 90 correct links among 100 proposed gives 90% precision. If the set contains 120 true links and those same 90 were found, recall is 75%. Both figures depend on accurate labels and that sample.</p>
 <p>Review missed as well as accepted candidates, and separate results by source or record type. Choose thresholds according to the consequences of a mistake and the team's review capacity. A support workflow involving private history generally needs a more cautious decision than an aggregate report.</p>
-      <h2 id="governance">What controls should protect customers?</h2>
+ <h2 id="governance">What controls should protect customers?</h2>
 <p>Write down the intended purpose, authorized inputs, retention period and people who can see the linked view. Decide how changes to preferences and corrections reach each destination. A support identifier should not automatically become permission to use a profile for marketing.</p>
 <p>The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a> says personal data should be adequate, relevant and limited to the purpose; the guidance is under review. Rules vary by jurisdiction, so involve qualified privacy advisers. Hashing an identifier doesn't automatically make the data anonymous or authorize matching.</p>
 <p>Maintain source provenance, a review queue and an accessible path for staff to report a bad link. Give an owner responsibility for splitting records, stopping recurrence and notifying downstream owners. A dashboard that counts merges but can't show corrections leaves an important part of the workflow invisible.</p>
-      <p>Before selecting architecture for the pilot, use the <a href="/tools/identity-resolution-stack-estimator/">stack and match-risk estimator</a> to organize assumptions about identifiers and constraints. Its output is a planning aid, not a measurement of your match accuracy.</p>
-      <h2 id="start">How should you start a pilot?</h2>
+ <p>Before selecting architecture for the pilot, use the <a href="/tools/identity-resolution-stack-estimator/">stack and match-risk estimator</a> to organize assumptions about identifiers and constraints. Its output is a planning aid, not a measurement of your match accuracy.</p>
+ <h2 id="start">How should you start a pilot?</h2>
 <p>Choose one decision with a clear owner, measurable baseline and safe fallback. For example, count reviewed support searches that need manual correction before changing anything. Agree how to sample results and how to pause the process if links create problems.</p>
 <p>Use a limited, authorized data sample and compare the current process with the proposed one. Include the time required to review candidates, correct mistakes and maintain feeds, not just the number of matches generated. Ask the team that handles complaints whether the proposed correction path works.</p>
 <p>After the pilot, expand only when the evidence supports it and governance is in place. If you need to choose between a broader customer data platform and a dedicated matching capability, read the <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP versus identity platform comparison</a>. The right answer depends on the work, not the label on a product.</p>
 <p>Make the pilot's limits explicit to the people using its output. If a link is suitable only for finding a service record, downstream teams should not interpret it as approval to combine marketing histories. Record the permitted use alongside the link and check that each receiving system can honor it.</p>
 <p>Schedule a review after any substantial source change. An import that adds shared inboxes or removes an account reference can make a previously useful rule less reliable. Keep the ability to pause automated action while the team investigates.</p>
-      <h2 id="faq">What else should you know?</h2>
-      <div class="faq">
-        <details><summary>Does a customer record always represent one person?</summary><p>No. A record may represent a household, business, account or individual. Define the entity before matching and do not transfer one person?s preferences to another based on a shared account.</p></details>
-        <details><summary>Can a shared email identify a customer?</summary><p>A shared email can help find candidates, but it does not prove which person sent a request. Use appropriate verification and leave the records separate when evidence is insufficient.</p></details>
-        <details><summary>What is the difference between linking and merging?</summary><p>A link associates records while preserving their separate identities; a merge combines records or fields. Ask whether both actions can be traced and reversed, including downstream copies.</p></details>
-        <details><summary>How do you fix a wrong match?</summary><p>Identify and split the incorrect relationship, correct its source if necessary, and check every audience, report or service system that consumed it. Record the correction and prevent the same rule from recreating it.</p></details>
-        <details><summary>Does a resolved profile authorize marketing?</summary><p>No. Identity evidence and permission to use data are separate questions. Check the purpose, applicable customer choices and jurisdiction-specific requirements before activating a profile.</p></details>
-      </div>
-    </article>
-  </div>
+ <h2 id="faq">What else should you know?</h2>
+ <div class="faq">
+ <details><summary>Does a customer record always represent one person?</summary><p>No. A record may represent a household, business, account or individual. Define the entity before matching and do not transfer one person?s preferences to another based on a shared account.</p></details>
+ <details><summary>Can a shared email identify a customer?</summary><p>A shared email can help find candidates, but it does not prove which person sent a request. Use appropriate verification and leave the records separate when evidence is insufficient.</p></details>
+ <details><summary>What is the difference between linking and merging?</summary><p>A link associates records while preserving their separate identities; a merge combines records or fields. Ask whether both actions can be traced and reversed, including downstream copies.</p></details>
+ <details><summary>How do you fix a wrong match?</summary><p>Identify and split the incorrect relationship, correct its source if necessary, and check every audience, report or service system that consumed it. Record the correction and prevent the same rule from recreating it.</p></details>
+ <details><summary>Does a resolved profile authorize marketing?</summary><p>No. Identity evidence and permission to use data are separate questions. Check the purpose, applicable customer choices and jurisdiction-specific requirements before activating a profile.</p></details>
+ </div>
+ </article>
+ </div>
 </BaseLayout>

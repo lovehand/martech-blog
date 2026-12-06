@@ -5,131 +5,131 @@ const title = "CRM and Marketing Automation Integration: A Practical Guide";
 const description = "Plan a CRM and marketing automation integration with clear field ownership, preference handling, reliable lead handoffs, testing, and monitoring.";
 const canonical = "https://martech.blog/blog/crm-marketing-automation-integration/";
 const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: "CRM and marketing automation integration: a practical guide",
-  description,
-  mainEntityOfPage: canonical,
-  datePublished: "2026-11-30",
-  dateModified: "2026-11-30",
-  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
-  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+ "@context": "https://schema.org",
+ "@type": "Article",
+ headline: "CRM and marketing automation integration: a practical guide",
+ description,
+ mainEntityOfPage: canonical,
+ datePublished: "2026-11-30",
+ dateModified: "2026-11-30",
+ author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+ publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">CRM and marketing automation integration</span></nav>
-    <span class="eyebrow">Revenue operations</span>
-    <h1>CRM and marketing automation integration: a practical guide</h1>
-    <p class="lead">A prospect asks for a demo, but the CRM shows no request. Somewhere between the form and the sales queue, the handoff failed. Connecting your CRM and marketing platform can prevent that gap only if the team defines and tests how records, preferences, and errors move between them.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout">
-    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-      <li><a href="#purpose">Define the workflow</a></li><li><a href="#ownership">Assign field ownership</a></li>
-      <li><a href="#matching">Match records safely</a></li><li><a href="#preferences">Manage preferences</a></li>
-      <li><a href="#handoff">Design the sales handoff</a></li><li><a href="#example">Worked example</a></li>
-      <li><a href="#testing">Test before launch</a></li><li><a href="#monitoring">Monitor and recover</a></li>
-      <li><a href="#selection">Choose an integration</a></li><li><a href="#faq">Frequently asked questions</a></li>
-      <li><a href="#sources">Sources</a></li>
-    </ol></div></aside>
-    <article class="article prose">
-      <h2 id="purpose">What should the integration do?</h2>
-      <p>A prospect fills out a demo form. The marketing platform records the request, but the CRM creates a duplicate and assigns it to the wrong territory. The team has a connection between the tools; it doesn't yet have a reliable handoff.</p>
-      <p>Begin with the outcome you need. A CRM may manage accounts, contacts, opportunities, and ownership, while a marketing platform manages messages and campaign activity. The integration should move the information needed for a specific workflow without creating conflicting versions of the same fact.</p>
-      <p>Choose one path to map first. A demo request, newsletter signup, customer onboarding event, or communication preference change can expose different requirements. Follow the event from its source to the final action, including manual checks and exceptions.</p>
-      <p>Write down who uses the information and what they need to decide. A sales representative may need the request, account context, and assigned owner; an email system may need a current address and preference. Neither necessarily needs every field in the other system.</p>
-      <p>Agree on a measurable result before choosing a connector. For a demo request, that might be a valid task reaching an accountable owner within an agreed period. Also track exceptions, such as records that could not be matched or assigned. A successful API response is not proof that a person received the request.</p>
-      <p>Our <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment guide</a> covers territory and ownership decisions. This guide focuses on the data and operational work needed to make the systems exchange those decisions reliably.</p>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">CRM and marketing automation integration</span></nav>
+ <span class="eyebrow">Revenue operations</span>
+ <h1>CRM and marketing automation integration: a practical guide</h1>
+ <p class="lead">A prospect asks for a demo, but the CRM shows no request. Somewhere between the form and the sales queue, the handoff failed. Connecting your CRM and marketing platform can prevent that gap only if the team defines and tests how records, preferences, and errors move between them.</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout">
+ <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#purpose">Define the workflow</a></li><li><a href="#ownership">Assign field ownership</a></li>
+ <li><a href="#matching">Match records safely</a></li><li><a href="#preferences">Manage preferences</a></li>
+ <li><a href="#handoff">Design the sales handoff</a></li><li><a href="#example">Worked example</a></li>
+ <li><a href="#testing">Test before launch</a></li><li><a href="#monitoring">Monitor and recover</a></li>
+ <li><a href="#selection">Choose an integration</a></li><li><a href="#faq">Frequently asked questions</a></li>
+ <li><a href="#sources">Sources</a></li>
+ </ol></div></aside>
+ <article class="article prose">
+ <h2 id="purpose">What should the integration do?</h2>
+ <p>A prospect fills out a demo form. The marketing platform records the request, but the CRM creates a duplicate and assigns it to the wrong territory. The team has a connection between the tools; it doesn't yet have a reliable handoff.</p>
+ <p>Begin with the outcome you need. A CRM may manage accounts, contacts, opportunities, and ownership, while a marketing platform manages messages and campaign activity. The integration should move the information needed for a specific workflow without creating conflicting versions of the same fact.</p>
+ <p>Choose one path to map first. A demo request, newsletter signup, customer onboarding event, or communication preference change can expose different requirements. Follow the event from its source to the final action, including manual checks and exceptions.</p>
+ <p>Write down who uses the information and what they need to decide. A sales representative may need the request, account context, and assigned owner; an email system may need a current address and preference. Neither necessarily needs every field in the other system.</p>
+ <p>Agree on a measurable result before choosing a connector. For a demo request, that might be a valid task reaching an accountable owner within an agreed period. Also track exceptions, such as records that could not be matched or assigned. A successful API response is not proof that a person received the request.</p>
+ <p>Our <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment guide</a> covers territory and ownership decisions. This guide focuses on the data and operational work needed to make the systems exchange those decisions reliably.</p>
 
-      <h2 id="ownership">How do you decide which system owns a field?</h2>
-      <p>List the fields required for the chosen workflow. For each field, identify its meaning, owner, source, allowed values, update direction, and timing. If a field is optional or missing, decide how the receiving system should behave instead of inventing a value.</p>
-      <p>A source of truth is an agreement about authority, not a magic setting. The CRM might own the account manager, while a preference service or email platform owns a communication choice. The right answer depends on how your organization collects and maintains each fact.</p>
-      <p>Specify the rule when values disagree. If a marketing form submits a company name that differs from the CRM account name, should the system create a review task, update a contact field, or leave the account unchanged? Make the rule visible to the people who will handle the consequences.</p>
-      <p>Be especially careful with blank values. A blank from one system could mean “unknown,” “not provided,” or “intentionally cleared.” If an integration overwrites a useful CRM value with a blank without distinguishing those cases, it can quietly damage records.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Field</th><th scope="col">Possible owner</th><th scope="col">Rule to agree</th></tr></thead>
-        <tbody>
-          <tr><td>Account owner</td><td>CRM</td><td>Which routing process can change it, and how exceptions are reviewed.</td></tr>
-          <tr><td>Email address</td><td>Defined customer record process</td><td>How corrections, invalid addresses, and conflicts are handled.</td></tr>
-          <tr><td>Marketing preference</td><td>Designated preference source</td><td>How changes reach each sender and what happens if the sync fails.</td></tr>
-          <tr><td>Demo request</td><td>Request capture system</td><td>What creates a task and how the team avoids duplicate tasks.</td></tr>
-        </tbody>
-      </table></div>
-      <p>Set an update expectation that matches the workflow. A nightly sync may be adequate for a monthly report but too slow for a time-sensitive request or preference change. Document the maximum acceptable delay and how the team will notice when the integration exceeds it.</p>
-      <p>Review the mapping when a form, territory, product, or data definition changes. A field that was appropriate at launch can become misleading after an acquisition or a new sales process. Assign an owner to the mapping document and the underlying configuration.</p>
+ <h2 id="ownership">How do you decide which system owns a field?</h2>
+ <p>List the fields required for the chosen workflow. For each field, identify its meaning, owner, source, allowed values, update direction, and timing. If a field is optional or missing, decide how the receiving system should behave instead of inventing a value.</p>
+ <p>A source of truth is an agreement about authority, not a magic setting. The CRM might own the account manager, while a preference service or email platform owns a communication choice. The right answer depends on how your organization collects and maintains each fact.</p>
+ <p>Specify the rule when values disagree. If a marketing form submits a company name that differs from the CRM account name, should the system create a review task, update a contact field, or leave the account unchanged? Make the rule visible to the people who will handle the consequences.</p>
+ <p>Be especially careful with blank values. A blank from one system could mean “unknown,” “not provided,” or “intentionally cleared.” If an integration overwrites a useful CRM value with a blank without distinguishing those cases, it can quietly damage records.</p>
+ <div class="table-wrap"><table>
+ <thead><tr><th scope="col">Field</th><th scope="col">Possible owner</th><th scope="col">Rule to agree</th></tr></thead>
+ <tbody>
+ <tr><td>Account owner</td><td>CRM</td><td>Which routing process can change it, and how exceptions are reviewed.</td></tr>
+ <tr><td>Email address</td><td>Defined customer record process</td><td>How corrections, invalid addresses, and conflicts are handled.</td></tr>
+ <tr><td>Marketing preference</td><td>Designated preference source</td><td>How changes reach each sender and what happens if the sync fails.</td></tr>
+ <tr><td>Demo request</td><td>Request capture system</td><td>What creates a task and how the team avoids duplicate tasks.</td></tr>
+ </tbody>
+ </table></div>
+ <p>Set an update expectation that matches the workflow. A nightly sync may be adequate for a monthly report but too slow for a time-sensitive request or preference change. Document the maximum acceptable delay and how the team will notice when the integration exceeds it.</p>
+ <p>Review the mapping when a form, territory, product, or data definition changes. A field that was appropriate at launch can become misleading after an acquisition or a new sales process. Assign an owner to the mapping document and the underlying configuration.</p>
 
-      <h2 id="matching">How should records be matched?</h2>
-      <p>Matching determines whether an incoming record belongs to an existing contact or account. It is not always as simple as matching an email address. Shared inboxes, subsidiaries, changed employers, and duplicate records can produce plausible but wrong matches.</p>
-      <p>Define exact matches and uncertain cases separately. An exact match on a verified identifier may support an automatic update; a similar company name may require review. Describe what happens when there are two possible matches rather than letting an arbitrary record win.</p>
-      <p>Check how each product represents people and companies. Some CRMs distinguish leads from contacts or associate a contact with more than one account. A connector's default behavior may not match your sales process. Test existing customers, new prospects, and records in transition.</p>
-      <p>Don't use enrichment as proof of identity. An external provider may supply a company or title, but the value can be stale or inferred. Record the source where practical, avoid overwriting verified information without a rule, and allow staff to correct a mistake.</p>
-      <p>Design a duplicate review process. Give reviewers enough information to make a decision, specify who can merge records, and understand what happens to activities, preferences, and ownership after a merge. A fast merge that loses an opt-out or changes an account owner creates more work than it saves.</p>
-      <p>Use controlled examples in testing: a new person at an existing company, a returning customer with a new address, two companies with similar names, and a shared address. Check the actual result in both systems and document unresolved cases.</p>
+ <h2 id="matching">How should records be matched?</h2>
+ <p>Matching determines whether an incoming record belongs to an existing contact or account. It is not always as simple as matching an email address. Shared inboxes, subsidiaries, changed employers, and duplicate records can produce plausible but wrong matches.</p>
+ <p>Define exact matches and uncertain cases separately. An exact match on a verified identifier may support an automatic update; a similar company name may require review. Describe what happens when there are two possible matches rather than letting an arbitrary record win.</p>
+ <p>Check how each product represents people and companies. Some CRMs distinguish leads from contacts or associate a contact with more than one account. A connector's default behavior may not match your sales process. Test existing customers, new prospects, and records in transition.</p>
+ <p>Don't use enrichment as proof of identity. An external provider may supply a company or title, but the value can be stale or inferred. Record the source where practical, avoid overwriting verified information without a rule, and allow staff to correct a mistake.</p>
+ <p>Design a duplicate review process. Give reviewers enough information to make a decision, specify who can merge records, and understand what happens to activities, preferences, and ownership after a merge. A fast merge that loses an opt-out or changes an account owner creates more work than it saves.</p>
+ <p>Use controlled examples in testing: a new person at an existing company, a returning customer with a new address, two companies with similar names, and a shared address. Check the actual result in both systems and document unresolved cases.</p>
 
-      <h2 id="preferences">How do you keep communication preferences consistent?</h2>
-      <p>A preference is useful only if the systems that send messages respect it. Identify where the choice is captured, what it covers, when it takes effect, and which systems must receive it. A newsletter opt-out, a channel preference, and a service notice may have different treatment under your organization's rules.</p>
-      <p>Map the meaning of each value. One system's “subscribed” field may not represent the same purpose or channel as another system's “marketing contact” status. A field name alone is not enough evidence that a mapping is correct.</p>
-      <p>Test changes in both directions where your design permits them. If a person unsubscribes through an email, confirm that the relevant CRM and other senders receive the update. If a CRM user changes a preference, check whether the sending platform receives it before another campaign is dispatched.</p>
-      <p>Decide what happens when the source is unknown, the update is delayed, or two systems disagree. Involve privacy and legal specialists in setting the rules. Don't treat an old affirmative value as proof that a newer opt-out can be ignored.</p>
-      <p>Keep evidence appropriate to your requirements: the choice, source, timestamp, and wording or context where needed. Limit access and retention to the purpose. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK ICO's data minimisation guidance</a> is jurisdiction-specific and notes that it is under review. This article is not legal advice.</p>
-      <p>Run a periodic reconciliation for critical choices. Compare the relevant records, investigate discrepancies, and document corrections. A daily report that nobody owns is not a control; give the exception queue a named team and an escalation path.</p>
+ <h2 id="preferences">How do you keep communication preferences consistent?</h2>
+ <p>A preference is useful only if the systems that send messages respect it. Identify where the choice is captured, what it covers, when it takes effect, and which systems must receive it. A newsletter opt-out, a channel preference, and a service notice may have different treatment under your organization's rules.</p>
+ <p>Map the meaning of each value. One system's “subscribed” field may not represent the same purpose or channel as another system's “marketing contact” status. A field name alone is not enough evidence that a mapping is correct.</p>
+ <p>Test changes in both directions where your design permits them. If a person unsubscribes through an email, confirm that the relevant CRM and other senders receive the update. If a CRM user changes a preference, check whether the sending platform receives it before another campaign is dispatched.</p>
+ <p>Decide what happens when the source is unknown, the update is delayed, or two systems disagree. Involve privacy and legal specialists in setting the rules. Don't treat an old affirmative value as proof that a newer opt-out can be ignored.</p>
+ <p>Keep evidence appropriate to your requirements: the choice, source, timestamp, and wording or context where needed. Limit access and retention to the purpose. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK ICO's data minimisation guidance</a> is jurisdiction-specific and notes that it is under review. This article is not legal advice.</p>
+ <p>Run a periodic reconciliation for critical choices. Compare the relevant records, investigate discrepancies, and document corrections. A daily report that nobody owns is not a control; give the exception queue a named team and an escalation path.</p>
 
-      <h2 id="handoff">What makes a sales handoff reliable?</h2>
-      <p>Define the event that requires action. A person requesting a demonstration is different from someone opening a newsletter. Specify the trigger, minimum information, assignment rule, expected response, and exception path with both marketing and sales.</p>
-      <p>Send context that helps the owner respond. The form question, request time, and known account relationship may be useful. Avoid sending a long activity history if it doesn't help the next conversation or if the information should not be shared for that purpose.</p>
-      <p>Protect existing relationships. If the person belongs to an existing customer account, a default territory rule should not silently replace the account owner. If the assigned person is absent, define a backup and how the request returns to the appropriate owner afterward.</p>
-      <p>Separate assignment from notification. A CRM can show the right owner while the notification fails, or a notification can arrive for a task that was never created. Test both outcomes and make sure a missed notification is visible in a monitored queue.</p>
-      <p>Agree on status definitions and feedback. “Accepted,” “contacted,” and “not a fit” should mean something consistent to both teams. Review a small sample of requests and ask whether the handoff carried enough context and whether the recipient actually wanted a conversation.</p>
-      <p>Our <a href="/blog/b2b-lead-scoring-models/">lead scoring guide</a> explains how scores can support prioritization. A score should not replace a clear rule for an explicit customer request, and it should not be treated as proof of intent.</p>
+ <h2 id="handoff">What makes a sales handoff reliable?</h2>
+ <p>Define the event that requires action. A person requesting a demonstration is different from someone opening a newsletter. Specify the trigger, minimum information, assignment rule, expected response, and exception path with both marketing and sales.</p>
+ <p>Send context that helps the owner respond. The form question, request time, and known account relationship may be useful. Avoid sending a long activity history if it doesn't help the next conversation or if the information should not be shared for that purpose.</p>
+ <p>Protect existing relationships. If the person belongs to an existing customer account, a default territory rule should not silently replace the account owner. If the assigned person is absent, define a backup and how the request returns to the appropriate owner afterward.</p>
+ <p>Separate assignment from notification. A CRM can show the right owner while the notification fails, or a notification can arrive for a task that was never created. Test both outcomes and make sure a missed notification is visible in a monitored queue.</p>
+ <p>Agree on status definitions and feedback. “Accepted,” “contacted,” and “not a fit” should mean something consistent to both teams. Review a small sample of requests and ask whether the handoff carried enough context and whether the recipient actually wanted a conversation.</p>
+ <p>Our <a href="/blog/b2b-lead-scoring-models/">lead scoring guide</a> explains how scores can support prioritization. A score should not replace a clear rule for an explicit customer request, and it should not be treated as proof of intent.</p>
 
-      <h2 id="example">What does a tested demo-request flow look like?</h2>
-      <p>Imagine a business with a marketing form connected to a CRM. The company wants every valid demo request to reach an owner without overwriting existing account information. This is a hypothetical workflow, not a measured result.</p>
-      <p><strong>Capture:</strong> The form records the request, contact information, and the question the person wants answered. It also records the relevant choices according to the organization's approved process. Required fields are limited to what the request needs.</p>
-      <p><strong>Match:</strong> The integration checks for an existing contact using the agreed rule. If one exact match is found, the request is attached without replacing protected fields. If there are multiple plausible matches, the record enters a review queue instead of being merged automatically.</p>
-      <p><strong>Assign:</strong> The CRM checks for an existing account owner. If one exists, the request follows that relationship; otherwise, the agreed territory rule selects an owner. A missing territory or unavailable owner routes the request to a monitored fallback queue.</p>
-      <p><strong>Notify:</strong> The owner receives a task with the request and a link to the CRM record. The team checks that the notification was delivered and that the task remains visible if the notification fails. A customer confirmation explains what the person can expect next.</p>
-      <p><strong>Close the loop:</strong> The representative records the outcome using agreed statuses. Marketing can see the aggregate request and response process without assuming every request became a sale. The team reviews exceptions and fixes the cause of repeated failures.</p>
-      <p>Before launch, test the same flow for a current customer, an unknown company, a duplicate contact, and an unavailable owner. Confirm the results in both products. A successful form submission alone doesn't establish that the handoff worked.</p>
+ <h2 id="example">What does a tested demo-request flow look like?</h2>
+ <p>Imagine a business with a marketing form connected to a CRM. The company wants every valid demo request to reach an owner without overwriting existing account information. This is a hypothetical workflow, not a measured result.</p>
+ <p><strong>Capture:</strong> The form records the request, contact information, and the question the person wants answered. It also records the relevant choices according to the organization's approved process. Required fields are limited to what the request needs.</p>
+ <p><strong>Match:</strong> The integration checks for an existing contact using the agreed rule. If one exact match is found, the request is attached without replacing protected fields. If there are multiple plausible matches, the record enters a review queue instead of being merged automatically.</p>
+ <p><strong>Assign:</strong> The CRM checks for an existing account owner. If one exists, the request follows that relationship; otherwise, the agreed territory rule selects an owner. A missing territory or unavailable owner routes the request to a monitored fallback queue.</p>
+ <p><strong>Notify:</strong> The owner receives a task with the request and a link to the CRM record. The team checks that the notification was delivered and that the task remains visible if the notification fails. A customer confirmation explains what the person can expect next.</p>
+ <p><strong>Close the loop:</strong> The representative records the outcome using agreed statuses. Marketing can see the aggregate request and response process without assuming every request became a sale. The team reviews exceptions and fixes the cause of repeated failures.</p>
+ <p>Before launch, test the same flow for a current customer, an unknown company, a duplicate contact, and an unavailable owner. Confirm the results in both products. A successful form submission alone doesn't establish that the handoff worked.</p>
 
-      <h2 id="testing">What should you test before switching it on?</h2>
-      <p>Use a test environment and controlled records when the products support it. Document the expected result before each test, then inspect both systems and any notifications. Include the business owner in reviewing outcomes, not only the person configuring the connector.</p>
-      <p>Test normal operations: create a new record, update an existing one, attach a request, assign an owner, and change a preference. Confirm field formats, time zones, allowed values, and whether a blank value replaces an existing value.</p>
-      <p>Test exceptions: duplicate events, an ambiguous match, an invalid address, an unavailable owner, a failed connection, and a delayed preference update. Decide whether the integration retries, pauses, or creates a task. Check that the exception is visible and assigned.</p>
-      <p>Test repeated requests. If a person submits the form twice, the system should follow the agreed rule rather than creating duplicate contacts or silently discarding an important new question. A unique event identifier can help in some designs, but the actual behavior depends on the products and configuration.</p>
-      <p>Test rollback. Keep the prior configuration and an approved plan for pausing the new connection. A rollback must not restore an outdated preference or lose an unprocessed request. Confirm who has authority to stop the integration and how teams will be notified.</p>
-      <p>Launch with a limited scope and review a sample manually. Compare expected and actual outcomes, resolve discrepancies, and document the limitations of the pilot. Expand only when owners can explain the observed behavior.</p>
+ <h2 id="testing">What should you test before switching it on?</h2>
+ <p>Use a test environment and controlled records when the products support it. Document the expected result before each test, then inspect both systems and any notifications. Include the business owner in reviewing outcomes, not only the person configuring the connector.</p>
+ <p>Test normal operations: create a new record, update an existing one, attach a request, assign an owner, and change a preference. Confirm field formats, time zones, allowed values, and whether a blank value replaces an existing value.</p>
+ <p>Test exceptions: duplicate events, an ambiguous match, an invalid address, an unavailable owner, a failed connection, and a delayed preference update. Decide whether the integration retries, pauses, or creates a task. Check that the exception is visible and assigned.</p>
+ <p>Test repeated requests. If a person submits the form twice, the system should follow the agreed rule rather than creating duplicate contacts or silently discarding an important new question. A unique event identifier can help in some designs, but the actual behavior depends on the products and configuration.</p>
+ <p>Test rollback. Keep the prior configuration and an approved plan for pausing the new connection. A rollback must not restore an outdated preference or lose an unprocessed request. Confirm who has authority to stop the integration and how teams will be notified.</p>
+ <p>Launch with a limited scope and review a sample manually. Compare expected and actual outcomes, resolve discrepancies, and document the limitations of the pilot. Expand only when owners can explain the observed behavior.</p>
 
-      <h2 id="monitoring">How do you monitor and recover from failures?</h2>
-      <p>Track volume, age of queued records, failed updates, and time to resolution. A sudden drop in failures may mean the integration stopped receiving events altogether. Review counts against the originating form or process as well as against the connector's own dashboard.</p>
-      <p>Route alerts to a monitored team with an owner and an escalation path. A useful alert identifies the affected workflow, time, error category, and safe next step. Avoid including unnecessary personal information in email alerts or public support tickets.</p>
-      <p>Distinguish temporary errors from data errors. A temporary outage may be suitable for an approved retry; a missing required field may need a person to correct the record. Retrying indefinitely without review can leave a request unhandled while giving the team a false sense of recovery.</p>
-      <p>Reconcile a sample of important records on a schedule. Check that the request exists, the owner is correct, the preference is consistent, and the relevant action occurred. Investigate patterns rather than fixing the same symptom by hand every week.</p>
-      <p>Review access and changes. Service accounts should have the permissions they need, and changes to mappings should be tested and recorded. The <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> offers broader guidance on managing security risk; involve your security team for the actual assessment.</p>
-      <p>When a product or process changes, revisit the contract between systems. A new form, account hierarchy, or preference category can invalidate a previously correct mapping. Make integration review part of the change, not an afterthought.</p>
+ <h2 id="monitoring">How do you monitor and recover from failures?</h2>
+ <p>Track volume, age of queued records, failed updates, and time to resolution. A sudden drop in failures may mean the integration stopped receiving events altogether. Review counts against the originating form or process as well as against the connector's own dashboard.</p>
+ <p>Route alerts to a monitored team with an owner and an escalation path. A useful alert identifies the affected workflow, time, error category, and safe next step. Avoid including unnecessary personal information in email alerts or public support tickets.</p>
+ <p>Distinguish temporary errors from data errors. A temporary outage may be suitable for an approved retry; a missing required field may need a person to correct the record. Retrying indefinitely without review can leave a request unhandled while giving the team a false sense of recovery.</p>
+ <p>Reconcile a sample of important records on a schedule. Check that the request exists, the owner is correct, the preference is consistent, and the relevant action occurred. Investigate patterns rather than fixing the same symptom by hand every week.</p>
+ <p>Review access and changes. Service accounts should have the permissions they need, and changes to mappings should be tested and recorded. The <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> offers broader guidance on managing security risk; involve your security team for the actual assessment.</p>
+ <p>When a product or process changes, revisit the contract between systems. A new form, account hierarchy, or preference category can invalidate a previously correct mapping. Make integration review part of the change, not an afterthought.</p>
 
-      <h2 id="selection">How should you choose a connector?</h2>
-      <p>Bring your field map and exception cases to the evaluation. Ask the provider to demonstrate how it handles an existing account, an ambiguous match, a preference change, and a failed update. A list of supported products does not establish that the workflow works as you need it to.</p>
-      <p>Check which direction each field can move, whether changes are immediate or scheduled, what limits apply, and how errors are exposed. Ask about access controls, support responsibilities, data retention, and any extra cost for volume or features.</p>
-      <p>Compare a native connection, a third-party integration, and a custom build where appropriate. A native option may be simpler to operate but have limited mappings; a custom option can fit a specific process while requiring more maintenance. Verify the actual trade-offs for your products.</p>
-      <p>Test with the people who will own the process. Marketing, sales operations, engineering, and privacy specialists may each see a different failure. Give one team responsibility for the end-to-end outcome even when several teams own individual components.</p>
-      <p>Compare platforms in our <a href="/best-tools/crm-software/">CRM buying guide</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a>. Then test your own data and exception cases before making a purchase.</p>
-      <p>Follow one customer request all the way to a human response. If the team cannot tell where the request is or who owns it, fix that path before adding more fields to the sync.</p>
+ <h2 id="selection">How should you choose a connector?</h2>
+ <p>Bring your field map and exception cases to the evaluation. Ask the provider to demonstrate how it handles an existing account, an ambiguous match, a preference change, and a failed update. A list of supported products does not establish that the workflow works as you need it to.</p>
+ <p>Check which direction each field can move, whether changes are immediate or scheduled, what limits apply, and how errors are exposed. Ask about access controls, support responsibilities, data retention, and any extra cost for volume or features.</p>
+ <p>Compare a native connection, a third-party integration, and a custom build where appropriate. A native option may be simpler to operate but have limited mappings; a custom option can fit a specific process while requiring more maintenance. Verify the actual trade-offs for your products.</p>
+ <p>Test with the people who will own the process. Marketing, sales operations, engineering, and privacy specialists may each see a different failure. Give one team responsibility for the end-to-end outcome even when several teams own individual components.</p>
+ <p>Compare platforms in our <a href="/best-tools/crm-software/">CRM buying guide</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a>. Then test your own data and exception cases before making a purchase.</p>
+ <p>Follow one customer request all the way to a human response. If the team cannot tell where the request is or who owns it, fix that path before adding more fields to the sync.</p>
 
-      <h2 id="faq">Frequently asked questions</h2>
-      <div class="faq">
-        <details><summary>What is a CRM and marketing automation integration?</summary><p>It is a configured connection that exchanges selected information between customer relationship management and marketing systems. The useful behavior depends on the field rules, timing, matching, and ownership the team defines.</p></details>
-        <details><summary>Should every field sync in both directions?</summary><p>No. Some fields should have a single authoritative source, and some may not be needed in both systems. Decide the purpose, direction, conflict rule, and treatment of blank values for each important field.</p></details>
-        <details><summary>How quickly should an unsubscribe sync?</summary><p>The required behavior depends on applicable rules and your organization's process. Set an appropriate timing requirement with qualified advisers, test the full path, and monitor failures rather than assuming a connector's default is sufficient.</p></details>
-        <details><summary>How do you avoid duplicate contacts?</summary><p>Define matching rules, test ambiguous cases, and provide a review path for uncertain matches. No single field is a perfect identifier in every situation, so monitor duplicates and correct the underlying cause.</p></details>
-        <details><summary>Does a native integration need monitoring?</summary><p>Yes. A native connector can still fail, lag, or apply a mapping that doesn't match your process. Assign an owner, monitor exceptions, and test changes.</p></details>
-        <details><summary>Who should own the integration?</summary><p>Name an end-to-end business owner and identify technical, sales, marketing, security, and privacy responsibilities. The exact division varies, but failures need a clear route to resolution.</p></details>
-      </div>
-      <h2 id="sources">Sources</h2>
-      <ul>
-        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
-        <li><a href="https://www.nist.gov/cyberframework">NIST: Cybersecurity Framework</a></li>
-      </ul>
-    </article>
-  </div>
+ <h2 id="faq">Frequently asked questions</h2>
+ <div class="faq">
+ <details><summary>What is a CRM and marketing automation integration?</summary><p>It is a configured connection that exchanges selected information between customer relationship management and marketing systems. The useful behavior depends on the field rules, timing, matching, and ownership the team defines.</p></details>
+ <details><summary>Should every field sync in both directions?</summary><p>No. Some fields should have a single authoritative source, and some may not be needed in both systems. Decide the purpose, direction, conflict rule, and treatment of blank values for each important field.</p></details>
+ <details><summary>How quickly should an unsubscribe sync?</summary><p>The required behavior depends on applicable rules and your organization's process. Set an appropriate timing requirement with qualified advisers, test the full path, and monitor failures rather than assuming a connector's default is sufficient.</p></details>
+ <details><summary>How do you avoid duplicate contacts?</summary><p>Define matching rules, test ambiguous cases, and provide a review path for uncertain matches. No single field is a perfect identifier in every situation, so monitor duplicates and correct the underlying cause.</p></details>
+ <details><summary>Does a native integration need monitoring?</summary><p>Yes. A native connector can still fail, lag, or apply a mapping that doesn't match your process. Assign an owner, monitor exceptions, and test changes.</p></details>
+ <details><summary>Who should own the integration?</summary><p>Name an end-to-end business owner and identify technical, sales, marketing, security, and privacy responsibilities. The exact division varies, but failures need a clear route to resolution.</p></details>
+ </div>
+ <h2 id="sources">Sources</h2>
+ <ul>
+ <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
+ <li><a href="https://www.nist.gov/cyberframework">NIST: Cybersecurity Framework</a></li>
+ </ul>
+ </article>
+ </div>
 </BaseLayout>

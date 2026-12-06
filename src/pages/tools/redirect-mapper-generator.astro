@@ -6,9 +6,9 @@ const description = "Free redirect mapper and 301 redirect generator. Paste old 
 const canonical = "https://martech.blog/tools/redirect-mapper-generator/";
 
 const faqs = [
-  { question: "What does this generator produce?", answer: "It converts a list of old-to-new URL pairs into 301 redirect rules for either Apache .htaccess or Nginx server blocks. You paste the mapping, pick a server, and copy the generated config." },
+  { question: "What does this generator produce?", answer: "It converts a list of old-to-new URL pairs into 301 redirect rules for either Apache.htaccess or Nginx server blocks. You paste the mapping, pick a server, and copy the generated config." },
   { question: "What is a redirect chain?", answer: "A redirect chain is when a URL redirects to another URL that redirects again before reaching the final page. Chains add load time and weaken signals, so point each old URL directly at its final destination to keep a single hop." },
-  { question: "How do I redirect a URL?", answer: "Map the old URL to a relevant new destination with a 301. On Apache, add a Redirect line to .htaccess; on Nginx, add a rewrite with the permanent flag. Generate the rule here, then test it in staging before deploying." },
+  { question: "How do I redirect a URL?", answer: "Map the old URL to a relevant new destination with a 301. On Apache, add a Redirect line to.htaccess; on Nginx, add a rewrite with the permanent flag. Generate the rule here, then test it in staging before deploying." },
   { question: "What is a 301 redirect?", answer: "A 301 is a permanent redirect. It tells browsers and search engines that a page has moved for good and that signals like links should transfer to the new URL. Use 302 for temporary moves instead." },
   { question: "Why does the order of rules matter?", answer: "Redirect rules are evaluated top to bottom. A broad rule placed above a specific one can capture requests meant for the specific rule, so put exact matches before patterns and test the final order." },
   { question: "Does the generator check for redirect loops?", answer: "It flags pairs where the old and new URL are identical and warns about duplicate sources, but it cannot fully validate a live site. Test the generated rules in a staging environment before deploying." },
@@ -18,7 +18,7 @@ const faqs = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "Redirect mapper and .htaccess generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "Redirect mapper and.htaccess generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -80,7 +80,7 @@ const structuredData = {
       <p>Map to the most relevant new page, not always the homepage. Sending every old URL to the homepage is a common shortcut that frustrates visitors and gives search engines a weak signal about where the content actually moved.</p>
 
       <h2>How does the generator work?</h2>
-      <p>Paste one mapping per line with the old and new URL separated by a right arrow, a double arrow, or a comma. The tool parses each pair, then outputs either Apache rewrite rules for an .htaccess file or Nginx rewrite directives, depending on the server you select.</p>
+      <p>Paste one mapping per line with the old and new URL separated by a right arrow, a double arrow, or a comma. The tool parses each pair, then outputs either Apache rewrite rules for an.htaccess file or Nginx rewrite directives, depending on the server you select.</p>
       <p>For Apache, it emits redirect lines using the 301 status. For Nginx, it emits rewrite directives with the permanent flag. In both cases the rules are written in the order you entered them, because order changes which rule matches first.</p>
       <p>The generator flags pairs where the source and destination are identical and warns about duplicate sources. It cannot test your live server, so always validate the output in staging and check that no broad rule accidentally captures a more specific path.</p>
 
@@ -95,7 +95,7 @@ const structuredData = {
       <p>Check for chains and loops with a redirect checker after deploying. Crawl your old URLs, confirm each lands on the correct page in one hop, and fix any rule that points to another redirect instead of the final URL.</p>
 
       <h2>How to redirect a URL</h2>
-      <p>To redirect a URL, decide the permanent destination, then add a 301 rule that maps the old path to the new one. For an Apache server, that is a Redirect line in your .htaccess file. For Nginx, it is a rewrite directive with the permanent flag. Generate both formats here and paste the one that matches your server.</p>
+      <p>To redirect a URL, decide the permanent destination, then add a 301 rule that maps the old path to the new one. For an Apache server, that is a Redirect line in your.htaccess file. For Nginx, it is a rewrite directive with the permanent flag. Generate both formats here and paste the one that matches your server.</p>
       <p>Map to the closest relevant page rather than always the homepage, keep the destination free of redirects itself, and test the rule with a real request before you rely on it. For a full site move, build the complete redirect map first, then deploy it in one pass so no old URL is left behind.</p>
 
       <h2>Which mistakes should you avoid?</h2>

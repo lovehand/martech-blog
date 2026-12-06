@@ -1,140 +1,164 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "UTM Campaign Tracking: Naming Conventions";
-const description = "Build consistent UTM campaign URLs, choose source and medium values, avoid fragmented reports, and review campaign traffic in Google Analytics.";
+const title = "UTM Campaign Tracking: Naming Conventions and Examples";
+const description = "Build consistent UTM campaign URLs, choose source and medium values, avoid fragmented reports, and review campaign traffic in Google Analytics with a naming system your team can follow.";
 ---
 
 <BaseLayout
-  title={title}
-  description={description}
-  canonical="https://martech.blog/blog/utm-campaign-tracking-guide/"
-  openGraphType="article"
+ title={title}
+ description={description}
+ canonical="https://martech.blog/blog/utm-campaign-tracking-guide/"
+ openGraphType="article"
 >
-  <section class="page-hero">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">UTM campaign tracking</span></nav>
-      <span class="eyebrow">Campaign measurement</span>
-      <h1>UTM campaign tracking: a practical naming guide</h1>
-      <p class="lead">The same campaign appears under three names in your analytics report. UTM tags help identify visits from tagged links, but inconsistent labels make results harder to compare. Set a naming standard, test the destination, and give someone responsibility for keeping the links consistent.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Reviewed <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
-    </div>
-  </section>
+ <section class="page-hero">
+ <div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">UTM campaign tracking</span></nav>
+ <span class="eyebrow">Campaign measurement</span>
+ <h1>UTM campaign tracking: a practical naming guide</h1>
+ <p class="lead">The same campaign appears under three names in your analytics report. UTM tags help identify visits from tagged links, but inconsistent labels make results harder to compare. Set a naming standard, test the destination, and give someone responsibility for keeping the links consistent.</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Reviewed <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
+ </div>
+ </section>
 
-  <div class="container article-layout">
-    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-      <li><a href="#quick-answer">Quick answer</a></li>
-      <li><a href="#parameters">The UTM parameters</a></li>
-      <li><a href="#naming">Set a naming convention</a></li>
-      <li><a href="#examples">Examples</a></li>
-      <li><a href="#qa">Quality-check your URLs</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#sources">Sources</a></li>
-    </ol></div></aside>
+ <div class="container article-layout">
+ <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#quick-answer">Quick answer</a></li>
+ <li><a href="#parameters">The UTM parameters</a></li>
+ <li><a href="#naming">Set a naming convention</a></li>
+ <li><a href="#examples">Examples</a></li>
+ <li><a href="#qa">Quality-check your URLs</a></li>
+ <li><a href="#audit">Audit and clean up old links</a></li>
+ <li><a href="#cookieless">UTMs in a cookieless world</a></li>
+ <li><a href="#faq">FAQ</a></li>
+ <li><a href="#sources">Sources</a></li>
+ </ol></div></aside>
 
-    <article class="article prose">
-      <h2 id="quick-answer">The short version</h2>
-      <p>For links you control in campaigns, use a consistent <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code>. Keep values lowercase and use the same spelling for the same platform or channel. Add <code>utm_content</code> when you need to distinguish creatives or links, then verify the resulting campaign data in your analytics report.</p>
-      <p>Google Analytics treats UTM values as case-sensitive. For example, <code>Email</code> and <code>email</code> can appear as separate values. Agree on a naming rule before a campaign goes live.</p>
-      <div class="callout"><p><strong>Need to tag several links?</strong> <a href="/tools/bulk-utm-builder/">Build campaign URLs in bulk</a> using the same values for each destination, then copy or download the results.</p></div>
-      <figure class="article-figure">
-        <img src="/assets/images/editorial/utm-campaign-url-anatomy.svg" alt="Annotated campaign URL showing source, medium, campaign, and content parameters." width="1200" height="560" loading="lazy" decoding="async" />
-        <figcaption>Use source, medium, and campaign consistently; add content only when you need to distinguish links or creative.</figcaption>
-      </figure>
+ <article class="article prose">
+ <h2 id="quick-answer">The short version</h2>
+ <p>For links you control in campaigns, use a consistent <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code>. Keep values lowercase and use the same spelling for the same platform or channel. Add <code>utm_content</code> when you need to distinguish creatives or links, then verify the resulting campaign data in your analytics report.</p>
+ <p>Google Analytics treats UTM values as case-sensitive. For example, <code>Email</code> and <code>email</code> can appear as separate values. Agree on a naming rule before a campaign goes live.</p>
+ <div class="callout"><p><strong>Need to tag several links?</strong> <a href="/tools/bulk-utm-builder/">Build campaign URLs in bulk</a> using the same values for each destination, then copy or download the results.</p></div>
+ <figure class="article-figure">
+ <img src="/assets/images/editorial/utm-campaign-url-anatomy.svg" alt="Annotated campaign URL showing source, medium, campaign, and content parameters." width="1200" height="560" loading="lazy" decoding="async" />
+ <figcaption>Use source, medium, and campaign consistently; add content only when you need to distinguish links or creative.</figcaption>
+ </figure>
 
-      <h2 id="parameters">What each UTM parameter does</h2>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Parameter</th><th scope="col">Use it for</th><th scope="col">Example</th></tr></thead>
-        <tbody>
-          <tr><td><code>utm_source</code></td><td>The source or platform sending traffic.</td><td><code>brevo</code>, <code>linkedin</code></td></tr>
-          <tr><td><code>utm_medium</code></td><td>The marketing channel or medium.</td><td><code>email</code>, <code>paid_social</code></td></tr>
-          <tr><td><code>utm_campaign</code></td><td>The campaign or promotion name.</td><td><code>newsletter_launch</code></td></tr>
-          <tr><td><code>utm_content</code></td><td>Differentiate links, creatives, or versions within a campaign.</td><td><code>header_cta</code></td></tr>
-          <tr><td><code>utm_term</code></td><td>Identify a paid keyword where relevant.</td><td><code>crm_software</code></td></tr>
-          <tr><td><code>utm_id</code></td><td>Use a stable campaign identifier when your reporting setup needs one.</td><td><code>cmp_2026_014</code></td></tr>
-        </tbody>
-      </table></div>
-      <p>Google recommends always using <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> for custom campaign URLs. Add other parameters only when they answer a reporting question.</p>
+ <h2 id="parameters">What each UTM parameter does</h2>
+ <div class="table-wrap"><table>
+ <thead><tr><th scope="col">Parameter</th><th scope="col">Use it for</th><th scope="col">Example</th></tr></thead>
+ <tbody>
+ <tr><td><code>utm_source</code></td><td>The source or platform sending traffic.</td><td><code>brevo</code>, <code>linkedin</code></td></tr>
+ <tr><td><code>utm_medium</code></td><td>The marketing channel or medium.</td><td><code>email</code>, <code>paid_social</code></td></tr>
+ <tr><td><code>utm_campaign</code></td><td>The campaign or promotion name.</td><td><code>newsletter_launch</code></td></tr>
+ <tr><td><code>utm_content</code></td><td>Differentiate links, creatives, or versions within a campaign.</td><td><code>header_cta</code></td></tr>
+ <tr><td><code>utm_term</code></td><td>Identify a paid keyword where relevant.</td><td><code>crm_software</code></td></tr>
+ <tr><td><code>utm_id</code></td><td>Use a stable campaign identifier when your reporting setup needs one.</td><td><code>cmp_014</code></td></tr>
+ </tbody>
+ </table></div>
+ <p>Google recommends always using <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> for custom campaign URLs. Add other parameters only when they answer a reporting question.</p>
 
-      <h2 id="naming">Create a naming convention your team can follow</h2>
-      <ol>
-        <li><strong>Use lowercase consistently.</strong> It avoids accidental splits between values that differ only by capitalization.</li>
-        <li><strong>Choose one value per source and medium.</strong> Do not alternate between labels such as <code>email</code>, <code>newsletter</code>, and <code>e-mail</code> for the same channel without a reporting reason.</li>
-        <li><strong>Use a predictable campaign format.</strong> A format such as <code>product_goal_yyyymm</code> can make campaigns easier to scan; choose wording that fits your team and document it.</li>
-        <li><strong>Use <code>utm_content</code> only when you need to distinguish items.</strong> For example, compare two links in one email or two creative variants in the same campaign.</li>
-        <li><strong>Keep a shared record.</strong> A simple spreadsheet with parameter, approved values, campaign owner, and destination URL prevents multiple teams inventing new spellings.</li>
-      </ol>
-      <p>Here is a small example of a shared dictionary. The values are illustrative; choose names that match your own channels and reporting model.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Field</th><th scope="col">Approved examples</th><th scope="col">Rule</th></tr></thead>
-        <tbody>
-          <tr><td><code>utm_source</code></td><td><code>brevo</code>, <code>linkedin</code>, <code>partner_name</code></td><td>Name the platform or referring partner consistently.</td></tr>
-          <tr><td><code>utm_medium</code></td><td><code>email</code>, <code>paid_social</code>, <code>referral</code></td><td>Name the channel, not the campaign or creative.</td></tr>
-          <tr><td><code>utm_campaign</code></td><td><code>crm_guide_launch_202611</code></td><td>Use one campaign label across its channels if you want to compare them together.</td></tr>
-          <tr><td><code>utm_content</code></td><td><code>header_cta</code>, <code>single_image</code></td><td>Use only when distinguishing a link or creative is useful.</td></tr>
-        </tbody>
-      </table></div>
-      <p>Put the rule and its owner near the template. Otherwise, a spreadsheet can become another source of inconsistent labels. If you use campaign IDs, keep the same ID in the ad platform and analytics workflow where possible.</p>
+ <h2 id="naming">Create a naming convention your team can follow</h2>
+ <ol>
+ <li><strong>Use lowercase consistently.</strong> It avoids accidental splits between values that differ only by capitalization.</li>
+ <li><strong>Choose one value per source and medium.</strong> Do not alternate between labels such as <code>email</code>, <code>newsletter</code>, and <code>e-mail</code> for the same channel without a reporting reason.</li>
+ <li><strong>Use a predictable campaign format.</strong> A format such as <code>product_goal_yyyymm</code> can make campaigns easier to scan; choose wording that fits your team and document it.</li>
+ <li><strong>Use <code>utm_content</code> only when you need to distinguish items.</strong> For example, compare two links in one email or two creative variants in the same campaign.</li>
+ <li><strong>Keep a shared record.</strong> A simple spreadsheet with parameter, approved values, campaign owner, and destination URL prevents multiple teams inventing new spellings.</li>
+ </ol>
+ <p>Here is a small example of a shared dictionary. The values are illustrative; choose names that match your own channels and reporting model.</p>
+ <div class="table-wrap"><table>
+ <thead><tr><th scope="col">Field</th><th scope="col">Approved examples</th><th scope="col">Rule</th></tr></thead>
+ <tbody>
+ <tr><td><code>utm_source</code></td><td><code>brevo</code>, <code>linkedin</code>, <code>partner_name</code></td><td>Name the platform or referring partner consistently.</td></tr>
+ <tr><td><code>utm_medium</code></td><td><code>email</code>, <code>paid_social</code>, <code>referral</code></td><td>Name the channel, not the campaign or creative.</td></tr>
+ <tr><td><code>utm_campaign</code></td><td><code>crm_guide_launch_nov</code></td><td>Use one campaign label across its channels if you want to compare them together.</td></tr>
+ <tr><td><code>utm_content</code></td><td><code>header_cta</code>, <code>single_image</code></td><td>Use only when distinguishing a link or creative is useful.</td></tr>
+ </tbody>
+ </table></div>
+ <p>Put the rule and its owner near the template. Otherwise, a spreadsheet can become another source of inconsistent labels. If you use campaign IDs, keep the same ID in the ad platform and analytics workflow where possible.</p>
 
-      <h2 id="examples">Example campaign URLs</h2>
-      <p>These illustrative examples show how the same structure can be used across channels:</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Campaign link</th><th scope="col">Example tagged URL</th></tr></thead>
-        <tbody>
-          <tr><td>Email newsletter</td><td><code>https://example.com/guide?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=crm_guide_launch&amp;utm_content=primary_cta</code></td></tr>
-          <tr><td>Paid social</td><td><code>https://example.com/guide?utm_source=linkedin&amp;utm_medium=paid_social&amp;utm_campaign=crm_guide_launch&amp;utm_content=single_image</code></td></tr>
-          <tr><td>Partner referral</td><td><code>https://example.com/guide?utm_source=partner_name&amp;utm_medium=referral&amp;utm_campaign=crm_guide_launch</code></td></tr>
-        </tbody>
-      </table></div>
-      <p>Replace <code>example.com</code> and the sample values with your real destination and approved campaign names. Do not include private or personal information in URLs.</p>
-      <h3>Build the URL in the right order</h3>
-      <p>If the destination has no query string, the first parameter starts with <code>?</code>; additional parameters use <code>&amp;</code>. If the destination already has a query string, add the first UTM field with <code>&amp;</code>. Keep any fragment such as <code>#pricing</code> at the end, after the query parameters.</p>
-      <p>For example, a page already using <code>?plan=pro</code> can be tagged as <code>https://example.com/pricing?plan=pro&amp;utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=crm_guide_launch#pricing</code>. Test the final link in a browser before using it. A malformed URL can still open but fail to record the campaign the way you intended.</p>
+ <h2 id="examples">Example campaign URLs</h2>
+ <p>These illustrative examples show how the same structure can be used across channels:</p>
+ <div class="table-wrap"><table>
+ <thead><tr><th scope="col">Campaign link</th><th scope="col">Example tagged URL</th></tr></thead>
+ <tbody>
+ <tr><td>Email newsletter</td><td><code>https://example.com/guide?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=crm_guide_launch&amp;utm_content=primary_cta</code></td></tr>
+ <tr><td>Paid social</td><td><code>https://example.com/guide?utm_source=linkedin&amp;utm_medium=paid_social&amp;utm_campaign=crm_guide_launch&amp;utm_content=single_image</code></td></tr>
+ <tr><td>Partner referral</td><td><code>https://example.com/guide?utm_source=partner_name&amp;utm_medium=referral&amp;utm_campaign=crm_guide_launch</code></td></tr>
+ </tbody>
+ </table></div>
+ <p>Replace <code>example.com</code> and the sample values with your real destination and approved campaign names. Do not include private or personal information in URLs.</p>
+ <h3>Build the URL in the right order</h3>
+ <p>If the destination has no query string, the first parameter starts with <code>?</code>; additional parameters use <code>&amp;</code>. If the destination already has a query string, add the first UTM field with <code>&amp;</code>. Keep any fragment such as <code>#pricing</code> at the end, after the query parameters.</p>
+ <p>For example, a page already using <code>?plan=pro</code> can be tagged as <code>https://example.com/pricing?plan=pro&amp;utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=crm_guide_launch#pricing</code>. Test the final link in a browser before using it. A malformed URL can still open but fail to record the campaign the way you intended.</p>
 
-      <h2 id="qa">Quality-check tagged links before sending</h2>
-      <ul>
-        <li>Open the destination URL and confirm it loads the intended page.</li>
-        <li>Check that an existing query string uses <code>&amp;</code> before the first UTM parameter, rather than adding a second question mark.</li>
-        <li>Confirm source, medium, and campaign values match your team's documented vocabulary and casing.</li>
-        <li>Use Google's <a href="https://ga-dev-tools.web.app/ga4/campaign-url-builder/" rel="noopener" target="_blank">Campaign URL Builder</a> if you prefer a form over building the query string manually.</li>
-        <li>After launch, check the campaign data in Google Analytics. Google notes that UTM values appear in acquisition reporting and that not every report dimension includes the query string.</li>
-      </ul>
-      <h3>Use UTMs for external campaign links, not internal navigation</h3>
-      <p>Use manual tags on campaign destinations you share outside your site, such as email links, partner placements, or ads when manual tagging is appropriate. Avoid adding campaign UTMs to links between pages on your own site. Those links are navigation, not a new marketing source, and can make acquisition reporting harder to interpret.</p>
-      <h3>Check auto-tagging before manually tagging ads</h3>
-      <p>If you have linked Google Ads and Analytics, Google recommends using auto-tagging for the integration. If you use both auto-tagging and UTMs, Analytics generally uses auto-tagged values for source, medium, and other traffic-classification dimensions.</p>
-      <p>Google documents a fallback case where, if the ad click identifier cannot be used and any UTM is present, Analytics derives all cross-channel traffic-source values from UTMs.</p>
-      <p>In that case, missing UTM fields can appear as “(not set).” Do not add a partial UTM tag to an auto-tagged campaign without checking how your property reports it.</p>
-      <p>After a launch, review the Traffic acquisition report and look at the campaign, source, and medium dimensions. Confirm that the intended values appear, that they are grouped under the expected channel, and that test traffic is not being mistaken for campaign performance. For broader measurement context, read our <a href="/best-tools/analytics-attribution/">marketing analytics and attribution guide</a>.</p>
-      <h3>Common tagging problems</h3>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Problem</th><th scope="col">Why it causes trouble</th><th scope="col">Prevention</th></tr></thead>
-        <tbody>
-          <tr><td>Capitalization varies</td><td><code>Email</code> and <code>email</code> can be separate values.</td><td>Use lowercase consistently.</td></tr>
-          <tr><td>Channel name is put in the source field</td><td>Reports mix platforms and channels, making comparisons less clear.</td><td>Document which dimension names the platform and which names the channel.</td></tr>
-          <tr><td>Only one UTM field is added</td><td>Campaign reporting may have missing source, medium, or campaign details.</td><td>Use all relevant parameters together and test the resulting report.</td></tr>
-          <tr><td>Personal information appears in a URL</td><td>URLs and query parameters can be collected by Analytics and other systems.</td><td>Never put email addresses, names, or other personal data in UTM values.</td></tr>
-          <tr><td>Internal links receive campaign tags</td><td>Internal navigation can be mistaken for a new campaign touchpoint.</td><td>Keep campaign tags on external entry links and use standard internal analytics instead.</td></tr>
-        </tbody>
-      </table></div>
+ <h2 id="qa">Quality-check tagged links before sending</h2>
+ <ul>
+ <li>Open the destination URL and confirm it loads the intended page.</li>
+ <li>Check that an existing query string uses <code>&amp;</code> before the first UTM parameter, rather than adding a second question mark.</li>
+ <li>Confirm source, medium, and campaign values match your team's documented vocabulary and casing.</li>
+ <li>Use Google's <a href="https://ga-dev-tools.web.app/ga4/campaign-url-builder/" rel="noopener" target="_blank">Campaign URL Builder</a> if you prefer a form over building the query string manually.</li>
+ <li>After launch, check the campaign data in Google Analytics. Google notes that UTM values appear in acquisition reporting and that not every report dimension includes the query string.</li>
+ </ul>
+ <h3>Use UTMs for external campaign links, not internal navigation</h3>
+ <p>Use manual tags on campaign destinations you share outside your site, such as email links, partner placements, or ads when manual tagging is appropriate. Avoid adding campaign UTMs to links between pages on your own site. Those links are navigation, not a new marketing source, and can make acquisition reporting harder to interpret.</p>
+ <h3>Check auto-tagging before manually tagging ads</h3>
+ <p>If you have linked Google Ads and Analytics, Google recommends using auto-tagging for the integration. If you use both auto-tagging and UTMs, Analytics generally uses auto-tagged values for source, medium, and other traffic-classification dimensions.</p>
+ <p>Google documents a fallback case where, if the ad click identifier cannot be used and any UTM is present, Analytics derives all cross-channel traffic-source values from UTMs.</p>
+ <p>In that case, missing UTM fields can appear as “(not set).” Do not add a partial UTM tag to an auto-tagged campaign without checking how your property reports it.</p>
+ <p>After a launch, review the Traffic acquisition report and look at the campaign, source, and medium dimensions. Confirm that the intended values appear, that they are grouped under the expected channel, and that test traffic is not being mistaken for campaign performance. For broader measurement context, read our <a href="/best-tools/analytics-attribution/">marketing analytics and attribution guide</a>.</p>
+ <h3>Common tagging problems</h3>
+ <div class="table-wrap"><table>
+ <thead><tr><th scope="col">Problem</th><th scope="col">Why it causes trouble</th><th scope="col">Prevention</th></tr></thead>
+ <tbody>
+ <tr><td>Capitalization varies</td><td><code>Email</code> and <code>email</code> can be separate values.</td><td>Use lowercase consistently.</td></tr>
+ <tr><td>Channel name is put in the source field</td><td>Reports mix platforms and channels, making comparisons less clear.</td><td>Document which dimension names the platform and which names the channel.</td></tr>
+ <tr><td>Only one UTM field is added</td><td>Campaign reporting may have missing source, medium, or campaign details.</td><td>Use all relevant parameters together and test the resulting report.</td></tr>
+ <tr><td>Personal information appears in a URL</td><td>URLs and query parameters can be collected by Analytics and other systems.</td><td>Never put email addresses, names, or other personal data in UTM values.</td></tr>
+ <tr><td>Internal links receive campaign tags</td><td>Internal navigation can be mistaken for a new campaign touchpoint.</td><td>Keep campaign tags on external entry links and use standard internal analytics instead.</td></tr>
+ </tbody>
+ </table></div>
 
-      <h2 id="faq">Frequently asked questions</h2>
-      <div class="faq">
-        <details><summary>Which UTM parameters should I always use?</summary><p>Google recommends using <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> on custom campaign URLs. Add <code>utm_content</code> or <code>utm_term</code> when they help answer a specific reporting question.</p></details>
-        <details><summary>Are UTM values case-sensitive?</summary><p>Yes. Google Analytics treats different capitalization as different values, so choose a standard such as lowercase and apply it consistently.</p></details>
-        <details><summary>Do UTM tags show which campaign caused a sale?</summary><p>They identify campaign details associated with tagged visits in analytics; by themselves, they do not prove that a campaign caused a conversion. Consider attribution limits and other evidence when making budget decisions.</p></details>
-        <details><summary>Should I manually add UTMs to Google Ads?</summary><p>If Google Ads is linked to Analytics, Google recommends auto-tagging for the integration. Manual tags may still be useful for specific reporting needs, but use them deliberately and verify which values Analytics applies when both methods are present.</p></details>
-        <details><summary>Can I put an email address in a UTM parameter?</summary><p>No. Do not put personal information in URLs. Analytics collects page URLs and query parameters, and Google policies prohibit sending personally identifiable information to Analytics.</p></details>
-      </div>
+ <h2 id="ownership">Who should own UTM naming?</h2>
+ <p>Someone has to own the naming rule, and it should be a person, not a committee. In a small team, that is often the marketer who runs campaigns. In a larger organization, it might sit with marketing operations or analytics, because they are the ones who feel the pain when the report fragments. Whoever it is, the owner maintains the approved values, reviews new campaign names before launch, and decides what to do with legacy spellings. Without an owner, every team invents its own labels, and the report becomes a puzzle instead of a source of truth.</p>
+ <p>The owner does not need to approve every link by hand. A better pattern is a short template and a shared dictionary that people can copy from. If the template already contains the right source and medium for a channel, and the dictionary lists the approved campaign format, most links come out correct without a review step. The owner steps in for the edge cases: a new channel, a partner placement, or a campaign that needs a stable identifier across systems.</p>
+ <p>Agencies and multi-brand teams need this even more, because the same platform can be tagged three different ways by three different partners. If you work with an agency, agree on the source and medium values up front and put them in the contract or the brief. A five-minute alignment before the first campaign saves a quarter of untangling reports later. The same applies to a brand with several sub-brands: decide whether the sub-brand belongs in the source, the campaign, or a separate parameter, and write it down.</p>
+ <p>Finally, review the rule itself once or twice a year. Channels change, a platform gets renamed, or a new paid channel appears that does not fit the existing values. A quick review keeps the dictionary current without turning into busywork. The test of a good naming system is simple: a new person on the team can tag a link correctly by copying the template, and an analyst can read the report a month later without asking what a value means.</p>
 
-      <h2 id="sources">Official sources</h2>
-      <p>Google Analytics documentation checked November 27, 2026.</p>
-      <ul>
-        <li><a href="https://support.google.com/analytics/answer/10917952?hl=en" rel="noopener" target="_blank">Google Analytics: URL builders and UTM best practices</a></li>
-        <li><a href="https://support.google.com/analytics/answer/11242870?hl=en" rel="noopener" target="_blank">Google Analytics: manual tagging and auto-tagging</a></li>
-        <li><a href="https://ga-dev-tools.web.app/ga4/campaign-url-builder/" rel="noopener" target="_blank">Google Analytics Campaign URL Builder</a></li>
-        <li><a href="https://support.google.com/analytics/answer/6366371?hl=en" rel="noopener" target="_blank">Google Analytics: avoid sending personally identifiable information</a></li>
-      </ul>
-    </article>
-  </div>
+ <h2 id="audit">How to audit and clean up old UTM links</h2>
+ <p>Most teams do not have a tagging problem because they never started. They have one because they started without a rule and now have three years of inconsistent links. The fix is an audit, not a rewrite of every link at once. Export the campaign, source, and medium dimensions from your analytics for a recent period and sort them by traffic. You will usually find a small number of messy values carrying most of the volume, and a long tail of one-off spellings that barely matter.</p>
+ <p>Start with the values that report the most sessions. If <code>Email</code>, <code>email</code>, and <code>e-mail</code> all appear as separate rows, pick one as the standard and note the others as legacy. You do not need to change old links that are already in inboxes and ads, because you cannot edit a sent email. Instead, document the mapping so whoever reads the report knows that the three rows are the same channel. Over time, new links use the standard, and the messy rows shrink as old campaigns age out.</p>
+ <p>Next, look for the classic mistakes. A channel name sitting in the source field, such as <code>utm_source=email</code>, mixes the platform and the channel and makes comparisons harder. A campaign with only one parameter filled in will show up with missing source or medium. A link with a stray space or a capital letter will split into its own row. None of these are emergencies, but each one is a small leak in your reporting, and fixing the pattern prevents the next hundred links from repeating it.</p>
+ <p>Keep the audit lightweight. A shared spreadsheet with the approved values, the owner, and a short note on legacy spellings is enough. The goal is not a perfect historical cleanup. It is a clear line between what the team uses now and what the report needs to interpret. Once that line exists, new campaigns stop adding to the mess, and the report becomes something you can actually compare month over month.</p>
+ <p>If you are migrating to a new analytics tool or a new naming scheme, resist the urge to relaunch every old link with fresh tags. Tag the destinations you actively promote today, and let the historical values stay as they are. A clean go-forward standard is worth more than a risky bulk edit that breaks links which still drive traffic.</p>
+
+ <h2 id="cookieless">Do UTMs still matter in a cookieless world?</h2>
+ <p>UTMs are more useful, not less, as third-party cookies fade. A UTM is a value in the URL itself, so it does not depend on a cookie being present to identify the campaign. When a user arrives from a tagged link, the parameter travels with the click. That makes campaign tracking one of the more durable forms of measurement in a browser environment where cross-site identifiers are increasingly restricted.</p>
+ <p>What UTMs cannot do is follow the same person across devices or prove that a campaign caused a conversion. They describe the visit that carried the tag. If someone sees an ad on their phone and converts later on a laptop without the tag, the UTM on the original click does not stretch to cover that journey. This is a measurement limit, not a tagging failure, and it is why teams pair UTMs with other evidence rather than treating them as the whole story.</p>
+ <p>UTMs also interact with auto-tagging in ways worth knowing. If you have linked Google Ads and Analytics, Google recommends auto-tagging for that integration, and Analytics generally uses the auto-tagged values for source and medium when both are present. In a fallback case, where the ad click identifier cannot be used and a UTM is present, Analytics derives its cross-channel values from the UTM. The practical takeaway is to avoid adding a partial manual tag to an auto-tagged campaign without checking how your property reports it, because missing fields can appear as “(not set).”</p>
+ <p>None of this changes the core habit. Use a consistent source, medium, and campaign on the links you share outside your site, keep the values lowercase, and resist tagging internal navigation. UTMs are a labeling system for entry points, and the discipline of applying that label the same way every time is what makes the resulting report trustworthy, cookie or no cookie.</p>
+
+ <h2 id="checklist">A quick pre-launch UTM checklist</h2>
+ <p>Before a campaign goes live, run through a short list. Confirm the destination loads and the tagged URL opens the intended page. Check that source, medium, and campaign are all present and spelled the way the dictionary says. Make sure the values are lowercase and that an existing query string is joined with an ampersand, not a second question mark. Keep any fragment like <code>#pricing</code> at the end. Finally, open the report after launch and confirm the values appear where you expect, grouped under the right channel. Five minutes of checking prevents a month of explaining a broken row. If you are tagging many links at once, build them in a batch and spot-check a sample rather than opening every URL by hand, then download the list so your team has a record of what went out.</p>
+
+ <h2 id="faq">Frequently asked questions</h2>
+ <div class="faq">
+ <details><summary>Which UTM parameters should I always use?</summary><p>Google recommends using <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> on custom campaign URLs. Add <code>utm_content</code> or <code>utm_term</code> when they help answer a specific reporting question.</p></details>
+ <details><summary>Are UTM values case-sensitive?</summary><p>Yes. Google Analytics treats different capitalization as different values, so choose a standard such as lowercase and apply it consistently.</p></details>
+ <details><summary>Do UTM tags show which campaign caused a sale?</summary><p>They identify campaign details associated with tagged visits in analytics; by themselves, they do not prove that a campaign caused a conversion. Consider attribution limits and other evidence when making budget decisions.</p></details>
+ <details><summary>Should I manually add UTMs to Google Ads?</summary><p>If Google Ads is linked to Analytics, Google recommends auto-tagging for the integration. Manual tags may still be useful for specific reporting needs, but use them deliberately and verify which values Analytics applies when both methods are present.</p></details>
+ <details><summary>Can I put an email address in a UTM parameter?</summary><p>No. Do not put personal information in URLs. Analytics collects page URLs and query parameters, and Google policies prohibit sending personally identifiable information to Analytics.</p></details>
+ </div>
+
+ <h2 id="sources">Official sources</h2>
+ <p>Google Analytics documentation, checked at the time of writing.</p>
+ <ul>
+ <li><a href="https://support.google.com/analytics/answer/10917952?hl=en" rel="noopener" target="_blank">Google Analytics: URL builders and UTM best practices</a></li>
+ <li><a href="https://support.google.com/analytics/answer/11242870?hl=en" rel="noopener" target="_blank">Google Analytics: manual tagging and auto-tagging</a></li>
+ <li><a href="https://ga-dev-tools.web.app/ga4/campaign-url-builder/" rel="noopener" target="_blank">Google Analytics Campaign URL Builder</a></li>
+ <li><a href="https://support.google.com/analytics/answer/6366371?hl=en" rel="noopener" target="_blank">Google Analytics: avoid sending personally identifiable information</a></li>
+ </ul>
+ </article>
+ </div>
 </BaseLayout>

@@ -5,119 +5,119 @@ const title = "Content Writing Tips for Marketers: Write Clearer Copy";
 const description = "Improve marketing content with practical writing and editing techniques for clearer answers, stronger evidence, useful examples, and accessible pages.";
 const canonical = "https://martech.blog/blog/content-writing-tips-for-marketers/";
 const faqs = [
-  { question: "What makes marketing content easy to read?", answer: "Clear marketing content answers a specific question, explains unfamiliar terms, uses descriptive headings, and gives concrete examples. It also makes important qualifications and next steps easy to find." },
-  { question: "How do you make marketing writing less generic?", answer: "Replace broad claims with a specific reader task, a verifiable fact, an example, or a practical decision. Explain the conditions and trade-offs that affect the advice, and remove sentences that do not help the reader." },
-  { question: "Should you write for people or search engines?", answer: "Write for the people who need the answer, then make the page easy for search engines to understand with accurate titles, descriptive headings, useful links, and accessible content. Do not repeat keywords at the expense of clarity." },
-  { question: "How long should a marketing article be?", answer: "Use the space needed to answer the reader's question accurately and completely. A complicated decision may need more detail than a simple definition. Do not add repetition solely to hit a word count." },
-  { question: "Can AI edit marketing copy?", answer: "A writing assistant can suggest edits or help identify confusing passages, but a person must check facts, preserve the original meaning, verify sources and permissions, and follow data-handling rules. A fluent sentence is not proof that its claim is true." },
-  { question: "What should a content editor check before publication?", answer: "Check that the page answers its intended question, its material claims have reliable support, examples and quotations are accurate and approved, links work, and the published format is accessible. Assign an owner to review it when underlying information changes." }
+ { question: "What makes marketing content easy to read?", answer: "Clear marketing content answers a specific question, explains unfamiliar terms, uses descriptive headings, and gives concrete examples. It also makes important qualifications and next steps easy to find." },
+ { question: "How do you make marketing writing less generic?", answer: "Replace broad claims with a specific reader task, a verifiable fact, an example, or a practical decision. Explain the conditions and trade-offs that affect the advice, and remove sentences that do not help the reader." },
+ { question: "Should you write for people or search engines?", answer: "Write for the people who need the answer, then make the page easy for search engines to understand with accurate titles, descriptive headings, useful links, and accessible content. Do not repeat keywords at the expense of clarity." },
+ { question: "How long should a marketing article be?", answer: "Use the space needed to answer the reader's question accurately and completely. A complicated decision may need more detail than a simple definition. Do not add repetition solely to hit a word count." },
+ { question: "Can AI edit marketing copy?", answer: "A writing assistant can suggest edits or help identify confusing passages, but a person must check facts, preserve the original meaning, verify sources and permissions, and follow data-handling rules. A fluent sentence is not proof that its claim is true." },
+ { question: "What should a content editor check before publication?", answer: "Check that the page answers its intended question, its material claims have reliable support, examples and quotations are accurate and approved, links work, and the published format is accessible. Assign an owner to review it when underlying information changes." }
 ];
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
-    { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+ ]
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content writing tips for marketers</span></nav>
-    <span class="eyebrow">Content writing</span>
-    <h1>Content writing tips for marketers: make the answer clear</h1>
-    <p class="lead">Good marketing writing helps a reader understand a problem and decide what to do next. Start with their question, answer it directly, and support the answer with evidence and useful examples. Then edit for clarity, accuracy, and the conditions that could change the advice.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout">
-    <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-      <li><a href="#question">Start with a question</a></li><li><a href="#answer">Answer before explaining</a></li>
-      <li><a href="#specific">Replace vague claims</a></li><li><a href="#evidence">Use evidence carefully</a></li>
-      <li><a href="#examples">Write useful examples</a></li><li><a href="#structure">Organize for scanning</a></li>
-      <li><a href="#sentences">Edit sentences</a></li><li><a href="#links">Make next steps clear</a></li>
-      <li><a href="#example">A worked edit</a></li><li><a href="#review">Review the published page</a></li>
-      <li><a href="#tools">Use writing tools responsibly</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
-    </ol></div></aside>
-    <article class="article prose">
-      <h2 id="question">What should you decide before writing?</h2>
-      <p>Write down the question your reader needs answered and the task behind it. “What is CRM data migration?” calls for a definition and an explanation of the process. “How do I prepare contact records for migration?” calls for decisions, owners, and checks. Both can mention the same terms, but they should not give the same answer.</p>
-      <p>Identify the reader's starting point. A marketing operations specialist may already know what a field mapping is, while a business owner may need a short explanation. Do not remove necessary detail to make a page sound simple; define the term and then show why it matters.</p>
-      <p>Decide what the page can support with evidence. If you cannot verify a vendor's price or feature, do not build the argument around it. If you have an approved customer story, explain its actual context rather than treating one result as a guarantee for everyone.</p>
-      <p>Finally, identify a useful next step. It might be a related guide, a checklist, a conversation with a technical owner, or a request to compare options. The next step should follow from the answer, not appear as an unrelated sales message.</p>
-      <p>If you are planning an entire program rather than editing one piece, use our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. For a first asset, the <a href="/blog/content-creation-for-beginners/">beginner's content creation guide</a> covers the wider process.</p>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content writing tips for marketers</span></nav>
+ <span class="eyebrow">Content writing</span>
+ <h1>Content writing tips for marketers: make the answer clear</h1>
+ <p class="lead">Good marketing writing helps a reader understand a problem and decide what to do next. Start with their question, answer it directly, and support the answer with evidence and useful examples. Then edit for clarity, accuracy, and the conditions that could change the advice.</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout">
+ <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#question">Start with a question</a></li><li><a href="#answer">Answer before explaining</a></li>
+ <li><a href="#specific">Replace vague claims</a></li><li><a href="#evidence">Use evidence carefully</a></li>
+ <li><a href="#examples">Write useful examples</a></li><li><a href="#structure">Organize for scanning</a></li>
+ <li><a href="#sentences">Edit sentences</a></li><li><a href="#links">Make next steps clear</a></li>
+ <li><a href="#example">A worked edit</a></li><li><a href="#review">Review the published page</a></li>
+ <li><a href="#tools">Use writing tools responsibly</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ </ol></div></aside>
+ <article class="article prose">
+ <h2 id="question">What should you decide before writing?</h2>
+ <p>Write down the question your reader needs answered and the task behind it. “What is CRM data migration?” calls for a definition and an explanation of the process. “How do I prepare contact records for migration?” calls for decisions, owners, and checks. Both can mention the same terms, but they should not give the same answer.</p>
+ <p>Identify the reader's starting point. A marketing operations specialist may already know what a field mapping is, while a business owner may need a short explanation. Do not remove necessary detail to make a page sound simple; define the term and then show why it matters.</p>
+ <p>Decide what the page can support with evidence. If you cannot verify a vendor's price or feature, do not build the argument around it. If you have an approved customer story, explain its actual context rather than treating one result as a guarantee for everyone.</p>
+ <p>Finally, identify a useful next step. It might be a related guide, a checklist, a conversation with a technical owner, or a request to compare options. The next step should follow from the answer, not appear as an unrelated sales message.</p>
+ <p>If you are planning an entire program rather than editing one piece, use our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. For a first asset, the <a href="/blog/content-creation-for-beginners/">beginner's content creation guide</a> covers the wider process.</p>
 
-      <h2 id="answer">How do you answer a question without making readers wait?</h2>
-      <p>Put the answer near the question. If the heading asks how to choose a format, begin with the decision criteria: the reader's task, evidence, accessibility needs, and maintenance effort. The following paragraphs can explain each criterion and show a practical example.</p>
-      <p>Answer-first does not mean stripping away nuance. If an answer depends on the system, contract, location, or other condition, say so early. A confident but incomplete sentence is not more helpful than an accurate sentence that acknowledges what must be checked.</p>
-      <p>Avoid opening every section with a broad statement about how important the topic is. The heading already tells the reader what they came to learn. Use the first sentence to make progress, then provide the detail needed to understand or apply it.</p>
-      <p>For instructions, tell the reader what they need before the first step and what success looks like. If a step can fail, describe the likely check or the person who can help. Do not assume the reader has access to a screen or permission level that may differ in their organization.</p>
+ <h2 id="answer">How do you answer a question without making readers wait?</h2>
+ <p>Put the answer near the question. If the heading asks how to choose a format, begin with the decision criteria: the reader's task, evidence, accessibility needs, and maintenance effort. The following paragraphs can explain each criterion and show a practical example.</p>
+ <p>Answer-first does not mean stripping away nuance. If an answer depends on the system, contract, location, or other condition, say so early. A confident but incomplete sentence is not more helpful than an accurate sentence that acknowledges what must be checked.</p>
+ <p>Avoid opening every section with a broad statement about how important the topic is. The heading already tells the reader what they came to learn. Use the first sentence to make progress, then provide the detail needed to understand or apply it.</p>
+ <p>For instructions, tell the reader what they need before the first step and what success looks like. If a step can fail, describe the likely check or the person who can help. Do not assume the reader has access to a screen or permission level that may differ in their organization.</p>
 
-      <h2 id="specific">How do you replace vague marketing language?</h2>
-      <p>Look for claims that sound positive but do not explain an action, condition, or result. “Improve your workflow with seamless integration” does not tell a buyer which data moves, who controls it, or what happens when a sync fails. Those are questions an informed evaluation needs to address.</p>
-      <p>Replace the vague phrase with the specific information you can verify. You might explain that a documented connection transfers selected fields, identify the configuration required, and link to current technical documentation. If the documentation does not answer a question, acknowledge the gap rather than guessing.</p>
-      <div class="table-wrap"><table><thead><tr><th scope="col">Weak draft</th><th scope="col">Question to ask</th><th scope="col">A more useful direction</th></tr></thead><tbody>
-        <tr><td>“Our content drives growth.”</td><td>What action or evidence supports that claim?</td><td>Explain the intended task and cite an approved, defined result if one exists.</td></tr>
-        <tr><td>“The platform integrates seamlessly.”</td><td>Which systems and fields are involved?</td><td>Describe the verified connection, prerequisites, and limits.</td></tr>
-        <tr><td>“Customers love this feature.”</td><td>Whose feedback is available and approved?</td><td>Use a specific permitted quotation or remove the claim.</td></tr>
-        <tr><td>“Use data to optimize content.”</td><td>Which decision will the data inform?</td><td>Name a signal, the decision it supports, and its limitations.</td></tr>
-      </tbody></table></div>
-      <p>The examples are editing prompts, not claims about a particular product. The right replacement depends on what you can establish. Sometimes the most accurate edit is to delete the sentence.</p>
-      <p>Be wary of absolute terms such as “always,” “guarantees,” and “the only.” They can conceal a condition that matters. A more precise statement may be less dramatic, but it gives the reader a better basis for a decision.</p>
+ <h2 id="specific">How do you replace vague marketing language?</h2>
+ <p>Look for claims that sound positive but do not explain an action, condition, or result. “Improve your workflow with seamless integration” does not tell a buyer which data moves, who controls it, or what happens when a sync fails. Those are questions an informed evaluation needs to address.</p>
+ <p>Replace the vague phrase with the specific information you can verify. You might explain that a documented connection transfers selected fields, identify the configuration required, and link to current technical documentation. If the documentation does not answer a question, acknowledge the gap rather than guessing.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Weak draft</th><th scope="col">Question to ask</th><th scope="col">A more useful direction</th></tr></thead><tbody>
+ <tr><td>“Our content drives growth.”</td><td>What action or evidence supports that claim?</td><td>Explain the intended task and cite an approved, defined result if one exists.</td></tr>
+ <tr><td>“The platform integrates seamlessly.”</td><td>Which systems and fields are involved?</td><td>Describe the verified connection, prerequisites, and limits.</td></tr>
+ <tr><td>“Customers love this feature.”</td><td>Whose feedback is available and approved?</td><td>Use a specific permitted quotation or remove the claim.</td></tr>
+ <tr><td>“Use data to optimize content.”</td><td>Which decision will the data inform?</td><td>Name a signal, the decision it supports, and its limitations.</td></tr>
+ </tbody></table></div>
+ <p>The examples are editing prompts, not claims about a particular product. The right replacement depends on what you can establish. Sometimes the most accurate edit is to delete the sentence.</p>
+ <p>Be wary of absolute terms such as “always,” “guarantees,” and “the only.” They can conceal a condition that matters. A more precise statement may be less dramatic, but it gives the reader a better basis for a decision.</p>
 
-      <h2 id="evidence">How should you use evidence and sources?</h2>
-      <p>Choose a source that supports the exact statement you are making. A vendor's product page can establish what the vendor currently says a feature does; it does not automatically prove that every customer achieved a particular result. A survey can describe its respondents, but its finding should not be presented as a fact about everyone.</p>
-      <p>Put important context close to the claim: who was studied, when, what was measured, and any limitation that changes the interpretation. A source link helps readers inspect the detail, but a link alone does not repair a misleading summary.</p>
-      <p>Use current primary documentation for plan terms, product behavior, and official guidance when available. Record when you checked it and who will revisit the page. If a source changes, the owner can assess whether the published claim and related assets need correction.</p>
-      <p>Do not invent personal experience. If your article is based on vendor documentation rather than hands-on testing, say so. If you have not used a product, do not describe an interface or support experience as something your team observed.</p>
-      <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a> asks publishers to consider clear sourcing, factual accuracy, and the value a page adds beyond repeating other sources. Use that as a prompt to examine your own draft, not as a guarantee of ranking.</p>
+ <h2 id="evidence">How should you use evidence and sources?</h2>
+ <p>Choose a source that supports the exact statement you are making. A vendor's product page can establish what the vendor currently says a feature does; it does not automatically prove that every customer achieved a particular result. A survey can describe its respondents, but its finding should not be presented as a fact about everyone.</p>
+ <p>Put important context close to the claim: who was studied, when, what was measured, and any limitation that changes the interpretation. A source link helps readers inspect the detail, but a link alone does not repair a misleading summary.</p>
+ <p>Use current primary documentation for plan terms, product behavior, and official guidance when available. Record when you checked it and who will revisit the page. If a source changes, the owner can assess whether the published claim and related assets need correction.</p>
+ <p>Do not invent personal experience. If your article is based on vendor documentation rather than hands-on testing, say so. If you have not used a product, do not describe an interface or support experience as something your team observed.</p>
+ <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a> asks publishers to consider clear sourcing, factual accuracy, and the value a page adds beyond repeating other sources. Use that as a prompt to examine your own draft, not as a guarantee of ranking.</p>
 
-      <h2 id="examples">What makes an example useful rather than decorative?</h2>
-      <p>An example should expose a decision or difficulty the reader can recognize. Name the starting situation, the action, the relevant constraint, and what the person should check next. A hypothetical example is fine when it is labeled and used to illustrate a process rather than prove an outcome.</p>
-      <p>For instance, imagine a team connecting a CRM to an email platform. Marketing wants the email platform to update a preference field, while sales relies on the CRM record. The team needs to decide which system owns the field and who approves exceptions. That scenario illustrates a real type of decision without claiming a particular customer's result.</p>
-      <p>A real example needs a different standard. Confirm permission to name the organization, quote individuals, show screenshots, and report results. Check that the metric, timeframe, baseline, and any relevant limitations are approved and understandable. If those details cannot be published, narrow the example or use a labeled hypothetical scenario.</p>
-      <p>Keep examples proportionate. A long story that repeats the same lesson can obscure the instruction. A useful example gives enough context for the reader to see how to adapt the idea and where the analogy may stop applying.</p>
+ <h2 id="examples">What makes an example useful rather than decorative?</h2>
+ <p>An example should expose a decision or difficulty the reader can recognize. Name the starting situation, the action, the relevant constraint, and what the person should check next. A hypothetical example is fine when it is labeled and used to illustrate a process rather than prove an outcome.</p>
+ <p>For instance, imagine a team connecting a CRM to an email platform. Marketing wants the email platform to update a preference field, while sales relies on the CRM record. The team needs to decide which system owns the field and who approves exceptions. That scenario illustrates a real type of decision without claiming a particular customer's result.</p>
+ <p>A real example needs a different standard. Confirm permission to name the organization, quote individuals, show screenshots, and report results. Check that the metric, timeframe, baseline, and any relevant limitations are approved and understandable. If those details cannot be published, narrow the example or use a labeled hypothetical scenario.</p>
+ <p>Keep examples proportionate. A long story that repeats the same lesson can obscure the instruction. A useful example gives enough context for the reader to see how to adapt the idea and where the analogy may stop applying.</p>
 
-      <h2 id="structure">How should you organize a page for scanning?</h2>
-      <p>Use headings that describe the information beneath them. “How do you check field ownership?” is more useful than “The next level.” A reader should be able to scan the headings and locate the part relevant to their task without reading every paragraph.</p>
-      <p>Group related points together and use lists when the items genuinely belong in a sequence or set. Use a table for consistent comparisons, with headings that explain each column. Follow the table with the conclusion and any qualification that would be easy to overlook.</p>
-      <p>Make link text describe the destination. “Review the <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a>” gives a reader more information than “click here.” Ensure the destination actually helps with the task described in the surrounding sentence.</p>
-      <p>The <a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C accessibility principles</a> explain why meaningful structure and text alternatives matter for people using different devices and assistive technologies. Good organization helps many readers, but it does not replace testing the actual page.</p>
-      <p>Keep essential information in text rather than only in a graphic. If a chart supports a decision, explain the key values and their meaning nearby. If a screenshot shows a step, describe the action and expected result so the instruction is not dependent on seeing the image.</p>
+ <h2 id="structure">How should you organize a page for scanning?</h2>
+ <p>Use headings that describe the information beneath them. “How do you check field ownership?” is more useful than “The next level.” A reader should be able to scan the headings and locate the part relevant to their task without reading every paragraph.</p>
+ <p>Group related points together and use lists when the items genuinely belong in a sequence or set. Use a table for consistent comparisons, with headings that explain each column. Follow the table with the conclusion and any qualification that would be easy to overlook.</p>
+ <p>Make link text describe the destination. “Review the <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a>” gives a reader more information than “click here.” Ensure the destination actually helps with the task described in the surrounding sentence.</p>
+ <p>The <a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C accessibility principles</a> explain why meaningful structure and text alternatives matter for people using different devices and assistive technologies. Good organization helps many readers, but it does not replace testing the actual page.</p>
+ <p>Keep essential information in text rather than only in a graphic. If a chart supports a decision, explain the key values and their meaning nearby. If a screenshot shows a step, describe the action and expected result so the instruction is not dependent on seeing the image.</p>
 
-      <h2 id="sentences">How do you edit sentences without losing meaning?</h2>
-      <p>Read each sentence for the action it communicates. Prefer a named actor when it clarifies responsibility: “The operations owner checks the mapping” is easier to assign than “The mapping should be checked.” Passive voice is appropriate when the actor is unknown or less important; the goal is clarity, not a mechanical ban.</p>
-      <p>Replace unnecessary abstractions with the thing they describe. Instead of “facilitate alignment,” explain which people need to agree on which decision. Instead of “leverage data,” name the evidence and the decision it informs. Keep technical terms when they are necessary, and explain them where a reader may be unfamiliar.</p>
-      <p>Break up a sentence when it contains several independent decisions. Do not force every sentence to be short, though. A longer sentence can carry a necessary condition more naturally than several fragments. Read the paragraph aloud and check whether the relationship between ideas is clear.</p>
-      <p>Remove repetition across the page, not just within a paragraph. If three sections repeat that teams need an owner, decide where the explanation belongs and use the other sections to describe distinct responsibilities. A concise link can connect the ideas without copying the same advice.</p>
-      <p>Check that an edit has not changed the claim. “Some plans support this feature” is not equivalent to “the platform supports this feature.” A reviewer should compare the final sentence with the source, particularly after shortening, paraphrasing, or using an automated editor.</p>
+ <h2 id="sentences">How do you edit sentences without losing meaning?</h2>
+ <p>Read each sentence for the action it communicates. Prefer a named actor when it clarifies responsibility: “The operations owner checks the mapping” is easier to assign than “The mapping should be checked.” Passive voice is appropriate when the actor is unknown or less important; the goal is clarity, not a mechanical ban.</p>
+ <p>Replace unnecessary abstractions with the thing they describe. Instead of “facilitate alignment,” explain which people need to agree on which decision. Instead of “leverage data,” name the evidence and the decision it informs. Keep technical terms when they are necessary, and explain them where a reader may be unfamiliar.</p>
+ <p>Break up a sentence when it contains several independent decisions. Do not force every sentence to be short, though. A longer sentence can carry a necessary condition more naturally than several fragments. Read the paragraph aloud and check whether the relationship between ideas is clear.</p>
+ <p>Remove repetition across the page, not just within a paragraph. If three sections repeat that teams need an owner, decide where the explanation belongs and use the other sections to describe distinct responsibilities. A concise link can connect the ideas without copying the same advice.</p>
+ <p>Check that an edit has not changed the claim. “Some plans support this feature” is not equivalent to “the platform supports this feature.” A reviewer should compare the final sentence with the source, particularly after shortening, paraphrasing, or using an automated editor.</p>
 
-      <h2 id="links">How do you write a useful call to action?</h2>
-      <p>A call to action should offer the next step that makes sense for the reader. Someone defining a problem may want an explanation or template. Someone comparing vendors may want a checklist of questions. An existing customer may need documentation or a support contact.</p>
-      <p>Describe what the reader will get and what happens next. “Compare the requirements in our checklist” sets a clearer expectation than “unlock your potential.” If a form leads to a sales conversation, say so rather than implying it immediately provides a downloadable resource.</p>
-      <p>Keep the destination consistent with the promise. Test the link and the form in the published page. A persuasive sentence cannot compensate for a broken link, an inaccessible form, or a destination that does not contain the promised information.</p>
-      <p>Not every section needs a button. A relevant contextual link can be enough, and sometimes the most helpful ending is a practical action the reader can take without leaving the page. Match the request to the reader's readiness rather than maximizing the number of calls to action.</p>
+ <h2 id="links">How do you write a useful call to action?</h2>
+ <p>A call to action should offer the next step that makes sense for the reader. Someone defining a problem may want an explanation or template. Someone comparing vendors may want a checklist of questions. An existing customer may need documentation or a support contact.</p>
+ <p>Describe what the reader will get and what happens next. “Compare the requirements in our checklist” sets a clearer expectation than “unlock your potential.” If a form leads to a sales conversation, say so rather than implying it immediately provides a downloadable resource.</p>
+ <p>Keep the destination consistent with the promise. Test the link and the form in the published page. A persuasive sentence cannot compensate for a broken link, an inaccessible form, or a destination that does not contain the promised information.</p>
+ <p>Not every section needs a button. A relevant contextual link can be enough, and sometimes the most helpful ending is a practical action the reader can take without leaving the page. Match the request to the reader's readiness rather than maximizing the number of calls to action.</p>
 
-      <h2 id="example">What does a practical edit look like?</h2>
-      <p>Consider this fictional draft: “A powerful integration creates seamless alignment across your entire marketing stack, enabling better results.” It sounds confident, but it does not name the integration, the data involved, or the result. A reader cannot tell what to check before using it.</p>
-      <p>Suppose the writer can verify that the connection transfers selected contact fields, and that an administrator configures the mappings. A clearer version would be: “Before enabling the connection, ask an administrator to confirm which contact fields should sync and which system owns each value.” The sentence gives the reader an action without claiming an unverified outcome.</p>
-      <p>The full page should still explain where to find the current configuration instructions, what permissions are required, and what to do if a field conflicts. The example is hypothetical; the writer would need to verify those details for the actual product before publication.</p>
-      <p>Notice what changed: the edit replaced a broad benefit with a decision, named an owner, and avoided a claim about results. It did not merely substitute one fashionable adjective for another.</p>
+ <h2 id="example">What does a practical edit look like?</h2>
+ <p>Consider this fictional draft: “A powerful integration creates seamless alignment across your entire marketing stack, enabling better results.” It sounds confident, but it does not name the integration, the data involved, or the result. A reader cannot tell what to check before using it.</p>
+ <p>Suppose the writer can verify that the connection transfers selected contact fields, and that an administrator configures the mappings. A clearer version would be: “Before enabling the connection, ask an administrator to confirm which contact fields should sync and which system owns each value.” The sentence gives the reader an action without claiming an unverified outcome.</p>
+ <p>The full page should still explain where to find the current configuration instructions, what permissions are required, and what to do if a field conflicts. The example is hypothetical; the writer would need to verify those details for the actual product before publication.</p>
+ <p>Notice what changed: the edit replaced a broad benefit with a decision, named an owner, and avoided a claim about results. It did not merely substitute one fashionable adjective for another.</p>
 
-      <h2 id="review">What should an editor check before publishing?</h2>
-      <p>Review in passes. First, check whether the page answers the intended question and whether its sections belong in a useful order. Next, check facts and supporting sources. Then edit sentences, headings, links, and examples. A spelling pass cannot resolve a missing limitation or an unsupported claim.</p>
-      <p>Ask a subject expert to check the details that could affect a reader's decision. Give them the supporting evidence and enough time to identify missing conditions. If a source is ambiguous, revise the claim or identify the uncertainty instead of asking the reviewer to approve a guess.</p>
-      <p>Inspect the rendered page. Confirm that links work, tables remain usable, images have appropriate alternatives, and the content can be read on a narrow screen. A well-written document can become confusing when its headings, spacing, or links are lost during publishing.</p>
-      <p>Assign a maintenance owner and review trigger. A product update, corrected source, changed price, or recurring reader question may require an earlier update than the planned review date. Record the source and decision so the next editor does not have to reconstruct the work.</p>
+ <h2 id="review">What should an editor check before publishing?</h2>
+ <p>Review in passes. First, check whether the page answers the intended question and whether its sections belong in a useful order. Next, check facts and supporting sources. Then edit sentences, headings, links, and examples. A spelling pass cannot resolve a missing limitation or an unsupported claim.</p>
+ <p>Ask a subject expert to check the details that could affect a reader's decision. Give them the supporting evidence and enough time to identify missing conditions. If a source is ambiguous, revise the claim or identify the uncertainty instead of asking the reviewer to approve a guess.</p>
+ <p>Inspect the rendered page. Confirm that links work, tables remain usable, images have appropriate alternatives, and the content can be read on a narrow screen. A well-written document can become confusing when its headings, spacing, or links are lost during publishing.</p>
+ <p>Assign a maintenance owner and review trigger. A product update, corrected source, changed price, or recurring reader question may require an earlier update than the planned review date. Record the source and decision so the next editor does not have to reconstruct the work.</p>
 
-      <h2 id="tools">How can writing tools help without replacing judgment?</h2>
-      <p>Spelling and grammar tools can catch errors; a writing assistant can suggest a structure or a shorter sentence. Treat those suggestions as proposals. They may change a qualification, remove an important distinction, invent a source, or produce copy that sounds fluent while saying very little.</p>
-      <p>Use only tools and inputs permitted by your organization's data policies. Customer conversations, internal roadmaps, and unpublished research may require special handling. When permission to enter the material is unclear, do not upload it until the responsible owner resolves the question.</p>
-      <p>Check generated statements against the actual source, not against another generated summary. Confirm quotations word for word and verify permission. If the tool adds a result or a product capability that the source does not support, remove it.</p>
-      <p>Finish by reading the piece as the person who needs the answer. Can they identify the decision, understand the limits, and take a sensible next step? If not, revise the substance before polishing the tone. Our <a href="/blog/content-marketing-measurement/">content measurement guide</a> can help you learn whether the published answer serves its intended task.</p>
+ <h2 id="tools">How can writing tools help without replacing judgment?</h2>
+ <p>Spelling and grammar tools can catch errors; a writing assistant can suggest a structure or a shorter sentence. Treat those suggestions as proposals. They may change a qualification, remove an important distinction, invent a source, or produce copy that sounds fluent while saying very little.</p>
+ <p>Use only tools and inputs permitted by your organization's data policies. Customer conversations, internal roadmaps, and unpublished research may require special handling. When permission to enter the material is unclear, do not upload it until the responsible owner resolves the question.</p>
+ <p>Check generated statements against the actual source, not against another generated summary. Confirm quotations word for word and verify permission. If the tool adds a result or a product capability that the source does not support, remove it.</p>
+ <p>Finish by reading the piece as the person who needs the answer. Can they identify the decision, understand the limits, and take a sensible next step? If not, revise the substance before polishing the tone. Our <a href="/blog/content-marketing-measurement/">content measurement guide</a> can help you learn whether the published answer serves its intended task.</p>
 
-      <h2 id="faq">Frequently asked questions</h2>
-      {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
-      <h2 id="sources">Sources and further reading</h2>
-      <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li></ul>
-    </article>
-  </div>
+ <h2 id="faq">Frequently asked questions</h2>
+ {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+ <h2 id="sources">Sources and further reading</h2>
+ <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li></ul>
+ </article>
+ </div>
 </BaseLayout>

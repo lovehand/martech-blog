@@ -7,101 +7,101 @@ const canonical = "https://martech.blog/blog/marketing-kpis/";
 const published = "2026-12-05";
 const summary = "A crowded dashboard can tell you that activity happened without telling you what to do next. Marketing KPIs solve that problem when each one connects a business objective to a decision, has a clear definition, and comes with an owner. Start with the decision, then choose the smallest useful set of measures.";
 const faqs = [
-  ["What is a marketing KPI?", "A marketing KPI is a measurable indicator selected to help assess progress toward a specific marketing or business objective. It needs a defined calculation, time period, source, and owner to be useful."],
-  ["How many marketing KPIs should a team track?", "There is no universal number. Choose enough to make the decisions at hand and detect important trade-offs, but avoid putting every available metric on an executive dashboard."],
-  ["What is the difference between a KPI and a metric?", "A metric is a measurement; a KPI is a metric selected as especially important to a particular objective. The same measurement can be a KPI for one team and a diagnostic for another."],
-  ["Is cost per lead the same as customer acquisition cost?", "No. Cost per lead divides the defined cost by the defined leads. Customer acquisition cost divides the defined acquisition cost by new customers. Neither number is comparable without consistent cost and counting rules."],
-  ["Does an attributed conversion prove marketing caused a sale?", "No. Attribution assigns credit according to a model and available data. Measuring incremental impact requires a suitable causal comparison, and even an experiment has design and measurement limits."],
-  ["What should you do when a KPI looks wrong?", "Check the definition, collection, date range, filters, and recent changes before making a decision. Document the issue, consult the data owner, and label unreliable figures rather than filling gaps with estimates presented as facts."]
+ ["What is a marketing KPI?", "A marketing KPI is a measurable indicator selected to help assess progress toward a specific marketing or business objective. It needs a defined calculation, time period, source, and owner to be useful."],
+ ["How many marketing KPIs should a team track?", "There is no universal number. Choose enough to make the decisions at hand and detect important trade-offs, but avoid putting every available metric on an executive dashboard."],
+ ["What is the difference between a KPI and a metric?", "A metric is a measurement; a KPI is a metric selected as especially important to a particular objective. The same measurement can be a KPI for one team and a diagnostic for another."],
+ ["Is cost per lead the same as customer acquisition cost?", "No. Cost per lead divides the defined cost by the defined leads. Customer acquisition cost divides the defined acquisition cost by new customers. Neither number is comparable without consistent cost and counting rules."],
+ ["Does an attributed conversion prove marketing caused a sale?", "No. Attribution assigns credit according to a model and available data. Measuring incremental impact requires a suitable causal comparison, and even an experiment has design and measurement limits."],
+ ["What should you do when a KPI looks wrong?", "Check the definition, collection, date range, filters, and recent changes before making a decision. Document the issue, consult the data owner, and label unreliable figures rather than filling gaps with estimates presented as facts."]
 ];
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
-    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+ ]
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Marketing KPIs</span></nav>
-    <span class="eyebrow">Marketing measurement</span><h1>Marketing KPIs: choose numbers that help you decide</h1>
-    <p class="lead">{summary}</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-    <li><a href="#purpose">What makes a useful KPI?</a></li><li><a href="#select">How do you choose?</a></li><li><a href="#examples">Which measures fit the goal?</a></li><li><a href="#definitions">How do you define a metric?</a></li><li><a href="#quality">How do you check quality?</a></li><li><a href="#cost">How do you compare costs?</a></li><li><a href="#attribution">What does attribution mean?</a></li><li><a href="#dashboard">What belongs on a dashboard?</a></li><li><a href="#example">A worked example</a></li><li><a href="#review">How do you run a review?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
-  </ol></div></aside><article class="article prose">
-    <h2 id="purpose">What makes a marketing KPI useful?</h2>
-    <p>A marketing KPI is a measurement selected because it helps you assess an important objective. It is not automatically more accurate than another metric. Its value comes from the decision it supports and the care taken to define and interpret it.</p>
-    <p>Suppose a team wants to improve the quality of sales inquiries. The number of form submissions tells it how much activity was recorded, but it does not distinguish an appropriate prospect from a duplicate or support request. A qualified-inquiry count, paired with the total number received, provides a more useful starting point.</p>
-    <p>That distinction matters because increasing one number can make another worse. A campaign that lowers the cost per submission may also attract people the team cannot serve. Keep the quality measure alongside the cost measure so the cheaper result is not mistaken for a better business outcome.</p>
-    <p>This guide covers marketing decisions across channels. For the narrower question of evaluating articles and other resources, use our <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a>. For a technology investment, see the <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Marketing KPIs</span></nav>
+ <span class="eyebrow">Marketing measurement</span><h1>Marketing KPIs: choose numbers that help you decide</h1>
+ <p class="lead">{summary}</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#purpose">What makes a useful KPI?</a></li><li><a href="#select">How do you choose?</a></li><li><a href="#examples">Which measures fit the goal?</a></li><li><a href="#definitions">How do you define a metric?</a></li><li><a href="#quality">How do you check quality?</a></li><li><a href="#cost">How do you compare costs?</a></li><li><a href="#attribution">What does attribution mean?</a></li><li><a href="#dashboard">What belongs on a dashboard?</a></li><li><a href="#example">A worked example</a></li><li><a href="#review">How do you run a review?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ </ol></div></aside><article class="article prose">
+ <h2 id="purpose">What makes a marketing KPI useful?</h2>
+ <p>A marketing KPI is a measurement selected because it helps you assess an important objective. It is not automatically more accurate than another metric. Its value comes from the decision it supports and the care taken to define and interpret it.</p>
+ <p>Suppose a team wants to improve the quality of sales inquiries. The number of form submissions tells it how much activity was recorded, but it does not distinguish an appropriate prospect from a duplicate or support request. A qualified-inquiry count, paired with the total number received, provides a more useful starting point.</p>
+ <p>That distinction matters because increasing one number can make another worse. A campaign that lowers the cost per submission may also attract people the team cannot serve. Keep the quality measure alongside the cost measure so the cheaper result is not mistaken for a better business outcome.</p>
+ <p>This guide covers marketing decisions across channels. For the narrower question of evaluating articles and other resources, use our <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a>. For a technology investment, see the <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
 
-    <h2 id="select">How do you choose KPIs from a business objective?</h2>
-    <p>Write the decision in plain language before opening the analytics platform. “Which audience should receive more of next quarter's budget?” is more useful than “Improve the dashboard.” The decision identifies who needs the information and when they need it.</p>
-    <p>Next, describe the outcome and the audience. A retention team may want eligible customers to renew; a demand team may want inquiries that sales can genuinely pursue. Agree on what counts before setting a target, otherwise each department may report a different version of success.</p>
-    <p>Choose an outcome measure and at least one diagnostic or guardrail. If the outcome is qualified inquiries, total submissions and the qualification rate can help explain a change. A guardrail might be response time or the proportion of inquiries rejected because the service was unavailable.</p>
-    <p>Finally, identify a responsible owner and a review date. The owner need not control every influence on the number, but should be able to explain its definition, identify the data source, and bring an informed recommendation to the review.</p>
-    <p>A KPI is not a forecast or a promise. If you have little history, start with a baseline and a range of plausible outcomes. Revisit the target once you understand measurement gaps and the effort required to change the result.</p>
+ <h2 id="select">How do you choose KPIs from a business objective?</h2>
+ <p>Write the decision in plain language before opening the analytics platform. “Which audience should receive more of next quarter's budget?” is more useful than “Improve the dashboard.” The decision identifies who needs the information and when they need it.</p>
+ <p>Next, describe the outcome and the audience. A retention team may want eligible customers to renew; a demand team may want inquiries that sales can genuinely pursue. Agree on what counts before setting a target, otherwise each department may report a different version of success.</p>
+ <p>Choose an outcome measure and at least one diagnostic or guardrail. If the outcome is qualified inquiries, total submissions and the qualification rate can help explain a change. A guardrail might be response time or the proportion of inquiries rejected because the service was unavailable.</p>
+ <p>Finally, identify a responsible owner and a review date. The owner need not control every influence on the number, but should be able to explain its definition, identify the data source, and bring an informed recommendation to the review.</p>
+ <p>A KPI is not a forecast or a promise. If you have little history, start with a baseline and a range of plausible outcomes. Revisit the target once you understand measurement gaps and the effort required to change the result.</p>
 
-    <h2 id="examples">Which marketing KPIs fit different goals?</h2>
-    <p>Different decisions require different denominators. The following examples are starting points, not industry benchmarks. Define the population and time period before comparing teams or campaigns.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Decision or goal</th><th scope="col">Potential KPI</th><th scope="col">Useful companion check</th></tr></thead><tbody>
-      <tr><td>Reach a defined audience</td><td>Relevant visits or qualified reach, where measurable</td><td>Audience definition and coverage gaps</td></tr>
-      <tr><td>Generate sales inquiries</td><td>Qualified inquiries under an agreed definition</td><td>Total inquiries, response time, and rejection reasons</td></tr>
-      <tr><td>Improve an acquisition journey</td><td>Completed actions divided by eligible visits</td><td>Tracking health and outcome quality</td></tr>
-      <tr><td>Acquire customers efficiently</td><td>Defined acquisition cost per new customer</td><td>Sales cycle, exclusions, and customer value</td></tr>
-      <tr><td>Support retention</td><td>Renewals divided by customers eligible to renew</td><td>Eligible cohort, cancellations, and contract changes</td></tr>
-    </tbody></table></div>
-    <p>Reach and traffic can be valuable diagnostics when a campaign needs exposure. They become weak stand-alone success measures if they say nothing about whether the people reached could use the offer. Conversely, an early-stage awareness effort may not produce immediate sales, so judge it against its actual purpose rather than an unrelated conversion target.</p>
-    <p>For a service with a long buying cycle, consider leading indicators such as a completed discovery call and later outcomes such as accepted opportunities. Explain how long each measure takes to mature. Comparing a new campaign's early leads with an older campaign's closed customers is not a fair comparison.</p>
+ <h2 id="examples">Which marketing KPIs fit different goals?</h2>
+ <p>Different decisions require different denominators. The following examples are starting points, not industry benchmarks. Define the population and time period before comparing teams or campaigns.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Decision or goal</th><th scope="col">Potential KPI</th><th scope="col">Useful companion check</th></tr></thead><tbody>
+ <tr><td>Reach a defined audience</td><td>Relevant visits or qualified reach, where measurable</td><td>Audience definition and coverage gaps</td></tr>
+ <tr><td>Generate sales inquiries</td><td>Qualified inquiries under an agreed definition</td><td>Total inquiries, response time, and rejection reasons</td></tr>
+ <tr><td>Improve an acquisition journey</td><td>Completed actions divided by eligible visits</td><td>Tracking health and outcome quality</td></tr>
+ <tr><td>Acquire customers efficiently</td><td>Defined acquisition cost per new customer</td><td>Sales cycle, exclusions, and customer value</td></tr>
+ <tr><td>Support retention</td><td>Renewals divided by customers eligible to renew</td><td>Eligible cohort, cancellations, and contract changes</td></tr>
+ </tbody></table></div>
+ <p>Reach and traffic can be valuable diagnostics when a campaign needs exposure. They become weak stand-alone success measures if they say nothing about whether the people reached could use the offer. Conversely, an early-stage awareness effort may not produce immediate sales, so judge it against its actual purpose rather than an unrelated conversion target.</p>
+ <p>For a service with a long buying cycle, consider leading indicators such as a completed discovery call and later outcomes such as accepted opportunities. Explain how long each measure takes to mature. Comparing a new campaign's early leads with an older campaign's closed customers is not a fair comparison.</p>
 
-    <h2 id="definitions">What should a KPI definition include?</h2>
-    <p>Record the name, business question, formula, unit, data source, population, reporting period, owner, and known limitations. Include the action the team will consider when the measure changes. A definition should let a colleague reproduce the number without guessing which filter you used.</p>
-    <p>For example, “qualified inquiry rate” might mean inquiries accepted by sales under a written qualification rule divided by valid inquiries received in the same cohort. Specify how duplicates are handled, whether existing customers are included, and when sales has had enough time to review each inquiry.</p>
-    <p>Choose the denominator deliberately. A session-based rate is not the same as a person-based rate; one person may visit more than once. A rate based on all submissions differs from one based only on reviewed submissions. Both can be legitimate, but their labels must make the distinction visible.</p>
-    <p>Keep a change history for definitions and tracking. If the form changes, a campaign starts targeting a new region, or the sales team revises qualification, note the date. A line chart can appear continuous even though the meaning of its data changed halfway through.</p>
+ <h2 id="definitions">What should a KPI definition include?</h2>
+ <p>Record the name, business question, formula, unit, data source, population, reporting period, owner, and known limitations. Include the action the team will consider when the measure changes. A definition should let a colleague reproduce the number without guessing which filter you used.</p>
+ <p>For example, “qualified inquiry rate” might mean inquiries accepted by sales under a written qualification rule divided by valid inquiries received in the same cohort. Specify how duplicates are handled, whether existing customers are included, and when sales has had enough time to review each inquiry.</p>
+ <p>Choose the denominator deliberately. A session-based rate is not the same as a person-based rate; one person may visit more than once. A rate based on all submissions differs from one based only on reviewed submissions. Both can be legitimate, but their labels must make the distinction visible.</p>
+ <p>Keep a change history for definitions and tracking. If the form changes, a campaign starts targeting a new region, or the sales team revises qualification, note the date. A line chart can appear continuous even though the meaning of its data changed halfway through.</p>
 
-    <h2 id="quality">How can you tell whether the data is trustworthy?</h2>
-    <p>Test collection before drawing conclusions. Submit the form in a controlled way, verify the expected event and CRM record, and check whether duplicate or internal test activity is excluded according to your reporting rules. Coordinate with the people who own consent settings and the receiving system.</p>
-    <p>Google describes a <a href="https://support.google.com/analytics/answer/9267568">key event</a> as an event marking an action important to a business, and its reports can count occurrences; documentation accessed December 5, 2026. A recorded event is evidence that the instrument fired, not automatic proof that a real customer completed a valuable transaction.</p>
-    <p>Analytics, ad platforms, and CRM reports can differ because their scopes, counting rules, attribution models, consent choices, and update times differ. Reconcile what you can by checking a small sample and recording the definitions. Do not silently force totals to match when the systems answer different questions.</p>
-    <p>Check whether a low count makes the rate unstable. One additional qualified inquiry can change a small sample substantially. Show the numerator and denominator with the percentage, and consider a longer period or more qualitative review before making a major budget decision.</p>
+ <h2 id="quality">How can you tell whether the data is trustworthy?</h2>
+ <p>Test collection before drawing conclusions. Submit the form in a controlled way, verify the expected event and CRM record, and check whether duplicate or internal test activity is excluded according to your reporting rules. Coordinate with the people who own consent settings and the receiving system.</p>
+ <p>Google describes a <a href="https://support.google.com/analytics/answer/9267568">key event</a> as an event marking an action important to a business, and its reports can count occurrences; documentation accessed December 5. A recorded event is evidence that the instrument fired, not automatic proof that a real customer completed a valuable transaction.</p>
+ <p>Analytics, ad platforms, and CRM reports can differ because their scopes, counting rules, attribution models, consent choices, and update times differ. Reconcile what you can by checking a small sample and recording the definitions. Do not silently force totals to match when the systems answer different questions.</p>
+ <p>Check whether a low count makes the rate unstable. One additional qualified inquiry can change a small sample substantially. Show the numerator and denominator with the percentage, and consider a longer period or more qualitative review before making a major budget decision.</p>
 
-    <h2 id="cost">How should you calculate marketing costs?</h2>
-    <p>Cost per lead is the specified cost divided by the specified number of leads. Customer acquisition cost uses new customers as its denominator instead. Neither formula determines which expenses belong in the numerator; that is a business decision that must be documented.</p>
-    <p>A paid campaign comparison may include media, agency fees, creative production, landing-page work, and allocated staff time. A broader acquisition calculation may also include relevant sales expenses. State whether taxes, overhead, software, and shared work are included so another team does not compare unlike totals.</p>
-    <p>Match the cost and outcome windows as carefully as your data allows. A campaign can incur costs in one month and produce customers later. For a long sales cycle, report the cohort and its maturity rather than treating a monthly cost divided by that same month's closed customers as a complete picture.</p>
-    <p>Keep a view of absolute volume as well as efficiency. A lower cost per qualified inquiry may not justify cutting another channel if it supplies too few suitable inquiries to support the sales plan. Examine capacity, risk, and quality alongside the average.</p>
+ <h2 id="cost">How should you calculate marketing costs?</h2>
+ <p>Cost per lead is the specified cost divided by the specified number of leads. Customer acquisition cost uses new customers as its denominator instead. Neither formula determines which expenses belong in the numerator; that is a business decision that must be documented.</p>
+ <p>A paid campaign comparison may include media, agency fees, creative production, landing-page work, and allocated staff time. A broader acquisition calculation may also include relevant sales expenses. State whether taxes, overhead, software, and shared work are included so another team does not compare unlike totals.</p>
+ <p>Match the cost and outcome windows as carefully as your data allows. A campaign can incur costs in one month and produce customers later. For a long sales cycle, report the cohort and its maturity rather than treating a monthly cost divided by that same month's closed customers as a complete picture.</p>
+ <p>Keep a view of absolute volume as well as efficiency. A lower cost per qualified inquiry may not justify cutting another channel if it supplies too few suitable inquiries to support the sales plan. Examine capacity, risk, and quality alongside the average.</p>
 
-    <h2 id="attribution">Does a conversion report show what caused the outcome?</h2>
-    <p>No. Attribution allocates observed credit among touchpoints using a model and available records. A person might encounter an ad, read an article, receive a referral, and later contact sales; the reported credit depends on what the system can observe and how it assigns credit.</p>
-    <p>Privacy choices, missing identifiers, offline conversations, and different reporting windows can leave parts of the journey out. Avoid describing an attributed lead as one that would not have existed without that channel. That is a causal claim, not simply a reporting result.</p>
-    <p>When the decision requires evidence of additional impact, consider a suitable comparison or experiment. The design must account for the population, timing, possible contamination, and practical constraints. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains how that question differs from attribution.</p>
-    <p>Until better evidence is available, present the attributed number as an observation with its model and limits. It can still help investigate an experience or allocate operational attention, provided its uncertainty is visible.</p>
+ <h2 id="attribution">Does a conversion report show what caused the outcome?</h2>
+ <p>No. Attribution allocates observed credit among touchpoints using a model and available records. A person might encounter an ad, read an article, receive a referral, and later contact sales; the reported credit depends on what the system can observe and how it assigns credit.</p>
+ <p>Privacy choices, missing identifiers, offline conversations, and different reporting windows can leave parts of the journey out. Avoid describing an attributed lead as one that would not have existed without that channel. That is a causal claim, not simply a reporting result.</p>
+ <p>When the decision requires evidence of additional impact, consider a suitable comparison or experiment. The design must account for the population, timing, possible contamination, and practical constraints. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains how that question differs from attribution.</p>
+ <p>Until better evidence is available, present the attributed number as an observation with its model and limits. It can still help investigate an experience or allocate operational attention, provided its uncertainty is visible.</p>
 
-    <h2 id="dashboard">What belongs on a useful marketing dashboard?</h2>
-    <p>Put the decision, period, and audience at the top. Show the chosen KPI with its numerator and denominator, a relevant comparison, and an explanation of what changed. Include the source and the date the data was refreshed.</p>
-    <p>Use a comparison that fits the question. A prior period can reveal a sudden issue but may be affected by seasonality or a changed campaign. A target shows progress against an agreed plan but is not evidence that the target itself was realistic. A cohort comparison may be more helpful when results mature slowly.</p>
-    <p>Give reviewers a route from the headline number to the diagnostic detail. For example, a decline in qualified inquiries can be explored by source, landing page, and rejection reason where the data supports those breakdowns. Do not show personal information to people who do not need it for their work.</p>
-    <p>Use a short annotation for a tracking outage, product launch, or definition change. The dashboard should prompt a question and identify an owner; it should not imply that a chart alone explains why a result moved.</p>
+ <h2 id="dashboard">What belongs on a useful marketing dashboard?</h2>
+ <p>Put the decision, period, and audience at the top. Show the chosen KPI with its numerator and denominator, a relevant comparison, and an explanation of what changed. Include the source and the date the data was refreshed.</p>
+ <p>Use a comparison that fits the question. A prior period can reveal a sudden issue but may be affected by seasonality or a changed campaign. A target shows progress against an agreed plan but is not evidence that the target itself was realistic. A cohort comparison may be more helpful when results mature slowly.</p>
+ <p>Give reviewers a route from the headline number to the diagnostic detail. For example, a decline in qualified inquiries can be explored by source, landing page, and rejection reason where the data supports those breakdowns. Do not show personal information to people who do not need it for their work.</p>
+ <p>Use a short annotation for a tracking outage, product launch, or definition change. The dashboard should prompt a question and identify an owner; it should not imply that a chart alone explains why a result moved.</p>
 
-    <h2 id="example">What does a simple KPI plan look like?</h2>
-    <p>Imagine a fictional CRM consultancy deciding whether to continue a paid campaign. It agrees that an inquiry is qualified when the prospect needs a supported service and has supplied enough information for a sales conversation. Sales records the decision and reason for every valid inquiry.</p>
-    <p>In one illustrative cohort, the campaign records 40 valid inquiries, of which 12 are qualified after review. The qualification rate is 30%: 12 divided by 40. If the specified campaign and management cost is $3,000, the cost per valid inquiry is $75 and the cost per qualified inquiry is $250. These are examples, not benchmarks or actual results.</p>
-    <p>Before reallocating budget, the team checks whether every inquiry received a timely review, whether the same rules were used in the comparison period, and whether the tracking is complete. It also examines inquiry volume and sales capacity. An unusually low rate may reflect a changed offer or a broken form rather than an unsuitable audience.</p>
-    <p>The team records a decision: investigate a landing-page mismatch and review the next completed cohort. It does not claim that all 12 inquiries were incremental or that they became customers. A later report can follow the same cohort through the sales process without rewriting the earlier result.</p>
+ <h2 id="example">What does a simple KPI plan look like?</h2>
+ <p>Imagine a fictional CRM consultancy deciding whether to continue a paid campaign. It agrees that an inquiry is qualified when the prospect needs a supported service and has supplied enough information for a sales conversation. Sales records the decision and reason for every valid inquiry.</p>
+ <p>In one illustrative cohort, the campaign records 40 valid inquiries, of which 12 are qualified after review. The qualification rate is 30%: 12 divided by 40. If the specified campaign and management cost is $3,000, the cost per valid inquiry is $75 and the cost per qualified inquiry is $250. These are examples, not benchmarks or actual results.</p>
+ <p>Before reallocating budget, the team checks whether every inquiry received a timely review, whether the same rules were used in the comparison period, and whether the tracking is complete. It also examines inquiry volume and sales capacity. An unusually low rate may reflect a changed offer or a broken form rather than an unsuitable audience.</p>
+ <p>The team records a decision: investigate a landing-page mismatch and review the next completed cohort. It does not claim that all 12 inquiries were incremental or that they became customers. A later report can follow the same cohort through the sales process without rewriting the earlier result.</p>
 
-    <h2 id="review">How do you turn a KPI review into action?</h2>
-    <p>At each review, ask four questions: Is the data sufficiently reliable? What changed relative to the agreed comparison? Which explanation is supported, and which is still a hypothesis? What action or further check is worth the effort?</p>
-    <p>Assign one owner, a due date, and a way to evaluate the action. If the data is inconclusive, a valid decision may be to repair tracking, inspect a sample, or wait for a cohort to mature. Avoid launching several changes at once when you need to understand which one affected the result.</p>
-    <p>Share the decision and limitation with stakeholders, not just the color of a dashboard tile. A concise note such as “qualification declined; tracking passed; sales will review rejection reasons” is more useful than a red indicator without context.</p>
-    <p>Revisit the KPI set when the business objective changes. Retire a measure that no longer informs a decision, but keep the historical definition so past reports remain interpretable. Good measurement is a maintained process, not a one-time dashboard installation.</p>
+ <h2 id="review">How do you turn a KPI review into action?</h2>
+ <p>At each review, ask four questions: Is the data sufficiently reliable? What changed relative to the agreed comparison? Which explanation is supported, and which is still a hypothesis? What action or further check is worth the effort?</p>
+ <p>Assign one owner, a due date, and a way to evaluate the action. If the data is inconclusive, a valid decision may be to repair tracking, inspect a sample, or wait for a cohort to mature. Avoid launching several changes at once when you need to understand which one affected the result.</p>
+ <p>Share the decision and limitation with stakeholders, not just the color of a dashboard tile. A concise note such as “qualification declined; tracking passed; sales will review rejection reasons” is more useful than a red indicator without context.</p>
+ <p>Revisit the KPI set when the business objective changes. Retire a measure that no longer informs a decision, but keep the historical definition so past reports remain interpretable. Good measurement is a maintained process, not a one-time dashboard installation.</p>
 
-    <h2 id="faq">Frequently asked questions</h2>
-    {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
-    <h2 id="sources">Sources and further reading</h2>
-    <ul><li><a href="https://support.google.com/analytics/answer/9267568">Google Analytics: About key events</a>, accessed December 5, 2026.</li><li><a href="https://support.google.com/analytics/answer/13965727">Google Analytics: Conversions vs. key events</a>, accessed December 5, 2026.</li></ul>
-  </article></div>
+ <h2 id="faq">Frequently asked questions</h2>
+ {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+ <h2 id="sources">Sources and further reading</h2>
+ <ul><li><a href="https://support.google.com/analytics/answer/9267568">Google Analytics: About key events</a>, accessed December 5.</li><li><a href="https://support.google.com/analytics/answer/13965727">Google Analytics: Conversions vs. key events</a>, accessed December 5.</li></ul>
+ </article></div>
 </BaseLayout>

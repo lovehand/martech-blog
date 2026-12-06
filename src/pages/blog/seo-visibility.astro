@@ -7,101 +7,101 @@ const canonical = "https://martech.blog/blog/seo-visibility/";
 const published = "2026-12-05";
 const summary = "SEO visibility describes how often and where a site appears in search results, but no single number captures every search or customer. Start with the questions and pages that matter to your business, then read impressions, clicks, and position together. Explain the coverage and limits before comparing performance or claiming a gain.";
 const faqs = [
-  ["What is SEO visibility?", "SEO visibility is a way to describe a site's presence in search results for a defined set of searches, pages, or audiences. The exact calculation depends on the data source and method, so the definition must accompany the number."],
-  ["Is SEO visibility the same as organic traffic?", "No. Visibility concerns appearance in search results under a defined method; organic traffic concerns visits recorded after people click. A result can receive impressions without receiving clicks."],
-  ["Is Search Console average position a single ranking?", "No. It is an average of recorded position values across the relevant impressions and filters. Results vary by query, location, device, and time, so it is not a universal rank that every searcher sees."],
-  ["Does an impression mean someone read my result?", "Not necessarily. Google counts impressions according to rules that differ by search-result type; some elements require scrolling or expansion into view and others do not."],
-  ["Can a visibility score measure all searches?", "No. A third-party score generally depends on its tracked keyword set and methodology. Search Console also has reporting and privacy limits, so neither should be presented as complete coverage of every search."],
-  ["Does a visibility increase guarantee more customers?", "No. Search demand, click behavior, landing-page relevance, measurement, and the sales process all affect what happens after an appearance. Compare visibility with relevant outcomes and investigate the context."]
+ ["What is SEO visibility?", "SEO visibility is a way to describe a site's presence in search results for a defined set of searches, pages, or audiences. The exact calculation depends on the data source and method, so the definition must accompany the number."],
+ ["Is SEO visibility the same as organic traffic?", "No. Visibility concerns appearance in search results under a defined method; organic traffic concerns visits recorded after people click. A result can receive impressions without receiving clicks."],
+ ["Is Search Console average position a single ranking?", "No. It is an average of recorded position values across the relevant impressions and filters. Results vary by query, location, device, and time, so it is not a universal rank that every searcher sees."],
+ ["Does an impression mean someone read my result?", "Not necessarily. Google counts impressions according to rules that differ by search-result type; some elements require scrolling or expansion into view and others do not."],
+ ["Can a visibility score measure all searches?", "No. A third-party score generally depends on its tracked keyword set and methodology. Search Console also has reporting and privacy limits, so neither should be presented as complete coverage of every search."],
+ ["Does a visibility increase guarantee more customers?", "No. Search demand, click behavior, landing-page relevance, measurement, and the sales process all affect what happens after an appearance. Compare visibility with relevant outcomes and investigate the context."]
 ];
 const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
-    { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
+ ]
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO visibility</span></nav>
-    <span class="eyebrow">Search measurement</span><h1>SEO visibility: what your search reports do and don't show</h1>
-    <p class="lead">{summary}</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
-  </div></section>
-  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
-    <li><a href="#meaning">What does visibility mean?</a></li><li><a href="#metrics">Which metrics answer which questions?</a></li><li><a href="#position">How should you read position?</a></li><li><a href="#scope">How do you define the audience?</a></li><li><a href="#tools">What do tools measure?</a></li><li><a href="#changes">Why might visibility change?</a></li><li><a href="#investigate">How do you investigate?</a></li><li><a href="#example">A worked example</a></li><li><a href="#report">What should a report include?</a></li><li><a href="#action">What should you do next?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
-  </ol></div></aside><article class="article prose">
-    <h2 id="meaning">What does SEO visibility actually mean?</h2>
-    <p>SEO visibility describes a site's presence in search results for a defined audience or set of searches. It is useful when the team wants to know whether relevant pages are being encountered, not just how many visits were recorded after someone clicked.</p>
-    <p>The phrase is not a single universal metric. A team may use Google Search Console impressions for selected pages, while a third-party tool may calculate a score from a tracked keyword set and its own weighting. Those numbers have different coverage and cannot be substituted without explaining the method.</p>
-    <p>Define the question first. “Are our migration resources appearing for relevant Google searches in the United States?” is specific enough to guide a report. “What is our visibility score?” is harder to act on until you know which searches, locations, devices, dates, and results the score includes.</p>
-    <p>This guide helps interpret the measures and make a decision. For the recurring account workflow, use our <a href="/blog/google-search-console-monthly-review/">Google Search Console monthly review</a>. For organizing implementation work, use the <a href="/blog/seo-project-plan/">SEO project plan</a>.</p>
+ <section class="page-hero"><div class="container">
+ <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO visibility</span></nav>
+ <span class="eyebrow">Search measurement</span><h1>SEO visibility: what your search reports do and don't show</h1>
+ <p class="lead">{summary}</p>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+ </div></section>
+ <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+ <li><a href="#meaning">What does visibility mean?</a></li><li><a href="#metrics">Which metrics answer which questions?</a></li><li><a href="#position">How should you read position?</a></li><li><a href="#scope">How do you define the audience?</a></li><li><a href="#tools">What do tools measure?</a></li><li><a href="#changes">Why might visibility change?</a></li><li><a href="#investigate">How do you investigate?</a></li><li><a href="#example">A worked example</a></li><li><a href="#report">What should a report include?</a></li><li><a href="#action">What should you do next?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ </ol></div></aside><article class="article prose">
+ <h2 id="meaning">What does SEO visibility actually mean?</h2>
+ <p>SEO visibility describes a site's presence in search results for a defined audience or set of searches. It is useful when the team wants to know whether relevant pages are being encountered, not just how many visits were recorded after someone clicked.</p>
+ <p>The phrase is not a single universal metric. A team may use Google Search Console impressions for selected pages, while a third-party tool may calculate a score from a tracked keyword set and its own weighting. Those numbers have different coverage and cannot be substituted without explaining the method.</p>
+ <p>Define the question first. “Are our migration resources appearing for relevant Google searches in the United States?” is specific enough to guide a report. “What is our visibility score?” is harder to act on until you know which searches, locations, devices, dates, and results the score includes.</p>
+ <p>This guide helps interpret the measures and make a decision. For the recurring account workflow, use our <a href="/blog/google-search-console-monthly-review/">Google Search Console monthly review</a>. For organizing implementation work, use the <a href="/blog/seo-project-plan/">SEO project plan</a>.</p>
 
-    <h2 id="metrics">Which search metrics answer which questions?</h2>
-    <p>Search Console's <a href="https://support.google.com/webmasters/answer/7576553">performance report</a>, accessed December 5, 2026, provides clicks, impressions, click-through rate, and average position for Google Search. Each measure describes a different part of the picture.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Useful question</th><th scope="col">Important limitation</th></tr></thead><tbody>
-      <tr><td>Impressions</td><td>How often did the property or page appear under Google's counting rules?</td><td>An impression is not necessarily a person reading the result.</td></tr>
-      <tr><td>Clicks</td><td>How often did users click through from Google Search?</td><td>Clicks do not by themselves establish lead quality or causation.</td></tr>
-      <tr><td>Click-through rate</td><td>What share of recorded impressions produced clicks?</td><td>Query mix and result presentation can affect the comparison.</td></tr>
-      <tr><td>Average position</td><td>Where did the topmost relevant result appear on average?</td><td>It combines varying searches and is not one fixed rank.</td></tr>
-      <tr><td>Tracked keyword score</td><td>How did presence change within this tool's selected set?</td><td>Coverage and weighting depend on the provider's method.</td></tr>
-    </tbody></table></div>
-    <p>Google defines click-through rate as clicks divided by impressions. If a page records 50 clicks and 1,000 impressions in an illustrative report, its CTR is 5%. That percentage is a description of the recorded data, not a benchmark or a promise of future traffic.</p>
-    <p>An impression is not always proof that someone saw or read the result. Google's <a href="https://support.google.com/webmasters/answer/7042828">counting explanation</a>, accessed December 5, 2026, describes different rules for result types; some require a result to be scrolled or expanded into view. Avoid translating every impression into a unique person.</p>
+ <h2 id="metrics">Which search metrics answer which questions?</h2>
+ <p>Search Console's <a href="https://support.google.com/webmasters/answer/7576553">performance report</a>, accessed December 5,, provides clicks, impressions, click-through rate, and average position for Google Search. Each measure describes a different part of the picture.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Useful question</th><th scope="col">Important limitation</th></tr></thead><tbody>
+ <tr><td>Impressions</td><td>How often did the property or page appear under Google's counting rules?</td><td>An impression is not necessarily a person reading the result.</td></tr>
+ <tr><td>Clicks</td><td>How often did users click through from Google Search?</td><td>Clicks do not by themselves establish lead quality or causation.</td></tr>
+ <tr><td>Click-through rate</td><td>What share of recorded impressions produced clicks?</td><td>Query mix and result presentation can affect the comparison.</td></tr>
+ <tr><td>Average position</td><td>Where did the topmost relevant result appear on average?</td><td>It combines varying searches and is not one fixed rank.</td></tr>
+ <tr><td>Tracked keyword score</td><td>How did presence change within this tool's selected set?</td><td>Coverage and weighting depend on the provider's method.</td></tr>
+ </tbody></table></div>
+ <p>Google defines click-through rate as clicks divided by impressions. If a page records 50 clicks and 1,000 impressions in an illustrative report, its CTR is 5%. That percentage is a description of the recorded data, not a benchmark or a promise of future traffic.</p>
+ <p>An impression is not always proof that someone saw or read the result. Google's <a href="https://support.google.com/webmasters/answer/7042828">counting explanation</a>, accessed December 5,, describes different rules for result types; some require a result to be scrolled or expanded into view. Avoid translating every impression into a unique person.</p>
 
-    <h2 id="position">Why can average position be misleading?</h2>
-    <p>Average position summarizes the position of the topmost relevant result across recorded impressions. It can change because the same query's position changes, but also because the set of queries producing impressions changes. A single sitewide average can hide both improvements and declines.</p>
-    <p>Imagine a page begins appearing for many new, relevant searches at lower positions while its original queries remain stable. Its overall average position may worsen even though the page is reaching more searches. The opposite can happen if low-position impressions disappear, leaving a better average but less reach.</p>
-    <p>Inspect a meaningful page or query group and keep the impression count alongside the average. Compare similar date ranges and filters, then look for changes in the queries represented. If a group has only a handful of impressions, a large movement may not warrant an immediate rewrite.</p>
-    <p>Do not promise that a manual search will reproduce the report. Google's documentation notes that results can vary with time, location, device, and recent history. A manual check can help you understand a result page, but it is one observation under specific conditions.</p>
+ <h2 id="position">Why can average position be misleading?</h2>
+ <p>Average position summarizes the position of the topmost relevant result across recorded impressions. It can change because the same query's position changes, but also because the set of queries producing impressions changes. A single sitewide average can hide both improvements and declines.</p>
+ <p>Imagine a page begins appearing for many new, relevant searches at lower positions while its original queries remain stable. Its overall average position may worsen even though the page is reaching more searches. The opposite can happen if low-position impressions disappear, leaving a better average but less reach.</p>
+ <p>Inspect a meaningful page or query group and keep the impression count alongside the average. Compare similar date ranges and filters, then look for changes in the queries represented. If a group has only a handful of impressions, a large movement may not warrant an immediate rewrite.</p>
+ <p>Do not promise that a manual search will reproduce the report. Google's documentation notes that results can vary with time, location, device, and recent history. A manual check can help you understand a result page, but it is one observation under specific conditions.</p>
 
-    <h2 id="scope">How do you define a useful visibility scope?</h2>
-    <p>Start with the audience and the decision. A local service provider may care about searches in its service area; a software team may need to distinguish buyers looking for a product from people looking for free tutorials. Choose a scope the team can act on.</p>
-    <p>Document the search engine, search type, country, device, period, and relevant pages or query groups. Separate branded and non-branded questions when that distinction helps the decision, but define the brand variants and note that classification can be imperfect.</p>
-    <p>Keep a record of the query list and why each term belongs. A fixed list is useful for tracking a consistent set, while Search Console can reveal observed queries that were not anticipated. Do not treat either list as the complete universe of customer questions.</p>
-    <p>If you add or remove tracked terms, annotate the change and preserve the previous definition. A score calculated on a new set may rise because the set changed, not because the same pages gained visibility. Compare like with like before reporting progress.</p>
-    <p>Search Console filters and exports have limits, including privacy-related omissions and row limitations. Google's <a href="https://support.google.com/webmasters/answer/17011364">data documentation</a>, accessed December 5, 2026, explains aggregation and reporting behavior. Totals and detailed query rows need not reconcile perfectly.</p>
+ <h2 id="scope">How do you define a useful visibility scope?</h2>
+ <p>Start with the audience and the decision. A local service provider may care about searches in its service area; a software team may need to distinguish buyers looking for a product from people looking for free tutorials. Choose a scope the team can act on.</p>
+ <p>Document the search engine, search type, country, device, period, and relevant pages or query groups. Separate branded and non-branded questions when that distinction helps the decision, but define the brand variants and note that classification can be imperfect.</p>
+ <p>Keep a record of the query list and why each term belongs. A fixed list is useful for tracking a consistent set, while Search Console can reveal observed queries that were not anticipated. Do not treat either list as the complete universe of customer questions.</p>
+ <p>If you add or remove tracked terms, annotate the change and preserve the previous definition. A score calculated on a new set may rise because the set changed, not because the same pages gained visibility. Compare like with like before reporting progress.</p>
+ <p>Search Console filters and exports have limits, including privacy-related omissions and row limitations. Google's <a href="https://support.google.com/webmasters/answer/17011364">data documentation</a>, accessed December 5,, explains aggregation and reporting behavior. Totals and detailed query rows need not reconcile perfectly.</p>
 
-    <h2 id="tools">How do third-party visibility scores differ?</h2>
-    <p>A third-party provider may track a selected set of searches and apply its own assumptions to rankings, estimated demand, or expected clicks. Another provider may use a different set, frequency, location, or weighting. Ask for the current method before presenting either score as a business outcome.</p>
-    <p>Check whether the list reflects your audience and whether the same search settings are used for each comparison. A competitor score based on different terms or locations may answer a different question. A vendor's estimated search volume or traffic is an estimate, not the site's observed analytics.</p>
-    <p>Use a tracked set to investigate changes within that set. If a score drops, inspect which queries and pages contributed, whether the tracking configuration changed, and whether the search result layout or demand shifted. Do not assume one score can explain all organic performance.</p>
-    <p>Search Console is valuable for the verified site's observed Google Search data, but it does not provide complete competitor performance or a complete view of every search. Combining it with a clearly described external sample can help answer different questions; it does not make the combined picture exhaustive.</p>
+ <h2 id="tools">How do third-party visibility scores differ?</h2>
+ <p>A third-party provider may track a selected set of searches and apply its own assumptions to rankings, estimated demand, or expected clicks. Another provider may use a different set, frequency, location, or weighting. Ask for the current method before presenting either score as a business outcome.</p>
+ <p>Check whether the list reflects your audience and whether the same search settings are used for each comparison. A competitor score based on different terms or locations may answer a different question. A vendor's estimated search volume or traffic is an estimate, not the site's observed analytics.</p>
+ <p>Use a tracked set to investigate changes within that set. If a score drops, inspect which queries and pages contributed, whether the tracking configuration changed, and whether the search result layout or demand shifted. Do not assume one score can explain all organic performance.</p>
+ <p>Search Console is valuable for the verified site's observed Google Search data, but it does not provide complete competitor performance or a complete view of every search. Combining it with a clearly described external sample can help answer different questions; it does not make the combined picture exhaustive.</p>
 
-    <h2 id="changes">Why might visibility rise or fall?</h2>
-    <p>Demand can change. A seasonal topic, a new product announcement, or an industry event may change the number and nature of searches. Impressions can rise even if the page itself has not changed, so compare periods with that context in mind.</p>
-    <p>The site can change too. A release might alter navigation, a page might become unavailable, or a redirect might point to a different resource. Conversely, an updated answer may become relevant to additional searches. Verify what was actually published before attributing a movement to an intended change.</p>
-    <p>Search results and competition also vary. Another useful page may appear, or the presentation of a results page may change. The report alone does not establish which factor caused a movement; record plausible explanations as hypotheses until you have supporting evidence.</p>
-    <p>Finally, the measurement setup can change. Filters, property selection, tracked keyword lists, report aggregation, or data availability may differ between exports. Check those details before treating an apparent jump as a marketing success or a sudden loss as a site failure.</p>
+ <h2 id="changes">Why might visibility rise or fall?</h2>
+ <p>Demand can change. A seasonal topic, a new product announcement, or an industry event may change the number and nature of searches. Impressions can rise even if the page itself has not changed, so compare periods with that context in mind.</p>
+ <p>The site can change too. A release might alter navigation, a page might become unavailable, or a redirect might point to a different resource. Conversely, an updated answer may become relevant to additional searches. Verify what was actually published before attributing a movement to an intended change.</p>
+ <p>Search results and competition also vary. Another useful page may appear, or the presentation of a results page may change. The report alone does not establish which factor caused a movement; record plausible explanations as hypotheses until you have supporting evidence.</p>
+ <p>Finally, the measurement setup can change. Filters, property selection, tracked keyword lists, report aggregation, or data availability may differ between exports. Check those details before treating an apparent jump as a marketing success or a sudden loss as a site failure.</p>
 
-    <h2 id="investigate">How should you investigate a change?</h2>
-    <p>First confirm the comparison: same property, search type, location, device, page or query filter, and comparable time periods. Check whether recent data is complete enough for the decision. Record the extraction date so another person can reproduce the view.</p>
-    <p>Next move from the total to meaningful segments. Which pages or query groups account for the difference? Are branded and non-branded searches moving together? Did a few high-impression queries change the aggregate? Use counts as well as rates to avoid overreacting to a small denominator.</p>
-    <p>Inspect the affected pages. Confirm that they load, that important content and links are present, and that the intended indexing and canonical signals are in place. If a URL moved, follow the old path to the final destination and check whether it still satisfies the original task.</p>
-    <p>Compare the observation with the release and campaign history. A form change, new page, tracking outage, or promotion may be relevant, but timing alone does not prove causation. Write down what you checked, what remains unknown, and the next proportionate action.</p>
-    <p>If a potential improvement concerns a specific existing page, the <a href="/blog/content-optimization/">content optimization guide</a> walks through checking reader needs and evidence before rewriting. If access itself is the issue, work with the technical owner rather than editing copy to solve a server error.</p>
+ <h2 id="investigate">How should you investigate a change?</h2>
+ <p>First confirm the comparison: same property, search type, location, device, page or query filter, and comparable time periods. Check whether recent data is complete enough for the decision. Record the extraction date so another person can reproduce the view.</p>
+ <p>Next move from the total to meaningful segments. Which pages or query groups account for the difference? Are branded and non-branded searches moving together? Did a few high-impression queries change the aggregate? Use counts as well as rates to avoid overreacting to a small denominator.</p>
+ <p>Inspect the affected pages. Confirm that they load, that important content and links are present, and that the intended indexing and canonical signals are in place. If a URL moved, follow the old path to the final destination and check whether it still satisfies the original task.</p>
+ <p>Compare the observation with the release and campaign history. A form change, new page, tracking outage, or promotion may be relevant, but timing alone does not prove causation. Write down what you checked, what remains unknown, and the next proportionate action.</p>
+ <p>If a potential improvement concerns a specific existing page, the <a href="/blog/content-optimization/">content optimization guide</a> walks through checking reader needs and evidence before rewriting. If access itself is the issue, work with the technical owner rather than editing copy to solve a server error.</p>
 
-    <h2 id="example">What might a visibility review look like?</h2>
-    <p>Imagine a fictional CRM consultancy reviewing its migration guide. In one comparable four-week period, the guide records 1,000 impressions and 50 clicks; in the next, it records 1,500 impressions and 60 clicks. These figures are illustrative, not actual results or a forecast.</p>
-    <p>CTR moves from 5% to 4%: 50 divided by 1,000, then 60 divided by 1,500. Clicks and impressions both increased even though CTR declined. The team should not describe the lower rate alone as a failure or the higher impression count as proof of better lead generation.</p>
-    <p>On inspection, the team finds new query themes in the second period. It checks whether those questions fit the guide and whether the opening answers them. It also confirms that the page and its inquiry route work. The example does not assume why Google showed the page or whether the extra clicks were incremental.</p>
-    <p>The team records a modest next step: review the guide against the new questions and check the same segment again after the update has had time to be processed. It keeps the original query filters and notes that the mix changed. If the questions are unrelated, it does not stuff them into the article merely to preserve a metric.</p>
+ <h2 id="example">What might a visibility review look like?</h2>
+ <p>Imagine a fictional CRM consultancy reviewing its migration guide. In one comparable four-week period, the guide records 1,000 impressions and 50 clicks; in the next, it records 1,500 impressions and 60 clicks. These figures are illustrative, not actual results or a forecast.</p>
+ <p>CTR moves from 5% to 4%: 50 divided by 1,000, then 60 divided by 1,500. Clicks and impressions both increased even though CTR declined. The team should not describe the lower rate alone as a failure or the higher impression count as proof of better lead generation.</p>
+ <p>On inspection, the team finds new query themes in the second period. It checks whether those questions fit the guide and whether the opening answers them. It also confirms that the page and its inquiry route work. The example does not assume why Google showed the page or whether the extra clicks were incremental.</p>
+ <p>The team records a modest next step: review the guide against the new questions and check the same segment again after the update has had time to be processed. It keeps the original query filters and notes that the mix changed. If the questions are unrelated, it does not stuff them into the article merely to preserve a metric.</p>
 
-    <h2 id="report">What should a visibility report show?</h2>
-    <p>Start with the business question and reporting scope. State the engine, property or tracked set, dates, location, device, and source. If the report uses a third-party score, include the provider's definition and the date the keyword set was last changed.</p>
-    <p>Show impressions, clicks, CTR, and position where they help the decision, alongside counts and a suitable comparison. Identify the pages or queries driving the change. A chart should make it possible to distinguish a broader query mix from a change within a stable group.</p>
-    <p>Add a short interpretation and a limitation. For example: “Impressions rose for this page group while CTR fell; new query themes contributed. We have not established whether the change created additional qualified inquiries.” That statement is more useful than a green arrow without context.</p>
-    <p>Finish with the proposed action, owner, and review date. Link to the supporting report or saved export where access permits. Avoid placing identifiable customer information in a widely shared search report.</p>
+ <h2 id="report">What should a visibility report show?</h2>
+ <p>Start with the business question and reporting scope. State the engine, property or tracked set, dates, location, device, and source. If the report uses a third-party score, include the provider's definition and the date the keyword set was last changed.</p>
+ <p>Show impressions, clicks, CTR, and position where they help the decision, alongside counts and a suitable comparison. Identify the pages or queries driving the change. A chart should make it possible to distinguish a broader query mix from a change within a stable group.</p>
+ <p>Add a short interpretation and a limitation. For example: “Impressions rose for this page group while CTR fell; new query themes contributed. We have not established whether the change created additional qualified inquiries.” That statement is more useful than a green arrow without context.</p>
+ <p>Finish with the proposed action, owner, and review date. Link to the supporting report or saved export where access permits. Avoid placing identifiable customer information in a widely shared search report.</p>
 
-    <h2 id="action">What should you do after reviewing visibility?</h2>
-    <p>Choose the next action based on the observed problem. Restore an unavailable resource, make a hard-to-find page easier to reach, correct an outdated answer, or improve a title that does not describe the page. Each requires a different owner and test.</p>
-    <p>Do not rewrite every page because a sitewide average moved. Check the affected segments and the real reader task first. If the data is incomplete or the sample is small, collecting more evidence can be a better decision than making a speculative change.</p>
-    <p>For a broader search initiative, connect the chosen work to an <a href="/blog/seo-project-plan/">SEO project plan</a> with a scope, dependencies, and release checks. For business outcomes beyond search, define the measures in the <a href="/blog/marketing-kpis/">marketing KPI guide</a>. Search visibility is one input to a decision, not the decision itself.</p>
+ <h2 id="action">What should you do after reviewing visibility?</h2>
+ <p>Choose the next action based on the observed problem. Restore an unavailable resource, make a hard-to-find page easier to reach, correct an outdated answer, or improve a title that does not describe the page. Each requires a different owner and test.</p>
+ <p>Do not rewrite every page because a sitewide average moved. Check the affected segments and the real reader task first. If the data is incomplete or the sample is small, collecting more evidence can be a better decision than making a speculative change.</p>
+ <p>For a broader search initiative, connect the chosen work to an <a href="/blog/seo-project-plan/">SEO project plan</a> with a scope, dependencies, and release checks. For business outcomes beyond search, define the measures in the <a href="/blog/marketing-kpis/">marketing KPI guide</a>. Search visibility is one input to a decision, not the decision itself.</p>
 
-    <h2 id="faq">Frequently asked questions</h2>
-    {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
-    <h2 id="sources">Sources and further reading</h2>
-    <ul><li><a href="https://support.google.com/webmasters/answer/7576553">Google Search Console: Performance report overview</a>, accessed December 5, 2026.</li><li><a href="https://support.google.com/webmasters/answer/7042828">Google Search Console: Impressions, position, and clicks</a>, accessed December 5, 2026.</li><li><a href="https://support.google.com/webmasters/answer/17011364">Google Search Console: Performance report data</a>, accessed December 5, 2026.</li></ul>
-  </article></div>
+ <h2 id="faq">Frequently asked questions</h2>
+ {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+ <h2 id="sources">Sources and further reading</h2>
+ <ul><li><a href="https://support.google.com/webmasters/answer/7576553">Google Search Console: Performance report overview</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/7042828">Google Search Console: Impressions, position, and clicks</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/17011364">Google Search Console: Performance report data</a>, accessed December 5.</li></ul>
+ </article></div>
 </BaseLayout>

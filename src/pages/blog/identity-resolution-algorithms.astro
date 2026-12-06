@@ -11,6 +11,7 @@ const structuredData = {
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
 const toc = [
+ { id: 'quick-answer', label: 'Quick answer' },
  { id: 'process', label: 'What steps does an identity algorithm perform?' },
  { id: 'candidates', label: 'How are candidate pairs selected?' },
  { id: 'comparison', label: 'How are records compared and scored?' },
@@ -32,7 +33,9 @@ const toc = [
  <div class="container article-layout">
  <ArticleToc items={toc} />
  <article class="article prose">
- <h2 id="process">What steps does an identity algorithm perform?</h2>
+  <h2 id="quick-answer">The short version</h2>
+  <p>Identity resolution algorithms compare records and propose links between those that may describe the same entity. They typically select candidates, evaluate evidence, and apply a decision rule. Good results depend on representative testing, careful handling of shared identifiers, and a way to review and reverse incorrect links. Each step can introduce error, so keep source values and transformation details so a steward can investigate.</p>
+  <h2 id="process">What steps does an identity algorithm perform?</h2>
 <p>An identity algorithm starts with an entity definition and approved fields. It prepares records, finds plausible pairs, compares their attributes and decides whether to link, reject or request review. The output may be a mapping between source records rather than a destructive merge.</p>
 <p>Each step can introduce error. A phone number normalized incorrectly can hide a valid connection; a broad candidate rule can produce many unrelated pairs. A scoring threshold can then amplify an earlier mistake. Keep source values and transformation details so a steward can investigate.</p>
 <p><a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html">AWS Entity Resolution documentation</a> describes normalization and rule-based and machine-learning workflows in its service. Those features are examples, not evidence that any particular setup is accurate on your data.</p>

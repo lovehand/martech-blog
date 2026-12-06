@@ -30,7 +30,7 @@ const structuredData = {
  <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
- <li><a href="#scope">What is the project?</a></li><li><a href="#baseline">What should you check first?</a></li><li><a href="#priorities">How do you prioritize?</a></li><li><a href="#workstreams">What work belongs in the plan?</a></li><li><a href="#owners">Who owns the work?</a></li><li><a href="#schedule">How do you schedule it?</a></li><li><a href="#launch">What do you test before release?</a></li><li><a href="#measurement">How do you measure?</a></li><li><a href="#example">A worked project</a></li><li><a href="#handoff">How do you maintain the result?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ <li><a href="#scope">What is the project?</a></li><li><a href="#baseline">What should you check first?</a></li><li><a href="#priorities">How do you prioritize?</a></li><li><a href="#workstreams">What work belongs in the plan?</a></li><li><a href="#owners">Who owns the work?</a></li><li><a href="#schedule">How do you schedule it?</a></li><li><a href="#launch">What do you test before release?</a></li><li><a href="#measurement">How do you measure?</a></li><li><a href="#example">A worked project</a></li>  <li><a href="#handoff">How do you maintain the result?</a></li><li><a href="#risk">Identify risks and dependencies early</a></li><li><a href="#quality">Set quality checks and sign-off criteria</a></li><li><a href="#communication">Keep stakeholders informed</a></li><li><a href="#retire">Know when to stop or scope down</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
  </ol></div></aside><article class="article prose">
  <h2 id="scope">What should an SEO project plan accomplish?</h2>
  <p>A useful SEO project plan explains which search problem the team is addressing, why it matters to readers, and how the work will be delivered. It is not a promise of a particular ranking. It is an agreement about scope, evidence, responsibility, and the next decision.</p>
@@ -96,9 +96,29 @@ const structuredData = {
  <h2 id="handoff">How do you keep the improvements working?</h2>
  <p>Leave the next owner a concise record: affected URLs, accepted changes, tests performed, known limitations, source links, and the date of the next review. Include unresolved issues and who can make the decision. A handoff without access or ownership is a backlog in disguise.</p>
  <p>Build maintenance into existing editorial and release routines. When a product or policy changes, the person responsible should know which pages and structured data need review. When a template changes, test a representative set of pages rather than assuming every route behaves identically.</p>
- <p>Close the project with a decision, not a victory claim. The team may continue monitoring, expand the work, fix a newly discovered problem, or stop because the evidence does not justify more effort. The record should explain why.</p>
+  <p>Close the project with a decision, not a victory claim. The team may continue monitoring, expand the work, fix a newly discovered problem, or stop because the evidence does not justify more effort. The record should explain why.</p>
 
- <h2 id="faq">Frequently asked questions</h2>
+  <h2 id="risk">Identify risks and dependencies early</h2>
+  <p>Every project has assumptions that could turn out wrong. A developer may not be available when needed, a third-party tool may change its API, or a content owner may not approve copy on time. List the most likely risks, rate them by likelihood and impact, and decide what you will do if each one happens.</p>
+  <p>Separate dependencies you control from dependencies you do not. A redirect map needs a developer; a content update needs a subject expert; a site migration needs both plus a release window. If a dependency is outside your control, record it and plan work that can proceed without it. Do not let a blocked item stall the whole project.</p>
+  <p>Review the risk list at each milestone. A risk that looked minor at the start may become urgent as the release date approaches. Reassess and adjust the plan rather than discovering problems after the change is live.</p>
+
+  <h2 id="quality">Set quality checks and sign-off criteria</h2>
+  <p>Define what "done" means before work begins. For a redirect, done means the old URL returns the intended destination without a chain or loop. For a content update, done means the claim is verified, the reviewer approved it, and the page is published. For a technical fix, done means the page loads, the canonical is correct, and the change is visible in Search Console.</p>
+  <p>Assign sign-off authority for each deliverable. The person who implements a fix should not be the only person who declares it complete. A reviewer checks that the work matches the brief and the acceptance criteria. Record who approved what and when.</p>
+  <p>Check that fixes do not create new problems. A redirect that sends every old page to the homepage may look like progress but frustrates readers and search engines. Test the change in context, not in isolation.</p>
+
+  <h2 id="communication">Keep stakeholders informed</h2>
+  <p>A project that delivers results no one knows about is still a missed opportunity. Identify who needs to know what, and how often. Leadership may want a monthly summary of progress and blockers, while the teams doing the work need weekly or daily updates on tasks and dependencies.</p>
+  <p>Share blockers early and with context. "The developer is unavailable" is less useful than "the redirect implementation needs a developer, and the current assignment ends next week; we need a reassignment or a revised date." Specific blockers invite specific help.</p>
+  <p>Celebrate completion without overstating the outcome. A shipped redirect is a completed task; an increase in search traffic is a separate observation that may take time to appear. Separate delivery from impact in your communications.</p>
+
+  <h2 id="retire">Know when to stop or scope down</h2>
+  <p>Not every SEO idea deserves to be finished. If testing shows a change does not improve the intended outcome, stop rather than adding more work to justify the effort. If a dependency becomes too costly or a higher-priority initiative emerges, scope down or pause the project deliberately.</p>
+  <p>Record the reason for stopping so the decision is not revisited without new evidence. A paused project can resume later, but it should resume with the same rigor it had at the start: a defined problem, scope, owner, and success measure.</p>
+  <p>Stopping early can be the right decision when the cost of continuing exceeds the likely benefit. The goal is not to finish every plan, but to invest effort where it helps readers and the business.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google Search Central: Sitemaps overview</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google Search Central: Site moves with URL changes</a>, accessed December 5.</li></ul>

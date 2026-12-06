@@ -281,9 +281,31 @@ const description = "Compare B2B lead scoring models and learn how to combine fi
  <h2 id="tools">Tools that do lead scoring</h2>
 
  <p>Some CRM and marketing automation platforms offer rule-based scoring, predictive features, or both. Availability and limits vary by product and plan. Ask vendors to demonstrate fit and engagement scores, expiration rules, CRM handoffs, reporting, and how sales can override a result.</p>
- <p>Compare the options in our <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
+  <p>Compare the options in our <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
 
- <h2 id="faq">Frequently asked questions</h2>
+  <h2 id="fit-vs-intent">Fit and intent are different signals</h2>
+  <p>A common scoring mistake is treating a high company-fit score as proof that someone is ready to buy. Fit tells you whether a prospect matches your ideal customer; engagement tells you whether they are actually interested right now. A VP at a target company who has never visited your site is a strong fit but low intent. An engaged website visitor from a tiny non-target firm is high intent but poor fit. Both can score highly on a single combined number for very different reasons.</p>
+  <p>This is why the demographic-and-behavioral model keeps fit and engagement visible separately. A sales rep can see that a lead has 30 fit points for matching the target profile but only 5 engagement points, and decide to nurture rather than call. If your model collapses everything into one score, you risk calling people who fit on paper but are not buying, and missing people who are active but outside your usual profile.</p>
+  <p>Weigh the signals against your sales cycle. For a high-ACV enterprise deal with a long cycle, fit matters more because you are looking for the right account, and you can afford to nurture intent over months. For a self-serve product with low price points, engagement matters more because you want to catch people while they are actively evaluating.</p>
+
+  <h2 id="negative-scoring">Negative scoring and disqualification</h2>
+  <p>Scoring should also tell you who to stop chasing. Negative fit signals keep the model from overstating interest. Examples: an unsubscribed contact, a domain outside your served regions, a job title that indicates a student or job seeker rather than a buyer, or a company that explicitly says they are not buying this year.</p>
+  <p>Apply negative points carefully and only when the signal is reliable. An unsubscribe is a communication preference that must be honored regardless of score, not merely a point deduction. A student email domain might still belong to a future buyer, so treat it as a weak negative rather than a hard block. Document each negative rule and review it quarterly, because a disqualifier that made sense last year may not apply now.</p>
+  <p>Disqualification is a feature, not a failure. A model that flags poor-fit leads early saves the sales team from spending hours on conversations that will never convert. The goal of scoring is to direct limited sales time toward the leads most likely to become customers, not to give every inquiry a high score.</p>
+
+  <h2 id="handoff">The sales handoff and feedback loop</h2>
+  <p>A score is only useful if it changes what happens next. Define the handoff before launch: which scores route to a sales owner, which go to nurture, and how fast a direct demo request is contacted regardless of score. A lead who asks for pricing should reach a person quickly even if their score is still low.</p>
+  <p>Set response-time expectations inside the model's thresholds. A high-scoring inbound lead contacted within minutes converts far better than one contacted the next day. Assign owners by territory or product so the lead lands with someone who can actually help, and make sure the handoff includes context: what the lead viewed, what they downloaded, and what score triggered the routing.</p>
+  <p>Close the loop with feedback. After launch, review examples with sales every month: which high-scoring leads converted, which low-scoring leads slipped through, and where the scores disagreed with rep judgment. Use those conversations to adjust thresholds and rules. A model that never talks to sales becomes a reporting exercise instead of a selling tool.</p>
+
+  <h2 id="data-hygiene">Data quality, permission, and decay</h2>
+  <p>Scoring is only as good as the data behind it. Job titles change, companies get acquired, and email engagement metrics can be unreliable because of privacy features and image blocking. Treat scores as decaying estimates, not permanent grades.</p>
+  <p>Obtain appropriate permission for the data you use, especially behavioral signals like page visits and email clicks. Respect opt-outs and suppression lists immediately, and do not score someone who has asked not to be contacted. Record the score and model version at handoff so you can trace outcomes back to the rules that produced them, and review sample size and sales-cycle length before drawing conclusions from any single month.</p>
+
+  <h2 id="review-cycle">Reviewing and retiring the model</h2>
+  <p>A scoring model is not a set-and-forget configuration. Review it every quarter against actual outcomes: conversion rates by score band, deals won from low-scoring leads, and reps who consistently override the score. If a rule stops predicting outcomes, retire it. If a new signal consistently separates winners from losers, add it. When the product, pricing, or ideal customer changes, revisit the entire model rather than patching individual rules. The model that worked during launch may be the wrong model a year later.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
 
  <div class="faq">
  <details><summary>Can I use lead scoring if I have low lead volume?</summary><p>Yes, though a manual review may be simpler when your team receives few inquiries. Compare the time needed to maintain a model with the decisions it would improve.</p></details>

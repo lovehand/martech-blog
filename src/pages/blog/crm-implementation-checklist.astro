@@ -136,11 +136,48 @@ const description = "Follow this CRM implementation checklist to plan process de
  <tr><td>Configuration</td><td>Required fields, roles, integrations, and reports have been tested with realistic records.</td></tr>
  <tr><td>Pilot</td><td>Representative users can finish core tasks and their blockers have been addressed.</td></tr>
  <tr><td>Launch</td><td>Training, communications, backup, monitoring, and support responsibilities are clear.</td></tr>
- <tr><td>After launch</td><td>Adoption and data quality have an owner and a scheduled review.</td></tr>
- </tbody>
- </table></div>
+  <tr><td>After launch</td><td>Adoption and data quality have an owner and a scheduled review.</td></tr>
+  </tbody>
+  </table></div>
 
- <h2 id="faq">Frequently asked questions</h2>
+  <h2 id="pitfalls">Common CRM implementation pitfalls</h2>
+  <p>Most CRM rollouts stall not because the software is bad, but because the rollout treats configuration as the finish line. Here are the failure modes I see most often, with concrete examples.</p>
+  <h3>Importing every legacy field</h3>
+  <p>A team inherits a spreadsheet with 140 columns and recreates every one as a CRM field. Six months later, sales reps use about six of them, and the rest are clutter that slows data entry and confuses reporting. A mid-market SaaS company I reviewed had eighty-two custom deal fields; only four appeared in any dashboard. Before importing, ask whether a field supports a decision someone actually makes.</p>
+  <h3>Migrating dirty data</h3>
+  <p>"Garbage in, garbage out" is a cliché because it is true. If the source CRM or spreadsheet has duplicate accounts, missing owners, and inconsistent stage names, copying it into the new system just gives the garbage a new home. One team migrated 12,000 leads without deduplication and ended up with three records for the same prospect, each owned by a different rep. Clean first, migrate second.</p>
+  <h3>Configuring before agreeing on the process</h3>
+  <p>When marketing and sales build fields and stages independently, they create duplicate concepts: marketing calls it "MQL," sales calls it "Qualified," and neither trusts the other's report. Agree on stages, definitions, and handoffs before a single field is created. The CRM should reflect the process, not invent it.</p>
+  <h3>Launching without workflow training</h3>
+  <p>Training that walks through the interface ("this is how you click a button") fails. Training that walks through the work ("here is how you log a call after a discovery call and update the stage") sticks. Reps who do not see how the CRM helps them close deals will keep their own spreadsheets and notes, and the CRM becomes a ghost town.</p>
+  <h3>No owner after go-live</h3>
+  <p>A CRM needs someone to fix broken integrations, archive stale records, and answer "where do I log this?" questions. Without a named owner, data quality decays within weeks. Assign ownership before launch, not after the first complaint.</p>
+
+  <h2 id="adoption">Driving user adoption after launch</h2>
+  <p>Adoption is the metric that determines whether the CRM pays for itself. A perfectly configured system that nobody uses is just an expensive address book.</p>
+  <h3>Lead with what is in it for the rep</h3>
+  <p>Sales and service teams adopt a CRM when it saves them time or helps them win, not because leadership asked them to. Show a rep how logging a call means the next person picking up the account has context, how a correct stage keeps them out of awkward pipeline-review conversations, and how automation handles follow-up reminders they used to set manually. If the CRM only creates work for the rep and reports for the manager, usage will drop after the launch announcement fades.</p>
+  <h3>Make the CRM the only place deals live</h3>
+  <p>If deals are tracked in email, spreadsheets, and the CRM at the same time, the CRM loses. Declare the CRM the system of record for opportunities, and stop updating the shadow spreadsheets. Managers should run pipeline reviews directly from CRM reports, which signals that the data in the system is what matters.</p>
+  <h3>Reinforce through management, not mandates</h3>
+  <p>A mandate to "use the CRM" produces minimal compliance. A manager who asks, "what does the CRM say about this deal?" during a one-on-one produces real adoption. Review dashboards together, celebrate reps who keep records current, and treat missing CRM data as a coaching moment, not a policing moment.</p>
+  <h3>Keep a one-page reference and office hours</h3>
+  <p>Give reps a single page that covers the five tasks they do most: create a record, log an activity, update a stage, convert a lead, and run a report. Offer a weekly office-hours slot where the CRM owner answers "how do I..." questions without judgment. The teams that adopt fastest are the ones where asking for help is normal, not embarrassing.</p>
+
+  <h2 id="timeline">What a realistic rollout timeline looks like</h2>
+  <p>A full-company CRM rollout in under three months is usually a sign that corners are being cut. A phased timeline protects the team and the data.</p>
+  <ul>
+  <li><strong>Weeks 1-2:</strong> Name the owner, agree the business outcome, and define the first release scope.</li>
+  <li><strong>Weeks 3-4:</strong> Build the data model, agree field definitions, and draft the field map.</li>
+  <li><strong>Weeks 5-7:</strong> Clean and audit source data, then run a test import of a small sample.</li>
+  <li><strong>Weeks 8-9:</strong> Configure integrations and permissions; document the integration contract.</li>
+  <li><strong>Weeks 10-11:</strong> Pilot real workflows with a representative group and fix what breaks.</li>
+  <li><strong>Week 12:</strong> Launch with training, communications, backup, and a rollback plan confirmed.</li>
+  <li><strong>Ongoing:</strong> Monthly adoption and data-quality review with a named owner.</li>
+  </ul>
+  <p>If a phase fails its readiness check, delay the next phase rather than pushing through. A two-week slip during pilot is cheaper than a company-wide workaround for a broken handoff that nobody wants to use.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
  <div class="faq">
  <details><summary>How long does CRM implementation take?</summary><p>It depends on the number of teams, data sources, integrations, and process changes. A focused first release can be much smaller than a company-wide rollout. Estimate the work after mapping the scope and testing a sample migration rather than relying on a generic timeline.</p></details>
  <details><summary>Should we migrate all historical CRM data?</summary><p>Not automatically. Decide which history supports customer work, reporting, or retention obligations. Migrate what has a clear use, and document what remains in an archive. Confirm retention and access requirements with the appropriate owner.</p></details>

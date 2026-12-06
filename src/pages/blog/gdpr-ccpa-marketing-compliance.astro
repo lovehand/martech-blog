@@ -86,9 +86,24 @@ const structuredData = {
 
  <h2 id="checklist">What should be on a marketing privacy checklist?</h2>
  <ul><li>What business purpose does the activity serve?</li><li>Which data and identifiers are involved?</li><li>Which jurisdictions and channels are in scope?</li><li>Which notice, legal basis, consent, or preference applies, as determined by counsel?</li><li>Which systems and vendors receive the data?</li><li>How do choices, objections, and requests reach downstream systems?</li><li>What is retained, for how long, and how is deletion handled?</li><li>Who owns the configuration, monitoring, and incident response?</li><li>What test evidence is required before launch?</li></ul>
- <p>Use this list to bring the right people into the conversation. It is not a universal legal checklist and cannot replace jurisdiction-specific advice. If the team cannot identify the data owner or explain what happens after an opt-out, pause the launch until that gap is resolved.</p>
+  <p>Use this list to bring the right people into the conversation. It is not a universal legal checklist and cannot replace jurisdiction-specific advice. If the team cannot identify the data owner or explain what happens after an opt-out, pause the launch until that gap is resolved.</p>
 
- <h2 id="faq">Frequently asked questions</h2>
+  <h2 id="counsel">When to involve privacy counsel and the data owner</h2>
+  <p>Marketing teams should not self-certify compliance. Involve qualified counsel or a data protection officer when launching a new channel, combining offline and online records, sharing data with a new advertising partner, or changing the purpose for which data was collected. A feature being available in a vendor interface does not mean the organization has approved that use.</p>
+  <p>Know which role owns each decision. The privacy owner or counsel assesses lawful basis, notice, and retention. Marketing operations owns campaign configuration and tag behavior. The data owner knows where records live and how to pause a feed. If a campaign cannot name who can stop it, it should not launch.</p>
+  <p>Document the review decision itself — the form version, notice, and systems affected — so the team can show what was reviewed and when. The amount of evidence and its retention period should be set with counsel, not invented after a regulator or customer asks.</p>
+
+  <h2 id="ai-vendors">AI tools, model training, and vendor data flows</h2>
+  <p>AI features change what happens to marketing data. An AI writing tool may process campaign drafts; a measurement feature may send user-level events; an audience connector may transfer identifiers. Before adopting one, ask what data the vendor receives, whether it is used for model training, which controls are available, and how long prompts or logs remain.</p>
+  <p>Review contract terms around subprocessors, data location, security, and how the vendor responds to access, correction, deletion, or opt-out instructions. Ask what happens at termination, which records remain in backups, and whether the vendor can confirm deletion. Vendor security certifications are evidence to review, not a substitute for assessing your own use.</p>
+  <p>A hashed identifier can still be personal data if it can be matched or linked, so treat it with the same care as the underlying contact information. Document which party is responsible when a request reaches the wrong system or an old integration.</p>
+
+  <h2 id="testing">Testing privacy controls before launch</h2>
+  <p>Test the downstream behavior, not just the banner. If someone opts out of marketing, confirm that processing stops in the email platform, CRM, and connected audiences, and that suppressed contacts do not re-enter through an import or stale segment. If someone changes a preference, check that the new setting reaches every campaign tool.</p>
+  <p>Run a periodic exercise with test records: an address already in an active journey, a record duplicated across systems, and a request that enters through customer support. Record the time taken and failure points, then update the workflow. Test in a clean browser profile, accept and reject optional consent categories, and inspect which tags and requests fire before and after each choice.</p>
+  <p>Keep only the evidence needed to honor a request and prevent re-addition. A suppression record may need to persist so future imports do not restart marketing, but its structure and retention should be reviewed by counsel. Do not delete a record in a way that causes the person to be re-imported and contacted again.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Official sources and further reading</h2>
  <ul>

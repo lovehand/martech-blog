@@ -3,13 +3,25 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const title = "CRM Implementation Checklist: Rollout Guide";
 const description = "Follow this CRM implementation checklist to plan process design, data cleanup, configuration, migration, piloting, training, and adoption.";
+const structuredData = {
+ "@context": "https://schema.org",
+ "@type": "Article",
+ headline: title,
+ description: description,
+ mainEntityOfPage: "https://martech.blog/blog/crm-implementation-checklist/",
+ datePublished: "2026-11-27",
+ dateModified: "2026-12-07",
+ author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+ publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
 ---
 
 <BaseLayout
  title={title}
  description={description}
  canonical="https://martech.blog/blog/crm-implementation-checklist/"
- openGraphType="article"
+  openGraphType="article"
+  structuredData={structuredData}
 >
  <section class="page-hero">
  <div class="container">
@@ -17,7 +29,7 @@ const description = "Follow this CRM implementation checklist to plan process de
  <span class="eyebrow">CRM operations</span>
  <h1>CRM implementation checklist: a practical rollout plan</h1>
  <p class="lead">Your new CRM is ready, but the sales team cannot find the notes it needs to follow up. A rollout involves more than importing contacts. Define ownership, prepare the records, test the handoffs, and give people time to practice before moving everyone across.</p>
-  <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
+  <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-07">December 7, 2026</time></strong></span></div>
  </div>
  </section>
 
@@ -35,11 +47,10 @@ const description = "Follow this CRM implementation checklist to plan process de
 
  <article class="article prose">
   <h2 id="quick-answer">The short version</h2>
-  <p>Start with the business process and the people who will use the CRM, not with custom fields or automation. Agree on the records and stages you need, clean and map the data, test a representative sample, then pilot the everyday workflows with a small group. Expand only after the team can use the system and trust its reports. This is a vendor-neutral rollout checklist, not a report of hands-on implementation in a particular CRM; if you have not chosen a product yet, see our <a href="/best-tools/crm-software/">CRM software buying guide</a>.</p>
- <figure class="article-figure">
- <img src="/assets/images/editorial/crm-implementation-workflow.svg" alt="Diagram of a CRM rollout from goal setting and data preparation to pilot, launch, and adoption." width="1200" height="560" loading="lazy" decoding="async" />
- <figcaption>A CRM rollout is easier to manage when each stage has a readiness check before the team moves on.</figcaption>
- </figure>
+  <p>Start with the business process and the people who will use the CRM, not with custom fields or automation. Agree on the records and stages you need, clean and map the data, test a representative sample, then pilot the everyday workflows with a small group. Expand only after the team can use the system and trust its reports. A CRM rollout is easier to manage when each stage has a readiness check before the team moves on. This is a vendor-neutral rollout checklist, not a report of hands-on implementation in a particular CRM; if you have not chosen a product yet, see our <a href="/best-tools/crm-software/">CRM software buying guide</a>.</p>
+  <figure class="article-figure">
+  <img src="/assets/images/editorial/crm-implementation-workflow.svg" alt="Diagram of a CRM rollout from goal setting and data preparation to pilot, launch, and adoption." width="1200" height="560" loading="lazy" decoding="async" />
+  </figure>
 
  <h2 id="before">Before configuring the CRM</h2>
  <h3>1. Name an accountable owner</h3>

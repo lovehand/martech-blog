@@ -2,17 +2,17 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const title = "ROAS Calculator & Break-Even ROAS Calculator | Free Tool";
-const description = "Free ROAS calculator: enter ad spend, revenue, and gross margin to calculate return on ad spend, the ROAS formula, gross profit, and break-even ROAS. See what a good ROAS looks like before you scale.";
+const description = "Calculate ROAS, gross profit, and break-even ROAS from ad spend, attributed revenue, and gross margin before you scale a campaign.";
 const canonical = "https://martech.blog/tools/roas-break-even-calculator/";
 
 const faqs = [
   { question: "How do you calculate ROAS?", answer: "ROAS is attributed revenue divided by ad spend. If a campaign spent $1,000 and returned $4,000 in attributed revenue, the ROAS is 4.0. Multiply by 100 if you prefer a percentage. This calculator does that step and then compares the result to your break-even ROAS so you know whether the number is profitable." },
-  { question: "What is a good ROAS?", answer: "A good ROAS depends on your gross margin. A ROAS of 4.0 is often healthy at a 25% margin, but the same 4.0 loses money at a 10% margin where break-even is 10.0. Set your target from your own break-even ROAS plus the profit you want to keep, rather than a generic benchmark." },
+  { question: "What is a good ROAS?", answer: "A good ROAS depends on your gross margin and other costs. At a 25% margin, a ROAS of 4.0 breaks even on product costs and ad spend alone; at a 10% margin, break-even ROAS is 10.0. Set a target above break-even that accounts for your other costs and profit goals." },
   { question: "What is a target ROAS?", answer: "A target ROAS is the return you aim for, set above break-even so the campaign contributes profit after product costs. Start at your break-even ROAS (1 divided by gross margin) and add the margin you want, then optimize toward that number." },
   { question: "What is ROAS?", answer: "ROAS (return on ad spend) is attributed revenue divided by ad spend. A ROAS of 4 means you earned $4 in revenue for every $1 you spent on ads. It measures revenue efficiency, not profit." },
   { question: "What is break-even ROAS?", answer: "Break-even ROAS is the ROAS at which your gross profit exactly covers your ad spend. It equals 1 divided by your gross margin. At a 40% margin, break-even ROAS is 2.5, so any ROAS below 2.5 loses money after product costs." },
   { question: "Why is break-even ROAS not 1.0?", answer: "Because ad spend has to be covered by gross profit, not revenue. If your margin is 40%, only $0.40 of every revenue dollar is available to pay for ads, so you need $2.50 in revenue to cover $1 of spend." },
-  { question: "Does ROAS include product costs and returns?", answer: "No. Standard ROAS uses revenue only. This calculator subtracts your gross margin to estimate profit, but it does not model returns, refunds, payment fees, or fixed overhead unless you build them into your margin input." },
+  { question: "Does ROAS include product costs and returns?", answer: "No. Standard ROAS uses attributed revenue and ad spend. This calculator applies your gross margin to estimate gross profit, but it does not model returns, refunds, payment fees, or fixed overhead unless you account for them in your inputs." },
   { question: "Is a higher ROAS always better?", answer: "Not necessarily. A very high ROAS on tiny spend may mean you are leaving growth on the table. Compare ROAS against your break-even point and your margin goals, not against zero." },
   { question: "Are my inputs saved?", answer: "No. Every calculation runs in your browser and nothing you enter is submitted or stored by this tool." }
 ];
@@ -76,14 +76,14 @@ const structuredData = {
               <tbody>
                 <tr><th scope="row">ROAS</th><td id="roas-result-roas"></td></tr>
                 <tr><th scope="row">Gross profit</th><td id="roas-result-profit"></td></tr>
-                <tr><th scope="row">Net profit after ad spend</th><td id="roas-result-net"></td></tr>
+                <tr><th scope="row">Gross profit after ad spend</th><td id="roas-result-net"></td></tr>
                 <tr><th scope="row">Break-even ROAS</th><td id="roas-result-breakeven"></td></tr>
                 <tr><th scope="row">Revenue needed to break even</th><td id="roas-result-needed"></td></tr>
                 <tr><th scope="row">Verdict</th><td id="roas-result-verdict"></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="tool-note">Break-even ROAS = 1 ÷ gross margin. A campaign is profitable only when its ROAS is above that value.</p>
+          <p class="tool-note">Break-even ROAS = 1 ÷ gross margin. This covers product costs and ad spend, but not other costs unless included in the margin.</p>
         </section>
       </div>
 
@@ -97,16 +97,16 @@ const structuredData = {
       <ul>
         <li><strong>ROAS:</strong> attributed revenue ÷ ad spend</li>
         <li><strong>Gross profit:</strong> attributed revenue × (gross margin ÷ 100)</li>
-        <li><strong>Net profit after ad spend:</strong> gross profit − ad spend</li>
+        <li><strong>Gross profit after ad spend:</strong> gross profit − ad spend</li>
         <li><strong>Break-even ROAS:</strong> 1 ÷ (gross margin ÷ 100)</li>
         <li><strong>Revenue needed to break even:</strong> ad spend × break-even ROAS</li>
       </ul>
       <p>The verdict compares your actual ROAS to your break-even ROAS. If actual ROAS is higher, the campaign is contribution-positive after product costs. If it is lower, the campaign is running at a loss even if revenue looks healthy.</p>
 
       <h2>What is a good ROAS?</h2>
-      <p>There is no universal good ROAS, because the answer depends on your gross margin. A common rule of thumb is that a ROAS of 4.0 is healthy for many ecommerce businesses, but that only holds when margins are around 25%. With a 40% margin, your break-even is 2.5, so a 4.0 ROAS is strong; with a 10% margin, break-even is 10.0 and a 4.0 ROAS is a heavy loss.</p>
-      <p>Instead of chasing a generic benchmark, set a target ROAS from your own economics. Start at your break-even ROAS, then add the margin you want to keep after ad spend. If break-even is 2.5 and you want a 20% profit margin on revenue, your target ROAS climbs above 3.0. That target, not an industry average, is the number to optimize toward.</p>
-      <p>Averages vary widely by channel and model. A blended ROAS across brand and prospecting can look very different from a single prospecting campaign, and a last-click attribution window will report a higher ROAS than a view-through model. Compare like with like before deciding whether a result is good.</p>
+      <p>There is no universal good ROAS. At a 25% gross margin, a ROAS of 4.0 covers product costs and ad spend but leaves nothing for other costs or profit. At a 40% margin, break-even is 2.5; at a 10% margin, it is 10.0. Account for other costs and your profit goal when setting a target.</p>
+      <p>Instead of chasing a generic benchmark, set a target from your own economics. For example, with a 40% gross margin and a goal of retaining 20% of revenue after ad spend, the target ROAS is 5.0: 1 divided by the remaining 20% available for ads. Account for other costs separately.</p>
+      <p>Averages vary by channel and attribution model. A blended ROAS across brand and prospecting can look different from a single prospecting campaign, and click-through and view-through attribution can credit different conversions. Compare like with like before deciding whether a result is good.</p>
       <p>If you need a wider view than paid media alone, this calculator focuses on ROAS. For full-funnel return that includes organic, lifecycle, and offline contribution, see our <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
 
       <h2>How should you use the result?</h2>
@@ -182,7 +182,7 @@ const structuredData = {
       if (!Number.isFinite(roas)) {
         verdict = "Enter ad spend greater than zero to compute ROAS.";
       } else if (roas > breakEvenRoas) {
-        verdict = `Profitable: ROAS is above the ${num.format(breakEvenRoas)}x break-even.`;
+        verdict = `Above the ${num.format(breakEvenRoas)}x break-even for product costs and ad spend.`;
       } else if (roas === breakEvenRoas) {
         verdict = "Exactly at break-even: no profit after product costs.";
       } else {

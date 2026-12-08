@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const title = "A/B Test Significance Calculator | Free Tool";
-const description = "Check whether an A/B test result is statistically significant. Enter control and treatment visitors and conversions to get conversion rates, lift, p-value, and confidence interval.";
+const description = "Calculate A/B test conversion rates, lift, p-value, and confidence interval from control and treatment visitor and conversion counts.";
 const canonical = "https://martech.blog/tools/ab-test-significance-calculator/";
 
 const tocItems = [
@@ -18,11 +18,11 @@ const tocItems = [
 const faqs = [
   {
     question: "What does statistical significance mean in an A/B test?",
-    answer: "Statistical significance means the observed difference between control and treatment is unlikely to have happened by random chance alone, under the assumption that there is no real difference. It does not prove the treatment caused the difference or that the effect is practically important."
+    answer: "A statistically significant result is sufficiently inconsistent with the no-difference model for the chosen threshold. It does not give the probability that the treatment works or show whether the effect matters commercially."
   },
   {
     question: "What confidence level should I use?",
-    answer: "95% is the common default for A/B tests. It means that, if there were truly no difference, a result at least this extreme would occur about 5% of the time by chance. Use 90% for faster directional reads and 99% when the cost of a false positive is high."
+    answer: "95% is a common confidence level, corresponding to a 5% significance threshold. Under a valid fixed-sample test with no true difference, that threshold limits the long-run false-positive rate to approximately 5%. Choose the threshold before testing based on the consequences of errors."
   },
   {
     question: "Does significance mean the result is important for the business?",

@@ -15,7 +15,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Paid media automation tools: a practical guide", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Paid media automation tools: a practical guide", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-08", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,11 +27,11 @@ const structuredData = {
  <span class="eyebrow">Paid media operations</span>
  <h1>Paid media automation tools: how to choose and control them</h1>
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
- <li><a href="#quick-answer">Quick answer</a></li><li><a href="#types">What automation covers</a></li><li><a href="#table">Compare types of tools</a></li><li><a href="#objective">Set a real objective</a></li><li><a href="#conversions">Fix conversion measurement</a></li><li><a href="#bidding">Understand bidding automation</a></li><li><a href="#creative">Review creative and placement</a></li><li><a href="#guardrails">Set controls and alerts</a></li><li><a href="#test">Test changes and lift</a></li>  <li><a href="#buying">Evaluate a platform or vendor</a></li><li><a href="#attribution">Attribution and platform reporting limits</a></li><li><a href="#incrementality">Measure incrementality, not just attributed conversions</a></li><li><a href="#team">Who runs automated campaigns</a></li><li><a href="#review-cycle">Review automation on a schedule</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ <li><a href="#quick-answer">Quick answer</a></li><li><a href="#types">What automation covers</a></li><li><a href="#table">Compare types of tools</a></li><li><a href="#objective">Set a real objective</a></li><li><a href="#conversions">Fix conversion measurement</a></li><li><a href="#bidding">Understand bidding automation</a></li><li><a href="#creative">Review creative and placement</a></li><li><a href="#guardrails">Set controls and alerts</a></li><li><a href="#test">Test changes and lift</a></li>  <li><a href="#buying">Evaluate a platform or vendor</a></li><li><a href="#team">Who runs automated campaigns</a></li><li><a href="#review-cycle">Review automation on a schedule</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
  </ol></div></aside>
  <article class="article prose">
   <h2 id="quick-answer">The short version</h2>
@@ -97,16 +97,6 @@ const structuredData = {
  <p>Write down the boundary between platform automation and your own operating rules. For instance, a platform may choose a bid while your team sets a daily budget cap, excludes a placement, and reviews the conversion definition. If the platform offers an automatic recommendation or applies a change by default, confirm who approves it and whether the change appears in an account-level history.</p>
  <p>During a pilot, keep a record of the starting settings, every material change, and the date the team reviews results. This gives you a way to distinguish a product effect from a budget change or tracking repair. If a tool cannot provide enough history to explain its actions, include that limitation in the buying decision rather than treating a dashboard summary as an audit trail.</p>
   <p>For media measurement context, see our <a href="/blog/retail-media-networks-strategy/">retail media guide</a> and <a href="/blog/ad-fraud-invalid-traffic-detection/">ad fraud investigation guide</a>. Choose tools based on the exact workflow and controls your team needs.</p>
-
-  <h2 id="attribution">Attribution and platform reporting limits</h2>
-  <p>Each platform reports conversions within its own system, using its own attribution window and counting rules. A click on one platform may be credited to another, and view-through conversions can be counted without any click at all. Adding conversions from different platforms and calling them unique customers double-counts the same outcome.</p>
-  <p>Read each platform's definitions before comparing reports. A conversion counted within seven days on one platform may be counted within thirty days on another. The same sale may appear in both. Treat platform-reported conversions as a directional signal within that platform, not as a complete or reconciled count of business results.</p>
-  <p>Use an outcome measure that matches the decision. For budget allocation, you want to know whether the campaign created additional sales, not whether the platform claimed credit for them. For operational tuning, platform-attributed metrics can be useful if the rules are explicit and stable. Do not ask one metric to answer both causal and descriptive questions.</p>
-
-  <h2 id="incrementality">Measure incrementality, not just attributed conversions</h2>
-  <p>A lower cost per platform-attributed conversion looks good on a dashboard, but it does not tell you how many conversions would have happened without the campaign. Incrementality asks what changed because of the campaign, compared with a credible group that did not see it.</p>
-  <p>Holdout groups, geo tests, and experiment features can estimate incremental lift. A holdout withholds the campaign from a defined portion of the audience, while a geo test runs the campaign in selected regions and compares them with similar regions that did not receive it. Each design has limits: holdouts reduce reach during the test, and geo tests require enough volume in each group to produce a reliable result.</p>
-  <p>If you cannot run a controlled test, say so. It is better to report platform-attributed results with their limits than to present them as proof that the campaign caused the lift. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> covers holdout design and uncertainty.</p>
 
   <h2 id="team">Who runs automated campaigns</h2>
   <p>Automation does not remove the need for a person who is accountable. Someone needs to set the objective, approve the conversion definition, set budget limits, review change logs, and respond to alerts. If no one owns the automation, settings can drift and spend can increase without a corresponding business outcome.</p>

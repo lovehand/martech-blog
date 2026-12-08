@@ -15,7 +15,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Predictive marketing analytics: from model to decision", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Predictive marketing analytics: from model to decision", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-08", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,11 +27,11 @@ const structuredData = {
  <span class="eyebrow">Marketing measurement</span>
  <h1>Predictive marketing analytics: from model to decision</h1>
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+ <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
- <li><a href="#quick-answer">Quick answer</a></li><li><a href="#meaning">What predictive analytics does</a></li><li><a href="#use-cases">Choose a decision and use case</a></li><li><a href="#data">Prepare the data</a></li><li><a href="#validation">Validate the model</a></li><li><a href="#interpretation">Interpret scores carefully</a></li><li><a href="#activation">Connect predictions to action</a></li><li><a href="#monitoring">Monitor changes and risk</a></li><li><a href="#tools">Evaluate analytics platforms</a></li>  <li><a href="#pilot">Run a responsible pilot</a></li><li><a href="#fairness">Fairness, explainability, and human review</a></li><li><a href="#drift">Watch for data drift and model decay</a></li><li><a href="#baseline">Start with a non-AI baseline</a></li><li><a href="#vendor-claims">Evaluate vendor claims critically</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+ <li><a href="#quick-answer">Quick answer</a></li><li><a href="#meaning">What predictive analytics does</a></li><li><a href="#use-cases">Choose a decision and use case</a></li><li><a href="#data">Prepare the data</a></li><li><a href="#validation">Validate the model</a></li><li><a href="#interpretation">Interpret scores carefully</a></li><li><a href="#activation">Connect predictions to action</a></li><li><a href="#monitoring">Monitor changes and risk</a></li><li><a href="#tools">Evaluate analytics platforms</a></li>  <li><a href="#pilot">Run a responsible pilot</a></li><li><a href="#fairness">Fairness, explainability, and human review</a></li><li><a href="#drift">Watch for data drift and model decay</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
  </ol></div></aside>
  <article class="article prose">
   <h2 id="quick-answer">The short version</h2>
@@ -109,16 +109,6 @@ const structuredData = {
   <p>A model trained on last year's customers may not describe this year's customers. Behavior changes with the economy, product updates, seasonality, and competitor activity. A score that was useful at launch can become misleading as the underlying patterns shift.</p>
   <p>Monitor the distribution of inputs and outputs over time. If the mix of customer types changes, or if scores cluster differently than they did during training, the model may need retraining or recalibration. Set thresholds that trigger a review rather than waiting for results to decline.</p>
   <p>Record the model version, training data period, and feature definitions. When results change, you need to know whether the data changed, the model changed, or the business context changed. Without that record, a dip in performance is just a mystery.</p>
-
-  <h2 id="baseline">Start with a non-AI baseline first</h2>
-  <p>Before building a predictive model, define what you would do without one. A simple rule based on recency, account size, or past purchase may already capture most of the useful signal. The model should outperform that baseline on a measure that matters to the business.</p>
-  <p>Write down the baseline before measuring the model. It is easy to adjust the definition of success after seeing the results, which makes any model look better than it is. A baseline forces an honest comparison and prevents complexity from being mistaken for improvement.</p>
-  <p>If a model cannot meaningfully beat a transparent rule, prefer the rule. It is easier to explain, maintain, and trust. Complexity is only justified when it produces a decision-relevant advantage.</p>
-
-  <h2 id="vendor-claims">Evaluate vendor claims critically</h2>
-  <p>Vendors may advertise accuracy, lift, or ROI without explaining how those numbers were measured. Ask for the definition, the sample, the time period, and the comparison group. A generic accuracy score does not show whether the model will improve your specific decision.</p>
-  <p>Request a demonstration using your own data or a representative workflow. A vendor's polished demo may use ideal conditions that do not match your data quality, volume, or integration environment. Test how the product handles missing values, sparse data, and edge cases that matter to you.</p>
-  <p>Clarify ownership before buying. Who monitors the model, who retrains it, and who acts on its failures? If the answer is unclear, prioritize building that capability before purchasing another prediction product.</p>
 
   <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}

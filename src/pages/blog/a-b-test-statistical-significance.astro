@@ -90,11 +90,12 @@ const tocItems = [
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
- <li><a href="#quick-answer">Quick answer</a></li>{tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+ {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
 </ol></div></aside>
 <article class="article prose">
-<h2 id="quick-answer">The short version</h2>
-<p>Before you ship a variant, check the experimental design, sample size, p-value, and confidence interval. Statistical significance describes the result under a no-difference model; it does not tell you the probability that the variant works or whether it will increase revenue. Set your decision rule before launch.</p>
+<div class="callout">
+<p><strong>Practical takeaway:</strong> Before you ship a variant, check the experimental design, sample size, p-value, and confidence interval. Statistical significance describes the result under a no-difference model; it does not tell you the probability that the variant works or whether it will increase revenue. Set your decision rule before launch.</p>
+</div>
  <h2 id="why-math-matters">Why your A/B test dashboard is misleading you</h2>
  <p>A dashboard verdict is a starting point, not a guarantee. Check the test's assumptions, stopping rule, and measurement quality before relying on the result.</p>
  <p>For example, imagine a team launches a headline test, sees an early lift during a paid campaign, and stops immediately. The audience and traffic mix may have changed, and stopping at the first significant result can increase false positives. Investigate the design rather than assuming either the headline or the campaign caused the result.</p>

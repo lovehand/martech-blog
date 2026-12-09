@@ -12,7 +12,6 @@ const structuredData = {
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
 const toc = [
- { id: 'quick-answer', label: 'Quick answer' },
  { id: 'meaning', label: 'What does customer identity resolution actually do?' },
  { id: 'workflow', label: 'How does a record become a customer view?' },
  { id: 'example', label: 'What would this look like in practice?' },
@@ -34,8 +33,9 @@ const toc = [
  <div class="container article-layout">
  <ArticleToc items={toc} />
  <article class="article prose">
-  <h2 id="quick-answer">The short version</h2>
-  <p>Customer identity resolution connects records that may refer to the same customer so a team can use information in context. It compares approved identifiers and decides whether records should be linked to the same customer entity, while keeping the source of each fact visible. It is not authentication, and a shared email can link different people. Start with one permitted use, test the matches, and keep a way to undo them.</p>
+  <div class="callout">
+  <p><strong>Practical takeaway:</strong> Decide first whether your workflow needs a person-, household-, or account-level view. Treat shared or recycled identifiers as uncertain, and do not let an unreviewed marketing match authorize account access or reveal customer details.</p>
+  </div>
   <h2 id="meaning">What does customer identity resolution actually do?</h2>
 <p>Customer information often arrives as separate records: a purchase, a support request and a contact in a CRM. Resolution compares approved identifiers and decides whether records should be linked to the same customer entity. It may create a mapping without erasing the original records; the resulting view should still show where each fact came from.</p>
 <p>The entity matters. A household, an individual and a business account are not interchangeable. Two employees can belong to one company without being the same person. A family can share an inbox without every purchase representing one individual's preferences.</p>

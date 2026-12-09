@@ -11,7 +11,6 @@ const structuredData = {
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
 const toc = [
- { id: 'quick-answer', label: 'Quick answer' },
  { id: 'stack', label: 'What components make up an identity stack?' },
  { id: 'architecture', label: 'Where should matching happen?' },
  { id: 'inputs', label: 'What data and identifiers can the technology use?' },
@@ -33,8 +32,9 @@ const toc = [
  <div class="container article-layout">
  <ArticleToc items={toc} />
  <article class="article prose">
-  <h2 id="quick-answer">The short version</h2>
-  <p>Identity resolution technology connects records or identifiers that may refer to the same person, household, account, or organization. The technology includes data preparation, matching, storage, and delivery to other systems. Its usefulness depends on source quality, controlled access, measured precision, and a practical way to correct mistakes.</p>
+  <div class="callout">
+  <p><strong>Practical takeaway:</strong> For a first deployment, define which records you?ll link, what downstream actions can follow, and who can reverse an incorrect match. Test with known duplicates and similar-but-distinct records before activation; monitor corrections and pause if errors exceed a threshold your team set in advance.</p>
+  </div>
   <h2 id="stack">What components make up an identity stack?</h2>
 <p>An identity stack usually starts with source systems such as a CRM, service platform, transaction database or warehouse. A preparation layer maps fields, checks quality and normalizes formats. A matching process then proposes links or groups; a store keeps the resulting relationships and their evidence.</p>
 <p>A delivery layer makes approved results available to an application, report or audience. Review and governance sit across the workflow: someone must understand the source of each attribute, decide who may use a link and correct it when wrong.</p>

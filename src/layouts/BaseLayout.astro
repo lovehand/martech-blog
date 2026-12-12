@@ -129,66 +129,7 @@ const {
 
 <Footer />
 
-<aside class="privacy-banner" id="privacy-banner" role="region" aria-labelledby="privacy-banner-title">
-  <div class="privacy-banner__inner">
-    <div>
-      <p id="privacy-banner-title"><strong>Privacy choices</strong></p>
-      <p>Google Analytics runs only if you allow it. You can change this choice later in the footer. Read our <a href="/privacy-policy/">Privacy Policy</a>.</p>
-    </div>
-    <div class="privacy-banner__actions">
-      <button class="btn btn--primary btn--sm" id="privacy-accept-analytics" type="button">Allow analytics</button>
-      <button class="btn btn--ghost btn--sm" id="privacy-reject-analytics" type="button">Reject analytics</button>
-    </div>
-  </div>
-</aside>
-
 <script>
-  const consentKey = "martech-analytics-consent";
-  const gtmContainerId = "GTM-KHV8975R";
-  const privacyBanner = document.getElementById("privacy-banner");
-  const acceptAnalytics = document.getElementById("privacy-accept-analytics");
-  const rejectAnalytics = document.getElementById("privacy-reject-analytics");
-  const privacyChoices = document.getElementById("privacy-choices");
-
-  const setConsent = (consent) => {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: "consent_update",
-      analytics_consent: consent
-    });
-  };
-
-  const hidePrivacyBanner = () => {
-    if (privacyBanner) privacyBanner.hidden = true;
-  };
-
-  const savedChoice = window.localStorage.getItem(consentKey);
-  if (savedChoice === "accepted") {
-    hidePrivacyBanner();
-    setConsent("granted");
-  } else if (savedChoice === "rejected") {
-    hidePrivacyBanner();
-    setConsent("denied");
-  } else {
-    setConsent("unknown");
-  }
-
-  acceptAnalytics?.addEventListener("click", () => {
-    window.localStorage.setItem(consentKey, "accepted");
-    hidePrivacyBanner();
-    setConsent("granted");
-  });
-
-  rejectAnalytics?.addEventListener("click", () => {
-    window.localStorage.setItem(consentKey, "rejected");
-    hidePrivacyBanner();
-    setConsent("denied");
-  });
-
-  privacyChoices?.addEventListener("click", () => {
-    if (privacyBanner) privacyBanner.hidden = false;
-  });
-
   var tocLinks = Array.from(
     document.querySelectorAll(".toc a[href^='#']")
   );

@@ -11,12 +11,20 @@ const encodedTitle = encodeURIComponent(title);
 
 <section class="share" aria-label="Share this page">
   <div class="container share__inner">
-    <strong>Share this page</strong>
     <div class="share__actions">
-      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a>
-      <a href={`https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a>
-      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a>
-      <button class="share__copy" type="button" hidden>Copy link</button>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)" title="Share on LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="22" height="22" x="1" y="1" rx="3" fill="currentColor" /><text x="12" y="17" text-anchor="middle" fill="var(--c-bg)" font-family="Arial, sans-serif" font-size="16" font-weight="bold">in</text></svg>
+      </a>
+      <!-- X and Facebook icon paths are from Simple Icons (CC0 1.0). -->
+      <a href={`https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)" title="Share on X">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></svg>
+      </a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)" title="Share on Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
+      </a>
+      <button class="share__copy" type="button" aria-label="Copy link" title="Copy link" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g transform="rotate(-45 12 12)"><rect x="3" y="8" width="12" height="8" rx="4" /><rect x="9" y="8" width="12" height="8" rx="4" /></g></svg>
+      </button>
     </div>
     <span class="share__status" role="status"></span>
     <a class="share__fallback" href={url} hidden>Page link</a>
@@ -46,27 +54,29 @@ const encodedTitle = encodeURIComponent(title);
 
 <style>
   .share {
-    border-top: 1px solid var(--c-line);
-    padding: var(--space-6) 0;
+    padding: var(--space-1) 0;
   }
   .share__inner, .share__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
   .share__inner {
-    gap: var(--space-4);
+    justify-content: flex-end;
+    gap: var(--space-2) var(--space-3);
   }
   .share__actions a, .share__copy {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 44px;
     min-height: 44px;
-    padding: 0.45rem 0.85rem;
-    border: 1px solid var(--c-line);
+    padding: 0;
+    border: 0;
     border-radius: var(--radius-sm);
-    background: var(--c-bg);
-    color: var(--c-ink);
+    background: transparent;
+    color: var(--c-muted);
     font: inherit;
     font-size: var(--fs-sm);
     font-weight: 600;
@@ -74,11 +84,17 @@ const encodedTitle = encodeURIComponent(title);
     cursor: pointer;
   }
   .share__actions a:hover, .share__copy:hover {
-    border-color: var(--c-brand);
+    background: var(--c-soft);
     color: var(--c-brand-dark);
   }
+  .share__actions svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
   .share__copy[hidden] {
-    display: none;
+    display: inline-flex;
+    visibility: hidden;
   }
   .share__status {
     color: var(--c-muted);

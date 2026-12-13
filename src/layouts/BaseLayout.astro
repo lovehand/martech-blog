@@ -123,7 +123,7 @@ const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https:/
 
 <Header />
 
-<main id="main">
+<main id="main" class:list={[showShareButtons && "main--with-share"]}>
 
   {showShareButtons && <ShareButtons title={title} url={shareUrl} />}
 
@@ -194,3 +194,36 @@ const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https:/
 </body>
 
 </html>
+
+<style is:global>
+  .main--with-share {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main--with-share > .page-hero {
+    grid-area: 1 / 1;
+    padding-bottom: calc(var(--space-6) + 60px);
+  }
+  .main--with-share > .share {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: 1;
+    margin-bottom: var(--space-6);
+  }
+  @media (min-width: 768px) {
+    .main--with-share > .page-hero:has(.meta) {
+      padding-bottom: var(--space-6);
+    }
+    .main--with-share > .page-hero .meta {
+      max-width: 400px;
+      min-height: 52px;
+      align-items: center;
+    }
+    .main--with-share:has(> .page-hero .meta) > .share .share__inner {
+      padding-left: calc(var(--space-5) + 416px);
+    }
+  }
+  .main--with-share:has(> .share .share__status:not(:empty)) > .page-hero {
+    padding-bottom: calc(var(--space-6) + 120px);
+  }
+</style>

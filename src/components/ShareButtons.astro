@@ -55,6 +55,7 @@ const encodedTitle = encodeURIComponent(title);
 <style>
   .share {
     padding: var(--space-1) 0;
+    pointer-events: none;
   }
   .share__inner, .share__actions {
     display: flex;
@@ -63,7 +64,7 @@ const encodedTitle = encodeURIComponent(title);
     gap: var(--space-2);
   }
   .share__inner {
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: var(--space-2) var(--space-3);
   }
   .share__actions a, .share__copy {
@@ -82,6 +83,7 @@ const encodedTitle = encodeURIComponent(title);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    pointer-events: auto;
   }
   .share__actions a:hover, .share__copy:hover {
     background: var(--c-soft);
@@ -99,5 +101,8 @@ const encodedTitle = encodeURIComponent(title);
   .share__status {
     color: var(--c-muted);
     font-size: var(--fs-sm);
+  }
+  .share__fallback {
+    pointer-events: auto;
   }
 </style>

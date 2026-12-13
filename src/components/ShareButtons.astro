@@ -1,0 +1,87 @@
+---
+interface Props {
+  title: string;
+  url: string;
+}
+
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+---
+
+<section class="share" aria-label="Share this page">
+  <div class="container share__inner">
+    <strong>Share this page</strong>
+    <div class="share__actions">
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a>
+      <a href={`https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a>
+      <button class="share__copy" type="button" hidden>Copy link</button>
+    </div>
+    <span class="share__status" role="status"></span>
+    <a class="share__fallback" href={url} hidden>Page link</a>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".share").forEach((share) => {
+    const button = share.querySelector<HTMLButtonElement>(".share__copy");
+    const status = share.querySelector<HTMLElement>(".share__status");
+    const fallback = share.querySelector<HTMLAnchorElement>(".share__fallback");
+    if (!button || !status || !fallback) return;
+
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(fallback.href);
+        status.textContent = "Link copied.";
+        fallback.hidden = true;
+      } catch {
+        status.textContent = "Could not copy the link. Copy the page link instead.";
+        fallback.hidden = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .share {
+    border-top: 1px solid var(--c-line);
+    padding: var(--space-6) 0;
+  }
+  .share__inner, .share__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .share__inner {
+    gap: var(--space-4);
+  }
+  .share__actions a, .share__copy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .share__actions a:hover, .share__copy:hover {
+    border-color: var(--c-brand);
+    color: var(--c-brand-dark);
+  }
+  .share__copy[hidden] {
+    display: none;
+  }
+  .share__status {
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+  }
+</style>

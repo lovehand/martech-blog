@@ -2,6 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Newsletter from "../components/Newsletter.astro";
+import ShareButtons from "../components/ShareButtons.astro";
 
 import "@fontsource-variable/inter";
 import "@fontsource-variable/archivo";
@@ -28,6 +29,9 @@ const {
   structuredData,
   noIndex = false
 }: Props = Astro.props;
+
+const showShareButtons = /^\/(?:reviews|blog|best-tools|tools|comparisons)(?:\/|$)/.test(Astro.url.pathname);
+const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https://martech.blog").href;
 ---
 
 <!doctype html>
@@ -122,6 +126,8 @@ const {
 <main id="main">
 
   <slot />
+
+  {showShareButtons && <ShareButtons title={title} url={shareUrl} />}
 
 </main>
 

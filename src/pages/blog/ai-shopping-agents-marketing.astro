@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// TODO-EXPERIENCE: Add a verified merchant implementation when available.
+const title = "AI Shopping Agents: An Ecommerce Marketing Guide";
+const description = "Prepare product pages and feeds for AI shopping experiences. Learn how to check variants, price, availability, merchant policies, and real results.";
+const canonical = "https://martech.blog/blog/ai-shopping-agents-marketing/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">AI shopping agents</span></nav>
+    <span class="eyebrow">Ecommerce marketing</span>
+    <h1>AI shopping agents and ecommerce marketing: A practical guide</h1>
+    <p class="lead">AI shopping experiences can help people explore and compare products in conversation. Merchants can prepare by keeping product information accurate, checking platform access, and measuring the visits and orders they can actually observe. None of those steps guarantees a recommendation.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#definition">Shopping agents</a></li><li><a href="#platforms">Platform capabilities</a></li><li><a href="#catalog">Product data</a></li><li><a href="#feeds">Feeds</a></li><li><a href="#access">Access</a></li><li><a href="#example">Worked example</a></li><li><a href="#measurement">Measurement</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>If a shopper asks for a jacket in a particular size with a clear return policy, your product name alone may not answer the question. The information needs to be accurate and available in the places a shopping service uses, and the offer still needs to work when the shopper reaches your store.</p>
+    <p>This guide is based on platform documentation reviewed December 13, 2026. We have not connected a merchant feed or run a shopping visibility experiment for this article. Platform features and eligibility can change, so check the current documentation before implementing a feed.</p>
+
+    <h2 id="definition">What is an AI shopping agent?</h2>
+    <p>An AI shopping agent is a broad term for an assistant that helps a person with a shopping task. Depending on the product and permissions, it may help find items, compare attributes, open a merchant page, or support other actions. The term alone does not establish which actions are available.</p>
+    <p>Separate discovery from purchase. A service can show a product without having current stock information, authority to place an order, or a connection to the merchant's cart. The merchant should verify the price and availability at the point where a customer acts.</p>
+    <p>For a broader discussion of software that uses tools to complete tasks, see <a href="/blog/agentic-ai-in-marketing/">agentic AI in marketing</a>. This guide focuses on the merchant's product information and buyer journey rather than internal marketing automation.</p>
+
+    <h2 id="platforms">What can merchants verify today?</h2>
+    <p>In its <a href="https://openai.com/index/powering-product-discovery-in-chatgpt/">March 2026 product discovery announcement</a>, OpenAI described visual browsing, conversational refinement, and side-by-side product comparisons in ChatGPT. It said merchants could share product feeds and that its Agentic Commerce Protocol supports discovery.</p>
+    <p>That announcement also described Shopify Catalog integration and a shift toward merchant checkout experiences rather than the initial Instant Checkout implementation. It described particular partner experiences, not a universal checkout flow. Check the current integration and customer journey for your own business.</p>
+    <p>OpenAI's <a href="https://developers.openai.com/commerce/guides/submit-product-feeds">feed guide</a>, reviewed December 13, says ChatGPT can use feeds and other retail or public web sources for discovery. A feed does not itself update a cart or confirm a purchase; the live website or an integration checks the offer when a customer acts.</p>
+    <p>Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/product">product structured data documentation</a> describes product information in Google Search and the role of Merchant Center feeds. Those Google Search features should not be treated as proof of how every AI assistant chooses products.</p>
+    <p>Capabilities, countries, surfaces, and merchant requirements differ. Ask each platform where its information comes from, which checkout or outbound path it supports, how updates are processed, and what reporting is available. Do not promise that a feed submission will produce a placement.</p>
+
+    <h2>Which merchant questions should you answer first?</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Check</th><th scope="col">Common limitation</th></tr></thead><tbody>
+      <tr><td>Can a shopper understand the item?</td><td>Product name, description, variant, images, and specifications.</td><td>A complete description does not guarantee inclusion in an answer.</td></tr>
+      <tr><td>Can the item be purchased?</td><td>Current price, currency, stock, destination, and purchase flow.</td><td>A feed snapshot can lag behind the store.</td></tr>
+      <tr><td>Can the platform access it?</td><td>Page response, crawl rules, applicable feeds, and account eligibility.</td><td>Access rules differ by provider and purpose.</td></tr>
+      <tr><td>Do the conditions fit the buyer?</td><td>Shipping locations, delivery conditions, and returns.</td><td>Policies can depend on the product, market, or seller.</td></tr>
+      <tr><td>Can the team measure a result?</td><td>Referral data, orders, and platform reports where available.</td><td>Not every impression or conversation produces an observable visit.</td></tr>
+    </tbody></table></div>
+    <p>Choose a small group of products to review first. Include at least one product with variants and one with a policy exception so the exercise tests more than the easiest listing.</p>
+
+    <h2 id="catalog">What product information should you maintain?</h2>
+    <p>Start with a clear title and a factual description that tells a buyer what the item is, whom it suits, and what is included. Add relevant specifications such as material, dimensions, compatibility, and care instructions when they apply. Avoid unsupported superlatives and invented use cases.</p>
+    <p>Show the actual selling price and currency for the relevant market. Explain required subscriptions, bundled quantities, or other conditions that affect the offer. An advertised base price should not imply that a different configuration is included.</p>
+    <p>Represent each variant accurately. A red shirt in a small size and a blue shirt in a large size may have different availability, images, and prices. A product group should not imply that a color is available in every size when the store cannot fulfill that combination.</p>
+    <p>Publish applicable shipping and return information in language customers can understand. If restrictions vary by region, seller, or item, say so. A single generic return period can mislead customers if an item is final sale or a separate seller has different terms.</p>
+    <p>Use genuine reviews only where you have permission and the information is accurate. Do not create ratings to make a listing look stronger. Where structured data includes a review or aggregate rating, it must reflect the review information available to readers and meet the relevant platform's rules.</p>
+
+    <h2>How do you keep prices and stock consistent?</h2>
+    <p>Identify the source of truth for each field. The catalog might own titles and specifications, the inventory system may own stock, and the commerce system may own market-specific prices. Document who resolves disagreements rather than assuming a feed export makes every system agree.</p>
+    <p>Record when the offer was last updated and how each channel receives changes. A full snapshot generated overnight can become stale during a flash sale or stock shortage. Decide how quickly each update needs to reach each platform and what the team will do when it cannot.</p>
+    <p>Google's <a href="https://developers.google.com/search/docs/specialty/ecommerce/share-your-product-data-with-google">product data guide</a> notes that feed and website updates can arrive at different times. It describes options for more frequent updates and Merchant Center automatic item updates. Those mechanisms have their own requirements; check them before relying on them as a substitute for monitoring.</p>
+    <p>When an item sells out, update the store and the applicable channel data. For temporary unavailability, preserve the page where appropriate and show the actual status. For a discontinued item, decide whether to explain the change and link to a suitable category or replacement without pretending it is still purchasable.</p>
+    <p>Set an exception queue for rejected rows, missing prices, mismatched currency, inaccessible images, and variant errors. Give an owner responsibility for resolving and rechecking each issue. A successful export only proves the file was produced; it does not prove that the platform accepted or displayed each item.</p>
+
+    <h2 id="feeds">How does an OpenAI product feed work?</h2>
+    <p>OpenAI's reviewed feed guide says a business can begin in Business Hub, verify its identity, choose countries and currencies, prepare the required fields, and choose a delivery method. It lists manual upload, a hosted HTTPS URL, and SFTP for full snapshots. Access and setup can change.</p>
+    <p>The <a href="https://developers.openai.com/commerce/specs/file-upload/products">product feed schema</a> says discovery submissions use one row per purchasable item or variant. Its required basic fields include a stable item ID, title, description, product URL, brand, seller name, image URL, availability, and price, plus target and store country fields.</p>
+    <p>For a variant group, the reviewed schema specifies a shared group ID, a distinct item ID for each selection, a variations flag, and a dictionary of selected options. Each variant carries its own offer details. Read the current specification rather than copying an old field list into production.</p>
+    <p>Keep identifiers stable when an item's price or stock changes. Do not reuse an old ID for a different product. Consistent identifiers make it easier for your own team to match an accepted or rejected feed record to the correct store item.</p>
+    <p>The schema says unknown optional values should generally be omitted, while availability has an explicit <code>unknown</code> option. Do not turn missing data into a false claim of zero, free shipping, or available stock. Check the requirements for your exact field and use case.</p>
+    <p>Discovery, ads, and checkout have separate requirements in the reviewed documentation. A valid discovery feed is not proof that ads or checkout are enabled. Verify identity, feature access, policy, and any separate technical integration before planning a launch.</p>
+
+    <h2>What about Google Merchant Center and product markup?</h2>
+    <p>Google describes two complementary routes for product data: structured data on product pages and a Merchant Center feed. Its documentation says structured data is not required for ordinary Search results, and that certain surfaces require Merchant Center participation. Eligibility and display depend on the applicable requirements.</p>
+    <p>For a page where a customer can buy an item, review Google's merchant listing requirements. Include only accurate properties that describe the actual page and offer. If a product has variants, follow the <a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants">product variant guidance</a> for your implementation.</p>
+    <p>Markup is not a substitute for a usable page. If the JSON-LD reports an in-stock item at one price while the visible page shows another, investigate the source and update path. Check real selected variants, currencies, and markets rather than validating only the default product.</p>
+    <p>A feed can also contain information used by a platform that is not necessarily shown on a public product page. Follow that platform's rules for each field; do not assume every feed attribute belongs in public markup or that every optional schema field is mandatory.</p>
+
+    <h2 id="access">Can shopping services reach the relevant pages?</h2>
+    <p>Check the actual page response, redirects, robots rules, and any CDN or security controls for the user agents relevant to your goals. A public URL can still show a challenge or error to a particular service. Review changes with your security owner rather than disabling protective controls broadly.</p>
+    <p>OpenAI's <a href="https://developers.openai.com/api/docs/bots">crawler documentation</a>, reviewed December 13, distinguishes OAI-SearchBot for search from GPTBot for model training and ChatGPT-User for certain user-requested visits. It says these settings are independent and that robots rules may not apply to user-initiated actions. Decide access separately for each purpose.</p>
+    <p>Do not assume that allowing a crawler guarantees a product listing. Likewise, a feed and a user-requested browser visit are different mechanisms. Test the specific route and consult the platform's documentation when diagnosing an access problem.</p>
+    <p>For Google, <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">robots.txt manages crawling</a>; Google says it is not a reliable way to keep a page out of search results. Use the appropriate indexing or access controls for the actual objective.</p>
+    <p>Check what is present in the initial HTML as well as what appears after scripts run. A page may be usable in a browser but expose little product information to a client that does not execute its scripts. Work with the development team to make essential facts accessible without making unsupported claims about every crawler.</p>
+
+    <h2 id="example">What does a practical catalog review look like?</h2>
+    <p>Imagine a fictional store sells insulated bottles in two sizes and three colors. One size is temporarily out of stock in blue, and the larger bottle costs more. The store ships to two countries with different delivery charges. This is an example, not a report of a real merchant test.</p>
+    <ol>
+      <li><strong>Choose the source records.</strong> Match the six possible variants to the store's catalog IDs, images, prices, and inventory states.</li>
+      <li><strong>Check the buyer view.</strong> Select each variant on the product page and verify the displayed size, price, stock, and image.</li>
+      <li><strong>Compare the feed.</strong> Confirm that each submitted item has the correct stable identifier, parent group, option values, offer, and supported market.</li>
+      <li><strong>Review policies.</strong> Check the shipping destination, delivery charge, and return conditions that apply to each market.</li>
+      <li><strong>Test an exception.</strong> Mark one variant out of stock in a safe test environment and confirm how the change reaches the page and feed.</li>
+      <li><strong>Assign follow-up.</strong> Record the time taken for updates, any rejected records, and who will investigate a mismatch.</li>
+    </ol>
+    <p>If the blue large bottle is unavailable, the team should not mark the entire product group in stock without checking how the destination represents variants. A shopper who selects that combination needs to see its real status, not the status of a different bottle.</p>
+    <p>If a feed is accepted but the item does not appear in a particular answer, the result alone does not identify the cause. Check acceptance, eligibility, timing, access, and product data first. An assistant's selection may depend on factors the merchant cannot observe.</p>
+
+    <h2>How should teams coordinate changes?</h2>
+    <p>Marketing can own the buyer-facing description and campaign claims, while merchandising or product operations owns the catalog. Inventory, engineering, customer service, and privacy teams may each control part of the experience. Assign named owners rather than letting every channel maintain its own conflicting spreadsheet.</p>
+    <p>Use a change checklist for new products and material offer changes. Confirm identifiers, selected-variant URLs, images, price, availability, market restrictions, and policies. Then inspect platform diagnostics after the next update. Keep a record of what changed and when.</p>
+    <p>When a merchant has multiple sellers, identify which seller controls the offer and fulfills the order. The product brand, marketplace, and seller may be different entities. Make the actual seller and applicable policies clear rather than merging their details into a single invented offer.</p>
+    <p>Escalate recurring mismatches to the team that owns the upstream field. Editing a feed manually may correct one snapshot but fail again on the next export. A durable fix addresses the source, transformation, or update schedule that caused the error.</p>
+
+    <h2 id="measurement">How can you measure AI shopping traffic?</h2>
+    <p>Start with visits and outcomes your analytics setup can observe. Where a referring source or campaign parameter is available, review landing pages, engagement, orders, and revenue using consistent definitions. Check privacy and consent requirements before collecting or joining customer data.</p>
+    <p>A shopper may see a recommendation and later visit directly, search for the brand, use another device, or buy offline. Some referrals may be absent or classified differently. Your analytics report is therefore a partial view, not a complete count of assistant-influenced demand.</p>
+    <p>Keep a record of feed acceptance, rejected items, offer mismatches, and resolution times as operational measures. Those checks can reveal catalog problems even if the platform does not provide impression-level reporting. They do not prove that a feed change caused a sale.</p>
+    <p>Compare trends over a defined period and note other changes such as promotions, inventory, seasonality, and site updates. Avoid attributing an increase to a single channel without a suitable design. The <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains the difference between observed attribution and a causal estimate.</p>
+    <p>For broader search preparation, the <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> covers content and access checks. It does not offer a formula for being included in an AI answer.</p>
+
+    <h2>Which mistakes should merchants avoid?</h2>
+    <p><strong>Claiming guaranteed placement.</strong> A feed, structured data, or accessible page may support eligibility and understanding; none gives a merchant control over every recommendation.</p>
+    <p><strong>Treating the feed as checkout.</strong> OpenAI's feed documentation separates discovery data from a live purchase action. Check the offer and integration at the moment it matters.</p>
+    <p><strong>Inventing missing facts.</strong> Leave unknown optional values out where the platform allows it, and investigate required fields. Do not guess stock, shipping times, or customer ratings.</p>
+    <p><strong>Assuming all services work alike.</strong> A Google Merchant Center requirement is not automatically an OpenAI requirement, and a ChatGPT behavior is not a universal rule for every assistant.</p>
+    <p><strong>Ignoring maintenance.</strong> Prices, product details, access rules, and policies change. Schedule checks and give someone the authority to correct errors or pause a submission when the data is unreliable.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>Does submitting a feed guarantee that ChatGPT recommends a product?</h3><p>No. OpenAI's schema says search eligibility does not guarantee display.</p>
+    <h3>Does a product feed complete a purchase?</h3><p>No. OpenAI says its feed supplies discovery data; the live site or integration checks the offer when a customer acts.</p>
+    <h3>Should every product variant have its own feed row?</h3><p>OpenAI's reviewed discovery schema says to submit one row per purchasable item or variant. Other platforms can have different requirements.</p>
+    <h3>Is structured data required to appear in Google Search?</h3><p>Google says it is not required for ordinary Search results, although it can help Google understand product information and support eligibility for rich results.</p>
+    <h3>Should a merchant allow every AI crawler?</h3><p>Not automatically. Choose access according to the purpose, security requirements, and the provider's current documentation.</p>
+    <h3>Can analytics show every shopper influenced by an assistant?</h3><p>No. Visits and conversions can be missing or attributed to another source, so reports are incomplete.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Reviewed December 13, 2026: OpenAI's <a href="https://openai.com/index/powering-product-discovery-in-chatgpt/">product discovery announcement</a>, <a href="https://developers.openai.com/commerce/guides/submit-product-feeds">feed guide</a>, <a href="https://developers.openai.com/commerce/specs/file-upload/products">feed schema</a>, and <a href="https://developers.openai.com/api/docs/bots">crawler documentation</a>; Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/product">product structured data</a>, <a href="https://developers.google.com/search/docs/specialty/ecommerce/share-your-product-data-with-google">product data guide</a>, and <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">robots.txt introduction</a>.</p>
+  </article></div>
+</BaseLayout>

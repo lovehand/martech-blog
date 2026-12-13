@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+// TODO-EXPERIENCE: Add an authorized, verified first-hand account-scoring observation.
+
+const title = "Ideal Customer Profile Scoring: Rubric and Examples";
+const description = "Build an ideal customer profile scoring rubric with a practical template, checked examples, missing-data rules, and a plan to review account fit.";
+const canonical = "https://martech.blog/blog/ideal-customer-profile-scoring/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">ICP scoring rubric</span></nav>
+    <span class="eyebrow">Account selection</span>
+    <h1>Ideal customer profile scoring: A rubric and examples</h1>
+    <p class="lead">An ideal customer profile scoring rubric helps you compare accounts against the characteristics your team associates with a good fit. Assign points to defined criteria, show which information is unknown, and test the results before using them to prioritize outreach.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#meaning">What ICP scoring means</a></li><li><a href="#inputs">Choosing criteria</a></li>
+    <li><a href="#rubric">A worked rubric</a></li><li><a href="#unknown">Handling unknowns</a></li>
+    <li><a href="#template">Copyable template</a></li><li><a href="#validate">Testing the model</a></li>
+    <li><a href="#use">Using the score</a></li><li><a href="#govern">Review and governance</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <div class="callout"><p><strong>Start here:</strong> The points below are a fictional example, not benchmark weights or a proven prediction model. A high score is a reason to look more closely, not proof that an account will buy. Keep direct requests and customer preferences visible regardless of score.</p></div>
+    <p>Your sales team has more accounts than it can research at once. One list ranks companies by employee count; another favors recent website activity. An ICP rubric can make the fit assumptions visible so that marketing and sales can discuss them together.</p>
+    <p>The hard part is not adding points. It is choosing evidence that matters, recording what you do not know, and checking whether the score leads to useful decisions. For scoring an individual inquiry and engagement, see <a href="/blog/b2b-lead-scoring-models/">B2B lead scoring models</a>.</p>
+
+    <h2 id="meaning">What is an ICP scoring rubric?</h2>
+    <p>An ICP scoring rubric is a set of criteria and points used to describe how closely an account matches a proposed ideal customer profile. In a B2B context, the account is typically an organization; the profile describes the kind of customer your offering can serve well.</p>
+    <p><a href="https://www.salesforce.com/sales/ideal-customer-profile/">Salesforce's 2026 introduction to ideal customer profiles</a> discusses characteristics such as industry, company size, geography, and behavior. Your useful criteria depend on your product and customers, not on a universal list.</p>
+    <p>A buyer persona describes a type of person involved in a decision. An account profile describes the organization and its needs. They can support different questions: “Can we serve this company?” and “What does this person's role need to understand?” A job title alone answers neither question completely.</p>
+    <p>Separate fit from engagement when possible. A company can be a plausible fit without visiting your website, and a visitor can read several pages without having an appropriate use case. Keep each signal visible so that an activity score does not disguise weak or unknown fit.</p>
+
+    <h2 id="inputs">How do you choose useful scoring criteria?</h2>
+    <p>Start with the problems your product can solve and the conditions needed to deliver it. Then compare those assumptions with evidence from customers, prospects, and colleagues who implement and support the product. A convenient CRM field is not automatically a useful criterion.</p>
+    <h3>Define a successful customer relationship</h3>
+    <p>Agree on what “good fit” means before examining accounts. Depending on the business, it might include a problem the product can solve, an implementation the team can support, and a relationship that the customer finds valuable. Revenue alone may hide customers who need a service you cannot reliably provide.</p>
+    <p>Talk with sales, implementation, support, and customer-facing colleagues. Ask what made particular accounts workable, what created friction, and where the team lacks evidence. If you have permission to interview customers, ask about their goals and alternatives without assuming the reason they bought.</p>
+    <h3>Look for observable, relevant facts</h3>
+    <p>Candidate criteria can include the problem to solve, supported geography, organizational size, operational complexity, or a required integration. Use only criteria relevant to your offering, and define the source and freshness of each value. Revenue or employee counts may be estimates rather than verified facts.</p>
+    <p>A technology match is not automatically a good fit. An account using a compatible system may have no need for your product, and another account may have a supported alternative. Ask whether the system is a real requirement or only an assumption.</p>
+    <p>Consider more than past wins. If your sales team has historically focused on a narrow set of accounts, a model built only from those wins may simply reproduce that focus. Review losses, unsupported cases, and accounts the team did not pursue when the information is available.</p>
+
+    <h2 id="rubric">What does a worked ICP scoring rubric look like?</h2>
+    <p>Imagine a fictional vendor selling an account handoff tool. Its team can serve customers in certain regions and has documented support for one particular integration. The following points are illustrative; they are not research findings, recommended industry weights, or a prediction of revenue.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Fit criterion</th><th scope="col">Full points</th><th scope="col">Partial points</th><th scope="col">No match</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Documented handoff problem</th><td>30: problem matches supported workflow</td><td>15: related problem needs review</td><td>0: known unrelated problem</td></tr>
+        <tr><th scope="row">Supported integration</th><td>25: required system is supported</td><td>10: alternative needs assessment</td><td>0: known unsupported requirement</td></tr>
+        <tr><th scope="row">Team operating model</th><td>20: teams share the handoff</td><td>10: proposed workflow needs review</td><td>0: no shared handoff</td></tr>
+        <tr><th scope="row">Service region</th><td>15: region is supported</td><td>5: support is uncertain but under review</td><td>0: known unsupported region</td></tr>
+        <tr><th scope="row">Implementation capacity</th><td>10: an owner and time are identified</td><td>5: owner or timing needs confirmation</td><td>0: known inability to implement</td></tr>
+      </tbody>
+    </table></div>
+    <p>The maximum is 30 + 25 + 20 + 15 + 10 = <strong>100 points</strong>. Each row has an explicit full, partial, and zero rule. A missing fact is not automatically zero: record it as unknown until it can be checked.</p>
+    <h3>Example A: a complete account</h3>
+    <p>A fictional account has the supported handoff problem (30), a supported integration (25), a shared team process (20), a supported region (15), and an identified owner and time (10). Its score is <strong>100 out of 100</strong>, with all five criteria known. That is a complete match to this example, not a promise of a sale.</p>
+    <h3>Example B: a partial account</h3>
+    <p>Another fictional account has the supported problem (30), an alternative integration needing assessment (10), a shared team process (20), a supported region (15), and an owner but uncertain timing (5). The score is 30 + 10 + 20 + 15 + 5 = <strong>80 out of 100</strong>. The integration and timing are follow-up questions, not failures to hide behind the total.</p>
+    <h3>Example C: an account with missing information</h3>
+    <p>A third account has the supported problem (30), an unknown integration, a shared team process (20), a supported region (15), and unknown implementation capacity. Known points total <strong>65</strong>; the known rows carry 65 possible points. The unknown rows carry another 35 possible points, so the possible final score is <strong>65 to 100</strong> under this rubric.</p>
+    <p>Do not report that account as a verified 100 or as a complete 65. The right next step is to check the missing integration and capacity details. If the person has requested a conversation, route that request under your service process instead of waiting for a complete score.</p>
+
+    <h2 id="unknown">How should you handle unknown or conflicting data?</h2>
+    <p>Distinguish “unknown” from “confirmed no match.” Unknown means there is not enough reliable information to choose a score; a zero requires evidence that the account meets the row's defined no-match condition. Store the source and date where practical.</p>
+    <p>A range can make uncertainty visible. Add the known points for the minimum, then add the maximum possible points for each unknown row for the maximum. This range assumes each unknown could independently receive its maximum; if criteria depend on one another, explain the constraint rather than presenting the range as a probability.</p>
+    <p>Do not silently rescale a partial score to 100. In example C, 65 of 65 known points does not mean 100 of 100 possible fit points. If you display a percentage of known points, label it separately and show coverage: 65 possible points assessed out of 100. Use the same rule for every account in a comparison.</p>
+    <p>When sources conflict, record the discrepancy and assign a person to investigate. A customer-provided correction may differ from an older enrichment record. Decide who can resolve the conflict, how updates are checked, and whether the score should be paused while a critical fact is uncertain.</p>
+    <p>A score can also become stale. An account's process, location, or tools may change. Identify the events that should prompt a review, and do not assume an automated data provider will always be accurate or current.</p>
+
+    <h2 id="template">What should a reusable ICP scoring template include?</h2>
+    <p>Copy the table into a document or spreadsheet and fill in the definitions with your sales and customer-facing teams. Use your own weights and validate them. The template is a planning aid, not a claim that a particular CRM supports these fields.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Criterion</th><th scope="col">Maximum points</th><th scope="col">Full, partial, and zero rules</th><th scope="col">Source and checked date</th><th scope="col">Unknown or conflict action</th></tr></thead>
+      <tbody>
+        <tr><td>Customer problem</td><td>Define</td><td>Describe the supported need and boundaries</td><td>Record</td><td>Assign a discovery question</td></tr>
+        <tr><td>Delivery requirements</td><td>Define</td><td>Define supported and review cases</td><td>Record</td><td>Ask implementation owner</td></tr>
+        <tr><td>Operating context</td><td>Define</td><td>Explain how the workflow affects fit</td><td>Record</td><td>Confirm with the account</td></tr>
+        <tr><td>Service constraints</td><td>Define</td><td>List applicable supported conditions</td><td>Record</td><td>Check with service owner</td></tr>
+      </tbody>
+    </table></div>
+    <p>Below the table, record the total possible points, the model version, its owner, when the account was assessed, and who can override the result. If your team uses priority bands, document their boundaries and actions, including what happens when the possible score crosses more than one band.</p>
+    <p>For example, if a team chooses a provisional “review for priority” band of 80 to 100, a complete score of 80 enters that review. The 65-to-100 account spans the boundary and needs more information. These are sample rules for a fictional process, not recommended thresholds or response times.</p>
+    <p>Keep eligibility separate from a weighted total. If your organization cannot serve a region, a high score on other rows should not conceal that known constraint. Have an accountable person review the constraint and communicate appropriately rather than treating a numeric score as permission to ignore an inquiry.</p>
+
+    <h2 id="validate">How do you test whether the rubric is useful?</h2>
+    <p>First check that different reviewers can apply the definitions consistently. Give them the same permitted, anonymized or fictional account information and compare their results. If they disagree, identify whether the problem is missing evidence, an ambiguous definition, or a genuine difference in judgment.</p>
+    <p>Next compare scores with relevant historical outcomes where you have appropriate data. Include the period, account population, scoring version, and outcome definition. For example, “became a customer” is different from “was a good fit after implementation,” and recent opportunities may not have had enough time to close.</p>
+    <p>Historical data has limits. Accounts that were never contacted may have no recorded outcome; accounts receiving more attention may differ from those receiving less. A higher observed win rate in one score band does not by itself show that the score caused the difference or that the same pattern will continue.</p>
+    <p>Try the rubric in shadow before making it the sole basis for routing. Calculate scores alongside the current process, review a sample of high and low scores, and record disagreements. Ask whether the score changed a decision, what it missed, and how much work it took to maintain.</p>
+    <p>Compare the score with simpler alternatives. If a single verified delivery requirement identifies most cases needing review, a complicated score may add little. If important information is routinely missing, improve the collection process or remove a criterion rather than inventing values.</p>
+    <p>Define how you will judge the pilot before looking at results. You might examine reviewer agreement, data coverage, useful exceptions, and the time needed to maintain scores. Treat any outcome comparison as observational unless the study design supports a stronger conclusion.</p>
+
+    <h2 id="use">How should sales and marketing use a fit score?</h2>
+    <p>Use the score to guide research and discussion, not as the only instruction for every account. Show the individual criteria and missing values to the person receiving it. A salesperson should be able to understand why the account scored as it did and flag information that changes the assessment.</p>
+    <p>Keep explicit requests separate from passive signals. Someone asking for a demonstration or support needs a defined response path even if the account has an incomplete profile. A pricing-page visit or content download, when available, does not prove that the visitor intends to buy.</p>
+    <p>Marketing can use the rubric to discuss which types of accounts a campaign is intended to reach. Before using personal information or third-party signals, involve the people responsible for privacy, security, and applicable marketing rules. A score does not grant permission to contact someone or override a communication choice.</p>
+    <p>If you combine account fit with individual behavior, label each part and avoid counting the same signal twice. The <a href="/blog/abm-software-and-intent-data/">account-based marketing and intent data guide</a> explores the limitations of inferred intent. The <a href="/blog/crm-strategy/">CRM strategy guide</a> covers ownership and shared definitions.</p>
+    <p>Provide a route for corrections and overrides. Record the reason when a representative follows up despite a low score or questions a high one. Review these examples with the model owner; an exception can reveal a missing factor, a data error, or a sound reason not captured by the rubric.</p>
+
+    <h2 id="govern">Who owns the score, and when should it change?</h2>
+    <p>Name an owner for definitions and a group that can approve changes. Record the model version, weights, effective date, reason for the change, and expected effect on reporting. If a score is recalculated, retain enough context to distinguish a genuine account change from a new scoring rule.</p>
+    <p>Review the model on a schedule suited to your business and after material changes, such as a new product capability, a changed service region, or a reliable correction to an important data source. There is no universal review interval that guarantees accuracy.</p>
+    <p>Before changing a weight, test the proposed version against a representative sample and compare results with the current version. Discuss which accounts move between bands and whether the movement makes sense. If the change affects assignments or comparisons between teams, agree on a transition plan before applying it.</p>
+    <p>Document access to the underlying data and remove information that is not needed for the purpose. The UK ICO's <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/what-is-adm/">guidance on automated decision-making and profiling</a> discusses decisions about people and the conditions under which its specific rules apply. Requirements vary by jurisdiction and use; consult qualified advisers for your situation.</p>
+    <p>Review the account selection process as well as the score. If the team has little information about a group of accounts it rarely approaches, historical results cannot establish that the group is a poor fit. Track uncertainty and give decision-makers a way to challenge assumptions.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>What is an ideal customer profile score?</h3>
+    <p>It is a score based on selected criteria for how well an account matches a proposed customer profile. Its usefulness depends on the definitions, available data, and how the team checks and uses the result.</p>
+    <h3>How many criteria should a rubric have?</h3>
+    <p>There is no required number. Start with the factors needed for a useful decision and add a criterion only when its value justifies collecting and maintaining it.</p>
+    <h3>Should unknown information receive zero points?</h3>
+    <p>Not automatically. Unknown means the fact is missing or unreliable; zero in this example means a known no-match. Show a score range or another clear indication of incomplete coverage.</p>
+    <h3>Is ICP scoring the same as lead scoring?</h3>
+    <p>They can overlap. This guide focuses on account fit; lead scoring may also include individual engagement or other signals. Define the unit and keep fit and engagement visible.</p>
+    <h3>Does a high ICP score guarantee a sale?</h3>
+    <p>No. A high score reflects the rules and information used; it cannot guarantee interest, timing, budget, or purchase. Check outcomes and listen to the account.</p>
+    <h3>Can you automate an ICP rubric?</h3>
+    <p>Some systems can calculate scores from configured fields. Verify the product's actual capabilities and data sources, and provide review for missing, stale, or conflicting information.</p>
+    <h3>What should happen to an account with a low score?</h3>
+    <p>Follow your documented process and consider why the score is low. A direct request still needs an appropriate response, and an authorized user should be able to correct a data error or override a score.</p>
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.salesforce.com/sales/ideal-customer-profile/">Salesforce: What's an ideal customer profile?</a> May 14, 2026; accessed December 13, 2026.</li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/what-is-adm/">UK Information Commissioner's Office: What is automated decision-making?</a> Accessed December 13, 2026.</li>
+    </ul>
+  </article></div>
+</BaseLayout>

@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "CRM Analytics: Metrics, Reports, and Practical Examples";
+const description = "Build useful CRM analytics with clear metric definitions, worked examples, data-quality checks, and practical decisions for sales and customer teams.";
+const canonical = "https://martech.blog/blog/crm-analytics/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM analytics</span></nav>
+    <span class="eyebrow">CRM measurement</span>
+    <h1>CRM analytics: Metrics, reports, and practical examples</h1>
+    <p class="lead">CRM analytics uses customer and sales records to answer questions about your pipeline, handoffs, and customer relationships. Start with a decision, define the records and time period, and check the data before acting on a report.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#start">Start with a decision</a></li><li><a href="#reports">Choose reports</a></li>
+    <li><a href="#pipeline">Pipeline and win rate</a></li><li><a href="#conversion">Conversion and timing</a></li>
+    <li><a href="#forecast">Forecast and actuals</a></li><li><a href="#customers">Customer and cost measures</a></li>
+    <li><a href="#quality">Data quality and access</a></li><li><a href="#dashboard">Build a dashboard</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <div class="callout"><p><strong>Start here:</strong> Write the question, who will act on the answer, and which records belong in the report. Record the date range, calculation, exclusions, and last refresh before comparing a result with an earlier period.</p></div>
+    <p>A dashboard shows a falling win rate. Before asking a sales representative what went wrong, check whether the report includes the same types of deals as last quarter and whether the recent opportunities have had enough time to close. The number can be a useful prompt without explaining the cause.</p>
+    <p>CRM analytics turns records such as contacts, opportunities, activities, and customer interactions into measures that help teams investigate decisions. The available data depends on what is recorded and how systems are connected. Some questions also need information from finance, support, or other sources.</p>
+    <p>For the stages and handoffs behind those records, see the <a href="/blog/crm-process/">CRM process guide</a>. For connecting the data safely, use the <a href="/blog/crm-integration/">CRM integration guide</a>. Neither a tidy process nor a dashboard proves that a particular action caused an outcome.</p>
+
+    <h2 id="start">What decision should CRM analytics support?</h2>
+    <p>Choose the question first. A sales manager may need to know which open deals require a next step; a finance partner may want to compare a saved forecast with actual results. A customer team may want to identify accounts with unresolved support issues before a review.</p>
+    <p>For each question, name the audience, action, scope, and owner. Decide whether the result should prompt a conversation, a data correction, a capacity decision, or further analysis. If there is no plausible action, the report may not deserve a prominent place on the dashboard.</p>
+    <p><a href="https://www.salesforce.com/sales/pipeline/stages/">Salesforce's sales pipeline guide</a> describes using pipeline information to investigate projected revenue and possible bottlenecks. Treat its examples as starting points: the definitions, available fields, and reliability of your own pipeline need separate review.</p>
+    <p>CRM analytics and business intelligence can overlap. A CRM report may use connected data, while a business-intelligence report may focus on CRM records. Choose the environment that can answer the question with appropriate access, definitions, and maintenance rather than assuming one label determines the scope.</p>
+
+    <h2 id="reports">Which reports are useful starting points?</h2>
+    <p>The following reports answer different questions; they are not a mandatory scorecard. Select the ones that fit your business and specify who will investigate exceptions.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Report</th><th scope="col">Question</th><th scope="col">Check before acting</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Open pipeline by stage</th><td>What opportunities are currently open?</td><td>Are values, stages, currencies, and expected dates current?</td></tr>
+        <tr><th scope="row">Closed-deal win rate</th><td>What share of closed outcomes were won?</td><td>Are won and lost definitions consistent and open deals excluded?</td></tr>
+        <tr><th scope="row">Cohort conversion</th><td>What happened to a group that entered at a defined time?</td><td>Has the group had enough time to progress?</td></tr>
+        <tr><th scope="row">Forecast versus actual</th><td>How did a forecast made on a specific date compare with the result?</td><td>Are the forecast and actual measuring the same thing?</td></tr>
+        <tr><th scope="row">Renewal outcomes</th><td>What happened to agreements eligible to renew?</td><td>Are the eligible population and unresolved cases visible?</td></tr>
+        <tr><th scope="row">Data exceptions</th><td>Which records need review before a decision?</td><td>Is there an owner for missing values, duplicates, and stale records?</td></tr>
+      </tbody>
+    </table></div>
+    <p>Reports can be built inside a CRM or in another approved reporting system. For example, <a href="https://knowledge.hubspot.com/reports/create-custom-reports">HubSpot's custom-report documentation</a>, updated November 16, 2026, describes report types, permissions, and subscription-dependent limits. Check the current features of your own product and plan.</p>
+
+    <h2 id="pipeline">How do you calculate pipeline value and win rate?</h2>
+    <p>For an open-pipeline snapshot, sum the opportunity amounts that meet your definition of open on a stated date. Group them by stage if that helps identify work to review. Record whether the amount means total contract value, recurring revenue, or another measure, and how you handle multiple currencies.</p>
+    <p>Pipeline value is not booked or recognized revenue. A deal may change amount, move dates, or be lost. A large early-stage total can reflect a genuine opportunity, a broad qualification rule, old records, or a mixture. Inspect the records and talk to their owners before diagnosing the cause.</p>
+    <p>One closed-deal win-rate definition is <strong>closed-won deals divided by closed-won plus closed-lost deals</strong> in a specified period. For a hypothetical quarter with 18 wins and 12 losses, the calculation is 18 ÷ 30, or 60%. Open and postponed deals are not in that denominator.</p>
+    <p>Document what qualifies as a lost opportunity and which close date determines the period. If the denominator is zero, the rate is undefined rather than zero. A cohort-based rate for deals created in a given month answers a different question and must account for deals still open.</p>
+    <p>A report can also change when staff reopen a deal or correct its close date after the quarter ends. Decide whether historical reports should reflect those later corrections or a saved snapshot, and tell readers which version they are viewing. Neither choice is inherently right for every decision.</p>
+    <p>Be cautious when comparing individuals. Territory, deal size, lead source, sales cycle, account assignment, and small sample sizes can affect the mix. A difference can suggest a question for a private coaching conversation; it does not by itself establish skill or the right intervention.</p>
+
+    <h2 id="conversion">How should you measure conversion and time in stage?</h2>
+    <p>A conversion rate needs a defined starting group, outcome, and observation period. For example, take all qualified requests received in January and ask what share became opportunities within 60 days. Count each eligible request according to a documented rule and exclude or explain duplicates.</p>
+    <p>Suppose 40 eligible requests entered in January and 10 became opportunities within the chosen window. The observed conversion for that group is 25%. A February group observed for only two weeks should not be compared as if it had the same opportunity to convert.</p>
+    <p>Different systems may link multiple contacts to one opportunity or one contact to multiple opportunities. Decide whether the unit is a person, request, account, or deal. Without that decision, the numerator and denominator may count different things and produce a misleading rate.</p>
+    <p>Time in stage is the elapsed time between a defined entry and exit. Decide how to treat records that skip a stage, return to it, or remain open. A median can describe a typical observed duration without being pulled as strongly by unusually long cases, but it does not explain why a particular deal is delayed.</p>
+    <p>Look at the distribution and a sample of actual records, not only an average. A longer stage might reflect a different customer mix, a procurement requirement, a missing approval, or a change in how people update the CRM. Talk to the people involved before choosing a fix.</p>
+    <p>Activity counts can help identify whether interactions were recorded, but more calls or emails do not automatically mean better performance. Logging practices differ, and quantity says little about relevance or customer response. Use activity as context, not a stand-alone measure of a person's contribution.</p>
+
+    <h2 id="forecast">How do you compare a forecast with actual results?</h2>
+    <p>Save the forecast as it existed on a known date, then compare it with the agreed actual measure for the same period and scope. A live dashboard that continuously changes cannot reconstruct an earlier forecast unless the necessary history or snapshot was retained.</p>
+    <p>In a hypothetical example, a team forecasts $100,000 in bookings for a quarter and later records $90,000 under the same definition. The signed difference is $10,000 above actual, or about 11.1% of the $90,000 actual. The absolute percentage uses the magnitude of that difference; if actual is zero, this percentage is undefined.</p>
+    <p>Bookings, billed revenue, and recognized revenue are not necessarily the same measure. Agree with finance on the data, adjustments, currency, and timing before comparing them. Preserve both the signed difference and its magnitude if the team needs to distinguish consistent overforecasting from underforecasting.</p>
+    <p>One quarter's error does not establish a reliable benchmark. Look across comparable periods and segments, and review assumptions such as close dates, deal amounts, and stage definitions. <a href="https://www.ibm.com/think/topics/forecasting">IBM's forecasting overview</a> notes that forecasts are predictions and should be verified against results.</p>
+    <p>A forecast is a decision aid, not a promise that an individual deal will close. If a team uses a probability or weighted pipeline, document how it was assigned and test its performance on historical data before treating it as calibrated.</p>
+
+    <h2 id="customers">How do you measure retention, acquisition cost, and customer health?</h2>
+    <p>A customer renewal rate can use the number of customers who renewed divided by the number eligible to renew in a specified period. Define eligibility, treatment of partial renewals and cancellations, and how pending decisions are reported. A revenue-based measure uses amounts rather than customer counts and may tell a different story.</p>
+    <p>For example, if 20 customers were eligible and 15 renewed under the team's definition, the customer renewal rate is 75%. If two decisions are still pending, report them separately and explain whether they remain in the denominator. The number does not by itself explain why customers stayed or left.</p>
+    <p>Customer acquisition cost can be expressed as a defined acquisition cost divided by new customers acquired in a defined period. Agree which marketing, sales, agency, and software costs belong in the numerator, how shared costs are allocated, and how a new customer is counted. Timing between spending and acquisition can complicate a same-period comparison.</p>
+    <p>For a longer purchase cycle, consider examining acquisition costs alongside the cohorts influenced by that spending rather than attributing the whole month's expense to customers who happened to sign that month. State the method and its uncertainty; a simple ratio alone cannot show which campaign caused a purchase.</p>
+    <p>Customer lifetime value can mean historical revenue, contribution after relevant costs, or a forecast of future value. These are not interchangeable. State which measure you use, the time horizon, assumptions, and whether acquisition or service costs are included. A revenue total should not be labeled profit.</p>
+    <p>Usage, support contacts, survey responses, and account notes can help a team decide what to investigate. They do not prove an individual customer will churn. A change in logins may reflect a changed workflow; a rise in tickets may reflect successful adoption or a problem. Ask the customer and inspect the context.</p>
+    <p>If you use a health score, document the inputs, missing-data behavior, calculation, and owner. Test whether the score is useful on historical cases and monitor it when customer behavior or data collection changes. A score built from incomplete or biased records can direct attention away from customers who need it.</p>
+
+    <h2 id="quality">How do you check CRM data quality and access?</h2>
+    <p>Start with fields needed for the decision, not a demand that every record contain every possible value. Check completeness, allowed values, duplicate candidates, relationships, and update timing. Assign a person or team to investigate exceptions and record how the corrections affect the report.</p>
+    <p>Do not merge records automatically merely because an email address matches. Shared addresses and changed ownership can make a plausible match wrong. Define how ambiguous cases are reviewed and what happens to associated opportunities, history, and communication choices.</p>
+    <p>Missing data can mean the answer is unknown, not applicable, or not captured. Preserve that distinction where possible. Filling a required field with a guess may make a dashboard appear complete while reducing its reliability.</p>
+    <p>Check whether a report reflects a current snapshot or historical values. If an opportunity owner or stage changes, a report based on today's field may not describe who owned it at the time of an earlier forecast. Historical analysis needs suitable history or snapshots and a documented interpretation.</p>
+    <p>Limit access to the records and reports needed for each role, including exports. Customer details and employee performance information may be sensitive. Involve your privacy and security owners in defining access, retention, and appropriate use; the correct permissions depend on your organization and product.</p>
+
+    <h2 id="dashboard">How do you build and maintain a useful dashboard?</h2>
+    <ol>
+      <li><strong>Choose the audience and decision.</strong> Describe what the viewer needs to decide and how often that decision arises.</li>
+      <li><strong>Define each measure.</strong> Record the population, numerator, denominator, date field, exclusions, currency, and treatment of unknown values.</li>
+      <li><strong>Verify the source.</strong> Check permissions, refresh timing, representative records, and any transformations between systems.</li>
+      <li><strong>Show context.</strong> Include the date range, last refresh, sample size, and relevant comparisons. Make it possible for authorized users to inspect underlying records.</li>
+      <li><strong>Assign action.</strong> Name the owner of the report and the exception process. Decide how a question becomes a conversation, correction, or documented decision.</li>
+      <li><strong>Review definitions.</strong> When a pipeline, field, or calculation changes, note the effective date and whether earlier periods remain comparable.</li>
+    </ol>
+    <p>Keep the first version small enough for its audience to use. There is no universal number of charts: a report deserves space when it answers a distinct question and someone can act on it. Remove redundant views, but preserve reports needed for audit or other obligations.</p>
+    <p>For a leadership review, pair each measure with context and a proposed next step. For example: “The forecast exceeded actual by $10,000 under the agreed bookings definition; review the three largest date changes and confirm whether the next forecast needs an adjustment.” Label the example as a question to investigate, not proof of a cause.</p>
+    <p>Before using a metric for compensation or individual performance decisions, agree its definition, coverage, access, and appeal process with the appropriate stakeholders. A dashboard designed for pipeline review may not be suitable for ranking people.</p>
+    <p>For broader measurement choices, see <a href="/blog/marketing-kpis/">marketing KPIs</a> and the <a href="/best-tools/analytics-attribution/">analytics and attribution tools guide</a>. If you are assessing the financial case for a CRM change, the <a href="/tools/crm-roi-calculator/">CRM ROI calculator</a> uses your own assumptions and does not prove causation.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>What is CRM analytics?</h3>
+    <p>It is the use of customer and sales records to answer a defined business question. The data may come from the CRM alone or from other approved systems, depending on the report and its purpose.</p>
+    <h3>What is a useful first CRM report?</h3>
+    <p>Choose a report tied to a real decision. An open-pipeline view with owners, stages, amounts, and next steps can be useful for a sales review if those fields are maintained and the audience can investigate exceptions.</p>
+    <h3>Can CRM analytics predict which customer will leave?</h3>
+    <p>Some models estimate risk, but an estimate is not certainty. Check the data, validation, and limitations; use the result to investigate and support a customer rather than assuming the outcome is known.</p>
+    <h3>Should win rate include open opportunities?</h3>
+    <p>Not in the closed-deal definition above, which divides wins by wins plus losses. A created-deal cohort may include open opportunities in its population, but it answers a different question and needs an observation window.</p>
+    <h3>How often should reports be reviewed?</h3>
+    <p>Set the cadence around the decision and the freshness of the underlying data. A time-sensitive handoff may need more frequent attention than a long-term acquisition-cost analysis. Change the cadence if it does not support a useful action.</p>
+    <h3>Do you need a separate analytics tool?</h3>
+    <p>Not necessarily. Start with the reporting and access capabilities available to your team, then assess whether the question needs other data, historical snapshots, or analysis that your current setup cannot provide.</p>
+    <h3>Does a higher activity count mean a better salesperson?</h3>
+    <p>No. Counts reflect what was recorded and do not capture the quality or context of an interaction. Investigate workload, customer mix, and outcomes before drawing conclusions about an individual.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.salesforce.com/sales/pipeline/stages/">Salesforce: What are the stages of a sales pipeline?</a> Accessed December 13, 2026.</li>
+      <li><a href="https://knowledge.hubspot.com/reports/create-custom-reports">HubSpot: Create custom reports</a>. Updated November 16, 2026; accessed December 13, 2026.</li>
+      <li><a href="https://www.ibm.com/think/topics/forecasting">IBM: What is forecasting?</a> Accessed December 13, 2026.</li>
+    </ul>
+  </article></div>
+</BaseLayout>

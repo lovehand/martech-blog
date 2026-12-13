@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// TODO-EXPERIENCE: Add a verified observation from an authorized budget review.
+const title = "MarTech Budget 2027: Plan Costs and Trade-offs";
+const description = "Build a 2027 MarTech budget around contracts, usage, implementation, and team capacity. See a worked example and a practical review checklist for the year.";
+const canonical = "https://martech.blog/blog/martech-budget-2027/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech budget 2027</span></nav>
+    <span class="eyebrow">2027 planning</span>
+    <h1>MarTech budget 2027: Plan costs and trade-offs</h1>
+    <p class="lead">Build your 2027 MarTech budget from the work you need to fund, the contracts already committed, and the people required to operate each workflow. Then compare a realistic spending forecast with the amount finance has approved, and decide what to change if the two do not fit.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#start">Starting point</a></li><li><a href="#boundary">Budget boundary</a></li><li><a href="#forecast">Forecasting costs</a></li><li><a href="#example">Worked example</a></li><li><a href="#decisions">Cuts and protections</a></li><li><a href="#contracts">Contract timing</a></li><li><a href="#finance">Finance review</a></li><li><a href="#monitoring">Monitor the plan</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>A budget can look balanced in December and still fail when an annual invoice arrives in March or a usage allowance changes. The useful question is not simply “How much did we spend last year?” It is “What are we obliged to pay, what can change, and what work would each change affect?”</p>
+    <p>This guide is a planning view reviewed December 13, 2026. Its worked example is fictional, not a benchmark. Use actual contracts and your finance team's accounting rules for your organization.</p>
+    <h2 id="start">Where should your 2027 budget review start?</h2>
+    <p>Start with the spending boundary, the approved funding amount, and a list of obligations. Separate decisions you can still make from contracts that will continue unless a notice deadline is met.</p>
+    <p>Forrester's <a href="https://www.forrester.com/press-newsroom/forresters-2027-budget-planning-guides/">July 2026 budget planning announcement</a> reports that 91% of marketers surveyed expected a 2027 budget increase. Its broader global survey included more than 2,600 business and technology decision-makers across functions and industries. That expectation is not a forecast or spending target for your company.</p>
+    <p>Build your own plan from invoices, contracts, usage history, and planned work. Industry surveys can prompt questions, but they do not establish your renewal cost, internal capacity, or the return from a proposed tool.</p>
+    <p>If you do not yet know which tools and integrations support each workflow, use the <a href="/blog/martech-stack-audit-checklist/">MarTech stack audit checklist</a> first. This guide takes the inventory forward into a funding decision rather than repeating the audit.</p>
+
+    <h2 id="boundary">What belongs in the budget?</h2>
+    <p>Define what is included before adding numbers. A marketing technology budget might cover subscriptions only, or it might include implementation, integration, agency work, and the staff time needed to run the systems.</p>
+    <p>Neither boundary is automatically right. Ask finance where each cost is recorded and make a reconciliation between the departmental budget and the full cost of the work. If staff salaries sit elsewhere, show the hours and owner separately rather than hiding them or counting them twice.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Cost or resource</th><th scope="col">What to capture</th><th scope="col">Question for the owner</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Committed software</th><td>Contract minimums, seats, add-ons, support, and renewal dates</td><td>Which amounts can still change this year?</td></tr>
+        <tr><th scope="row">Variable usage</th><td>Contacts, messages, requests, storage, or other metered units</td><td>What volume and rate are in the forecast?</td></tr>
+        <tr><th scope="row">Implementation</th><td>Migration, setup, testing, training, and parallel running</td><td>What is included in the quote?</td></tr>
+        <tr><th scope="row">People and support</th><td>Internal administration, agencies, and specialist review</td><td>Who has capacity to do the work?</td></tr>
+        <tr><th scope="row">Reserve</th><td>Funds not yet assigned to a specific invoice</td><td>Who may approve their use?</td></tr>
+      </tbody>
+    </table></div>
+    <p>Keep media purchases and software costs in their appropriate places. A platform used to manage advertising is not necessarily the same expense as the ads it helps buy. If a contract combines them, ask for a breakdown that finance can reconcile to the invoice.</p>
+    <p>Use one currency and the same planning period. If a vendor bills in another currency, record the exchange-rate assumption and the risk of it changing. Distinguish an annual commitment from the month in which the cash payment is due.</p>
+
+    <h2 id="forecast">How do you forecast subscriptions and usage?</h2>
+    <p>Forecast each material line using the contract terms and a volume assumption the owner can explain. A prior invoice helps, but it does not capture an announced price change, a new product launch, or an expiring discount by itself.</p>
+    <p>For a seat-based product, record the committed seats, expected additions, price per seat, billing frequency, and date when changes can take effect. An inactive account is a reason to investigate, not proof that the contract allows an immediate refund or that no scheduled process depends on it.</p>
+    <p>For a usage-based product, identify the meter. A vendor may charge for contacts, messages, API requests, tracked events, or another unit. Ask whether unused allowances expire, whether overages are automatic, and whether multiple products share the same allowance.</p>
+    <p>As an illustration, suppose a contract includes 100,000 events per month and charges $2 per additional 1,000 events. At 130,000 events, the additional 30,000 events would cost $60 for that month before taxes or other fees. This is hypothetical arithmetic, not a vendor quote; real contracts may round or price usage differently.</p>
+    <p>Build a low, expected, and high usage case for material meters. Record the event or customer volume behind each case and who approved the assumption. If the high case exceeds the available reserve, identify the person who can approve additional funding or reduce usage safely.</p>
+    <p>The <a href="https://www.finops.org/framework/capabilities/forecasting/">FinOps Foundation's forecasting guidance</a> describes using historical spend and planned changes to model future technology costs. It is IT cost guidance, not a prescribed MarTech percentage. Apply the parts that fit your own contracts and review process.</p>
+
+    <h2 id="example">What does a 2027 MarTech budget look like?</h2>
+    <p>The following fictional team has $120,000 approved for one year. Its agreed boundary includes software, purchased services, internal operating allocation, implementation, and a reserve. Another company may classify these costs differently.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Planning line</th><th scope="col">Amount</th><th scope="col">What it represents</th></tr></thead>
+      <tbody>
+        <tr><td>Committed subscriptions</td><td>$55,000</td><td>Known annual commitments and planned renewals</td></tr>
+        <tr><td>Expected usage charges</td><td>$20,000</td><td>Forecast metered charges above included allowances</td></tr>
+        <tr><td>Operating allocation</td><td>$15,000</td><td>Agreed internal administration allocation</td></tr>
+        <tr><td>Implementation and migration</td><td>$12,000</td><td>Planned setup, testing, and transition services</td></tr>
+        <tr><td>Privacy and security review</td><td>$8,000</td><td>Approved specialist review and remediation work</td></tr>
+        <tr><td>Unallocated reserve</td><td>$10,000</td><td>Funding held for approved changes, not a predicted invoice</td></tr>
+        <tr><th scope="row">Total approved funding</th><td>$120,000</td><td>$110,000 expected spending plus $10,000 reserve</td></tr>
+      </tbody>
+    </table></div>
+    <p>The lines add to $120,000: $55,000 + $20,000 + $15,000 + $12,000 + $8,000 + $10,000. The expected spending forecast is $110,000 before the reserve. The reserve is available funding, not an additional expense to include again when it is used.</p>
+    <p>If expected usage charges rise from $20,000 to $29,000 while all other forecast lines stay the same, expected spending becomes $119,000. The team can cover the additional $9,000 from the $10,000 reserve, leaving $1,000 unallocated. This assumes the reserve has not already been committed to another change.</p>
+    <p>If another $4,000 obligation appears, the forecast would become $123,000, or $3,000 above the approved $120,000. The owner must seek more funding, reduce or defer another eligible expense, or revise the scope. Calling the extra amount “contingency” does not create another $4,000.</p>
+    <p>The $15,000 operating allocation is also an assumption. If it represents existing staff time rather than a new cash payment, finance should show that distinction. Removing a task may release capacity, but it does not automatically reduce payroll.</p>
+
+    <h2 id="decisions">Where can you cut, protect, or defer spending?</h2>
+    <p>Make each proposed change conditional on its contract, dependencies, and effect on the people doing the work. A lower invoice is not a saving if the change causes a larger cost or interrupts a required customer process.</p>
+    <h3>Which costs are candidates for reduction?</h3>
+    <p>Investigate unused seats, duplicate capabilities, and pilots without a decision owner. Ask the users and administrators what each license or integration supports. Check whether a low-login service account runs scheduled work and whether a second product serves a different audience or permission requirement.</p>
+    <p>Before removing a license, verify notice periods, minimum commitments, replacement ownership, and the effect on exports and integrations. Record the earliest date the contract can change and the realistic saving for the remaining months, not the full annual list price by default.</p>
+    <p>For a pilot, define the decision it should inform and the evidence required. A useful outcome may be to stop after finding that a workflow creates too much review work. A tool does not earn ongoing funding merely because the team has already spent time configuring it.</p>
+    <h3>Which work may need protection?</h3>
+    <p>Identify work that keeps existing workflows safe and reliable: resolving failed syncs, maintaining customer preferences, controlling access, and producing required reports. The exact priority belongs to your organization, not a generic list of tools.</p>
+    <p>Reserve time for testing and human review when evaluating an AI feature. Define approved data, permissions, a reviewer, and a way to stop the workflow. Forrester's 2027 planning announcement recommends examining governance and readiness alongside AI investment; it does not establish that a particular product will deliver savings.</p>
+    <p>Some benefits are difficult to price credibly. A more dependable preference update or reduced reliance on a single administrator can matter even if the team cannot calculate a precise dollar return. Describe the risk and the evidence for the decision rather than inventing a financial benefit.</p>
+    <h3>What can wait?</h3>
+    <p>Defer an optional feature when its owner, data, and success criteria are not ready, provided the delay does not break a commitment. Record the date and condition for reconsidering it. A deferral is not a permanent cancellation, and a cancelled project may leave transition costs behind.</p>
+
+    <h2 id="contracts">How should renewals and cash timing change the plan?</h2>
+    <p>Put each contract's notice deadline, renewal date, payment schedule, and owner on the same calendar. Review the actual agreement: an annual subscription can renew automatically, require advance notice, or have a minimum commitment that makes a proposed cut unavailable immediately.</p>
+    <p>For example, if a $12,000 annual subscription is already committed through June, a decision in January may not save $12,000 during the current year. The actual result depends on the contract, payment timing, and any replacement cost. Ask procurement or finance to calculate the change from the written terms.</p>
+    <p>Map expected cash payments by month as well as by year. A budget can fit on an annual total while several prepayments fall in the same quarter. Finance can then plan cash availability and accounting treatment without mistaking payment timing for the amount of the commitment.</p>
+    <p>Include a period of overlapping subscriptions if a transition requires both services. Assign owners for data export, testing, access removal, and a rollback path. Do not book the old contract's full saving until the team has confirmed when the obligation ends.</p>
+    <p>Ask vendors about renewal pricing, usage thresholds, support, and exit terms before the notice deadline. Record unanswered questions and the date a decision is needed. A forecast based on an expired quote should be labeled as an assumption.</p>
+    <h3>How do you record an unresolved renewal?</h3>
+    <p>Create a line for the current agreement, an expected renewal amount, and a separate note explaining what is not yet confirmed. Include the price expiry date and the assumptions about seats, usage, currency, and support. Name the person responsible for requesting a written quote.</p>
+    <p>For a fictional contract, suppose the current annual fee is $10,000 and the team expects a renewal quote of $11,000. The expected increase is $1,000, but it is not a confirmed obligation until the applicable terms are known. If a replacement would cost $9,000 plus $3,000 to migrate, compare the $12,000 first-year total with the renewal rather than only the recurring fees.</p>
+    <p>For later years, update the comparison with the expected recurring costs and any ongoing administration. Do not spread an uncertain implementation fee across periods without explaining the assumption. If the replacement cannot meet a required workflow, a lower price alone does not make it an acceptable option.</p>
+
+    <h2 id="finance">How do you present the budget to finance?</h2>
+    <p>Present the decision, the funding request, and the assumptions that could change it. Finance should be able to trace a line from the total to the contracts, forecast volume, and owner behind it.</p>
+    <ol>
+      <li><strong>State the boundary.</strong> Explain the period, currency, included costs, and any separately funded staff time.</li>
+      <li><strong>Show committed and flexible amounts.</strong> Identify notice deadlines and expenses already approved.</li>
+      <li><strong>Explain the forecast.</strong> Show expected usage, rates, new work, and the basis for estimates.</li>
+      <li><strong>Describe the reserve.</strong> Show its purpose, approval rules, and remaining balance.</li>
+      <li><strong>Show the downside.</strong> Identify what happens if a major assumption changes.</li>
+      <li><strong>Name owners.</strong> Record who monitors spending and who can approve a change.</li>
+    </ol>
+    <p>Separate expected cash savings from released staff capacity. If an automated report gives an employee more time for analysis but their salary remains the same, explain the planned use of that time. A capacity benefit may be valuable without being an immediate cash reduction.</p>
+    <p>For an investment decision, compare incremental costs and benefits against a realistic alternative over the same period. Our <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> explains the calculation and its limitations. The budget establishes funding; ROI estimates whether a proposed change may be worthwhile.</p>
+    <p>If finance uses a different treatment for implementation, taxes, or internal labor, document that treatment instead of changing the operational facts. The reconciliation should make clear which numbers appear in the formal budget and which are supporting estimates.</p>
+
+    <h2 id="monitoring">How should you monitor the plan during 2027?</h2>
+    <p>Compare approved budget, current forecast, actual invoices, and remaining commitments at a cadence appropriate to each contract. They answer different questions: approval is available funding, forecast is expected spending, and actual is what has been recorded.</p>
+    <p>For metered services, check usage before the invoice if the provider offers reliable data. An alert is useful only if it reaches someone who can investigate and act. Confirm whether stopping usage would interrupt a customer workflow before relying on a hard limit.</p>
+    <p>When a forecast changes, record the cause, amount, owner, and decision. A rise may reflect more customers, duplicate events, an incorrect meter, or a new price. Investigate before declaring the higher spend good or bad.</p>
+    <p>The FinOps Foundation's <a href="https://www.finops.org/framework/capabilities/budgeting/">budgeting guidance</a> distinguishes funding from forecasts and describes tracking variances and exceptions. Use that distinction to explain whether a change is within existing approval or needs a new decision.</p>
+    <p>Review assumptions after a launch and before renewal. If an expected integration is delayed, revise both the implementation schedule and the forecast benefits. If a reserve is assigned, reduce the unallocated balance so the same money is not promised twice.</p>
+    <p>Use the <a href="/tools/marketing-budget-planner/">marketing budget planner</a> to apply your chosen shares to an overall amount. It allocates a total; it does not decide the right categories, calculate a forecast, or recommend spending levels.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>How much should a company spend on MarTech in 2027?</h3><p>There is no universal amount. Start with the work, commitments, operating capacity, and funding your organization can support. External survey figures are context, not a target.</p>
+    <h3>Should unused seats always be cut?</h3><p>No. Check the contract, activity, service accounts, dependencies, and notice date first. Some seats cannot be removed immediately or support work not visible in login counts.</p>
+    <h3>What is the difference between a budget and a forecast?</h3><p>A budget is approved funding; a forecast is what the team currently expects to spend. Compare both with actual charges and remaining commitments.</p>
+    <h3>Is a reserve an expense?</h3><p>Not by itself in this planning example. It is unallocated funding. When an expense is approved against it, update the forecast and remaining reserve rather than adding the same amount twice.</p>
+    <h3>Should internal staff time be included?</h3><p>Show it consistently with finance's rules. Even when salaries are funded elsewhere, record the capacity and owner required to operate the workflow.</p>
+    <h3>Does an AI pilot need a separate budget?</h3><p>It needs a clear owner, cost estimate, approved data, review process, and decision criteria. Your finance team can decide where those costs belong.</p>
+    <h3>How often should the budget be reviewed?</h3><p>Choose a cadence that fits the risk and contract. Metered services may need attention before invoices arrive; other commitments may be reviewed around renewal deadlines.</p>
+    <h2 id="sources">Sources and review method</h2>
+    <p>Sources reviewed December 13, 2026. Examples are fictional; no client budget or firsthand implementation result is claimed.</p>
+    <ul>
+      <li><a href="https://www.forrester.com/press-newsroom/forresters-2027-budget-planning-guides/">Forrester: 2027 budget planning announcement</a>, July 15, 2026.</li>
+      <li><a href="https://www.finops.org/framework/capabilities/forecasting/">FinOps Foundation: Forecasting capability</a>.</li>
+      <li><a href="https://www.finops.org/framework/capabilities/budgeting/">FinOps Foundation: Budgeting capability</a>.</li>
+      <li><a href="https://www.sba.gov/event/91457">SBA resource-partner event: Financial projections</a>, December 2, 2026.</li>
+    </ul>
+  </article></div>
+</BaseLayout>

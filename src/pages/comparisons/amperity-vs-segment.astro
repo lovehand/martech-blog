@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// TODO-EXPERIENCE: Add verified observations if an authorized product comparison is completed.
+const title = "Amperity vs Segment: Identity, CDP, and Pricing";
+const description = "Compare Amperity and Twilio Segment on identity resolution, customer profiles, data architecture, pricing, and implementation before choosing a CDP.";
+const canonical = "https://martech.blog/comparisons/amperity-vs-segment/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  mentions: [{ "@type": "SoftwareApplication", name: "Amperity" }, { "@type": "SoftwareApplication", name: "Twilio Segment" }]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Amperity vs Segment</span></nav>
+    <span class="eyebrow">Customer data comparison</span>
+    <h1>Amperity vs Segment: Identity, customer data, and pricing</h1>
+    <p class="lead">Amperity emphasizes connecting fragmented customer records; Twilio Segment offers a customer data pipeline and a CDP with unified profiles. Both can work with warehouse data. Compare their identity rules, data paths, and complete quotes against your own customer journey.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#comparison">Comparison</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#identity">Identity</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#activation">Activation</a></li><li><a href="#pilot">Pilot</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>A retailer may recognize a shopper in its loyalty system but not connect that person to a store purchase or an online session. Before choosing a customer data platform, decide which of those records need to connect, why, and how the team will review a mistaken match.</p>
+    <p>We reviewed vendor documentation and pricing on December 13, 2026. We did not independently test either product or measure match accuracy. Prices, functionality, and terms can change; confirm the proposed configuration with each vendor.</p>
+
+    <h2 id="comparison">How do Amperity and Segment compare?</h2>
+    <p>The table compares vendor-described capabilities, not a standardized performance test. Segment's entry pipeline and its full customer data platform are different offerings.</p>
+    <p>Considering other approaches too? Our <a href="/comparisons/segment-alternatives/">Segment alternatives guide</a> compares additional collection and activation options.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Decision</th><th scope="col">Amperity</th><th scope="col">Twilio Segment</th></tr></thead><tbody>
+      <tr><th scope="row">Identity</th><td>Stitch is listed as identity management; Amperity describes configured rules and AI-assisted matching.</td><td>Unify combines data into identity-resolved profiles; confirm the rules for the proposed plan.</td></tr>
+      <tr><th scope="row">Source data</th><td>Describes connected point-of-sale, ecommerce, loyalty, and CRM records.</td><td>Connections collects event data; Unify can also use warehouse data.</td></tr>
+      <tr><th scope="row">Architecture</th><td>Describes lakehouse-native options and data sharing; confirm the actual deployment.</td><td>Describes warehouse enrichment and profile synchronization as well as its managed profile layer.</td></tr>
+      <tr><th scope="row">Public pricing</th><td>Uses consumption units called Amps; requests a sales conversation for an estimate.</td><td>Connections has published entry prices; its full CDP directs buyers to sales.</td></tr>
+      <tr><th scope="row">Usage question</th><td>Which activities consume Amps and what happens above the commitment?</td><td>Which tracked-user, product, and other allowances apply to the quote?</td></tr>
+      <tr><th scope="row">Support</th><td>Lists different service levels for Standard and Enterprise editions.</td><td>Confirm the support and implementation services included in the proposed contract.</td></tr>
+      <tr><th scope="row">Best evaluation</th><td>Test matching and stewardship on representative source records.</td><td>Test the required collection, matching, and destination workflow on the same cases.</td></tr>
+    </tbody></table></div>
+    <p>See <a href="https://amperity.com/pricing">Amperity pricing</a>, <a href="https://amperity.com/platform/identity-resolution">Amperity identity resolution</a>, and <a href="https://www.twilio.com/en-us/pricing/customer-data">Twilio customer data pricing</a> for the current descriptions.</p>
+
+    <h2 id="pricing">How do pricing and packaging differ?</h2>
+    <p>Amperity lists Standard and Enterprise editions with the platform capabilities shown on its pricing page and different service levels. It says usage is measured in Amps, including activities such as processing records, creating segments, and activating campaigns. It asks buyers to contact sales for a use-case-specific estimate.</p>
+    <p>The reviewed page lists weekday Pacific-time support for Standard and around-the-clock support coverage for Enterprise, along with different training and response arrangements. Confirm the actual service-level agreement, applicable exclusions, and local contact process in the contract.</p>
+    <p>Amperity says customers can monitor consumption and set alerts. Its page also describes additional Amp purchases and limited rollover subject to restrictions. Ask for the conversion between your expected activities and Amps, how overages are priced, and what happens if consumption exceeds the commitment.</p>
+    <p>Twilio's <a href="https://www.twilio.com/en-us/products/connections/pricing">Connections pricing page</a> lists Free at $0 with 1,000 monthly tracked users and Team starting at $120 per month with 10,000 monthly tracked users. Those are pipeline plans, not a complete price for Unify and Engage.</p>
+    <p>Twilio's CDP page lists Connections, Unify, and Engage together and directs buyers to sales. Request a quote covering your identity, audience, destination, support, and data governance requirements. An entry pipeline price is not a comparable full-platform quote.</p>
+    <p>Amps and monthly tracked users measure different things. Provide each vendor with the same expected sources, volumes, refreshes, segments, and destinations, and ask them to calculate the relevant consumption. Include implementation, cloud compute, support, taxes, and renewal terms in the comparison.</p>
+    <p>For a fictional retailer, a weekly identity rebuild, daily audience refresh, and frequent event collection may affect each proposal differently. Obtain low, expected, and high scenarios rather than assuming a single starting price will cover peak periods.</p>
+
+    <h2 id="identity">How does each platform approach identity?</h2>
+    <p>Amperity's identity page describes connecting records with configured rules and AI-assisted scoring for less certain matches. Its <a href="https://amperity.com/platform/customer-360">customer profile page</a> describes connecting records from point-of-sale, ecommerce, loyalty, and CRM systems.</p>
+    <p>Twilio describes <a href="https://www.twilio.com/en-us/products/unify">Unify</a> as bringing streaming and warehouse data into identity-resolved profiles. Ask which identifiers, matching controls, profile outputs, and correction methods are included in your proposed configuration. Do not assume one product only supports online data or that the other cannot process digital signals.</p>
+    <p>Both depend on the quality and permissions of the data supplied. A store transaction with no usable identifier may not link to a loyalty profile. A shared email or phone can connect people who should remain separate. A profile is a model of available evidence, not proof of a person's identity.</p>
+    <p>Prepare a test set with known matches and nonmatches. Include changed names, incomplete addresses, shared households, multiple devices, and records that should remain separate despite a common value. Review the vendor output with people who understand the data and keep uncertain cases separate from confirmed outcomes.</p>
+    <p>Measure false merges and missed matches for the decision you need to make. A campaign that offers a discount and a support process that displays sensitive account history may tolerate different kinds of error. Agree on the consequence of an incorrect match before choosing a rule.</p>
+    <p>Our <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> explains matching concepts and trade-offs. Neither vendor's marketing claims establish which tool will be more accurate on your records.</p>
+
+    <h2>How can you inspect a matching error?</h2>
+    <p>Ask each vendor to show the source records, identifiers, rule or evidence behind a match, and the change history a steward can inspect. A profile count alone does not explain whether two people were incorrectly joined.</p>
+    <p>Use a shared-household test. Imagine two customers use the same phone number but different loyalty accounts. Ask whether the proposed configuration combines them, whether that behavior can be changed, and how a correction affects audiences already sent to destinations.</p>
+    <p>Then test the opposite: the same person uses an old email in a store and a new one online. Determine what additional evidence is available and whether it is appropriate to connect those records. Do not force a match merely to increase the number of unified profiles.</p>
+    <p>Record who can approve a correction and how long it takes to reach the next export or campaign. If an incorrect audience has already been activated, the response may require action in the destination as well as in the identity system.</p>
+    <p>Amperity's <a href="/reviews/amperity/">Stitch review</a> covers documented identity graph changes. The <a href="/reviews/twilio-segment-unify/">Segment Unify review</a> discusses its identity settings. Both reviews are based on documentation, not hands-on testing.</p>
+
+    <h2 id="architecture">Where does the data live?</h2>
+    <p>Ask for a deployment-specific diagram rather than accepting a simple hosted-versus-warehouse label. Amperity describes lakehouse-native options and its documentation describes Bridge for sharing warehouse tables without replicating them. Confirm which option, infrastructure, processing, and contractual terms apply to your deployment.</p>
+    <p>Twilio says Unify can enrich profiles from a warehouse and sync resolved profiles back. Its product family also includes collection and activation services. That does not mean all data remains exclusively in your warehouse; ask where each component processes, retains, and sends information.</p>
+    <p>List the source of each record, transformations, profile store or model, logs, backups, and destination copies. Record the responsible owner, region, access permissions, and retention period. Review operational logs as well as the primary dataset.</p>
+    <p>When a vendor describes zero-copy sharing, ask exactly which data path the statement covers. An activation destination may still receive data, and a support or diagnostic workflow can have separate handling. Verify the proposed architecture and written agreement rather than assuming one claim applies to every component.</p>
+    <p>Cloud costs also depend on the work. A profile rebuild, query, and audience export may consume different resources from an event pipeline. Ask the warehouse owner to estimate compute and storage under the expected schedule and growth scenarios.</p>
+
+    <h2>How do you compare collection and freshness?</h2>
+    <p>Segment's Connections product is positioned as a customer data pipeline, while Amperity describes ingesting and transforming records from connected sources. Check the actual integration for each source rather than assuming both products ingest every format in the same way.</p>
+    <p>For a store transaction, trace the record from the point-of-sale system to the customer profile and an eligible destination. For a web event, inspect the event timestamp, identifier, and delivery status. Measure the path that matters to the business instead of relying on the word “real-time.”</p>
+    <p>Write down the required delay and the action it supports. A next-day loyalty report can have a different freshness requirement from a time-sensitive service interaction. If data arrives late, decide whether the destination should wait, use a previous profile, or send an exception for review.</p>
+    <p>Ask how changes to source schemas are detected and who fixes them. A renamed store field, revised currency format, or missing customer identifier can affect matching and downstream reports. Test the alert and correction path during the evaluation.</p>
+    <p>Also confirm how duplicate events and corrections are handled. A returned order should not continue to qualify a customer for a campaign designed for completed purchases merely because the first event arrived successfully.</p>
+
+    <h2 id="activation">How should you assess audience activation?</h2>
+    <p>Start with a defined audience and a permitted purpose. A retailer might want to exclude recent purchasers from an acquisition offer. It needs a reliable purchase signal, a current preference, and a destination that can receive removals as well as additions.</p>
+    <p>Amperity lists segments, queries, journeys, campaigns, and data sends in both editions on its reviewed pricing page. Twilio lists audiences and journeys in its customer data platform offering. Confirm the destination, update behavior, entitlement, and support for each condition in a demonstration.</p>
+    <p>Inspect a small approved sample of the audience before sending it. Compare the source purchase, profile, preference, and destination record. If the count is unexpected, the team needs a way to identify whether the issue is an incomplete source, a match rule, a filter, or a destination rejection.</p>
+    <p>Ask when a customer leaves an audience and how quickly that change is reflected downstream. A scheduled audience refresh does not necessarily mean every destination updates at the same time. Define an exception process for a failed removal.</p>
+    <p>Review access separately from the mechanics of activation. A person who can analyze a profile may not need permission to export it to an ad platform. Decide who approves the audience and who can connect or change a destination.</p>
+
+    <h2>What privacy and governance checks matter?</h2>
+    <p>Map the purposes for which data was collected and the uses your organization permits. Involve qualified privacy, security, and legal owners for notices, preferences, retention, access, and regional requirements. Neither platform automatically makes every use compliant.</p>
+    <p>Ask how deletion and suppression requests propagate through source systems, the CDP, cloud storage, logs, and destinations. The answer may involve several teams and providers. Test an authorized example and record the evidence that each step completed.</p>
+    <p>Separate development from production, and define who can modify identity rules, upload a source, export an audience, or retrieve a profile. Confirm audit logs and access controls in the quote. A feature shown in a demonstration may require a different package or service.</p>
+    <p>Review model or matching changes as operational changes. A rule adjustment can merge or split profiles and alter campaign membership. Before applying it, identify downstream owners, compare a sample, and agree on a rollback or correction process.</p>
+
+    <h2>Which platform may fit your team?</h2>
+    <p>Consider Amperity if connecting fragmented customer records and inspecting identity outcomes are central to the project. Its documented source and graph capabilities may be relevant to a team combining store, loyalty, and online records. Validate the matching results and effort using your own cases.</p>
+    <p>Consider Segment if the team needs its Connections pipeline or the quoted combination of collection, Unify profiles, and Engage audiences. A team already using Segment events may want to test how its existing identifiers and warehouse data support the proposed profile workflow.</p>
+    <p>Neither recommendation is a claim that one product requires less engineering or is better for every business of a particular size. Data quality, source ownership, existing contracts, and internal expertise can change the work substantially.</p>
+    <p>If the only requirement is a small one-time deduplication job, compare that need with the cost and responsibility of a full CDP. Our <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a> offers a broader set of evaluation questions.</p>
+
+    <h2 id="pilot">How can you run a useful pilot?</h2>
+    <p>Choose one decision and a bounded population. Use authorized test data, agree expected results before viewing vendor output, and include the people responsible for data quality and downstream activation.</p>
+    <ol>
+      <li><strong>Define the outcome.</strong> Specify the source records, identity represented, audience or analysis, and acceptable freshness.</li>
+      <li><strong>Build reference cases.</strong> Include verified matches, verified nonmatches, missing identifiers, and ambiguous records.</li>
+      <li><strong>Confirm the quote.</strong> List the products, consumption assumptions, support, and cloud costs needed for the test and production.</li>
+      <li><strong>Trace the data.</strong> Follow selected records through ingestion, matching, profile changes, and a test destination.</li>
+      <li><strong>Inspect mistakes.</strong> Review false merges and missed matches, explain why they occurred, and test a correction.</li>
+      <li><strong>Check removal.</strong> Change a preference or eligibility condition and verify the configured downstream response.</li>
+      <li><strong>Review ownership.</strong> Record which team maintains rules, investigates exceptions, approves exports, and responds to an outage.</li>
+    </ol>
+    <p>Report the population, definitions, and unresolved cases alongside any accuracy calculation. A small or unrepresentative sample may expose workflow problems but cannot establish expected performance across every source. Do not turn a pilot score into a universal vendor ranking.</p>
+    <p>Keep the reference labels independent of the product output. If reviewers decide two records match only after seeing the platform's result, their judgment can reinforce the system's mistake. Give reviewers the available evidence and a way to mark a case uncertain instead of requiring a forced decision.</p>
+    <p>Compare the effort needed to investigate an incorrect match as well as the match outcome itself. Can an operator see the contributing records, explain the decision to a colleague, and identify affected destinations? Record the steps and permissions required in each proposed configuration.</p>
+    <p>Once the test ends, confirm the disposition of the sample records and any derived profiles or exports. Follow the retention and deletion arrangements agreed for the pilot, including copies held by implementation partners or downstream test destinations.</p>
+    <p>Before switching platforms, document existing identifiers and downstream dependencies. Run a controlled comparison where possible, reconcile changes to customer and audience counts, and plan how to pause a problematic activation. A migration is not complete merely because the new profile table exists.</p>
+    <p>For a wider architectural comparison, see <a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack</a>. It covers a separate warehouse-oriented option, not a substitute for testing the two products here.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>Does Amperity publish a fixed CDP price?</h3><p>Its reviewed pricing page describes usage measured in Amps and directs buyers to sales for an estimate.</p>
+    <h3>Does Segment publish a starting price?</h3><p>Yes, for Connections. The quoted starting price is not the price of the complete CDP with Unify and Engage.</p>
+    <h3>Can Segment use warehouse data?</h3><p>Yes. Twilio says Unify can enrich profiles from a warehouse and sync profiles back.</p>
+    <h3>Does Amperity work only with store data?</h3><p>No. Amperity describes connecting records from sources including ecommerce, loyalty, CRM, and point-of-sale systems.</p>
+    <h3>Does zero-copy mean data never leaves every system?</h3><p>Not necessarily. Ask which data path the claim covers and how logs, destinations, and support are handled.</p>
+    <h3>Which product matches customers more accurately?</h3><p>We did not test either product. Evaluate both against representative records with independently reviewed expected outcomes.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Reviewed December 13, 2026: Amperity's <a href="https://amperity.com/pricing">pricing</a>, <a href="https://amperity.com/platform/identity-resolution">identity resolution</a>, <a href="https://amperity.com/platform/customer-360">customer profiles</a>, and <a href="https://docs.amperity.com/">documentation</a>; Twilio's <a href="https://www.twilio.com/en-us/products/connections/pricing">Connections pricing</a>, <a href="https://www.twilio.com/en-us/pricing/customer-data">customer data pricing</a>, and <a href="https://www.twilio.com/en-us/products/unify">Unify overview</a>.</p>
+  </article></div>
+</BaseLayout>

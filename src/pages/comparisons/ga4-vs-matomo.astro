@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// TODO-EXPERIENCE: Add a verified observation from an authorized hands-on evaluation.
+const title = "GA4 vs Matomo: Hosting, Reporting, and Cost";
+const description = "Compare GA4 vs Matomo on hosting, data access, reporting, privacy controls, and operating costs. Use a practical checklist to choose an analytics setup.";
+const canonical = "https://martech.blog/comparisons/ga4-vs-matomo/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  mentions: [{ "@type": "SoftwareApplication", name: "Google Analytics 4" }, { "@type": "SoftwareApplication", name: "Matomo" }]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">GA4 vs Matomo</span></nav>
+    <span class="eyebrow">Analytics comparison</span>
+    <h1>GA4 vs Matomo: Hosting, reporting, and cost</h1>
+    <p class="lead">GA4 suits teams evaluating Google's hosted analytics and its connected products. Matomo offers a choice between managed cloud hosting and self-hosting, which can suit teams that need more direct control of infrastructure and are prepared for the responsibilities that come with it.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#comparison">Comparison</a></li><li><a href="#hosting">Hosting and data access</a></li><li><a href="#privacy">Privacy and consent</a></li><li><a href="#reporting">Reports and measurement</a></li><li><a href="#cost">Cost</a></li><li><a href="#pilot">Pilot checklist</a></li><li><a href="#migration">Migration</a></li><li><a href="#fit">Which fits?</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>Moving analytics is rarely just a matter of installing a new tag. The reports, consent choices, advertising connections, and data exports your colleagues depend on all need to keep working.</p>
+    <p>This comparison uses vendor documentation reviewed on December 13, 2026. We did not test either product for this article. Features, terms, and prices can change, so confirm the current package and your own requirements before committing.</p>
+    <h2 id="comparison">How do GA4 and Matomo compare?</h2>
+    <p>The main decision is not which product has the longer feature list. Decide where data may be processed, who can operate the system, and which questions your reports need to answer.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">GA4</th><th scope="col">Matomo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Deployment</th><td>Google-hosted service</td><td>Self-hosted On-Premise or managed Cloud</td></tr>
+        <tr><th scope="row">Data access</th><td>Reporting interface and optional BigQuery export</td><td>API; self-hosted database access, with cloud export available on request</td></tr>
+        <tr><th scope="row">Operating work</th><td>Maintain tags, settings, access, and reporting</td><td>Same analytics work; self-hosting adds infrastructure duties</td></tr>
+        <tr><th scope="row">Reporting</th><td>Event-based collection and Google reporting tools</td><td>Web analytics reports, goals, events, and optional extensions</td></tr>
+        <tr><th scope="row">Cost</th><td>Standard service and paid 360 option; connected services may charge</td><td>On-Premise software or paid Cloud; hosting and extensions can add cost</td></tr>
+        <tr><th scope="row">Privacy</th><td>Controls depend on configuration and connected services</td><td>Controls and responsibilities depend on deployment and configuration</td></tr>
+      </tbody>
+    </table></div>
+    <p>Choose neither on a slogan alone. A self-hosted database can support a strict infrastructure policy, but it does not operate itself. A hosted service reduces infrastructure work, but you still need an owner for data collection, permissions, and quality.</p>
+    <p>For a broader shortlist, see our <a href="/blog/ga4-alternatives-for-enterprise/">GA4 alternatives for enterprise teams</a> and <a href="/best-tools/analytics-attribution/">analytics and attribution tools guide</a>.</p>
+
+    <h2 id="hosting">Where does the data live, and who can access it?</h2>
+    <p>GA4 runs on Google's infrastructure. Matomo offers a hosted service and software you can operate on your own infrastructure. Those are different operating arrangements, not a shortcut to a legal conclusion.</p>
+    <p>With Matomo On-Premise, <a href="https://matomo.org/faq/new-to-piwik/faq_15/">Matomo describes</a> installing the product on your server and tracking data in your MySQL database. The same documentation describes an API for accessing data. You must still specify who administers the server and who can query or export records.</p>
+    <p>Matomo Cloud is hosted and maintained by the provider. Its <a href="https://matomo.org/matomo-cloud/">Cloud page</a> describes managed updates and a raw data dump available on request. Ask how the export is delivered, what it contains, how long it takes, and whether the format will support your next system.</p>
+    <p>Location needs a more precise question than “Is the server in Europe?” Matomo's <a href="https://matomo.org/matomo-cloud-dpa/subprocessors/">subprocessor list</a> identifies Frankfurt infrastructure and backups in Dublin, and discusses AWS's US entity. Review the current agreement, support access, subprocessors, and transfer arrangements with your own privacy and legal teams.</p>
+    <p>GA4 can export raw events to BigQuery. Google says exported data can then be moved to external storage or combined with other data in BigQuery. The export changes where a copy is available; it does not turn GA4 into self-hosted software or eliminate the need to review Google's terms.</p>
+    <h3>What should go into a data-access checklist?</h3>
+    <ol>
+      <li>List collection endpoints, hosting regions, backup locations, and subprocessors.</li>
+      <li>Document who can view, export, delete, or change records and settings.</li>
+      <li>Ask for an example export and its schema before you build a dependent report.</li>
+      <li>Confirm retention, deletion, support access, and what happens after cancellation.</li>
+      <li>Record how the system will be monitored and who responds to a failure.</li>
+    </ol>
+    <p>Apply the checklist to the actual contract and configuration. An organization can host an application itself while relying on external backups, monitoring, or support. Conversely, a hosted service may offer controls that meet another team's requirements. The detail matters more than the label.</p>
+
+    <h2 id="privacy">Does either platform make consent automatic?</h2>
+    <p>No platform choice by itself settles consent or compliance. The rules depend on what you collect, why you use it, where people are located, and how the implementation behaves. Ask qualified advisers to review the intended configuration.</p>
+    <p>Google describes GA4 as using event-based data and offering privacy controls, including cookieless measurement and modeling. Matomo documents privacy options and the ability to disable tracking cookies. Neither statement means every cookieless setup is anonymous or automatically exempt from consent requirements.</p>
+    <p>Look at what the tag actually sends. Matomo's <a href="https://matomo.org/faq/general/faq_18254/">tracking documentation</a> lists information its JavaScript tracker can collect by default, including page URLs and IP addresses, with privacy settings available. A URL may contain information your team did not intend to send, so inspect real examples safely before rollout.</p>
+    <p>Write down the intended behavior for each consent state. Check what happens before a choice, after acceptance, after refusal, and when a visitor changes their mind. Also check connected advertising, tag-management, and warehouse systems; recording a choice in one place does not prove all downstream uses honor it.</p>
+    <p>Test with an approved test environment and non-sensitive data. Review network requests as well as reports, because a dashboard alone may not reveal every request or identifier. If the behavior is unclear, stop and investigate instead of assuming that a privacy label resolves it.</p>
+    <p>The <a href="/blog/cookieless-marketing-strategies/">cookieless marketing guide</a> discusses measurement trade-offs. Our <a href="/blog/consent-management-platforms/">consent management guide</a> covers the separate task of recording and passing preferences.</p>
+
+    <h2 id="reporting">How do reporting and measurement differ?</h2>
+    <p>Both tools can help a team examine site activity, but their collection, identity, reporting, and configuration choices can produce different numbers. Compare the underlying definition before deciding one report is wrong.</p>
+    <p>Google describes GA4 as an event-based system for websites and apps. Some events are automatically collected, while others require configuration or implementation. Define the actions that matter to your organization and confirm they fire at the right moment instead of assuming every purchase or form submission is already measured.</p>
+    <p>Matomo documents goals, events, and reports for site activity. Its documentation also describes optional features such as heatmaps and session recordings. Confirm whether the feature you need is included in the edition and contract you are considering, along with any limits and additional privacy review.</p>
+    <p>For a lead form, define success before configuring either product. Does success mean the button was clicked, the server accepted the submission, or a qualified lead entered the CRM? A successful server response may be a useful starting event, but it does not by itself establish lead quality.</p>
+    <p>Document the trigger, allowed fields, time zone, filters, and owner. If the same form can be submitted twice, decide whether the business question requires submissions or distinct leads. Never send unnecessary personal details in event names, URLs, or parameters.</p>
+    <h3>What about sampling?</h3>
+    <p>Google says sampling may occur when a report or request exceeds relevant limits, and its <a href="https://support.google.com/analytics/answer/13331292?hl=en">sampling documentation</a> gives a 10 million event quota for event-level queries on standard properties. Its data quality indicator shows when a result uses a sample. Google also notes that some unsampled unique counts are estimates.</p>
+    <p>Matomo says its reports are not sampled. That vendor statement does not mean every visitor or action was captured: blocked requests, consent settings, missing tags, and configuration can still affect collection. Ask both vendors how the specific report you depend on is built.</p>
+    <p>Before comparing totals, use the same date range and time zone, then inspect the event definition and filters. Check consent states, duplicate tags, page redirects, and changes made during the period. If the numbers differ, record a plausible cause and test it rather than changing the definition until the chart matches.</p>
+    <p>A report can answer “how many tracked submissions occurred?” while a CRM report answers “how many sales-qualified leads were accepted?” Those are different populations. Our <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a> explains another source of reporting differences: how credit is assigned.</p>
+
+    <h2 id="cost">What will each option cost to operate?</h2>
+    <p>Compare the complete workflow, not just the entry price. The service fee is only one part of a measurement system that needs implementation, review, and maintenance.</p>
+    <p>GA4 has a standard offering and a paid 360 offering. If you connect BigQuery, Google's <a href="https://support.google.com/analytics/answer/9358801?hl=en">export documentation</a> says the sandbox has limits and use beyond them can incur charges. It also describes a daily export limit for standard properties. Confirm current limits, storage, query, and any streaming costs for your expected volume.</p>
+    <p>Matomo On-Premise is self-hosted software; budget for infrastructure, backups, upgrades, security, and the staff or partner who will operate it. Some extensions are paid. Matomo Cloud is a paid hosted service, but the prices in the retrieved pricing page did not render clearly enough to quote reliably.</p>
+    <p>Ask Matomo for the current Cloud quote and On-Premise extension costs for your traffic and required features. Confirm what happens if usage grows, which support services are included, and whether the quote includes taxes and implementation. Do not treat an unverified advertised price as a contract.</p>
+    <p>Make a worksheet with one-time setup, recurring service and infrastructure charges, implementation labor, maintenance, training, and exit costs. For each uncertain line, record the assumption and the person who will confirm it. A low subscription does not help if nobody has capacity to keep the reports reliable.</p>
+    <p>If you run both platforms, include the work of maintaining two collection setups and explaining differences. Parallel measurement can be useful during a transition, but keeping both permanently should solve a specific need. Review whether the extra data collection is appropriate before adding a second tag.</p>
+
+    <h2 id="pilot">How should you run a fair comparison?</h2>
+    <p>Use a small set of real decisions as the test. A feature demonstration is less useful than checking whether a report can answer a question your team already asks.</p>
+    <ol>
+      <li><strong>Choose a use case.</strong> Pick a landing-page or lead workflow and identify its owner.</li>
+      <li><strong>Define the event.</strong> Specify the trigger, fields, date range, and exclusions in writing.</li>
+      <li><strong>Review consent.</strong> Approve the collection plan and test each intended consent state.</li>
+      <li><strong>Configure safely.</strong> Use a test environment and representative non-sensitive examples.</li>
+      <li><strong>Compare reports.</strong> Check the result, its filters, data quality, access, and export.</li>
+      <li><strong>Investigate differences.</strong> Record tag, identity, time-zone, and processing assumptions.</li>
+      <li><strong>Decide and document.</strong> Include costs, operating ownership, unresolved risks, and a rollback.</li>
+    </ol>
+    <p>For example, a fictional B2B team wants to understand completed demo requests by campaign. It agrees that the event occurs only after the form service accepts the request, and that no email address belongs in the analytics event. The team records the campaign parameters and checks that each product receives the approved event.</p>
+    <p>During the pilot, the team finds more CRM records than analytics events. Before selecting a winner, it checks test records, consent choices, duplicate submissions, the event trigger, and the time zone. The gap may have several causes; the comparison is useful because it exposes questions the team needs to answer.</p>
+    <p>Next, the analyst builds the report a marketing manager actually needs and asks the manager to use it. The team checks whether permissions are appropriate and whether a raw export can be combined with its lead data without adding sensitive fields. A report that works only for the person who built it may need more documentation.</p>
+    <p>Finally, the team records maintenance tasks and a named backup owner. If it selects self-hosting, it includes patching, backups, capacity, and recovery. If it selects a hosted service, it records support contacts, contract terms, and how it will retrieve data if the service changes.</p>
+
+    <h2 id="migration">What should you preserve when switching platforms?</h2>
+    <p>Preserve the meaning of your reports as well as the data. A new platform may collect the same action but calculate users, sessions, or attribution differently. Treat the change as a measurement transition, not an ordinary software update.</p>
+    <p>Before changing tags, inventory the reports people use for budget, campaign, and management decisions. For each one, record its owner, source, filters, date range, and delivery schedule. Identify spreadsheets and dashboards that rely on the current system, including those maintained outside the analytics team.</p>
+    <p>Keep a copy of the event dictionary and document how each important action will be measured in the new setup. If a matching field is unavailable, mark the gap. A renamed metric should not quietly replace an old metric in a long-running performance chart.</p>
+    <p>Decide how people will access historical reports after the change. Verify retention and export rights with the provider and your internal policies. An export is useful only if someone can interpret its fields and has permission to use it; test a small extract before relying on a full migration.</p>
+    <p>Where a parallel test is appropriate and approved, publish a comparison note explaining what each system counts. Record the date new measurement began, changes to consent or tags, and any known gaps. Keep that note with the reports so a later reader does not mistake a measurement change for a sudden business change.</p>
+    <p>Agree on a cutover owner and a rollback path before turning off the original setup. Check that the replacement receives the expected events, scheduled reports reach their owners, and access is limited to the right people. Review open issues after launch and give the team a way to report discrepancies.</p>
+    <p>Do not promise that historical values will transfer or match exactly. Ask vendors about import capabilities for the specific data and edition, and preserve the original definitions alongside any transferred records. If a report cannot be reproduced, document that limitation before the old access expires.</p>
+
+    <h2 id="fit">Which option fits your team?</h2>
+    <p>Start with GA4 if your requirements allow Google's hosted service and your main test is whether its reporting and connected products support your workflow. Check data handling and the cost of connected services rather than assuming “standard” means every related operation is free.</p>
+    <p>Start with Matomo On-Premise if direct control of the infrastructure is a requirement and you have people and budget to maintain it. Test the required reporting and extensions, and include external backups and service providers in the data map.</p>
+    <p>Consider Matomo Cloud if you want to evaluate Matomo without operating its server. Review the provider's current hosting, access, export, and pricing terms, and check the features included in the actual plan. Hosted does not remove your responsibility for access and consent decisions.</p>
+    <p>If neither option meets a non-negotiable requirement, do not force a choice. Write down the failed requirement and use it to expand your shortlist. A longer list is less costly than a migration that leaves your team unable to use its data.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>Is Matomo a replacement for GA4?</h3><p>It may replace some workflows, but report definitions, integrations, and data collection differ. Test your own requirements before retiring an existing implementation.</p>
+    <h3>Can you self-host GA4?</h3><p>GA4 is a Google-hosted service. Matomo offers a self-hosted option as well as a managed cloud service.</p>
+    <h3>Does Matomo Cloud keep every copy in Germany?</h3><p>Matomo's subprocessor list identifies Frankfurt infrastructure and backups in Dublin. Review the latest terms and support-access arrangements before making a location decision.</p>
+    <h3>Is BigQuery always free with GA4?</h3><p>No. Google describes a sandbox with limits and possible charges beyond those limits. Check storage, query, export, and streaming costs for your setup.</p>
+    <h3>Do matching event totals prove the platforms agree?</h3><p>No. They can still differ in attribution, user identity, filters, or other definitions. Compare the business question and configuration as well as the total.</p>
+    <h3>Does cookieless measurement remove consent obligations?</h3><p>Not automatically. Requirements depend on the data, purpose, location, and implementation. Obtain advice for your situation and test the actual requests.</p>
+    <h3>Should you run both tools permanently?</h3><p>Only if each serves a clear need and the collection, operating cost, and privacy review are justified. A temporary parallel pilot is a separate decision.</p>
+    <h2 id="sources">Sources and review method</h2>
+    <p>Vendor documentation reviewed December 13, 2026; no independent hands-on test was performed. Review this comparison again by March 13, 2027, and recheck the documents and proposed contract before purchase.</p>
+    <ul>
+      <li><a href="https://support.google.com/analytics/answer/10089681?hl=en">Google: Introduction to GA4</a></li>
+      <li><a href="https://support.google.com/analytics/answer/9358801?hl=en">Google: BigQuery export</a></li>
+      <li><a href="https://support.google.com/analytics/answer/13331292?hl=en">Google: Data sampling</a></li>
+      <li><a href="https://matomo.org/faq/new-to-piwik/faq_15/">Matomo: Hosting and analytics overview</a></li>
+      <li><a href="https://matomo.org/matomo-cloud-dpa/subprocessors/">Matomo: Cloud subprocessors</a></li>
+      <li><a href="https://matomo.org/matomo-cloud/">Matomo: Cloud service</a></li>
+    </ul>
+  </article></div>
+</BaseLayout>

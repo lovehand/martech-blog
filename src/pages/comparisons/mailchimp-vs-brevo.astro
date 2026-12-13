@@ -1,0 +1,134 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// TODO-EXPERIENCE: Add verified observations if an authorized product comparison is completed.
+const title = "Mailchimp vs Brevo: Pricing, Limits, and Automation";
+const description = "Compare Mailchimp and Brevo free plans, billable contacts, daily sending limits, automation, and upgrade costs before choosing an email platform.";
+const canonical = "https://martech.blog/comparisons/mailchimp-vs-brevo/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  mentions: [{ "@type": "SoftwareApplication", name: "Mailchimp" }, { "@type": "SoftwareApplication", name: "Brevo" }]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Mailchimp vs Brevo</span></nav>
+    <span class="eyebrow">Email marketing comparison</span>
+    <h1>Mailchimp vs Brevo: Pricing, limits, and automation</h1>
+    <p class="lead">Mailchimp's free plan suits a small audience within its contact and send limits. Brevo allows more stored contacts on Free but limits daily sending. Compare your actual list, campaign schedule, and upgrade tier before choosing.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#comparison">Comparison</a></li><li><a href="#free">Free plans</a></li><li><a href="#pricing">Paid plans</a></li><li><a href="#contacts">Contacts</a></li><li><a href="#automation">Automation</a></li><li><a href="#migration">Migration</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>A free email plan is only useful if your message reaches the people who need it on time. One platform may let you store a large audience but cap daily sends; another may count contacts who cannot receive your marketing toward its plan limit.</p>
+    <p>We reviewed vendor pricing and help pages on December 13, 2026. We did not independently test either platform, its integrations, or inbox placement. Confirm current account terms and regional prices before purchasing.</p>
+
+    <h2 id="comparison">How do Mailchimp and Brevo compare?</h2>
+    <p>Both provide email campaigns and automation. The table highlights plan details to investigate, not a universal winner. Pricing and features can change, and the definitions behind the contact counts differ.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Decision</th><th scope="col">Mailchimp</th><th scope="col">Brevo</th></tr></thead><tbody>
+      <tr><th scope="row">Free contacts</th><td>Up to 250 contacts under its plan rules.</td><td>Up to 100,000 stored contacts.</td></tr>
+      <tr><th scope="row">Free sending</th><td>Up to 500 sends monthly and 250 daily.</td><td>300 sends daily; unused sends do not roll over.</td></tr>
+      <tr><th scope="row">Larger free campaign</th><td>Must stay within the contact and send limits.</td><td>Only 300 recipients receive it on the scheduled day; the rest require manual requeue.</td></tr>
+      <tr><th scope="row">Entry paid tier</th><td>Essentials starts at a 500-contact tier; request the current price.</td><td>Starter begins at $9/month; its entry tier lists 500 stored contacts and 5,000 monthly sends.</td></tr>
+      <tr><th scope="row">Automation</th><td>Essentials allows four flow steps; Standard or higher allows up to 200.</td><td>Free permits up to 2,000 unique contacts to enter active automations; Standard lists unlimited automation contacts.</td></tr>
+      <tr><th scope="row">Questions to ask</th><td>Which contact statuses count, and what are the overage terms?</td><td>Which contact tier fits, and how are daily sends shared?</td></tr>
+    </tbody></table></div>
+    <p>Mailchimp's step limit and Brevo's automation-contact limit measure different things. Build the same workflow in each proposed plan and ask about triggers, branches, exits, and every applicable allowance.</p>
+
+    <h2 id="free">Which free plan fits your sending schedule?</h2>
+    <p><a href="https://mailchimp.com/help/about-mailchimp-pricing-plans/">Mailchimp's pricing guide</a> lists up to 250 contacts, 500 email sends per month, and 250 per day on Free. Its guide says exceeding the contact limit places a hold on live and test sending until the issue is resolved or the account upgrades.</p>
+    <p><a href="https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan">Brevo's free-plan FAQ</a> lists storage for up to 100,000 contacts and 300 email sends per day. Unused sends do not carry over. Its FAQ also lists one user and Brevo branding on free-plan emails.</p>
+    <p>Storage is not sending capacity. A fictional organization with 600 eligible subscribers cannot reach the entire audience with one free Brevo campaign on the scheduled day. Brevo says the sender must manually requeue the remainder on later days, subject to the daily limit.</p>
+    <p>Conversely, an organization with 200 contacts and two newsletters per month would use 400 campaign sends before accounting for other messages. That fits Mailchimp's published monthly maximum on paper, provided all other limits and eligibility requirements are met. Test and transactional emails also count under Mailchimp's pricing guide.</p>
+    <p>Do not multiply Brevo's daily cap by the days in a month and treat the result as a guaranteed monthly allowance for a single campaign. Timing, other messages, and the manual requeue process matter. Check the current plan rules before scheduling a time-sensitive announcement.</p>
+    <h3>What if you need to send on a deadline?</h3>
+    <p>Imagine a fictional association with 450 opted-in members announcing a meeting tomorrow. On Brevo Free, the published daily limit means only 300 recipients can receive the campaign on the first day; the sender must manually requeue the rest after the limit resets. The team should not assume delivery will finish automatically overnight.</p>
+    <p>Mailchimp Free would not accommodate a 450-contact audience under its published contact limit. The association should request a paid quote or consider another channel that its members have agreed to use. It should not split or manipulate records in a way that undermines permissions merely to remain on a free plan.</p>
+    <p>Now imagine a second association with 200 eligible contacts. It can compare each plan against its message calendar, including test sends and automated emails. If it sends two full newsletters, Mailchimp's 500 monthly sends leave a theoretical 100 sends before other activity; the team still needs to monitor the daily limit and count all applicable messages.</p>
+    <p>For Brevo, the same association should consider other email activity on the campaign day. A 200-recipient newsletter leaves at most 100 of the published 300 daily sends before other messages and any relevant account-specific conditions. Ask how the platform counts your exact campaign and transactional traffic, and leave capacity for messages customers need promptly.</p>
+    <p>These are hypothetical calculations, not a guarantee of sending or inbox delivery. Check current limits, account status, and permissions before relying on either plan. A busy day or an unexpected automation can change the available capacity. Keep the person scheduling campaigns informed of the remaining allowance.</p>
+
+    <h2 id="pricing">How do paid pricing and upgrade limits differ?</h2>
+    <p>Mailchimp's paid marketing plans use a plan type and a contact tier. Its guide lists Essentials starting at 500 contacts; the quoted price depends on the selected tier and current offer. Ask for the regular price after any promotion and how contact or send overages are charged.</p>
+    <p><a href="https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans">Brevo's plan guide</a> lists Starter from $9 per month and Standard from $18 per month. For each entry tier it lists 5,000 monthly sends and up to 500 stored contacts. A higher tier may be needed even if your monthly send volume is below 5,000.</p>
+    <p>The change from free to paid deserves special attention. Brevo's guide lists up to 100,000 stored contacts on Free but only 500 on the entry Starter and Standard tiers. Ask which paid tier accommodates your existing list before upgrading; do not assume the lowest advertised price covers it.</p>
+    <p>A hypothetical list of 1,200 contacts receiving two campaigns needs up to 2,400 campaign sends before automations and other messages. The volume is under 5,000, but the list exceeds the entry paid contact allowance. Request a quote for both the required contact tier and total sends.</p>
+    <p>Include seats, branding removal, SMS credits, integrations, and taxes where relevant. Brevo lists logo removal as an add-on on Starter and included on Standard or higher. Ask each vendor for the renewal amount and the cost of a larger list, not just the first invoice.</p>
+
+    <h2 id="contacts">Which contacts count, and who can receive marketing?</h2>
+    <p>Mailchimp's <a href="https://mailchimp.com/help/about-your-contacts/">contact guide</a> says subscribed, unsubscribed, and non-subscribed contacts count toward the monthly limit. Cleaned, pending, archived, and deleted contacts do not. Some legacy plans have different rules.</p>
+    <p>Mailchimp also says unsubscribed and non-subscribed contacts cannot receive marketing emails or texts. An address can therefore count for billing without being eligible for a campaign. Email and SMS have separate subscription processes.</p>
+    <p>Brevo's plan guide describes stored-contact allowances; ask how your particular contact statuses and imports affect the quoted tier. Do not equate its storage figure with Mailchimp's billable-contact count without checking the underlying definitions.</p>
+    <p>Before a migration, produce a count by status and channel. Preserve the source of permission and opt-outs, then test how each status appears in the destination. Do not delete suppression information simply to reduce a bill; review retention and privacy requirements with the responsible people.</p>
+    <p>For a store, ask whether the integration creates a contact when a person purchases without subscribing to marketing. A growing customer database can affect the tier even when the newsletter audience stays the same.</p>
+
+    <h2 id="automation">How should you compare automation?</h2>
+    <p>Mailchimp's <a href="https://mailchimp.com/help/about-customer-journeys/">flow guide</a> says Essentials or higher can add up to four steps per flow, while Standard or higher can add up to 200. It defines a step as a rule or action after a trigger and lists conditional splits on Standard or higher.</p>
+    <p>Brevo's free-plan FAQ says up to 2,000 unique contacts can enter active automations on Free. Once that limit is reached, additional contacts cannot enter, although those already in the workflows continue. Its plan guide lists unlimited automation contacts on Standard, subject to other plan terms.</p>
+    <p>Neither number alone says whether a workflow will work. Draw the signup, delay, messages, conditions, and exit rules. Ask each vendor to show the required triggers and actions on the proposed plan, and confirm how many people may enter.</p>
+    <p>In a fictional welcome series, a subscriber receives an introduction and a follow-up unless they opt out. Test a new signup, a duplicate signup, an unsubscribe between messages, and a missing field. Record the expected outcome before enabling the flow for a real audience.</p>
+    <p>For purchase-triggered messages, verify how orders and cancellations reach the platform. Decide who investigates a failed connection and can pause a sequence. Our <a href="/blog/email-automation-workflows/">automation workflows guide</a> covers these design decisions.</p>
+
+    <h2>What happens to transactional messages?</h2>
+    <p>Password resets and order confirmations have different purposes from promotional campaigns. Ask each vendor which product sends them, which allowance applies, and who receives failure alerts. Do not assume all transactional traffic is covered by the marketing plan.</p>
+    <p>Brevo's free-plan FAQ says that after the daily limit is reached, up to 1,000 additional transactional emails can be held in a retry queue; messages beyond that queue are not delivered. A delay can matter for a password reset, so estimate peak demand and test the proposed setup.</p>
+    <p>Mailchimp's pricing guide says test and transactional emails count toward its monthly sending limit and describes a separate Transactional product. Confirm the products, limits, and integration required for your account before moving an operational message.</p>
+    <p>Plan a fallback with the people who own the application. If a transaction email fails, decide how the issue is detected and how the user can get help. Avoid combining a test of a marketing newsletter with an assumption that all operational messages are safe.</p>
+
+    <h2>How do SMS and other channels affect the choice?</h2>
+    <p>Brevo lists SMS campaigns as an add-on and lists WhatsApp campaigns on Professional with prepaid credits. Mailchimp describes an SMS add-on, and its flow guide lists the send-SMS action on Standard or higher. Availability, approval, country coverage, and message costs need confirmation.</p>
+    <p>Keep channel permission separate. A person who subscribed to email has not necessarily agreed to receive a promotional text. Test the opt-out path in each channel and ensure connected systems receive the updated preference.</p>
+    <p>If you need a sales pipeline, chat, or another channel, demonstrate the exact task and include the relevant product or add-on in the quote. Avoid assuming that a feature shown in a vendor demo is included in the entry marketing plan.</p>
+    <p>For a wider comparison, use our <a href="/best-tools/email-marketing/">email marketing software guide</a>. Our individual <a href="/reviews/mailchimp/">Mailchimp review</a> and <a href="/reviews/brevo/">Brevo review</a> discuss each platform's trade-offs.</p>
+
+    <h2>Can either provider guarantee inbox placement?</h2>
+    <p>No. We did not independently measure the providers' deliverability, and a general published rate would not guarantee placement for your domain and audience. Authentication, permission, content, and sending practices all deserve attention.</p>
+    <p>Before switching, identify the person who controls your domain's DNS and follow the chosen vendor's current authentication instructions. Check sender identity, reply handling, bounces, and complaints. Our <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> explains the operational checks.</p>
+    <p>Use opens and clicks carefully. Privacy settings, blocked images, and security tools can affect recorded engagement. An attributed sale is not, on its own, evidence that the campaign caused the sale; use a suitable experiment when that distinction matters.</p>
+
+    <h2 id="migration">How should you move between Mailchimp and Brevo?</h2>
+    <p>Start with an inventory of audiences, permission records, suppressions, forms, templates, automations, integrations, and operational emails. Identify who owns each item and which systems continue to create or update contacts.</p>
+    <ol>
+      <li><strong>Map fields and statuses.</strong> Decide where each required attribute belongs and how unsubscribed or non-subscribed contacts will be represented.</li>
+      <li><strong>Import an authorized sample.</strong> Include eligible, opted-out, duplicate, and incomplete records. Check both the contact count and sending eligibility.</li>
+      <li><strong>Rebuild the critical flow.</strong> Test the entry event, delay, branch, opt-out, and exit condition on the destination plan.</li>
+      <li><strong>Prepare the sending domain.</strong> Have the authorized DNS owner review the destination's current instructions and confirm the sender and reply address.</li>
+      <li><strong>Coordinate cutover.</strong> Avoid sending the old and new versions of a campaign at the same time. Confirm forms and integrations point to the intended destination.</li>
+      <li><strong>Reconcile afterward.</strong> Review counts, bounces, opt-outs, and failed events. Keep a named owner and a documented rollback plan.</li>
+    </ol>
+    <p>If a vendor offers migration assistance, request its scope in writing. Ask whether it includes templates, suppressions, automation, historical reporting, and connected-store events. Moving addresses alone is not proof that the complete workflow has been restored.</p>
+
+    <h2>What should a fair trial or demo prove?</h2>
+    <p>Give both vendors the same audience breakdown, a representative campaign, and the flow your team actually needs. Include the people responsible for content, billing, integrations, and permission records rather than relying on a single generic demo.</p>
+    <p>Ask each vendor to calculate the correct tier for the current list and a larger seasonal list. Include all planned sends and users, then ask what happens when the allowance is exceeded. Keep the written answer beside the quote.</p>
+    <p>Test an exception as well as a successful send: an opted-out contact, a failed purchase event, a duplicate, or a required message after the daily limit is reached. The owner should know how to pause a campaign and investigate.</p>
+    <p>Do not call one interface easier without testing it with the people who will operate it. Compare the work remaining after setup, including data review, approval, support, and recurring costs.</p>
+
+    <h2>Which should you choose?</h2>
+    <p><strong>Consider Mailchimp</strong> when the selected contact tier and automation plan fit your audience and budget. Its free plan may cover a small list, but check all billable statuses and both send limits.</p>
+    <p><strong>Consider Brevo</strong> when its free storage allowance and daily send cap fit your schedule, or its paid contact and send tier supports your expected workload. Check the manual requeue requirement and the paid-tier contact limit before relying on the entry price.</p>
+    <p><strong>Keep comparing</strong> if neither vendor can show the required integration, permission handling, or complete quote. The right choice is the one your team can operate safely within its budget, not the one with the largest headline allowance.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>How many contacts can Mailchimp's free plan have?</h3><p>Its reviewed guide lists up to 250 contacts, with 500 monthly sends and a daily limit of 250.</p>
+    <h3>How many emails can Brevo Free send?</h3><p>Brevo lists 300 sends per day. Unused sends do not roll over, and campaigns above that limit require manual requeue.</p>
+    <h3>Does Brevo's entry paid tier store 100,000 contacts?</h3><p>No. The reviewed entry Starter and Standard tiers list up to 500 stored contacts. Ask for a quote at your actual tier.</p>
+    <h3>Does Mailchimp count unsubscribed contacts?</h3><p>Its contact guide says they count toward the monthly limit, though some legacy plans have different rules.</p>
+    <h3>Can Mailchimp Essentials use conditional splits?</h3><p>Mailchimp lists its conditional split rule on Standard or higher. Confirm the plan required for your flow.</p>
+    <h3>How many contacts can enter Brevo's free automations?</h3><p>Its FAQ lists up to 2,000 unique contacts in active automations. Check current terms before relying on the allowance.</p>
+    <h3>Which has better deliverability?</h3><p>We did not independently test inbox placement. Your authentication, audience, and sending practices affect your results.</p>
+
+    <p>For more choices, compare <a href="/comparisons/mailchimp-alternatives/">Mailchimp alternatives</a> by sending limits, contact status, and migration requirements.</p>
+    <h2 id="sources">Sources</h2>
+    <p>Reviewed December 13, 2026: <a href="https://mailchimp.com/help/about-mailchimp-pricing-plans/">Mailchimp plans</a>, <a href="https://mailchimp.com/help/about-your-contacts/">Mailchimp contacts</a>, <a href="https://mailchimp.com/help/about-customer-journeys/">Mailchimp automation flows</a>, <a href="https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans">Brevo plans</a>, and <a href="https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan">Brevo free-plan FAQ</a>. These are vendor descriptions, not independent product tests.</p>
+  </article></div>
+</BaseLayout>

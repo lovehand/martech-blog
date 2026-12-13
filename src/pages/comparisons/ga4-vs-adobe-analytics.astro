@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// TODO-EXPERIENCE: Add a verified observation from an authorized hands-on evaluation.
+const title = "GA4 vs Adobe Analytics: Reporting, Data, and Cost";
+const description = "Compare GA4 vs Adobe Analytics on data models, custom reporting, attribution, exports, and costs. Use a practical pilot checklist before you choose.";
+const canonical = "https://martech.blog/comparisons/ga4-vs-adobe-analytics/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-13",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  mentions: [{ "@type": "SoftwareApplication", name: "Google Analytics 4" }, { "@type": "SoftwareApplication", name: "Adobe Analytics" }]
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">GA4 vs Adobe Analytics</span></nav>
+    <span class="eyebrow">Analytics comparison</span>
+    <h1>GA4 vs Adobe Analytics: Reporting, data, and cost</h1>
+    <p class="lead">GA4 is worth evaluating when a team wants Google's standard analytics service and its connected products. Adobe Analytics is worth evaluating when the team needs its configurable Analysis Workspace and can support an implementation. Both need defined events, trained users, and a review of data handling.</p>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#comparison">Side-by-side comparison</a></li><li><a href="#data-model">Data models</a></li><li><a href="#reports">Reporting</a></li><li><a href="#attribution">Attribution</a></li><li><a href="#export">Data access</a></li><li><a href="#cost">Cost</a></li><li><a href="#pilot">Pilot checklist</a></li><li><a href="#migration">Migration</a></li><li><a href="#decision">Decision</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>You need a report that marketing and finance can both use, but each team describes a conversion differently. Replacing the analytics platform will not fix that disagreement on its own. Start by agreeing on the outcome, then test how each product supports the report and its maintenance.</p>
+    <p>This comparison uses Google and Adobe documentation reviewed on December 13, 2026. We did not perform a hands-on test for this article. Confirm current terms, limits, and the precise product in any proposed contract before purchase.</p>
+
+    <h2 id="comparison">How do GA4 and Adobe Analytics compare?</h2>
+    <p>Both platforms support website and app analytics, custom analysis, and data exports. The practical choice depends on the reports, integrations, access controls, and staff your organization needs.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">GA4</th><th scope="col">Adobe Analytics</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Collection</th><td>Event-based collection for web and apps</td><td>Implementation maps collected data to reporting variables and events</td></tr>
+        <tr><th scope="row">Custom analysis</th><td>Explore includes free-form tables, segments, and visualizations</td><td>Analysis Workspace provides projects, freeform tables, segments, and visualizations</td></tr>
+        <tr><th scope="row">Attribution</th><td>Check the model and settings used in the chosen report</td><td>Models, containers, and lookback windows affect credit</td></tr>
+        <tr><th scope="row">Data export</th><td>BigQuery export, subject to limits and possible charges</td><td>Adobe documents data feeds; verify availability and destination requirements</td></tr>
+        <tr><th scope="row">Price</th><td>Google offers standard analytics free of charge and a separate 360 contract</td><td>Request the current quote and package details</td></tr>
+        <tr><th scope="row">Implementation</th><td>Define events, access, reports, and connected services</td><td>Define collection, report suites, variables, access, and reports</td></tr>
+      </tbody>
+    </table></div>
+    <p>Neither custom reporting nor access to raw data guarantees reliable measurement. A missing purchase event, inconsistent time zone, or poorly defined campaign field will affect the result whichever product you use.</p>
+    <p>For more options, see the <a href="/blog/ga4-alternatives-for-enterprise/">enterprise GA4 alternatives guide</a>. If hosting control is the main issue, compare <a href="/comparisons/ga4-vs-matomo/">GA4 and Matomo</a>.</p>
+
+    <h2 id="data-model">How do the data models differ?</h2>
+    <p>GA4 collects interactions as events. Adobe Analytics uses collected data and configured variables to build dimensions and metrics in reports. Translate the business meaning of each field instead of assuming similarly named items are interchangeable.</p>
+    <p>In GA4, an event can carry parameters that describe the interaction. Google's <a href="https://support.google.com/analytics/answer/10089681?hl=en">GA4 introduction</a> describes event-based collection for websites and apps. Some events are collected automatically; others depend on enabled measurement or your own implementation.</p>
+    <p>For a demo request, agree on the exact moment that counts. A click on a submit button is not the same as a server accepting the form, and neither automatically means the lead is qualified. Specify the trigger and approved context before building a report.</p>
+    <p>Adobe Analytics implementations use dimensions, metrics, and events. Adobe describes an <a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar">eVar</a> as a configurable custom dimension whose value can persist beyond the hit where it was set. Its allocation and expiration settings affect how values relate to later events.</p>
+    <p>Consider a fictional retailer tracking an internal search followed by a purchase. If the team records a search category in an eVar, its configured persistence can affect whether that value appears with the later order. The team should document the setting and verify the resulting report instead of assuming a direct field-for-field match with GA4.</p>
+    <h3>Is Adobe Customer Journey Analytics the same product?</h3>
+    <p>No. Adobe publishes separate documentation for Adobe Analytics and Customer Journey Analytics. The latter uses Adobe Experience Platform datasets and data views. A proposal that uses both products needs its own architecture, entitlements, and cost review.</p>
+    <p>Do not attribute every Customer Journey Analytics capability to Adobe Analytics. Ask the vendor which product will collect each data source, where joining occurs, and what is included in the quote. Require a demonstration using the actual workflow and a sanitized sample of the fields you need.</p>
+
+    <h2 id="reports">Which platform supports the reports you need?</h2>
+    <p>Both offer ways to build custom analysis. The right test is whether the intended user can create, understand, and share the required report with the permissions and data available in your setup.</p>
+    <p>Google's <a href="https://support.google.com/analytics/answer/9327972?hl=en">free-form exploration documentation</a> describes tables and graphs, nested rows, multiple metrics, segments, and filters. A team can test a channel breakdown and refine it without assuming that GA4 offers only fixed reports.</p>
+    <p>Adobe's <a href="https://experienceleague.adobe.com/en/docs/analytics-learn/tutorials/analysis-workspace/analysis-workspace-basics/analysis-workspace-overview">Analysis Workspace overview</a> describes projects, panels, visualizations, dimensions, metrics, and segments. Adobe's <a href="https://experienceleague.adobe.com/en/docs/analytics-learn/tutorials/intro-to-analytics/transitioning-from-other-platforms/transition-from-google-analytics">transition guide</a> also discusses freeform tables and applying segments.</p>
+    <p>Give each pilot analyst the same question: show accepted demo requests by campaign and landing page for a defined period. Supply the event definition, required fields, and a list of exclusions. Ask each analyst to explain how a manager can find the report and interpret its limitations.</p>
+    <p>Then change the request. Ask for the same report restricted to a selected region or device and have the analyst explain which dimension and filter they used. Record any missing data, access request, or manual step. This tests the work after the initial dashboard is complete.</p>
+    <p>Do not decide solely by counting visualizations. Check whether the report can be maintained when a campaign name changes, whether a colleague can see its definition, and whether the intended recipient can access it without unnecessary data exposure.</p>
+
+    <h2 id="attribution">How should you compare attribution?</h2>
+    <p>Match the business outcome, eligible interactions, model, and lookback window before comparing credit. Attribution assigns credit under a rule; it does not by itself establish what would have happened without a campaign.</p>
+    <p>Adobe's <a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models">attribution documentation</a> describes a model, a container, and a lookback window. It says last touch is typically the default when another model is not specified. That is different from saying Adobe Analytics has no default model.</p>
+    <p>In both products, inspect the settings for the specific report and configuration under review. A last-touch report and a report using another model can distribute the same conversions differently. A different lookback window can also change which interactions are eligible for credit.</p>
+    <p>Use a simple fictional path to check the logic: a visitor sees a paid campaign, later follows an email link, and then submits a form. Write down what each platform receives and which interactions qualify. If the tools use different identity rules or one misses the email visit, matching the model alone will not make the reports comparable.</p>
+    <p>Keep attribution separate from causal measurement. If the question is whether a campaign created additional demand, consider an appropriately designed experiment instead of treating assigned credit as proof of impact. Our <a href="/blog/marketing-attribution-models/">attribution models guide</a> and <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> cover those distinctions.</p>
+
+    <h2 id="export">What happens when you need raw data?</h2>
+    <p>Both vendors describe export paths, but the data, processing, permissions, and operating costs need separate checks. Request a sample and test the pipeline before making it a dependency for finance or operations.</p>
+    <p>Google's <a href="https://support.google.com/analytics/answer/9358801?hl=en">BigQuery export documentation</a> describes raw event exports and a daily export limit for standard properties. The free sandbox has limits, and use beyond them can incur charges. Google also notes differences between the Analytics interface and exported data.</p>
+    <p>Adobe's <a href="https://experienceleague.adobe.com/en/docs/analytics/export/analytics-data-feed/data-feed-overview">data feed documentation</a> describes delivering raw Analytics data for use outside Adobe. Confirm that your proposed contract supports the feed, the destination configuration, delivery schedule, and fields you need.</p>
+    <p>Ask a data engineer to map one sample event through collection, export, and a downstream report. Record field meanings, timestamps, identifiers, exclusions, and handling for delayed records. Establish who can access the export and what happens if a delivery fails.</p>
+    <p>Review consent and retention across the entire data path. A preference recorded by a website must be handled correctly by collection and any downstream warehouse or report. Test acceptance, refusal, and a later change with approved test data, and involve qualified privacy advisers in decisions about applicable requirements.</p>
+    <p>Document who can pause an export or correct a field that contains information your team did not intend to collect. A copy in a warehouse can have different access and retention settings from the analytics interface, so assign an owner for both.</p>
+    <p>Do not promise that a raw export will reproduce every number in a product interface. Different processing, modeled data, identity rules, and report settings may affect the comparison. Document the source and definitions next to each metric rather than averaging discrepancies away.</p>
+    <h3>What should you check about sampling?</h3>
+    <p>Google says sampling may occur when an event-level request exceeds the applicable quota; its <a href="https://support.google.com/analytics/answer/13331292?hl=en">sampling guide</a> gives the standard-property limit and describes a data quality indicator. Google also notes that some unsampled unique counts are estimates.</p>
+    <p>For Adobe Analytics, ask the provider to demonstrate the limits and data-quality indicators for your specific report suite and query. Do not assume either that every report is unlimited or that one limit applies to every Adobe product. Check the actual date range and breakdowns the team plans to use.</p>
+
+    <h2 id="cost">How do you compare the full cost?</h2>
+    <p>Compare the proposed implementation and operating model, not just a headline subscription. Both platforms need people to configure collection, maintain access, answer questions, and investigate unexpected numbers.</p>
+    <p>Google <a href="https://marketingplatform.google.com/about/analytics/">offers Analytics tools free of charge</a> and documents a separate <a href="https://support.google.com/analytics/answer/11202874?hl=en">Analytics 360 contract</a> with higher limits. Connected services can add cost. Check expected BigQuery storage, queries, and export behavior against the current documentation.</p>
+    <p>We could not confirm an Adobe Analytics price from the pricing page during this review because the page timed out. Ask Adobe or an authorized provider for a written quote. Identify the exact product, usage assumptions, support, implementation services, renewal terms, and exclusions before comparing the offer.</p>
+    <p>Build a worksheet covering setup, required integrations, historical reporting, training, ongoing administration, storage, and outside support. Add the expected cost of maintaining reports after the implementer leaves. If the team lacks an estimate, mark it unknown and assign someone to obtain it.</p>
+    <p>Include a downside scenario. If event volume grows or a report needs a more frequent export, what changes in the contract or infrastructure bill? Ask both providers how they measure usage, how they notify you, and whether limits can affect a critical workflow.</p>
+
+    <h2 id="pilot">How do you run a useful pilot?</h2>
+    <p>Use a narrow workflow and agreed acceptance criteria. The purpose is to learn whether each proposed setup can answer a business question safely and be operated by the people who will inherit it.</p>
+    <ol>
+      <li><strong>Name the decision.</strong> Specify who will use the report and what action it supports.</li>
+      <li><strong>Define the outcome.</strong> Record the event trigger, fields, exclusions, and time zone.</li>
+      <li><strong>Approve collection.</strong> Review consent, permissions, data minimization, and test data.</li>
+      <li><strong>Map the implementation.</strong> Document GA4 events and Adobe Analytics variables separately.</li>
+      <li><strong>Build the report.</strong> Test the required breakdowns, sharing, and export with each tool.</li>
+      <li><strong>Check exceptions.</strong> Investigate missing events, duplicates, delays, and changed consent.</li>
+      <li><strong>Review the trade-offs.</strong> Compare costs, ownership, data quality, and unresolved requirements.</li>
+    </ol>
+    <p>For example, a fictional software company wants to compare accepted demo requests by campaign. Its CRM and analytics owners first agree that the analytics event fires only when the form service accepts the request. The event carries an approved form identifier, not the visitor's email address.</p>
+    <p>The team runs test submissions under approved consent states and records which events reach each implementation. It also checks duplicate clicks and a rejected submission. The team does not assume that a missing analytics event means the CRM failed or that every CRM lead was allowed to be measured.</p>
+    <p>Each analyst then builds a report with the same dates, campaign definition, and landing-page field. A reviewer checks the filtering and opens a sample export. Differences become investigation items with an owner; they are not automatically evidence that either platform is inaccurate.</p>
+    <p>Finally, the marketing manager asks a follow-up question and the analytics owner records how much configuration or explanation is needed. The team can decide whether the reporting workflow and maintenance fit its capacity without inventing a universal winner.</p>
+
+    <h2 id="migration">What should you document before a migration?</h2>
+    <p>A migration changes the measurement system as well as the interface. Preserve the definitions and context needed to interpret past reports, even if the new platform records the same business outcome.</p>
+    <p>List existing dashboards, exports, audiences, scheduled reports, integrations, and owners. Mark the ones used for finance or contractual reporting. For each, record the source data, filters, calculation, destination, and dependency on a specific user account or service.</p>
+    <p>Create a mapping document that connects a business event to its current implementation and proposed replacement. Include an example, an exception, the owner, and a test result. If no equivalent exists, document the gap rather than presenting a different metric under the old name.</p>
+    <p>Agree how long prior reports need to remain accessible and whether a raw export will be sufficient. Ask each vendor about actual import and retention capabilities for your contract. A copied dataset without its field definitions and access rules is not a complete migration plan.</p>
+    <p>Before cutover, test the critical reports and the fallback. Record the date collection changed, any periods of parallel measurement, and known differences. Communicate that context to report readers so a change in measurement is not mistaken for a change in demand.</p>
+    <p>After cutover, assign someone to inspect failed deliveries, missing events, and permission requests. Keep a documented route for correcting the implementation. A signed contract or a working homepage tag does not prove that the entire reporting process is ready.</p>
+
+    <h2 id="decision">Which should your team choose?</h2>
+    <p>Start with GA4 when Google's standard offering and connected products meet the stated requirements, and test any limits or export costs that matter to your workload. A standard service can still require substantial implementation and governance work.</p>
+    <p>Evaluate Adobe Analytics when its Workspace workflows, configured variables, and reporting approach address a requirement your team can demonstrate. Confirm the exact Adobe product, contract, support, and people needed to operate it. More configurable reporting is not useful if no one owns the implementation.</p>
+    <p>If data hosting is non-negotiable, obtain the current processing, location, support-access, and transfer terms for the proposed setup. Involve legal and security specialists. Neither a brand name nor an export feature is proof that every requirement is met.</p>
+    <p>For a broader view of analytics and reporting choices, use our <a href="/best-tools/analytics-attribution/">analytics and attribution tools guide</a>. Keep the shortlist open if neither proposed configuration passes a must-have test.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>Does GA4 have custom reporting?</h3><p>Yes. Google documents free-form explorations with tables, graphs, segments, and filters. Test the specific dimensions and limits your report needs.</p>
+    <h3>Does Adobe Analytics have a default attribution model?</h3><p>Adobe says last touch is typically the default when another model is not specified. Verify the settings and lookback window for the report you use.</p>
+    <h3>Is Adobe Customer Journey Analytics the same as Adobe Analytics?</h3><p>No. They have separate documentation and architectures. Confirm which product and related services are included in a proposal.</p>
+    <h3>Is every GA4 event collected automatically?</h3><p>No. Collection depends on the event and implementation. Define important business events and test that they fire under the intended conditions.</p>
+    <h3>Can you export data from both?</h3><p>Google documents BigQuery export for Analytics, and Adobe documents Analytics data feeds. Check the limits, charges, availability, and destinations for your setup.</p>
+    <h3>Will the same report always show matching totals?</h3><p>No. Collection, consent, identity, time zones, attribution, filters, and processing can differ. Match definitions and investigate the remaining gaps.</p>
+    <h3>Which product is cheaper?</h3><p>That depends on the quote and total operating costs. Google offers standard Analytics without charge, but connected services can cost money; we could not verify an Adobe price for this review.</p>
+    <h2 id="sources">Sources and review method</h2>
+    <p>Primary documentation was reviewed December 13, 2026. We did not independently test the platforms. Review this comparison again by March 13, 2027, and confirm terms before purchase.</p>
+    <ul>
+      <li><a href="https://support.google.com/analytics/answer/10089681?hl=en">Google: Introduction to GA4</a></li>
+      <li><a href="https://support.google.com/analytics/answer/9327972?hl=en">Google: Free-form exploration</a></li>
+      <li><a href="https://support.google.com/analytics/answer/9358801?hl=en">Google: BigQuery export</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/evar">Adobe: eVars in Adobe Analytics</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models">Adobe: Attribution components</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/analytics/export/analytics-data-feed/data-feed-overview">Adobe: Analytics data feeds</a></li>
+    </ul>
+  </article></div>
+</BaseLayout>

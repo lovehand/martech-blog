@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "MarTech Stack Cost Calculator: Estimate Your Spend";
+const description = "Estimate your MarTech stack's monthly and annual cost using your own tool and seat assumptions. See what's included and what the estimate leaves out.";
+const canonical = "https://martech.blog/tools/martech-stack-cost-calculator/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "MarTech stack cost calculator",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description,
+  url: canonical,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / <span aria-current="page">MarTech stack cost calculator</span></nav>
+    <span class="eyebrow">Free stack planning tool</span>
+    <h1>MarTech stack cost calculator</h1>
+    <p class="lead">Estimate the monthly and annualized cost of your marketing software using your own average base charges and paid-seat costs. This is a simple planning estimate, not a live vendor quote or a complete cost of ownership.</p>
+  </div></section>
+  <div class="container article-layout article-layout--single"><article class="article prose">
+    <div class="callout"><p><strong>Avoid double counting:</strong> Enter base charges that exclude the seat charges you enter separately. Count paid licenses across tools, not just unique people. Use $0 only when you know a charge is absent or included.</p></div>
+    <div data-record-tool><section class="card">
+      <h2>Estimate your stack cost</h2>
+      <p>Use monthly amounts in US dollars. Convert annual invoices to a monthly equivalent, and check that all four inputs cover the same set of tools.</p>
+      <form id="stack-form" class="tool-form" hidden>
+        <div class="tool-field"><label for="stack-tools"><strong>Number of tools</strong></label><input id="stack-tools" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="8" required /><small>Count 1 to 10,000 products in the estimate.</small></div>
+        <div class="tool-field"><label for="stack-base"><strong>Average monthly base charge per tool ($)</strong></label><input id="stack-base" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="181.25" required /><small>Exclude paid seat charges entered below.</small></div>
+        <div class="tool-field"><label for="stack-seats"><strong>Paid seat licenses across tools</strong></label><input id="stack-seats" type="number" min="0" max="10000" step="1" inputmode="numeric" placeholder="12" required /><small>Count each paid license; one person may have licenses in several products.</small></div>
+        <div class="tool-field"><label for="stack-seat-cost"><strong>Average additional monthly cost per paid seat ($)</strong></label><input id="stack-seat-cost" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="50" required /><small>Enter zero if there are no separate paid-seat charges.</small></div>
+        <div class="crm-actions"><button type="submit" class="btn btn--primary">Calculate stack cost</button><button type="reset" class="btn btn--ghost">Reset</button></div>
+      </form>
+      <p id="stack-status" class="tool-status" role="status" aria-live="polite"></p>
+      <p class="tool-note"><small>The calculator runs in your browser and does not save or submit the amounts. Site analytics may record form interaction metadata.</small></p>
+      <noscript><p>Enable JavaScript to calculate. The formula and examples remain available below.</p></noscript>
+    </section></div>
+    <section id="stack-results" class="callout" hidden aria-labelledby="stack-results-heading">
+      <h2 id="stack-results-heading">Your estimated stack cost</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Estimate</th></tr></thead><tbody>
+        <tr><th scope="row">Monthly base charges</th><td id="stack-result-base"></td></tr>
+        <tr><th scope="row">Monthly paid-seat charges</th><td id="stack-result-seats"></td></tr>
+        <tr><th scope="row">Total per month</th><td id="stack-result-month"></td></tr>
+        <tr><th scope="row">Annualized total</th><td id="stack-result-year"></td></tr>
+        <tr><th scope="row">Monthly total per tool</th><td id="stack-result-tool"></td></tr>
+        <tr><th scope="row">Monthly total per paid seat</th><td id="stack-result-seat"></td></tr>
+      </tbody></table></div>
+      <p>Annualized means the monthly estimate multiplied by 12, with no change in your inputs. Per-tool and per-seat figures spread the entire estimate across those counts; they are not vendor prices.</p>
+    </section>
+
+    <h2>How do you estimate the cost of a MarTech stack?</h2>
+    <p>List the products you want to include, separate their recurring base charges from additional paid-seat charges, and calculate an average for each group. Enter the number of products, the average monthly base charge, the total paid seat licenses, and the average monthly charge per paid license.</p>
+    <p>The calculator multiplies the product count by the average base charge, multiplies the paid-seat count by the average seat charge, and adds those two amounts. It then multiplies the monthly total by 12 for a simple annualized view. The quality of the estimate depends on what you include in the averages.</p>
+    <p>Collect invoices or written quotes before entering figures. A promotional website price may not include required modules, a minimum commitment, or the number of seats your team needs. Unknown costs are not the same as zero. Leave the calculation until you have an estimate you can explain, then note which amounts still need confirmation.</p>
+
+    <h2>What is the formula?</h2>
+    <p>Monthly stack cost = (number of tools × average monthly base charge) + (number of paid seat licenses × average monthly additional seat charge). Annualized cost = monthly stack cost × 12. Both terms use the same period and currency.</p>
+    <p>For a hypothetical example, seven tools have a base charge of $150 a month and one costs $400. Their base charges total $1,450, or $181.25 per tool. Twelve paid licenses cost an additional $50 each, for $600. The monthly estimate is $2,050 and the annualized estimate is $24,600.</p>
+    <p>The $50 seat cost in this example is additional to the base charges. If those $1,450 of base charges already included the same licenses, adding $600 again would overstate the total. Conversely, if some licenses are charged separately and omitted from the inputs, the result understates the cost.</p>
+    <p>The monthly total per tool divides the complete stack estimate by the number of tools. Monthly total per seat divides that same total by the number of paid licenses. These are allocation ratios, not the cost of an individual product or person. If there are no paid seats, the per-seat figure is unavailable rather than an invented zero.</p>
+
+    <h2>How do you prepare the inputs?</h2>
+    <p>Start with a list of contracts, expense records, and owner-reported tools. Decide whether the list covers the marketing department only or shared platforms paid for by several teams. Remove duplicates, identify the billing owner, and agree how to handle shared costs before comparing one period with another.</p>
+    <ol>
+      <li><strong>Count tools.</strong> Decide whether a bundled suite is one product or several, and use that definition consistently.</li>
+      <li><strong>Find monthly base charges.</strong> Add the recurring base charges that exclude separately counted seat costs. Divide the sum by the tool count to get the average.</li>
+      <li><strong>Count paid licenses.</strong> Add paid licenses across products. A person with a paid license in two tools contributes two licenses, not one unique user.</li>
+      <li><strong>Find the seat average.</strong> Add the separate monthly seat charges and divide by the number of paid licenses. Enter zero for both seat fields when there are none.</li>
+      <li><strong>Check the sum.</strong> Compare the displayed monthly total with the sum of the base and separate seat charges in your worksheet. Investigate differences before using the estimate.</li>
+    </ol>
+    <p>When prices differ substantially, use the actual sums to derive averages rather than choosing a typical-looking price. Eight tools with a $200 average would imply $1,600 in base charges; that is not the same as the $1,450 hypothetical base total above. A rounded average can also create a small difference from an invoice-level sum.</p>
+
+    <h2>How should you handle annual contracts and usage charges?</h2>
+    <p>For a fixed annual charge, divide the amount for the relevant year by 12 to find a monthly equivalent. The annualized output then represents twelve months at that equivalent rate. It does not show when cash leaves your bank account: a yearly invoice can be due entirely at the beginning of the term.</p>
+    <p>A variable charge needs a separate assumption. For example, a messaging platform may bill according to messages, contacts, or usage tiers. You can include a documented estimate in the base average if it belongs in the comparison, but the calculator will treat it as constant. Keep the underlying usage volume and price assumption in your worksheet.</p>
+    <p>Check whether a quote includes taxes, onboarding, training, data migration, extra support, and integrations. The calculator does not add them automatically. One-time implementation is not a monthly subscription; record it separately rather than presenting twelve times the cost as an annual bill.</p>
+    <p>Discounts, exchange rates, contract minimums, and renewal increases can change the total. Use the actual terms that apply to your period, and model a different scenario when an agreement changes. A tool with a low introductory cost can have a higher renewal price, but that is not inevitable; the contract is the evidence.</p>
+
+    <h2>What can the estimate help you decide?</h2>
+    <p>Use the result to start a cost inventory, compare simple scenarios, and identify assumptions that need a better quote. A team considering a consolidation can create a before and after estimate using the same definitions, then add migration, overlapping contracts, and other transition costs separately.</p>
+    <p>Don't remove a product only because its apparent subscription is high. Map the workflows, data, and people that depend on it. If replacing it means rebuilding an integration or losing a necessary permission control, those consequences belong in the decision even when they are not part of this calculator.</p>
+    <p>For an inventory and contract review, use the <a href="/blog/martech-stack-audit-checklist/">MarTech stack audit checklist</a>. The <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> compares CRM quote assumptions over three years. To place the stack estimate within a wider plan, try the <a href="/tools/marketing-budget-planner/">marketing budget planner</a>.</p>
+
+    <h2>What are the limitations?</h2>
+    <p>This calculator uses two averages. It cannot show the cost of each vendor, identify duplicate subscriptions, calculate uneven tiers, or verify your invoices. It assumes counts and monthly costs remain constant for twelve months, so the annualized figure is not a forecast of the actual invoices you will pay.</p>
+    <p>It also cannot distinguish users from licenses on its own. Some products include seats in a base subscription; others bill for usage, contacts, or multiple license types. Derive the inputs from your own contracts and avoid treating the output as a precise vendor quote or a complete total cost of ownership.</p>
+    <p>Keep a supporting worksheet with each product, the underlying base and seat charges, the billing period, the source, and the owner who checked it. Record any costs that are deliberately excluded. Revisit the estimate after renewals or changes in usage rather than assuming an old average still applies.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Does this tool know current vendor prices?</h3>
+    <p>No. It uses only the amounts you enter. Check invoices or quotes for the plan, seats, billing period, and services that apply to your organization.</p>
+    <h3>Should I count people or paid seats?</h3>
+    <p>Count paid seat licenses across the included products. A person with paid access to two products may represent two licenses. Do not count licenses already included in the base cost again as additional charges.</p>
+    <h3>Can I enter a free tool or no paid seats?</h3>
+    <p>Yes. The tool count must be at least one, but base and seat costs can be zero. Enter zero paid seats and zero seat cost when no separate seat licenses are charged; the per-seat result is then unavailable.</p>
+    <h3>Is the annualized result my annual invoice?</h3>
+    <p>Not necessarily. It is the monthly estimate multiplied by 12. It does not account for future price changes, one-time costs, payment timing, or different usage during the year.</p>
+    <h3>Does the result include implementation or taxes?</h3>
+    <p>Not automatically. The result contains only the recurring amounts represented by your inputs. Keep one-time costs and excluded taxes in the supporting budget and add them separately where appropriate.</p>
+    <h3>Are my inputs saved?</h3>
+    <p>No. Calculations run in the browser and the tool does not save or submit the amounts. Record the assumptions elsewhere before leaving; site analytics may record form interaction metadata.</p>
+  </article></div>
+</BaseLayout>
+
+<script>
+  import { parseHundredths } from "../../lib/decimal";
+  import { calculateStackCost } from "../../lib/stack-cost";
+
+  const form = document.querySelector<HTMLFormElement>("#stack-form");
+  const status = document.querySelector<HTMLElement>("#stack-status");
+  const results = document.querySelector<HTMLElement>("#stack-results");
+  if (!form || !status || !results) {
+    throw new Error("MarTech stack calculator controls are missing.");
+  }
+  function field(id: string): HTMLInputElement {
+    const element = document.querySelector<HTMLInputElement>(`#stack-${id}`);
+    if (!element) throw new Error(`Missing stack calculator field: ${id}`);
+    return element;
+  }
+  function cell(id: string): HTMLElement {
+    const element = document.querySelector<HTMLElement>(`#stack-result-${id}`);
+    if (!element) throw new Error(`Missing stack calculator result: ${id}`);
+    return element;
+  }
+  const [tools, base, seats, seatCost] = ["tools", "base", "seats", "seat-cost"].map(field);
+  const output = ["base", "seats", "month", "year", "tool", "seat"].map(cell);
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  form.hidden = false;
+  form.addEventListener("input", () => {
+    if (!results.hidden) status.textContent = "Inputs changed. Calculate again to update the results.";
+    results.hidden = true;
+  });
+  form.addEventListener("reset", () => {
+    results.hidden = true;
+    status.textContent = "";
+    output.forEach((cell) => { cell.textContent = ""; });
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    results.hidden = true;
+    try {
+      const estimate = calculateStackCost({
+        toolCount: tools.valueAsNumber,
+        monthlyBaseCents: parseHundredths(base.value, 100_000_000),
+        paidSeats: seats.valueAsNumber,
+        monthlySeatCents: parseHundredths(seatCost.value, 100_000_000)
+      });
+      const amounts = [estimate.baseCents, estimate.seatsCents, estimate.monthlyCents, estimate.annualCents, estimate.perToolCents, estimate.perSeatCents];
+      amounts.forEach((amount, index) => {
+        output[index].textContent = amount === null ? "Not available" : money.format(amount / 100);
+      });
+      results.hidden = false;
+      status.textContent = "Stack cost calculated.";
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      status.textContent = error.message;
+    }
+  });
+</script>

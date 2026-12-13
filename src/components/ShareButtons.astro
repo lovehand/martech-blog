@@ -1,12 +1,14 @@
 ---
 interface Props {
   title: string;
+  description: string;
   url: string;
 }
 
-const { title, url } = Astro.props;
+const { title, description, url } = Astro.props;
 const encodedUrl = encodeURIComponent(url);
-const encodedTitle = encodeURIComponent(title);
+const shareText = description.trim() ? `${title}\n\n${description.trim()}` : title;
+const encodedShareText = encodeURIComponent(shareText);
 ---
 
 <section class="share" aria-label="Share this page">
@@ -16,7 +18,7 @@ const encodedTitle = encodeURIComponent(title);
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="22" height="22" x="1" y="1" rx="3" fill="currentColor" /><text x="12" y="17" text-anchor="middle" fill="var(--c-bg)" font-family="Arial, sans-serif" font-size="16" font-weight="bold">in</text></svg>
       </a>
       <!-- X and Facebook icon paths are from Simple Icons (CC0 1.0). -->
-      <a href={`https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)" title="Share on X">
+      <a href={`https://x.com/intent/post?url=${encodedUrl}&text=${encodedShareText}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)" title="Share on X">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></svg>
       </a>
       <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)" title="Share on Facebook">

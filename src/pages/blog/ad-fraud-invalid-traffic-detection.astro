@@ -17,7 +17,7 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Ad fraud and invalid traffic</span></nav>
  <span class="eyebrow">Media measurement</span>
  <h1>Ad fraud and invalid traffic: how to investigate a suspicious campaign</h1>
- <p class="lead">A campaign reports thousands of clicks, but the landing page shows little corresponding activity. That discrepancy deserves investigation, not an instant accusation. Invalid traffic detection helps identify activity that should be excluded from measurement; fraud is a narrower question that requires evidence of deception.</p>
+ <p class="lead">A campaign reports thousands of clicks, but few people seem to reach the landing page. Investigate the gap before making an accusation. Invalid traffic detection flags activity that should not count; ad fraud involves deliberate deception.</p>
  <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
  </div></section>
  <div class="container article-layout">
@@ -31,11 +31,11 @@ const structuredData = {
 </ol></div></aside>
 <article class="article prose">
 <div class="callout">
-<p><strong>Practical takeaway:</strong> Invalid traffic gets filtered out of your measurement count; ad fraud is deliberate deception, and the two are not the same. Map your campaign, compare definitions, and save your reports before investigating. A discrepancy alone doesn't prove fraud.</p>
+<p><strong>Practical takeaway:</strong> Invalid traffic should be excluded from the relevant count, but not all of it is fraud. Map the campaign, compare definitions, and save your reports. A gap in the numbers alone does not prove deception.</p>
 </div>
- <h2 id="definition">What is invalid traffic?</h2>
- <p>Invalid traffic, often abbreviated IVT, is activity that should not be included in a particular measurement count under the applicable methodology. It can include automated or otherwise unsuitable activity, but not every invalid event is evidence that someone intentionally committed fraud.</p>
- <p>Ad fraud involves deception intended to produce an improper advertising outcome or payment. A suspicious pattern may be consistent with fraud, an implementation error, an automated process, or another cause. The distinction matters when reporting an investigation.</p>
+ <h2 id="definition">How do ad fraud and invalid traffic differ?</h2>
+ <p>Invalid traffic, or IVT, is activity that should not count under a given measurement method. It can include automated or otherwise unsuitable activity. An invalid event does not, by itself, prove fraud.</p>
+ <p>Ad fraud involves deliberate deception to gain an improper advertising result or payment. A suspicious pattern can also come from a setup error or an automated process. Keep that distinction clear in your report.</p>
  <p>Detection systems use rules, observed signals, and investigation methods to identify activity. Their visibility and definitions vary by environment, placement, and provider. A zero in a report may mean none was detected, not that none existed.</p>
  <p>The <a href="https://www.mediaratingcouncil.org/standards-and-guidelines">Media Rating Council standards and guidelines</a> include resources on media measurement and invalid traffic. Ask providers which standard and current accreditation scope apply to the service you intend to use.</p>
  <p>We haven't tested detection products for this guide. If your investigation reveals a broader measurement gap, compare the data and reporting options in our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>.</p>
@@ -43,7 +43,12 @@ const structuredData = {
  <h2 id="scope">What should you map before investigating?</h2>
  <p>Record the campaign, dates, budget, buying platform, agency, placement, device or environment, creative, and destination. Identify who purchased the inventory and who can provide the relevant reports.</p>
  <p>Write down the specific discrepancy. “The buying platform reports 10,000 clicks while analytics reports 6,000 sessions” is a starting observation. It is not yet a conclusion that 4,000 clicks were fraudulent.</p>
- <p>Compare definitions and timing. A click and a session are different events. Redirects, blocked scripts, consent settings, time zones, bot filtering, page load failures, and reporting delays can all affect counts.</p>
+ <p>Compare definitions and timing. A click and a session are different events. Several factors can also affect the counts:</p>
+ <ul>
+ <li><strong>Site behavior:</strong> Redirects, blocked scripts, and failed page loads.</li>
+ <li><strong>Measurement rules:</strong> Consent settings and bot filters.</li>
+ <li><strong>Reporting:</strong> Time zones and delays.</li>
+ </ul>
  <p>Identify which systems can observe each stage. The ad server may record a click while the website records a page load or a later action. A detection vendor may cover only certain placements or traffic types.</p>
  <p>Preserve the reports and configuration versions needed for review. Limit access to the data and follow the organization's retention policy. Do not copy unnecessary identifiers into an open investigation document.</p>
  <p>Assign an owner who can coordinate the agency, platform, publisher, analytics team, and provider. A discrepancy can persist when each party assumes another is responsible for explaining it.</p>
@@ -66,7 +71,7 @@ const structuredData = {
  <p>Protect legitimate users. A rule that blocks every visitor from a shared network or an unusual device can prevent real customers from reaching the site. Review the customer impact of a proposed response.</p>
 
  <h2 id="measurement">How do you assess detection coverage?</h2>
- <p>Ask what the provider measures: impressions, clicks, conversions, or another event. Confirm which platforms, devices, formats, and regions are covered and whether the service observes the actual placement or relies on reported data.</p>
+ <p>Ask whether the provider measures impressions, clicks, conversions, or other events. Check its coverage across platforms, devices, formats, and regions. Find out whether it observes the placement directly or relies on reported data.</p>
  <p>Distinguish measured, filtered, and unknown traffic. If a provider cannot evaluate part of a campaign, that portion should not silently be counted as clean. Ask how the unknown share is reported.</p>
  <p>Review the method and timing. Some checks may happen before bidding, while others occur after delivery. A post-campaign finding cannot necessarily prevent the original impression, though it may support investigation or a contractual claim.</p>
  <p>Ask whether a result is based on a direct observation, a rule, an inference, or a sample. The provider may not disclose every detection technique, but the buyer should understand enough to interpret the result and challenge an error.</p>
@@ -75,7 +80,7 @@ const structuredData = {
 
  <h2 id="supply">What can supply-path checks tell you?</h2>
  <p>Programmatic advertising can involve several parties between an advertiser and a publisher. Ask the buying platform or agency to explain the path, fees where available, and the information it can provide about the seller.</p>
- <p>Industry files such as ads.txt, app-ads.txt, and sellers.json are intended to improve transparency about authorized sellers and supply relationships. They are useful checks, not proof that every impression is valid or that every seller behaves appropriately.</p>
+ <p>Files such as ads.txt, app-ads.txt, and sellers.json help show authorized sellers and supply relationships. They are useful checks, but they do not prove every impression is valid. They also cannot guarantee that every seller acts properly.</p>
  <p>Review whether the relevant file is current and whether the identifiers match the transaction information available to you. An unexpected result can reflect a configuration issue or a changed relationship, so ask the involved parties before drawing a conclusion.</p>
  <p>Set an escalation process for an unexplained path. The team may pause a placement while it asks for evidence, depending on the risk and contract. Record who made the decision and what information was available.</p>
  <p>Do not assume all environments expose the same signals. Connected television, mobile apps, and server-side delivery can have different reporting limitations. Ask providers how those limitations affect coverage and interpretation.</p>

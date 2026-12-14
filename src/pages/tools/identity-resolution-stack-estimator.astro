@@ -29,13 +29,13 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / <span aria-current="page">Identity resolution estimator</span></nav>
     <span class="eyebrow">Free customer data tool</span>
     <h1>Identity resolution stack and match-risk estimator</h1>
-    <p class="lead">Compare matching approaches for your business model, available identifier types and privacy constraints. This tool provides qualitative planning guidance, not a match accuracy score or a legal determination. Select categories only; never enter customer names, email addresses, phone numbers or other personal data.</p>
+    <p class="lead">Use this identity resolution stack estimator to compare matching approaches. It gives planning guidance, not an accuracy score or legal advice. Select categories only. Never enter names, email addresses, phone numbers or other personal data.</p>
     <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
   </div></section>
   <div class="container article-layout">
     <ArticleToc items={tocItems} />
     <article class="article prose">
-      <h2 id="estimator">How should you configure your identity stack?</h2>
+      <h2 id="estimator">How do you use the identity resolution stack estimator?</h2>
       <p>Choose the types of evidence you can use, not the values themselves. The result explains a starting approach and questions for your team. It cannot assess your records, estimate error rates or determine whether a particular use is permitted.</p>
       <div data-record-tool>
         <section class="card">
@@ -87,8 +87,8 @@ const structuredData = {
       </div>
 
       <h2 id="results">What do the recommendations mean?</h2>
-      <p>The estimator uses your selections to suggest a planning direction. It does not inspect records or measure any vendor's performance. A recommendation to begin with a rule means you should define and test that rule against your own approved data; it does not mean every exact match is correct.</p>
-      <p>When approval is unconfirmed, the result tells you to pause activation and resolve the intended purpose with the people responsible for privacy and data governance. A checkbox is not evidence that consent or another legal basis exists. Rules differ by jurisdiction, data source and intended use.</p>
+      <p>The estimator suggests a starting point based on your selections. It doesn't inspect records or measure vendor performance. If it suggests a rule, define and test that rule on your own approved data. An exact match isn't always correct.</p>
+      <p>If approval is unconfirmed, pause activation. Discuss the intended purpose with your privacy and data governance teams. A checkbox doesn't prove consent or another legal basis exists. Rules differ by jurisdiction, data source and intended use.</p>
       <p>A result mentioning manual review means uncertain candidate links should remain separate until an authorized reviewer has enough evidence. If that capacity is unavailable, the safe option may be to leave records unlinked. Do not use this tool as an authentication or account-access decision.</p>
 
       <h2 id="identifiers">Why does identifier quality matter?</h2>
@@ -99,7 +99,7 @@ const structuredData = {
 
       <h2 id="approaches">Should you use deterministic or probabilistic matching?</h2>
       <p>Deterministic matching applies a defined condition, such as an approved exact account ID plus a source-system check. Its logic can be easier to inspect, but the result is only as reliable as the rule and evidence. Add conflict checks and a way to undo a link.</p>
-      <p>Probabilistic or fuzzy matching uses evidence across fields to propose possible connections when exact values differ. That can surface candidates for review, but a score is not automatically a calibrated probability. Test any threshold against a representative reviewed sample before making decisions.</p>
+      <p>Probabilistic or fuzzy matching uses evidence across fields to suggest links when exact values differ. It can find candidates for review, but a score isn't automatically a calibrated probability. Test each threshold against a representative reviewed sample before making decisions.</p>
       <p>A hybrid process can use high-quality rules for suitable links while sending ambiguous candidates to a separate review queue. Never promote a candidate to an automatic merge merely because the software displays a confidence number. Our <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic and probabilistic guide</a> shows the trade-offs.</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Approach</th><th scope="col">Useful when</th><th scope="col">Check before acting</th></tr></thead>
@@ -117,7 +117,7 @@ const structuredData = {
 
       <h2 id="evaluation">How should you measure match quality?</h2>
       <p>Use an authorized, representative sample with independently reviewed matches and non-matches. Include shared identifiers, similar names, missing values and records from each important source. A demonstration using only easy examples cannot establish how the system behaves on difficult cases.</p>
-      <p>Precision is the share of proposed matches that are correct in the reviewed sample. Recall is the share of known matches that the system found. For a hypothetical sample, 90 confirmed matches among 100 proposed pairs gives 90% precision; if those 90 are among 120 known matching pairs, recall is 75%.</p>
+      <p>Precision is the share of proposed matches that are correct in the reviewed sample. Recall is the share of known matches the system found. Suppose 90 of 100 proposed pairs are correct: precision is 90%. If the sample has 120 known matching pairs, recall is 75%.</p>
       <p>Those figures illustrate arithmetic, not a target or a prediction for your business. Report the sample, labeling method and uncertainty. Review false links and missed links separately, including whether a correction reaches every audience, report or service that received the original result.</p>
 
       <h2 id="privacy">What privacy controls should you plan?</h2>

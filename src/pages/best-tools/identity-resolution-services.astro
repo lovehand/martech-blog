@@ -33,7 +33,7 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Identity resolution services</span></nav>
     <span class="eyebrow">Buyer’s guide</span>
     <h1>Identity resolution services: provider types and selection</h1>
-    <p class="lead">An identity resolution service may mean a managed data project, a customer graph inside a platform, or a network that returns pseudonymous identifiers. First define what should be linked and where the result will go; then choose a provider whose service model fits your data controls.</p>
+    <p class="lead">Identity resolution services link records that may belong to the same person or account. They can be software, an identity network, or a managed project. First decide what to link and where the results need to go.</p>
     <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
     <p>Vendor sources checked against primary docs, Dec. 3.</p>
   </div></section>
@@ -41,7 +41,12 @@ const structuredData = {
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <h2 id="verdict">Quick verdict: what kind of identity service do you need?</h2>
-      <p>For first-party customer profiles used by marketing teams, evaluate a CDP or customer data platform with identity controls, such as Segment Unify or Amperity Stitch. For pseudonymous resolution across activation and measurement contexts, evaluate LiveRamp RampID and confirm the exact partner, identifier, and use-case terms. For batch or incremental matching inside an AWS data pipeline, consider AWS Entity Resolution. These choices represent different services, not a rank order.</p>
+      <p>Choose an identity resolution service for the job you need done. These options serve different needs; they are not ranked:</p>
+      <ul>
+        <li><strong>Customer profiles:</strong> Consider a customer data platform (CDP), such as Segment Unify or Amperity Stitch.</li>
+        <li><strong>Partner activation or measurement:</strong> Consider LiveRamp RampID. Check the partner, ID, and permitted use.</li>
+        <li><strong>Matching in an AWS pipeline:</strong> Consider AWS Entity Resolution for batch or incremental jobs.</li>
+      </ul>
       <p>If you need outside help cleaning records, defining matching rules, implementing a tool, or governing a graph, you may also need a consulting or managed-service engagement. Separate that professional service from the software or identity data being purchased. Compare scope, ownership, access, and exit rights before comparing headline prices.</p>
       <p>Put the deliverable in writing: data mapping, rules, implementation, or ongoing review. Specify access, handoff, training, ownership after the engagement, and deletion of working copies. A managed service should not leave your team unable to explain or change its own match policy.</p>
       <div class="table-wrap"><table>
@@ -56,8 +61,8 @@ const structuredData = {
       <p>For specific platform features, see our <a href="/best-tools/identity-resolution-tools/">identity resolution tools comparison</a>. Its product pages link to the <a href="/reviews/twilio-segment-unify/">Segment Unify</a>, <a href="/reviews/amperity/">Amperity</a>, <a href="/reviews/liveramp/">LiveRamp</a>, and <a href="/reviews/aws-entity-resolution/">AWS Entity Resolution</a> documentation-based reviews.</p>
 
       <h2 id="service-types">What does an identity resolution service include?</h2>
-      <p>A service defines how records are compared and how the output represents an entity. Inputs may include customer, device, transaction, or account data; outputs may be profiles, source-record links, match groups, or pseudonymous IDs.</p>
-      <p>Some offerings package identity resolution within customer-data software. Twilio’s documentation places Identity Resolution in Segment Unify and says Unify requires a Business tier account and is included with Engage. Amperity describes Stitch as the component that creates customer profiles and Amperity IDs. These are platform capabilities, so implementation and activation fit matter alongside matching.</p>
+      <p>A service sets the rules for comparing records and representing a person, account, or other entity. It may use customer, device, or transaction data. Its output could be a profile, a group of linked records, or a pseudonymous ID.</p>
+      <p>Some customer data platforms include identity tools. Twilio says Segment Unify requires a Business tier account and is included with Engage. Amperity says Stitch creates customer profiles and Amperity IDs. Check how each platform fits your setup and planned uses.</p>
       <p>Other services focus on identity networks or cloud workflows. LiveRamp documents API, cloud, and mapping-file RampID resolution; AWS uses configured workflows with Glue inputs and S3 outputs. Neither is a full CDP by default.</p>
 
       <h2 id="providers">How do the main provider approaches compare?</h2>
@@ -87,13 +92,18 @@ const structuredData = {
           <tr><th scope="row">Repair data or set up process ownership</th><td>Consulting / managed service</td><td>What deliverables, access, documentation, handover, and ongoing charges are included?</td></tr>
         </tbody>
       </table></div>
-      <p><strong>Best for:</strong> Choose a CDP feature when identity is one part of a live profile-and-activation workflow; a network when reach across a defined partner ecosystem is the actual requirement; a cloud service when your engineering team wants control over processing in its existing stack; and professional services when a team needs time-bounded help with a clearly owned deliverable.</p>
-      <p><strong>Skip if:</strong> You are buying a generic “single customer view” without a decision to support, or the provider cannot explain how you review and reverse an incorrect link. A service that resolves records but cannot transfer the result to your systems, honor suppression, or expose provenance may create more operating work than it removes.</p>
+      <p>Pick a service that supports a specific decision, not just a promise of a “single customer view.” Also ask how your team can review and undo a bad link.</p>
+      <p>A service may create more work if it cannot send results to your systems. Check that it can honor suppression requests and show where match evidence came from.</p>
 
       <h2 id="scope">Define the engagement before requesting a quote</h2>
-      <p>Brief the entity, purpose, source systems, data volume, refresh cadence, environment, and destinations. Support, analytics, advertising, or personalization may carry different data and partner requirements.</p>
-      <p>Compare providers on setup, inputs, normalization, methods, review, outputs, service levels, implementation, and ongoing tuning. For managed work, request sample deliverables and decision boundaries.</p>
-      <p>Separate subscription, usage, licensed data, cloud processing, connectors, services, support, overages, retention, and exit costs. Request low, expected, and high estimates with assumptions stated.</p>
+      <p>Tell each provider what you want to link, why, and where the output will go. Include your sources, data volume, and how often the records change. Support and advertising may have different data requirements.</p>
+      <p>Ask for comparable quotes that separate these costs:</p>
+      <ul>
+        <li><strong>Software and usage:</strong> Subscriptions, licensed data, and overages.</li>
+        <li><strong>Setup and operation:</strong> Cloud processing, connectors, services, and support.</li>
+        <li><strong>Data and exit:</strong> Retention and any charges for leaving.</li>
+      </ul>
+      <p>Request low, expected, and high estimates with the assumptions stated. For managed work, also ask for sample deliverables and decision boundaries.</p>
       <p>Confirm data location, access, retention, deletion, audit, permitted use, and contract terms with internal reviewers. A security page alone does not establish that a use is permitted.</p>
 
       <h2 id="quality">Validate quality before choosing a service</h2>

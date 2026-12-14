@@ -32,6 +32,7 @@ const {
 
 const showShareButtons = /^\/(?:reviews|blog|best-tools|tools|comparisons)(?:\/|$)/.test(Astro.url.pathname);
 const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https://martech.blog").href;
+const openGraphImage = new URL("/assets/images/og-default.png", Astro.site ?? "https://martech.blog").href;
 ---
 
 <!doctype html>
@@ -73,16 +74,13 @@ const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https:/
 
 {canonical && <link rel="canonical" href={canonical} />}
 
-{canonical && (
-  <>
-    <meta property="og:type" content={openGraphType} />
-    <meta property="og:site_name" content="MarTech Blog" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary_large_image" />
-  </>
-)}
+<meta property="og:type" content={openGraphType} />
+<meta property="og:site_name" content="MarTech Blog" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={shareUrl} />
+<meta property="og:image" content={openGraphImage} />
+<meta name="twitter:card" content="summary_large_image" />
 
 {themeColor && <meta name="theme-color" content={themeColor} />}
 

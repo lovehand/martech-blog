@@ -114,20 +114,20 @@ const posts: { title: string; description: string; path: string; category?: stri
   { title: "Incrementality & holdout test planner", description: "Plan holdout or geo-lift tests to isolate true paid media lift before scaling budget.", path: "/tools/incrementality-holdout-planner/", category: "Paid media & CRO" },
   { title: "A/B test significance calculator", description: "Check whether an A/B test result is statistically significant using conversion rates, lift, p-value, and confidence interval.", path: "/tools/ab-test-significance-calculator/", category: "Paid media & CRO" },
   { title: "A/B test statistical significance: how to read results", description: "Learn how to interpret conversion rates, lift, p-value, and confidence interval before declaring an A/B test winner.", path: "/blog/a-b-test-statistical-significance/", category: "Experimentation" },
-  { title: "MarTech vs AdTech in 2026: what each does and how they connect", description: "Understand the difference between MarTech and AdTech, how customer data moves between them, and what to check before connecting platforms.", path: "/blog/martech-vs-adtech/" },
-  { title: "Top MarTech companies and platforms to shortlist in 2026", description: "Map leading MarTech categories, compare platform trade-offs, and build a shortlist against real team requirements.", path: "/blog/top-martech-companies-platforms/" },
+  { title: "MarTech vs AdTech: what each does and how they connect", description: "Understand the difference between MarTech and AdTech, how customer data moves between them, and what to check before connecting platforms.", path: "/blog/martech-vs-adtech/" },
+  { title: "Top MarTech companies and platforms to shortlist", description: "Map leading MarTech categories, compare platform trade-offs, and build a shortlist against real team requirements.", path: "/blog/top-martech-companies-platforms/" },
   { title: "How to rank in AI search results: a practical guide", description: "Apply current search fundamentals to AI features with a realistic plan for content, indexing, and measurement.", path: "/blog/how-to-rank-in-ai-search-results/" },
-  { title: "Schema markup for AI search: what it does in 2026", description: "Learn what schema markup can do for search, which structured data to use, and why it cannot guarantee AI citations.", path: "/blog/schema-markup-for-ai-search/" },
+  { title: "Schema markup for AI search: what it does", description: "Learn what schema markup can do for search, which structured data to use, and why it cannot guarantee AI citations.", path: "/blog/schema-markup-for-ai-search/" },
   { title: "Cookieless marketing strategies: a practical guide", description: "Plan cookieless marketing with consent-aware data, useful measurement, and tested workflows.", path: "/blog/cookieless-marketing-strategies/" },
-  { title: "GDPR and CCPA for marketing teams: a 2026 checklist", description: "Map marketing data, notices, choices, vendors, and request handling with privacy counsel.", path: "/blog/gdpr-ccpa-marketing-compliance/" },
-  { title: "Predictive marketing analytics in 2026: from model to decision", description: "Validate marketing forecasts and use scores responsibly without confusing prediction with causation.", path: "/blog/predictive-marketing-analytics/" },
-  { title: "Paid media automation tools in 2026: a practical guide", description: "Compare paid media automation by bidding, budget, creative, and reporting tasks.", path: "/blog/paid-media-automation-tools/" },
-  { title: "Programmatic SEO tools in 2026: build pages that help people", description: "Evaluate programmatic SEO workflows for data quality, useful page variation, technical checks, and maintenance.", path: "/blog/programmatic-seo-tools/" },
+  { title: "GDPR and CCPA for marketing teams: a checklist", description: "Map marketing data, notices, choices, vendors, and request handling with privacy counsel.", path: "/blog/gdpr-ccpa-marketing-compliance/" },
+  { title: "Predictive marketing analytics: from model to decision", description: "Validate marketing forecasts and use scores responsibly without confusing prediction with causation.", path: "/blog/predictive-marketing-analytics/" },
+  { title: "Paid media automation tools: a practical guide", description: "Compare paid media automation by bidding, budget, creative, and reporting tasks.", path: "/blog/paid-media-automation-tools/" },
+  { title: "Programmatic SEO tools: build pages that help people", description: "Evaluate programmatic SEO workflows for data quality, useful page variation, technical checks, and maintenance.", path: "/blog/programmatic-seo-tools/" },
   { title: "Enterprise email marketing platforms: how to choose one", description: "Choose an enterprise email platform by deliverability, governance, data, integrations, and realistic operating cost.", path: "/blog/enterprise-email-marketing-platforms/" },
-  { title: "Customer retention software: how to choose in 2026", description: "Choose retention software by the customer problem, data, channels, measurement, and team ownership.", path: "/blog/customer-retention-software/" },
-  { title: "GA4 alternatives for enterprise teams in 2026", description: "Compare analytics alternatives by data control, reporting, product analytics, privacy, implementation, and operating cost.", path: "/blog/ga4-alternatives-for-enterprise/" },
+  { title: "Customer retention software: how to choose", description: "Choose retention software by the customer problem, data, channels, measurement, and team ownership.", path: "/blog/customer-retention-software/" },
+  { title: "GA4 alternatives for enterprise teams", description: "Compare analytics alternatives by data control, reporting, product analytics, privacy, implementation, and operating cost.", path: "/blog/ga4-alternatives-for-enterprise/" },
   { title: "Dark social and customer journey analytics: a practical guide", description: "Use tagged links, self-reported attribution, CRM context, and privacy-aware journey analysis without overstating the evidence.", path: "/blog/dark-social-and-journey-analytics/" },
-  { title: "MarTech trends in 2026: decisions to review in your stack", description: "Review practical decisions on AI, measurement, search, customer data, and integration using current industry sources.", path: "/blog/martech-trends-2026/" },
+  { title: "MarTech trends: decisions to review in your stack", description: "Review practical decisions on AI, measurement, search, customer data, and integration using industry research.", path: "/blog/martech-trends/" },
   { title: "How to evaluate a MarTech vendor before you sign", description: "Evaluate MarTech vendors using real workflows, security and data checks, full contract costs, reference calls, and a scorecard your team can explain.", path: "/blog/martech-vendor-evaluation/" },
   { title: "MarTech consulting: how to hire help without losing ownership", description: "Choose a MarTech consultant with a clear scope, deliverables, secure data access, contract terms, knowledge transfer, and a plan for measuring results.", path: "/blog/martech-consulting-guide/" },
   { title: "Webinar platforms: how to choose and run a better event", description: "Evaluate webinar and virtual event platforms by accessibility, registration, speaker workflows, privacy, recording, integrations, and operating costs.", path: "/blog/webinar-virtual-event-platforms/" },
@@ -298,81 +298,81 @@ const posts: { title: string; description: string; path: string; category?: stri
     path: "/blog/b2b-lead-scoring-models/",
   },
   {
-    title: "Best CRM Software 2026: 5 Picks Compared by Price and Fit",
+    title: "Best CRM Software: 5 Picks Compared by Price and Fit",
     description:
-      "The best CRM software in 2026, compared. HubSpot, Salesforce, Pipedrive, Zoho CRM and Freshsales ranked with real pricing, pros, cons and who each one suits.",
+      "The best CRM software, compared. HubSpot, Salesforce, Pipedrive, Zoho CRM and Freshsales ranked with real pricing, pros, cons and who each one suits.",
     path: "/best-tools/crm-software/",
   },
   {
-    title: "Best Marketing Automation Software: 6 Picks Compared (2026)",
+    title: "Best Marketing Automation Software: 6 Picks Compared",
     description:
-      "The best marketing automation software in 2026, compared. HubSpot, ActiveCampaign, Klaviyo, Brevo, Marketo Engage and Salesforce Marketing Cloud ranked with real pricing.",
+      "The best marketing automation software, compared. HubSpot, ActiveCampaign, Klaviyo, Brevo, Marketo Engage and Salesforce Marketing Cloud ranked with real pricing.",
     path: "/best-tools/marketing-automation/",
   },
   {
     title: "Best Marketing Analytics and Attribution Software: 6 Picks Compared",
     description:
-      "The best marketing analytics and attribution software in 2026. Dreamdata, Google Analytics 4, Triple Whale, HubSpot, Ruler Analytics and Mixpanel compared on price, models and fit.",
+      "The best marketing analytics and attribution software. Dreamdata, Google Analytics 4, Triple Whale, HubSpot, Ruler Analytics and Mixpanel compared on price, models and fit.",
     path: "/best-tools/analytics-attribution/",
   },
   {
     title: "Best Email Marketing Software: 6 Top Picks Compared by Price and Fit",
     description:
-      "The best email marketing software in 2026, compared. ActiveCampaign, HubSpot, Klaviyo, MailerLite, Brevo and Mailchimp ranked with real pricing, pros, cons and who each one suits.",
+      "The best email marketing software, compared. ActiveCampaign, HubSpot, Klaviyo, MailerLite, Brevo and Mailchimp ranked with real pricing, pros, cons and who each one suits.",
     path: "/best-tools/email-marketing/",
   },
   {
     title: "Best AI Marketing Tools: 8 Picks Ranked by Real Value",
     description:
-      "The best AI marketing tools in 2026, compared. ChatGPT Business, Claude, Canva, HubSpot Breeze, Semrush, Jasper, Surfer and Descript with verified pricing, scores, pros and cons.",
+      "The best AI marketing tools, compared. ChatGPT Business, Claude, Canva, HubSpot Breeze, Semrush, Jasper, Surfer and Descript with verified pricing, scores, pros and cons.",
     path: "/best-tools/ai-marketing-tools/",
   },
   {
     title: "ActiveCampaign vs HubSpot: Pricing, Features and Which to Choose",
     description:
-      "ActiveCampaign vs HubSpot compared for 2026: verified pricing by contact count and team size, automation, CRM, AI, ease of use, support and a clear verdict.",
+      "ActiveCampaign vs HubSpot compared: verified pricing by contact count and team size, automation, CRM, AI, ease of use, support and a clear verdict.",
     path: "/comparisons/activecampaign-vs-hubspot/",
   },
   {
     title: "HubSpot vs Salesforce: Pricing, Features and Which to Choose",
     description:
-      "HubSpot vs Salesforce compared for 2026: verified pricing at 5 and 25 users, features, ease of use, integrations, support, pros and cons, and a clear verdict.",
+      "HubSpot vs Salesforce compared: verified pricing at 5 and 25 users, features, ease of use, integrations, support, pros and cons, and a clear verdict.",
     path: "/comparisons/hubspot-vs-salesforce/",
   },
   {
     title: "Semrush vs Ahrefs: Pricing, Features and Which to Choose",
     description:
-      "Semrush vs Ahrefs compared for 2026: verified pricing for a solo user and a small agency, features, data, ease of use, integrations, support and a clear verdict.",
+      "Semrush vs Ahrefs compared: verified pricing for a solo user and a small agency, features, data, ease of use, integrations, support and a clear verdict.",
     path: "/comparisons/semrush-vs-ahrefs/",
   },
   {
     title: "ActiveCampaign Review: Features, Pricing, Pros and Cons",
     description:
-      "Our ActiveCampaign review for 2026: email marketing, automation builder, Enhanced CRM add ons, Active Intelligence AI, deliverability, real pricing by plan, pros, cons and alternatives.",
+      "Our ActiveCampaign review: email marketing, automation builder, Enhanced CRM add ons, Active Intelligence AI, deliverability, real pricing by plan, pros, cons and alternatives.",
     path: "/reviews/activecampaign/",
   },
   {
     title: "HubSpot Review: Features, Pricing, Pros and Cons",
     description:
-      "Our HubSpot review for 2026: Smart CRM, Marketing, Sales, Service and Content Hub, Breeze AI, real pricing with seats and onboarding fees, pros, cons and alternatives.",
+      "Our HubSpot review: Smart CRM, Marketing, Sales, Service and Content Hub, Breeze AI, real pricing with seats and onboarding fees, pros, cons and alternatives.",
     path: "/reviews/hubspot/",
   },
   {
     title: "Pipedrive Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Pipedrive review for 2026: the visual pipeline, automations, Nova and AI Sales Assistant, add-ons, real pricing from $14 per seat, pros, cons and alternatives.",
+      "Our Pipedrive review: the visual pipeline, automations, Nova and AI Sales Assistant, add-ons, real pricing from $14 per seat, pros, cons and alternatives.",
     path: "/reviews/pipedrive/",
   },
   {
     title: "Salesforce Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Salesforce review for 2026: Sales Cloud, Starter and Pro Suites, Core, Advanced and Max editions, Agentforce AI, Data 360, real pricing, pros, cons and alternatives.",
+      "Our Salesforce review: Sales Cloud, Starter and Pro Suites, Core, Advanced and Max editions, Agentforce AI, Data 360, real pricing, pros, cons and alternatives.",
     path: "/reviews/salesforce/",
   },
   {
     title: "Semrush Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Semrush review for 2026: keyword research, Site Audit, Position Tracking, backlinks, AI Visibility, the new SEO, Starter, Pro+ and Advanced plans, add ons, pros, cons and alternatives.",
+      "Our Semrush review: keyword research, Site Audit, Position Tracking, backlinks, AI Visibility, the new SEO, Starter, Pro+ and Advanced plans, add ons, pros, cons and alternatives.",
     path: "/reviews/semrush/",
   },
   {

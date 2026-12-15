@@ -46,8 +46,12 @@
         <li><a href="/rss.xml">RSS feed</a></li></ul></div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <span id="yr">2026</span> MarTech Blog. All rights reserved.</span>
+      <span>&copy; <span id="yr">{new Date().getFullYear()}</span> MarTech Blog. All rights reserved.</span>
       <span>If we use affiliate links, we may earn a commission at no extra cost to you. It never changes our verdicts.</span>
     </div>
   </div>
 </footer>
+<script>
+  const year = document.getElementById("yr");
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>

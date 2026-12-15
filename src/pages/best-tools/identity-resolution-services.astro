@@ -23,7 +23,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-03",
-  dateModified: "2026-12-03",
+  dateModified: "2026-12-15",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -34,8 +34,8 @@ const structuredData = {
     <span class="eyebrow">Buyer’s guide</span>
     <h1>Identity resolution services: provider types and selection</h1>
     <p class="lead">Identity resolution services link records that may belong to the same person or account. They can be software, an identity network, or a managed project. First decide what to link and where the results need to go.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
-    <p>Vendor sources checked against primary docs, Dec. 3.</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-15">December 15, 2026</time></strong></span></div>
+    <p>Selected vendor sources checked December 15, 2026; this is a documentation-based comparison, not a hands-on test.</p>
   </div></section>
   <section class="section"><div class="container article-layout">
     <ArticleToc items={tocItems} />
@@ -45,7 +45,7 @@ const structuredData = {
       <ul>
         <li><strong>Customer profiles:</strong> Consider a customer data platform (CDP), such as Segment Unify or Amperity Stitch.</li>
         <li><strong>Partner activation or measurement:</strong> Consider LiveRamp RampID. Check the partner, ID, and permitted use.</li>
-        <li><strong>Matching in an AWS pipeline:</strong> Consider AWS Entity Resolution for batch or incremental jobs.</li>
+        <li><strong>Matching in an AWS pipeline:</strong> Consider AWS Entity Resolution for configured matching workflows; confirm the processing cadence for your method.</li>
       </ul>
       <p>If you need outside help cleaning records, defining matching rules, implementing a tool, or governing a graph, you may also need a consulting or managed-service engagement. Separate that professional service from the software or identity data being purchased. Compare scope, ownership, access, and exit rights before comparing headline prices.</p>
       <p>Put the deliverable in writing: data mapping, rules, implementation, or ongoing review. Specify access, handoff, training, ownership after the engagement, and deletion of working copies. A managed service should not leave your team unable to explain or change its own match policy.</p>
@@ -69,18 +69,22 @@ const structuredData = {
       <h3>Twilio Segment Unify</h3>
       <p>Segment documents a graph that can associate web, mobile, server, and partner touchpoints with identifiers such as cookie IDs, device IDs, emails, and custom external IDs. It describes user-to-account relationships and configurable identifier rules. Consider it when Segment event collection and downstream activation are already part of your architecture.</p>
       <p>Unify is sales-led; confirm package, profile access, retention, correction, and destination behavior. <strong>Best for:</strong> Segment-centered profiles and activation. <strong>Skip if:</strong> You need a standalone batch match or have not verified eligibility and price.</p>
+      <p><strong>Ask the provider:</strong> Which of your identifiers and sources will create links under the proposed rules, and who will investigate and correct an incorrect merge? Request a demonstration using an approved shared-identifier scenario.</p>
 
       <h3>Amperity Stitch</h3>
       <p>Amperity Stitch uses documented deterministic, probabilistic, and transitive strategies, configurable rules, and graph-change summaries. It may fit teams that need ongoing visibility into how profiles evolve.</p>
       <p>Amperity measures usage in Amps and quotes by use case; verify sources, processing, storage, and services. <strong>Best for:</strong> Customer-data programs with a graph steward. <strong>Skip if:</strong> You only need one-time deduplication or cannot own corrections.</p>
+      <p><strong>Ask the provider:</strong> Who can change matching rules, how will changes be tested, and what history can reviewers inspect? Amperity documents a 90-day graph-change view and recommends validating configuration changes in a sandbox.</p>
 
       <h3>LiveRamp RampID</h3>
       <p>LiveRamp documents RampID as a pseudonymous identifier for digital, mobile, and connected-TV workflows, with API, cloud, mapping-file, and local-encoding methods. Its methodology describes deterministic linking and a precision-over-reach priority; these are vendor claims, not results measured on your data.</p>
       <p>Confirm accepted data, partner coverage, permitted use, and market availability. <strong>Best for:</strong> Defined activation or measurement that depends on identity-network interoperability. <strong>Skip if:</strong> You only need CRM deduplication or cannot document an allowed use.</p>
+      <p><strong>Ask the provider:</strong> Can the proposed input identifiers be resolved for your specific country, purpose, and destination? Request the relevant data-handling and partner terms instead of assuming every documented method is included in your agreement.</p>
 
       <h3>AWS Entity Resolution</h3>
-      <p>AWS offers rule, ML, and provider matching using Glue inputs and S3 outputs. Engineering and cloud operations remain part of the service model. Published per-record rates exclude the provider license.</p>
+      <p>AWS offers rule, ML, and provider matching using Glue inputs and S3 outputs. Engineering and cloud operations remain part of the service model. Published per-record rates exclude any required provider license and other AWS service charges.</p>
       <p><strong>Best for:</strong> AWS teams operating their own matching workflow. <strong>Skip if:</strong> You need profiles or campaigns without building integrations and governance.</p>
+      <p><strong>Ask the provider:</strong> Confirm processing cadence, regional availability, output handling, and charges for your chosen method. AWS's <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html">ML workflow guide</a> describes automatic incremental processing, but its <a href="https://aws.amazon.com/entity-resolution/pricing/">pricing page</a> says that option is unavailable for ML. Confirm availability and billing with AWS before relying on it.</p>
 
       <h2 id="decision">Which service fits your use case?</h2>
       <div class="table-wrap"><table>
@@ -105,11 +109,21 @@ const structuredData = {
       </ul>
       <p>Request low, expected, and high estimates with the assumptions stated. For managed work, also ask for sample deliverables and decision boundaries.</p>
       <p>Confirm data location, access, retention, deletion, audit, permitted use, and contract terms with internal reviewers. A security page alone does not establish that a use is permitted.</p>
+      <h3>Send every provider the same delivery brief</h3>
+      <p>Use a fictional example to see what the brief needs: a retailer wants to reconcile loyalty and order records for customer support. It has a loyalty ID, email, phone, and order ID; the intended output is a reviewed link between records, not an advertising audience.</p>
+      <ol>
+        <li><strong>Describe the input and output:</strong> List the sources, identifier availability, approximate record and update volumes, country, required cadence, and receiving system. Ask which fields the provider needs, rejects, or transforms.</li>
+        <li><strong>Define the service boundary:</strong> Ask who maps fields, configures rules, handles exceptions, and maintains the pipeline after launch. Request a sample handoff and a named escalation route.</li>
+        <li><strong>Set the review and exit terms:</strong> Ask what match evidence is available, how a wrong link is corrected, how corrections reach recipients, and what can be exported or deleted at the end of the contract.</li>
+      </ol>
+      <p>Get answers and a quote for the same scope from each candidate. A provider designed for partner activation may not be the best fit for this support example; a matching service alone may not supply the support interface or staff to operate it.</p>
 
       <h2 id="quality">Validate quality before choosing a service</h2>
       <p>Label known matches and non-matches, including shared phones, role-based emails, stale details, household members, and missing values. Clean-only samples hide the hardest errors.</p>
       <p>Measure precision and recall; state sample size and how labels were set. Ask vendors to explain scores and thresholds. A confidence value is not a probability without calibration evidence for your data.</p>
       <p>Assess operations alongside those metrics: can a reviewer see the evidence, split an incorrect profile, block a recurring rule, and identify affected destinations? Track review time, reruns, correction ownership, and the cost of resolving exceptions.</p>
+      <p>Agree on the evaluation unit and labeling process before comparing results. For a record-pair test, precision is the share of proposed links that reviewers confirm; recall is the share of known true links the system finds. A sample chosen only from proposed matches cannot establish how many true links were missed.</p>
+      <p>Document who labeled the pairs, whether the sample reflects the intended population, and how uncertain cases were handled. Include review effort and the consequences of false links alongside the metrics; do not treat a vendor's overall match rate as a substitute for this test.</p>
 
       <h2 id="governance">Plan ownership and change control</h2>
       <p>Name owners for business use, pipelines, and stewardship. They approve purpose and error tolerance, maintain access, and review ambiguous links. One person may hold multiple roles, but each duty needs an owner.</p>
@@ -129,7 +143,7 @@ const structuredData = {
       <p>Test known matches and non-matches, include shared and stale identifiers, inspect match evidence, and define a correction process before activation. Do not use a marketing match alone as authentication.</p>
 
       <h2 id="sources">Sources and review date</h2>
-      <p>Vendor sources reviewed December 3, 2026: <a href="https://www.twilio.com/docs/segment/unify/identity-resolution.md" rel="noopener noreferrer">Twilio Segment Identity Resolution</a>; <a href="https://www.twilio.com/en-us/pricing/customer-data" rel="noopener noreferrer">Twilio customer data pricing</a>; <a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity Stitch results</a>; <a href="https://amperity.com/pricing" rel="noopener noreferrer">Amperity pricing</a>; <a href="https://docs.liveramp.com/identity/en/rampid-identity-resolution.html" rel="noopener noreferrer">LiveRamp RampID resolution</a>; <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">LiveRamp methodology</a>; <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a>; and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">AWS Entity Resolution pricing</a>. Recheck terms directly with providers; review by March 3, 2027.</p>
+      <p>Selected vendor sources reviewed December 15, 2026: <a href="https://www.twilio.com/docs/segment/unify/identity-resolution.md" rel="noopener noreferrer">Twilio Segment Identity Resolution</a>; <a href="https://www.twilio.com/en-us/pricing/customer-data" rel="noopener noreferrer">Twilio customer data pricing</a>; <a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity Stitch results</a>; <a href="https://docs.amperity.com/operator/configure_stitch.html" rel="noopener noreferrer">Amperity Stitch configuration</a>; <a href="https://amperity.com/pricing" rel="noopener noreferrer">Amperity pricing</a>; <a href="https://docs.liveramp.com/identity/en/rampid-identity-resolution.html" rel="noopener noreferrer">LiveRamp RampID resolution</a>; <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">LiveRamp methodology</a>; <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a>; <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html" rel="noopener noreferrer">AWS ML workflow guide</a>; and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">AWS Entity Resolution pricing</a>. Recheck terms directly with providers; review by March 15, 2027.</p>
       <p>More context: <a href="/blog/customer-identity-resolution/">customer identity resolution</a>, <a href="/blog/identity-resolution-platforms/">platform evaluation</a>, and <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic vs. hybrid matching</a>.</p>
     </article>
   </div></section>

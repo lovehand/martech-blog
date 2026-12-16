@@ -429,8 +429,7 @@ export const GET: APIRoute = () => {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.description)}</description>
-      ${post.category ? `<category>${escapeXml(post.category)}</category>` : ""}
-    </item>`;
+${post.category ? `      <category>${escapeXml(post.category)}</category>\n` : ""}    </item>`;
     })
     .join("\n");
 

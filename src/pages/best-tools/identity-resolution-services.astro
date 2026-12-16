@@ -23,7 +23,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-03",
-  dateModified: "2026-12-15",
+  dateModified: "2026-12-16",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -34,7 +34,7 @@ const structuredData = {
     <span class="eyebrow">Buyer’s guide</span>
     <h1>Identity resolution services: provider types and selection</h1>
     <p class="lead">Identity resolution services link records that may belong to the same person or account. They can be software, an identity network, or a managed project. First decide what to link and where the results need to go.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-15">December 15, 2026</time></strong></span></div>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
     <p>Selected vendor sources checked December 15, 2026; this is a documentation-based comparison, not a hands-on test.</p>
   </div></section>
   <section class="section"><div class="container article-layout">
@@ -63,7 +63,7 @@ const structuredData = {
       <h2 id="service-types">What does an identity resolution service include?</h2>
       <p>A service sets the rules for comparing records and representing a person, account, or other entity. It may use customer, device, or transaction data. Its output could be a profile, a group of linked records, or a pseudonymous ID.</p>
       <p>Some customer data platforms include identity tools. Twilio says Segment Unify requires a Business tier account and is included with Engage. Amperity says Stitch creates customer profiles and Amperity IDs. Check how each platform fits your setup and planned uses.</p>
-      <p>Other services focus on identity networks or cloud workflows. LiveRamp documents API, cloud, and mapping-file RampID resolution; AWS uses configured workflows with Glue inputs and S3 outputs. Neither is a full CDP by default.</p>
+      <p>Other services focus on identity networks or cloud workflows. LiveRamp documents API, cloud, and mapping-file RampID resolution; AWS documents Glue inputs and output to S3 or, for eligible workflows, Customer Profiles. Neither is a full CDP by default.</p>
 
       <h2 id="providers">How do the main provider approaches compare?</h2>
       <h3>Twilio Segment Unify</h3>
@@ -82,7 +82,7 @@ const structuredData = {
       <p><strong>Ask the provider:</strong> Can the proposed input identifiers be resolved for your specific country, purpose, and destination? Request the relevant data-handling and partner terms instead of assuming every documented method is included in your agreement.</p>
 
       <h3>AWS Entity Resolution</h3>
-      <p>AWS offers rule, ML, and provider matching using Glue inputs and S3 outputs. Engineering and cloud operations remain part of the service model. Published per-record rates exclude any required provider license and other AWS service charges.</p>
+      <p>AWS offers rule, ML, and provider matching using Glue inputs. Its <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow.html">matching workflow documentation</a>, checked December 16, 2026, lists S3 output for all three and Customer Profiles output for rule-based and ML workflows, but not provider-based matching. Engineering and cloud operations remain part of the service model. Published per-record rates exclude any required provider license and other AWS service charges.</p>
       <p><strong>Best for:</strong> AWS teams operating their own matching workflow. <strong>Skip if:</strong> You need profiles or campaigns without building integrations and governance.</p>
       <p><strong>Ask the provider:</strong> Confirm processing cadence, regional availability, output handling, and charges for your chosen method. AWS's <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html">ML workflow guide</a> describes automatic incremental processing, but its <a href="https://aws.amazon.com/entity-resolution/pricing/">pricing page</a> says that option is unavailable for ML. Confirm availability and billing with AWS before relying on it.</p>
 

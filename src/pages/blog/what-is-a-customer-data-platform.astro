@@ -12,7 +12,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-16",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -24,7 +24,7 @@ const structuredData = {
     <span class="eyebrow">Customer data</span>
     <h1>What is a customer data platform?</h1>
     <p class="lead">A customer data platform, or CDP, helps an organization bring customer information together and make it available to other systems. Its usefulness depends on the data connected, the identity rules, permissions, and the work the team needs to support.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#definition">What a CDP does</a></li><li><a href="#workflow">How data moves</a></li>
@@ -58,6 +58,7 @@ const structuredData = {
     </table></div>
     <p>Start by listing sources and the fields needed for one use. A purchase record might include an order identifier and status; a separate system may hold a communication preference. Confirm the meaning and owner of each field before using it in a combined audience.</p>
     <p>At the destination, confirm what actually arrived. A connector may report that a batch was sent while individual records were rejected. Define the expected update interval, a monitored error route, and who can pause an activation when data is missing.</p>
+    <p>For a CRM-specific handoff, the <a href="/blog/crm-integration/">CRM integration guide</a> covers field ownership, mapping, and failed syncs.</p>
     <h3>Why do event definitions matter?</h3>
     <p>An event name needs a shared meaning. “Order completed” could mean a payment was authorized, an order was dispatched, or a return period ended. If one source changes its definition while a destination keeps the old assumption, the audience can change without anyone deliberately editing it.</p>
     <p>Record the event owner, required fields, time zone, identifier, and conditions under which the event is corrected or reversed. Ask what happens if the same event arrives twice. A test should inspect the profile and destination as well as the source log, because a valid event can still be interpreted differently downstream.</p>
@@ -70,7 +71,7 @@ const structuredData = {
     <p>For a product-specific comparison, see <a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack</a> on profiles, warehouse workflows, and pricing.</p>
     <p>Our <a href="/comparisons/segment-vs-mparticle/">Segment vs mParticle comparison</a> covers collection, matching, and audience evaluation.</p>
     <p>Before enabling a rule, define what evidence is sufficient, what happens when two records disagree, and who reviews an uncertain case. Ask whether a mistaken merge can be corrected and what happens to audience membership and downstream copies after a correction.</p>
-    <p>Test the rule with representative, authorized examples: a shared device, a changed email address, a duplicate source record, and two people at the same organization. Compare expected and actual profiles. Our <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> goes deeper into matching and its risks.</p>
+    <p>Test the rule with representative, authorized examples: a shared device, a changed email address, a duplicate source record, and two people at the same organization. Compare expected and actual profiles. Our <a href="/blog/customer-identity-resolution/#graph">customer identity graph guide</a> goes deeper into links, evidence, and matching risks.</p>
     <p>Do not assume that a website visit can be attributed to an earlier purchaser simply because both events exist in the platform. A valid link requires available evidence, an appropriate rule, and a permitted use of the information.</p>
 
     <h2 id="example">What might a CDP workflow look like?</h2>
@@ -112,6 +113,7 @@ const structuredData = {
     <h3>Ownership and support</h3>
     <p>Ask who configures the system, maintains source mappings, and responds to incidents. A demonstration operated by a vendor's specialist may not reflect the work your own team must perform. Include security, data, and customer-facing colleagues in the evaluation.</p>
     <p>Compare the result with your existing setup and with a no-purchase option. Include the effort to implement, monitor, and retire the tool, not just the capability shown in a sales presentation.</p>
+    <p>If matching is the main gap, compare <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a> for product capabilities and <a href="/best-tools/identity-resolution-services/">identity resolution services</a> for implementation and handoff responsibilities.</p>
 
     <h2 id="implementation">What does implementation involve?</h2>
     <p>Begin with a limited use case and a named owner. Document the source, identifiers, destination, purpose, permitted fields, expected timing, and failure path. Agree on a test plan and a way to pause the workflow before using customer data in production.</p>

@@ -23,7 +23,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-03",
-  dateModified: "2026-12-03",
+  dateModified: "2026-12-16",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   about: { "@type": "Thing", name: "AWS Entity Resolution" }
@@ -35,8 +35,8 @@ const structuredData = {
     <span class="eyebrow">Product review</span>
     <h1>AWS Entity Resolution review: matching records in AWS</h1>
     <p class="lead">AWS Entity Resolution is worth considering when your data team already stages records in AWS and wants configurable matching workflows. It supports rule-based, machine-learning, and provider-led methods, but your team still owns data preparation, workflow design, output integration, and match review.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
-    <p>Vendor docs; no hands-on testing; checked Dec. 3.</p>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+    <p>Vendor documentation; no hands-on testing. Selected AWS sources rechecked December 16.</p>
   </div></section>
   <section class="section"><div class="container article-layout">
     <ArticleToc items={tocItems} />
@@ -71,10 +71,11 @@ const structuredData = {
       <p>Map source fields to a schema, set a record key, and choose normalization and rules. AWS documents default cleanup of special characters and spaces and lowercasing; normalization can be disabled.</p>
       <p>Normalization may also remove meaningful distinctions. Test it on representative identifiers, scripts, and punctuation; AWS documents a library for teams that need custom behavior.</p>
       <p>AWS documents manual bulk runs, incremental rule-based processing, and near-real-time GetMatchId lookup. Confirm update behavior for changed records and how S3 consumers refresh.</p>
+      <p>For ML matching, AWS says its model cannot compare hashed input data. Its <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html">ML workflow guide</a> describes automatic incremental processing, while its <a href="https://aws.amazon.com/entity-resolution/pricing/">pricing page</a> says that option is unavailable for ML. Confirm the current input requirements, processing cadence, and billing with AWS before relying on them.</p>
       <p>Security controls and regional operation should be part of the design. AWS documents encryption capabilities and says workflows process data in the Region where the service is used. Confirm encryption keys, IAM permissions, logging, S3 bucket policy, retention, and any cross-region movement for your exact architecture.</p>
 
       <h2 id="pricing">AWS Entity Resolution pricing and total cost</h2>
-      <p>AWS’s pricing page, checked December 3, lists $0.25 per 1,000 records for rule-based or ML matching. Provider matching costs $0.10 per 1,000 records, plus the provider’s license fee. These processing rates do not cover the full cost of building and running a workflow.</p>
+      <p>AWS’s pricing page, rechecked December 16, lists $0.25 per 1,000 records for rule-based or ML matching. Provider matching costs $0.10 per 1,000 records, plus the provider’s license fee. These processing rates do not cover the full cost of building and running a workflow.</p>
       <p>Estimate processed records by workflow and confirm how reruns are counted. AWS examples do not recharge previously processed records in incremental runs. Check current rates and separately confirm service availability in your Region.</p>
       <p>Budget for storage, ETL, permissions, monitoring, cleanup, engineering, privacy review, and ongoing support. Provider matching also has separate licensing and possible usage terms.</p>
       <p>For illustration, 100,000 records at the published $0.25-per-1,000 rule-based rate works out to $25 in matching-service charges for that processing volume. It is not a full pipeline estimate: confirm how your workflow counts records, then add storage, preparation, reruns, and operating labor.</p>
@@ -106,7 +107,7 @@ const structuredData = {
       <p>AWS documents automatic incremental processing for rule-based matching scenarios and near-real-time lookup through the GetMatchId API. Confirm availability and behavior for the workflow you plan to use.</p>
 
       <h2 id="sources">Sources and review date</h2>
-      <p>Reviewed December 3, 2026: <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a> and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">AWS Entity Resolution pricing</a>. Rates and quotas may change; verify current rates, Region availability, and provider fees before deployment. Review by March 3, 2027.</p>
+      <p>Reviewed December 3, 2026; selected sources rechecked December 16: <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a>, <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html" rel="noopener noreferrer">ML workflow guide</a>, and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">AWS Entity Resolution pricing</a>. Other features and product behavior were not tested. Verify current rates, Region availability, and provider fees before deployment. Review by March 16, 2027.</p>
       <p>Related reading: <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a>, <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic vs. hybrid matching</a>, the <a href="/tools/identity-resolution-stack-estimator/">identity stack estimator</a>, and our <a href="/blog/identity-resolution-platforms/">identity matching guide</a>.</p>
     </article>
   </div></section>

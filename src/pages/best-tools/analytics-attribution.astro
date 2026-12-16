@@ -13,7 +13,7 @@ const structuredData = {
       "url": "https://martech.blog/best-tools/analytics-attribution/",
       "mainEntityOfPage": "https://martech.blog/best-tools/analytics-attribution/",
       "datePublished": "2026-11-18",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-16",
       "author": {
         "@type": "Organization",
         "name": "MarTech Blog",
@@ -163,7 +163,7 @@ const structuredData = {
     <span class="eyebrow">Buying guide</span>
     <h1>Best marketing attribution software</h1>
     <p class="lead">Marketing attribution connects available campaign, website, store, or CRM data to recorded conversions. The model assigns credit; it does not prove which channel caused a sale. Compare six tools by the data they use, the decisions they support, and their costs.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-15">December 15, 2026</time></strong></span><span>Selected vendor prices rechecked: December 15, 2026</span></div>
+    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span><span>Selected vendor prices rechecked: December 15, 2026</span></div>
   </div>
 </section>
 
@@ -285,7 +285,7 @@ const structuredData = {
     <ul>
       <li><strong>Data driven attribution.</strong> Google says it uses machine learning on both converting and non converting paths, looking at factors like time, device and the order of ad exposure.</li>
       <li><strong>Attribution paths.</strong> See the sequence of channels people touched before a key event.</li>
-      <li><strong>Consent mode and behavioral modeling.</strong> GA4 can model the behavior of users who decline analytics cookies, based on similar users who accept them.</li>
+      <li><strong>Consent mode and behavioral modeling.</strong> Eligible GA4 properties can estimate the behavior of users who decline analytics cookies using data from similar users who accept them. Google's <a href="https://support.google.com/analytics/answer/11161109">behavioral modeling guidance</a>, checked December 16, 2026, describes implementation and data requirements; meeting the listed prerequisites does not guarantee eligibility.</li>
       <li><strong>Free BigQuery export.</strong> Export raw events to BigQuery. Standard properties have a daily export limit of 1 million events, and BigQuery storage and queries may cost extra.</li>
       <li><strong>Google ecosystem.</strong> Native links to Google Ads, Search Ads 360, Display &amp; Video 360 and Search Console.</li>
       <li><strong>Explorations.</strong> Funnel, path and segment analysis for deeper questions.</li>
@@ -400,7 +400,7 @@ const structuredData = {
     <h2 id="ruler-analytics">5. Ruler Analytics: best for lead gen with calls and forms</h2>
     <p><strong>Our score: 7.9 / 10.</strong> Some businesses don't sell online at all. A law firm, a home improvement company or a B2B service firm gets leads through forms, phone calls and live chat, then closes in a CRM. Ruler Analytics was built to connect those dots.</p>
     <h3>Overview</h3>
-    <p>Ruler tracks each visitor's journey, captures the lead when they call, fill in a form or chat, then matches the eventual revenue from your CRM back to the original marketing source. It then pushes that revenue data back into tools like Google Ads, Meta and GA4, so your ad reports show real revenue, not just leads.</p>
+    <p>Ruler can connect tracked interactions, captured calls or form submissions, and CRM revenue, then send data to supported destinations. Coverage depends on the tracking, integrations, matching, and data available; it should not be assumed to capture every visitor or sale.</p>
     <p>It supports a long list of models: first click, last click, time decay, linear and position based, plus data driven and impression attribution on Medium plans and above. The Advanced plan adds marketing mix modelling and an AI analyst and media planner agent.</p>
     <h3>Key features</h3>
     <ul>
@@ -497,8 +497,8 @@ const structuredData = {
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Model</th><th scope="col">How it works</th><th scope="col">Sam's demo credit</th><th scope="col">Good for</th></tr></thead>
       <tbody>
-        <tr><td>First touch</td><td>All credit goes to the first interaction.</td><td>LinkedIn ad 100%</td><td>Seeing what creates awareness and new leads.</td></tr>
-        <tr><td>Last touch</td><td>All credit goes to the last interaction before converting.</td><td>Email 100%</td><td>Short, simple purchases. Seeing what closes.</td></tr>
+        <tr><td>First touch</td><td>All credit goes to the first interaction.</td><td>LinkedIn ad 100%</td><td>Reviewing the first recorded interaction.</td></tr>
+        <tr><td>Last touch</td><td>All credit goes to the last interaction before converting.</td><td>Email 100%</td><td>Reviewing the last recorded interaction.</td></tr>
         <tr><td>Linear</td><td>Credit is split equally across every interaction.</td><td>About 33% each</td><td>A simple view of recorded touchpoints across a journey.</td></tr>
         <tr><td>Time decay</td><td>Touchpoints closer to the conversion get more credit.</td><td>Email most, blog some, ad least</td><td>Sales cycles with a clear decision phase.</td></tr>
         <tr><td>Data driven</td><td>A statistical method estimates credit from available interaction and outcome data.</td><td>Depends on your data and the model</td><td>Teams with sufficient data and a way to evaluate the model's limitations.</td></tr>
@@ -513,8 +513,8 @@ const structuredData = {
     <p>Tracking has gotten harder. Cookie consent banners, browser privacy features and ad blockers all reduce what you can see. That is not a bug in your tool. It is the new normal, and you should plan for it.</p>
     <ul>
       <li><strong>Consent comes first.</strong> In many regions you need permission before setting analytics or advertising cookies. Use a proper consent management platform and make sure your tools respect its choices.</li>
-      <li><strong>Modeled data fills some gaps.</strong> GA4's behavioral modeling for consent mode estimates the behavior of users who decline cookies, based on similar users who accept them. It is helpful, but it is an estimate, not observed data.</li>
-      <li><strong>First party data is gold.</strong> Form fills, logins, CRM records and orders are data you own. Tools like Dreamdata, Ruler and HubSpot are strong partly because they tie back to these records.</li>
+      <li><strong>Modeled data may fill some gaps.</strong> When a property is eligible, GA4's behavioral modeling estimates the behavior of users who decline analytics cookies based on similar users who accept them. It is an estimate, not observed data, and is not available in every property or report.</li>
+      <li><strong>Use first-party data carefully.</strong> Form submissions, logins, CRM records, and orders are examples of information collected through your own interactions. Access to that data does not by itself establish permission for every use; review the applicable choices, purposes, and restrictions.</li>
       <li><strong>Cookieless tracking exists, with limits.</strong> Dreamdata, for example, lists cookie and cookieless tracking on its free plan. Ask any vendor exactly what "cookieless" means for its product and how it handles consent.</li>
       <li><strong>Server side tracking improves control.</strong> Instead of loading many tags in the visitor's browser, you send data to your own server, which forwards it to tools like GA4 and ad platforms. Google says server side tagging in Tag Manager can improve site performance and security. It runs on Google Cloud by default, which has a free tier but may incur costs.</li>
       <li><strong>Server side is not a consent loophole.</strong> It changes how data travels. It does not change whether you are allowed to collect it. Keep your consent rules in place and talk to your legal team.</li>

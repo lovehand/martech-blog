@@ -70,6 +70,7 @@ const posts: { title: string; description: string; path: string; category?: stri
   { title: "Systeme.io vs ClickFunnels: Pricing & Fit", description: "Compare Systeme.io and ClickFunnels on free plans, pricing, contacts, funnels, email, and team needs.", path: "/comparisons/systeme-io-vs-clickfunnels/" },
   { title: "Zoho CRM vs HubSpot", description: "Compare free tiers, sales workflows, permissions, and total costs.", path: "/comparisons/zoho-crm-vs-hubspot/" },
   { title: "Marketing Software Reviews", description: "Explore software reviews covering pricing, limitations, features, and fit for different teams.", path: "/reviews/" },
+  { title: "monday.com review", description: "Review work management plans, boards, automation limits, and team access.", path: "/reviews/monday-com/" },
   { title: "Webflow review", description: "Review website design, CMS, collaboration, and pricing.", path: "/reviews/webflow/" },
   { title: "Thinkific review", description: "Review course creation, assessments, pricing, and team fit.", path: "/reviews/thinkific/" },
   { title: "ElevenLabs review", description: "Review voice tools, credit pricing, and licensing.", path: "/reviews/elevenlabs/" },

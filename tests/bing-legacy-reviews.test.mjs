@@ -5,6 +5,10 @@ import test from "node:test";
 
 const reviews = [
   {
+    source: "/2026/09/monday-com-review.html",
+    slug: "monday-com",
+  },
+  {
     source: "/2026/09/webflow-review-2026-no-code-web-design.html",
     slug: "webflow",
   },
@@ -18,7 +22,7 @@ const reviews = [
   },
 ];
 
-test("Bing-cited review URLs redirect to discoverable canonical review pages", () => {
+test("legacy review URLs redirect to discoverable canonical review pages", () => {
   const redirects = readFileSync(join("dist", "_redirects"), "utf8")
     .split(/\r?\n/)
     .map((line) => line.trim().split(/\s+/));

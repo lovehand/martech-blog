@@ -50,7 +50,7 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
     name: "Kurma Prasad",
     url: `${site}/author/kurma-prasad/`,
     jobTitle: "Performance Marketing Specialist",
-    description: "Founder of MarTech Blog and Performance Marketing Specialist with over 10 years of experience in B2B marketing technology, SEO, paid acquisition, and CRM workflows.",
+    description: "Founder of MarTech Blog and Performance Marketing Specialist; LinkedIn describes more than 10 years of experience in performance marketing and marketing technology.",
     worksFor: { "@type": "Organization", name: "Stirista", url: "https://www.stirista.com/" },
     affiliation: { "@id": organizationId },
     sameAs: ["https://www.linkedin.com/in/kurma-prasad/"],

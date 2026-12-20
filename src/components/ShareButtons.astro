@@ -13,6 +13,7 @@ const encodedShareText = encodeURIComponent(shareText);
 
 <section class="share" aria-label="Share this page">
   <div class="container share__inner">
+    <span class="share__label">Share this page</span>
     <div class="share__actions">
       <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)" title="Share on LinkedIn">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="22" height="22" x="1" y="1" rx="3" fill="currentColor" /><text x="12" y="17" text-anchor="middle" fill="var(--c-bg)" font-family="Arial, sans-serif" font-size="16" font-weight="bold">in</text></svg>
@@ -56,8 +57,9 @@ const encodedShareText = encodeURIComponent(shareText);
 
 <style>
   .share {
-    padding: var(--space-1) 0;
-    pointer-events: none;
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--c-line);
+    background: var(--c-soft);
   }
   .share__inner, .share__actions {
     display: flex;
@@ -68,6 +70,11 @@ const encodedShareText = encodeURIComponent(shareText);
   .share__inner {
     justify-content: flex-start;
     gap: var(--space-2) var(--space-3);
+  }
+  .share__label {
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+    font-weight: 600;
   }
   .share__actions a, .share__copy {
     display: inline-flex;
@@ -85,7 +92,6 @@ const encodedShareText = encodeURIComponent(shareText);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    pointer-events: auto;
   }
   .share__actions a:hover, .share__copy:hover {
     background: var(--c-soft);
@@ -103,8 +109,5 @@ const encodedShareText = encodeURIComponent(shareText);
   .share__status {
     color: var(--c-muted);
     font-size: var(--fs-sm);
-  }
-  .share__fallback {
-    pointer-events: auto;
   }
 </style>

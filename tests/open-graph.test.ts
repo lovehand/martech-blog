@@ -39,3 +39,16 @@ test("pages without a canonical use their own path as og:url", () => {
   const html = readFileSync(join("dist", "search", "index.html"), "utf8");
   assert.deepEqual(ogContent(html, "url"), ["https://martech.blog/search/"]);
 });
+
+test("share controls follow page content and retain the page URL", () => {
+  for (const route of ["reviews/salesforce", "comparisons/activecampaign-vs-hubspot", "best-tools/crm-software", "blog/what-is-crm", "tools/crm-roi-calculator"]) {
+    const html = readFileSync(join("dist", route, "index.html"), "utf8");
+    const main = html.match(/<main id="main">([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main, `${route}: missing main content`);
+    const share = main.indexOf('aria-label="Share this page"');
+    assert.ok(share > main.indexOf("</article>"), `${route}: share controls should follow the article`);
+    assert.ok(share > main.indexOf("</section>"), `${route}: share controls should follow the hero`);
+    assert.match(main.slice(share), /Share this page/);
+    assert.ok(main.slice(share).includes(encodeURIComponent(`https://martech.blog/${route}/`)), `${route}: wrong share URL`);
+  }
+});

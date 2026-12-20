@@ -44,8 +44,8 @@ test("individual articles have visible author metadata and connected schema", ()
       assert.ok(article.dateModified);
       assert.match(page, /<\/h1>\s*<div class="meta article-byline">/);
       assert.match(page, /Last Updated:.*?<time datetime=/);
-      assert.ok(page.includes(`datetime="${article.dateModified}"`));
-      if (article.datePublished) assert.ok(page.includes(`datetime="${article.datePublished}"`));
+      assert.ok(page.includes(`datetime="${article.dateModified.slice(0, 10)}"`));
+      if (article.datePublished) assert.ok(page.includes(`datetime="${article.datePublished.slice(0, 10)}"`));
       assert.match(page, /class="callout author-bio"/);
       assert.ok(graph.some((node) => node["@type"] === "BreadcrumbList" || node.breadcrumb));
       if (section === "blog") {

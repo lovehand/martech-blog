@@ -4,6 +4,18 @@ export const personId = `${site}/author/kurma-prasad/#person`;
 
 type Node = Record<string, unknown>;
 
+function normalizeSchemaDates(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(normalizeSchemaDates);
+  if (value === null || typeof value !== "object" || Object.getPrototypeOf(value) !== Object.prototype) return value;
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => {
+    if ((key === "datePublished" || key === "dateModified") && typeof item === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item)) {
+      // Midnight UTC is a placeholder for source dates without a recorded time.
+      return [key, `${item}T00:00:00Z`];
+    }
+    return [key, normalizeSchemaDates(item)];
+  }));
+}
+
 export function articleNode(data?: Node): Node | undefined {
   const graph = data?.["@graph"];
   const nodes = Array.isArray(graph) ? graph : data ? [data] : [];
@@ -13,7 +25,7 @@ export function articleNode(data?: Node): Node | undefined {
   );
 }
 
-export function editorialGraph(path: string, title: string, data?: Node): Node {
+export function editorialGraph(path: string, title: string, data: Node | undefined, image: string): Node {
   const organization: Node = {
     "@type": "Organization",
     "@id": organizationId,
@@ -23,9 +35,8 @@ export function editorialGraph(path: string, title: string, data?: Node): Node {
     founder: { "@id": personId },
     publishingPrinciples: `${site}/about/`,
     sameAs: [
-      "https://www.facebook.com/martech.blog",
-      "https://twitter.com/martechblog",
-      "https://www.linkedin.com/company/martech-blog"
+      "https://www.linkedin.com/company/martech-blog/",
+      "https://www.facebook.com/people/Martechblog/61593297787128/"
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -53,9 +64,16 @@ export function editorialGraph(path: string, title: string, data?: Node): Node {
       return rest;
     });
 
+  for (const node of nodes) {
+    if ((node["@type"] === "Article" || node["@type"] === "BlogPosting") && !node.image) {
+      node.image = image;
+    }
+  }
+
   const sectionMatch = path.match(/^\/(blog|reviews|comparisons|best-tools)\/(?:([^/]+)\/?)?$/);
   const section = sectionMatch?.[1];
   const isArticle = Boolean(sectionMatch?.[2]);
+  const toolMatch = path.match(/^\/tools\/(?:([^/]+)\/?)?$/);
   const sectionLabels: Record<string, string> = {
     blog: "Guides", reviews: "Reviews", comparisons: "Comparisons", "best-tools": "Best tools"
   };
@@ -89,7 +107,30 @@ export function editorialGraph(path: string, title: string, data?: Node): Node {
   } else if (path === "/author/kurma-prasad/") {
     nodes.push({ "@type": "ProfilePage", "@id": `${site}${path}#profile`, url: `${site}${path}`, mainEntity: { "@id": personId } });
   } else if (path === "/about/") {
-    nodes.push({ "@type": "AboutPage", "@id": `${site}${path}#about`, url: `${site}${path}`, about: [{ "@id": organizationId }, { "@id": personId }] });
+    nodes.push({ "@type": "AboutPage", "@id": `${site}${path}#about`, url: `${site}${path}`, author: { "@id": personId }, publisher: { "@id": organizationId }, about: [{ "@id": organizationId }, { "@id": personId }] });
+  } else if (toolMatch?.[1]) {
+    let application = nodes.find((node) => node["@type"] === "SoftwareApplication" || node["@type"] === "WebApplication");
+    if (!application) {
+      const page = nodes.find((node) => node["@type"] === "WebPage");
+      application = {
+        "@type": "WebApplication",
+        name: page?.name ?? title,
+        url: `${site}${path}`,
+        description: page?.description
+      };
+      nodes.push(application);
+    }
+    application["@type"] = "WebApplication";
+    application.author = { "@id": personId };
+    application.publisher = { "@id": organizationId };
+  } else if (toolMatch) {
+    let collection = nodes.find((node) => node["@type"] === "CollectionPage");
+    if (!collection) {
+      collection = { "@type": "CollectionPage", name: title, url: `${site}/tools/` };
+      nodes.push(collection);
+    }
+    collection.author = { "@id": personId };
+    collection.publisher = { "@id": organizationId };
   }
 
   if (section && !nodes.some((node) => node["@type"] === "BreadcrumbList" || (node.breadcrumb && typeof node.breadcrumb === "object"))) {
@@ -98,5 +139,5 @@ export function editorialGraph(path: string, title: string, data?: Node): Node {
     if (isArticle) items.push({ "@type": "ListItem", position: 3, name: String(articleNode({ "@graph": nodes })?.headline ?? title), item: `${site}${path}` });
     nodes.push({ "@type": "BreadcrumbList", itemListElement: items });
   }
-  return { "@context": "https://schema.org", "@graph": [organization, person, ...nodes] };
+  return { "@context": "https://schema.org", "@graph": [organization, person, ...nodes].map(normalizeSchemaDates) };
 }

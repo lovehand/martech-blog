@@ -1,0 +1,17 @@
+---
+interface Props {
+  purpose?: string;
+}
+
+const { purpose } = Astro.props;
+---
+
+<p class="tool-attribution">Built by <a href="/author/kurma-prasad/">Kurma Prasad</a> for MarTech Blog{purpose ? ` ${purpose}` : ""}.</p>
+
+<style>
+  .tool-attribution {
+    margin: var(--space-3) 0 0;
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+  }
+</style>

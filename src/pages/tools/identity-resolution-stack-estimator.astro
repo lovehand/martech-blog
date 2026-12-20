@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/tools/identity-resolution-stack-estimator/";
@@ -18,10 +19,13 @@ const tocItems = [
 ];
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": "WebApplication",
   name: "Identity resolution stack and match-risk estimator",
   url: canonical,
-  description
+  description,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
@@ -30,7 +34,8 @@ const structuredData = {
     <span class="eyebrow">Free customer data tool</span>
     <h1>Identity resolution stack and match-risk estimator</h1>
     <p class="lead">Use this identity resolution stack estimator to compare matching approaches. It gives planning guidance, not an accuracy score or legal advice. Select categories only. Never enter names, email addresses, phone numbers or other personal data.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+    <ToolAttribution />
+    <div class="meta"><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
   </div></section>
   <div class="container article-layout">
     <ArticleToc items={tocItems} />

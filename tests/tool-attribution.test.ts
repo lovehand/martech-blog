@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+
+const origin = "https://martech.blog";
+const person = `${origin}/author/kurma-prasad/#person`;
+const organization = `${origin}/#organization`;
+const html = (...path: string[]) => readFileSync(join("dist", ...path, "index.html"), "utf8");
+const graph = (page: string) => {
+  const script = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(script);
+  return JSON.parse(script[1])["@graph"];
+};
+
+test("about identifies the founder and preserves the connected organization", () => {
+  const page = html("about");
+  assert.match(page, /By <strong><a href="\/author\/kurma-prasad\/">Kurma Prasad<\/a><\/strong>, Founder/);
+  assert.ok(page.indexOf('id="why"') < page.indexOf('id="founder"'));
+  assert.ok(page.indexOf('id="founder"') < page.indexOf('id="challenge"'));
+  assert.match(page, /All reviews are independent/);
+  const nodes = graph(page);
+  assert.equal(nodes.find((node: { "@type": string }) => node["@type"] === "AboutPage").author["@id"], person);
+  assert.equal(nodes.find((node: { "@type": string }) => node["@type"] === "Organization").founder["@id"], person);
+});
+
+test("the tool hub and each tool identify their creator and appear in discovery files", () => {
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  const guide = readFileSync(join("dist", "llms.txt"), "utf8");
+  const routes = ["", ...readdirSync(join("dist", "tools"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)];
+  assert.ok(routes.length > 1);
+  for (const route of routes) {
+    const url = `${origin}/tools/${route ? `${route}/` : ""}`;
+    const page = html("tools", ...(route ? [route] : []));
+    const nodes = graph(page);
+    const type = route ? "WebApplication" : "CollectionPage";
+    const matches = nodes.filter((node: { "@type": string }) => node["@type"] === type);
+    assert.equal(matches.length, 1, `${url}: expected one ${type}`);
+    assert.equal(matches[0].author["@id"], person, url);
+    assert.equal(matches[0].publisher["@id"], organization, url);
+    assert.match(page, /Built by <a href="\/author\/kurma-prasad\/"[^>]*>Kurma Prasad<\/a> for MarTech Blog/);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${url}: missing from sitemap`);
+    assert.ok(guide.includes(`](${url})`), `${url}: missing from llms.txt`);
+  }
+  assert.ok(graph(html("tools", "crm-cost-calculator")).some((node: { "@type": string }) => node["@type"] === "FAQPage"));
+});
+
+test("dated tools show their update date without a duplicate brand byline", () => {
+  for (const [route, date, label] of [
+    ["crm-cost-calculator", "2026-12-03", "December 3, 2026"],
+    ["identity-resolution-stack-estimator", "2026-12-03", "December 3, 2026"],
+    ["ad-copy-landing-page-message-match-checker", "2026-12-05", "December 5, 2026"],
+    ["ab-test-significance-calculator", "2026-12-06", "December 6, 2026"],
+    ["incrementality-holdout-planner", "2026-12-06", "December 6, 2026"]
+  ]) {
+    const hero = html("tools", route).match(/<section class="page-hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(hero, `${route}: missing hero`);
+    assert.match(hero, /Built by <a href="\/author\/kurma-prasad\/"/);
+    assert.doesNotMatch(hero, /By\s*<strong[^>]*>MarTech Blog<\/strong>/);
+    assert.ok(hero.includes(`datetime="${date}"`), route);
+    assert.ok(hero.includes(label), route);
+    assert.match(hero, /Updated\s*<strong/);
+  }
+});

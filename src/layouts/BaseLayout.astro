@@ -34,7 +34,7 @@ const {
 const showShareButtons = /^\/(?:reviews|blog|best-tools|tools|comparisons)(?:\/|$)/.test(Astro.url.pathname);
 const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https://martech.blog").href;
 const openGraphImage = new URL("/assets/images/og-default.png", Astro.site ?? "https://martech.blog").href;
-const graph = editorialGraph(Astro.url.pathname, title, structuredData);
+const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGraphImage);
 ---
 
 <!doctype html>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Storytelling: A Practical Guide";
 const description = "Use storytelling in content marketing to explain real decisions, support claims with evidence, and help readers see what applies to their own work.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing storytelling</span></nav>
  <span class="eyebrow">Content creation</span>
  <h1>Content marketing storytelling: make the point without losing the facts</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Storytelling helps readers understand a decision by showing the situation, the choices available, and what happened next. In content marketing, the story should make a useful point, not replace evidence. Choose a real question first, then use a narrative only if it helps answer it.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -63,7 +66,7 @@ const structuredData = {
 
  <h2 id="research">How do you find stories worth telling?</h2>
  <p>Look for recurring decisions in interviews, customer support, sales conversations, product documentation, or your own documented work. A useful story often begins with a question such as “Why was this harder than expected?” or “What did the team need to decide before it could proceed?” Use only material your organization is allowed to review and publish.</p>
- <p>Interview the people who actually participated when possible. Ask what they were trying to achieve, which alternatives they considered, what changed during the work, and what they would do differently. Invite disagreement between participants rather than forcing each answer into a predetermined success narrative. Our <a href="/blog/b2b-content-research/">B2B content research guide</a> covers collecting questions and handling evidence.</p>
+ <p>Interview the people who actually participated when possible. Ask what they were trying to achieve, which alternatives they considered, what changed during the work, and what they would do differently. Invite disagreement between participants rather than forcing each answer into a predetermined success narrative. My <a href="/blog/b2b-content-research/">B2B content research guide</a> covers collecting questions and handling evidence.</p>
  <p>Ask for artifacts that can support the account: an approved project brief, a dated before-and-after process, a measurement definition, or documentation of a change. Access to an internal document is not automatically permission to publish it. Confirm what can be used, whether identifying details need to be removed, and who has authority to approve the final material.</p>
  <p>Do not reject a story merely because the outcome is mixed. A project that improved one handoff but left a data-quality issue unresolved can teach readers how to scope their own work. If the organization cannot discuss that limitation publicly, consider whether a generalized explanation or clearly labeled hypothetical scenario is more honest than a misleading success story.</p>
 
@@ -101,6 +104,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Creating helpful, reliable, people-first content</a>, accessed December 5.</li><li><a href="https://www.w3.org/WAI/tutorials/images/">W3C Web Accessibility Initiative: Images tutorial</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

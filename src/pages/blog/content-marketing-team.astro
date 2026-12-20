@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Team: Roles, Ownership, and Workflows";
 const description = "Build a content marketing team with clear ownership, specialist reviews, realistic capacity, handoffs, and a structure that fits your organization.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-04",
- dateModified: "2026-12-04",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -33,8 +35,9 @@ const faqSchema = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing team</span></nav>
  <span class="eyebrow">Content operations</span>
  <h1>Content marketing team: roles, ownership, and workflows</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A full calendar cannot prevent work from stalling between writers, experts, and approvers. A content marketing team needs clear owners, the right expertise, and enough time to do the work. Good handoffs help useful content reach its audience.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -116,7 +119,7 @@ const faqSchema = {
  <p>Set a reasonable service expectation with reviewers. The team can agree on a typical turnaround and an escalation for urgent work, but must also make clear that incomplete or high-risk requests may need more time. If review is late, the content owner decides whether to delay, narrow, or change the publication plan.</p>
  <p>Give reviewers a clear boundary. Product confirms product behavior; privacy specialists assess personal-data handling; legal reviews assigned legal questions; accessibility specialists can advise on barriers and standards. One reviewer may surface an issue outside their remit, but that should trigger the right consultation rather than an unsupported sign-off.</p>
  <p>After publication, share the final link and any relevant changes with contributors. If the piece is used by sales, support, or customer success, provide a short note explaining who it serves and when to share it. A published asset that nobody can find is a failed handoff.</p>
- <p>Our <a href="/blog/sales-enablement-martech-alignment/">sales enablement and marketing alignment guide</a> discusses one example of a content handoff between marketing and customer-facing teams.</p>
+ <p>My <a href="/blog/sales-enablement-martech-alignment/">sales enablement and marketing alignment guide</a> discusses one example of a content handoff between marketing and customer-facing teams.</p>
 
  <h2 id="workflow">What does an end-to-end team workflow look like?</h2>
  <p><strong>Intake:</strong> A requester identifies an audience need and the decision or task the content should support. The content lead checks for an existing page, asks clarifying questions, and decides whether to accept, defer, or redirect the request.</p>
@@ -154,6 +157,7 @@ const faqSchema = {
  <li><a href="https://www.gov.uk/guidance/content-design">GOV.UK Service Manual: Content design</a>, for a user-needs-oriented content practice.</li>
  <li><a href="https://developers.google.com/search/docs/essentials">Google Search Essentials</a>, for crawlability, indexing eligibility, and search best practices.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

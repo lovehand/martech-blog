@@ -1,11 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { affiliates } from "../../data/affiliates";
 
 const partner = affiliates.systeme;
 const tocItems = [
-  { id: "verdict", label: "Our verdict" },
+  { id: "verdict", label: "My verdict" },
   { id: "features", label: "What Systeme.io does" },
   { id: "pricing", label: "Pricing and free-plan limits" },
   { id: "capabilities", label: "Funnels, email and courses" },
@@ -34,7 +37,7 @@ const structuredData = {
   url: canonical,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-02",
-  dateModified: "2026-12-02",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   about: { "@type": "Thing", name: "Systeme.io" }
@@ -47,8 +50,10 @@ const structuredData = {
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Systeme.io</span></nav>
       <span class="eyebrow">Software review</span>
       <h1>Systeme.io review: build a funnel without buying a stack of tools</h1>
+    <ArticleByline structuredData={structuredData} />
       <p class="lead">Systeme.io brings landing pages, email, sales funnels and courses into one platform. Its free plan is a useful starting point for a small offer, but limits on contacts, automation and lifetime sales matter before you commit.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span></div>
+    <EvaluationCallout />
+
       <p><a class="btn btn--primary" href={partner.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a> <a class="link-arrow" href="#pricing">Check plan limits first</a></p>
       <p>Vendor pricing and terms checked December 2. This review is based on published documentation, not hands-on testing.</p>
     </div>
@@ -58,14 +63,14 @@ const structuredData = {
     <div class="container article-layout">
       <ArticleToc items={tocItems} />
       <article class="article prose">
-        <h2 id="verdict">Our verdict: who is Systeme.io for?</h2>
+        <h2 id="verdict">My verdict: who is Systeme.io for?</h2>
         <p>Systeme.io is worth considering if you're a creator, coach or small business that wants to collect leads, follow up by email and sell a course or digital offer without managing several subscriptions. <a href={partner.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a>, then start with one real funnel and check whether its limits fit the way you sell.</p>
         <p>Look elsewhere if your decision depends on a specific CRM integration, complex sales operations or functionality you haven't confirmed in the product. A low subscription price doesn't compensate for a workflow you can't run. Compare its published features with your requirements before moving your list or checkout.</p>
         <div class="callout"><p><strong>The decision in one sentence:</strong> Choose Systeme.io for a compact funnel and email setup with a free entry point; compare alternatives if your team needs capabilities or capacity that the plan doesn't offer.</p></div>
 
         <h2 id="features">What does Systeme.io actually do?</h2>
         <p>It combines a funnel builder, email marketing, automation, course delivery and other tools. Rather than sending a signup from a page builder into a separate email service, you can build those steps within the same account. The vendor describes its <a href="https://systeme.io/sales-funnels" rel="noopener noreferrer">funnel builder</a> and <a href="https://systeme.io/marketing-automation" rel="noopener noreferrer">automation features</a> in detail.</p>
-        <p>Imagine a consultant offering a paid workshop. A visitor signs up for a useful checklist, receives a short email sequence and sees an invitation to the workshop. The consultant can then connect a checkout and a thank-you page. That is a hypothetical workflow, not a result we measured.</p>
+        <p>Imagine a consultant offering a paid workshop. A visitor signs up for a useful checklist, receives a short email sequence and sees an invitation to the workshop. The consultant can then connect a checkout and a thank-you page. That is a hypothetical workflow, not a result I measured.</p>
         <p>The important distinction is between having these tools available and having a working business. You'll still need an offer, permission to email, useful follow-up and a way to bring relevant visitors to the page.</p>
 
         <h2 id="pricing">How much does Systeme.io cost?</h2>
@@ -91,7 +96,7 @@ const structuredData = {
         <p>Before replacing your existing site, test the page layouts, mobile experience, domain setup and any tracking you depend on. A template is a starting point, not evidence that your offer will convert.</p>
         <h3>Email and automation</h3>
         <p>Systeme.io describes rules and visual workflows that can tag a contact, subscribe them to a campaign and trigger other actions. The free plan's published one-rule limit means you should map your first sequence before assuming it covers every follow-up you need.</p>
-        <p>Test an opt-in from a real address, review the welcome email and verify unsubscribe handling. For the technical side of sending, use our <a href="/blog/email-deliverability-checklist/">email deliverability checklist</a> and check authentication with the <a href="/tools/spf-dkim-dmarc-generator/">SPF, DKIM and DMARC tool</a>.</p>
+        <p>Test an opt-in from a real address, review the welcome email and verify unsubscribe handling. For the technical side of sending, use my <a href="/blog/email-deliverability-checklist/">email deliverability checklist</a> and check authentication with the <a href="/tools/spf-dkim-dmarc-generator/">SPF, DKIM and DMARC tool</a>.</p>
         <h3>Courses, checkout and affiliate management</h3>
         <p>The vendor lists course delivery, payment integrations and an affiliate program among its features. If you sell a course, check how students access lessons, whether your payment processor is supported in your country, and how refunds and taxes will be handled in your own process.</p>
         <p>The free plan includes one course and one affiliate program according to the pricing FAQ. Confirm current student and account limits directly: vendor pages can change and not every limit is equally easy to find.</p>
@@ -109,10 +114,10 @@ const structuredData = {
 
         <h2 id="comparison">How does Systeme.io compare with ClickFunnels?</h2>
         <p>Systeme.io offers a free plan and a lower published entry price. ClickFunnels' Launch plan starts at $97 per month on monthly billing, but lists a larger contact allowance and more team members than a solo buyer may need. ClickFunnels also lists advanced capabilities on higher plans. Compare the exact plan, not just the headline price.</p>
-        <p>Our <a href="/comparisons/systeme-io-vs-clickfunnels/">Systeme.io vs ClickFunnels comparison</a> breaks down the plan limits, team needs and reasons to choose either product. For broader email needs, see our <a href="/best-tools/email-marketing/">email marketing software guide</a>.</p>
+        <p>My <a href="/comparisons/systeme-io-vs-clickfunnels/">Systeme.io vs ClickFunnels comparison</a> breaks down the plan limits, team needs and reasons to choose either product. For broader email needs, see my <a href="/best-tools/email-marketing/">email marketing software guide</a>.</p>
 
         <h2 id="first-funnel">What would a first funnel look like?</h2>
-        <p>Start with a single journey rather than trying to recreate every part of your business. A hypothetical nutrition educator, for example, might offer a meal-planning worksheet, send a short welcome sequence and invite interested subscribers to a paid class. The offer and results in this example are illustrative; we haven't tested this funnel.</p>
+        <p>Start with a single journey rather than trying to recreate every part of your business. A hypothetical nutrition educator, for example, might offer a meal-planning worksheet, send a short welcome sequence and invite interested subscribers to a paid class. The offer and results in this example are illustrative; I haven't tested this funnel.</p>
         <p>Write the promise of the worksheet in one sentence, then build an opt-in page that explains what readers receive. The next page should tell them where to find it and what to expect by email. Ask for the minimum information you need; extra form fields should have a clear purpose.</p>
         <p>Plan the follow-up before configuring automation. The first message can deliver the worksheet, the next can explain how to use it, and a later message can describe the class. If you include a sales link, say what the class costs and what buyers receive rather than relying on a vague promise.</p>
         <p>Finally, check the handoff from payment to access. Use an appropriate test transaction or the vendor's supported testing method, and verify the receipt, access instructions and support contact. A good-looking funnel isn't finished until a buyer can complete the journey and get help when something goes wrong. If this workflow fits your offer, you can <a href={partner.url} rel="sponsored nofollow">try building it with Systeme.io</a>.</p>
@@ -143,15 +148,15 @@ const structuredData = {
 
         <h2 id="tracking">How do you track a funnel without confusing the numbers?</h2>
         <p>Define a small set of events before you start: a page visit, a completed signup, a checkout start and a completed purchase. Make sure everyone using the report knows what each number represents. A contact count is not the same thing as a purchase, and a checkout start is not completed revenue.</p>
-        <p>Use consistent campaign parameters when sharing links, so you can distinguish a newsletter from a paid campaign or a partner referral. Our <a href="/tools/bulk-utm-builder/">bulk UTM builder</a> can help create consistent links. Check that the reporting tools you use can receive and interpret those parameters across the journey.</p>
+        <p>Use consistent campaign parameters when sharing links, so you can distinguish a newsletter from a paid campaign or a partner referral. My <a href="/tools/bulk-utm-builder/">bulk UTM builder</a> can help create consistent links. Check that the reporting tools you use can receive and interpret those parameters across the journey.</p>
         <p>For a hypothetical example, 100 landing-page visits and 20 completed signups produce a 20% signup rate for that period. If four of those visitors complete a purchase, the purchase count is four; don't assume those buyers all came from the same source without evidence. Small samples are especially easy to misread.</p>
-        <p>Reconcile purchase counts against your payment records and investigate missing or duplicate events before making budget decisions. Track refunds separately, and check how each report handles dates and currency. See our <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> for a practical naming approach.</p>
+        <p>Reconcile purchase counts against your payment records and investigate missing or duplicate events before making budget decisions. Track refunds separately, and check how each report handles dates and currency. See my <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> for a practical naming approach.</p>
 
         <h2 id="migration">What should you check before moving an existing list?</h2>
         <p>Make an inventory before you export anything: contact fields, tags, consent records, unsubscribes, active sequences and the systems that receive updates. Decide which information must remain available and which contacts should not receive marketing messages. Test a small, permitted sample before a larger import.</p>
         <p>For each automated journey, write down its trigger, messages, delays and stopping conditions. Identify any external system that creates or updates contacts. If a connection cannot be reproduced, decide whether a manual process is acceptable and who will own it; don't discover that gap after disabling the old tool.</p>
         <p>Keep the old setup available until you've checked the new one. Compare sample records and suppression status, then run end-to-end tests with addresses you control. Plan the cutover around active campaigns and record who can pause sending or revert a change if a problem appears.</p>
-        <p>Ask both vendors how exports work and whether important data, such as historical activity or course access, can be transferred. A downloadable contact file may not recreate the full customer history. Our <a href="/blog/martech-consolidation-strategy/">MarTech consolidation guide</a> covers the wider trade-offs of replacing tools.</p>
+        <p>Ask both vendors how exports work and whether important data, such as historical activity or course access, can be transferred. A downloadable contact file may not recreate the full customer history. My <a href="/blog/martech-consolidation-strategy/">MarTech consolidation guide</a> covers the wider trade-offs of replacing tools.</p>
 
         <h2 id="troubleshooting">How do you diagnose a funnel that isn't working?</h2>
         <p>Find the first step where the expected action stops. If visitors reach the page but don't submit the form, check the offer, page clarity and form behavior on a phone. If signups appear but the welcome email doesn't, inspect the trigger, campaign status and the address used for testing before rewriting the entire page.</p>
@@ -173,7 +178,7 @@ const structuredData = {
           <li><strong>Measure the handoffs.</strong> Track page visits, opt-ins and completed purchases separately. A broken step is more useful to fix than a vague conversion target.</li>
           <li><strong>Set a cost trigger.</strong> Monitor contact count, funnel usage and lifetime sales against the limits; decide when you would pay or move.</li>
         </ol>
-        <p>For a wider decision framework, use our <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a>. It helps you compare operating costs and responsibilities as well as features.</p>
+        <p>For a wider decision framework, use my <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a>. It helps you compare operating costs and responsibilities as well as features.</p>
 
         <h2 id="faq">Systeme.io frequently asked questions</h2>
         <div class="faq">
@@ -189,7 +194,8 @@ const structuredData = {
         <p>Start with a genuine offer and a simple signup-to-follow-up journey. If the free plan covers the first version and its sales cap is acceptable, try the workflow before committing your whole business to it.</p>
         <p><a class="btn btn--primary" href={partner.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a></p>
         <p><small>Research: <a href="https://systeme.io/pricing" rel="noopener noreferrer">Systeme.io pricing</a>, <a href="https://systeme.io/terms-and-conditions" rel="noopener noreferrer">terms</a>, <a href="https://systeme.io/sales-funnels" rel="noopener noreferrer">funnels</a>, <a href="https://systeme.io/marketing-automation" rel="noopener noreferrer">automation</a>, and <a href="https://www.clickfunnels.com/pricing" rel="noopener noreferrer">ClickFunnels pricing</a>, checked December 2.</small></p>
-      </article>
+      <AuthorBio />
+    </article>
     </div>
   </section>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "CRM Examples: 10 Practical Customer Workflows";
 const description = "Explore 10 hypothetical CRM examples, from sales follow-up to onboarding and renewals. See the records, handoffs, and checks each workflow needs.";
@@ -11,7 +13,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -22,8 +24,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM examples</span></nav>
     <span class="eyebrow">CRM workflows</span>
     <h1>CRM examples: 10 practical customer workflows</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">CRM examples are most useful when they show the work behind the software: who receives a request, what they need to know, and what happens next. These 10 hypothetical scenarios illustrate different customer workflows, not tested products or customer results.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#overview">Compare the examples</a></li><li><a href="#sales">Sales and onboarding</a></li>
@@ -139,5 +142,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <ul><li><a href="https://knowledge.hubspot.com/records/understand-objects">HubSpot: How to use objects for business processes</a>. Updated October 2, 2026; accessed December 13, 2026.</li></ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

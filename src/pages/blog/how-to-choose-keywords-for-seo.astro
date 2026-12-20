@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "How to Choose Keywords for SEO: A Practical Guide";
 const description = "Learn how to choose keywords for SEO using customer questions, Search Console, search intent, existing pages, and a practical prioritization process.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,8 +29,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Choose SEO keywords</span></nav>
  <span class="eyebrow">Search research</span>
  <h1>How to choose keywords for SEO without losing sight of the reader</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -42,7 +45,7 @@ const structuredData = {
  <p>You are choosing a reader need to investigate and a phrase that helps describe it. A keyword can be a short term such as “CRM migration” or a specific question such as “how do I map CRM fields?” The phrase is a starting point for understanding the task, not a command to repeat the same words throughout a page. For examples of intent, branded, and long-tail labels, see the <a href="/blog/types-of-keywords-in-seo/">types of SEO keywords</a> guide.</p>
  <p>Two people may use similar terms while looking for different things. One may want a definition; another may be comparing vendors or fixing an implementation problem. A useful keyword decision connects the words to the audience, intended action, page format, and evidence needed to answer well.</p>
  <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5, describes SEO as helping search engines understand content and people find it. It also makes clear that there is no automatic way to achieve first place. Choosing a phrase alone does not ensure the page will be indexed or seen.</p>
- <p>This guide is about selecting and mapping queries. For the larger program around topic coverage, ownership, and technical access, read our <a href="/blog/b2b-seo-topical-authority/">B2B SEO strategy guide</a>. For a regular reporting routine, use the <a href="/blog/google-search-console-monthly-review/">Search Console monthly review</a>.</p>
+ <p>This guide is about selecting and mapping queries. For the larger program around topic coverage, ownership, and technical access, read my <a href="/blog/b2b-seo-topical-authority/">B2B SEO strategy guide</a>. For a regular reporting routine, use the <a href="/blog/google-search-console-monthly-review/">Search Console monthly review</a>.</p>
 
  <h2 id="collect">Where can you find keyword ideas?</h2>
  <p>Start with conversations and records that reveal what the intended reader is trying to solve. Sales and support teams may hear questions that never appear in a keyword tool. Site search, approved customer interviews, product documentation feedback, and existing search data can add other wording. Use only material your organization permits you to analyze.</p>
@@ -109,6 +112,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console: Performance report</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/17011259?hl=en">Google Search Console: Dimensions and data groupings</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/appearance/title-link">Google Search Central: Influencing title links</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google Search Central: Canonical URLs</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

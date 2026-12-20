@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations after an authorized hands-on evaluation.
 const title = "Manufacturing CRM: Compare Tools and ERP Handoffs";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +24,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Manufacturing CRM</span></nav>
     <span class="eyebrow">Software buying guide</span>
     <h1>Manufacturing CRM: Compare tools, ERP handoffs, and sales workflows</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A manufacturing CRM can organize accounts and sales activity, but your team also needs a reliable path to pricing, orders, and service information. Compare the systems together and test the handoff before buying.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Compare options</a></li><li><a href="#salesforce">Salesforce</a></li><li><a href="#dynamics">Dynamics 365</a></li><li><a href="#flowlu">Flowlu</a></li><li><a href="#integration">ERP handoff</a></li><li><a href="#trial">Trial checklist</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
@@ -30,7 +35,7 @@ const structuredData = {
   <article class="article prose">
     <p>A sales rep promises a delivery date, but the order team sees different inventory data. A CRM helps people find account and sales details. To make reliable promises, teams also need connected data and clear approvals.</p>
     <p>Salesforce Manufacturing Cloud is worth evaluating for sales, service, and partner workflows. Compare Dynamics 365 Sales alongside Microsoft's finance and operations apps. Flowlu offers CRM and project features for a different scope. Your ERP, products, partners, and setup will shape the choice.</p>
-    <p>We reviewed vendor pages on December 13, 2026. We did not independently test these products or rank them. Plans, prices, integrations, and terms can change; confirm the proposed configuration and contract before buying. Our next review is due by March 2027.</p>
+    <p>I reviewed vendor pages on December 13, 2026. I did not independently test these products or rank them. Plans, prices, integrations, and terms can change; confirm the proposed configuration and contract before buying. My next review is due by March 2027.</p>
 
     <h2 id="comparison">Which manufacturing CRM options should you compare?</h2>
     <p>These are different approaches, not interchangeable packages. Ask each vendor to demonstrate the same account, quote, order, and service scenario using your requirements.</p>
@@ -82,7 +87,7 @@ const structuredData = {
     <p>Decide whether each field is read-only, copied once, or updated continuously. For example, the ERP may own the approved price while the CRM stores a quote reference. Show salespeople the update time and whether the price is an estimate or a commitment.</p>
     <p>Ask what happens when the connection is unavailable. A failed transfer should appear in an actionable log or alert, with a named owner and a safe retry procedure. Test a duplicate submission so the team can see whether it creates a second order.</p>
     <p>Verify the integration using your actual ERP and proposed version. Microsoft documents dual-write for its own finance and operations apps and Dataverse; a different ERP may need a different connector, middleware, or custom work.</p>
-    <p>For a wider discussion of ownership and rollout, read our <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a>. Do not approve a production connection until the responsible teams have reviewed access, reconciliation, and recovery.</p>
+    <p>For a wider discussion of ownership and rollout, read my <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a>. Do not approve a production connection until the responsible teams have reviewed access, reconciliation, and recovery.</p>
 
     <h2>How do you evaluate quotes and configured products?</h2>
     <p>Use a real type of product configuration, with fictional prices and customer details, to test the quote process. A simple product catalog is not necessarily a configure-price-quote system.</p>
@@ -95,7 +100,7 @@ const structuredData = {
     <p>For a fictional customer with a volume agreement, record the period, products, planned quantities, pricing terms, and owner. Ask how the team updates the expectation when the customer changes a plan, without overwriting the original agreement.</p>
     <p>Compare the forecast with actual orders and shipments from their respective sources. Confirm the units, time periods, and update times before interpreting a gap. A mismatch may be a timing or mapping issue rather than a change in demand.</p>
     <p>Define who can edit the forecast and who signs off on the version used for planning. Ask how revisions are tracked and whether a manager can see the assumptions behind the reported number.</p>
-    <p>For sales-specific forecasting questions, compare our <a href="/best-tools/sales-forecasting-software/">sales forecasting software guide</a>. A CRM forecast should not be treated as a production plan without the necessary operational review.</p>
+    <p>For sales-specific forecasting questions, compare my <a href="/best-tools/sales-forecasting-software/">sales forecasting software guide</a>. A CRM forecast should not be treated as a production plan without the necessary operational review.</p>
 
     <h2>How do you assess service and aftermarket requirements?</h2>
     <p>Start with the information a service employee needs to respond to a customer. Depending on the business, that might include a product identifier, installation date, warranty terms, available parts, and prior cases.</p>
@@ -153,5 +158,6 @@ const structuredData = {
       <li><a href="https://www.flowlu.com/solutions/crm-for-manufacturing/">Flowlu CRM for manufacturing</a> and <a href="https://www.flowlu.com/pricing/">Flowlu pricing</a>, reviewed December 13, 2026.</li>
     </ul>
     <p>Take one representative quote through to order and service with each shortlisted vendor. Choose the configuration your teams can maintain and reconcile, not the broadest feature list.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

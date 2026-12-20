@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Creation for Beginners: A Practical Marketing Guide";
 const description = "Learn content creation for marketing: choose a reader question, research an answer, create an accessible asset, and improve it with feedback over time.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content creation for beginners</span></nav>
  <span class="eyebrow">Content creation</span>
  <h1>Content creation for beginners: make your first useful marketing asset</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Content creation for marketing starts with a question someone needs answered, not a demand to publish everywhere. Choose a reader and task, gather evidence, make one useful asset, and check it with someone who knows the subject. Then publish it where the audience can find it and learn from feedback.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -76,7 +79,7 @@ const structuredData = {
  <tr><td>Compare approaches</td><td>Comparison table with explanation</td><td>Consistent criteria, checked facts, and trade-offs</td></tr>
  <tr><td>See an interface action</td><td>Short demonstration with text support</td><td>Current screens, captions, and a plan for updates</td></tr>
  </tbody></table></div>
- <p>You do not need to turn every idea into every format. If the question is answered well in a guide, share that guide through an appropriate channel. Create a second version when it helps a different task or audience and you can maintain it. Our <a href="/blog/content-marketing-formats/">content formats guide</a> compares the trade-offs in more detail.</p>
+ <p>You do not need to turn every idea into every format. If the question is answered well in a guide, share that guide through an appropriate channel. Create a second version when it helps a different task or audience and you can maintain it. My <a href="/blog/content-marketing-formats/">content formats guide</a> compares the trade-offs in more detail.</p>
 
  <h2 id="brief">What should you put in a first content brief?</h2>
  <p>A brief can fit on one page. Write the audience, the question, the answer in one or two sentences, and what the reader should be able to do after using the asset. Add the source links, the person who will check them, and the intended publication location.</p>
@@ -107,19 +110,20 @@ const structuredData = {
  <p>Begin with the tools your team can use and maintain. A document editor, a place to record sources, and a publishing system may be enough for a written guide. For a video, consider recording, caption review, and storage. For a checklist, make sure the chosen format is usable by the people who need it.</p>
  <p>Evaluate tools against the work rather than a feature list alone. Can reviewers find the current draft? Can you control access to sensitive information? Can you correct the published result? Can the format support meaningful headings, links, and alternatives? A tool that creates more content quickly is not useful if nobody can verify or maintain it.</p>
  <p>A writing assistant can help organize a brief, suggest an outline, or produce a draft from approved material. It can also omit qualifications or invent details. Do not enter confidential customer information unless your organization permits that use, and never treat a generated citation as evidence without opening and checking its source.</p>
- <p>A person remains responsible for the final claims, permissions, and reader experience. Give the reviewer the evidence alongside the draft. If a tool produces an attractive sentence that cannot be supported, remove or rewrite it. Our <a href="/best-tools/content-marketing-software/">content marketing software guide</a> discusses selection around team needs.</p>
+ <p>A person remains responsible for the final claims, permissions, and reader experience. Give the reviewer the evidence alongside the draft. If a tool produces an attractive sentence that cannot be supported, remove or rewrite it. My <a href="/best-tools/content-marketing-software/">content marketing software guide</a> discusses selection around team needs.</p>
 
  <h2 id="measure">How do you learn from the first asset?</h2>
  <p>Choose a purpose before publishing. If the asset helps a customer prepare for a setup call, useful feedback may include whether the customer understood the prerequisites and whether the implementation team received the information it needed. For a guide meant to introduce a topic, relevant visits and questions can provide clues.</p>
  <p>Keep the limits of each signal in mind. A page view does not show whether a person understood the answer, and a conversion associated with a visit does not prove that the page caused it. Tracking can miss private sharing, device changes, and visits where measurement is not available.</p>
  <p>Ask colleagues what they still have to explain after sharing the asset. Invite a willing reader to try the checklist or locate an answer. If the same confusion appears repeatedly, update the page or make the next step clearer. Do not turn one comment into a claim about every reader.</p>
  <p>Consider the effort involved in maintaining the piece. If product details change frequently, a short link to current documentation may be easier to keep accurate than a large collection of screenshots. If the topic no longer serves a useful task, improve, consolidate, or retire the asset deliberately.</p>
- <p>For the first project, aim for a dependable loop: question, evidence, creation, review, publication, and improvement. Once that loop works, use the <a href="/blog/content-marketing-plan/">content marketing plan</a> to decide which questions deserve attention next. Our <a href="/blog/content-marketing-measurement/">measurement guide</a> helps you connect those decisions to appropriate signals.</p>
+ <p>For the first project, aim for a dependable loop: question, evidence, creation, review, publication, and improvement. Once that loop works, use the <a href="/blog/content-marketing-plan/">content marketing plan</a> to decide which questions deserve attention next. My <a href="/blog/content-marketing-measurement/">measurement guide</a> helps you connect those decisions to appropriate signals.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li><li><a href="https://www.w3.org/WAI/media/av/">W3C WAI: making audio and video media accessible</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

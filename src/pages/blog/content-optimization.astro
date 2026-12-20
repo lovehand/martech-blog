@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Optimization: How to Improve an Existing Page";
 const description = "Use content optimization to improve existing pages with an audit, accurate sources, useful updates, accessible formatting, and a plan to review results.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,8 +29,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content optimization</span></nav>
  <span class="eyebrow">Content maintenance</span>
  <h1>Content optimization: how to improve a page that already exists</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -48,7 +51,7 @@ const structuredData = {
  <p>Choose a page with an important job and a concrete reason to inspect it. A customer setup guide with an outdated step may deserve immediate attention even if it has little search traffic. A high-impression article may be worth reviewing if its answer does not match the queries associated with it. The priority is the problem, not the size of a dashboard number alone.</p>
  <p>Collect signals from sources appropriate to the page: customer-facing teams, usability observations, site search, Search Console, and the page's own source history. Check permission before using customer material. A small number of comments can reveal a problem to investigate, but it does not establish how common that problem is across the audience.</p>
  <p>Compare the page with its purpose. Is it supposed to teach a process, help a buyer compare choices, or answer an existing customer's question? Write the intended reader and task in one sentence. If the team cannot agree on the task, decide that before revising headings or metadata.</p>
- <p>Do not assume every page with falling traffic needs more text. A technical issue, changed demand, a different query mix, or a reporting change may be relevant. Inspect the page and available evidence first. Our <a href="/blog/google-search-console-monthly-review/">Search Console review workflow</a> explains how to examine changes by page and query.</p>
+ <p>Do not assume every page with falling traffic needs more text. A technical issue, changed demand, a different query mix, or a reporting change may be relevant. Inspect the page and available evidence first. My <a href="/blog/google-search-console-monthly-review/">Search Console review workflow</a> explains how to examine changes by page and query.</p>
 
  <h2 id="diagnose">How do you diagnose the page before editing?</h2>
  <p>Save the current URL, title, description, main answer, sources, important links, and any known measurement baseline. Read the rendered page as a visitor would, including on a narrow screen. Try the task it describes and note exactly where a reader may lack an input, encounter an outdated step, or need a different explanation.</p>
@@ -109,6 +112,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: People-first content</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/appearance/title-link">Google Search Central: Influencing title links</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/appearance/snippet">Google Search Central: Control your snippets</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google Search Central: Canonical URLs</a>, accessed December 5.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: Writing for web accessibility</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

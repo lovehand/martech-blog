@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "How to Measure Content Marketing: KPIs and a Practical Plan";
 const description = "Measure content marketing with a goal-to-KPI plan, Search Console and GA4 checks, and a hypothetical example that turns results into an action.";
@@ -15,7 +17,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: modified,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -38,8 +40,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing measurement</span></nav>
  <span class="eyebrow">Measurement and planning</span>
  <h1>How to measure content marketing and make better decisions</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">To measure content marketing, define a goal, choose metrics that reflect the content's role, and record the source, baseline, review date, and possible action. Search Console can show Google Search visibility; Analytics can show configured site activity. Neither proves that an article caused a sale.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-15">December 15, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -149,6 +152,7 @@ const structuredData = {
  <li><a href="https://support.google.com/webmasters/answer/17011259?hl=en">Google Search Console Help: dimensions and data groupings</a></li>
  <li><a href="https://support.google.com/analytics/answer/9322688?hl=en">Google Analytics Help: About events</a> and <a href="https://support.google.com/analytics/answer/7201382?hl=en">DebugView</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

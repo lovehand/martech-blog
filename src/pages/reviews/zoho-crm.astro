@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
 const title = "Zoho CRM Review: Features, Pricing, and Fit";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Zoho CRM" }]
@@ -22,24 +25,26 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Zoho CRM</span></nav>
     <span class="eyebrow">CRM review</span>
     <h1>Zoho CRM review: Features, pricing, and fit</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Zoho CRM is worth considering if your team needs shared customer records, sales pipelines, and configurable workflows. Its free edition supports up to three users, while paid features and user permissions vary. Compare your actual workflow and a local quote before choosing an edition.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#overview">Overview</a></li><li><a href="#plans">Plans and pricing</a></li><li><a href="#users">User permissions</a></li><li><a href="#pipeline">Pipelines</a></li><li><a href="#automation">Automation</a></li><li><a href="#setup">Setup</a></li><li><a href="#fit">Fit and alternatives</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>Moving customer information out of a spreadsheet is only the first step. A useful CRM also needs clear record ownership, a sales process people will follow, and a way to see what happened when an opportunity changes hands.</p>
-    <p>This review uses Zoho's publicly available product and pricing information, checked December 13, 2026. We did not independently test Zoho CRM and do not assign it a score. Confirm the current edition, regional price, and limits with Zoho before buying.</p>
+    <p>This review uses Zoho's publicly available product and pricing information, checked December 13, 2026. I did not independently test Zoho CRM and do not assign it a score. Confirm the current edition, regional price, and limits with Zoho before buying.</p>
 
     <h2 id="overview">What does Zoho CRM do?</h2>
     <p>Zoho CRM manages sales information such as leads, contacts, accounts, and deals. Zoho also describes workflows, reporting, integrations, and customization on its <a href="https://www.zoho.com/crm/features.html">CRM features page</a>. Which features a team can use depends on its plan and permissions.</p>
     <p>Consider it when different people need a shared view of an opportunity and your team can take ownership of configuration. The platform is less compelling if a simple contact list solves your problem and nobody wants to maintain a pipeline or rules.</p>
     <p>Start by documenting the question you need the CRM to answer. For example, a sales manager may need to know which proposals require follow-up this week. A marketing manager may need to know whether a form submission reached the correct salesperson. Those needs should guide the test.</p>
-    <p>Our <a href="/blog/what-is-crm/">guide to what a CRM does</a> explains the basics. To compare several options rather than evaluate Zoho alone, see our <a href="/best-tools/crm-software/">CRM software guide</a>.</p>
+    <p>My <a href="/blog/what-is-crm/">guide to what a CRM does</a> explains the basics. To compare several options rather than evaluate Zoho alone, see my <a href="/best-tools/crm-software/">CRM software guide</a>.</p>
 
     <h2 id="plans">What does Zoho CRM cost?</h2>
-    <p>Zoho offers a free edition and paid CRM editions, but we could not verify clear US dollar prices for the paid editions from the retrieved pricing display. Request a current quote in your currency and compare monthly and annual billing. Do not rely on an unconfirmed conversion.</p>
+    <p>Zoho offers a free edition and paid CRM editions, but I could not verify clear US dollar prices for the paid editions from the retrieved pricing display. Request a current quote in your currency and compare monthly and annual billing. Do not rely on an unconfirmed conversion.</p>
     <p>Zoho's <a href="https://www.zoho.com/crm/zohocrm-pricing.html">pricing page</a> lists Standard, Professional, Enterprise, and Ultimate, with different capabilities. It also describes CRM Plus as a separate bundle. Features, limits, and terms may change, so check the offer attached to your account.</p>
     <table><thead><tr><th scope="col">Option</th><th scope="col">What Zoho lists</th><th scope="col">What to verify</th></tr></thead><tbody>
       <tr><th scope="row">Free</th><td>Up to three users, contact management, workflows, and standard reports.</td><td>Record, export, automation, and email limits for your use.</td></tr>
@@ -49,7 +54,7 @@ const structuredData = {
       <tr><th scope="row">CRM Plus</th><td>A separate bundle spanning customer-facing functions.</td><td>Included applications, user rights, and the total for your team.</td></tr>
     </tbody></table>
     <p>For the free edition, Zoho's retrieved page also lists up to ten custom email templates and 5,000 API calls per day. Those are published limits, not a guarantee that every integration or use case fits. Verify the current terms and any conditions before designing an integration around them.</p>
-    <p>The pricing page showed inconsistent placement for at least one integration between edition tables. Instead of assuming its availability, ask Zoho to confirm each required integration in writing. The page also showed a CRM Plus starting price without enough context here to establish a complete regional quote, so we do not use that figure as your budget.</p>
+    <p>The pricing page showed inconsistent placement for at least one integration between edition tables. Instead of assuming its availability, ask Zoho to confirm each required integration in writing. The page also showed a CRM Plus starting price without enough context here to establish a complete regional quote, so I do not use that figure as your budget.</p>
     <p>Include licenses, setup, data cleanup, integrations, support, and any usage-based charges in your estimate. Ask whether a change in user count affects renewal, how taxes are added, and what happens when you downgrade. Zoho states local taxes are extra on its pricing page.</p>
 
     <h2 id="users">How do organization and team users differ?</h2>
@@ -88,7 +93,7 @@ const structuredData = {
       <li><strong>Test a handoff.</strong> Follow a lead from capture to assignment and deal creation. Check the owner, next action, and reporting outcome.</li>
       <li><strong>Reconcile and review.</strong> Compare record counts and exceptions against the source, then agree who fixes errors and supports users after launch.</li>
     </ol>
-    <p>Keep a copy of the source data and an approved rollback plan according to your organization's security rules. Do not switch off the old process until the owners agree that the critical records and handoffs have been checked. Our <a href="/blog/crm-migration/">CRM migration guide</a> covers the wider transition.</p>
+    <p>Keep a copy of the source data and an approved rollback plan according to your organization's security rules. Do not switch off the old process until the owners agree that the critical records and handoffs have been checked. My <a href="/blog/crm-migration/">CRM migration guide</a> covers the wider transition.</p>
     <p>Training should use the team's own process. Show a representative how to find a record, log a next action, and correct an error. Ask a manager to run the report they will actually use. A feature demonstration is not proof that the workflow works with your data.</p>
 
     <h2>How can you test integrations and reporting?</h2>
@@ -100,8 +105,8 @@ const structuredData = {
     <h2 id="fit">Who should consider Zoho CRM?</h2>
     <p>Zoho CRM is a reasonable candidate for a team that wants a shared sales database and is prepared to configure stages, fields, access, and workflows. A small team can evaluate the free edition, but should check its actual limits and required user count.</p>
     <p>It may be less suitable if the team only needs a basic address book, cannot assign an administrator, or requires a specific integration that is unavailable in the proposed edition. These are fit questions, not a claim that setup will take a particular number of days.</p>
-    <p>For alternatives, compare a real workflow in <a href="/reviews/hubspot/">HubSpot CRM</a> or <a href="/reviews/pipedrive/">Pipedrive</a>. Our <a href="/comparisons/zoho-crm-vs-hubspot/">Zoho CRM vs HubSpot comparison</a> covers seats, workflows, and costs. Use the same records, user roles, and report requirements for each demonstration. Compare actual quotes rather than assuming a vendor will always be cheaper.</p>
-    <p>For contact-focused requirements, our <a href="/best-tools/contact-management-software/">contact management software guide</a> compares a narrower set of use cases. If your main need is shared contacts and reminders, a full sales implementation may add work you do not need.</p>
+    <p>For alternatives, compare a real workflow in <a href="/reviews/hubspot/">HubSpot CRM</a> or <a href="/reviews/pipedrive/">Pipedrive</a>. My <a href="/comparisons/zoho-crm-vs-hubspot/">Zoho CRM vs HubSpot comparison</a> covers seats, workflows, and costs. Use the same records, user roles, and report requirements for each demonstration. Compare actual quotes rather than assuming a vendor will always be cheaper.</p>
+    <p>For contact-focused requirements, my <a href="/best-tools/contact-management-software/">contact management software guide</a> compares a narrower set of use cases. If your main need is shared contacts and reminders, a full sales implementation may add work you do not need.</p>
 
     <h2>What should a trial prove before you buy?</h2>
     <p>Use a small, authorized dataset and a written acceptance checklist. Ask each participant to carry out their normal work without an administrator doing it for them. Note where the vendor helps, where your team configures a feature, and where a task cannot be completed in the proposed edition.</p>
@@ -109,7 +114,7 @@ const structuredData = {
     <p>Include an exception: an inquiry with no territory, an existing contact with a changed email address, or a duplicate company name. Agree how the team identifies and corrects it. A useful test reveals who does the work, not only which buttons exist.</p>
     <p>Keep a record of the outcome for each task. If a representative needs administrator help to move a deal, write down the missing permission and retest after it is changed. If a report excludes an expected record, check both the report definition and that user's access before assuming the import failed.</p>
     <p>At the end of the trial, let the people responsible for sales, reporting, and administration review the open issues together. Separate a fix your team can maintain from a feature that requires an upgrade or external help. That distinction makes the quote and implementation plan easier to compare.</p>
-    <p>Before purchasing, ask for the regional price, billing period, license mix, required add-ons, support, and migration scope in one written proposal. Keep unanswered questions visible and retest any feature that determines your edition. Our <a href="/blog/martech-vendor-evaluation/">vendor evaluation guide</a> can help organize the comparison.</p>
+    <p>Before purchasing, ask for the regional price, billing period, license mix, required add-ons, support, and migration scope in one written proposal. Keep unanswered questions visible and retest any feature that determines your edition. My <a href="/blog/martech-vendor-evaluation/">vendor evaluation guide</a> can help organize the comparison.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <h3>Is Zoho CRM free?</h3><p>Zoho lists a free edition for up to three users. Check current feature and usage limits before deciding whether it fits your team.</p>
@@ -122,5 +127,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <p>Zoho pages reviewed December 13, 2026: <a href="https://www.zoho.com/crm/zohocrm-pricing.html">pricing, editions, and user types</a>, <a href="https://www.zoho.com/crm/features.html">CRM features</a>, and <a href="https://www.zoho.com/crm/sales-force-automation/pipeline.html">pipeline management</a>. Product statements come from vendor materials, not independent hands-on testing.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

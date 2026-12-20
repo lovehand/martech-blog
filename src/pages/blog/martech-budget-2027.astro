@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 // TODO-EXPERIENCE: Add a verified observation from an authorized budget review.
 const title = "MarTech Budget 2027: Plan Costs and Trade-offs";
@@ -11,7 +13,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech budget 2027</span></nav>
     <span class="eyebrow">2027 planning</span>
     <h1>MarTech budget 2027: Plan costs and trade-offs</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Build your 2027 MarTech budget from the work you need to fund, the contracts already committed, and the people required to operate each workflow. Then compare a realistic spending forecast with the amount finance has approved, and decide what to change if the two do not fit.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#start">Starting point</a></li><li><a href="#boundary">Budget boundary</a></li><li><a href="#forecast">Forecasting costs</a></li><li><a href="#example">Worked example</a></li><li><a href="#decisions">Cuts and protections</a></li><li><a href="#contracts">Contract timing</a></li><li><a href="#finance">Finance review</a></li><li><a href="#monitoring">Monitor the plan</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
@@ -114,7 +117,7 @@ const structuredData = {
       <li><strong>Name owners.</strong> Record who monitors spending and who can approve a change.</li>
     </ol>
     <p>Separate expected cash savings from released staff capacity. If an automated report gives an employee more time for analysis but their salary remains the same, explain the planned use of that time. A capacity benefit may be valuable without being an immediate cash reduction.</p>
-    <p>For an investment decision, compare incremental costs and benefits against a realistic alternative over the same period. Our <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> explains the calculation and its limitations. The budget establishes funding; ROI estimates whether a proposed change may be worthwhile.</p>
+    <p>For an investment decision, compare incremental costs and benefits against a realistic alternative over the same period. My <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> explains the calculation and its limitations. The budget establishes funding; ROI estimates whether a proposed change may be worthwhile.</p>
     <p>If finance uses a different treatment for implementation, taxes, or internal labor, document that treatment instead of changing the operational facts. The reconciliation should make clear which numbers appear in the formal budget and which are supporting estimates.</p>
 
     <h2 id="monitoring">How should you monitor the plan during 2027?</h2>
@@ -141,5 +144,6 @@ const structuredData = {
       <li><a href="https://www.finops.org/framework/capabilities/budgeting/">FinOps Foundation: Budgeting capability</a>.</li>
       <li><a href="https://www.sba.gov/event/91457">SBA resource-partner event: Financial projections</a>, December 2, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import sitemap from "../../public/sitemap.xml?raw";
 
 const siteUrl = "https://martech.blog";
 
@@ -375,31 +376,31 @@ const posts: { title: string; description: string; path: string; category?: stri
   {
     title: "ActiveCampaign Review: Features, Pricing, Pros and Cons",
     description:
-      "Our ActiveCampaign review: email marketing, automation builder, Enhanced CRM add ons, Active Intelligence AI, deliverability, real pricing by plan, pros, cons and alternatives.",
+      "My ActiveCampaign review: email marketing, automation, Enhanced CRM add-ons, pricing, pros, cons and alternatives.",
     path: "/reviews/activecampaign/",
   },
   {
     title: "HubSpot Review: Features, Pricing, Pros and Cons",
     description:
-      "Our HubSpot review: Smart CRM, Marketing, Sales, Service and Content Hub, Breeze AI, real pricing with seats and onboarding fees, pros, cons and alternatives.",
+      "My HubSpot review: Smart CRM, Marketing, Sales, Service and Content Hub, pricing, pros, cons and alternatives.",
     path: "/reviews/hubspot/",
   },
   {
     title: "Pipedrive Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Pipedrive review: the visual pipeline, automations, Nova and AI Sales Assistant, add-ons, real pricing from $14 per seat, pros, cons and alternatives.",
+      "My Pipedrive review: the visual pipeline, automations, AI features, add-ons, pricing, pros, cons and alternatives.",
     path: "/reviews/pipedrive/",
   },
   {
     title: "Salesforce Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Salesforce review: Sales Cloud, Starter and Pro Suites, Core, Advanced and Max editions, Agentforce AI, Data 360, real pricing, pros, cons and alternatives.",
+      "My Salesforce review: Sales Cloud, editions, Agentforce AI, Data 360, pricing, pros, cons and alternatives.",
     path: "/reviews/salesforce/",
   },
   {
     title: "Semrush Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Semrush review: keyword research, Site Audit, Position Tracking, backlinks, AI Visibility, the new SEO, Starter, Pro+ and Advanced plans, add ons, pros, cons and alternatives.",
+      "My Semrush review: keyword research, site audits, position tracking, backlinks, plan details, pros, cons and alternatives.",
     path: "/reviews/semrush/",
   },
   {
@@ -447,21 +448,29 @@ const escapeXml = (value: string) =>
   });
 
 export const GET: APIRoute = () => {
+  const sitemapDates = new Map(
+    [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(([, url, entry]): [string, string | undefined] => [
+      url,
+      entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
+    ]),
+  );
   const items = posts
     .map((post) => {
       const url = `${siteUrl}${post.path}`;
+      if (!sitemapDates.has(url)) throw new Error(`RSS URL missing from sitemap: ${url}`);
+      const modified = sitemapDates.get(url);
 
       return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.description)}</description>
-${post.category ? `      <category>${escapeXml(post.category)}</category>\n` : ""}    </item>`;
+${post.category ? `      <category>${escapeXml(post.category)}</category>\n` : ""}${modified ? `      <dcterms:modified>${escapeXml(modified)}</dcterms:modified>\n` : ""}    </item>`;
     })
     .join("\n");
 
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
-  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/">
   <channel>
       <title>MarTech Blog Editorial</title>
     <link>${siteUrl}/blog/</link>

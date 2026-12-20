@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Ad Fraud and Invalid Traffic: Detection and Investigation";
 const description = "Investigate ad fraud and invalid traffic by reviewing measurement scope, supply paths, placement evidence, discrepancies, contracts, and remediation.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/ad-fraud-invalid-traffic-detection/
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "Ad fraud and invalid traffic: how to investigate a suspicious campaign", description,
- mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01",
+ mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Ad fraud and invalid traffic</span></nav>
  <span class="eyebrow">Media measurement</span>
  <h1>Ad fraud and invalid traffic: how to investigate a suspicious campaign</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A campaign reports thousands of clicks, but few people seem to reach the landing page. Investigate the gap before making an accusation. Invalid traffic detection flags activity that should not count; ad fraud involves deliberate deception.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -38,7 +41,7 @@ const structuredData = {
  <p>Ad fraud involves deliberate deception to gain an improper advertising result or payment. A suspicious pattern can also come from a setup error or an automated process. Keep that distinction clear in your report.</p>
  <p>Detection systems use rules, observed signals, and investigation methods to identify activity. Their visibility and definitions vary by environment, placement, and provider. A zero in a report may mean none was detected, not that none existed.</p>
  <p>The <a href="https://www.mediaratingcouncil.org/standards-and-guidelines">Media Rating Council standards and guidelines</a> include resources on media measurement and invalid traffic. Ask providers which standard and current accreditation scope apply to the service you intend to use.</p>
- <p>We haven't tested detection products for this guide. If your investigation reveals a broader measurement gap, compare the data and reporting options in our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>.</p>
+ <p>I haven't tested detection products for this guide. If your investigation reveals a broader measurement gap, compare the data and reporting options in my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>.</p>
 
  <h2 id="scope">What should you map before investigating?</h2>
  <p>Record the campaign, dates, budget, buying platform, agency, placement, device or environment, creative, and destination. Identify who purchased the inventory and who can provide the relevant reports.</p>
@@ -142,6 +145,7 @@ const structuredData = {
  <li><a href="https://iabtechlab.com/ads-txt/">IAB Tech Lab: ads.txt</a>, for authorized digital seller information.</li>
  <li><a href="https://iabtechlab.com/sellers-json/">IAB Tech Lab: sellers.json</a>, for supply-chain transparency information.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

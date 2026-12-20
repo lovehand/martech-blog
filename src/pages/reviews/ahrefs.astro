@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
 const title = "Ahrefs Review: SEO Features, Pricing, and Fit";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Ahrefs" }]
@@ -22,21 +25,23 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Ahrefs</span></nav>
     <span class="eyebrow">SEO software review</span>
     <h1>Ahrefs review: SEO features, pricing, and fit</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Ahrefs combines keyword research, backlink reports, site audits, and rank tracking. It is worth considering when those reports answer a specific question for your team. Compare its project, user, and usage limits with your real workload before paying for a plan.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#overview">Overview</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#backlinks">Backlinks</a></li><li><a href="#keywords">Keywords</a></li><li><a href="#audit">Site Audit</a></li><li><a href="#tracking">Tracking</a></li><li><a href="#fit">Fit and alternatives</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>You can spend hours collecting SEO metrics without knowing which page to improve next. The better starting point is a question: which links still exist, which search queries bring your site visitors, or which technical issue prevents an important page from being used?</p>
-    <p>This review uses Ahrefs' public product and pricing information checked December 13, 2026. We did not independently test the software or assign it a score. Vendor estimates are not a substitute for your own analytics or a live check of a page.</p>
+    <p>This review uses Ahrefs' public product and pricing information checked December 13, 2026. I did not independently test the software or assign it a score. Vendor estimates are not a substitute for your own analytics or a live check of a page.</p>
 
     <h2 id="overview">What does Ahrefs do?</h2>
     <p>Ahrefs offers tools for researching search terms, websites, and backlinks, as well as auditing a site and tracking selected keywords. Its <a href="https://ahrefs.com/site-explorer">Site Explorer page</a> describes reports on organic search, links, and paid search activity. Data and reports available to you depend on the plan.</p>
     <p>A site owner might use the free offering to investigate their own verified website. A consultant might also need reports for client or competitor sites, exports, and enough users for the team. Those are different purchasing requirements, even if both users begin by researching the same keyword.</p>
     <p>Ahrefs has its own data and metrics. Treat a traffic figure for another website as an estimate, not that site's analytics. A backlink report is an index of links the tool has found, not proof that it has found every link or that every listed link still works today.</p>
-    <p>For a broader shortlist, see our <a href="/best-tools/seo-software/">SEO software guide</a>. Our <a href="/comparisons/ahrefs-vs-moz/">Ahrefs vs Moz comparison</a> examines a head-to-head choice.</p>
+    <p>For a broader shortlist, see my <a href="/best-tools/seo-software/">SEO software guide</a>. My <a href="/comparisons/ahrefs-vs-moz/">Ahrefs vs Moz comparison</a> examines a head-to-head choice.</p>
 
     <h2 id="pricing">How much does Ahrefs cost?</h2>
     <p>On the <a href="https://ahrefs.com/pricing">Ahrefs pricing page</a> reviewed December 13, 2026, Starter is listed at $29 per month, while Lite, Standard, and Advanced are shown at $129, $249, and $449 per month respectively with monthly billing. Enterprise requires a sales discussion. Listed prices exclude tax.</p>
@@ -57,7 +62,7 @@ const structuredData = {
     <h2>What can you do with Ahrefs Free?</h2>
     <p>Ahrefs describes its free offering for verified websites on its <a href="https://ahrefs.com/webmaster-tools">Webmaster Tools page</a>. It says the offering is now called Ahrefs Free and includes limited access to Site Audit and Site Explorer for sites you verify.</p>
     <p>At the time reviewed, the page lists 5,000 Site Audit crawl credits per verified project per month and says up to 1,000 backlinks or keywords can be shown at once. Check the current terms and the definition of a verified site. Free access to your own site is not the same as a paid competitor-research plan.</p>
-    <p>Use a free account to investigate an issue on a site you control, then compare the result with your own records. For search performance, Google Search Console provides first-party information about your own Google Search traffic. Our <a href="/blog/google-search-console-monthly-review/">monthly Search Console review</a> explains how to turn that information into actions.</p>
+    <p>Use a free account to investigate an issue on a site you control, then compare the result with your own records. For search performance, Google Search Console provides first-party information about your own Google Search traffic. My <a href="/blog/google-search-console-monthly-review/">monthly Search Console review</a> explains how to turn that information into actions.</p>
     <p>Before upgrading, write down the specific report or task the free limits do not support. A paid plan makes more sense when it answers a recurring business question than when it simply produces more metrics.</p>
 
     <h2 id="backlinks">How should you use Ahrefs backlink reports?</h2>
@@ -76,7 +81,7 @@ const structuredData = {
     <p>Begin with a customer question and inspect the search results for the relevant location. Are the visible results product pages, tutorials, comparisons, or something else? If your planned page answers a different question, a high volume estimate is not a reason to publish it unchanged.</p>
     <p>Compare a keyword with existing pages on your site before creating another one. One useful article can answer several closely related questions. If two proposed pages would compete for the same intent, consider improving the existing page instead of splitting the topic.</p>
     <p>Search volume and difficulty are estimates produced under a vendor's method. Check the date, country, and data source behind a report. A low estimated difficulty is not a guarantee of ranking, and a high figure does not establish that a specific page has no chance.</p>
-    <p>Prioritize topics that connect a real reader need with evidence your team can provide. Our <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> covers intent, existing coverage, and prioritization without relying on a single score.</p>
+    <p>Prioritize topics that connect a real reader need with evidence your team can provide. My <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> covers intent, existing coverage, and prioritization without relying on a single score.</p>
 
     <h2 id="audit">What can Site Audit tell you?</h2>
     <p>Ahrefs says Site Audit crawls a website for technical and on-page issues. A crawl is a useful inventory, but its findings need context: a redirect can be intentional, and a page excluded from indexing may be excluded for a good reason.</p>
@@ -90,7 +95,7 @@ const structuredData = {
     <p>Connect movement to a useful business question. A ranking increase for a term with little relevance may not matter as much as an important page receiving qualified inquiries. Review search performance and conversions alongside rankings rather than treating a position as the goal.</p>
     <p>Ahrefs also lists AI prompt checks and sells Brand Radar separately. Its pricing page defines one check as tracking one prompt on one platform in one location. For example, checking ten prompts across two platforms and one location uses 20 checks per run under that definition; verify settings and billing before scheduling repeated checks.</p>
     <p>A selected prompt set cannot show every answer an assistant gives, every mention, or every visit. Ask what is sampled, when it is checked, which locations and platforms are covered, and how the vendor defines a mention or citation. Do not treat an observed mention as a guarantee of a future recommendation.</p>
-    <p>For traffic to your own site, compare the reports available in your analytics tools with the referral limitations described in our <a href="/blog/seo-visibility/">SEO visibility guide</a>. Do not add a vendor's visibility metric to actual visits as though they measure the same thing.</p>
+    <p>For traffic to your own site, compare the reports available in your analytics tools with the referral limitations described in my <a href="/blog/seo-visibility/">SEO visibility guide</a>. Do not add a vendor's visibility metric to actual visits as though they measure the same thing.</p>
 
     <h2>How can you test the workflow before committing?</h2>
     <p>Pick one task from each area your team expects to use. For backlinks, inspect a competitor page and verify several referring pages. For technical work, find and check a known broken internal link. For keywords, document the intent behind a query and compare it with an existing page.</p>
@@ -118,5 +123,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <p>Ahrefs pages reviewed December 13, 2026: <a href="https://ahrefs.com/pricing">plans, pricing, and usage terms</a>, <a href="https://ahrefs.com/site-explorer">Site Explorer</a>, and <a href="https://ahrefs.com/webmaster-tools">Ahrefs Free for verified websites</a>. Product statements come from vendor materials, not independent hands-on testing.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

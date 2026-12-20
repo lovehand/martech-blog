@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized product comparison is completed.
 const title = "Klaviyo vs Omnisend: Ecommerce Email and SMS";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Klaviyo" }, { "@type": "SoftwareApplication", name: "Omnisend" }]
@@ -22,15 +25,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Klaviyo vs Omnisend</span></nav>
     <span class="eyebrow">Ecommerce marketing comparison</span>
     <h1>Klaviyo vs Omnisend: Ecommerce email, SMS, and push</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Both platforms offer ecommerce email and SMS, but their push channels, pricing definitions, and migration options differ. Consider Klaviyo for mobile app push and eligible predictive analytics; consider Omnisend for browser-based web push. Compare your own contact volumes and workflows before deciding.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Comparison</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#channels">Channels</a></li><li><a href="#automation">Automation</a></li><li><a href="#segments">Segmentation</a></li><li><a href="#reporting">Reporting</a></li><li><a href="#migration">Migration</a></li><li><a href="#pilot">Pilot checklist</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>A new email tool should make it easier to reach customers without breaking existing messages or losing track of consent. The challenge is that a low entry price tells you little about the cost of your actual list, while a feature checklist rarely shows whether a workflow will work with your store.</p>
-    <p>We reviewed vendor documentation and pricing on December 13, 2026. We did not independently test either product. Features, availability, billing, and migration terms can change, so confirm the details for your account before purchasing.</p>
+    <p>I reviewed vendor documentation and pricing on December 13, 2026. I did not independently test either product. Features, availability, billing, and migration terms can change, so confirm the details for your account before purchasing.</p>
 
     <h2 id="comparison">How do Klaviyo and Omnisend compare?</h2>
     <p>Use this table to identify questions for a trial or demo. The plans are not equivalent packages, and the right answer depends on the channels, customer data, and support your team needs.</p>
@@ -45,17 +50,17 @@ const structuredData = {
         <tr><th scope="row">Check before buying</th><td>Profile definitions, mobile-message costs, and app requirements.</td><td>Billable contacts, renewal pricing, and the web push allowance.</td></tr>
       </tbody>
     </table></div>
-    <p>For a broader shortlist, see our <a href="/best-tools/email-marketing/">email marketing platforms guide</a>. A broader comparison is useful when your team also needs a CRM, a newsletter platform, or capabilities beyond an ecommerce store.</p>
+    <p>For a broader shortlist, see my <a href="/best-tools/email-marketing/">email marketing platforms guide</a>. A broader comparison is useful when your team also needs a CRM, a newsletter platform, or capabilities beyond an ecommerce store.</p>
 
     <h2 id="pricing">How do pricing and contact limits differ?</h2>
-    <p>As reviewed, <a href="https://www.klaviyo.com/pricing">Klaviyo's pricing page</a> lists its free plan for up to 250 active profiles and 500 emails per month, with $5 of mobile messages. Its paid Email plan starts at $20 per month for 500 active profiles. The price increases with profile counts; mobile-message costs depend on usage. Our <a href="/reviews/klaviyo/">Klaviyo review</a> covers plan and integration questions in more detail.</p>
+    <p>As reviewed, <a href="https://www.klaviyo.com/pricing">Klaviyo's pricing page</a> lists its free plan for up to 250 active profiles and 500 emails per month, with $5 of mobile messages. Its paid Email plan starts at $20 per month for 500 active profiles. The price increases with profile counts; mobile-message costs depend on usage. My <a href="/reviews/klaviyo/">Klaviyo review</a> covers plan and integration questions in more detail.</p>
     <p><a href="https://www.omnisend.com/pricing/">Omnisend's pricing page</a> lists a free plan for up to 250 contacts, 500 monthly emails, and 500 web push notifications. Its page also displayed paid-plan prices with a three-month upfront promotion. Confirm the price after the promotion ends and the applicable contact tier.</p>
     <p>The word <em>contact</em> does not necessarily mean the same thing on both invoices. Omnisend says its billable count includes subscribers and non-subscribers who received automated messages, but excludes unsubscribed contacts. Klaviyo describes active profiles as people you can market to. Ask each vendor how its definition applies to your database and chosen channels.</p>
     <p>SMS prices require another calculation. Omnisend's displayed starting SMS rate applies to high-volume US sends, not every message in every country. Klaviyo's page says mobile-message costs depend on the product, country, and volume. A budget needs the countries you serve and a realistic estimate of sends, not a single headline rate.</p>
     <h3>How can you request comparable quotes?</h3>
     <p>Give both vendors the same snapshot: contact counts by subscription status and channel, expected monthly email sends, SMS destinations, and the number of people who need access. Ask about add-ons, taxes, overages, contract length, and what happens if a busy month pushes you into another tier.</p>
     <p>Request a second estimate for a larger list and a seasonal peak. Record the quote date, renewal price, and billing frequency. If a necessary integration or push channel needs a separate tool, include that expense and the work required to maintain it.</p>
-    <p>Neither a free plan nor an introductory discount proves which product is cheaper for your business. Choose the combination that supports the required workload at a cost you understand. You can use our <a href="/tools/email-marketing-roi-calculator/">email marketing ROI calculator</a> to examine costs against your own estimated incremental benefit, without treating attributed revenue as proof of impact.</p>
+    <p>Neither a free plan nor an introductory discount proves which product is cheaper for your business. Choose the combination that supports the required workload at a cost you understand. You can use my <a href="/tools/email-marketing-roi-calculator/">email marketing ROI calculator</a> to examine costs against your own estimated incremental benefit, without treating attributed revenue as proof of impact.</p>
 
     <h2 id="channels">What is the difference between mobile and web push?</h2>
     <p>Both platforms offer email and SMS, but their push options are not interchangeable. <a href="https://help.klaviyo.com/hc/en-us/articles/22334048422683">Klaviyo's mobile push guide</a> describes notifications sent by a mobile app and says native browser-based web push is not supported.</p>
@@ -68,7 +73,7 @@ const structuredData = {
     <p>Pick one real task, such as a welcome sequence or an abandoned-checkout reminder. Ask each vendor to show the event that starts it, the data passed from your store, the waiting period, and the conditions that stop a message. Confirm that someone who buys after abandoning a checkout will not receive an inappropriate reminder.</p>
     <p>Then inspect the exceptions. What happens when a product is unavailable, an email address is suppressed, or the purchase event arrives late? Can your team see why a person entered or skipped the workflow? A builder that handles your actual exceptions may be more valuable than one with a longer feature list.</p>
     <p>Review the message itself on a small screen. Product names, images, discounts, links, sender identity, and unsubscribe options all need to be correct. An automation that sends reliably but contains an expired offer still creates work for support.</p>
-    <p>Our <a href="/blog/email-automation-workflows/">email automation workflow guide</a> covers planning triggers, exclusions, and measurement. Use it to prepare the same test for both vendors rather than judging a generic demo.</p>
+    <p>My <a href="/blog/email-automation-workflows/">email automation workflow guide</a> covers planning triggers, exclusions, and measurement. Use it to prepare the same test for both vendors rather than judging a generic demo.</p>
 
     <h2 id="segments">How do the segmentation tools differ?</h2>
     <p>Both vendors describe behavior-based segmentation and AI-assisted segment creation. Ask each to build an audience from the same available fields, then inspect the definition and sample members. Similar labels do not establish that the same people qualify.</p>
@@ -129,5 +134,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <p>Vendor pages reviewed December 13, 2026: <a href="https://www.klaviyo.com/pricing">Klaviyo pricing</a>, <a href="https://www.klaviyo.com/features">Klaviyo features</a>, <a href="https://help.klaviyo.com/hc/en-us/articles/22334048422683">Klaviyo push documentation</a>, <a href="https://help.klaviyo.com/hc/en-us/articles/360020919731">Klaviyo predictive analytics</a>, <a href="https://help.klaviyo.com/hc/en-us/articles/115005248128">Klaviyo attribution</a>, <a href="https://help.klaviyo.com/hc/en-us/articles/115002053752">Klaviyo contact import</a>, <a href="https://www.omnisend.com/pricing/">Omnisend pricing</a>, <a href="https://www.omnisend.com/features/">Omnisend features</a>, and <a href="https://support.omnisend.com/en/articles/3824045-migrate-from-klaviyo-to-omnisend">Omnisend migration guidance</a>.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

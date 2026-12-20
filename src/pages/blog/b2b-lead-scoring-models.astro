@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2B Lead Scoring Models: A Practical Guide";
 const description = "Compare B2B lead scoring models and learn how to combine fit and engagement, set thresholds, involve sales, and review results as your business changes.";
@@ -10,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/b2b-lead-scoring-models/",
  datePublished: "2026-11-30",
- dateModified: "2026-11-30",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -28,8 +30,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">B2B Lead Scoring Models</span></nav>
  <span class="eyebrow">Sales & marketing alignment</span>
  <h1>Build a lead score sales can act on</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A lead reaches the top of the queue because someone opened three emails, while a direct pricing question waits. Lead scoring helps teams prioritize inquiries, but the rules need to reflect what sales can act on. Compare four approaches and test a sample model before relying on its scores.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div>
  </section>
 
@@ -296,7 +299,7 @@ const structuredData = {
  <h2 id="tools">Tools that do lead scoring</h2>
 
  <p>Some CRM and marketing automation platforms offer rule-based scoring, predictive features, or both. Availability and limits vary by product and plan. Ask vendors to demonstrate fit and engagement scores, expiration rules, CRM handoffs, reporting, and how sales can override a result.</p>
-  <p>Compare the options in our <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
+  <p>Compare the options in my <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
 
   <h2 id="fit-vs-intent">Fit and intent are different signals</h2>
   <p>A common scoring mistake is treating a high company-fit score as proof that someone is ready to buy. Fit tells you whether a prospect matches your ideal customer; engagement tells you whether they are actually interested right now. A VP at a target company who has never visited your site is a strong fit but low intent. An engaged website visitor from a tiny non-target firm is high intent but poor fit. Both can score highly on a single combined number for very different reasons.</p>
@@ -335,6 +338,7 @@ const structuredData = {
 
  <details><summary>What if my lead scoring is too harsh?</summary><p>If useful leads fall below the handoff threshold, consider lowering it or revising the scoring rules. If too many leads qualify for the team's capacity, consider raising it after checking the evidence. Keep a direct-request override in either case.</p></details>
  </div>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

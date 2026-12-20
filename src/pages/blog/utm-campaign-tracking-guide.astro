@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "UTM Campaign Tracking: Naming Conventions and Examples";
 const description = "Build consistent UTM campaign URLs, choose source and medium values, and review campaign traffic in Google Analytics with a clear naming system.";
@@ -10,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/utm-campaign-tracking-guide/",
  datePublished: "2026-11-27",
- dateModified: "2026-12-08",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -28,8 +30,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">UTM campaign tracking</span></nav>
  <span class="eyebrow">Campaign measurement</span>
  <h1>UTM campaign tracking: a practical naming guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">UTM campaign tracking helps you identify visits from tagged links. But inconsistent labels can split one campaign across your reports. Set a naming standard, test each link, and give someone ownership of the process.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
+
  </div>
  </section>
 
@@ -116,7 +119,7 @@ const structuredData = {
  <p>Google documents a fallback case where, if the ad click identifier cannot be used and any UTM is present, Analytics derives all cross-channel traffic-source values from UTMs.</p>
  <p>In that case, missing UTM fields can appear as “(not set).” Do not add a partial UTM tag to an auto-tagged campaign without checking how your property reports it.</p>
  <p>After launch, review campaign, source, and medium in the Traffic acquisition report. Check that the right values appear under the expected channel. Don't mistake test traffic for campaign performance.</p>
- <p>For broader measurement context, read our <a href="/best-tools/analytics-attribution/">marketing analytics and attribution guide</a>.</p>
+ <p>For broader measurement context, read my <a href="/best-tools/analytics-attribution/">marketing analytics and attribution guide</a>.</p>
  <h3>Common tagging problems</h3>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Problem</th><th scope="col">Why it causes trouble</th><th scope="col">Prevention</th></tr></thead>
@@ -148,6 +151,7 @@ const structuredData = {
  <li><a href="https://ga-dev-tools.web.app/ga4/campaign-url-builder/" rel="noopener" target="_blank">Google Analytics Campaign URL Builder</a></li>
  <li><a href="https://support.google.com/analytics/answer/6366371?hl=en" rel="noopener" target="_blank">Google Analytics: avoid sending personally identifiable information</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

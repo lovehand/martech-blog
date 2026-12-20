@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Case Studies: Build Credible Stories";
 const description = "Create content marketing case studies with customer permission, clear context, verified outcomes, honest limitations, and a useful reader takeaway.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing case studies</span></nav>
  <span class="eyebrow">Customer evidence</span>
  <h1>How to create content marketing case studies readers can trust</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A useful case study shows what a customer was trying to do, the choices they made, and the outcomes the evidence supports. Start with a relevant situation and permission to discuss it. Then verify the details, explain the limits, and give readers a takeaway they can apply.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -40,7 +43,7 @@ const structuredData = {
  <h2 id="definition">What is a content marketing case study?</h2>
  <p>A case study is an account of a particular situation, the choices and work involved, and the outcomes you can substantiate. In marketing, it can help a reader understand how another organization approached a problem and decide which parts might apply to their own situation. It is not a promise that another customer will get the same outcome.</p>
  <p>A good case study answers practical questions: What was the customer trying to do? What constraints mattered? What did the people involved actually change? How was the outcome observed, and what remains uncertain? Those details make the story more useful than a headline that names a result without explaining how it was measured.</p>
- <p>Case studies can take the form of a written page, an interview, a video, or a short sales resource. This guide focuses on collecting and presenting customer evidence. For public examples from several organizations, see our <a href="/blog/b2b-content-marketing-examples/">B2B content marketing examples</a>; for the broader narrative technique, see <a href="/blog/content-marketing-storytelling/">content marketing storytelling</a>.</p>
+ <p>Case studies can take the form of a written page, an interview, a video, or a short sales resource. This guide focuses on collecting and presenting customer evidence. For public examples from several organizations, see my <a href="/blog/b2b-content-marketing-examples/">B2B content marketing examples</a>; for the broader narrative technique, see <a href="/blog/content-marketing-storytelling/">content marketing storytelling</a>.</p>
  <p>Content Marketing Institute's <a href="https://contentmarketinginstitute.com/content-creation-distribution/3-tips-to-create-case-studies-that-turn-prospects-into-buyers-examples">case study discussion</a>, published June 14, 2023, emphasizes presenting the customer's situation and choices rather than only the vendor's product. The examples are useful for thinking about perspective, but they do not establish that the same structure will produce a particular sales result for another business.</p>
 
  <h2 id="selection">Which customer or project should you feature?</h2>
@@ -98,7 +101,7 @@ const structuredData = {
  <h2 id="distribution">How should you share and use a case study?</h2>
  <p>Match the distribution channel to the reader's question and the permission granted. A public page can be linked from a relevant product explanation or buying guide. A sales team can share it in response to a specific implementation question. A customer education team may find the process details useful during onboarding.</p>
  <p>Give colleagues a short usage note: the audience, the situation it addresses, the approved claims, the date checked, and where the full account lives. That prevents a nuanced story from becoming a decontextualized slide that promises the same result to every prospect. Make it easy for the person sharing the case to find its limitations as well as its highlights.</p>
- <p>When adapting the material, check permissions again. An approved written quote does not necessarily authorize an edited audio clip or a customer logo in an advertisement. Keep the conditions and attribution near a claim, even in a short social post. Our <a href="/blog/content-distribution-strategy/">content distribution guide</a> covers planning channel roles and ownership.</p>
+ <p>When adapting the material, check permissions again. An approved written quote does not necessarily authorize an edited audio clip or a customer logo in an advertisement. Keep the conditions and attribution near a claim, even in a short social post. My <a href="/blog/content-distribution-strategy/">content distribution guide</a> covers planning channel roles and ownership.</p>
  <p>Measure use against the original purpose. You might observe visits to the page, requests for an implementation discussion, or feedback from colleagues who shared it. Those observations can help you improve the resource, but they do not establish that the case study caused a contract. Use the <a href="/blog/content-marketing-measurement/">measurement guide</a> to define what each observation can and cannot tell you.</p>
 
  <h2 id="maintenance">How do you keep a case study accurate after publication?</h2>
@@ -111,6 +114,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://contentmarketinginstitute.com/content-creation-distribution/3-tips-to-create-case-studies-that-turn-prospects-into-buyers-examples">Content Marketing Institute: Case studies and customer-centered storytelling</a>, June 14, 2023.</li><li><a href="https://www.w3.org/WAI/tutorials/images/">W3C Web Accessibility Initiative: Images tutorial</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

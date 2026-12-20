@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "CRM Implementation Checklist: Rollout Guide";
 const description = "Follow this CRM implementation checklist to plan process design, data cleanup, configuration, migration, piloting, training, and adoption.";
@@ -10,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/crm-implementation-checklist/",
  datePublished: "2026-11-27",
- dateModified: "2026-12-07",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -28,8 +30,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">CRM implementation</span></nav>
  <span class="eyebrow">CRM operations</span>
  <h1>CRM implementation checklist: a practical rollout plan</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your new CRM is ready, but the sales team cannot find the notes it needs to follow up. A rollout involves more than importing contacts. Define ownership, prepare the records, test the handoffs, and give people time to practice before moving everyone across.</p>
-  <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-07">December 7, 2026</time></strong></span></div>
+
  </div>
  </section>
 
@@ -46,7 +49,7 @@ const structuredData = {
 
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Begin with the team's process and users: agree on records and stages, clean and map data, test representative records, then pilot daily workflows. Expand only when users can complete the work and trust the reports. This vendor-neutral checklist can guide selection too; see our <a href="/best-tools/crm-software/">CRM software buying guide</a> if you have not chosen a product.</p>
+  <p><strong>Practical takeaway:</strong> Begin with the team's process and users: agree on records and stages, clean and map data, test representative records, then pilot daily workflows. Expand only when users can complete the work and trust the reports. This vendor-neutral checklist can guide selection too; see my <a href="/best-tools/crm-software/">CRM software buying guide</a> if you have not chosen a product.</p>
   </div>
   <figure class="article-figure">
   <img src="/assets/images/editorial/crm-implementation-workflow.svg" alt="Diagram of a CRM rollout from goal setting and data preparation to pilot, launch, and adoption." width="1200" height="560" loading="lazy" decoding="async" />
@@ -200,8 +203,9 @@ const structuredData = {
  <p>The steps above are editorial recommendations, not a vendor-specific implementation test. HubSpot's CRM selection guide also discusses post-selection best practices and long-term CRM use:</p>
  <ul>
  <li><a href="https://blog.hubspot.com/sales/crm-software-evaluation-guide" rel="noopener" target="_blank">HubSpot: CRM selection and best practices after choosing a platform</a></li>
- <li><a href="/best-tools/crm-software/">Our CRM software buying guide</a></li>
+ <li><a href="/best-tools/crm-software/">My CRM software buying guide</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

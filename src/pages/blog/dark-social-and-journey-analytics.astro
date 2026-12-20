@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Dark Social & Customer Journey Analytics: A Practical Guide";
 const description = "Measure dark social without guessing. Use UTMs, self-reported attribution, CRM context, and privacy-aware journey analysis to improve reporting today.";
@@ -13,7 +15,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-01",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -36,8 +38,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Dark social</span></nav>
  <span class="eyebrow">Customer journey analytics</span>
  <h1>Dark social and customer journey analytics: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A buyer says a colleague shared your guide in a private Slack group, but your analytics report calls the visit direct. That gap is real, but it does not mean every unattributed visit came from private sharing. Build a measurement approach that separates observed sources from estimates and customer-reported influence.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -75,7 +78,7 @@ const structuredData = {
  <p>Third, keep observed and inferred data separate. Store campaign parameters in their own fields. Record a survey answer as self-reported. Keep a model estimate or sales note distinct from event-level analytics.</p>
  <p>Fourth, assign an owner. Someone should maintain UTM conventions, review form fields, spot direct-traffic anomalies, and explain the limits of reporting. Without an owner, the measurement system decays as new channels and campaigns appear.</p>
  <p>Fifth, decide how the evidence will change an action. If a report cannot affect a campaign, budget, or content decision, do not collect extra personal data just to fill a dashboard. Ask whether an aggregate trend is enough.</p>
- <p>Use this framework alongside our <a href="/blog/marketing-attribution-models/">marketing attribution guide</a> and <a href="/blog/first-party-and-zero-party-data/">first-party and zero-party data guide</a>. Each explains a different part of measurement and customer information.</p>
+ <p>Use this framework alongside my <a href="/blog/marketing-attribution-models/">marketing attribution guide</a> and <a href="/blog/first-party-and-zero-party-data/">first-party and zero-party data guide</a>. Each explains a different part of measurement and customer information.</p>
 
  <h2 id="utm">How do UTM parameters help without overstating?</h2>
  <p>UTM parameters label links you control so analytics can report the source, medium, campaign, and content associated with a visit. Google's documentation recommends consistent campaign tagging and explains how those values appear in traffic reports.</p>
@@ -102,8 +105,8 @@ const structuredData = {
  <p>Use cohort analysis to compare groups over time. A cohort defined by signup month or campaign can help describe later behavior. It still does not prove that the campaign caused the difference, because groups may have started with different intentions or needs.</p>
  <p>Use experiments where the decision justifies them. A holdout, randomized test, or geographic comparison can estimate the effect of a campaign under suitable conditions. Design the test with analytics and business owners and document assumptions before launch.</p>
  <p>Respect consent and minimize data. Set retention windows, role-based access, and deletion procedures. A journey report should not retain identifiable event-level information indefinitely just because storage is inexpensive.</p>
- <p>For implementation choices, our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> compares tool categories. The <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains when a comparison can answer a causal question.</p>
- <p>When journey evidence has to reach sales, review how your CRM handles source context and records. Our <a href="/reviews/hubspot/">HubSpot review</a> discusses CRM and marketing reporting as one product-evaluation example.</p>
+ <p>For implementation choices, my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> compares tool categories. The <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains when a comparison can answer a causal question.</p>
+ <p>When journey evidence has to reach sales, review how your CRM handles source context and records. My <a href="/reviews/hubspot/">HubSpot review</a> discusses CRM and marketing reporting as one product-evaluation example.</p>
 
  <h2 id="reporting">How should you report uncertainty to leadership?</h2>
  <p>Begin with what is directly observed. A campaign parameter was present, a form was submitted, or a customer selected a source in a survey. Then identify which parts are modeled, inferred, or missing.</p>
@@ -147,6 +150,7 @@ const structuredData = {
  <li><a href="/affiliate-disclosure/">Affiliate disclosure and review standards</a></li>
  </ul>
  <p>Google Analytics behavior and campaign tagging details were checked against current documentation on December 1. This guide distinguishes observable data from estimates; no tool can reconstruct every private conversation.</p>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

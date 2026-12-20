@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations after an authorized hands-on evaluation.
 const title = "Enterprise CRM Software: Compare Governance and Cost";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +24,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Enterprise CRM software</span></nav>
     <span class="eyebrow">Software buying guide</span>
     <h1>Enterprise CRM software: Compare governance, integration, and cost</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Enterprise CRM software must support more than a sales pipeline. Compare how teams share records, control access, connect business systems, deploy changes, and support the platform after launch.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Compare options</a></li><li><a href="#salesforce">Salesforce</a></li><li><a href="#dynamics">Dynamics 365</a></li><li><a href="#zoho">Zoho CRM</a></li><li><a href="#governance">Governance</a></li><li><a href="#trial">Evaluation</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
@@ -30,7 +35,7 @@ const structuredData = {
   <article class="article prose">
     <p>Sales, service, finance, and regional partners may all work with the same customer. Each group needs different information and access. A polished demo means little if your team cannot manage permissions or maintain connections.</p>
     <p>Compare Salesforce Sales Cloud, Microsoft Dynamics 365 Sales, and Zoho CRM against those needs. Consider your team structure, existing systems, data policies, and available administrators.</p>
-    <p>We reviewed vendor pages on December 13, 2026. We did not independently test these products or rank them. Prices, plans, and terms can change; confirm the complete quote and configuration before buying. Our next review is due by March 2027.</p>
+    <p>I reviewed vendor pages on December 13, 2026. I did not independently test these products or rank them. Prices, plans, and terms can change; confirm the complete quote and configuration before buying. My next review is due by March 2027.</p>
 
     <h2 id="comparison">Which enterprise CRM platforms should you compare?</h2>
     <p>Use this table to select demonstrations. The price shown is a published signal for one product or edition, not the cost of a complete enterprise deployment.</p>
@@ -40,7 +45,7 @@ const structuredData = {
       <tr><th scope="row">Zoho CRM</th><td>Teams evaluating configurable CRM and different organization and team user types.</td><td>The retrieved pricing display did not show usable US dollar amounts.</td><td>User rights, edition limits, security, integration, and regional quote.</td></tr>
     </tbody></table></div>
     <p>Reviewed December 13, 2026: <a href="https://www.salesforce.com/sales/pricing/">Salesforce</a>, <a href="https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing">Microsoft</a>, and <a href="https://www.zoho.com/crm/zohocrm-pricing.html">Zoho</a>. Prices shown are US dollars and exclude applicable taxes, additional products, implementation, and other charges.</p>
-    <p>For a broader selection, see our <a href="/best-tools/crm-software/">CRM software guide</a>. Manufacturing organizations can also compare <a href="/best-tools/crm-for-manufacturing/">manufacturing CRM and ERP handoffs</a>.</p>
+    <p>For a broader selection, see my <a href="/best-tools/crm-software/">CRM software guide</a>. Manufacturing organizations can also compare <a href="/best-tools/crm-for-manufacturing/">manufacturing CRM and ERP handoffs</a>.</p>
 
     <h2>What makes a CRM an enterprise buying decision?</h2>
     <p>Complexity matters more than a fixed user count. Even a small sales team may need controls across regions, partners, or regulated data.</p>
@@ -81,7 +86,7 @@ const structuredData = {
     <p>Use a fictional parent company with two subsidiaries in different regions. Assign different owners and opportunities, then ask for a consolidated report that does not expose restricted details to an unauthorized regional user.</p>
     <p>Test an acquisition or change in hierarchy. Determine whether historical opportunities, contracts, and reports keep the context needed by finance and sales. Ask how duplicate records are reviewed and whether a mistaken merge can be corrected.</p>
     <p>Agree on a data steward for shared fields such as legal name and account identifier. Local teams may need additional fields, but a shared definition prevents the same label from meaning different things across reports.</p>
-    <p>For the general customer-record process, read our <a href="/blog/crm-database-guide/">CRM database guide</a>. The enterprise question is how those records are governed when multiple teams and systems can change them.</p>
+    <p>For the general customer-record process, read my <a href="/blog/crm-database-guide/">CRM database guide</a>. The enterprise question is how those records are governed when multiple teams and systems can change them.</p>
 
     <h2>How should integrations be evaluated?</h2>
     <p>Evaluate each integration as a maintained product with an owner, documented behavior, and a recovery process. A vendor logo does not establish field coverage, direction, timing, or licensing.</p>
@@ -154,5 +159,6 @@ const structuredData = {
       <li><a href="https://www.zoho.com/crm/zohocrm-pricing.html">Zoho CRM pricing and user types</a> and <a href="https://www.zoho.com/crm/enterprise/">enterprise CRM overview</a>, reviewed December 13, 2026.</li>
     </ul>
     <p>Use one cross-team account scenario to compare the shortlisted systems. Select the design your organization can govern and support, not simply the edition with the most features.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized product comparison is completed.
 const title = "Segment vs RudderStack: Pricing and CDP Workflows";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Twilio Segment" }, { "@type": "SoftwareApplication", name: "RudderStack" }]
@@ -22,15 +25,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Segment vs RudderStack</span></nav>
     <span class="eyebrow">Customer data comparison</span>
     <h1>Segment vs RudderStack: Pricing and customer data workflows</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Twilio Segment offers event pipelines and a CDP with unified profiles; RudderStack offers event pipelines and warehouse-based profile tools. Compare the specific products, plan limits, data handling, and operating work your team needs rather than relying on an all-in-one versus warehouse-only label.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Comparison</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#identity">Identity</a></li><li><a href="#activation">Activation</a></li><li><a href="#governance">Governance</a></li><li><a href="#pilot">Pilot</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>If marketing wants a usable audience and engineering wants reliable data, a platform demonstration should show how a record moves from its source to the destination and what happens when something fails. A long connector list is not enough.</p>
-    <p>We reviewed vendor documentation and pricing on December 13, 2026. We did not independently test either product, its integrations, or its performance. Prices and entitlements can change; confirm the proposed plan and contract with each vendor.</p>
+    <p>I reviewed vendor documentation and pricing on December 13, 2026. I did not independently test either product, its integrations, or its performance. Prices and entitlements can change; confirm the proposed plan and contract with each vendor.</p>
 
     <h2 id="comparison">How do Segment and RudderStack compare?</h2>
     <p>Both vendors offer collection and warehouse-related workflows, but the quoted entry plans are not equivalent to their complete identity and activation offerings. Start by identifying the job you need.</p>
@@ -80,7 +85,7 @@ const structuredData = {
     <p>Twilio describes Unify as matching source data into profiles and syncing or activating those profiles. RudderStack describes Profiles as using declared identity rules and warehouse models. Confirm which identifiers, matching controls, profile outputs, and review tools are included in each quote.</p>
     <p>Test both false merges and missed matches. A shared household email, an employee using two devices, and a changed customer identifier can create different problems. Agree which evidence justifies a match and how an incorrect link can be investigated or corrected.</p>
     <p>Review how the system handles anonymous events that later become associated with a known account. Ask what is retained, whether old activity can be linked, and how consent and deletion requests affect that association. Do not assume both products handle every scenario in the same way.</p>
-    <p>Use a representative, authorized test dataset rather than exporting production customer records into a trial without approval. Our <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> explains the operational decisions behind matching.</p>
+    <p>Use a representative, authorized test dataset rather than exporting production customer records into a trial without approval. My <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> explains the operational decisions behind matching.</p>
 
     <h2 id="activation">How do audience and activation workflows differ?</h2>
     <p>Twilio describes Engage as part of its CDP offering, with audience and journey capabilities. RudderStack describes Lookout as a separate product for building and activating warehouse audiences. The interface, access, and pricing depend on the product and plan.</p>
@@ -123,9 +128,10 @@ const structuredData = {
     <h3>Does RudderStack never retain customer data?</h3><p>Do not assume that. Its pricing table describes sample-event and backup retention; review the data path and contract for your deployment.</p>
     <h3>Can Segment use warehouse data?</h3><p>Yes. Twilio describes enriching Unify profiles from warehouse data and syncing profiles back to a warehouse.</p>
     <h3>Are an event and a monthly tracked user the same billing unit?</h3><p>No. Compare the vendors' definitions against your own traffic and usage before calculating a cost.</p>
-    <h3>Which product has better identity matching?</h3><p>We did not test either product. Evaluate the rules and results on representative, authorized data.</p>
+    <h3>Which product has better identity matching?</h3><p>I did not test either product. Evaluate the rules and results on representative, authorized data.</p>
 
     <h2 id="sources">Sources</h2>
     <p>Reviewed December 13, 2026: Twilio's <a href="https://www.twilio.com/en-us/products/connections/pricing">Connections pricing</a>, <a href="https://www.twilio.com/en-us/pricing/customer-data">customer data pricing</a>, and <a href="https://www.twilio.com/en-us/products/unify">Unify overview</a>; RudderStack's <a href="https://www.rudderstack.com/pricing/">pricing</a>, <a href="https://www.rudderstack.com/docs/">documentation</a>, and <a href="https://www.rudderstack.com/docs/profiles/overview/">Profiles overview</a>.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized campaign test is completed.
 const title = "ChatGPT Ads vs Google Ads: A Practical Comparison";
@@ -11,7 +13,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,15 +23,16 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">ChatGPT Ads vs Google Ads</span></nav>
     <span class="eyebrow">Paid media</span>
     <h1>ChatGPT Ads vs Google Ads: A practical comparison</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">ChatGPT Ads is a beta advertising product for eligible accounts, while Google Ads offers several established campaign types. Compare availability, placement, controls, and measurement for your business before moving budget; neither platform is a guaranteed winner.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Comparison</a></li><li><a href="#availability">Availability</a></li><li><a href="#placement">Placement</a></li><li><a href="#targeting">Targeting</a></li><li><a href="#budget">Budgets</a></li><li><a href="#measurement">Measurement</a></li><li><a href="#pilot">Pilot</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>A new ad placement can be worth testing without becoming a reason to abandon a channel that already works. The first question is whether your business can use it; the second is whether you can measure the outcome fairly enough to make a budget decision.</p>
-    <p>We reviewed OpenAI and Google documentation on December 13, 2026. We did not run campaigns or independently measure performance on either platform. Availability, policies, controls, and prices can change; confirm current terms for your account.</p>
+    <p>I reviewed OpenAI and Google documentation on December 13, 2026. I did not run campaigns or independently measure performance on either platform. Availability, policies, controls, and prices can change; confirm current terms for your account.</p>
 
     <h2 id="comparison">How do ChatGPT Ads and Google Ads differ?</h2>
     <p>ChatGPT Ads places advertisements below eligible ChatGPT responses, according to OpenAI. Google Ads supports different campaign types and placements. A comparison should use the specific inventory and objective, not assume every impression represents the same buyer intent.</p>
@@ -95,12 +98,12 @@ const structuredData = {
     <p>Its overview also says ad-review crawlers can visit landing pages with tracking parameters. Third-party analytics may classify those visits as paid traffic even though they are not billable clicks. Reconcile platform and analytics reports before interpreting a discrepancy.</p>
     <p>Define one primary outcome before launch, such as a completed qualified inquiry or an eligible purchase. Record the event definition, attribution window, reporting time zone, and exclusions for each platform. A conversion count is not automatically equivalent if the definitions differ.</p>
     <p>Cost per click can help explain traffic cost, but it does not measure customer quality or profit. Compare the number of qualified outcomes and the cost to obtain them, with enough time for delayed conversions. Do not treat attribution as proof that an ad caused a sale.</p>
-    <p>When a causal estimate matters and the business can support it, consider a suitable controlled test. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains why observed conversions and incremental conversions are different questions.</p>
+    <p>When a causal estimate matters and the business can support it, consider a suitable controlled test. My <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains why observed conversions and incremental conversions are different questions.</p>
 
     <h2>How should you prepare a landing page?</h2>
     <p>The page should match the ad's promise and let the visitor understand the offer, price or quote process, and next step. Check that the page works on mobile, loads without an error, and does not require the visitor to infer important conditions.</p>
     <p>For a lead form, test required fields, validation errors, confirmation, and the handoff to the person who will respond. A form submission event is not the same as a qualified sales opportunity. Agree on a qualification process before reporting results.</p>
-    <p>Use clear tracking parameters and document their meanings. Our <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> covers a consistent naming approach. Avoid putting sensitive personal information in URLs or passing it to analytics tools without the appropriate review.</p>
+    <p>Use clear tracking parameters and document their meanings. My <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> covers a consistent naming approach. Avoid putting sensitive personal information in URLs or passing it to analytics tools without the appropriate review.</p>
     <p>If Google Search uses final URL expansion, verify which pages are eligible and whether exclusions are needed. For ChatGPT Ads, check the exact landing page submitted for review. In both cases, assign an owner to update the page when the offer changes.</p>
 
     <h2 id="pilot">What would a cautious paid media pilot look like?</h2>
@@ -119,7 +122,7 @@ const structuredData = {
 
     <h2>Does buying ads improve organic AI visibility?</h2>
     <p>Do not assume that paying for placement causes an assistant to cite or recommend your site in an unpaid answer. Ad delivery and organic discovery are different questions, and neither a campaign nor a site change guarantees a citation.</p>
-    <p>For the unpaid side, maintain accurate pages, clear source material, and appropriate crawler access. Our <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> explains how to assess content and technical access without promising an outcome.</p>
+    <p>For the unpaid side, maintain accurate pages, clear source material, and appropriate crawler access. My <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> explains how to assess content and technical access without promising an outcome.</p>
     <p>Keep paid and organic traffic identifiable in reporting. A UTM parameter can help classify an ad click, but it does not reveal every conversation or prove why someone chose your business. Review data collection and privacy settings with the appropriate owner.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
@@ -129,9 +132,10 @@ const structuredData = {
     <h3>Can a ChatGPT daily budget spend more than its daily amount?</h3><p>OpenAI describes a daily average with published limits for an unchanged budget of up to twice the amount in a day and seven times in a week. Check current terms.</p>
     <h3>Is AI Max a separate Google Ads campaign type?</h3><p>No. Google describes it as an optimization layer within Search campaigns.</p>
     <h3>Is AI Max enabled by default for new Search campaigns?</h3><p>Google's reviewed setup guide says it is selected by default. Review and adjust the current campaign settings before launch.</p>
-    <h3>Which platform has a lower cost per customer?</h3><p>We did not run a campaign comparison. Results depend on the audience, offer, controls, measurement, and other factors.</p>
+    <h3>Which platform has a lower cost per customer?</h3><p>I did not run a campaign comparison. Results depend on the audience, offer, controls, measurement, and other factors.</p>
 
     <h2 id="sources">Sources</h2>
     <p>Reviewed December 13, 2026: <a href="https://help.openai.com/en/articles/20001207-chatgpt-ads-overview-for-advertisers">OpenAI advertiser overview</a>, <a href="https://help.openai.com/en/articles/20001220-chatgpt-ads-faq-for-advertisers">OpenAI advertiser FAQ</a>, <a href="https://help.openai.com/en/articles/20001245-ads-manager-availability-by-country">OpenAI country availability</a>, <a href="https://openai.com/policies/ad-policies/">OpenAI ad policies</a>, and Google's <a href="https://support.google.com/google-ads/answer/15909989?hl=en">AI Max setup guide</a> and <a href="https://support.google.com/google-ads/answer/15910187?hl=en">AI Max explanation</a>. Platform documentation can change.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

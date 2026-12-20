@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Social Media Campaign Examples: Lessons You Can Adapt";
 const description = "Study social media campaign examples from Apple, Spotify, and Dove, and learn what to adapt without inventing results or copying their campaigns.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Social media campaign examples</span></nav>
  <span class="eyebrow">Campaign analysis</span><h1>Social media campaign examples: three approaches worth studying</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#method">How should you read an example?</a></li><li><a href="#apple">What did Apple's photo challenge invite?</a></li><li><a href="#spotify">What does Spotify Wrapped make shareable?</a></li><li><a href="#dove">What does Dove's commitment communicate?</a></li><li><a href="#compare">How do the examples differ?</a></li><li><a href="#adapt">What can a smaller team adapt?</a></li><li><a href="#permissions">How should participation be handled?</a></li><li><a href="#measurement">What should you measure?</a></li><li><a href="#example">A small campaign example</a></li><li><a href="#plan">What should you plan before launch?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -37,9 +40,9 @@ const structuredData = {
   </div>
   <h2 id="method">How should you read a social media campaign example?</h2>
  <p>Look at what the audience could see and do, then separate that observation from the result you wish the campaign had achieved. A public post can show an invitation to participate; it cannot by itself prove a sale, a change in customer attitudes, or an incremental return.</p>
- <p>The examples below use the brands' own descriptions. Those sources are useful for identifying the activities they announce, but they are not independent audits of effectiveness. We do not have comparable campaign budgets, audience data, or causal sales results for the three programs.</p>
+ <p>The examples below use the brands' own descriptions. Those sources are useful for identifying the activities they announce, but they are not independent audits of effectiveness. I do not have comparable campaign budgets, audience data, or causal sales results for the three programs.</p>
  <p>Ask what problem each experience addresses, what participation requires, and what the organization must maintain. Then decide whether a smaller version would help your audience. Copying a visual style or hashtag without the underlying value is unlikely to answer that question.</p>
- <p>For a broader look at content programs, see our <a href="/blog/content-marketing-examples/">content marketing examples</a>. For building an actual campaign brief, use the <a href="/blog/content-marketing-campaign/">content marketing campaign guide</a>.</p>
+ <p>For a broader look at content programs, see my <a href="/blog/content-marketing-examples/">content marketing examples</a>. For building an actual campaign brief, use the <a href="/blog/content-marketing-campaign/">content marketing campaign guide</a>.</p>
 
  <h2 id="apple">What did Apple's photo challenge invite people to do?</h2>
  <p>Apple's <a href="https://www.apple.com/newsroom/2022/04/apple-unveils-the-best-photos-from-the-shot-on-iphone-macro-challenge/">2022 Shot on iPhone Macro Challenge announcement</a>, accessed December 5, describes photographers sharing macro images made with iPhone 13 Pro and iPhone 13 Pro Max. Apple says an expert panel selected 10 winning images for publication across its website, Instagram, and selected billboards.</p>
@@ -76,7 +79,7 @@ const structuredData = {
  <p>Reduce production scope without removing the protections. A small campaign still needs a clear invitation, permission for reuse, a moderator, and a way to handle an unsuitable or sensitive submission. If the team cannot provide those, choose a format that does not require public contributions.</p>
  <p>Make participation optional and accessible. Explain what happens to a response, where it may appear, and how someone can contact the team. Do not require a customer to disclose private data or endorse a product as a condition of receiving ordinary support.</p>
  <p>Consider a written answer, a short demonstration, or a checklist before commissioning a complex interactive experience. The audience's task determines the format. A simple, accurate resource can be more useful than a visually elaborate campaign with an unclear point.</p>
- <p>Our <a href="/blog/social-media-content-strategy/">social media content strategy guide</a> covers recurring channel planning. A campaign is a defined effort within that broader operating process, not a substitute for one.</p>
+ <p>My <a href="/blog/social-media-content-strategy/">social media content strategy guide</a> covers recurring channel planning. A campaign is a defined effort within that broader operating process, not a substitute for one.</p>
 
  <h2 id="permissions">How should you handle customer participation?</h2>
  <p>Before inviting submissions, specify who can participate, what they may submit, how you will select material, where it may appear, and how long you intend to use it. Have the responsible specialist review the terms and applicable platform rules.</p>
@@ -90,7 +93,7 @@ const structuredData = {
  <p>Record the source, period, audience, and definition for each measure. A platform's views, impressions, shares, and clicks represent different recorded activities. None alone proves that a person understood the message or that a sale would not have happened without the campaign.</p>
  <p>Include a quality and capacity check. If a team receives many submissions but cannot obtain permission or respond to participants, the campaign may create more work than value. If a promoted destination is inaccurate or inaccessible, fix the experience before increasing distribution.</p>
  <p>Compare like with like and note concurrent changes. A different audience, paid budget, launch date, or tracking setup can affect the result. For a decision about additional impact, consider an appropriate experiment and its limits rather than treating attribution as proof of causation.</p>
- <p>The <a href="/blog/marketing-kpis/">marketing KPI guide</a> explains how to define a decision and denominator; our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> covers causal comparisons.</p>
+ <p>The <a href="/blog/marketing-kpis/">marketing KPI guide</a> explains how to define a decision and denominator; my <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> covers causal comparisons.</p>
 
  <h2 id="example">What might a small campaign look like?</h2>
  <p>Imagine a fictional CRM consultancy that wants to help operations teams prepare for a migration. It publishes a short checklist and invites readers to send a question privately. The team does not solicit customer database screenshots or confidential project details.</p>
@@ -107,5 +110,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://www.apple.com/newsroom/2022/04/apple-unveils-the-best-photos-from-the-shot-on-iphone-macro-challenge/">Apple: Shot on iPhone Macro Challenge winners</a>, April 13, 2022, accessed December 5.</li><li><a href="https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/">Spotify: Wrapped user experience</a>, December 2, accessed December 5.</li><li><a href="https://newsroom.spotify.com/2026-12-02/2026-wrapped-for-artists-creators-authors-advertisers/">Spotify: Wrapped for creators and advertisers</a>, December 2, accessed December 5.</li><li><a href="https://www.dove.com/us/en/stories/about-dove/no-digital-distortion.html">Dove: No Digital Distortion Mark</a>, accessed December 5.</li><li><a href="https://www.dove.com/us/en/campaigns/purpose/real-beauty-pledge.html">Dove: Real Beauty Pledge</a>, accessed December 5.</li><li><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking">FTC: Endorsement Guides</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

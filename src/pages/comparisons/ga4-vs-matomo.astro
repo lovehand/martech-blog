@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add a verified observation from an authorized hands-on evaluation.
 const title = "GA4 vs Matomo: Hosting, Reporting, and Cost";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Google Analytics 4" }, { "@type": "SoftwareApplication", name: "Matomo" }]
@@ -22,15 +25,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">GA4 vs Matomo</span></nav>
     <span class="eyebrow">Analytics comparison</span>
     <h1>GA4 vs Matomo: Hosting, reporting, and cost</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">GA4 suits teams evaluating Google's hosted analytics and its connected products. Matomo offers a choice between managed cloud hosting and self-hosting, which can suit teams that need more direct control of infrastructure and are prepared for the responsibilities that come with it.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Comparison</a></li><li><a href="#hosting">Hosting and data access</a></li><li><a href="#privacy">Privacy and consent</a></li><li><a href="#reporting">Reports and measurement</a></li><li><a href="#cost">Cost</a></li><li><a href="#pilot">Pilot checklist</a></li><li><a href="#migration">Migration</a></li><li><a href="#fit">Which fits?</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>Moving analytics is rarely just a matter of installing a new tag. The reports, consent choices, advertising connections, and data exports your colleagues depend on all need to keep working.</p>
-    <p>This comparison uses vendor documentation reviewed on December 13, 2026. We did not test either product for this article. Features, terms, and prices can change, so confirm the current package and your own requirements before committing.</p>
+    <p>This comparison uses vendor documentation reviewed on December 13, 2026. I did not test either product for this article. Features, terms, and prices can change, so confirm the current package and your own requirements before committing.</p>
     <h2 id="comparison">How do GA4 and Matomo compare?</h2>
     <p>The main decision is not which product has the longer feature list. Decide where data may be processed, who can operate the system, and which questions your reports need to answer.</p>
     <div class="table-wrap"><table>
@@ -45,7 +50,7 @@ const structuredData = {
       </tbody>
     </table></div>
     <p>Choose neither on a slogan alone. A self-hosted database can support a strict infrastructure policy, but it does not operate itself. A hosted service reduces infrastructure work, but you still need an owner for data collection, permissions, and quality.</p>
-    <p>For a broader shortlist, see our <a href="/blog/ga4-alternatives-for-enterprise/">GA4 alternatives for enterprise teams</a> and <a href="/best-tools/analytics-attribution/">analytics and attribution tools guide</a>.</p>
+    <p>For a broader shortlist, see my <a href="/blog/ga4-alternatives-for-enterprise/">GA4 alternatives for enterprise teams</a> and <a href="/best-tools/analytics-attribution/">analytics and attribution tools guide</a>.</p>
 
     <h2 id="hosting">Where does the data live, and who can access it?</h2>
     <p>GA4 runs on Google's infrastructure. Matomo offers a hosted service and software you can operate on your own infrastructure. Those are different operating arrangements, not a shortcut to a legal conclusion.</p>
@@ -69,7 +74,7 @@ const structuredData = {
     <p>Look at what the tag actually sends. Matomo's <a href="https://matomo.org/faq/general/faq_18254/">tracking documentation</a> lists information its JavaScript tracker can collect by default, including page URLs and IP addresses, with privacy settings available. A URL may contain information your team did not intend to send, so inspect real examples safely before rollout.</p>
     <p>Write down the intended behavior for each consent state. Check what happens before a choice, after acceptance, after refusal, and when a visitor changes their mind. Also check connected advertising, tag-management, and warehouse systems; recording a choice in one place does not prove all downstream uses honor it.</p>
     <p>Test with an approved test environment and non-sensitive data. Review network requests as well as reports, because a dashboard alone may not reveal every request or identifier. If the behavior is unclear, stop and investigate instead of assuming that a privacy label resolves it.</p>
-    <p>The <a href="/blog/cookieless-marketing-strategies/">cookieless marketing guide</a> discusses measurement trade-offs. Our <a href="/blog/consent-management-platforms/">consent management guide</a> covers the separate task of recording and passing preferences.</p>
+    <p>The <a href="/blog/cookieless-marketing-strategies/">cookieless marketing guide</a> discusses measurement trade-offs. My <a href="/blog/consent-management-platforms/">consent management guide</a> covers the separate task of recording and passing preferences.</p>
 
     <h2 id="reporting">How do reporting and measurement differ?</h2>
     <p>Both tools can help a team examine site activity, but their collection, identity, reporting, and configuration choices can produce different numbers. Compare the underlying definition before deciding one report is wrong.</p>
@@ -81,7 +86,7 @@ const structuredData = {
     <p>Google says sampling may occur when a report or request exceeds relevant limits, and its <a href="https://support.google.com/analytics/answer/13331292?hl=en">sampling documentation</a> gives a 10 million event quota for event-level queries on standard properties. Its data quality indicator shows when a result uses a sample. Google also notes that some unsampled unique counts are estimates.</p>
     <p>Matomo says its reports are not sampled. That vendor statement does not mean every visitor or action was captured: blocked requests, consent settings, missing tags, and configuration can still affect collection. Ask both vendors how the specific report you depend on is built.</p>
     <p>Before comparing totals, use the same date range and time zone, then inspect the event definition and filters. Check consent states, duplicate tags, page redirects, and changes made during the period. If the numbers differ, record a plausible cause and test it rather than changing the definition until the chart matches.</p>
-    <p>A report can answer “how many tracked submissions occurred?” while a CRM report answers “how many sales-qualified leads were accepted?” Those are different populations. Our <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a> explains another source of reporting differences: how credit is assigned.</p>
+    <p>A report can answer “how many tracked submissions occurred?” while a CRM report answers “how many sales-qualified leads were accepted?” Those are different populations. My <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a> explains another source of reporting differences: how credit is assigned.</p>
 
     <h2 id="cost">What will each option cost to operate?</h2>
     <p>Compare the complete workflow, not just the entry price. The service fee is only one part of a measurement system that needs implementation, review, and maintenance.</p>
@@ -140,5 +145,6 @@ const structuredData = {
       <li><a href="https://matomo.org/matomo-cloud-dpa/subprocessors/">Matomo: Cloud subprocessors</a></li>
       <li><a href="https://matomo.org/matomo-cloud/">Matomo: Cloud service</a></li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

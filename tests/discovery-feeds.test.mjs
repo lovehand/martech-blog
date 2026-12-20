@@ -24,6 +24,11 @@ test("sitemap and RSS cover published canonical content", () => {
   );
   const items = [...rss.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>[\s\S]*?<\/item>/g)]
     .map((match) => match[1]);
+  for (const [, item] of rss.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const url = item.match(/<link>([^<]+)<\/link>/)?.[1];
+    assert.ok(url && dates.has(url), `RSS URL missing from sitemap: ${url}`);
+    assert.equal(item.match(/<dcterms:modified>([^<]+)<\/dcterms:modified>/)?.[1], dates.get(url), url);
+  }
   const expected = [];
 
   assert.equal(new Set(urls).size, urls.length, "duplicate sitemap URLs");
@@ -44,8 +49,10 @@ test("sitemap and RSS cover published canonical content", () => {
       expected.push(url);
       for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
         const schema = JSON.parse(match[1]);
-        if (["Article", "BlogPosting", "Review"].includes(schema["@type"]) && schema.dateModified) {
-          assert.ok(dates.get(url) && dates.get(url) >= schema.dateModified.slice(0, 10), `${url} predates its article schema`);
+        for (const node of schema["@graph"] ?? [schema]) {
+          if (["Article", "BlogPosting", "Review"].includes(node["@type"]) && node.dateModified) {
+            assert.ok(dates.get(url) && dates.get(url) >= node.dateModified.slice(0, 10), `${url} predates its article schema`);
+          }
         }
       }
     }

@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const title = "Customer Engagement Platform vs CRM: Key Differences";
 const description = "Compare customer engagement platforms and CRM software on messaging, sales workflows, customer data, costs, and integrations before choosing a system.";
@@ -10,7 +13,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -20,15 +23,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Customer engagement platform vs CRM</span></nav>
     <span class="eyebrow">Customer software comparison</span>
     <h1>Customer engagement platform vs CRM: What is the difference?</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A CRM often organizes customer relationships, accounts, and sales activity. A customer engagement platform often coordinates messages and journeys across channels. Their capabilities overlap, so compare the workflows your team needs before buying one or both.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#differences">Differences</a></li><li><a href="#crm">CRM</a></li><li><a href="#engagement">Engagement platform</a></li><li><a href="#choose">Choosing</a></li><li><a href="#data">Data and consent</a></li><li><a href="#integration">Integration</a></li><li><a href="#pilot">Pilot</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>A sales representative needs to remember the next conversation with an account. A lifecycle marketer needs to stop a welcome message when the customer has already completed setup. Both tasks use customer information, but they may require different records, rules, and people.</p>
-    <p>This guide compares those jobs rather than ranking products. We reviewed the linked vendor explanations on December 13, 2026; we did not independently test a platform for this comparison. Features, integrations, and plan terms differ by vendor.</p>
+    <p>This guide compares those jobs rather than ranking products. I reviewed the linked vendor explanations on December 13, 2026; I did not independently test a platform for this comparison. Features, integrations, and plan terms differ by vendor.</p>
 
     <h2 id="differences">How does a customer engagement platform differ from a CRM?</h2>
     <p>A CRM can organize contacts, accounts, opportunities, and interactions. A customer engagement platform can use customer attributes and events to coordinate messages or journeys. Both can store customer data and automate actions; neither label guarantees a particular feature.</p>
@@ -45,7 +50,7 @@ const structuredData = {
     <p>A CRM can hold customer and prospect records, company relationships, sales opportunities, notes, and tasks. A team may use it to identify who owns an account, what stage a deal has reached, and when a colleague should follow up.</p>
     <p>Some products also support marketing campaigns, customer service cases, or journeys. Those functions may require different products, licenses, or configuration. Check the actual plan rather than assuming CRM means sales only.</p>
     <p>Imagine a fictional consulting firm receiving an inquiry. A salesperson creates a contact and opportunity, records the discovery call, and schedules a proposal follow-up. Once the agreement is signed, an account manager uses that history to coordinate onboarding.</p>
-    <p>The software does not decide what a relationship means to the business. The team still needs rules for account ownership, required fields, and timely updates. Read our <a href="/blog/what-is-crm/">CRM fundamentals guide</a> for more on the records and processes involved.</p>
+    <p>The software does not decide what a relationship means to the business. The team still needs rules for account ownership, required fields, and timely updates. Read my <a href="/blog/what-is-crm/">CRM fundamentals guide</a> for more on the records and processes involved.</p>
 
     <h2 id="engagement">What does a customer engagement platform do?</h2>
     <p>A customer engagement platform can help a team define audiences and coordinate communications based on customer data. Depending on the product and plan, those communications might include email, SMS, push, or in-app messages.</p>
@@ -117,7 +122,7 @@ const structuredData = {
       <li><strong>Review the quote.</strong> Confirm that the demonstrated features and connectors are included in the purchased plan.</li>
     </ol>
     <p>Record where people needed help, what data had to be prepared, and which tasks remain manual. A short demo is not proof of long-term reliability, but it can reveal a requirement the purchase team overlooked.</p>
-    <p>Our <a href="/blog/crm-strategy/">CRM strategy guide</a> covers ownership and rollout planning. For message design, use the <a href="/blog/email-automation-workflows/">email automation workflows guide</a>; for a wider sales-platform shortlist, see the <a href="/best-tools/crm-software/">CRM software guide</a>.</p>
+    <p>My <a href="/blog/crm-strategy/">CRM strategy guide</a> covers ownership and rollout planning. For message design, use the <a href="/blog/email-automation-workflows/">email automation workflows guide</a>; for a wider sales-platform shortlist, see the <a href="/best-tools/crm-software/">CRM software guide</a>.</p>
     <p>For a vendor shortlist, compare <a href="/best-tools/customer-engagement-platforms/">customer engagement platforms</a> by journeys, data, and channels.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
@@ -131,5 +136,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <p>Reviewed December 13, 2026: <a href="https://www.salesforce.com/crm/what-is-crm/">Salesforce's CRM overview</a>, <a href="https://www.braze.com/product">Braze's product page</a>, and <a href="https://www.twilio.com/en-us/recipes/enhanced-cross-channel-engagement-strategy-with-segment--braze--">McGaw's engagement architecture recipe hosted by Twilio</a>. These examples describe vendor perspectives, not an independent product test.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Incrementality Testing in Marketing: A Practical Guide";
 const description = "Learn how marketing incrementality tests work, compare holdouts and geographic tests, calculate lift, and interpret uncertainty before changing budgets.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -22,8 +24,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Incrementality testing</span></nav>
  <span class="eyebrow">Marketing measurement</span>
  <h1>Test whether marketing caused additional results</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your campaign reports sales, but some customers may have bought anyway. An incrementality test compares an outcome with a credible estimate of what would have happened without the marketing action. Define the outcome in advance, protect the comparison, and report the uncertainty alongside the result.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -52,7 +55,7 @@ const structuredData = {
  <h2 id="attribution">How is incrementality different from attribution?</h2>
  <p>Attribution allocates credit for recorded conversions according to a rule or model. A last-touch report, for example, gives credit to the last eligible recorded interaction. An incrementality test instead compares outcomes under different campaign conditions. The two answer different questions and can be useful together.</p>
  <p>Suppose a customer searches for a brand after hearing about it from a colleague, clicks a paid search ad, and buys. An attribution report may assign the purchase to the ad click. That record does not tell you whether the customer would have purchased through another route without the ad. A controlled test can provide evidence about the effect of offering the campaign to a population, provided the comparison is credible.</p>
- <p>Neither approach sees every influence perfectly. Attribution depends on what the system can record and match. An experiment depends on the assignment, measurement, and conditions during the test. Our <a href="/blog/marketing-attribution-models/">attribution models guide</a> explains why allocated credit should not be mistaken for a causal result.</p>
+ <p>Neither approach sees every influence perfectly. Attribution depends on what the system can record and match. An experiment depends on the assignment, measurement, and conditions during the test. My <a href="/blog/marketing-attribution-models/">attribution models guide</a> explains why allocated credit should not be mistaken for a causal result.</p>
 
  <h2 id="designs">Which type of incrementality test should you use?</h2>
  <div class="table-wrap"><table>
@@ -105,7 +108,7 @@ const structuredData = {
  <p>Present the estimate, uncertainty, costs, and assumptions together. A simple decision summary might say: “The test estimates a positive difference for this audience, but the interval also includes effects below our minimum useful threshold. We will not scale on this result alone; we will investigate measurement and decide whether a larger test is feasible.” That is more actionable than labeling the campaign a winner or loser without context.</p>
  <p>Compare the result with what the team planned to do. If the estimated effect is convincingly below the minimum needed to cover costs, reducing spend may be reasonable. If it is promising but uncertain, another test or a smaller change may be appropriate. If the experiment was compromised, fix the design before treating the number as evidence of performance.</p>
  <p>Do not assume the same return continues at every budget. A campaign may reach a different audience as spend expands, and costs or available inventory can change. If a team scales, monitor the business outcome and consider a follow-up test at the new level rather than extrapolating indefinitely from one experiment.</p>
- <p>Keep platform reports and business records distinct. A platform's estimated lift can inform a decision, but it may use different windows, conversion definitions, and modeling from the finance system. Reconcile what can be reconciled, explain what cannot, and avoid adding overlapping platform estimates as if they were independent sales. Compare tools in our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and consider the data available in an existing platform such as <a href="/reviews/hubspot/">HubSpot</a>.</p>
+ <p>Keep platform reports and business records distinct. A platform's estimated lift can inform a decision, but it may use different windows, conversion definitions, and modeling from the finance system. Reconcile what can be reconciled, explain what cannot, and avoid adding overlapping platform estimates as if they were independent sales. Compare tools in my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and consider the data available in an existing platform such as <a href="/reviews/hubspot/">HubSpot</a>.</p>
 
  <h2 id="mistakes">Common mistakes to avoid</h2>
  <p><strong>Using a convenient but incomparable control.</strong> Comparing purchasers who saw an ad with those who did not may select two different kinds of people. Use an appropriate assignment and analysis rather than assuming observed exposure creates comparable groups.</p>
@@ -128,6 +131,7 @@ const structuredData = {
  <li><a href="https://support.google.com/google-ads/answer/12003020">Google Ads: about Conversion Lift</a></li>
  <li><a href="https://support.google.com/google-ads/answer/14102986">Google Ads: geographic Conversion Lift measurement data</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

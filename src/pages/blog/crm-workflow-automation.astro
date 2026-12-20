@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "CRM Automation: Build and Test Reliable Workflows";
 const description = "Plan CRM automation with clear triggers, safe actions, exception handling, and realistic measures. See practical workflow examples and a launch checklist.";
@@ -11,7 +13,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -22,8 +24,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM automation</span></nav>
     <span class="eyebrow">CRM operations</span>
     <h1>CRM automation: Build and test reliable workflows</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">CRM automation uses defined events, conditions, and actions to support work such as assigning a request or creating a follow-up task. Start with one clear handoff, test exceptions, and give someone responsibility for failures.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#how">How automation works</a></li><li><a href="#choose">Choose a workflow</a></li>
@@ -142,5 +145,6 @@ const structuredData = {
       <li><a href="https://knowledge.hubspot.com/workflows/set-your-workflow-enrollment-triggers">HubSpot: Set your workflow enrollment triggers</a>. Updated September 4, 2026; accessed December 13, 2026.</li>
       <li><a href="https://knowledge.hubspot.com/workflows/choose-your-workflow-actions">HubSpot: Choose your workflow actions</a>. Updated December 9, 2026; accessed December 13, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

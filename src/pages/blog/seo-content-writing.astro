@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "SEO Content Writing: A Practical People-First Workflow";
 const description = "Learn SEO content writing with a practical workflow for search intent, original evidence, clear page structure, useful links, and careful review.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO content writing</span></nav>
  <span class="eyebrow">Search writing</span><h1>SEO content writing: answer the question before chasing the keyword</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#meaning">What is SEO content writing?</a></li><li><a href="#task">What does the reader need?</a></li><li><a href="#page">Does the site already have an answer?</a></li><li><a href="#brief">What belongs in the brief?</a></li><li><a href="#evidence">How do you gather evidence?</a></li><li><a href="#draft">How do you write the page?</a></li><li><a href="#metadata">What should metadata and links do?</a></li><li><a href="#review">How do you review before publishing?</a></li><li><a href="#example">A worked example</a></li><li><a href="#measure">How do you follow up?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -39,7 +42,7 @@ const structuredData = {
  <p>SEO content writing means creating an answer that serves a real reader and can be found and understood in search. It includes research, evidence, page structure, and a clear presentation. The writer's job is not to repeat a target phrase until a tool reports a favorable score.</p>
  <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a>, accessed December 5, asks creators to consider whether their work offers useful information and value beyond a simple rewrite of other sources. It also says Google does not have a preferred word count. Neither a long page nor a particular heading pattern guarantees a result.</p>
  <p>A good writing workflow connects search research to editorial judgment. The query suggests a possible need; it does not automatically tell you everything the reader expects. Talk to subject experts, inspect the existing page and relevant sources, and explain what you can actually verify.</p>
- <p>For finding and grouping queries, use our <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a>. For improving an existing page, see <a href="/blog/content-optimization/">content optimization</a>. If you need research or audit software, compare the options in our <a href="/best-tools/seo-software/">SEO software guide</a>. This guide focuses on the handoff from a search question to a draft that is ready to publish.</p>
+ <p>For finding and grouping queries, use my <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a>. For improving an existing page, see <a href="/blog/content-optimization/">content optimization</a>. If you need research or audit software, compare the options in my <a href="/best-tools/seo-software/">SEO software guide</a>. This guide focuses on the handoff from a search question to a draft that is ready to publish.</p>
 
  <h2 id="task">How do you understand the reader's question?</h2>
  <p>Write a one-sentence task: “Help a marketing operations manager compare the costs of moving to a new CRM.” Then identify what the person needs to decide and what information would make that decision safer. The wording gives the writer a reader, a problem, and a boundary.</p>
@@ -106,5 +109,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Creating helpful, reliable, people-first content</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/essentials">Google Search Central: Search Essentials</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/appearance/title-link">Google Search Central: Title links</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

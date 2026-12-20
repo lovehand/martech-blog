@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/reviews/aws-entity-resolution/";
@@ -23,7 +26,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-03",
-  dateModified: "2026-12-16",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   about: { "@type": "Thing", name: "AWS Entity Resolution" }
@@ -34,8 +37,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">AWS Entity Resolution</span></nav>
     <span class="eyebrow">Product review</span>
     <h1>AWS Entity Resolution review: matching records in AWS</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">AWS Entity Resolution is worth considering when your data team already stages records in AWS and wants configurable matching workflows. It supports rule-based, machine-learning, and provider-led methods, but your team still owns data preparation, workflow design, output integration, and match review.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
     <p>Vendor documentation; no hands-on testing. Selected AWS sources rechecked December 16.</p>
   </div></section>
   <section class="section"><div class="container article-layout">
@@ -53,7 +58,7 @@ const structuredData = {
           <tr><th scope="row">Published pricing</th><td>$0.25 per 1,000 records for rule-based or ML; $0.10 per 1,000 for provider matching.</td><td>Confirm current rates, Region availability, provider license, and other AWS charges.</td></tr>
         </tbody>
       </table></div>
-      <p>Compare the broader shortlist in our <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, or see <a href="/best-tools/identity-resolution-services/">identity resolution services</a> for other delivery models.</p>
+      <p>Compare the broader shortlist in my <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, or see <a href="/best-tools/identity-resolution-services/">identity resolution services</a> for other delivery models.</p>
 
       <h2 id="how-it-works">What does AWS Entity Resolution do?</h2>
       <p>AWS describes Entity Resolution as a service for matching, linking, and enhancing related records across systems. Teams configure workflows that process input tables and produce output with a common match ID. The service covers customer information, product codes, and business data codes—not just marketing profiles.</p>
@@ -108,7 +113,8 @@ const structuredData = {
 
       <h2 id="sources">Sources and review date</h2>
       <p>Reviewed December 3, 2026; selected sources rechecked December 16: <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a>, <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html" rel="noopener noreferrer">ML workflow guide</a>, and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">AWS Entity Resolution pricing</a>. Other features and product behavior were not tested. Verify current rates, Region availability, and provider fees before deployment. Review by March 16, 2027.</p>
-      <p>Related reading: <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a>, <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic vs. hybrid matching</a>, the <a href="/tools/identity-resolution-stack-estimator/">identity stack estimator</a>, and our <a href="/blog/identity-resolution-platforms/">identity matching guide</a>.</p>
+      <p>Related reading: <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a>, <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic vs. hybrid matching</a>, the <a href="/tools/identity-resolution-stack-estimator/">identity stack estimator</a>, and my <a href="/blog/identity-resolution-platforms/">identity matching guide</a>.</p>
+    <AuthorBio />
     </article>
   </div></section>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing for Tech Startups: A Practical Plan";
 const description = "Plan content for tech startups using buyer research, early product evidence, a realistic publishing budget, and a process for learning and updating.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content marketing for tech startups</span></nav>
  <span class="eyebrow">Startup content strategy</span>
  <h1>Content marketing for tech startups: a plan that can change with you</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A tech startup's content plan should answer a real audience question, explain what the product can do today, and leave room to revise assumptions as the company learns. Start with a few well-supported resources and a clear next step rather than a publishing schedule your team cannot maintain.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -102,7 +105,7 @@ const structuredData = {
  <p>Choose channels where the intended audience is already looking for help and where the team can participate responsibly. A useful resource might be shared in response to a relevant question, linked from documentation, included in a permitted email, or made discoverable through search. The channel should support the reader's task.</p>
  <p>Explain what the link offers rather than posting it indiscriminately. If a community has rules about promotion, follow them. A short contribution that answers a question can be helpful; repeating the same link in unrelated discussions can waste readers' time and damage trust.</p>
  <p>Use the same factual boundaries across channels. A social summary should not turn a qualified product claim into a guarantee. A launch email should link to current details and explain any access conditions. Assign someone to monitor replies and direct support requests to the right place.</p>
- <p>Start with a channel the team can maintain. Adding more channels creates work for writing, adaptation, responses, and updates. Our <a href="/blog/content-distribution-strategy/">content distribution strategy guide</a> covers how to choose and evaluate those commitments.</p>
+ <p>Start with a channel the team can maintain. Adding more channels creates work for writing, adaptation, responses, and updates. My <a href="/blog/content-distribution-strategy/">content distribution strategy guide</a> covers how to choose and evaluate those commitments.</p>
 
  <h2 id="budget">How much capacity should you commit?</h2>
  <p>List the actual work: research, specialist review, writing, design if needed, publishing, distribution, replies, and maintenance. Include the opportunity cost of a founder or engineer's time. A free publishing tool does not make the review and upkeep free.</p>
@@ -126,6 +129,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: writing for web accessibility</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

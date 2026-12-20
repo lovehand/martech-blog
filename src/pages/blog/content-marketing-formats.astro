@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Formats: How to Choose What to Create";
 const description = "Compare content marketing formats by reader task, evidence, accessibility, production effort, and maintenance before adding another asset to your plan.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content marketing formats</span></nav>
  <span class="eyebrow">Content creation</span>
  <h1>Content marketing formats: choose the right way to answer</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Content marketing formats are the forms your information takes, from a written guide or checklist to a video, webinar, or case study. Choose one by starting with the reader's task, the evidence you can verify, and the effort required to produce and maintain an accessible answer.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -65,14 +68,14 @@ const structuredData = {
  <tr><td>Video or webinar</td><td>See a process or hear a discussion</td><td>Script or agenda, accessible media, and subject review</td><td>Updates and locating a specific answer can be harder</td></tr>
  <tr><td>Email or social post</td><td>Get a focused answer or useful next step</td><td>Concise context and a relevant destination</td><td>Limited space can strip away important qualifications</td></tr>
  </tbody></table></div>
- <p>Do not assume the longest or most expensive format is the most useful. A clear answer in a support article can solve a problem that a long video leaves unresolved. Conversely, a visual demonstration may explain a complex interface more clearly than a paragraph alone. Explore our guides to <a href="/blog/video-content-strategy/">video content strategy</a> and <a href="/blog/visual-content-marketing/">visual content marketing</a> for production and accessibility decisions.</p>
+ <p>Do not assume the longest or most expensive format is the most useful. A clear answer in a support article can solve a problem that a long video leaves unresolved. Conversely, a visual demonstration may explain a complex interface more clearly than a paragraph alone. Explore my guides to <a href="/blog/video-content-strategy/">video content strategy</a> and <a href="/blog/visual-content-marketing/">visual content marketing</a> for production and accessibility decisions.</p>
 
  <h2 id="written">When should you use a guide or comparison?</h2>
  <p>A guide works when the reader needs an explanation that can be scanned, revisited, and shared. Organize it around questions or steps, make the answer visible near the relevant heading, and define terms that affect the decision. Include the conditions under which the advice may not apply.</p>
  <p>A tutorial needs more than a list of buttons. Explain prerequisites, the expected result, and what to check when the result differs. If the interface depends on a product version or permission level, state that. Link to the authoritative documentation and review the guide when the underlying process changes.</p>
  <p>A comparison helps when the reader has alternatives and needs to choose. Use the same meaningful criteria for each option, acknowledge where each approach is unsuitable, and distinguish verified facts from your interpretation. If a price or feature cannot be confirmed, say so or omit it instead of presenting a guess.</p>
  <p>A table can make differences easier to scan, but it should not carry the whole explanation. Follow it with the practical conclusion: who should consider each option and which unanswered questions could change the choice. Avoid presenting a subjective preference as a measured result.</p>
- <p>Written pages are also useful starting points for adaptations. Check and update the underlying material first, then decide whether a checklist, video, or email answers a different need. Our <a href="/blog/content-repurposing/">content repurposing guide</a> explains how to preserve evidence and context across versions.</p>
+ <p>Written pages are also useful starting points for adaptations. Check and update the underlying material first, then decide whether a checklist, video, or email answers a different need. My <a href="/blog/content-repurposing/">content repurposing guide</a> explains how to preserve evidence and context across versions.</p>
 
  <h2 id="tools">When is a checklist or template more useful?</h2>
  <p>Use a checklist when the reader needs to remember, verify, or assign a series of actions. Make each item specific enough to complete: “Name the owner who can approve field mappings” is more useful than “consider ownership.” Explain where the checklist is a starting point rather than a complete process.</p>
@@ -114,12 +117,13 @@ const structuredData = {
  <p>Write down the intended action before you publish. A comparison might help a buyer prepare a shortlist; a checklist might help an operations team complete a handoff. Select signals that relate to that task and combine them with feedback from the people who use the material.</p>
  <p>Views and clicks show activity, not necessarily understanding or business impact. Ask whether readers found the answer, whether colleagues could use the asset at the intended point, and whether support questions changed in a way worth investigating. Tracking gaps and other influences limit what you can infer.</p>
  <p>Include the time needed to research, approve, produce, and maintain each version. A modestly viewed guide that resolves a recurring implementation question may be more valuable than a widely viewed asset that generates irrelevant follow-up. Value depends on the purpose, not on a universal format leaderboard.</p>
- <p>Start with one format and one reader task. Review the result, update what is unclear, and add another format only when you can identify the different job it will do. Use our <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a> to build a broader plan.</p>
+ <p>Start with one format and one reader task. Review the result, update what is unclear, and add another format only when you can identify the different job it will do. Use my <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a> to build a broader plan.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li><li><a href="https://www.w3.org/WAI/media/av/">W3C WAI: making audio and video media accessible</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

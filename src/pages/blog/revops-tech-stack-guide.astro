@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "RevOps Tech Stack: A Practical Guide";
 const description = "Build a RevOps tech stack with CRM, routing, reporting, and integrations. Plan ownership, rollout, and governance.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-11-30",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -23,8 +25,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">RevOps tech stack</span></nav>
  <span class="eyebrow">Revenue operations</span>
  <h1>RevOps tech stack: a practical guide for growing teams</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A RevOps tech stack connects the systems and processes that marketing, sales, and customer teams use to generate and retain revenue. Build on a reliable CRM and clear handoffs. Add routing, reporting, and integrations to solve documented problems, not simply because a vendor calls its product a RevOps platform.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div>
  </section>
 
@@ -62,7 +65,7 @@ const structuredData = {
  <tr><td>Service and billing</td><td>Record support, contracts, payments, and renewals.</td><td>Varies by users, transactions, or product tier.</td><td>Who owns the customer and renewal status?</td></tr>
  </tbody>
  </table></div>
- <p>These are pricing structures to investigate, not current vendor quotes. Ask suppliers for the limits and fees that apply to your intended volume, including implementation, additional users, integrations, and data exports. Our <a href="/best-tools/crm-software/">CRM buying guide</a> and <a href="/best-tools/marketing-automation/">marketing automation comparison</a> provide starting points for evaluating fit.</p>
+ <p>These are pricing structures to investigate, not current vendor quotes. Ask suppliers for the limits and fees that apply to your intended volume, including implementation, additional users, integrations, and data exports. My <a href="/best-tools/crm-software/">CRM buying guide</a> and <a href="/best-tools/marketing-automation/">marketing automation comparison</a> provide starting points for evaluating fit.</p>
 
  <h2 id="map">How do you map the revenue journey?</h2>
  <p>Choose one journey to map first, such as an inbound demo request for a new business account. Walk through it with a marketer, a sales representative, a CRM administrator, and someone responsible for customers after the sale. Ask each person what they receive, what they decide, and what they pass on.</p>
@@ -84,7 +87,7 @@ const structuredData = {
  <p>Use enrichment to help with decisions, not as unquestioned truth. A company-size estimate or industry label can be stale or missing. Preserve the source and date where practical, allow staff to correct important fields, and avoid blocking an urgent request solely because an enrichment provider did not return a match.</p>
  <p>Agree on a response expectation between teams. Define when the clock begins, what counts as an attempt, how business hours and holidays are treated, and when a record should be reassigned. A demo request and a webinar registration need not share the same response target. If the assigned representative is away, the backup must be explicit.</p>
  <p>Keep qualification distinct from assignment. A route tells you who should review a record; it does not prove that the person is ready to buy. If you use <a href="/blog/b2b-lead-scoring-models/">lead scoring</a>, allow representatives to flag misleading scores and record why. Review those dispositions with marketing rather than treating every rejected lead as a failure by either team.</p>
- <p>Test cases should include a duplicate contact, a missing country, a current customer, an account owned by an inactive user, and a request from a region with no available representative. Check not only that each record gets an owner, but that the recipient receives enough context to act. For a detailed decision framework, see our <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment guide</a>.</p>
+ <p>Test cases should include a duplicate contact, a missing country, a current customer, an account owned by an inactive user, and a request from a region with no available representative. Check not only that each record gets an owner, but that the recipient receives enough context to act. For a detailed decision framework, see my <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment guide</a>.</p>
 
  <h2 id="reporting">Which RevOps metrics should you track?</h2>
  <p>Choose measures that expose a decision or a broken handoff. A dashboard full of activity totals can look impressive while leaving the team unable to explain why good opportunities are not reaching the right people.</p>
@@ -135,6 +138,7 @@ const structuredData = {
  <details><summary>Should all revenue data be stored in one system?</summary><p>No. Different systems can remain authoritative for different information. What matters is a documented field owner, reliable identifiers, appropriate access, and a monitored way to share the information needed for each workflow.</p></details>
  <details><summary>How long does a RevOps rollout take?</summary><p>It depends on the number of systems, data quality, privacy reviews, and organizational decisions involved. Scope a pilot around one handoff, identify dependencies, and set exit checks before committing to a broader rollout date. A complex migration should not be judged against a generic timeline.</p></details>
  </div>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

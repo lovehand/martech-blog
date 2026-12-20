@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing for Small Business: A Practical Plan";
 const description = "Build a small-business content marketing plan around customer questions, manageable publishing, useful local or online channels, and clear next steps.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content marketing for small business</span></nav>
  <span class="eyebrow">Small-business content</span>
  <h1>Content marketing for small business: a plan you can maintain</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Small-business content marketing starts with questions your customers already ask and answers you can keep accurate. Choose a few useful topics, publish them where people can find them, and offer a clear next step. A manageable plan matters more than copying a large company's publishing schedule.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -45,7 +48,7 @@ const structuredData = {
  <p>Content marketing means sharing useful information with people your business hopes to serve. A neighborhood repair shop might explain how to prepare an item for assessment. A small software company might show how a team can evaluate an integration. A consultant might publish a checklist that helps a client scope a project.</p>
  <p>None of those examples requires a daily publishing schedule. Each answers a question that can arise before, during, or after a purchase. The business still needs an appropriate way to tell people what it offers, but the useful answer stands on its own rather than withholding everything until a reader completes a form.</p>
  <p>A content plan is not a substitute for a good product or service. If opening hours are wrong, a booking process fails, or staff cannot answer inquiries, publishing more posts will not repair the experience. Check the information and handoffs customers already rely on before adding a new channel.</p>
- <p>This guide is about making the work realistic for a small team. For the broader decisions behind a program, use our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. If you sell to other organizations, the <a href="/blog/b2b-content-marketing-strategy/">B2B content strategy guide</a> covers buying groups and sales handoffs in more detail.</p>
+ <p>This guide is about making the work realistic for a small team. For the broader decisions behind a program, use my <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. If you sell to other organizations, the <a href="/blog/b2b-content-marketing-strategy/">B2B content strategy guide</a> covers buying groups and sales handoffs in more detail.</p>
 
  <h2 id="questions">How do you find questions customers actually have?</h2>
  <p>Start with conversations you already have permission to use. What do people ask before they book? What causes a return, a delayed project, or an unexpected support call? Which instructions do you repeat because the existing page is hard to find?</p>
@@ -124,6 +127,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C Web Accessibility Initiative: writing for web accessibility</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "CRM Process: Stages, Handoffs, and Practical Examples";
 const description = "Map your CRM process from first contact to renewal. Define stages, owners, handoffs, and useful performance measures without adding unnecessary complexity.";
@@ -11,7 +13,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -23,8 +25,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM process</span></nav>
     <span class="eyebrow">CRM operations</span>
     <h1>CRM process: From first contact to renewal</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A CRM process is the way your team manages customer relationships, from the first interaction through the work after a sale. Define the decisions, owners, and handoffs first; then use your CRM to support them.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
 
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -165,5 +168,6 @@ const structuredData = {
       <li><a href="https://www.salesforce.com/sales/pipeline/stages/">Salesforce: What are the stages of a sales pipeline?</a> Accessed December 13, 2026.</li>
       <li><a href="https://knowledge.hubspot.com/records/understand-objects">HubSpot: How to use objects for business processes</a>. Updated October 2, 2026; accessed December 13, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

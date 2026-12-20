@@ -37,7 +37,10 @@ test("legacy review URLs redirect to discoverable canonical review pages", () =>
     const pagePath = join("dist", "reviews", slug, "index.html");
     const page = readFileSync(pagePath, "utf8");
     const schemas = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-      .map((match) => JSON.parse(match[1]));
+      .flatMap((match) => {
+        const schema = JSON.parse(match[1]);
+        return schema["@graph"] ?? [schema];
+      });
 
     assert.deepEqual(
       redirects.filter(([from]) => from === source),

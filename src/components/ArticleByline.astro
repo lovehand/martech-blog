@@ -1,0 +1,17 @@
+---
+import { articleNode } from "../lib/editorial-schema";
+
+interface Props {
+  structuredData: Record<string, unknown>;
+}
+const article = articleNode(Astro.props.structuredData);
+const published = typeof article?.datePublished === "string" ? article.datePublished : undefined;
+const modified = typeof article?.dateModified === "string" ? article.dateModified : undefined;
+const formatDate = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
+---
+<div class="meta article-byline">
+  <span>By <strong><a href="/author/kurma-prasad/">Kurma Prasad</a></strong> — Founder &amp; Lead Reviewer | Performance Marketing &amp; MarTech Specialist (10+ Yrs Experience)</span>
+  {published && <span>Published: <strong><time datetime={published}>{formatDate(published)}</time></strong></span>}
+  {modified && <span>Last Updated: <strong><time datetime={modified}>{formatDate(modified)}</time></strong></span>}
+  <slot />
+</div>

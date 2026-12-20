@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "SEO Visibility: What It Means and How to Measure It";
 const description = "Understand SEO visibility, compare search impressions and rankings in context, and build a transparent report that supports useful search decisions.";
@@ -18,7 +20,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: modified, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,8 +29,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO visibility</span></nav>
  <span class="eyebrow">Search measurement</span><h1>SEO visibility: what your search reports do and don't show</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#meaning">What does visibility mean?</a></li><li><a href="#metrics">Which metrics answer which questions?</a></li><li><a href="#position">How should you read position?</a></li><li><a href="#scope">How do you define the audience?</a></li><li><a href="#tools">What do tools measure?</a></li><li><a href="#changes">Why might visibility change?</a></li><li><a href="#investigate">How do you investigate?</a></li><li><a href="#example">A worked example</a></li><li><a href="#report">What should a report include?</a></li>  <li><a href="#action">What should you do next?</a></li><li><a href="#competitive">Add competitive context carefully</a></li><li><a href="#seasonal">Account for seasonality and demand</a></li><li><a href="#local-mobile">Segment by location, device, and search type</a></li><li><a href="#review-cycle">Review visibility on a schedule</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -40,7 +43,7 @@ const structuredData = {
  <p>SEO visibility describes a site's presence in search results for a defined audience or set of searches. It is useful when the team wants to know whether relevant pages are being encountered, not just how many visits were recorded after someone clicked.</p>
  <p>The phrase is not a single universal metric. A team may use Google Search Console impressions for selected pages, while a third-party tool may calculate a score from a tracked keyword set and its own weighting. Those numbers have different coverage and cannot be substituted without explaining the method.</p>
  <p>Define the question first. “Are our migration resources appearing for relevant Google searches in the United States?” is specific enough to guide a report. “What is our visibility score?” is harder to act on until you know which searches, locations, devices, dates, and results the score includes.</p>
- <p>This guide helps interpret the measures and make a decision. For the recurring account workflow, use our <a href="/blog/google-search-console-monthly-review/">Google Search Console monthly review</a>. For organizing implementation work, use the <a href="/blog/seo-project-plan/">SEO project plan</a>.</p>
+ <p>This guide helps interpret the measures and make a decision. For the recurring account workflow, use my <a href="/blog/google-search-console-monthly-review/">Google Search Console monthly review</a>. For organizing implementation work, use the <a href="/blog/seo-project-plan/">SEO project plan</a>.</p>
 
  <h2 id="metrics">Which search metrics answer which questions?</h2>
  <p>Search Console's <a href="https://support.google.com/webmasters/answer/7576553">performance report</a>, accessed December 5, provides clicks, impressions, click-through rate, and average position for Google Search. Each measure describes a different part of the picture.</p>
@@ -128,5 +131,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://support.google.com/webmasters/answer/7576553">Google Search Console: Performance report overview</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/7042828">Google Search Console: Impressions, position, and clicks</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/17011364">Google Search Console: Performance report data</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

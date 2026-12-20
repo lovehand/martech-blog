@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Strategy: Set Direction and Priorities";
 const description = "Build a content marketing strategy around audience needs, business purpose, focused topics, channels, ownership, and practical constraints for the team.";
@@ -15,7 +17,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: modified,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -38,8 +40,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing strategy</span></nav>
  <span class="eyebrow">Content marketing</span>
  <h1>Content marketing strategy: how to set direction and priorities</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A content marketing strategy connects audience needs with useful content and a business goal. Choose whom to help, what to cover, and where to reach people. A separate <a href="/blog/content-marketing-plan/">content marketing plan</a> turns those choices into work.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -90,7 +93,7 @@ const structuredData = {
  <li><strong>Evidence of progress:</strong> What observable change would indicate that the content is contributing?</li>
  </ol>
  <p>For example, a business seeking better-fit evaluations might explain setup requirements before a sales call. That is a clearer focus than simply publishing more content.</p>
- <p>For measurement, see <a href="/blog/content-marketing-goals-and-objectives/">content marketing goals and objectives</a>. Our <a href="/blog/content-marketing-lead-generation/">lead generation guide</a> covers offers, forms, and follow-up without assuming every reader should convert.</p>
+ <p>For measurement, see <a href="/blog/content-marketing-goals-and-objectives/">content marketing goals and objectives</a>. My <a href="/blog/content-marketing-lead-generation/">lead generation guide</a> covers offers, forms, and follow-up without assuming every reader should convert.</p>
 
  <h2 id="value">What value can you offer the audience?</h2>
  <p>Many brands address the same broad subjects. A defensible content position comes from the particular combination of audience, expertise, point of view, evidence, and useful format—not from declaring a topic “unique.” Ask what the organization can explain with care that readers cannot easily get from generic summaries.</p>
@@ -162,6 +165,7 @@ const structuredData = {
  <li><a href="/blog/content-marketing-plan/">Martech.blog: Content marketing plan</a>, for translating strategic direction into owned work.</li>
  <li><a href="/blog/content-marketing-goals-and-objectives/">Martech.blog: Content marketing goals and objectives</a>, for setting measures connected to business outcomes.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

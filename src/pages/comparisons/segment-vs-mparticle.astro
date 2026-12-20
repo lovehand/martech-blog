@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized product comparison is completed.
 const title = "Segment vs mParticle: CDP Pricing and Workflows";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Twilio Segment" }, { "@type": "SoftwareApplication", name: "Rokt mParticle" }]
@@ -22,15 +25,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Segment vs mParticle</span></nav>
     <span class="eyebrow">Customer data comparison</span>
     <h1>Segment vs mParticle: CDP pricing and workflows</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Twilio Segment and Rokt mParticle can collect customer data and support audience workflows, but the right choice depends on your sources, destinations, identity rules, and contract. Segment publishes entry pipeline prices; request a current mParticle quote and compare the complete scope.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Comparison</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#collection">Collection</a></li><li><a href="#identity">Identity</a></li><li><a href="#audiences">Audiences</a></li><li><a href="#governance">Governance</a></li><li><a href="#pilot">Pilot</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>A CDP comparison starts with a customer journey, not a feature count. If an event arrives from a mobile app, which identifier connects it to a customer, who can use it, and what happens if a downstream destination rejects it?</p>
-    <p>We reviewed vendor pages and documentation on December 13, 2026. We did not independently test either product, its integrations, or its performance. Confirm current features, availability, and contract terms with the vendors before buying.</p>
+    <p>I reviewed vendor pages and documentation on December 13, 2026. I did not independently test either product, its integrations, or its performance. Confirm current features, availability, and contract terms with the vendors before buying.</p>
 
     <h2 id="comparison">How do Segment and mParticle compare?</h2>
     <p>Both platforms offer customer data collection and activation capabilities. Their product packaging and the work required for a particular deployment can differ, so evaluate the exact products and integrations in each quote.</p>
@@ -38,7 +43,7 @@ const structuredData = {
       <tr><th scope="row">Collection</th><td>Connections collects and sends customer data.</td><td>Inputs receive data from SDKs and other sources; outputs send it onward.</td></tr>
       <tr><th scope="row">Customer profiles</th><td>Unify combines sources, including warehouse data, into profiles.</td><td>Rokt describes a hybrid platform; confirm the identity configuration in your proposed plan.</td></tr>
       <tr><th scope="row">Audiences</th><td>Twilio lists audience and journey functions in its CDP offering.</td><td>Rokt describes audience building using behaviors, attributes, and warehouse data.</td></tr>
-      <tr><th scope="row">Entry price</th><td>Connections Free is $0; Team starts at $120 per month for the listed allowance.</td><td>We did not find a public price on the reviewed Rokt platform page; request a quote.</td></tr>
+      <tr><th scope="row">Entry price</th><td>Connections Free is $0; Team starts at $120 per month for the listed allowance.</td><td>I did not find a public price on the reviewed Rokt platform page; request a quote.</td></tr>
       <tr><th scope="row">Full CDP price</th><td>Twilio directs buyers to sales for the CDP combining Connections, Unify, and Engage.</td><td>Confirm the products, limits, and support in a written proposal.</td></tr>
       <tr><th scope="row">Integrations</th><td>Twilio's pages list different destination and integration counts.</td><td>Rokt lists more than 350 integrations; confirm the particular connection and functions.</td></tr>
       <tr><th scope="row">Evaluation</th><td>Test the required sources, profile rules, and destination behavior.</td><td>Test the same journey, including mobile-specific requirements if relevant.</td></tr>
@@ -48,7 +53,7 @@ const structuredData = {
     <h2 id="pricing">How much do Segment and mParticle cost?</h2>
     <p>Twilio lists Connections Free with 1,000 monthly tracked users, two sources, and one warehouse destination. Connections Team starts at $120 per month and includes 10,000 monthly tracked users. Its pricing table lists additional usage rates; confirm the current definition, billing period, and terms.</p>
     <p>That Team price is for the pipeline, not a complete quote for identity resolution and audience orchestration. Twilio's <a href="https://www.twilio.com/en-us/pricing/customer-data">customer data pricing page</a> distinguishes Connections from its CDP offering, which combines Connections, Unify, and Engage and directs buyers to sales.</p>
-    <p>We did not find a public mParticle price or a current self-service trial offer on the reviewed Rokt platform page. That does not prove that no trial or particular price exists. Request written pricing and ask which modules, data volumes, environments, and support are included.</p>
+    <p>I did not find a public mParticle price or a current self-service trial offer on the reviewed Rokt platform page. That does not prove that no trial or particular price exists. Request written pricing and ask which modules, data volumes, environments, and support are included.</p>
     <p>Send both vendors the same forecast: number of sources, monthly events or users, destinations, audience refreshes, regions, and the expected growth range. Ask each vendor to map the forecast to its own billing units. A tracked user, event, and activated audience member are not automatically equivalent.</p>
     <p>Include setup, training, implementation partners, warehouse costs, support, add-ons, renewal increases, and overages. Ask whether a promotional or annual monthly equivalent requires an upfront commitment. Compare the total cost over the intended contract, not just the first invoice.</p>
     <p>For a fictional retailer, a low initial pipeline price may be sufficient for event forwarding but not for its planned identity and suppression workflows. Get the full proposal for those workflows before choosing the lower headline figure.</p>
@@ -72,7 +77,7 @@ const structuredData = {
     <p>Twilio describes <a href="https://www.twilio.com/en-us/products/unify">Unify</a> as combining source and warehouse data into identity-resolved profiles. Rokt describes mParticle as a hybrid platform with audience and identity capabilities. Verify the exact rules, supported identifiers, controls, and plan requirements for both proposed deployments.</p>
     <p>Use a shared-device scenario. Two people may browse on the same tablet and later sign in separately. Ask each vendor to show whether the records remain distinct under the proposed rules, how the system explains the association, and what an operator can do if the link is wrong.</p>
     <p>Also test a person with multiple devices, a changed email address, and an identifier that is missing or reused. Agree what evidence is strong enough for a match. If a team uses probabilistic matching, ask about thresholds, validation, and the consequences of false positives as well as missed matches.</p>
-    <p>For background on identifiers and matching risks, read our <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a>. Match quality needs an evaluation against known cases; it cannot be inferred from marketing claims alone.</p>
+    <p>For background on identifiers and matching risks, read my <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a>. Match quality needs an evaluation against known cases; it cannot be inferred from marketing claims alone.</p>
 
     <h2 id="audiences">How do audience workflows compare?</h2>
     <p>Twilio's CDP page describes profile-based audiences and journeys. Rokt's <a href="https://www.rokt.com/rokt-mparticle/products/audiences">audiences page</a> describes combining behaviors and attributes, as well as hybrid audiences using current signals and warehouse history. Availability and controls depend on the quote.</p>
@@ -102,7 +107,7 @@ const structuredData = {
     <p>Consider mParticle if its input and output integrations, hybrid audience model, and proposed operating model match your sources and team. Mobile-app requirements may be worth testing explicitly, but do not assume the product is suitable only for mobile businesses.</p>
     <p>Neither platform is automatically easier to implement. A team with existing SDKs, warehouse models, and knowledgeable administrators may face a different project from a team starting without defined events. Ask for the same demonstration, responsibilities, and timeline assumptions from both vendors.</p>
     <p>If you only need a single data transfer, an existing integration may be enough. A CDP is a larger commitment involving definitions, permissions, support, and lifecycle maintenance. Start with the problem you cannot solve reliably today.</p>
-    <p>Our <a href="/blog/what-is-a-customer-data-platform/">customer data platform guide</a> explains the category, while the <a href="/reviews/twilio-segment-unify/">Segment Unify review</a> examines Segment's profile use case in more detail.</p>
+    <p>My <a href="/blog/what-is-a-customer-data-platform/">customer data platform guide</a> explains the category, while the <a href="/reviews/twilio-segment-unify/">Segment Unify review</a> examines Segment's profile use case in more detail.</p>
 
     <h2 id="pilot">How can you compare the products fairly?</h2>
     <p>Use the same bounded scenario, expected result, and authorized test data for each evaluation. Include the people who will configure the source, build the audience, investigate errors, and approve data use.</p>
@@ -121,13 +126,14 @@ const structuredData = {
 
     <h2 id="faq">Frequently asked questions</h2>
     <h3>Is Segment Connections the full Segment CDP?</h3><p>No. Twilio distinguishes the Connections pipeline from its CDP offering, which combines Connections, Unify, and Engage.</p>
-    <h3>Does mParticle publish a price?</h3><p>We did not find a price on the Rokt platform page reviewed for this article. Ask for a current quote.</p>
+    <h3>Does mParticle publish a price?</h3><p>I did not find a price on the Rokt platform page reviewed for this article. Ask for a current quote.</p>
     <h3>Does mParticle work only with mobile apps?</h3><p>No. Its input documentation lists web and other feeds alongside mobile SDKs. Check the sources needed for your use case.</p>
     <h3>Can Segment use warehouse data?</h3><p>Yes. Twilio says Unify can enrich profiles from a warehouse and sync profiles back.</p>
     <h3>Do more listed integrations mean a better fit?</h3><p>Not necessarily. Confirm the particular destination, data types, and functionality you need.</p>
-    <h3>Which product resolves identity more accurately?</h3><p>We did not test either product. Evaluate the rules against representative cases with known expected outcomes.</p>
+    <h3>Which product resolves identity more accurately?</h3><p>I did not test either product. Evaluate the rules against representative cases with known expected outcomes.</p>
 
     <h2 id="sources">Sources</h2>
     <p>Reviewed December 13, 2026: Twilio's <a href="https://www.twilio.com/en-us/products/connections/pricing">Connections pricing</a>, <a href="https://www.twilio.com/en-us/pricing/customer-data">customer data pricing</a>, and <a href="https://www.twilio.com/en-us/products/unify">Unify overview</a>; Rokt's <a href="https://www.rokt.com/rokt-mparticle/platform">mParticle platform</a> and <a href="https://www.rokt.com/rokt-mparticle/products/audiences">audiences page</a>; and mParticle's <a href="https://docs.mparticle.com/guides/getting-started/create-an-input/">input</a> and <a href="https://docs.mparticle.com/guides/getting-started/connect-an-event-output/">output</a> guides.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

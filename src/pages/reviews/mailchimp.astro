@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
 const title = "Mailchimp Review: Email Features, Pricing, and Fit";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Mailchimp" }]
@@ -22,24 +25,26 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Mailchimp</span></nav>
     <span class="eyebrow">Email marketing review</span>
     <h1>Mailchimp review: Email features, pricing, and fit</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Mailchimp offers email campaigns, audience management, and marketing automation. Its free plan has contact and send limits, and paid costs depend on the plan and audience. Check which contacts count toward billing and which automation steps your workflow requires.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#overview">Overview</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contacts">Billable contacts</a></li><li><a href="#campaigns">Campaigns</a></li><li><a href="#automation">Automation</a></li><li><a href="#migration">Migration</a></li><li><a href="#fit">Fit and alternatives</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>Your mailing list may contain people who subscribed, opted out, or bought something without requesting marketing. Those statuses affect what you may send and, depending on the platform, what you pay. A useful comparison starts with the actual audience, not just the price beside a plan name.</p>
-    <p>This review uses Mailchimp's public pricing and help pages checked December 13, 2026. We did not independently test Mailchimp, its integrations, or inbox placement, and we do not assign it a score. Confirm the current offer and account terms before purchasing.</p>
+    <p>This review uses Mailchimp's public pricing and help pages checked December 13, 2026. I did not independently test Mailchimp, its integrations, or inbox placement, and I do not assign it a score. Confirm the current offer and account terms before purchasing.</p>
 
     <h2 id="overview">What does Mailchimp do?</h2>
     <p>Mailchimp offers email campaigns, audience tools, and marketing automation. Its <a href="https://mailchimp.com/pricing/marketing/">marketing plan comparison</a> lists Free, Essentials, Standard, and Premium. Features and allowances differ by plan.</p>
     <p>Consider it when your team needs to organize an audience and send campaigns or maintain a specific automated flow. It may not fit if the contact tier, overage exposure, or required workflow makes another option more appropriate for your budget.</p>
     <p>Define one task before comparing products. For example, a small publisher may need a signup form and monthly newsletter. A store may need a purchase event and a follow-up that stops when an order is canceled. Those requirements can lead to different plan choices.</p>
-    <p>See our <a href="/best-tools/email-marketing/">email marketing software guide</a> for a broader shortlist and our <a href="/blog/email-content-strategy/">email content strategy guide</a> for planning messages readers expect.</p>
+    <p>See my <a href="/best-tools/email-marketing/">email marketing software guide</a> for a broader shortlist and my <a href="/blog/email-content-strategy/">email content strategy guide</a> for planning messages readers expect.</p>
 
     <h2 id="pricing">How much does Mailchimp cost?</h2>
-    <p>Mailchimp's pricing page lists a free plan with a limit of 250 contacts and a maximum of 500 email sends per month or 250 per day. Its paid prices depend on the selected plan, contact tier, and offer. The retrieved page did not expose a clear paid price and renewal amount for our region, so request a current quote.</p>
+    <p>Mailchimp's pricing page lists a free plan with a limit of 250 contacts and a maximum of 500 email sends per month or 250 per day. Its paid prices depend on the selected plan, contact tier, and offer. The retrieved page did not expose a clear paid price and renewal amount for my region, so request a current quote.</p>
     <p>The pricing page displayed a time-limited introductory offer and stated that overages apply when contact or email send limits are exceeded. Verify eligibility, the promotional period, renewal price, taxes, and overage terms for your account. Do not use the first promotional invoice as your annual budget.</p>
     <table><thead><tr><th scope="col">Plan</th><th scope="col">Published distinction</th><th scope="col">Question before buying</th></tr></thead><tbody>
       <tr><th scope="row">Free</th><td>Up to 250 contacts; maximum 500 sends/month or 250/day.</td><td>Will the contact and daily send limits cover the whole campaign?</td></tr>
@@ -82,8 +87,8 @@ const structuredData = {
     <h2>How should you interpret reports and deliverability?</h2>
     <p>Start with the decision the report should support. A newsletter owner may want to know whether readers visited a useful resource; a store may want to compare orders associated with a campaign. Define the audience, time period, and event before selecting a metric.</p>
     <p>Ask Mailchimp how its report attributes an order, which interactions qualify, and whether the same order can appear in another platform's report. An attributed sale is not, by itself, proof that an email caused the purchase. Use a suitable experiment when a causal estimate matters and is feasible.</p>
-    <p>We did not independently measure Mailchimp's inbox placement. A delivery statistic from any vendor does not guarantee that your specific message reaches an inbox. Review sender authentication, consent, bounces, and complaints as ongoing operational work.</p>
-    <p>Our <a href="/blog/email-deliverability-checklist/">email deliverability checklist</a> covers domain authentication and list practices. Have the person responsible for DNS verify the vendor's current instructions before changing records.</p>
+    <p>I did not independently measure Mailchimp's inbox placement. A delivery statistic from any vendor does not guarantee that your specific message reaches an inbox. Review sender authentication, consent, bounces, and complaints as ongoing operational work.</p>
+    <p>My <a href="/blog/email-deliverability-checklist/">email deliverability checklist</a> covers domain authentication and list practices. Have the person responsible for DNS verify the vendor's current instructions before changing records.</p>
 
     <h2 id="migration">How should you move an audience to Mailchimp?</h2>
     <p>Inventory contact statuses and active messages before importing. A list of addresses is not enough: the team needs a reliable record of who subscribed, who opted out, and which systems continue to create or update contacts.</p>
@@ -127,5 +132,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <p>Mailchimp pages reviewed December 13, 2026: <a href="https://mailchimp.com/pricing/marketing/">marketing pricing</a>, <a href="https://mailchimp.com/help/about-your-contacts/">contact types</a>, <a href="https://mailchimp.com/help/about-customer-journeys/">automation flows</a>, and <a href="https://mailchimp.com/help/about-additional-charges/">additional charges</a>. Product statements come from vendor materials, not independent hands-on testing.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

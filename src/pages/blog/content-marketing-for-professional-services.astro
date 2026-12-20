@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing for Professional Services: Practical Guide";
 const description = "Plan content marketing for professional services with useful client questions, credible expertise, careful review, and a clear path to an engagement.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Professional services content marketing</span></nav>
  <span class="eyebrow">Content strategy</span>
  <h1>Content marketing for professional services: show how you solve the problem</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Professional services are difficult to evaluate from a list of credentials alone. Useful content can show a prospective client how you approach a specific problem, what an engagement involves, and where the answer depends on their circumstances. Start with real questions and review every example before sharing it.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -50,7 +53,7 @@ const structuredData = {
  <p>Choose an initial topic where the firm has relevant expertise, an expert can review the content, and the reader has a useful next step. A firm with limited editorial capacity may be better served by one maintained scoping guide than by a broad calendar no practitioner has time to verify.</p>
  <div class="table-wrap"><table><thead><tr><th scope="col">Reader's question</th><th scope="col">Useful resource</th><th scope="col">Review needed</th></tr></thead><tbody>
  <tr><td>Do we need outside help?</td><td>Signs to investigate and alternatives to hiring.</td><td>Practitioner checks fit and limitations.</td></tr>
- <tr><td>How do we compare providers?</td><td>Questions about scope, access, and handoffs.</td><td>Service owner checks the described process.</td></tr>
+ <tr><td>How do I compare providers?</td><td>Questions about scope, access, and handoffs.</td><td>Service owner checks the described process.</td></tr>
  <tr><td>What happens during a project?</td><td>Example milestones, responsibilities, and exceptions.</td><td>Delivery lead verifies what the firm actually offers.</td></tr>
  <tr><td>What can we prepare?</td><td>A checklist and a route to ask for help.</td><td>Expert checks that requests are appropriate.</td></tr>
  </tbody></table></div>
@@ -66,7 +69,7 @@ const structuredData = {
  <p>Choose the format that makes the question easier to answer. A checklist can help someone prepare for a discovery meeting; a comparison can explain differences between approaches; a process page can show responsibilities and handoffs. A case study can illustrate a real engagement when the details and permission are appropriate.</p>
  <p>For early research, write an explainer that defines the problem and gives the reader a way to assess it. Include a practical example and an honest boundary: a general checklist cannot diagnose an individual organization's situation. Link to a more detailed guide when the reader needs a different answer rather than repeating the entire topic.</p>
  <p>For evaluation, show how you work. Explain which inputs affect scope, how decisions are approved, what deliverables might be included, and what is determined in a proposal. If fees depend on the assignment and you cannot publish a verified range, explain the factors that shape a quote instead of inventing a starting price.</p>
- <p>For existing clients, provide onboarding or handoff resources when appropriate. These can clarify who supplies access, where questions go, and when work needs the client's review. Coordinate with the delivery team so public material does not conflict with the actual agreement. Our <a href="/blog/content-marketing-formats/">content formats guide</a> can help select a suitable presentation.</p>
+ <p>For existing clients, provide onboarding or handoff resources when appropriate. These can clarify who supplies access, where questions go, and when work needs the client's review. Coordinate with the delivery team so public material does not conflict with the actual agreement. My <a href="/blog/content-marketing-formats/">content formats guide</a> can help select a suitable presentation.</p>
  <p>A long article is not automatically more useful than a concise decision aid. Give the reader enough context to act, but remove repetition and unsupported claims. If a topic needs a deeper explanation, include a table or checklist that makes the relevant choices easy to find.</p>
 
  <h2 id="confidentiality">How do you use client evidence responsibly?</h2>
@@ -104,6 +107,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://contentmarketinginstitute.com/what-is-content-marketing">Content Marketing Institute: What is content marketing?</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Creating helpful, reliable, people-first content</a>, accessed December 5.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: Writing for web accessibility</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

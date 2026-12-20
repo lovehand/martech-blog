@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const title = "Semrush Review: Features & Pricing";
 const description = "Review Semrush keyword research, Site Audit, rank tracking, backlinks, AI visibility, current plan pricing, and alternatives.";
@@ -9,11 +12,11 @@ const structuredData = {
     {
       "@type": "Article",
       "headline": "Semrush Review: Features, Pricing, Pros and Cons",
-      "description": "Our Semrush review: keyword research, Site Audit, Position Tracking, backlinks, AI Visibility, the new SEO, Starter, Pro+ and Advanced plans, add ons, pros, cons and alternatives.",
+      "description": "My Semrush review: keyword research, Site Audit, Position Tracking, backlinks, AI Visibility, the new SEO, Starter, Pro+ and Advanced plans, add ons, pros, cons and alternatives.",
       "url": "https://martech.blog/reviews/semrush/",
       "mainEntityOfPage": "https://martech.blog/reviews/semrush/",
       "datePublished": "2026-11-18",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-20",
       "author": {
         "@type": "Organization",
         "name": "MarTech Blog",
@@ -29,13 +32,7 @@ const structuredData = {
         "name": "Semrush",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "8.3",
-          "bestRating": "10",
-          "worstRating": "0",
-          "ratingCount": 1
-        },
+        "review": { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "8.3", "bestRating": "10", "worstRating": "0" } },
         "offers": {
           "@type": "AggregateOffer",
           "priceCurrency": "USD",
@@ -84,7 +81,7 @@ const structuredData = {
           "name": "How much does Semrush cost per month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When we checked in November, Semrush listed the SEO plan at $139 a month, Starter at $199 a month and Pro+ at $299 a month, or $117.33, $165.17 and $248.17 a month billed annually. The Advanced plan and Enterprise are listed on the Semrush pricing page. Add ons such as extra users, Local and Content cost more. Pricing checked November."
+            "text": "When I checked in November, Semrush listed the SEO plan at $139 a month, Starter at $199 a month and Pro+ at $299 a month, or $117.33, $165.17 and $248.17 a month billed annually. The Advanced plan and Enterprise are listed on the Semrush pricing page. Add ons such as extra users, Local and Content cost more. Pricing checked November."
           }
         },
         {
@@ -108,7 +105,7 @@ const structuredData = {
           "name": "Is Semrush better than Ahrefs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Semrush is broader. It covers SEO, AI visibility, local, content, social and ads in one platform. Ahrefs is more focused on SEO and backlink research and has a cheaper entry plan at $129 a month. Pick Semrush if you want one tool for the whole search and content team. Our Semrush vs Ahrefs comparison goes deeper."
+            "text": "Semrush is broader. It covers SEO, AI visibility, local, content, social and ads in one platform. Ahrefs is more focused on SEO and backlink research and has a cheaper entry plan at $129 a month. Pick Semrush if you want one tool for the whole search and content team. My Semrush vs Ahrefs comparison goes deeper."
           }
         },
         {
@@ -154,8 +151,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Semrush Review</span></nav>
     <span class="eyebrow">SEO software review</span>
     <h1>Semrush Review: Features, Pricing, Pros and Cons</h1>
+    <ArticleByline structuredData={structuredData}><span>Pricing last verified: November 2026</span></ArticleByline>
     <p class="lead">Keyword research, site audits, and competitor reports are useful only if your team has time to act on them. Semrush brings those jobs together, but paid plans and add-ons can be costly. Compare your recurring needs with the free limits and the full price before upgrading.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span><span>Pricing last verified: November 2026</span></div>
+    <EvaluationCallout />
+
   </div>
 </section>
 
@@ -169,18 +168,18 @@ const structuredData = {
   <article class="article prose">
     <p><strong>Is Semrush worth it?</strong> It can be if search is a major acquisition channel and your team will use several of its tools. One account covers keyword research, site audits, rank tracking, backlink analysis, competitor research, and AI visibility.</p>
     <p>The cost is the main trade-off: the SEO plan starts at $139 a month, the Starter plan with AI prompt tracking at $199, and extra users or toolkits add to the bill.</p>
-    <p>A solo site owner may get enough from the free plan. We score Semrush <strong>8.3 out of 10</strong>.</p>
+    <p>A solo site owner may get enough from the free plan. I score Semrush <strong>8.3 out of 10</strong>.</p>
 
     <h2 id="verdict">Quick verdict</h2>
     <div class="callout">
-      <p><strong>Our score: 8.3 / 10</strong></p>
+      <p><strong>My score: 8.3 / 10</strong></p>
       <p><strong>Best for:</strong> in house marketing teams, content teams and agencies that need SEO, competitor research and AI search visibility in one place.</p>
       <p><strong>Consider alternatives if:</strong> you manage one small site or only need a rank tracker or backlink tool. A focused product may cover your requirements for less.</p>
       <p><strong>Price:</strong> free plan with 10 reports a day. Paid plans from $139 a month, or $117.33 a month billed annually. Pricing checked November.</p>
-      <p><a class="btn btn--primary" href="https://www.semrush.com/prices/" rel="noopener" target="_blank">Check Semrush plans and limits</a> <a class="btn btn--ghost" href="#pricing">Jump to our pricing breakdown</a></p>
+      <p><a class="btn btn--primary" href="https://www.semrush.com/prices/" rel="noopener" target="_blank">Check Semrush plans and limits</a> <a class="btn btn--ghost" href="#pricing">Jump to my pricing breakdown</a></p>
     </div>
 
-    <p>We use the same weighted criteria across our reviews, so Semrush's score can be compared with the other tools we cover.</p>
+    <p>I use the same weighted criteria across my reviews, so Semrush's score can be compared with the other tools I cover.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Criteria</th><th scope="col">Weight</th><th scope="col">Score</th><th scope="col">Why</th></tr></thead>
       <tbody>
@@ -204,7 +203,7 @@ const structuredData = {
 
     <h3 id="keyword-research">Keyword research</h3>
     <p>Keyword research is where most people start with Semrush, and it is still one of its best tools. Keyword Overview gives you a fast read on any term: search volume, difficulty, intent, trend and the pages that rank. Keyword Magic Tool then expands one seed term into a big list you can filter by volume, difficulty, intent, questions and more.</p>
-    <p>What we like is how quickly you go from an idea to a short, realistic list. Filters are easy to stack, and Keyword Strategy Builder can turn the list into topic clusters.</p>
+    <p>What I like is how quickly you go from an idea to a short, realistic list. Filters are easy to stack, and Keyword Strategy Builder can turn the list into topic clusters.</p>
     <p>There are limits. On the SEO Toolkit tiers Semrush lists 10,000 results per report on Pro, 30,000 on Guru and 50,000 on Business, and 250, 1,000 and 5,000 keyword metric updates a month. Starter, Pro+ and Advanced follow the same limits as Pro, Guru and Business. Historical keyword and domain data, going back to 2012, starts on Pro+.</p>
     <p>Also note the difference between the SEO plan and Starter. Semrush describes the $139 SEO plan as having basic keyword research and competitor analysis. Starter is described as having full keyword research and optimization. If keyword research is your main job, Starter is the more sensible entry point.</p>
 
@@ -240,10 +239,10 @@ const structuredData = {
       <li><strong>SEO plan ($139):</strong> includes AI search performance tracking, AI sentiment monitoring and AI visibility reports for any domain, but no dedicated prompt tracking quota and no per domain Brand Performance.</li>
       <li><strong>Starter:</strong> 50 prompts tracked daily, 1 domain for Brand Performance, 300 AI visibility reports a day and an AI readiness check in Site Audit. Also includes MCP access so you can pull Semrush data into AI assistants.</li>
       <li><strong>Pro+:</strong> 100 prompts tracked daily, plus multi targeting so you can track ChatGPT, AI Mode and Google in one project.</li>
-      <li><strong>Advanced:</strong> Semrush's pricing page says unlimited prompts tracked daily, while its help center lists 200. We flag that difference. Confirm on the vendor page before you buy.</li>
+      <li><strong>Advanced:</strong> Semrush's pricing page says unlimited prompts tracked daily, while its help center lists 200. I flag that difference. Confirm on the vendor page before you buy.</li>
     </ul>
     <p>Two costs to know. Brand Performance covers a single brand on Starter and Pro+, and each extra brand costs $99 a month, according to Semrush. If you only want the AI tools, the AI Visibility Toolkit is also sold on its own, listed by Semrush at $99 a month per domain.</p>
-    <p>AI visibility tracking is a new category, and results can vary from day to day. Semrush's advantage is that it places those reports alongside standard SEO data. If AI answers matter to your buyers, that may be a reason to choose Starter over the lower-priced SEO plan. See our guide to the <a href="/best-tools/ai-marketing-tools/">best AI marketing tools</a> for other options.</p>
+    <p>AI visibility tracking is a new category, and results can vary from day to day. Semrush's advantage is that it places those reports alongside standard SEO data. If AI answers matter to your buyers, that may be a reason to choose Starter over the lower-priced SEO plan. See my guide to the <a href="/best-tools/ai-marketing-tools/">best AI marketing tools</a> for other options.</p>
 
     <h3 id="local">Local SEO</h3>
     <p>Local SEO lives in the separate Local Toolkit, priced per location. It can be added to any Semrush plan or bought on its own.</p>
@@ -269,7 +268,7 @@ const structuredData = {
         <tr><td>Enterprise</td><td colspan="2">Custom pricing</td><td>Unlimited projects</td><td>Custom limits</td><td>Custom</td></tr>
       </tbody></table></div>
     <p>Annual billing saves you about 17%, but you pay for the full year upfront. Semrush's help center is clear that annual is not a monthly payment plan spread over 12 months.</p>
-    <p>Semrush did not show a price for Advanced in our checks, so use the vendor page. Advanced adds SEO Share of Voice, API data integration and team users. Enterprise adds SSO, audit logs, multi million page crawling, forecasting and 24/7 support with an SLA.</p>
+    <p>Semrush did not show a price for Advanced in my checks, so use the vendor page. Advanced adds SEO Share of Voice, API data integration and team users. Enterprise adds SSO, audit logs, multi million page crawling, forecasting and 24/7 support with an SLA.</p>
 
     <h3 id="pro-guru-business">What happened to Pro, Guru and Business?</h3>
     <p>If you have read older Semrush reviews, you will know the plans as Pro, Guru and Business. Those names have not fully gone away. Semrush's help center still lists them as the three SEO Toolkit tiers, with these prices and limits:</p>
@@ -320,7 +319,7 @@ const structuredData = {
         <tr><td>Small in house team on Starter, billed annually, plus Content Toolkit</td><td>$225.17</td><td>About $2,702</td></tr>
         <tr><td>Agency on Pro+, billed annually, with 2 extra users from $45 each</td><td>From $338.17</td><td>From about $4,058</td></tr>
       </tbody></table></div>
-    <p>Add local locations, extra brands or Traffic &amp; Market and the totals jump again. Our tip: list the tools you will use every week, price only those, and add the rest when you actually miss them.</p>
+    <p>Add local locations, extra brands or Traffic &amp; Market and the totals jump again. My tip: list the tools you will use every week, price only those, and add the rest when you actually miss them.</p>
 
     <h2 id="pros">Pros</h2>
     <ul>
@@ -360,7 +359,7 @@ const structuredData = {
       <li><strong>Teams that only need rank tracking.</strong> You would be paying for a lot you never open.</li>
       <li><strong>Companies that mainly need market and traffic intelligence</strong> across whole industries. Similarweb is built for that.</li>
     </ul>
-    <p>Want to see Semrush against the rest of the field? Browse our <a href="/best-tools/">best tools hub</a>.</p>
+    <p>Want to see Semrush against the rest of the field? Browse my <a href="/best-tools/">best tools hub</a>.</p>
 
     <h2 id="alternatives">Semrush alternatives</h2>
     <p>No SEO tool is right for everyone. These are the four alternatives buyers most often weigh against Semrush. Starting prices come from each vendor's official pricing page, checked November.</p>
@@ -376,7 +375,7 @@ const structuredData = {
 
     <h3 id="alt-ahrefs">Ahrefs</h3>
     <p>Ahrefs is Semrush's closest rival. Its plans are Lite at $129 a month, Standard at $249 and Advanced at $449. Lite includes 750 tracked keywords, 6 months of history, 150 AI prompt checks, API and MCP access and 1 user. Extra users cost $40 to $80 a month depending on plan. Ahrefs says it never runs discounts and does not offer trials, but Ahrefs Free gives site owners limited access to Site Explorer and Site Audit.</p>
-    <p>Pick Ahrefs if backlinks and pure SEO research are the heart of your work. Pick Semrush if you want local, content, ads and AI visibility in the same place. Read our <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> for the full breakdown.</p>
+    <p>Pick Ahrefs if backlinks and pure SEO research are the heart of your work. Pick Semrush if you want local, content, ads and AI visibility in the same place. Read my <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> for the full breakdown.</p>
 
     <h3 id="alt-moz">Moz Pro</h3>
     <p>Moz Pro is friendlier for beginners and cheaper to start. Moz lists an entry plan at $49 a month for one website. Standard is $99 a month, or $79 a month paid yearly, with 3 tracked sites and 300 tracked keywords. Medium is $179 a month with 2 users, 10 sites and 1,500 keywords. Large is $299 a month. Moz has added AI visibility dashboards to its plans too.</p>
@@ -388,37 +387,37 @@ const structuredData = {
 
     <h3 id="alt-similarweb">Similarweb</h3>
     <p>Similarweb is less an SEO tool and more a digital market intelligence platform. It focuses on traffic, audiences, competitor benchmarking, ads and AI traffic trends, with an SEO suite on top. Business plans are custom and go through sales, and there are self service packages for smaller teams. Check the <a href="https://www.similarweb.com/corp/pricing/" rel="noopener" target="_blank">Similarweb pricing page</a> for current options.</p>
-    <p>Pick Similarweb if your main question is how a whole market or competitor's traffic is moving. Pick Semrush if your main job is ranking and getting cited. More head to head guides are in our <a href="/comparisons/">comparisons hub</a>.</p>
+    <p>Pick Similarweb if your main question is how a whole market or competitor's traffic is moving. Pick Semrush if your main job is ranking and getting cited. More head to head guides are in my <a href="/comparisons/">comparisons hub</a>.</p>
 
     <h2 id="methodology">Why trust this review</h2>
-    <p>We review every tool with the same process and the same scoring framework, described on our <a href="/about/#research-process">research process page</a>. For this review we:</p>
+    <p>I review every tool with the same process and the same scoring framework, described on my <a href="/about/#research-process">research process page</a>. For this review I:</p>
     <ol class="steps">
       <li><strong>Defined the buyer.</strong> Marketing teams, small businesses and agencies choosing a main SEO platform.</li>
       <li><strong>Walked through the core workflows</strong> a new customer would set up: keyword research, a site audit, a rank tracking campaign, backlink and competitor research, and AI visibility tracking.</li>
-      <li><strong>Verified pricing, plan names and limits</strong> against Semrush's official pricing pages, help center and blog, in November. Where Semrush's own pages disagree, we say so.</li>
+      <li><strong>Verified pricing, plan names and limits</strong> against Semrush's official pricing pages, help center and blog, in November. Where Semrush's own pages disagree, I say so.</li>
       <li><strong>Compared Semrush with realistic alternatives</strong> using each vendor's official pricing page.</li>
-      <li><strong>Scored it on our framework:</strong> features 25%, ease of use 20%, pricing and value 20%, integrations 15%, support 10% and scalability 10%.</li>
+      <li><strong>Scored it on my framework:</strong> features 25%, ease of use 20%, pricing and value 20%, integrations 15%, support 10% and scalability 10%.</li>
     </ol>
-    <p>We did not run lab tests or publish benchmark results. Data sizes in this review come from Semrush, which did not review or approve this page. Browse more of our <a href="/reviews/">software reviews</a>.</p>
+    <p>I did not run lab tests or publish benchmark results. Data sizes in this review come from Semrush, which did not review or approve this page. Browse more of my <a href="/reviews/">software reviews</a>.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <div class="faq">
       <details><summary>Is Semrush worth it?</summary><p>It may be worth the cost if search is a major growth channel and you will use its keyword research, audits, rank tracking, backlink data, and competitor tools. Solo site owners who need only a few reports may find it expensive; try the free plan or trial first.</p></details>
-      <details><summary>How much does Semrush cost per month?</summary><p>When we checked in November, Semrush listed the SEO plan at $139 a month, Starter at $199 a month and Pro+ at $299 a month, or $117.33, $165.17 and $248.17 a month billed annually. The Advanced plan and Enterprise are listed on the Semrush pricing page. Add ons such as extra users, Local and Content cost more. Pricing checked November.</p></details>
+      <details><summary>How much does Semrush cost per month?</summary><p>When I checked in November, Semrush listed the SEO plan at $139 a month, Starter at $199 a month and Pro+ at $299 a month, or $117.33, $165.17 and $248.17 a month billed annually. The Advanced plan and Enterprise are listed on the Semrush pricing page. Add ons such as extra users, Local and Content cost more. Pricing checked November.</p></details>
       <details><summary>What happened to the Semrush Pro, Guru and Business plans?</summary><p>Semrush's main pricing page now sells SEO, Starter, Pro+ and Advanced plans that bundle SEO with AI visibility. Its help center still lists the SEO Toolkit tiers Pro at $139.95, Guru at $249.95 and Business at $499.95 a month, and says Starter has the same SEO limits as Pro, Pro+ the same as Guru and Advanced the same as Business.</p></details>
       <details><summary>Does Semrush have a free plan or free trial?</summary><p>Yes to both. The free plan gives you 1 demo project and 10 reports a day across the main tools, with no credit card. Paid SEO and AI Search plans come with a 7 day free trial. Data exports are switched off during the trial.</p></details>
-      <details><summary>Is Semrush better than Ahrefs?</summary><p>Semrush is broader. It covers SEO, AI visibility, local, content, social and ads in one platform. Ahrefs is more focused on SEO and backlink research and has a cheaper entry plan at $129 a month. Pick Semrush if you want one tool for the whole search and content team. Our Semrush vs Ahrefs comparison goes deeper.</p></details>
+      <details><summary>Is Semrush better than Ahrefs?</summary><p>Semrush is broader. It covers SEO, AI visibility, local, content, social and ads in one platform. Ahrefs is more focused on SEO and backlink research and has a cheaper entry plan at $129 a month. Pick Semrush if you want one tool for the whole search and content team. My Semrush vs Ahrefs comparison goes deeper.</p></details>
       <details><summary>Does Semrush track AI search visibility?</summary><p>Yes. Starter and above include daily prompt tracking across Google AI results, ChatGPT, Perplexity and Gemini, plus Brand Performance reports on AI sentiment and share of voice. Starter tracks 50 prompts a day and Pro+ tracks 100. The AI Visibility Toolkit is also sold on its own.</p></details>
       <details><summary>Can I cancel Semrush and get a refund?</summary><p>You can cancel, upgrade or downgrade at any time unless you signed custom terms. Semrush offers a one time 7 day money back guarantee on initial subscriptions with a term of twelve months or more, and on initial add on purchases. Read the refund policy before buying monthly.</p></details>
       <details><summary>How much does an extra Semrush user cost?</summary><p>Additional users on plans that include the SEO Toolkit start at $45 a month and the price rises with your plan tier. View only access to folders is free. Check the pricing page for the exact rate on your plan.</p></details>
     </div>
 
     <h2 id="final-verdict">Final verdict</h2>
-    <p>Semrush earns an <strong>8.3 out of 10</strong> in our review. It combines SEO research with competitor analysis and AI visibility tools, though not every team will need the full range.</p>
+    <p>Semrush earns an <strong>8.3 out of 10</strong> in my review. It combines SEO research with competitor analysis and AI visibility tools, though not every team will need the full range.</p>
     <p>Budget for the entry plan, any separate toolkits, and additional users. Those costs can add up, and the number of features may take time to learn.</p>
     <p>Try the free plan or 7-day trial first. Choose Starter over the SEO plan if you need AI tracking; consider Pro+ if you manage several sites or client accounts. Add separate toolkits only when you have a clear use for them.</p>
     <p><a class="btn btn--primary" href="https://www.semrush.com/prices/" rel="noopener" target="_blank">Check Semrush plans</a> <a class="btn btn--ghost" href="/comparisons/semrush-vs-ahrefs/">Compare Semrush vs Ahrefs</a></p>
-    <p>Looking at marketing platforms more broadly? Read our <a href="/reviews/hubspot/">HubSpot review</a> or our guide to the <a href="/best-tools/crm-software/">best CRM software</a>.</p>
+    <p>Looking at marketing platforms more broadly? Read my <a href="/reviews/hubspot/">HubSpot review</a> or my guide to the <a href="/best-tools/crm-software/">best CRM software</a>.</p>
 
     <h2 id="sources">Sources</h2>
     <p>Pricing checked November. Prices and limits change, so confirm on the vendor pages below.</p>
@@ -437,10 +436,11 @@ const structuredData = {
       <li>Alternative SEO tool pricing: <a href="https://ahrefs.com/pricing" rel="noopener" target="_blank">Ahrefs</a>, <a href="https://moz.com/products/pro/pricing" rel="noopener" target="_blank">Moz Pro</a>, and <a href="https://seranking.com/subscription.html" rel="noopener" target="_blank">SE Ranking</a></li>
     </ul>
 
+    <AuthorBio />
     <h2 id="related">Related</h2>
     <div class="grid grid--3">
       <article class="card"><span class="tag tag--compare">Comparison</span><h3 style="margin-top:12px"><a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs</a></h3><p>All in one breadth against backlink depth. Which SEO tool fits your team?</p></article>
-      <article class="card"><span class="tag tag--guide">Buying guide</span><h3 style="margin-top:12px"><a href="/best-tools/ai-marketing-tools/">Best AI Marketing Tools</a></h3><p>Our shortlist of AI tools for content, SEO and campaigns.</p></article>
+      <article class="card"><span class="tag tag--guide">Buying guide</span><h3 style="margin-top:12px"><a href="/best-tools/ai-marketing-tools/">Best AI Marketing Tools</a></h3><p>My shortlist of AI tools for content, SEO and campaigns.</p></article>
       <article class="card"><span class="tag tag--review">Review</span><h3 style="margin-top:12px"><a href="/reviews/hubspot/">HubSpot Review</a></h3><p>The all in one CRM for marketing, sales and service, scored and priced.</p></article>
     </div>
   </article>

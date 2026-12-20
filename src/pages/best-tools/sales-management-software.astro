@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
 const title = "Sales Management Software: Compare Sales Tools";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,15 +24,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Sales management software</span></nav>
     <span class="eyebrow">Software buying guide</span>
     <h1>Sales management software: Compare tools by workflow</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Sales management software helps teams organize opportunities, follow-ups, and sales reports. Compare Salesforce, HubSpot, Close, and Freshsales against the work your representatives and managers actually do, then verify the features and total cost in the plan you would buy.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Compare options</a></li><li><a href="#salesforce">Salesforce</a></li><li><a href="#hubspot">HubSpot</a></li><li><a href="#close">Close</a></li><li><a href="#freshsales">Freshsales</a></li><li><a href="#costs">Costs</a></li><li><a href="#test">Trial checklist</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>When a manager asks for a forecast and each rep maintains a different spreadsheet, the problem is not only the missing software. The team also needs shared definitions of a deal, its owner, and the next step. A tool can support those decisions, but it cannot make them for you.</p>
-    <p>We reviewed vendor pages on December 13, 2026. We did not independently test these products or rank them. Prices and features may change; confirm your region, plan, taxes, and contract before buying. The next review is due by March 2027.</p>
+    <p>I reviewed vendor pages on December 13, 2026. I did not independently test these products or rank them. Prices and features may change; confirm your region, plan, taxes, and contract before buying. The next review is due by March 2027.</p>
 
     <h2 id="comparison">Which sales management tools should you compare?</h2>
     <p>This shortlist covers different sales workflows. It is not exhaustive, and the lowest price is not necessarily the price for your required features.</p>
@@ -39,8 +44,8 @@ const structuredData = {
       <tr><th scope="row">Close</th><td>Sellers evaluating calling, email, and follow-up alongside a pipeline.</td><td>Solo: $9 per month on annual billing, one user only.</td><td>Calling and SMS usage fees are additional; automated follow-up is listed on Growth.</td></tr>
       <tr><th scope="row">Freshsales</th><td>Teams comparing pipeline views, communication, and sales sequences.</td><td>Growth: $9 per user per month, billed annually.</td><td>Sales sequences and territory management are listed on Pro.</td></tr>
     </tbody></table></div>
-    <p>Prices above are US dollar figures from the <a href="https://www.salesforce.com/sales/pricing/">Salesforce</a>, <a href="https://close.com/pricing">Close</a>, and <a href="https://www.freshworks.com/crm/pricing/">Freshsales</a> pages reviewed December 13, 2026. HubSpot's pricing page did not render clearly in our review, so we have not quoted a price. See <a href="https://www.hubspot.com/products/sales">HubSpot's Sales Hub page</a> and request current terms.</p>
-    <p>Pipedrive also appeared in the source draft, but its pricing page returned an access error during this review. We have left its plan claims out rather than present an unverified comparison. For a broader category overview, see our <a href="/best-tools/crm-software/">CRM software guide</a>.</p>
+    <p>Prices above are US dollar figures from the <a href="https://www.salesforce.com/sales/pricing/">Salesforce</a>, <a href="https://close.com/pricing">Close</a>, and <a href="https://www.freshworks.com/crm/pricing/">Freshsales</a> pages reviewed December 13, 2026. HubSpot's pricing page did not render clearly in my review, so I have not quoted a price. See <a href="https://www.hubspot.com/products/sales">HubSpot's Sales Hub page</a> and request current terms.</p>
+    <p>Pipedrive also appeared in the source draft, but its pricing page returned an access error during this review. I have left its plan claims out rather than present an unverified comparison. For a broader category overview, see my <a href="/best-tools/crm-software/">CRM software guide</a>.</p>
 
     <h2>What does sales management software do?</h2>
     <p>It gives sales teams a place to record prospects and opportunities, track next actions, and review sales activity. Many products also offer reporting, communication tools, or automation, although the available functions depend on the product and plan.</p>
@@ -52,12 +57,12 @@ const structuredData = {
     <p>Starter Suite is listed at $25 per user per month with monthly or annual billing. Pro Suite is $100 per user per month billed annually, while the page lists Sales Cloud Core at $195 per user per month billed annually. These are different editions, not a quote for a complete implementation.</p>
     <p>Ask a prospective administrator to configure one of your actual approval or assignment scenarios during evaluation. Have a manager review the resulting opportunity and forecast views. Confirm the edition, integrations, permissions, support, and data migration needed for that demonstration.</p>
     <p>Salesforce may be more than a team needs when a few sellers only require a shared list and simple follow-up reminders. A larger requirement does not automatically justify the highest edition either. Identify the specific capability that changes the plan or implementation effort.</p>
-    <p><strong>Next step:</strong> Read our <a href="/reviews/salesforce/">Salesforce review</a> and bring an example sales process to a vendor demonstration.</p>
+    <p><strong>Next step:</strong> Read my <a href="/reviews/salesforce/">Salesforce review</a> and bring an example sales process to a vendor demonstration.</p>
 
     <h2 id="hubspot">When should you consider HubSpot Sales Hub?</h2>
     <p>HubSpot is worth a look when a sales team wants to evaluate its work alongside a broader customer platform. Its <a href="https://www.hubspot.com/products/sales">Sales Hub page</a> describes lead management, sales automation, call tracking, and deal workflows.</p>
     <p>Start by demonstrating the handoff from a marketing inquiry to a sales owner. Ask what information the rep receives, how the manager sees an unassigned inquiry, and how changes return to the marketing team. Confirm which products and permissions the workflow requires.</p>
-    <p>Our retrieved pricing page did not provide a clearly readable set of current prices. Ask HubSpot for a written quote showing seat types, the chosen Sales Hub plan, onboarding, billing period, renewal, and any separate marketing or usage charges.</p>
+    <p>My retrieved pricing page did not provide a clearly readable set of current prices. Ask HubSpot for a written quote showing seat types, the chosen Sales Hub plan, onboarding, billing period, renewal, and any separate marketing or usage charges.</p>
     <p>If only a calling or pipeline task is needed, compare the cost and complexity of purchasing the relevant HubSpot products against a narrower tool. If marketing and service depend on the same records, include those handoffs in the test rather than judging sales features in isolation.</p>
     <p><strong>Next step:</strong> Use the <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a> to prepare a shared-record and reporting demonstration.</p>
 
@@ -135,5 +140,6 @@ const structuredData = {
     <p>If you are replacing a sales CRM, compare <a href="/comparisons/pipedrive-alternatives/">Pipedrive alternatives</a> by calling, pipeline, and migration requirements.</p>
     <h2 id="sources">Sources</h2>
     <p>Reviewed December 13, 2026: <a href="https://www.salesforce.com/sales/pricing/">Salesforce sales pricing</a>, <a href="https://www.hubspot.com/products/sales">HubSpot Sales Hub</a>, <a href="https://close.com/pricing">Close pricing</a>, and <a href="https://www.freshworks.com/crm/pricing/">Freshsales pricing</a>.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

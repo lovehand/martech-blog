@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add independently verified observations after an authorized product evaluation.
 const title = "ABM Platforms: Compare Account-Based Marketing Tools";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,15 +24,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">ABM platforms</span></nav>
     <span class="eyebrow">Account-based marketing</span>
     <h1>ABM platforms: Compare account-based marketing tools</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Compare Demandbase, AdRoll ABM, HubSpot, and Metadata by the account workflows your team needs. The right choice depends on your data, advertising plans, sales handoff, and the resources available to run the program.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Compare options</a></li><li><a href="#demandbase">Demandbase</a></li><li><a href="#adroll">AdRoll ABM</a></li><li><a href="#hubspot">HubSpot</a></li><li><a href="#metadata">Metadata</a></li><li><a href="#data">Account data</a></li><li><a href="#evaluation">Evaluation checklist</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>Sales has a target-account list, marketing has another, and a new dashboard flags more accounts than either team can follow up. A platform may help coordinate those lists, but it cannot decide whom you should serve or what your team should do next.</p>
-    <p>We reviewed public vendor materials on December 13, 2026. We did not independently test these products or rank them. Features, prices, and terms can change; confirm the specific package before buying. The next review is due by March 2027.</p>
+    <p>I reviewed public vendor materials on December 13, 2026. I did not independently test these products or rank them. Features, prices, and terms can change; confirm the specific package before buying. The next review is due by March 2027.</p>
 
     <h2 id="comparison">Which ABM platforms should you compare?</h2>
     <p>Demandbase and AdRoll ABM describe account-focused marketing and advertising. HubSpot offers ABM tools within its customer platform. Metadata emphasizes B2B audience building and campaign execution. They are starting points for different needs, not identical packages.</p>
@@ -40,7 +45,7 @@ const structuredData = {
       <tr><th scope="row">Metadata</th><td>Building B2B audiences and managing paid campaigns.</td><td>Request a current proposal; the reviewed pages did not show a price.</td><td>Connected channels, approvals, spend, and access to account data.</td></tr>
     </tbody></table></div>
     <p>These descriptions reflect <a href="https://www.demandbase.com/products/account-based-marketing/">Demandbase</a>, <a href="https://www.adroll.com/account-based-marketing-platform">AdRoll</a>, <a href="https://knowledge.hubspot.com/branding/get-started-with-account-based-marketing-in-hubspot">HubSpot</a>, and <a href="https://metadata.io/">Metadata</a> pages reviewed on December 13, 2026. A vendor description is not proof of results for your organization. The draft also named 6sense; its platform page returned an access error during this review, so it is not compared here.</p>
-    <p>For the underlying strategy and limitations of intent signals, read our <a href="/blog/abm-software-and-intent-data/">ABM and intent data guide</a>. Our <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a> cover systems that may share account and campaign data.</p>
+    <p>For the underlying strategy and limitations of intent signals, read my <a href="/blog/abm-software-and-intent-data/">ABM and intent data guide</a>. My <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a> cover systems that may share account and campaign data.</p>
 
     <h2>What should you decide before requesting a demo?</h2>
     <p>Start with a specific group of accounts and the reason each is on the list. An account can be a new prospect, an existing customer, or a business with an active opportunity; each may require a different owner and message. Decide who can add, remove, or correct a record.</p>
@@ -67,7 +72,7 @@ const structuredData = {
     <p>The guide lists Marketing Hub or Sales Hub Professional and Enterprise subscriptions, with exceptions and seats required for certain features. It says the account overview for a company record requires an assigned Sales Hub Professional or Enterprise seat. Confirm the requirements for every user and workflow you need.</p>
     <p>HubSpot also documents creating a company-segment audience for a connected LinkedIn Ads account. Verify the relevant subscription, account permissions, audience availability, and advertising costs. A connection to an ad account is not a guarantee of matching every target company.</p>
     <p>Compare a CRM-centered workflow with a specialist platform when you need additional data or advertising capabilities. Do not assume either approach supplies the signals, coverage, or integrations your program requires without testing the proposed configuration.</p>
-    <p><strong>Next step:</strong> Ask a CRM administrator and a seller to review the same account, update its status, and find its related contacts and activities. Our <a href="/reviews/hubspot/">HubSpot review</a> covers broader product selection.</p>
+    <p><strong>Next step:</strong> Ask a CRM administrator and a seller to review the same account, update its status, and find its related contacts and activities. My <a href="/reviews/hubspot/">HubSpot review</a> covers broader product selection.</p>
 
     <h2 id="metadata">When should you consider Metadata?</h2>
     <p>Metadata is worth evaluating when the main task is creating B2B audiences and coordinating paid campaigns. Its <a href="https://metadata.io/">product page</a> describes audience creation, campaign production, account-level engagement, and budget and approval controls.</p>
@@ -82,7 +87,7 @@ const structuredData = {
     <p>Request the signal's source, date, refresh schedule, and coverage for the markets you serve. If a score rises, ask what changed and whether the baseline is meaningful. A change from very little observed activity may not justify an immediate sales sequence.</p>
     <p>Check what remains visible when a signal reaches another system. A CRM alert that says only “high intent” may lose the date, source, and uncertainty that a seller needs. Test the actual handoff rather than accepting a slide showing a connection.</p>
     <p>Ask how the provider treats accounts that cannot be matched or have no signal. Missing data is not evidence that an account has no interest. Your team may need a separate process to avoid ignoring organizations that are poorly represented in a provider's coverage.</p>
-    <p>Our <a href="/blog/customer-identity-resolution/">identity resolution guide</a> explains why matching records and choosing the right organization level require human review.</p>
+    <p>My <a href="/blog/customer-identity-resolution/">identity resolution guide</a> explains why matching records and choosing the right organization level require human review.</p>
 
     <h2>What should an ABM platform cost comparison include?</h2>
     <p>Compare the full proposal for the same period and workload. Ask for the software fee, implementation, user or seat requirements, account or data allowances, advertising spend, third-party data, support, and taxes. Ask whether any amount is paid in advance or changes on renewal.</p>
@@ -100,7 +105,7 @@ const structuredData = {
     <h2>How can you measure an ABM program responsibly?</h2>
     <p>Start with operational measures: how many selected accounts were matched, which were excluded, whether campaigns ran as intended, and whether an owner reviewed the alerts. These measures reveal whether the workflow works, not whether the program caused revenue.</p>
     <p>For commercial outcomes, define the account population, time period, opportunity rules, and treatment of existing deals. A report that counts all pipeline touched by a campaign should not be described as incremental pipeline without an appropriate comparison and further analysis.</p>
-    <p>Where a decision justifies it, discuss a suitable test with an analyst. Accounts differ, and a comparison group can be misleading if selection or other campaigns differ between groups. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> covers design choices and limitations.</p>
+    <p>Where a decision justifies it, discuss a suitable test with an analyst. Accounts differ, and a comparison group can be misleading if selection or other campaigns differ between groups. My <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> covers design choices and limitations.</p>
     <p>Retain the source and definition of each metric. If the CRM or vendor changes the way accounts are matched, an apparent trend may reflect that change rather than improved performance. Explain material changes when reporting results to leadership.</p>
 
     <h2 id="evaluation">What should you test in a demo or pilot?</h2>
@@ -137,6 +142,7 @@ const structuredData = {
     <p>No. Engagement and an associated opportunity can be useful observations, but they do not establish causation. Define the question and use an appropriate comparison when you need evidence of incremental impact.</p>
 
     <h2 id="sources">Sources and review</h2>
-    <p>We reviewed <a href="https://www.demandbase.com/products/account-based-marketing/">Demandbase Marketing</a>, <a href="https://www.adroll.com/account-based-marketing-platform">AdRoll ABM</a>, <a href="https://knowledge.hubspot.com/branding/get-started-with-account-based-marketing-in-hubspot">HubSpot ABM documentation</a>, and <a href="https://metadata.io/">Metadata</a> and its <a href="https://metadata.io/platform/integrations">integration catalog</a> on December 13, 2026. Confirm current features and terms directly with each provider.</p>
-  </article></div>
+    <p>I reviewed <a href="https://www.demandbase.com/products/account-based-marketing/">Demandbase Marketing</a>, <a href="https://www.adroll.com/account-based-marketing-platform">AdRoll ABM</a>, <a href="https://knowledge.hubspot.com/branding/get-started-with-account-based-marketing-in-hubspot">HubSpot ABM documentation</a>, and <a href="https://metadata.io/">Metadata</a> and its <a href="https://metadata.io/platform/integrations">integration catalog</a> on December 13, 2026. Confirm current features and terms directly with each provider.</p>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

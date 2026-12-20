@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "AI Marketing Governance: A Practical Guide";
 const description = "Build an AI marketing governance process for approvals, data protection, human review, vendor assessment, incident response, and ongoing oversight.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -23,8 +25,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">AI governance</span></nav>
  <span class="eyebrow">AI and marketing operations</span>
  <h1>Who decides what marketing AI can do?</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A marketer uploads a customer list into an AI tool, but nobody has checked where the data goes. AI governance makes those decisions explicit: which uses are allowed, what information a tool can access, who reviews the output, and what happens when something goes wrong.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div>
  </section>
  <div class="container article-layout">
@@ -50,7 +53,7 @@ const structuredData = {
  <p>AI marketing governance is the set of decisions and controls around how a marketing team selects, uses, and monitors AI systems. It covers more than a list of approved tools. The same assistant might help a writer brainstorm a headline, summarize a confidential customer interview, or send messages automatically. Each task carries different consequences if the information or output is wrong.</p>
  <p>Good governance starts with a specific use. Who will use the tool, what information will it receive, who could be affected, and what happens before the result reaches a customer? The answers determine whether a quick review is enough or whether the work needs security, legal, privacy, accessibility, or product expertise before launch.</p>
  <p>The <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> is a voluntary resource for managing AI risks. Its core functions are Govern, Map, Measure, and Manage; NIST also provides a generative AI profile. The workflow below adapts those ideas for marketing operations. It is not a certification, a substitute for legal advice, or a claim that completing a checklist makes a system risk-free.</p>
- <p>For help comparing products, see our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>. A tool can be useful and still be unsuitable for a particular input or automated action. Assess the actual task and configuration, not just the product name.</p>
+ <p>For help comparing products, see my <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>. A tool can be useful and still be unsuitable for a particular input or automated action. Assess the actual task and configuration, not just the product name.</p>
 
  <h2 id="inventory">Find out where AI is already being used</h2>
  <p>Start by asking the team to show its work. A writer may use an assistant to organize an outline; a designer may generate images; an email platform may suggest subject lines; an agency may use a separate tool to analyze customer calls. AI features can also appear inside systems the company already owns, so a procurement list alone may not reveal every use.</p>
@@ -139,6 +142,7 @@ const structuredData = {
  <li><a href="https://airc.nist.gov/airmf-resources/airmf/">NIST: AI Risk Management Framework overview</a></li>
  <li><a href="https://doi.org/10.6028/NIST.AI.600-1">NIST: Generative Artificial Intelligence Profile</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

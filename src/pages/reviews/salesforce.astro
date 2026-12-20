@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const title = "Salesforce Review: Features & Pricing";
 const description = "Review Salesforce Sales Cloud editions, Agentforce AI, Data 360, pricing, administration needs, limitations, and alternatives for sales teams.";
@@ -9,11 +12,11 @@ const structuredData = {
     {
       "@type": "Article",
       "headline": "Salesforce Review: Features, Pricing, Pros and Cons",
-      "description": "Our Salesforce review: Sales Cloud, Starter and Pro Suites, Core, Advanced and Max editions, Agentforce AI, Data 360, real pricing, pros, cons and alternatives.",
+      "description": "My Salesforce review: Sales Cloud, Starter and Pro Suites, Core, Advanced and Max editions, Agentforce AI, Data 360, real pricing, pros, cons and alternatives.",
       "url": "https://martech.blog/reviews/salesforce/",
       "mainEntityOfPage": "https://martech.blog/reviews/salesforce/",
       "datePublished": "2026-11-18",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-20",
       "author": {
         "@type": "Organization",
         "name": "MarTech Blog",
@@ -28,7 +31,8 @@ const structuredData = {
         "@type": "SoftwareApplication",
         "name": "Salesforce Sales Cloud",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web"
+        "operatingSystem": "Web",
+        "review": { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "8.9", "bestRating": "10", "worstRating": "0" } }
       }
     },
     {
@@ -110,7 +114,7 @@ const structuredData = {
           "name": "Is Salesforce better than HubSpot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Salesforce is better for complex sales organizations that need custom data models, territories, approvals and enterprise governance. HubSpot is better for teams that want fast setup and marketing tools on the same record without an admin. Our HubSpot vs Salesforce comparison covers the trade offs."
+            "text": "Salesforce is better for complex sales organizations that need custom data models, territories, approvals and enterprise governance. HubSpot is better for teams that want fast setup and marketing tools on the same record without an admin. My HubSpot vs Salesforce comparison covers the trade offs."
           }
         },
         {
@@ -140,8 +144,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Salesforce Review</span></nav>
     <span class="eyebrow">CRM review</span>
     <h1>Salesforce Review: Features, Pricing, Pros and Cons</h1>
+    <ArticleByline structuredData={structuredData}><span>Most pricing checked: November 2026; selected Salesforce prices rechecked December 16</span></ArticleByline>
     <p class="lead">When territories, approvals, and customer records vary across teams, a simple pipeline may not be enough. Salesforce offers extensive customization, but that flexibility needs an owner and a budget. Compare your process with the plan, administration, and implementation support it requires.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span><span>Most pricing checked: November 2026; selected Salesforce prices rechecked December 16</span></div>
+    <EvaluationCallout />
+
   </div>
 </section>
 
@@ -153,18 +159,18 @@ const structuredData = {
     <li><a href="#faq">FAQ</a></li><li><a href="#final-verdict">Final verdict</a></li><li><a href="#sources">Sources</a></li></ol></div></aside>
 
   <article class="article prose">
-    <p><strong>Is Salesforce worth it?</strong> It can be for a midsize or large sales team whose process needs more than a standard pipeline. Salesforce offers extensive customization, forecasting, and governance. That flexibility comes with higher costs and ongoing administration. Paid suites start at $25 per user per month; Sales Cloud editions cost $195 to $550 per user per month, billed annually. Most teams will need an in-house admin or an implementation partner. We score Salesforce <strong>8.9 out of 10</strong>.</p>
+    <p><strong>Is Salesforce worth it?</strong> It can be for a midsize or large sales team whose process needs more than a standard pipeline. Salesforce offers extensive customization, forecasting, and governance. That flexibility comes with higher costs and ongoing administration. Paid suites start at $25 per user per month; Sales Cloud editions cost $195 to $550 per user per month, billed annually. Most teams will need an in-house admin or an implementation partner. I score Salesforce <strong>8.9 out of 10</strong>.</p>
 
     <h2 id="verdict">Quick verdict</h2>
     <div class="callout">
-      <p><strong>Our score: 8.9 / 10</strong></p>
+      <p><strong>My score: 8.9 / 10</strong></p>
       <p><strong>Best for:</strong> midsize and enterprise sales organizations with complex territories, approvals, product lines or data models, and growing companies that know they will need that depth soon.</p>
       <p><strong>Skip it if:</strong> you are a small team that only needs a clean pipeline, or nobody on your team wants to own the CRM.</p>
       <p><strong>Price:</strong> Free Suite for 2 users. Starter Suite $25 per user per month. Pro Suite $100. Core $195, Advanced $395 and Max $550 per user per month, billed annually. List prices checked December 16, 2026.</p>
-      <p><a class="btn btn--primary" href="https://www.salesforce.com/sales/pricing/" rel="noopener" target="_blank">See Salesforce pricing</a> <a class="btn btn--ghost" href="#pricing">Jump to our pricing breakdown</a></p>
+      <p><a class="btn btn--primary" href="https://www.salesforce.com/sales/pricing/" rel="noopener" target="_blank">See Salesforce pricing</a> <a class="btn btn--ghost" href="#pricing">Jump to my pricing breakdown</a></p>
     </div>
 
-    <p>We use the same weighted criteria for Salesforce as we do in our other CRM reviews and <a href="/best-tools/crm-software/">CRM guide</a>.</p>
+    <p>I use the same weighted criteria for Salesforce as I do in my other CRM reviews and <a href="/best-tools/crm-software/">CRM guide</a>.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Criteria</th><th scope="col">Weight</th><th scope="col">Score</th><th scope="col">Why</th></tr></thead>
       <tbody>
@@ -184,7 +190,7 @@ const structuredData = {
     <p>Salesforce sells its CRM in two tiers. Smaller teams can choose the <strong>suites</strong>: Free Suite, Starter Suite, and Pro Suite. Larger teams can choose the <strong>Sales Cloud editions</strong>: Core, Advanced, and Max. These editions replaced Enterprise, Unlimited, and Agentforce 1, so older guides and quotes may use different names.</p>
 
     <h2 id="features">Key features</h2>
-    <p>Here’s what each part of the platform does and how its plan limits differ. We checked plan details against Salesforce’s official pricing and comparison pages in November.</p>
+    <p>Here’s what each part of the platform does and how its plan limits differ. I checked plan details against Salesforce’s official pricing and comparison pages in November.</p>
 
     <h3 id="sales-cloud">Sales Cloud</h3>
     <p>Sales Cloud is Salesforce’s core CRM. Every plan includes lead, account, contact, and opportunity management, plus a customizable sales process, tasks, an activity feed, Gmail or Outlook integration, and the Salesforce mobile app.</p>
@@ -257,7 +263,7 @@ const structuredData = {
         <tr><td>Engagement+</td><td>$2,000/org/mo, billed annually</td><td>For existing Engagement customers: email and mobile messaging and journey orchestration</td></tr>
       </tbody></table></div>
     <p>Salesforce also lists Personalization at $8,000, Marketing Intelligence at $10,000, and Loyalty Management at $20,000 per organization per month, billed annually. Contact your account representative to confirm the exact package.</p>
-    <p>If your marketing team needs email, forms, and nurture campaigns connected to sales, Marketing Cloud Next Growth is the entry point to consider. At $1,500 a month on top of CRM seats, it may be more than you need. A dedicated tool could be a better fit. Compare options in our guides to <a href="/best-tools/email-marketing/">email marketing software</a> and <a href="/best-tools/marketing-automation/">marketing automation software</a>.</p>
+    <p>If your marketing team needs email, forms, and nurture campaigns connected to sales, Marketing Cloud Next Growth is the entry point to consider. At $1,500 a month on top of CRM seats, it may be more than you need. A dedicated tool could be a better fit. Compare options in my guides to <a href="/best-tools/email-marketing/">email marketing software</a> and <a href="/best-tools/marketing-automation/">marketing automation software</a>.</p>
 
     <h2 id="pricing">Salesforce pricing</h2>
     <div class="callout"><p>Model your implementation and renewal assumptions with the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a>.</p></div>
@@ -275,7 +281,7 @@ const structuredData = {
     <p>Salesforce advertises a free 30-day Sales Cloud trial; confirm which edition is available before signing up. Most products require an annual contract paid in advance, though Starter has different billing options.</p>
 
     <h3 id="add-ons">Add ons that change the bill</h3>
-    <p>The per-seat price is only part of the bill. Salesforce lists these additional options. We rechecked Agentforce for Sales and Revenue Intelligence on its <a href="https://www.salesforce.com/sales/pricing/add-ons/" rel="noopener" target="_blank">Sales add-ons page</a> on December 16, 2026:</p>
+    <p>The per-seat price is only part of the bill. Salesforce lists these additional options. I rechecked Agentforce for Sales and Revenue Intelligence on its <a href="https://www.salesforce.com/sales/pricing/add-ons/" rel="noopener" target="_blank">Sales add-ons page</a> on December 16, 2026:</p>
     <ul>
       <li><strong>Agentforce for Sales:</strong> $150 per user per month, billed annually (included in Max).</li>
       <li><strong>Sales Programs:</strong> from $100 per user per month (included in Advanced and Max).</li>
@@ -298,7 +304,7 @@ const structuredData = {
         <tr><td>25 users on Advanced</td><td>$9,875</td><td>$118,500</td></tr>
       </tbody></table></div>
     <p>Adding Agentforce for Sales for 10 Core users costs another $1,500 a month, or $18,000 a year, at the listed annual rate. Marketing Cloud Next Growth adds $18,000 a year. Costs like these can turn a "$195 per user" CRM into a six-figure expense. Salesforce may negotiate on larger deals, so use list prices as a starting point for your budget.</p>
-    <p>For a side by side with HubSpot at 5 and 25 users, see our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
+    <p>For a side by side with HubSpot at 5 and 25 users, see my <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
 
     <h3 id="support-plans">Support plans</h3>
     <ul>
@@ -346,41 +352,41 @@ const structuredData = {
       <li><strong>Email-first businesses.</strong> ActiveCampaign offers automation for less than Marketing Cloud.</li>
       <li><strong>Teams without a CRM owner.</strong> Salesforce takes ongoing care; without it, the system can become hard to manage.</li>
     </ul>
-    <p>Still deciding? Our <a href="/best-tools/crm-software/">best CRM software</a> guide ranks Salesforce against the full field.</p>
+    <p>Still deciding? My <a href="/best-tools/crm-software/">best CRM software</a> guide ranks Salesforce against the full field.</p>
 
     <h2 id="alternatives">Salesforce alternatives</h2>
-    <p>These are common alternatives to Salesforce. We checked starting prices on each vendor’s official pricing page in November.</p>
+    <p>These are common alternatives to Salesforce. I checked starting prices on each vendor’s official pricing page in November.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Free plan</th><th scope="col">Starting price</th><th scope="col">Our score</th></tr></thead>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Free plan</th><th scope="col">Starting price</th><th scope="col">My score</th></tr></thead>
       <tbody>
         <tr><td>Salesforce</td><td>Large or complex sales teams</td><td>Yes, Free Suite (2 users)</td><td>Starter Suite $25/user/mo</td><td>8.9 / 10</td></tr>
-        <tr><td>HubSpot</td><td>All in one marketing, sales and service</td><td>Yes, up to 2 users</td><td>Starter $20/seat/mo standard price</td><td><a href="/reviews/hubspot/">See our review</a></td></tr>
+        <tr><td>HubSpot</td><td>All in one marketing, sales and service</td><td>Yes, up to 2 users</td><td>Starter $20/seat/mo standard price</td><td><a href="/reviews/hubspot/">See my review</a></td></tr>
         <tr><td>Pipedrive</td><td>Simple, visual sales pipelines</td><td>No, 14 day trial</td><td>$14/seat/mo billed annually</td><td>8.7 / 10</td></tr>
         <tr><td>ActiveCampaign</td><td>Email marketing and automation</td><td>No</td><td>Starter from $15/mo for 1,000 contacts</td><td>8.5 / 10</td></tr>
       </tbody></table></div>
 
     <h3 id="alt-hubspot">HubSpot</h3>
     <p>HubSpot is worth considering if you want an easier setup and a shared database for marketing, sales, and service. Its free tools support up to 2 users. Starter is $20 per seat per month at the standard price; Sales Hub Professional is $90 per seat per month, billed annually, plus a required $1,500 onboarding fee.</p>
-    <p>Choose HubSpot for a quicker setup and built-in marketing tools. Salesforce is a better fit when you need custom data models and enterprise governance. See our <a href="/reviews/hubspot/">HubSpot review</a> and <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
+    <p>Choose HubSpot for a quicker setup and built-in marketing tools. Salesforce is a better fit when you need custom data models and enterprise governance. See my <a href="/reviews/hubspot/">HubSpot review</a> and <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
 
     <h3 id="alt-pipedrive">Pipedrive</h3>
     <p>Pipedrive is a sales-focused CRM organized around a visual pipeline. Annual plans range from $14 to $79 per seat per month. It offers a free 14-day trial, more than 500 integrations, and built-in meeting intelligence called Pipedrive Nova. LeadBooster and Campaigns are paid add-ons.</p>
-    <p>Consider Pipedrive if your team mainly needs to manage and close deals, rather than customize a CRM extensively. Read our <a href="/reviews/pipedrive/">Pipedrive review</a>.</p>
+    <p>Consider Pipedrive if your team mainly needs to manage and close deals, rather than customize a CRM extensively. Read my <a href="/reviews/pipedrive/">Pipedrive review</a>.</p>
 
     <h3 id="alt-activecampaign">ActiveCampaign</h3>
     <p>ActiveCampaign combines email marketing and automation with an optional CRM. The company has listed its Starter plan from $15 a month for 1,000 contacts, but its pricing page varies by list size, so check the current price for your audience. Plus, Pro, and Enterprise add cross-channel marketing, predictive sending, and attribution. Enhanced CRM, which includes pipelines, is an add-on from Plus upward.</p>
-    <p>ActiveCampaign may suit you if email automation is central to your business. Enterprise also offers a premium Salesforce integration, so some teams use both products. Read our <a href="/reviews/activecampaign/">ActiveCampaign review</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>, or browse the <a href="/best-tools/">best tools hub</a> and <a href="/comparisons/">comparisons hub</a> for more options.</p>
+    <p>ActiveCampaign may suit you if email automation is central to your business. Enterprise also offers a premium Salesforce integration, so some teams use both products. Read my <a href="/reviews/activecampaign/">ActiveCampaign review</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>, or browse the <a href="/best-tools/">best tools hub</a> and <a href="/comparisons/">comparisons hub</a> for more options.</p>
 
     <h2 id="methodology">Why trust this review</h2>
-    <p>We use the same process and scoring framework across our CRM reviews. You can read more on our <a href="/about/#research-process">research process page</a>. For this review, we:</p>
+    <p>I use the same process and scoring framework across my CRM reviews. You can read more on my <a href="/about/#research-process">research process page</a>. For this review, I:</p>
     <ol class="steps">
       <li><strong>Defined the buyer.</strong> Midsize and growing sales teams deciding whether Salesforce is worth the cost and complexity.</li>
       <li><strong>Considered core setup needs:</strong> importing records, configuring a sales process, building a flow, creating a report, and connecting email. Hands-on testing of these workflows has not been verified for this review.</li>
       <li><strong>Verified pricing and limits</strong> against Salesforce's official Sales Cloud, Agentforce, Data 360 and Marketing Cloud pricing pages in November.</li>
       <li><strong>Compared Salesforce with realistic alternatives</strong> using each vendor's official pricing pages.</li>
-      <li><strong>Scored it on our framework:</strong> features 25%, ease of use 20%, pricing and value 20%, integrations 15%, support 10% and scalability 10%.</li>
+      <li><strong>Scored it on my framework:</strong> features 25%, ease of use 20%, pricing and value 20%, integrations 15%, support 10% and scalability 10%.</li>
     </ol>
-    <p>Salesforce did not review or approve this page. Explore our other <a href="/reviews/">software reviews</a>.</p>
+    <p>Salesforce did not review or approve this page. Explore my other <a href="/reviews/">software reviews</a>.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <div class="faq">
@@ -390,7 +396,7 @@ const structuredData = {
       <details><summary>What happened to Salesforce Enterprise and Unlimited editions?</summary><p>Salesforce says Core replaces Enterprise Edition, Advanced replaces Unlimited Edition and Max replaces Agentforce 1 Edition. The new editions bundle Premier Success support, Slack, Tableau Next, Data 360 and Agentforce capacity through Flex Credits.</p></details>
       <details><summary>What is Agentforce and how is it priced?</summary><p>Agentforce is Salesforce&#x27;s AI agent platform. You can pay per use with Flex Credits, where a standard Agentforce action uses 20 credits, or buy per user add ons such as Agentforce for Sales from $150 per user per month. Core, Advanced and Max include a pool of Flex Credits, and Max includes the Agentforce add on.</p></details>
       <details><summary>Is Salesforce hard to use?</summary><p>The everyday interface is fine for sales reps. The hard part is setup and upkeep. Permissions, page layouts, record types and flows all interact, so most teams beyond the suites need a trained admin or an implementation partner.</p></details>
-      <details><summary>Is Salesforce better than HubSpot?</summary><p>Salesforce is better for complex sales organizations that need custom data models, territories, approvals and enterprise governance. HubSpot is better for teams that want fast setup and marketing tools on the same record without an admin. Our HubSpot vs Salesforce comparison covers the trade offs.</p></details>
+      <details><summary>Is Salesforce better than HubSpot?</summary><p>Salesforce is better for complex sales organizations that need custom data models, territories, approvals and enterprise governance. HubSpot is better for teams that want fast setup and marketing tools on the same record without an admin. My HubSpot vs Salesforce comparison covers the trade offs.</p></details>
       <details><summary>Can I pay for Salesforce monthly?</summary><p>Starter Suite can be billed monthly or annually. Pro Suite and the Core, Advanced and Max editions are listed as billed annually, and Salesforce says most of its products use annual contracts paid in advance. Plan on a yearly commitment.</p></details>
     </div>
 
@@ -413,6 +419,7 @@ const structuredData = {
       <li>Alternative CRM pricing: <a href="https://www.hubspot.com/pricing/sales" rel="noopener" target="_blank">HubSpot</a>, <a href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Pipedrive</a>, and <a href="https://www.activecampaign.com/pricing" rel="noopener" target="_blank">ActiveCampaign</a> (plus its <a href="https://www.activecampaign.com/blog/accessible-marketing-automation" rel="noopener" target="_blank">Starter plan announcement</a>)</li>
     </ul>
 
+    <AuthorBio />
     <h2 id="related">Related</h2>
     <div class="grid grid--3">
       <article class="card"><span class="tag tag--compare">Comparison</span><h3 style="margin-top:12px"><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3><p>Compare ease of use and customization to find the better fit for your team.</p></article>

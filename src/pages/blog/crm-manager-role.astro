@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 // TODO-EXPERIENCE: Add an authorized, verified first-hand CRM management observation.
 
 const title = "CRM Manager: Responsibilities, Skills, and Hiring";
@@ -12,7 +14,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -23,8 +25,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM manager</span></nav>
     <span class="eyebrow">CRM careers and operations</span>
     <h1>CRM manager: Responsibilities, skills, and hiring</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A CRM manager coordinates how an organization uses its customer relationship system and the processes around it. Responsibilities can include data quality, configuration, reporting, user support, and cross-team decisions, but the job varies by employer.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#role">What the role covers</a></li><li><a href="#admin">Manager versus administrator</a></li>
@@ -149,5 +152,6 @@ const structuredData = {
       <li><a href="https://trailhead.salesforce.com/content/learn/modules/salesforce-admin-quick-look/learn-about-the-salesforce-admin-role">Salesforce Trailhead: Learn about the Salesforce admin role</a>. Accessed December 13, 2026.</li>
       <li><a href="https://trailhead.salesforce.com/career-path/admin">Salesforce Trailhead: Salesforce administrator career path</a>. Accessed December 13, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Social Media Content Strategy for Marketing Teams";
 const description = "Build a social media content strategy around audience questions, channel choices, useful posts, clear approvals, and measurement your team can maintain.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Social media content strategy</span></nav>
  <span class="eyebrow">Social content</span>
  <h1>Social media content strategy: make each post useful</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A social media content strategy connects the questions your audience asks with posts your team can create, review, and support. It sets a purpose for each channel, explains what you will publish and how you will respond, and leaves room to improve when the audience or the information changes.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -76,7 +79,7 @@ const structuredData = {
  <p>Give each post one clear job. Start with the question or situation, make a specific point, and provide enough context for the reader to interpret it. A short post about a product limit should state which product or plan it concerns and link to the current source if that detail can change.</p>
  <p>Write for someone who has not seen the previous post. Define an unfamiliar abbreviation and avoid relying on a graphic to carry the only explanation. If a reader must open a long guide to discover what the post is about, the introduction may be too vague.</p>
  <p>Use a link when it is a useful next step. A checklist can help someone apply the idea; documentation can clarify current behavior; a comparison can expose trade-offs. Match the link text and surrounding promise to the actual destination. Do not describe a sales form as a free guide if it does not provide one.</p>
- <p>Adapt existing material carefully. A guide's conclusion may be useful in a post, but a survey number or quotation can lose its meaning when its sample or context is removed. Check the original evidence and any reuse permission. Our <a href="/blog/content-repurposing/">repurposing guide</a> covers the review process.</p>
+ <p>Adapt existing material carefully. A guide's conclusion may be useful in a post, but a survey number or quotation can lose its meaning when its sample or context is removed. Check the original evidence and any reuse permission. My <a href="/blog/content-repurposing/">repurposing guide</a> covers the review process.</p>
  <p>Before scheduling, ask a colleague to answer: what will the reader learn, what action is possible, and which claim needs checking? If the answer is only “the brand will be visible,” rethink the post. Visibility is not the same as usefulness.</p>
 
  <h2 id="example">What might a B2B social strategy look like?</h2>
@@ -110,7 +113,7 @@ const structuredData = {
  <p>Platform views, reactions, and clicks can describe activity, but each has limitations. A reaction does not prove that a reader understood the advice. A tracked visit may miss people who share the link privately or return on another device. A later conversion does not by itself prove the post caused the decision.</p>
  <p>Compare feedback with the effort to create and maintain the work. Look for questions that recur, destinations that fail to answer the promise, and posts that lead to useful conversations. Ask customer-facing teams whether the material helps them explain a real issue, and record examples without exposing private information.</p>
  <p>Change one decision at a time when practical. You might revise the opening question, improve a destination, or choose a more suitable format. Record what changed and the conditions you can observe; avoid treating a single comparison as a controlled experiment when other factors also changed.</p>
- <p>For link naming, use a consistent approach such as the one in our <a href="/blog/utm-campaign-tracking-guide/">UTM guide</a>, subject to your privacy and analytics setup. The <a href="/blog/content-marketing-measurement/">content measurement guide</a> explains how to select signals for a wider program.</p>
+ <p>For link naming, use a consistent approach such as the one in my <a href="/blog/utm-campaign-tracking-guide/">UTM guide</a>, subject to your privacy and analytics setup. The <a href="/blog/content-marketing-measurement/">content measurement guide</a> explains how to select signals for a wider program.</p>
 
  <h2 id="start">What should a small team do first?</h2>
  <p>Choose one audience and one question you can answer accurately. Identify the channel where that audience is relevant, confirm that someone can monitor it, and select a format that fits the answer. Write one post with a clear point and a useful destination.</p>
@@ -120,6 +123,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li><li><a href="https://www.w3.org/WAI/media/av/">W3C WAI: making audio and video media accessible</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

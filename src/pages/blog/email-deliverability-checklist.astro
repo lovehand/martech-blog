@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Email Deliverability Checklist: SPF, DKIM & DMARC";
 const description = "Use this email deliverability checklist to review SPF, DKIM, DMARC, consent, list quality, unsubscribe handling, and ongoing sender monitoring.";
@@ -10,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/email-deliverability-checklist/",
  datePublished: "2026-11-27",
- dateModified: "2026-12-16",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -28,8 +30,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Email deliverability</span></nav>
  <span class="eyebrow">Email operations</span>
  <h1>Email deliverability checklist: authenticate, send, and monitor</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">You send a useful email, but some subscribers never see it. Deliverability depends on more than the platform you use. Check your sending-domain authentication, contact people who expect your messages, make unsubscribing easy, and monitor what happens after each send.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
  </div>
  </section>
 
@@ -77,7 +80,7 @@ const structuredData = {
  <li><strong>Verify authentication in the sending platform.</strong> Wait for DNS changes to be visible, then use the provider's verification tools or send a test message and inspect its authentication results.</li>
  </ol>
  <p>When checking alignment, compare the domain recipients see in the From address with the domains that pass SPF or DKIM. A message can have a passing authentication result yet fail DMARC alignment if the authenticated domain does not match the visible sender domain closely enough under the configured policy.</p>
- <p>For this site's Brevo newsletter, configure the sending domain and authentication in Brevo before sending. The signup form collecting an address does not itself authenticate the domain used for outgoing mail. See our <a href="/best-tools/email-marketing/">email marketing software guide</a> for platform selection, and follow the current instructions from your chosen provider.</p>
+ <p>For this site's Brevo newsletter, configure the sending domain and authentication in Brevo before sending. The signup form collecting an address does not itself authenticate the domain used for outgoing mail. See my <a href="/best-tools/email-marketing/">email marketing software guide</a> for platform selection, and follow the current instructions from your chosen provider.</p>
 
  <h3>Know which sender rules apply to your volume</h3>
  <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on December 16, Google's sender guidelines require all senders to personal Gmail accounts to authenticate with SPF or DKIM.</p>
@@ -149,7 +152,7 @@ const structuredData = {
  <h2 id="faq">Frequently asked questions</h2>
  <div class="faq">
  <details><summary>Do small email senders need SPF, DKIM, and DMARC?</summary><p>Requirements vary by mailbox provider and volume. Gmail requires all senders to use SPF or DKIM and recommends all three methods. Its FAQ defines bulk senders as those sending close to 5,000 or more messages to personal Gmail accounts within 24 hours; bulk status persists once assigned. Check current provider rules for your audience.</p></details>
- <details><summary>Does using Brevo or another email platform guarantee inbox placement?</summary><p>No. A platform can provide sending infrastructure and tools, but inbox placement also depends on authentication, audience expectations, list quality, complaint rates, and other factors. We have not run inbox-placement tests for this guide.</p></details>
+ <details><summary>Does using Brevo or another email platform guarantee inbox placement?</summary><p>No. A platform can provide sending infrastructure and tools, but inbox placement also depends on authentication, audience expectations, list quality, complaint rates, and other factors. I have not run inbox-placement tests for this guide.</p></details>
  <details><summary>Should I use a dedicated IP address?</summary><p>Not automatically. A dedicated IP adds reputation management responsibilities and may not suit a low or inconsistent sending volume. Ask your email provider whether your volume and sending pattern justify one.</p></details>
  <details><summary>Does a visible unsubscribe link meet the one-click requirement?</summary><p>Not by itself for senders subject to Google's one-click requirement. Google specifies list-unsubscribe headers that support a one-click POST, as well as a clearly visible unsubscribe link in the message body. Ask your email platform whether it enables both for your sending configuration.</p></details>
  </div>
@@ -162,6 +165,7 @@ const structuredData = {
  <li><a href="https://senders.yahooinc.com/best-practices/" rel="noopener" target="_blank">Yahoo: Sender requirements and best practices</a></li>
  <li><a href="https://support.apple.com/en-euro/guide/mail/mlhlp1205/mac" rel="noopener" target="_blank">Apple: Protect email privacy in Mail on Mac</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

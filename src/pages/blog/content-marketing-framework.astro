@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Framework: A Practical Editorial Model";
 const description = "Use a practical content marketing framework to scope work, verify evidence, create useful content, distribute it, measure outcomes, and maintain it.";
@@ -8,7 +10,7 @@ const summary = "A content marketing framework is a repeatable way to decide wha
 const faqs = [
  ["What is a content marketing framework?", "It is a repeatable way to make content decisions, from the reader and purpose through evidence, production, distribution, measurement, and maintenance. Frameworks vary; the model in this guide is a practical editorial aid, not an established industry standard."],
  ["How is a framework different from a content strategy?", "A framework describes the questions and sequence a team can use to make decisions. A strategy applies those choices to a particular organization, audience, goals, channels, resources, and time period."],
- ["How is a content framework different from a template?", "A framework explains how to think through the work. A template is a reusable artifact that captures a specific set of decisions. Use our content strategy template to record those choices."],
+ ["How is a content framework different from a template?", "A framework explains how to think through the work. A template is a reusable artifact that captures a specific set of decisions. Use my content strategy template to record those choices."],
  ["Does following a content marketing framework guarantee results?", "No. A framework can make decisions and handoffs clearer, but it cannot guarantee audience response, revenue, search rankings, or AI citations. Review the evidence and outcomes and adjust the work."],
  ["How often should a content framework be reviewed?", "Review it when audience needs, business priorities, available resources, channels, or evidence standards change. Review individual pieces when their sources or underlying facts change."],
  ["Can a small team use this model?", "Yes. A small team can use the same six decision points with a short brief and a named owner. Keep the process proportionate; the framework is not a requirement to add a committee or software."]
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Content marketing framework: a practical editorial model", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Content marketing framework: a practical editorial model", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content marketing framework</span></nav>
  <span class="eyebrow">Content strategy</span>
  <h1>Content marketing framework: a practical model for better editorial decisions</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published and updated <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -47,7 +50,7 @@ const structuredData = {
  <p>A content marketing framework gives a team a repeatable set of decision points. It helps you move from a proposed idea to an owned piece of work, and it makes the reasons behind that choice visible to writers, reviewers, and the people who will use the finished content.</p>
  <p>The word “framework” is used in many ways. The six-part model in this article is a practical editorial aid, not an established industry standard, a validated score, or a branded methodology. Adapt the sequence to fit the work; do not treat it as a rulebook.</p>
  <p>Think of the model as six handoffs: scope the reader's problem, establish the evidence, create an answer, plan distribution, measure useful outcomes, and maintain or retire the work. The steps help expose missing decisions. They do not predict how an audience or a search engine will respond.</p>
- <p>This is deliberately not a complete marketing strategy or a fill-in-the-blank plan. For the organization-specific choices, use our <a href="/blog/content-strategy-template/">content strategy template</a>. For a blog channel plan, see <a href="/blog/blog-content-strategy/">blog content strategy</a>. To compare how different organizations make content useful, see these <a href="/blog/content-marketing-examples/">content marketing examples</a>; their public pages show mechanisms, not proof of business impact.</p>
+ <p>This is deliberately not a complete marketing strategy or a fill-in-the-blank plan. For the organization-specific choices, use my <a href="/blog/content-strategy-template/">content strategy template</a>. For a blog channel plan, see <a href="/blog/blog-content-strategy/">blog content strategy</a>. To compare how different organizations make content useful, see these <a href="/blog/content-marketing-examples/">content marketing examples</a>; their public pages show mechanisms, not proof of business impact.</p>
 
  <h2 id="model">What are the six decision points in this model?</h2>
  <p>The six points are connected, but work can move back when new information appears. A subject expert may reveal that a planned article is based on an outdated assumption. An early distribution conversation may show that the intended audience uses a different format. Revising the brief is a sign of learning, not process failure.</p>
@@ -132,6 +135,7 @@ const structuredData = {
  <li><a href="/blog/content-strategy-template/">Content strategy template</a></li>
  <li><a href="/blog/blog-content-strategy/">Blog content strategy</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

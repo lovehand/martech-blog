@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Agentic AI in Marketing: Uses, Risks, and Evaluation";
 const description = "Understand agentic AI in marketing, compare agents with fixed workflows, and evaluate practical uses, permissions, testing, costs, and human oversight.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -22,8 +24,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">Agentic AI</span></nav>
  <span class="eyebrow">AI and marketing operations</span>
  <h1>Where can marketing agents help, and where should they stop?</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">An AI agent might gather research, draft a campaign, and prepare the next task without waiting for a new prompt. That saves little if it can also access the wrong data or publish an unchecked claim. Start with a bounded task, limited permissions, and a way to stop it.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -48,7 +51,7 @@ const structuredData = {
  <p>Agentic AI describes systems that can pursue a task over several steps, often using tools to retrieve information or perform actions. A marketing agent might read an approved campaign brief, look up relevant product documentation, prepare a draft, and flag unanswered questions for an editor. Depending on its design and permissions, another system might be able to update a record or submit a change for approval.</p>
  <p>The word “agent” is used differently across products. A vendor may apply it to a fixed sequence, an assistant that selects tools, or an automated service that acts on a schedule. Ask what the product can actually read, decide, and change. A label does not tell you whether it can send an email, alter a budget, or access customer data.</p>
  <p>These systems do not possess a complete understanding of your business simply because they can take several steps. They can misread a document, choose the wrong tool, use outdated information, or repeat an action. The more authority an agent has, the more important it is to control the consequences of those mistakes.</p>
- <p>For a broader view of product categories, see our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a>. The discussion here focuses on choosing and operating a workflow, not on declaring a particular vendor's agent suitable for every team.</p>
+ <p>For a broader view of product categories, see my <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a>. The discussion here focuses on choosing and operating a workflow, not on declaring a particular vendor's agent suitable for every team.</p>
 
  <h2 id="comparison">How is an agent different from an automation workflow?</h2>
  <p>A fixed workflow follows steps defined in advance: when a form is submitted, create a task, assign an owner, and send an acknowledgment. An agent may be given an objective and allowed to choose among tools or intermediate steps to reach it. In practice, many products combine the two: a fixed workflow may call a model for one decision and then return to predetermined steps.</p>
@@ -82,7 +85,7 @@ const structuredData = {
  <p>List every system and action the agent can use. Separate reading a report from changing it, drafting an email from sending it, and suggesting a budget from updating a live campaign. Grant only the access needed for the approved task, and use an account or service identity that can be audited and removed.</p>
  <p>Set limits on the scope of actions. A system that prepares campaign drafts may need access to approved product briefs but not the full customer database. If it can create a task, decide whether it can also reassign, close, or delete one. If it can query a reporting system, control which fields it can retrieve and where the result may be stored.</p>
  <p>Plan for untrusted material. A page, email, or document the agent reads may contain instructions that attempt to redirect it. Those instructions are data from a source, not authorization from the user. Formatting a prompt cannot guarantee protection; use permission boundaries, validation, and human approval to limit the impact of a malicious or mistaken instruction.</p>
- <p>Review data retention and vendor terms for the actual product and plan. Determine what happens to prompts, retrieved documents, outputs, and logs. A task may involve confidential campaign plans or customer records even if the final output is a short public paragraph. Our <a href="/blog/ai-marketing-governance-and-ethics/">AI governance guide</a> covers these decisions in more detail.</p>
+ <p>Review data retention and vendor terms for the actual product and plan. Determine what happens to prompts, retrieved documents, outputs, and logs. A task may involve confidential campaign plans or customer records even if the final output is a short public paragraph. My <a href="/blog/ai-marketing-governance-and-ethics/">AI governance guide</a> covers these decisions in more detail.</p>
  <p>Provide a stop and recovery path. An owner should be able to pause the workflow, see which records or assets were affected, and correct or reverse changes where possible. Record actions in a way that supports investigation without retaining unnecessary sensitive information.</p>
 
  <h2 id="review">Where should a person approve the work?</h2>
@@ -107,7 +110,7 @@ const structuredData = {
  <p>Ask for a demonstration of your actual workflow, including an exception. Show the vendor a missing field, a conflicting document, and an action that requires approval. Can an administrator inspect the steps? Can the person reviewing the result see the evidence? Can the system be restricted to a draft or a limited set of records?</p>
  <p>Discuss integrations and permissions. Which systems can the agent access? Does it inherit the user's permissions or use a broader service account? Can actions be disabled separately from read access? Ask how it handles retries, errors, and duplicate requests. A connector in a feature list does not answer these operational questions.</p>
  <p>Review data handling, support, and cost for the exact plan. Ask about retention, model providers, access logs, deletion, usage limits, and what happens when the service is unavailable. Include implementation, review time, and ongoing administration in the comparison. A low per-seat price may not represent the cost of a workflow that makes many tool calls or needs extensive review.</p>
- <p>Use a product review as a starting point, not a substitute for testing. Our <a href="/reviews/hubspot/">HubSpot review</a> describes a broader customer platform, while the <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> discusses different automation needs. Confirm current agent capabilities, plan limits, and permissions directly with the vendor.</p>
+ <p>Use a product review as a starting point, not a substitute for testing. My <a href="/reviews/hubspot/">HubSpot review</a> describes a broader customer platform, while the <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> discusses different automation needs. Confirm current agent capabilities, plan limits, and permissions directly with the vendor.</p>
 
  <h2 id="measure">How do you know whether the agent helps?</h2>
  <p>Measure the whole workflow. Track time from the initial request to an approved result, the number of tasks requiring correction, the types of errors found, and whether work was completed within the agreed boundaries. A fast draft that takes longer to verify than a manually prepared one may not be an improvement.</p>
@@ -129,6 +132,7 @@ const structuredData = {
  <li><a href="https://developers.openai.com/api/docs/guides/agents">OpenAI: agents documentation</a></li>
  <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI Risk Management Framework</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+
+const sections = ["blog", "reviews", "comparisons", "best-tools"];
+const person = "https://martech.blog/author/kurma-prasad/#person";
+const organization = "https://martech.blog/#organization";
+interface SchemaNode {
+  "@type"?: string;
+  author?: { "@id"?: string };
+  publisher?: { "@id"?: string };
+  editor?: { "@id"?: string };
+  mainEntity?: { "@id"?: string };
+  itemReviewed?: { aggregateRating?: unknown };
+  reviewRating?: { ratingValue?: string };
+  datePublished?: string;
+  dateModified?: string;
+  breadcrumb?: unknown;
+  about?: unknown;
+}
+const html = (...path: string[]) => readFileSync(join("dist", ...path, "index.html"), "utf8");
+const nodes = (page: string): SchemaNode[] => {
+  const scripts = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(scripts.length > 0);
+  return scripts.flatMap((script) => {
+    const data = JSON.parse(script[1]);
+    return data["@graph"] ?? [data];
+  });
+};
+
+test("individual articles have visible author metadata and connected schema", () => {
+  for (const section of sections) {
+    const articles = readdirSync(join("dist", section), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory());
+    assert.ok(articles.length > 0);
+    for (const { name } of articles) {
+      const page = html(section, name);
+      const graph = nodes(page);
+      const article = graph.find((node) => node["@type"] === "Article" || node["@type"] === "BlogPosting");
+      assert.ok(article, `${section}/${name}: missing article`);
+      assert.equal(article.author?.["@id"], person);
+      assert.equal(article.publisher?.["@id"], organization);
+      assert.ok(article.dateModified);
+      assert.match(page, /<\/h1>\s*<div class="meta article-byline">/);
+      assert.match(page, /Last Updated:.*?<time datetime=/);
+      assert.ok(page.includes(`datetime="${article.dateModified}"`));
+      if (article.datePublished) assert.ok(page.includes(`datetime="${article.datePublished}"`));
+      assert.match(page, /class="callout author-bio"/);
+      assert.ok(graph.some((node) => node["@type"] === "BreadcrumbList" || node.breadcrumb));
+      if (section === "blog") {
+        assert.doesNotMatch(page, /aria-label="How I evaluate software"/);
+      } else {
+        assert.match(page, /aria-label="How I evaluate software"/);
+      }
+      if (section === "reviews") {
+        const review = graph.find((node) => node["@type"] === "Review");
+        assert.ok(review?.itemReviewed, `${section}/${name}: missing reviewed item`);
+        assert.equal(review.author?.["@id"], person);
+      }
+    }
+  }
+});
+
+test("hub pages identify their editor without article-only components", () => {
+  for (const section of sections) {
+    const page = html(section);
+    const collection = nodes(page).find((node) => node["@type"] === "CollectionPage");
+    assert.equal(collection?.editor?.["@id"], person);
+    assert.equal(collection?.publisher?.["@id"], organization);
+    assert.match(page, /independently researched and written by/);
+    assert.doesNotMatch(page, /article-byline|author-bio|aria-label="How I evaluate software"/);
+  }
+});
+
+test("author profile lists every individual article and about links the entities", () => {
+  const profile = html("author", "kurma-prasad");
+  assert.equal(nodes(profile).find((node) => node["@type"] === "ProfilePage")?.mainEntity?.["@id"], person);
+  for (const section of sections) {
+    for (const entry of readdirSync(join("dist", section), { withFileTypes: true })) {
+      if (entry.isDirectory()) assert.ok(profile.includes(`href="/${section}/${entry.name}/"`));
+    }
+  }
+  const about = nodes(html("about")).find((node) => node["@type"] === "AboutPage");
+  assert.deepEqual(about?.about, [{ "@id": organization }, { "@id": person }]);
+});
+
+test("ratings match visible review scores and unscored research is not assigned a rating", () => {
+  for (const [slug, score] of Object.entries({ activecampaign: "8.5", hubspot: "8.6", pipedrive: "8.7", salesforce: "8.9", semrush: "8.3" })) {
+    const review = nodes(html("reviews", slug)).find((node) => node["@type"] === "Review");
+    assert.equal(review?.reviewRating?.ratingValue, score);
+    assert.equal(review?.itemReviewed?.aggregateRating, undefined);
+  }
+  const research = html("reviews", "liveramp");
+  assert.match(research, /no hands-on testing/);
+  assert.equal(nodes(research).find((node) => node["@type"] === "Review")?.reviewRating, undefined);
+});
+
+test("editorial voice changes preserve reader examples and the footer disclosure", () => {
+  const comparison = html("comparisons", "activecampaign-vs-hubspot");
+  assert.match(comparison, /My pick for/);
+  assert.match(comparison, /Read my full <a href="\/reviews\/activecampaign\/">ActiveCampaign review<\/a>/);
+  assert.match(comparison, /If we use affiliate links, we may earn a commission at no extra cost to you\. It never changes our verdicts\./);
+
+  const workflows = html("blog", "email-automation-workflows");
+  assert.match(workflows, /Questions\? Reply to this email and we will help\./);
+  assert.match(workflows, /Do you still want to hear from us\?/);
+  assert.match(html("comparisons", "cdp-vs-identity-resolution-platforms"), /We need a customer profile and campaigns/);
+});
+
+test("pricing check dates and limitations remain visible", () => {
+  const comparison = html("comparisons", "activecampaign-vs-hubspot");
+  assert.match(comparison, /<caption>ActiveCampaign vs HubSpot at a glance\. Most pricing was checked in November 2026/);
+  assert.match(comparison, /Other claims have not all been reverified/);
+  assert.doesNotMatch(comparison, /Pricing and plan details need review/);
+
+  const crm = html("best-tools", "crm-software");
+  assert.match(crm, /Most prices were checked in November 2026; Pipedrive was checked on December 15, 2026/);
+  assert.match(crm, /Where a current price could not be confirmed/);
+  assert.doesNotMatch(crm, /Pricing and plan details need review/);
+});

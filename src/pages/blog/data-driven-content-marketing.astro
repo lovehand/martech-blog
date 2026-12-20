@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Data-Driven Content Marketing: Make Better Decisions";
 const description = "Learn how data-driven content marketing uses research, evidence checks, privacy safeguards, testing, and review to guide sound editorial decisions.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-04",
- dateModified: "2026-12-04",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -33,8 +35,9 @@ const faqSchema = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Data-driven content marketing</span></nav>
  <span class="eyebrow">Content strategy</span>
  <h1>Data-driven content marketing: use evidence to make better choices</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A dashboard can show that a page attracted visits. It cannot tell you, on its own, whether the page answered the right question or changed anyone’s decision. Data-driven content marketing starts with a decision, checks the quality and limits of evidence, and combines measurement with direct understanding of the people you serve.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -104,7 +107,7 @@ const faqSchema = {
 
  <h2 id="interpret">What can content measurement not tell you?</h2>
  <p>Analytics records activity according to a system's instrumentation and rules. People may reject analytics, use another device, block tracking, or reach a decision without a recorded visit. Treat the observed population as the people represented in the data, not a complete census of every audience member.</p>
- <p>Attribution assigns credit to interactions according to a chosen model. It can help describe a recorded journey, but a report that gives content the last click does not establish that the content caused a purchase. Read our <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a> for a fuller explanation of allocated credit and its assumptions.</p>
+ <p>Attribution assigns credit to interactions according to a chosen model. It can help describe a recorded journey, but a report that gives content the last click does not establish that the content caused a purchase. Read my <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a> for a fuller explanation of allocated credit and its assumptions.</p>
  <p>Correlation is not a causal explanation. If visitors who read a guide convert more often, they may already have greater intent, more time, or a different role. A randomized experiment or a carefully justified quasi-experimental design can strengthen causal reasoning, but each still depends on assumptions and implementation.</p>
  <p><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central says there is no preferred word count for search results</a>. Treat a requested length as an editorial requirement, not evidence that longer copy performs better.</p>
  <p>Metrics can also distort behavior when used as targets without context. If a team is judged only on page views, it may favor broad topics over useful service content. Pair measures with qualitative review and keep the original user need visible.</p>
@@ -116,7 +119,7 @@ const faqSchema = {
  <p>Set a time to interpret findings with the people who understand the source. An analyst can explain instrumentation; support can describe the kinds of cases behind a category; a subject-matter expert can check whether an answer remains accurate. The content owner turns that discussion into a specific action.</p>
  <p>Possible actions include keeping the page, correcting it, adding an example, changing its route, researching a conflicting signal, or retiring it. Record why. A decision not to change anything can be reasonable when the evidence is weak or the current answer serves the need.</p>
  <p>Revisit the evidence when circumstances change. Product releases, search interfaces, consent settings, market shifts, and new policies can invalidate earlier assumptions. A data-driven strategy is not a permanent answer; it is a disciplined way to keep making and revisiting decisions.</p>
- <p>For a broader foundation in content planning across a site and its channels, see our <a href="/blog/digital-content-strategy/">digital content strategy guide</a>. A sound process joins research with architecture, ownership, accessibility, and maintenance.</p>
+ <p>For a broader foundation in content planning across a site and its channels, see my <a href="/blog/digital-content-strategy/">digital content strategy guide</a>. A sound process joins research with architecture, ownership, accessibility, and maintenance.</p>
 
  <h2 id="example">What does a data-informed content decision look like?</h2>
  <p>Imagine a fictional company whose administrators are not finishing a setup task. This example is hypothetical and contains no customer outcome. The content editor is asked to produce a video, but first checks whether the problem is actually a lack of explanation.</p>
@@ -141,6 +144,7 @@ const faqSchema = {
  <li><a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a>, a voluntary framework for identifying and managing privacy risks.</li>
  <li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Creating helpful, reliable, people-first content</a>, for search-content self-assessment guidance.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

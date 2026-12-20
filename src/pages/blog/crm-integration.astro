@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "CRM Integration: Patterns, Field Mapping, and Testing";
 const description = "Plan a CRM integration with clear field ownership, safer record matching, tested syncs, and practical plans for errors, monitoring, and recovery.";
@@ -11,7 +13,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-16",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -22,8 +24,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM integration</span></nav>
     <span class="eyebrow">CRM operations</span>
     <h1>CRM integration: How to connect systems reliably</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">CRM integration moves information or triggers actions between your CRM and another system. Start with one workflow, agree which system owns each field, and test failures as carefully as successful updates.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#purpose">Define the workflow</a></li><li><a href="#patterns">Compare integration patterns</a></li>
@@ -152,5 +155,6 @@ const structuredData = {
       <li><a href="https://developers.hubspot.com/docs/api-reference/latest/webhooks/guide">HubSpot: Webhooks API guide</a>. Accessed December 13, 2026.</li>
       <li><a href="https://docs.hightouch.com/getting-started/concepts">Hightouch: Data activation concepts</a>. Accessed December 13, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

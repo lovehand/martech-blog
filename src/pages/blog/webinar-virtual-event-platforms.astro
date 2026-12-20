@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Webinar Platforms: How to Choose and Run a Better Event";
 const description = "Evaluate webinar and virtual event platforms by accessibility, registration, speaker workflows, privacy, recording, integrations, and operating costs.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/webinar-virtual-event-platforms/";
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "Webinar platforms: how to choose and run a better event", description,
- mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01",
+ mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/marketing-automation/">Marketing automation</a> / <span aria-current="page">Webinar platforms</span></nav>
  <span class="eyebrow">Virtual events</span>
  <h1>Test event-day workflows before choosing a webinar platform</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">The presenter is ready, but attendees can't hear the audio and nobody knows who can fix it. A webinar platform is only part of an event. Choose it by testing registration, accessibility, production, follow-up, and the people responsible when something fails.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -39,7 +42,7 @@ const structuredData = {
  <p>Choose the audience and expected size without treating registrations as guaranteed attendance. A live workshop for a small group has different moderation and access needs from a broadcast with hundreds of viewers.</p>
  <p>Decide whether interaction is necessary. A training session may need questions and a demonstration, while an announcement might work as an accessible recorded video. A complex virtual-event platform is not automatically needed for every online session.</p>
  <p>Identify the event owner, producer, speakers, moderator, and person responsible for attendee support. One person may cover several roles in a small team, but each task still needs an owner.</p>
- <p>We haven't tested webinar platforms for this guide. Once you've planned the event itself, our <a href="/best-tools/marketing-automation/">marketing automation guide</a> can help you compare how to manage registration data and follow-up.</p>
+ <p>I haven't tested webinar platforms for this guide. Once you've planned the event itself, my <a href="/best-tools/marketing-automation/">marketing automation guide</a> can help you compare how to manage registration data and follow-up.</p>
 
  <h2 id="format">Which event format fits the task?</h2>
  <p>A live presentation allows questions and discussion, but it requires speakers and support staff to be available at a particular time. Plan for people in different time zones and make the schedule clear.</p>
@@ -106,7 +109,7 @@ const structuredData = {
  <p>Answer unresolved questions through an appropriate route. A moderator can group general questions for an FAQ, while an account-specific issue should go to an authorized support or account team.</p>
  <p>Make the follow-up useful even for someone who missed the live session. A short summary, links to the relevant materials, and a clear contact route can be easier to use than a generic sales message.</p>
  <p>Respect communication choices and the purpose for which the address was collected. Coordinate with the team that owns the preference data before adding anyone to an unrelated campaign.</p>
- <p>Give sales or support enough context when a person explicitly requests contact. Include the original question where appropriate, assign an owner, and monitor failed transfers. Our <a href="/blog/lead-routing-and-enrichment/">lead routing guide</a> explains exception handling.</p>
+ <p>Give sales or support enough context when a person explicitly requests contact. Include the original question where appropriate, assign an owner, and monitor failed transfers. My <a href="/blog/lead-routing-and-enrichment/">lead routing guide</a> explains exception handling.</p>
  <p>Review and maintain the recording. A demonstration can become outdated after a product change. Add context, update the resource, or retire it when its instructions no longer apply.</p>
 
  <h2 id="measurement">How can you tell whether the event was useful?</h2>
@@ -140,6 +143,7 @@ const structuredData = {
  <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C: WCAG documents</a>, for accessibility evaluation resources.</li>
  <li><a href="https://ico.org.uk/for-organisations/advice-for-small-organisations/direct-marketing-and-data-protection/marketing-and-data-protection-in-detail/">ICO: marketing and data protection</a>, for UK-specific marketing considerations.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

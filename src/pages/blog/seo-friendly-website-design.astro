@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "SEO-Friendly Website Design: A Practical Launch Checklist";
 const description = "Plan SEO-friendly website design with crawlable navigation, accessible layouts, clear page structure, mobile checks, and a safer launch checklist.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,8 +29,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO-friendly website design</span></nav>
  <span class="eyebrow">Website planning</span>
  <h1>SEO-friendly website design: make the useful parts easy to find</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -42,7 +45,7 @@ const structuredData = {
  <p>An SEO-friendly design gives the site's important information a clear place, a reachable address, and a usable presentation. Visitors can understand where they are and find the next step. Search engines can discover the intended pages through links, access their content, and interpret the signals the site provides.</p>
  <p>Design is not just color and layout. Navigation, templates, mobile behavior, links, forms, images, page speed, and how the server responds all shape the experience. A visually attractive redesign can create a search problem if it hides important information behind a broken interaction or moves URLs without a plan.</p>
  <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO Starter Guide</a>, accessed December 5, describes SEO as helping search engines understand content and people find it. It also says no technique automatically guarantees first place. Use the checklist here to reduce avoidable friction, not to promise a position.</p>
- <p>This page focuses on the design and technical handoffs around a site. Our <a href="/blog/website-content-development/">website content development guide</a> covers editorial ownership and page content; the <a href="/blog/content-optimization/">content optimization guide</a> covers improving one existing page.</p>
+ <p>This page focuses on the design and technical handoffs around a site. My <a href="/blog/website-content-development/">website content development guide</a> covers editorial ownership and page content; the <a href="/blog/content-optimization/">content optimization guide</a> covers improving one existing page.</p>
 
  <h2 id="architecture">How should you organize pages around real tasks?</h2>
  <p>Start with the questions visitors bring, then decide which page helps with each task. A buyer evaluating a CRM may need an overview, current plan information, and an implementation guide. An existing customer may arrive directly on a support article. Map those paths before deciding which cards or menus look best.</p>
@@ -110,6 +113,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google Search Central: Sitemaps</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing">Google Search Central: Mobile-first indexing</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">Google Search Central: JavaScript SEO basics</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google Search Central: Canonical URLs</a>, accessed December 5.</li><li><a href="https://www.w3.org/WAI/tips/designing/">W3C: Designing for web accessibility</a>, accessed December 5.</li><li><a href="https://web.dev/articles/vitals">web.dev: Web Vitals</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

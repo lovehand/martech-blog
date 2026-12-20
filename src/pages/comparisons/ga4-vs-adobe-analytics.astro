@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add a verified observation from an authorized hands-on evaluation.
 const title = "GA4 vs Adobe Analytics: Reporting, Data, and Cost";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Google Analytics 4" }, { "@type": "SoftwareApplication", name: "Adobe Analytics" }]
@@ -22,15 +25,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">GA4 vs Adobe Analytics</span></nav>
     <span class="eyebrow">Analytics comparison</span>
     <h1>GA4 vs Adobe Analytics: Reporting, data, and cost</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">GA4 is worth evaluating when a team wants Google's standard analytics service and its connected products. Adobe Analytics is worth evaluating when the team needs its configurable Analysis Workspace and can support an implementation. Both need defined events, trained users, and a review of data handling.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Side-by-side comparison</a></li><li><a href="#data-model">Data models</a></li><li><a href="#reports">Reporting</a></li><li><a href="#attribution">Attribution</a></li><li><a href="#export">Data access</a></li><li><a href="#cost">Cost</a></li><li><a href="#pilot">Pilot checklist</a></li><li><a href="#migration">Migration</a></li><li><a href="#decision">Decision</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>You need a report that marketing and finance can both use, but each team describes a conversion differently. Replacing the analytics platform will not fix that disagreement on its own. Start by agreeing on the outcome, then test how each product supports the report and its maintenance.</p>
-    <p>This comparison uses Google and Adobe documentation reviewed on December 13, 2026. We did not perform a hands-on test for this article. Confirm current terms, limits, and the precise product in any proposed contract before purchase.</p>
+    <p>This comparison uses Google and Adobe documentation reviewed on December 13, 2026. I did not perform a hands-on test for this article. Confirm current terms, limits, and the precise product in any proposed contract before purchase.</p>
 
     <h2 id="comparison">How do GA4 and Adobe Analytics compare?</h2>
     <p>Both platforms support website and app analytics, custom analysis, and data exports. The practical choice depends on the reports, integrations, access controls, and staff your organization needs.</p>
@@ -71,7 +76,7 @@ const structuredData = {
     <p>Adobe's <a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models">attribution documentation</a> describes a model, a container, and a lookback window. It says last touch is typically the default when another model is not specified. That is different from saying Adobe Analytics has no default model.</p>
     <p>In both products, inspect the settings for the specific report and configuration under review. A last-touch report and a report using another model can distribute the same conversions differently. A different lookback window can also change which interactions are eligible for credit.</p>
     <p>Use a simple fictional path to check the logic: a visitor sees a paid campaign, later follows an email link, and then submits a form. Write down what each platform receives and which interactions qualify. If the tools use different identity rules or one misses the email visit, matching the model alone will not make the reports comparable.</p>
-    <p>Keep attribution separate from causal measurement. If the question is whether a campaign created additional demand, consider an appropriately designed experiment instead of treating assigned credit as proof of impact. Our <a href="/blog/marketing-attribution-models/">attribution models guide</a> and <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> cover those distinctions.</p>
+    <p>Keep attribution separate from causal measurement. If the question is whether a campaign created additional demand, consider an appropriately designed experiment instead of treating assigned credit as proof of impact. My <a href="/blog/marketing-attribution-models/">attribution models guide</a> and <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> cover those distinctions.</p>
 
     <h2 id="export">What happens when you need raw data?</h2>
     <p>Both vendors describe export paths, but the data, processing, permissions, and operating costs need separate checks. Request a sample and test the pipeline before making it a dependency for finance or operations.</p>
@@ -88,7 +93,7 @@ const structuredData = {
     <h2 id="cost">How do you compare the full cost?</h2>
     <p>Compare the proposed implementation and operating model, not just a headline subscription. Both platforms need people to configure collection, maintain access, answer questions, and investigate unexpected numbers.</p>
     <p>Google <a href="https://marketingplatform.google.com/about/analytics/">offers Analytics tools free of charge</a> and documents a separate <a href="https://support.google.com/analytics/answer/11202874?hl=en">Analytics 360 contract</a> with higher limits. Connected services can add cost. Check expected BigQuery storage, queries, and export behavior against the current documentation.</p>
-    <p>We could not confirm an Adobe Analytics price from the pricing page during this review because the page timed out. Ask Adobe or an authorized provider for a written quote. Identify the exact product, usage assumptions, support, implementation services, renewal terms, and exclusions before comparing the offer.</p>
+    <p>I could not confirm an Adobe Analytics price from the pricing page during this review because the page timed out. Ask Adobe or an authorized provider for a written quote. Identify the exact product, usage assumptions, support, implementation services, renewal terms, and exclusions before comparing the offer.</p>
     <p>Build a worksheet covering setup, required integrations, historical reporting, training, ongoing administration, storage, and outside support. Add the expected cost of maintaining reports after the implementer leaves. If the team lacks an estimate, mark it unknown and assign someone to obtain it.</p>
     <p>Include a downside scenario. If event volume grows or a report needs a more frequent export, what changes in the contract or infrastructure bill? Ask both providers how they measure usage, how they notify you, and whether limits can affect a critical workflow.</p>
 
@@ -120,7 +125,7 @@ const structuredData = {
     <p>Start with GA4 when Google's standard offering and connected products meet the stated requirements, and test any limits or export costs that matter to your workload. A standard service can still require substantial implementation and governance work.</p>
     <p>Evaluate Adobe Analytics when its Workspace workflows, configured variables, and reporting approach address a requirement your team can demonstrate. Confirm the exact Adobe product, contract, support, and people needed to operate it. More configurable reporting is not useful if no one owns the implementation.</p>
     <p>If data hosting is non-negotiable, obtain the current processing, location, support-access, and transfer terms for the proposed setup. Involve legal and security specialists. Neither a brand name nor an export feature is proof that every requirement is met.</p>
-    <p>For a broader view of analytics and reporting choices, use our <a href="/best-tools/analytics-attribution/">analytics and attribution tools guide</a>. Keep the shortlist open if neither proposed configuration passes a must-have test.</p>
+    <p>For a broader view of analytics and reporting choices, use my <a href="/best-tools/analytics-attribution/">analytics and attribution tools guide</a>. Keep the shortlist open if neither proposed configuration passes a must-have test.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <h3>Does GA4 have custom reporting?</h3><p>Yes. Google documents free-form explorations with tables, graphs, segments, and filters. Test the specific dimensions and limits your report needs.</p>
@@ -129,9 +134,9 @@ const structuredData = {
     <h3>Is every GA4 event collected automatically?</h3><p>No. Collection depends on the event and implementation. Define important business events and test that they fire under the intended conditions.</p>
     <h3>Can you export data from both?</h3><p>Google documents BigQuery export for Analytics, and Adobe documents Analytics data feeds. Check the limits, charges, availability, and destinations for your setup.</p>
     <h3>Will the same report always show matching totals?</h3><p>No. Collection, consent, identity, time zones, attribution, filters, and processing can differ. Match definitions and investigate the remaining gaps.</p>
-    <h3>Which product is cheaper?</h3><p>That depends on the quote and total operating costs. Google offers standard Analytics without charge, but connected services can cost money; we could not verify an Adobe price for this review.</p>
+    <h3>Which product is cheaper?</h3><p>That depends on the quote and total operating costs. Google offers standard Analytics without charge, but connected services can cost money; I could not verify an Adobe price for this review.</p>
     <h2 id="sources">Sources and review method</h2>
-    <p>Primary documentation was reviewed December 13, 2026. We did not independently test the platforms. Review this comparison again by March 13, 2027, and confirm terms before purchase.</p>
+    <p>Primary documentation was reviewed December 13, 2026. I did not independently test the platforms. Review this comparison again by March 13, 2027, and confirm terms before purchase.</p>
     <ul>
       <li><a href="https://support.google.com/analytics/answer/10089681?hl=en">Google: Introduction to GA4</a></li>
       <li><a href="https://support.google.com/analytics/answer/9327972?hl=en">Google: Free-form exploration</a></li>
@@ -140,5 +145,6 @@ const structuredData = {
       <li><a href="https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models">Adobe: Attribution components</a></li>
       <li><a href="https://experienceleague.adobe.com/en/docs/analytics/export/analytics-data-feed/data-feed-overview">Adobe: Analytics data feeds</a></li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

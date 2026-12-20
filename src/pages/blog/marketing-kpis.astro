@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Marketing KPIs: Choose Metrics That Guide Decisions";
 const description = "Choose marketing KPIs that connect campaigns to business goals, define reliable metrics, and turn a practical dashboard into better budget decisions.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Marketing KPIs</span></nav>
  <span class="eyebrow">Marketing measurement</span><h1>Marketing KPIs: choose numbers that help you decide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#purpose">What makes a useful KPI?</a></li><li><a href="#select">How do you choose?</a></li><li><a href="#examples">Which measures fit the goal?</a></li><li><a href="#definitions">How do you define a metric?</a></li><li><a href="#quality">How do you check quality?</a></li><li><a href="#cost">How do you compare costs?</a></li><li><a href="#attribution">What does attribution mean?</a></li><li><a href="#dashboard">What belongs on a dashboard?</a></li><li><a href="#example">A worked example</a></li><li><a href="#review">How do you run a review?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -39,7 +42,7 @@ const structuredData = {
  <p>A marketing KPI is a measurement selected because it helps you assess an important objective. It is not automatically more accurate than another metric. Its value comes from the decision it supports and the care taken to define and interpret it.</p>
  <p>Suppose a team wants to improve the quality of sales inquiries. The number of form submissions tells it how much activity was recorded, but it does not distinguish an appropriate prospect from a duplicate or support request. A qualified-inquiry count, paired with the total number received, provides a more useful starting point.</p>
  <p>That distinction matters because increasing one number can make another worse. A campaign that lowers the cost per submission may also attract people the team cannot serve. Keep the quality measure alongside the cost measure so the cheaper result is not mistaken for a better business outcome.</p>
- <p>This guide covers marketing decisions across channels. For the narrower question of evaluating articles and other resources, use our <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a>. For a technology investment, see the <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
+ <p>This guide covers marketing decisions across channels. For the narrower question of evaluating articles and other resources, use my <a href="/blog/content-marketing-measurement/">content marketing measurement guide</a>. For a technology investment, see the <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
 
  <h2 id="select">How do you choose KPIs from a business objective?</h2>
  <p>Write the decision in plain language before opening the analytics platform. “Which audience should receive more of next quarter's budget?” is more useful than “Improve the dashboard.” The decision identifies who needs the information and when they need it.</p>
@@ -81,7 +84,7 @@ const structuredData = {
  <h2 id="attribution">Does a conversion report show what caused the outcome?</h2>
  <p>No. Attribution allocates observed credit among touchpoints using a model and available records. A person might encounter an ad, read an article, receive a referral, and later contact sales; the reported credit depends on what the system can observe and how it assigns credit.</p>
  <p>Privacy choices, missing identifiers, offline conversations, and different reporting windows can leave parts of the journey out. Avoid describing an attributed lead as one that would not have existed without that channel. That is a causal claim, not simply a reporting result.</p>
- <p>When the decision requires evidence of additional impact, consider a suitable comparison or experiment. The design must account for the population, timing, possible contamination, and practical constraints. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains how that question differs from attribution.</p>
+ <p>When the decision requires evidence of additional impact, consider a suitable comparison or experiment. The design must account for the population, timing, possible contamination, and practical constraints. My <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains how that question differs from attribution.</p>
  <p>Until better evidence is available, present the attributed number as an observation with its model and limits. It can still help investigate an experience or allocate operational attention, provided its uncertainty is visible.</p>
 
  <h2 id="dashboard">What belongs on a useful marketing dashboard?</h2>
@@ -106,5 +109,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://support.google.com/analytics/answer/9267568">Google Analytics: About key events</a>, accessed December 5.</li><li><a href="https://support.google.com/analytics/answer/13965727">Google Analytics: Conversions vs. key events</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "A/B Testing Significance Calculator: Interpret Results";
 const description = "A/B testing significance calculator: interpret p-values, confidence intervals, and avoid the optional-stopping trap that invalidates split tests.";
@@ -49,7 +51,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-06",
- dateModified: "2026-12-06",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -85,8 +87,9 @@ const tocItems = [
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">A/B test statistical significance</span></nav>
  <span class="eyebrow">Experimentation guide</span>
  <h1>A/B testing significance calculator: how to interpret results</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your dashboard shows Variant B up 14% with a green checkmark. You want to ship it, but the last three "winners" that looked this good in week one were flat by week three. This guide shows you how to feed real numbers into an <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a>, read past the surface metrics, and make rollout calls based on the math rather than a hunch.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -100,7 +103,7 @@ const tocItems = [
  <p>A dashboard verdict is a starting point, not a guarantee. Check the test's assumptions, stopping rule, and measurement quality before relying on the result.</p>
  <p>For example, imagine a team launches a headline test, sees an early lift during a paid campaign, and stops immediately. The audience and traffic mix may have changed, and stopping at the first significant result can increase false positives. Investigate the design rather than assuming either the headline or the campaign caused the result.</p>
  <p>A calculator helps you inspect the counts, estimated difference, and uncertainty. It cannot repair biased assignment, missing events, or an inappropriate stopping rule.</p>
- <p>If you want the wider picture of where controlled experiments sit in a measurement stack, our <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing software guide</a> compares the major platforms. For offline channels like TV or direct mail, our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> covers geo-lift and holdout designs that a standard web calculator cannot handle.</p>
+ <p>If you want the wider picture of where controlled experiments sit in a measurement stack, my <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing software guide</a> compares the major platforms. For offline channels like TV or direct mail, my <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> covers geo-lift and holdout designs that a standard web calculator cannot handle.</p>
 
  <h2 id="core-metrics">The core metrics a significance calculator reports</h2>
  <p>Plug visitor and conversion counts into a calculator and you get a handful of outputs. Each one answers a different question, and skipping any of them is how teams ship losers or kill quiet winners.</p>
@@ -132,7 +135,7 @@ const tocItems = [
  <p><strong>Z-score (z):</strong><br>
  z = (p<sub>t</sub> − p<sub>c</sub>) ÷ SE</p>
  </div>
- <p>When the absolute z-score clears 1.96, the two-sided p-value drops below 0.05 and you hit the traditional 95% confidence line. To see these numbers move with your own data, use our interactive <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a>.</p>
+ <p>When the absolute z-score clears 1.96, the two-sided p-value drops below 0.05 and you hit the traditional 95% confidence line. To see these numbers move with your own data, use my interactive <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a>.</p>
 
  <h2 id="one-vs-two-tailed">One-tailed vs. two-tailed tests</h2>
  <p>Most calculators default to a two-tailed test, and that default is usually right. A two-tailed test checks whether the variant is different from control in either direction. A one-tailed test only checks the single direction you predicted in advance, which gives you a bit more power to detect an effect that way but blinds you to a regression on the other side.</p>
@@ -200,12 +203,13 @@ const tocItems = [
  ))}
  </div>
 
- <h2>Related resources</h2>
+ <AuthorBio />
+    <h2>Related resources</h2>
  <p>Keep building your experimentation program with these companion guides and tools:</p>
  <ul>
- <li>Run your live data through our free <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a>.</li>
- <li>Compare testing platforms, script architectures, and pricing in our <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing software review</a>.</li>
- <li>Isolate true paid-media lift with holdouts and geo split tests in our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>.</li>
+ <li>Run your live data through my free <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a>.</li>
+ <li>Compare testing platforms, script architectures, and pricing in my <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing software review</a>.</li>
+ <li>Isolate true paid-media lift with holdouts and geo split tests in my <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>.</li>
  </ul>
  <h2>Source</h2>
  <p>The American Statistical Association's <a href="https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf">2016 statement on p-values</a> explains their interpretation and limitations.</p>

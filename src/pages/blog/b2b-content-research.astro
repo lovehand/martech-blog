@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2B Content Research: A Practical Method";
 const description = "Research B2B content with buyer questions, interviews, support evidence, search data, and a practical method for checking claims and setting priorities.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">B2B content research</span></nav>
  <span class="eyebrow">B2B audience research</span>
  <h1>B2B content research: find the questions worth answering</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">B2B content research combines the questions buyers and customers ask with evidence your team can verify. Start with a specific decision, listen across sales, support, and customer conversations, and check search data for additional language. Then turn the findings into a focused brief with clear gaps and reviewers.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -44,7 +47,7 @@ const structuredData = {
  <h2 id="purpose">What decision should the research support?</h2>
  <p>Begin with a decision your team needs to make, such as whether to update an integration guide, create an evaluation checklist, or improve a trial onboarding page. A research project that starts with “find more topics” can produce a long list without showing which question matters or whether the business can answer it.</p>
  <p>Write down the intended reader, their task, and the uncertainty. For example: “We need to understand what operations managers check before connecting a CRM to an email system.” That is narrower and more useful than “research B2B buyers.” It gives the team a reason to speak with people who do that work and a way to judge the evidence.</p>
- <p>Research is not the same as a content strategy. It supplies evidence for choices about audience, priorities, and gaps. Our <a href="/blog/b2b-content-marketing-strategy/">B2B content strategy guide</a> covers those decisions; this article focuses on how to collect and interpret information before a brief is written.</p>
+ <p>Research is not the same as a content strategy. It supplies evidence for choices about audience, priorities, and gaps. My <a href="/blog/b2b-content-marketing-strategy/">B2B content strategy guide</a> covers those decisions; this article focuses on how to collect and interpret information before a brief is written.</p>
  <p>Set a practical boundary. Decide which markets, products, or customer types are in scope, what time is available, and which questions you will not answer in this cycle. If you cannot reach a relevant role, record that gap instead of presenting the available conversations as a complete picture.</p>
 
  <h2 id="sources">Which sources can reveal a B2B reader's questions?</h2>
@@ -82,7 +85,7 @@ const structuredData = {
  <p>Consider more than one interpretation. “CRM integration cost” might mean a buyer wants vendor pricing, a technical team wants implementation effort, or a customer needs to understand an add-on. Review the existing page and relevant search results before assigning the phrase to a new URL.</p>
  <p>Google explains the reports available in <a href="https://support.google.com/webmasters/answer/7576553">Search Console's performance documentation</a>. Use the data according to its scope and privacy limitations. Do not claim that a report represents every query or that an estimated volume guarantees traffic.</p>
  <p>Search can also show that a useful page already exists. If a guide answers the same primary question, improve its missing sections and link to it from related resources. A separate page is justified when the reader's task or decision is meaningfully different, not merely because the wording changes.</p>
- <p>Do not force a question into content simply because a tool reports a large number. Check whether it fits your audience, whether you have a useful answer, and whether someone can keep that answer accurate. Our <a href="/blog/data-driven-content-marketing/">data-driven content marketing guide</a> explains how to turn evidence into decisions without treating a metric as the strategy.</p>
+ <p>Do not force a question into content simply because a tool reports a large number. Check whether it fits your audience, whether you have a useful answer, and whether someone can keep that answer accurate. My <a href="/blog/data-driven-content-marketing/">data-driven content marketing guide</a> explains how to turn evidence into decisions without treating a metric as the strategy.</p>
 
  <h2 id="example">What might a research cycle look like?</h2>
  <p>Imagine a hypothetical software company whose sales team says prospects are unsure who owns data when a CRM and an email platform are connected. The marketing team wants to know whether to write another integration overview or improve its existing implementation guide.</p>
@@ -108,7 +111,7 @@ const structuredData = {
  <h2 id="brief">What should the research brief contain?</h2>
  <p>Start with the reader's question in plain language and the decision the answer should support. Add the audience's context, the primary answer, and the major subquestions. Specify what the page will not cover so a writer does not turn a focused task into a generic overview.</p>
  <p>List evidence beside the claims it supports. Include the source, date reviewed, applicable plan or version, and any uncertainty. Identify which statements require a product, legal, security, or customer reviewer. A link to a general homepage is not enough to substantiate a precise feature claim.</p>
- <p>Identify the existing page to update or the distinct new page needed, the relevant internal links, and a next step that fits the reader. Assign an editor, reviewers, and a maintenance owner. Our <a href="/blog/content-strategy-template/">content strategy template</a> can help capture the broader planning decisions.</p>
+ <p>Identify the existing page to update or the distinct new page needed, the relevant internal links, and a next step that fits the reader. Assign an editor, reviewers, and a maintenance owner. My <a href="/blog/content-strategy-template/">content strategy template</a> can help capture the broader planning decisions.</p>
  <p>Finally, note what would make the research more reliable next time. Perhaps the team could not interview an administrator, could not verify a competitor's current plan, or lacks a way to observe a support task. Those gaps help the next reviewer understand the limits of the brief.</p>
 
  <h2 id="privacy">How do you protect participants and confidential information?</h2>
@@ -126,6 +129,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="references">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://support.google.com/webmasters/answer/7576553">Google Search Console: performance report documentation</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

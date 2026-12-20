@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Types of CRM: Operational, Analytical, and Collaborative";
 const description = "Compare operational, analytical, and collaborative CRM capabilities, see how they overlap, and choose a system around the work your team needs to do.";
@@ -11,7 +13,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -22,8 +24,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Types of CRM</span></nav>
     <span class="eyebrow">CRM software</span>
     <h1>Types of CRM: Operational, analytical, and collaborative</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Three common ways to describe CRM capabilities are operational, analytical, and collaborative. They focus on running customer-facing work, understanding data, and sharing context across teams. A single product can support more than one, and classifications vary.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#compare">Compare the types</a></li><li><a href="#operational">Operational CRM</a></li>
@@ -133,5 +136,6 @@ const structuredData = {
       <li><a href="https://www.oracle.com/europe/cx/what-is-crm/types-of-crm/">Oracle: Types of CRM</a>. Accessed December 13, 2026.</li>
       <li><a href="https://www.salesforce.com/eu/crm/types-of-crm/">Salesforce: What are the four types of CRM?</a> Accessed December 13, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

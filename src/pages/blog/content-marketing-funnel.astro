@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Funnel: Map Questions, Not Just Stages";
 const description = "Map buyer questions to a practical content marketing funnel, from early understanding to evaluation, without treating stages as a straight-line path.";
@@ -14,7 +16,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: published,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -37,8 +39,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing funnel</span></nav>
  <span class="eyebrow">Content strategy and planning</span>
  <h1>Content marketing funnel: map questions, not just stages</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A content marketing funnel is a practical way to connect the questions people ask with resources that can help them understand a problem, compare approaches, and decide what to do next. Treat its stages as a planning lens—not a universal buyer path—and expect readers to enter, pause, or move backward at any point.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -141,6 +144,7 @@ const structuredData = {
  <li><a href="/blog/content-marketing-lead-generation/">Martech.blog: Content marketing lead generation</a></li>
  <li><a href="/blog/content-marketing-framework/">Martech.blog: Content marketing framework</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

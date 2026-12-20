@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const title = "Best AI Marketing Tools: 8 Options Compared";
 const description = "Compare eight AI marketing tools for writing, design, SEO, CRM, and video. Check team fit, usage limits, data controls, and pricing.";
@@ -13,7 +16,7 @@ const structuredData = {
       "url": "https://martech.blog/best-tools/ai-marketing-tools/",
       "mainEntityOfPage": "https://martech.blog/best-tools/ai-marketing-tools/",
       "datePublished": "2026-11-18",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-20",
       "author": {
         "@type": "Organization",
         "name": "MarTech Blog",
@@ -180,8 +183,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best Tools</a> / <span aria-current="page">AI Marketing Tools</span></nav>
     <span class="eyebrow">Buying guide</span>
     <h1>Best AI Marketing Tools</h1>
+    <ArticleByline structuredData={structuredData}><span>Pricing last verified: <strong>November 2026</strong></span></ArticleByline>
     <p class="lead">The useful question isn't how many AI tools your team can buy. It's which recurring task needs help and whether the output is worth reviewing. Compare eight options for writing, design, SEO, CRM, and video by fit, data controls, limits, and price.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span><span>Pricing last verified: <strong>November 2026</strong></span></div>
+    <EvaluationCallout />
+
   </div>
 </section>
 
@@ -189,7 +194,7 @@ const structuredData = {
   <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#quick-answer">Quick answer</a></li>
     <li><a href="#top-picks">AI marketing tools compared</a></li>
-    <li><a href="#methodology">How we assessed these tools</a></li>
+    <li><a href="#methodology">How I assessed these tools</a></li>
     <li><a href="#chatgpt-business">ChatGPT Business</a></li>
     <li><a href="#claude">Claude</a></li>
     <li><a href="#canva">Canva AI</a></li>
@@ -218,7 +223,7 @@ const structuredData = {
     <h2 id="top-picks">AI marketing tools compared</h2>
     <p>The table compares paid plans suitable for team use, with annual billing unless noted. Seat minimums, usage limits, and feature access vary by plan. Scores use the weighted framework below.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Starting price</th><th scope="col">Free plan</th><th scope="col">Our score</th><th scope="col">Where it falls short</th><th scope="col">Next step</th></tr></thead>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Starting price</th><th scope="col">Free plan</th><th scope="col">My score</th><th scope="col">Where it falls short</th><th scope="col">Next step</th></tr></thead>
       <tbody>
         <tr><td><a href="#chatgpt-business"><strong>ChatGPT Business</strong></a></td><td>An all round AI assistant for the whole team</td><td>$20 per user per month (Standard seat, 2 seat minimum)</td><td>Yes, free ChatGPT for individuals</td><td>8.9 / 10</td><td>Outputs need human review.</td><td><a href="#chatgpt-business">Review ChatGPT Business</a></td></tr>
         <tr><td><a href="#claude"><strong>Claude</strong></a></td><td>Long form writing, editing and research</td><td>$20 per seat per month (Team Standard seat)</td><td>Yes, limited usage</td><td>8.7 / 10</td><td>Usage limits vary.</td><td><a href="#claude">Review Claude</a></td></tr>
@@ -229,13 +234,13 @@ const structuredData = {
         <tr><td><a href="#jasper"><strong>Jasper</strong></a></td><td>Brand controlled content at scale</td><td>$59 per month (Pro, 1 seat)</td><td>No, 7 day trial</td><td>8.0 / 10</td><td>Pro is single-seat.</td><td><a href="#jasper">Review Jasper</a></td></tr>
         <tr><td><a href="#surfer"><strong>Surfer</strong></a></td><td>Writing and optimizing SEO articles</td><td><a href="https://surferseo.com/pricing/" rel="noopener" target="_blank">See Surfer pricing</a></td><td>No</td><td>7.9 / 10</td><td>Focused on SEO content, not backlink research.</td><td><a href="#surfer">Review Surfer</a></td></tr>
       </tbody></table></div>
-    <p>The HubSpot and Semrush scores here cover their AI products only. Our <a href="/reviews/hubspot/">HubSpot review</a> scores the full platform 8.6 out of 10, while Breeze scores 8.3. Our <a href="/reviews/semrush/">Semrush review</a> scores the full platform 8.3; its AI features score 8.1.</p>
+    <p>The HubSpot and Semrush scores here cover their AI products only. My <a href="/reviews/hubspot/">HubSpot review</a> scores the full platform 8.6 out of 10, while Breeze scores 8.3. My <a href="/reviews/semrush/">Semrush review</a> scores the full platform 8.3; its AI features score 8.1.</p>
 
-    <h2 id="methodology">How we assessed these tools</h2>
-    <p>We scored each tool against the same weighted framework and checked prices against vendor pricing pages or help centers in November.</p>
-    <p>We did not run lab tests or publish hours-saved figures. AI output varies with the prompt, data, and team using it. Any time-saving claim on this page is attributed to the vendor.</p>
+    <h2 id="methodology">How I assessed these tools</h2>
+    <p>I scored each tool against the same weighted framework and checked prices against vendor pricing pages or help centers in November.</p>
+    <p>I did not run lab tests or publish hours-saved figures. AI output varies with the prompt, data, and team using it. Any time-saving claim on this page is attributed to the vendor.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Criteria</th><th scope="col">What we look at for an AI marketing tool</th><th scope="col">Weight</th></tr></thead>
+      <thead><tr><th scope="col">Criteria</th><th scope="col">What I look at for an AI marketing tool</th><th scope="col">Weight</th></tr></thead>
       <tbody>
         <tr><td>Core features</td><td>Output quality, depth of marketing use cases, brand voice controls and agents that do real work.</td><td>25%</td></tr>
         <tr><td>Ease of use</td><td>How fast a marketer gets a usable result without a prompt engineering course.</td><td>20%</td></tr>
@@ -257,10 +262,10 @@ const structuredData = {
         <tr><td>Jasper</td><td>8.2</td><td>8.4</td><td>7.0</td><td>8.2</td><td>8.0</td><td>8.4</td><td><strong>8.0</strong></td></tr>
         <tr><td>Surfer</td><td>8.2</td><td>8.4</td><td>7.4</td><td>7.8</td><td>7.8</td><td>7.8</td><td><strong>7.9</strong></td></tr>
       </tbody></table></div>
-    <p>Our <a href="/about/#research-process">research process</a> explains how we evaluate products. Use each tool's "Best for" section to judge fit; the overall score is only one part of that choice.</p>
+    <p>My <a href="/about/#research-process">research process</a> explains how I evaluate products. Use each tool's "Best for" section to judge fit; the overall score is only one part of that choice.</p>
 
     <h2 id="chatgpt-business">1. ChatGPT Business: best all round AI assistant for marketing teams</h2>
-    <p><strong>Our score: 8.9 / 10.</strong> For teams that need one general-purpose assistant, ChatGPT Business covers drafting, research, data analysis, image creation, and agent-based tasks.</p>
+    <p><strong>My score: 8.9 / 10.</strong> For teams that need one general-purpose assistant, ChatGPT Business covers drafting, research, data analysis, image creation, and agent-based tasks.</p>
     <h3>Overview</h3>
     <p>ChatGPT Business is OpenAI's plan for companies. It was called ChatGPT Team until recently, and you will still see that name in older articles. ChatGPT Business gives teams a shared workspace with admin controls and centralized billing.</p>
     <p>OpenAI says business-plan data is never used to train its models. The plan also includes SSO and multi-factor authentication; personal plans do not offer the same controls.</p>
@@ -283,7 +288,7 @@ const structuredData = {
         <tr><td>Business, Premium seat</td><td>$100 per user per month</td><td>$125 per user per month</td><td>OpenAI says 5x the usage of Standard, with no five hour limit.</td></tr>
         <tr><td>Enterprise</td><td colspan="2">Contact sales</td><td>Adds SCIM, role based access controls and data residency.</td></tr>
       </tbody></table></div>
-    <p>Business prices come from OpenAI's help center. The main pricing page loads prices dynamically and didn't show them when we checked. OpenAI also sells personal Go, Plus and Pro plans, and says nonprofits can get up to 75% off Business or Enterprise. Confirm current rates on <a href="https://chatgpt.com/pricing" rel="noopener" target="_blank">ChatGPT's pricing page</a>.</p>
+    <p>Business prices come from OpenAI's help center. The main pricing page loads prices dynamically and didn't show them when I checked. OpenAI also sells personal Go, Plus and Pro plans, and says nonprofits can get up to 75% off Business or Enterprise. Confirm current rates on <a href="https://chatgpt.com/pricing" rel="noopener" target="_blank">ChatGPT's pricing page</a>.</p>
     <h3>Pros</h3>
     <ul>
       <li>The broadest feature set of any assistant here.</li>
@@ -298,11 +303,11 @@ const structuredData = {
       <li>Agent output still needs a human check before anything goes live.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Any marketing team of two or more that wants one assistant for drafting, research, analysis and light image work. We don't have a standalone ChatGPT review yet, so check our <a href="/reviews/">reviews hub</a> for the latest coverage.</p>
+    <p>Any marketing team of two or more that wants one assistant for drafting, research, analysis and light image work. I don't have a standalone ChatGPT review yet, so check my <a href="/reviews/">reviews hub</a> for the latest coverage.</p>
     <p><a class="btn btn--primary" href="https://chatgpt.com/business/business-plan/" rel="noopener" target="_blank">See ChatGPT Business</a> <a class="btn btn--ghost" href="#top-picks">Back to top picks</a></p>
 
     <h2 id="claude">2. Claude: best AI for long form writing and editing</h2>
-    <p><strong>Our score: 8.7 / 10.</strong> Claude is worth trying for long documents and editing workflows. Use the same brief in each shortlisted tool, then compare accuracy, tone, and the work needed to prepare a draft for publication.</p>
+    <p><strong>My score: 8.7 / 10.</strong> Claude is worth trying for long documents and editing workflows. Use the same brief in each shortlisted tool, then compare accuracy, tone, and the work needed to prepare a draft for publication.</p>
     <h3>Overview</h3>
     <p>Claude is made by Anthropic. For marketing teams, the Team plan is the one to look at. It covers 2 to 150 people and comes with central billing, SSO and admin controls. Anthropic says it doesn't train models on Team content by default.</p>
     <p>Claude has also grown well beyond chat. Team seats include Claude Design, Slides and Docs, Claude in Chrome and Microsoft 365 connections, and enterprise search across your organization's connected tools. Projects let you load a brand guide, product docs and past campaigns once, then reuse that context in every chat.</p>
@@ -342,11 +347,11 @@ const structuredData = {
       <li>Fewer third party add-ons than the ChatGPT ecosystem.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Content teams, copywriters and product marketers who write long, care about tone, and want an editor as much as a generator. We don't have a standalone Claude review yet. Browse our <a href="/reviews/">reviews hub</a> for related coverage.</p>
+    <p>Content teams, copywriters and product marketers who write long, care about tone, and want an editor as much as a generator. I don't have a standalone Claude review yet. Browse my <a href="/reviews/">reviews hub</a> for related coverage.</p>
     <p><a class="btn btn--primary" href="https://claude.com/pricing" rel="noopener" target="_blank">See Claude plans</a> <a class="btn btn--ghost" href="#top-picks">Back to top picks</a></p>
 
     <h2 id="canva">3. Canva AI: best for on brand visuals</h2>
-    <p><strong>Our score: 8.8 / 10.</strong> Canva is the AI tool your design team won't fight you on. The AI sits inside an editor people already know, and Brand Kits keep the output on brand. That combination is hard to beat for social, ads and presentations.</p>
+    <p><strong>My score: 8.8 / 10.</strong> Canva is the AI tool your design team won't fight you on. The AI sits inside an editor people already know, and Brand Kits keep the output on brand. That combination is hard to beat for social, ads and presentations.</p>
     <h3>Overview</h3>
     <p>Canva now brings its AI features together as Canva AI. You may know many of them as Magic Studio. You can describe what you want in plain words, and Canva builds a design you can then edit by hand. It can pull in your Brand Kit's fonts, colors and rules automatically.</p>
     <p>The familiar tools are still there. Magic Write for copy, Magic Resize to turn one design into every format, Translate, background remover, Magic Eraser, Magic Expand and Magic Layers, which turns AI designs into editable layers. Newer tools include Canva Code, a video generator and AI ad creation with Canva Grow.</p>
@@ -384,11 +389,11 @@ const structuredData = {
       <li>AI generated images can look generic if you skip the brand setup.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Social media managers, small marketing teams and anyone who makes a lot of visual content without a full time designer. We don't have a standalone Canva review yet. See our <a href="/best-tools/">best tools hub</a> for other categories.</p>
+    <p>Social media managers, small marketing teams and anyone who makes a lot of visual content without a full time designer. I don't have a standalone Canva review yet. See my <a href="/best-tools/">best tools hub</a> for other categories.</p>
     <p><a class="btn btn--primary" href="https://www.canva.com/pricing/" rel="noopener" target="_blank">Compare Canva plans</a> <a class="btn btn--ghost" href="#top-picks">Back to top picks</a></p>
 
     <h2 id="hubspot-breeze">4. HubSpot Breeze: best AI for teams already on HubSpot</h2>
-    <p><strong>Our score: 8.3 / 10 for the Breeze AI layer.</strong> This is a separate score from our 8.6 for the whole HubSpot platform. If HubSpot is already your CRM, Breeze is the first AI tool you should switch on. Its big advantage is simple. It works on your real customer data, not a blank chat window.</p>
+    <p><strong>My score: 8.3 / 10 for the Breeze AI layer.</strong> This is a separate score from my 8.6 for the whole HubSpot platform. If HubSpot is already your CRM, Breeze is the first AI tool you should switch on. Its big advantage is simple. It works on your real customer data, not a blank chat window.</p>
     <h3>Overview</h3>
     <p>Breeze is HubSpot's AI layer, and it has two parts you will notice. <strong>Breeze Assistant</strong> is the in app helper. It answers questions about your CRM data, drafts emails and summarizes records. <strong>Agents</strong> do work on their own. HubSpot lists Customer Agent, Data Agent, Prospecting Agent, Campaign Agent, Content Agent and Nurture Agent, plus Agent Builder for custom agents. Some are labeled beta.</p>
     <p>Agents and some AI features run on <strong>HubSpot Credits</strong>. This is the part to understand before you roll it out. Credits are a usage based line on your bill, and they behave differently from seats.</p>
@@ -406,11 +411,11 @@ const structuredData = {
       <thead><tr><th scope="col">HubSpot plan</th><th scope="col">Price</th><th scope="col">Included HubSpot Credits per month</th></tr></thead>
       <tbody>
         <tr><td>Free tools</td><td>$0, up to 2 users</td><td>Not listed</td></tr>
-        <tr><td>Starter</td><td>$20 per seat per month standard rate ($7 per seat new customer offer when we checked)</td><td>500</td></tr>
+        <tr><td>Starter</td><td>$20 per seat per month standard rate ($7 per seat new customer offer when I checked)</td><td>500</td></tr>
         <tr><td>Professional</td><td>Sales Hub $90 per seat per month annual. Marketing Hub $800 per month with 3 core seats</td><td>3,000</td></tr>
         <tr><td>Enterprise</td><td>Sales Hub $150 per seat per month. Marketing Hub $3,600 per month</td><td>5,000</td></tr>
       </tbody></table></div>
-    <p>Extra credits cost $0.010 each, which is $10 per 1,000 credits. Credits reset monthly and don't roll over. If you buy several Hubs, the allowances are not added together. You get the allowance of your highest tier. Professional plans also carry required onboarding fees. The full breakdown is in our <a href="/reviews/hubspot/">HubSpot review</a>, and you can confirm current rates on <a href="https://www.hubspot.com/pricing" rel="noopener" target="_blank">HubSpot's pricing page</a>.</p>
+    <p>Extra credits cost $0.010 each, which is $10 per 1,000 credits. Credits reset monthly and don't roll over. If you buy several Hubs, the allowances are not added together. You get the allowance of your highest tier. Professional plans also carry required onboarding fees. The full breakdown is in my <a href="/reviews/hubspot/">HubSpot review</a>, and you can confirm current rates on <a href="https://www.hubspot.com/pricing" rel="noopener" target="_blank">HubSpot's pricing page</a>.</p>
     <h3>Pros</h3>
     <ul>
       <li>AI that works from your own CRM records, emails and deals.</li>
@@ -424,11 +429,11 @@ const structuredData = {
       <li>Only worth it if HubSpot is already your system of record.</li>
     </ul>
     <h3>Best for</h3>
-    <p>HubSpot customers who want AI inside marketing, sales and service workflows without adding another vendor. Read our full <a href="/reviews/hubspot/">HubSpot review</a>, and see how HubSpot ranks in our <a href="/best-tools/crm-software/">best CRM software</a> and <a href="/best-tools/marketing-automation/">best marketing automation</a> guides.</p>
-    <p><a class="btn btn--primary" href="https://www.hubspot.com/pricing" rel="noopener" target="_blank">See HubSpot pricing</a> <a class="btn btn--ghost" href="/reviews/hubspot/">Read our HubSpot review</a></p>
+    <p>HubSpot customers who want AI inside marketing, sales and service workflows without adding another vendor. Read my full <a href="/reviews/hubspot/">HubSpot review</a>, and see how HubSpot ranks in my <a href="/best-tools/crm-software/">best CRM software</a> and <a href="/best-tools/marketing-automation/">best marketing automation</a> guides.</p>
+    <p><a class="btn btn--primary" href="https://www.hubspot.com/pricing" rel="noopener" target="_blank">See HubSpot pricing</a> <a class="btn btn--ghost" href="/reviews/hubspot/">Read my HubSpot review</a></p>
 
     <h2 id="semrush">5. Semrush AI toolkits: best for SEO and AI search visibility</h2>
-    <p><strong>Our score: 8.1 / 10 for the AI toolkits.</strong> This score covers Semrush's AI features only; the full platform scores 8.3 in our <a href="/reviews/semrush/">Semrush review</a>. If buyers use ChatGPT or Google AI to research your category, Semrush can help you track when your brand appears in those answers.</p>
+    <p><strong>My score: 8.1 / 10 for the AI toolkits.</strong> This score covers Semrush's AI features only; the full platform scores 8.3 in my <a href="/reviews/semrush/">Semrush review</a>. If buyers use ChatGPT or Google AI to research your category, Semrush can help you track when your brand appears in those answers.</p>
     <h3>Overview</h3>
     <p>Semrush rebuilt its plans around AI search in. The main plans are now SEO, Starter, Pro+ and Advanced. Starter and up bundle the SEO Toolkit with the AI Visibility Toolkit. That toolkit covers Google AI results, ChatGPT, Perplexity and Gemini.</p>
     <p>There are two main parts. Prompt tracking works like rank tracking for AI answers. You pick prompts, and Semrush checks each day whether you are cited or mentioned. Brand Performance tracks a wider set of prompts automatically, about 200 according to Semrush, and reports on sentiment and share of voice weekly.</p>
@@ -466,11 +471,11 @@ const structuredData = {
       <li>AI visibility numbers are noisy, as they are with every vendor.</li>
     </ul>
     <h3>Best for</h3>
-    <p>In house SEO and content teams, and agencies, that treat search as a real channel and want to track AI answers too. Read our <a href="/reviews/semrush/">Semrush review</a> and our <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs</a> comparison.</p>
-    <p><a class="btn btn--primary" href="https://www.semrush.com/prices/" rel="noopener" target="_blank">Check Semrush plans</a> <a class="btn btn--ghost" href="/reviews/semrush/">Read our Semrush review</a></p>
+    <p>In house SEO and content teams, and agencies, that treat search as a real channel and want to track AI answers too. Read my <a href="/reviews/semrush/">Semrush review</a> and my <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs</a> comparison.</p>
+    <p><a class="btn btn--primary" href="https://www.semrush.com/prices/" rel="noopener" target="_blank">Check Semrush plans</a> <a class="btn btn--ghost" href="/reviews/semrush/">Read my Semrush review</a></p>
 
     <h2 id="descript">6. Descript: best AI for video and podcasts</h2>
-    <p><strong>Our score: 8.2 / 10.</strong> Descript makes video editing feel like editing a document. Delete a sentence from the transcript and it's gone from the video. For marketers who aren't video editors, that changes what is possible.</p>
+    <p><strong>My score: 8.2 / 10.</strong> Descript makes video editing feel like editing a document. Delete a sentence from the transcript and it's gone from the video. For marketers who aren't video editors, that changes what is possible.</p>
     <h3>Overview</h3>
     <p>Descript transcribes your recording and lets you edit the words. Its AI co editor, Underlord, handles jobs like cleaning up a cut, finding clips and adding captions. Higher plans add AI video generation, custom avatars and dubbing into other languages.</p>
     <p>It suits the repurposing work most marketing teams struggle to keep up with. A webinar becomes clips. A podcast becomes a video, an audiogram and a blog draft. Descript says transcription covers 25 languages and caption translation 61.</p>
@@ -492,7 +497,7 @@ const structuredData = {
         <tr><td>Business</td><td>$50 per person</td><td>$65 per person</td><td>40 media hours, 1,500 AI credits, priority support with SLA</td></tr>
         <tr><td>Enterprise</td><td colspan="2">Contact sales</td><td>Sized to your team. Training opt out, SSO, SCIM, audit logs</td></tr>
       </tbody></table></div>
-    <p>Descript says annual billing saves up to 35%. Its pricing page says you can start free, but we couldn't confirm the free plan's limits on the page. Check <a href="https://www.descript.com/pricing" rel="noopener" target="_blank">Descript's pricing page</a> for details.</p>
+    <p>Descript says annual billing saves up to 35%. Its pricing page says you can start free, but I couldn't confirm the free plan's limits on the page. Check <a href="https://www.descript.com/pricing" rel="noopener" target="_blank">Descript's pricing page</a> for details.</p>
     <h3>Pros</h3>
     <ul>
       <li>Text-based editing gives teams another way to work with video and audio.</li>
@@ -506,11 +511,11 @@ const structuredData = {
       <li>Not a replacement for a pro editing suite on high end brand video.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Content marketers, podcasters and B2B teams turning webinars and interviews into clips. We don't have a standalone Descript review yet. Browse our <a href="/reviews/">reviews hub</a>.</p>
+    <p>Content marketers, podcasters and B2B teams turning webinars and interviews into clips. I don't have a standalone Descript review yet. Browse my <a href="/reviews/">reviews hub</a>.</p>
     <p><a class="btn btn--primary" href="https://www.descript.com/pricing" rel="noopener" target="_blank">See Descript plans</a> <a class="btn btn--ghost" href="#top-picks">Back to top picks</a></p>
 
     <h2 id="jasper">7. Jasper: best for brand controlled content at scale</h2>
-    <p><strong>Our score: 8.0 / 10.</strong> Jasper is built only for marketers. Its pitch is control. Brand voices, style guides and audience profiles that keep a whole team writing the same way. That is valuable for bigger teams. It is harder to justify for a solo marketer who could use ChatGPT or Claude instead.</p>
+    <p><strong>My score: 8.0 / 10.</strong> Jasper is built only for marketers. Its pitch is control. Brand voices, style guides and audience profiles that keep a whole team writing the same way. That is valuable for bigger teams. It is harder to justify for a solo marketer who could use ChatGPT or Claude instead.</p>
     <h3>Overview</h3>
     <p>Jasper sits on top of several large language models and adds a marketing layer. Jasper IQ holds your brand voice, company knowledge, audiences, style guide and visual guidelines. Canvas is the workspace for creating content. Jasper says it offers 100+ purpose built marketing agents, including agents for GEO, translation and deep research on Business.</p>
     <p>Business also adds Jasper Studio, a no code builder for custom agents, and Jasper Grid for running content at scale. Some usage based features, like the GEO Hub and agents, run on credits. Jasper says standard content creation in Chat and Canvas is not what drives credit use.</p>
@@ -544,11 +549,11 @@ const structuredData = {
       <li>Credits on Business add another number to track.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Marketing teams with several writers, brands or regions that need consistent, governed output. We don't have a standalone Jasper review yet. Browse our <a href="/reviews/">reviews hub</a>.</p>
+    <p>Marketing teams with several writers, brands or regions that need consistent, governed output. I don't have a standalone Jasper review yet. Browse my <a href="/reviews/">reviews hub</a>.</p>
     <p><a class="btn btn--primary" href="https://www.jasper.ai/pricing" rel="noopener" target="_blank">Check Jasper plans</a> <a class="btn btn--ghost" href="#top-picks">Back to top picks</a></p>
 
     <h2 id="surfer">8. Surfer: best for writing and optimizing SEO articles</h2>
-    <p><strong>Our score: 7.9 / 10.</strong> Surfer is simpler than Semrush and more focused. It helps you write articles that cover what already ranks, then tracks whether AI assistants mention your brand. It loses points on value because its pricing is hard to see.</p>
+    <p><strong>My score: 7.9 / 10.</strong> Surfer is simpler than Semrush and more focused. It helps you write articles that cover what already ranks, then tracks whether AI assistants mention your brand. It loses points on value because its pricing is hard to see.</p>
     <h3>Overview</h3>
     <p>Surfer started as a content optimization tool and has repositioned around AI search. Its editor gives each draft a Content Score based on what ranks. Surfy, its AI writing assistant, helps you write and edit inside the doc. Plans also include an AI detector and humanizer, plagiarism checks and one click internal linking.</p>
     <p>On the visibility side, Surfer tracks AI prompts across ChatGPT, Gemini, Perplexity, AI Overviews and AI Mode on its higher plans. It also reports mention gaps and brand sentiment. A standalone AI Search Analytics plan covers tracking only.</p>
@@ -562,7 +567,7 @@ const structuredData = {
       <li><strong>MCP and API access</strong>, with API on the top plan.</li>
     </ul>
     <h3>Pricing</h3>
-    <p>Surfer's pricing page lists plan limits, such as 120 documents on its entry Discovery plan and 360 documents on higher plans, from 1 to 10 team seats. Prices loaded dynamically and didn't appear when we checked. Several independent trackers report Discovery from about $49 a month billed yearly, but we couldn't confirm that on Surfer's site. Check <a href="https://surferseo.com/pricing/" rel="noopener" target="_blank">Surfer's pricing page</a> before you budget.</p>
+    <p>Surfer's pricing page lists plan limits, such as 120 documents on its entry Discovery plan and 360 documents on higher plans, from 1 to 10 team seats. Prices loaded dynamically and didn't appear when I checked. Several independent trackers report Discovery from about $49 a month billed yearly, but I couldn't confirm that on Surfer's site. Check <a href="https://surferseo.com/pricing/" rel="noopener" target="_blank">Surfer's pricing page</a> before you budget.</p>
     <h3>Pros</h3>
     <ul>
       <li>Very clear writing workflow for SEO articles.</li>
@@ -576,16 +581,16 @@ const structuredData = {
       <li>The humanizer feature encourages the wrong habits.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Content teams and agencies that publish lots of SEO articles and want a guided editor. If you need the full SEO toolkit, see our <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs</a> comparison instead.</p>
+    <p>Content teams and agencies that publish lots of SEO articles and want a guided editor. If you need the full SEO toolkit, see my <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs</a> comparison instead.</p>
     <p><a class="btn btn--primary" href="https://surferseo.com/pricing/" rel="noopener" target="_blank">See Surfer plans</a> <a class="btn btn--ghost" href="#top-picks">Back to top picks</a></p>
 
     <h2 id="also-consider">Also worth a look</h2>
     <h3>Perplexity</h3>
-    <p>Perplexity is an AI answer engine that shows its sources and can support quick research. Buyers may also use it to research vendors, which makes the visibility tracking in Semrush and Surfer relevant. We didn't verify current business pricing, so check <a href="https://www.perplexity.ai/pro" rel="noopener" target="_blank">Perplexity's plans</a>.</p>
+    <p>Perplexity is an AI answer engine that shows its sources and can support quick research. Buyers may also use it to research vendors, which makes the visibility tracking in Semrush and Surfer relevant. I didn't verify current business pricing, so check <a href="https://www.perplexity.ai/pro" rel="noopener" target="_blank">Perplexity's plans</a>.</p>
     <h3>Copy.ai and Writer</h3>
-    <p>Copy.ai focuses on go to market workflows for sales and marketing teams. Writer is an enterprise AI platform with strong governance controls. Both target larger teams and lean on sales led pricing. We didn't include them in our scored list because we couldn't verify current public pricing, so check <a href="https://www.copy.ai/prices" rel="noopener" target="_blank">Copy.ai pricing</a> and <a href="https://writer.com/plans/" rel="noopener" target="_blank">Writer plans</a> directly.</p>
+    <p>Copy.ai focuses on go to market workflows for sales and marketing teams. Writer is an enterprise AI platform with strong governance controls. Both target larger teams and lean on sales led pricing. I didn't include them in my scored list because I couldn't verify current public pricing, so check <a href="https://www.copy.ai/prices" rel="noopener" target="_blank">Copy.ai pricing</a> and <a href="https://writer.com/plans/" rel="noopener" target="_blank">Writer plans</a> directly.</p>
     <h3>AI inside the tools you already pay for</h3>
-    <p>Before you buy anything new, check what you already have. Most email, automation and analytics platforms now ship AI features for subject lines, segments and reports. Our guides to the <a href="/best-tools/email-marketing/">best email marketing software</a>, <a href="/best-tools/marketing-automation/">best marketing automation software</a> and <a href="/best-tools/analytics-attribution/">best analytics and attribution tools</a> cover those platforms.</p>
+    <p>Before you buy anything new, check what you already have. Most email, automation and analytics platforms now ship AI features for subject lines, segments and reports. My guides to the <a href="/best-tools/email-marketing/">best email marketing software</a>, <a href="/best-tools/marketing-automation/">best marketing automation software</a> and <a href="/best-tools/analytics-attribution/">best analytics and attribution tools</a> cover those platforms.</p>
 
     <h2 id="buying-guide">How to choose AI marketing tools</h2>
     <p>Pick a task your team already does, such as preparing a first draft or editing a webinar clip. Run it with and without the tool, then compare the finished work rather than just the first output.</p>
@@ -609,14 +614,14 @@ const structuredData = {
     <h3>5. Understand pricing by seats, credits and allowances</h3>
     <p>AI pricing is now a mix of three models. Many tools use more than one.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Pricing model</th><th scope="col">How it works</th><th scope="col">Where we saw it</th></tr></thead>
+      <thead><tr><th scope="col">Pricing model</th><th scope="col">How it works</th><th scope="col">Where I saw it</th></tr></thead>
       <tbody>
         <tr><td>Per seat</td><td>A fixed price per user per month.</td><td>ChatGPT Business, Claude Team, Canva Business, Jasper Pro.</td></tr>
         <tr><td>Credits</td><td>AI actions consume credits from a monthly pool. Extra credits cost more.</td><td>HubSpot Credits, Descript AI credits, Jasper credits on Business.</td></tr>
         <tr><td>Allowances and limits</td><td>Usage caps that reset, often without a hard published number.</td><td>Claude five hour and weekly limits, Canva's shared AI allowance, Semrush prompt quotas.</td></tr>
         <tr><td>Per domain or per brand</td><td>A charge for each site or brand you track.</td><td>Semrush AI Visibility Toolkit and extra brands.</td></tr>
       </tbody></table></div>
-    <p>Our rule of thumb is simple. Take the seat price, multiply by your users, then estimate credits for one heavy month, not an average one. Most included allowances reset monthly and don't roll over.</p>
+    <p>My rule of thumb is simple. Take the seat price, multiply by your users, then estimate credits for one heavy month, not an average one. Most included allowances reset monthly and don't roll over.</p>
     <h3>6. Watch for hype red flags</h3>
     <ul>
       <li><strong>Vague productivity claims.</strong> "10x your output" with no method behind it.</li>
@@ -662,7 +667,7 @@ const structuredData = {
         <tr><td>Governed content across a big team</td><td><a href="#jasper">Jasper</a></td><td>Strongest brand voice and admin controls.</td></tr>
         <tr><td>A guided editor for SEO articles</td><td><a href="#surfer">Surfer</a></td><td>Content Score and AI visibility in one simpler tool.</td></tr>
       </tbody></table></div>
-    <p>Choose one recurring task and run a small, approved pilot. Ask the people doing the work whether the result was accurate, useful, and easier to finish. Then decide whether the benefit justifies the cost. Browse our <a href="/best-tools/">other buying guides</a> or our <a href="/best-tools/crm-software/">CRM comparison</a> for related decisions.</p>
+    <p>Choose one recurring task and run a small, approved pilot. Ask the people doing the work whether the result was accurate, useful, and easier to finish. Then decide whether the benefit justifies the cost. Browse my <a href="/best-tools/">other buying guides</a> or my <a href="/best-tools/crm-software/">CRM comparison</a> for related decisions.</p>
 
     <h2 id="sources">Sources</h2>
     <p>Pricing checked November 2026 on the official vendor pages and help centers below. AI pricing changes fast, so confirm on the vendor site before you buy.</p>
@@ -678,10 +683,11 @@ const structuredData = {
       <li><a href="https://surferseo.com/pricing/" rel="noopener" target="_blank">Surfer pricing</a></li>
     </ul>
 
+    <AuthorBio />
     <h2 id="related">Related</h2>
-    <p>For research, technical review, and maintaining accurate information, see our <a href="/blog/technology-content-marketing/">technology content marketing guide</a>.</p>
-    <p>For testing customer experiences, see our <a href="/blog/ai-personalization-and-segmentation/">AI personalization and segmentation guide</a>.</p>
-    <p>For practical guidance beyond tool selection, see our guides to <a href="/blog/generative-engine-optimization-geo/">generative engine optimization</a>, <a href="/blog/how-to-rank-in-ai-search-results/">AI search visibility</a>, <a href="/blog/schema-markup-for-ai-search/">schema markup</a>, <a href="/blog/agentic-ai-in-marketing/">agentic AI</a>, <a href="/blog/ai-marketing-governance-and-ethics/">AI governance</a>, and <a href="/blog/prompt-engineering-for-marketers/">prompt engineering</a>.</p>
+    <p>For research, technical review, and maintaining accurate information, see my <a href="/blog/technology-content-marketing/">technology content marketing guide</a>.</p>
+    <p>For testing customer experiences, see my <a href="/blog/ai-personalization-and-segmentation/">AI personalization and segmentation guide</a>.</p>
+    <p>For practical guidance beyond tool selection, see my guides to <a href="/blog/generative-engine-optimization-geo/">generative engine optimization</a>, <a href="/blog/how-to-rank-in-ai-search-results/">AI search visibility</a>, <a href="/blog/schema-markup-for-ai-search/">schema markup</a>, <a href="/blog/agentic-ai-in-marketing/">agentic AI</a>, <a href="/blog/ai-marketing-governance-and-ethics/">AI governance</a>, and <a href="/blog/prompt-engineering-for-marketers/">prompt engineering</a>.</p>
     <div class="grid grid--3">
       <div class="card"><span class="tag tag--review">Review</span><h3><a href="/reviews/semrush/">Semrush review</a></h3><p>Plans, AI visibility tools, pricing, pros and cons.</p></div>
       <div class="card"><span class="tag tag--review">Review</span><h3><a href="/reviews/hubspot/">HubSpot review</a></h3><p>The all in one platform behind Breeze, scored and priced.</p></div>

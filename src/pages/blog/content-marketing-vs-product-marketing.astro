@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing vs Product Marketing: Roles and Handoffs";
 const description = "Compare content marketing and product marketing by purpose, ownership, deliverables, and handoffs, with a practical example for small and growing teams.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content marketing vs product marketing</span></nav>
  <span class="eyebrow">Marketing team alignment</span>
  <h1>Content marketing vs product marketing: where the work meets</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Content marketing creates useful information for an audience; product marketing connects an offering to the market through positioning, messaging, and launch support. The work overlaps when a reader needs to understand a product. Clear ownership and evidence matter more than enforcing a rigid division between job titles.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -94,7 +97,7 @@ const structuredData = {
  <p>Product marketing can return the relevant positioning, approved sources, known limitations, and a contact for unresolved questions. The handoff should identify what is available now rather than mixing released features with future plans. If a launch date is uncertain, the publishing plan should reflect that uncertainty.</p>
  <p>Before publication, check the page as a reader would. Does it answer the question before asking for a demo? Can someone understand who the product is for and when it may not fit? Are pricing, permissions, and implementation conditions close to the claims they qualify?</p>
  <p>After publication, share a link and a short explanation of when to use it. Sales and support should know whether the asset is a general guide, a product-specific instruction, or an evaluation resource. Mark retired materials clearly and give colleagues a way to report a broken or outdated answer.</p>
- <p>Our <a href="/blog/content-creation-workflow/">content creation workflow guide</a> provides a broader process for stages, owners, and reviews. The specific handoff can remain small as long as it carries the evidence and decisions the next person needs.</p>
+ <p>My <a href="/blog/content-creation-workflow/">content creation workflow guide</a> provides a broader process for stages, owners, and reviews. The specific handoff can remain small as long as it carries the evidence and decisions the next person needs.</p>
 
  <h2 id="small-team">What if one person does both jobs?</h2>
  <p>A small team can combine content and product marketing without losing the distinction between the decisions. One person may research a question, draft the answer, coordinate a launch, and update the website. The risk is not the combined title; it is having no independent check for a claim that person cannot verify.</p>
@@ -122,6 +125,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: writing for web accessibility</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

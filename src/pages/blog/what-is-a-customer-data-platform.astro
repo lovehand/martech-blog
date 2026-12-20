@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 // TODO-EXPERIENCE: Add an authorized, verified first-hand CDP implementation observation.
 
 const title = "What Is a Customer Data Platform (CDP)?";
@@ -12,7 +14,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-16",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -23,8 +25,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Customer data platforms</span></nav>
     <span class="eyebrow">Customer data</span>
     <h1>What is a customer data platform?</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A customer data platform, or CDP, helps an organization bring customer information together and make it available to other systems. Its usefulness depends on the data connected, the identity rules, permissions, and the work the team needs to support.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#definition">What a CDP does</a></li><li><a href="#workflow">How data moves</a></li>
@@ -42,7 +45,7 @@ const structuredData = {
     <p>A CDP is a category of software used to organize customer data from connected sources into records that other systems can use. Those records can support activities such as audience creation, analysis, or customer communications, depending on the product and implementation.</p>
     <p>The <a href="https://www.cdpinstitute.org/what-is-a-cdp/">CDP Institute's 2026 definition</a> emphasizes persistent customer records, identity management, and access for other systems. It also describes arrangements in which underlying services are provided by the CDP or composed with external tools.</p>
     <p>“Unified” describes the intended organization of the available data, not a promise that every interaction has been collected or every match is correct. A profile may contain old values, unknown fields, or records that should not have been joined. Show those limits to the people using the data.</p>
-    <p>For a broader discussion of collecting and maintaining information, see <a href="/blog/customer-data-management/">customer data management</a>. Our <a href="/blog/cdp-vs-crm-vs-dmp/">CDP vs CRM vs DMP comparison</a> covers the differences between categories.</p>
+    <p>For a broader discussion of collecting and maintaining information, see <a href="/blog/customer-data-management/">customer data management</a>. My <a href="/blog/cdp-vs-crm-vs-dmp/">CDP vs CRM vs DMP comparison</a> covers the differences between categories.</p>
 
     <h2 id="workflow">How does data move through a CDP?</h2>
     <p>A useful way to examine a CDP is to follow information from its source to a decision. Collection, matching, audience definition, and delivery are common steps, but the exact capabilities and order vary by product.</p>
@@ -69,9 +72,9 @@ const structuredData = {
     <p>An exact value is not proof of a person in every context. A household may share an email address, a device may be used by multiple people, and an identifier may change hands. Conversely, a person can have several addresses or accounts that do not clearly connect.</p>
     <p>Twilio's <a href="https://www.twilio.com/docs/segment/unify/identity-resolution/identity-resolution-settings">Segment identity settings documentation</a>, updated in 2026, gives a shared-device example where inappropriate matching can combine different people. That page applies to specified older spaces and directs newer spaces to different onboarding documentation; check the current instructions for your own configuration.</p>
     <p>For a product-specific comparison, see <a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack</a> on profiles, warehouse workflows, and pricing.</p>
-    <p>Our <a href="/comparisons/segment-vs-mparticle/">Segment vs mParticle comparison</a> covers collection, matching, and audience evaluation.</p>
+    <p>My <a href="/comparisons/segment-vs-mparticle/">Segment vs mParticle comparison</a> covers collection, matching, and audience evaluation.</p>
     <p>Before enabling a rule, define what evidence is sufficient, what happens when two records disagree, and who reviews an uncertain case. Ask whether a mistaken merge can be corrected and what happens to audience membership and downstream copies after a correction.</p>
-    <p>Test the rule with representative, authorized examples: a shared device, a changed email address, a duplicate source record, and two people at the same organization. Compare expected and actual profiles. Our <a href="/blog/customer-identity-resolution/#graph">customer identity graph guide</a> goes deeper into links, evidence, and matching risks.</p>
+    <p>Test the rule with representative, authorized examples: a shared device, a changed email address, a duplicate source record, and two people at the same organization. Compare expected and actual profiles. My <a href="/blog/customer-identity-resolution/#graph">customer identity graph guide</a> goes deeper into links, evidence, and matching risks.</p>
     <p>Do not assume that a website visit can be attributed to an earlier purchaser simply because both events exist in the platform. A valid link requires available evidence, an appropriate rule, and a permitted use of the information.</p>
 
     <h2 id="example">What might a CDP workflow look like?</h2>
@@ -145,5 +148,6 @@ const structuredData = {
       <li><a href="https://cloud.google.com/solutions/customer-data-platform">Google Cloud: Customer data platform on Google Cloud</a>. Accessed December 13, 2026.</li>
       <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: Data minimisation</a>. Accessed December 13, 2026; guidance under review.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

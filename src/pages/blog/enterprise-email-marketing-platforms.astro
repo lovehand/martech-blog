@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Enterprise Email Marketing Platforms: How to Choose";
 const description = "Choose an enterprise email marketing platform by deliverability, segmentation, governance, integrations, and cost. Compare vendors before a migration.";
@@ -13,7 +15,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-01",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -36,8 +38,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/email-marketing/">Email marketing</a> / <span aria-current="page">Enterprise platforms</span></nav>
  <span class="eyebrow">Email operations</span>
  <h1>Enterprise email marketing platforms: how to choose one</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Enterprise email marketing platforms help teams manage complex email programs. When teams use different systems, a preference change can get lost. Compare sending controls, data connections, and total costs before moving a list.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -71,7 +74,7 @@ const structuredData = {
  </tbody>
  </table></div>
  <p>These are vendor descriptions, not independent performance tests. Salesforce documents Email Studio and Journey Builder. Adobe describes Marketo Engage as a marketing automation platform. Oracle covers campaign setup through analysis, while Braze describes customer engagement journeys.</p>
- <p>For a broader category overview, start with the <a href="/best-tools/email-marketing/">email marketing software guide</a>. Our <a href="/comparisons/hubspot-vs-marketo/">HubSpot vs Marketo comparison</a> explores a B2B automation decision; the <a href="/comparisons/salesforce-marketing-cloud-alternatives/">Marketing Cloud alternatives guide</a> covers a broader platform change.</p>
+ <p>For a broader category overview, start with the <a href="/best-tools/email-marketing/">email marketing software guide</a>. My <a href="/comparisons/hubspot-vs-marketo/">HubSpot vs Marketo comparison</a> explores a B2B automation decision; the <a href="/comparisons/salesforce-marketing-cloud-alternatives/">Marketing Cloud alternatives guide</a> covers a broader platform change.</p>
 
  <h2 id="deliverability">How should you assess email deliverability?</h2>
  <p>Deliverability depends on your sending practices, list quality, authentication, and mailbox providers. No vendor can promise every message will reach an inbox. Check whether your team can monitor problems and respond to changes.</p>
@@ -148,6 +151,7 @@ const structuredData = {
  <li><a href="/affiliate-disclosure/">Affiliate disclosure and review standards</a></li>
  </ul>
  <p>Product capabilities and pricing models were reviewed against vendor documentation on December 1. Confirm current plans, regional availability, and terms directly before purchase.</p>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

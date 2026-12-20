@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Email Content Strategy: Plan Messages People Can Use";
 const description = "Create an email content strategy with a clear reader promise, useful message formats, a manageable editorial calendar, and responsible measurement.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Email content strategy</span></nav>
  <span class="eyebrow">Email editorial planning</span><h1>Email content strategy: make every send worth a reader's time</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#promise">What is your reader promise?</a></li><li><a href="#audience">Who needs which messages?</a></li><li><a href="#mix">What should you send?</a></li><li><a href="#cadence">How do you choose a cadence?</a></li><li><a href="#message">How do you write one email?</a></li><li><a href="#access">How do you make it usable?</a></li><li><a href="#workflow">Who reviews and sends it?</a></li><li><a href="#measure">How should you measure it?</a></li><li><a href="#example">A worked example</a></li><li><a href="#review">What should happen after sending?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -39,7 +42,7 @@ const structuredData = {
  <p>An email content strategy is the editorial plan behind the messages you send: who they help, what subscribers can expect, which topics belong, and how the team keeps its promise. It connects a real reader need to a sustainable sending and review process.</p>
  <p>A useful promise is specific enough to guide a decision. “Practical CRM implementation advice for small operations teams, with occasional relevant product updates” gives an editor a reason to include a migration checklist and exclude an unrelated news roundup.</p>
  <p>Tell people what they are signing up for and give them a clear way to leave. A subscriber who wanted a monthly educational note may not expect daily sales messages. If the program changes substantially, review how you communicate the change and what permissions apply.</p>
- <p>This article concentrates on editorial planning and message design. For the broader program, permissions, deliverability, and sales coordination, see our <a href="/blog/b2b-email-marketing-guide/">B2B email marketing guide</a>. Our <a href="/blog/email-deliverability-checklist/">email deliverability checklist</a> covers technical checks in more detail.</p>
+ <p>This article concentrates on editorial planning and message design. For the broader program, permissions, deliverability, and sales coordination, see my <a href="/blog/b2b-email-marketing-guide/">B2B email marketing guide</a>. My <a href="/blog/email-deliverability-checklist/">email deliverability checklist</a> covers technical checks in more detail.</p>
 
  <h2 id="audience">How do you decide who needs which content?</h2>
  <p>Begin with a reader's recurring task. A marketing operations manager evaluating a CRM migration may need budgeting, data cleanup, and handoff guidance. A current administrator may need change notices and practical setup instructions. Those needs can overlap without making every message equally relevant to both people.</p>
@@ -58,7 +61,7 @@ const structuredData = {
  <tr><td>Feedback request</td><td>Share a specific concern or preference</td><td>Can the team use the response and explain what happens next?</td></tr>
  </tbody></table></div>
  <p>Build a small topic bank from customer questions and maintained resources. For each idea, write the reader's question, the useful takeaway, a possible next step, the source or expert required, and the person who will review it. This prevents a calendar from becoming a list of publication dates without a reason to send.</p>
- <p>Reuse content thoughtfully. A long guide might become one short explanation with a link to the full details, but retain the caveats that make the advice accurate. Our <a href="/blog/content-repurposing/">content repurposing guide</a> explains how to adapt an asset without losing its meaning.</p>
+ <p>Reuse content thoughtfully. A long guide might become one short explanation with a link to the full details, but retain the caveats that make the advice accurate. My <a href="/blog/content-repurposing/">content repurposing guide</a> explains how to adapt an asset without losing its meaning.</p>
 
  <h2 id="cadence">How often should you send?</h2>
  <p>There is no single frequency that suits every audience or business. Start with a cadence the team can support and subscribers can understand. A modest schedule with a clear editorial purpose is more useful than promising frequent issues and filling the gaps with weak content.</p>
@@ -109,5 +112,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">FTC: CAN-SPAM Act compliance guide</a>, accessed December 5.</li><li><a href="https://support.apple.com/en-ca/guide/mail/mlhlp1205/mac">Apple: Protect email privacy in Mail on Mac</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const title = "CRM vs Help Desk: Differences and When to Use Both";
 const description = "Compare CRM and help desk software by sales and support workflows, data, costs, and integrations to decide whether your business needs one or both.";
@@ -10,7 +13,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -20,15 +23,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">CRM vs help desk</span></nav>
     <span class="eyebrow">Software comparison</span>
     <h1>CRM vs help desk software: Differences and when to use both</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A CRM helps manage customer relationships and sales activity; a help desk helps track and resolve support requests. Some platforms cover both. Choose based on the work that needs an owner, not the product label.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#differences">Differences</a></li><li><a href="#crm">CRM</a></li><li><a href="#help-desk">Help desk</a></li><li><a href="#choose">Choosing</a></li><li><a href="#integration">Integration</a></li><li><a href="#evaluation">Evaluation</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>Sales wants to know who owns an account and what happens next. Support wants to know who is handling an urgent issue and whether the customer has heard back. Both teams need customer context, but they do not necessarily need the same workflow or access to every detail.</p>
-    <p>This guide compares the jobs the tools perform, not a ranking of vendors. Product capabilities and plan limits vary. We reviewed the linked vendor explanations on December 13, 2026; we did not independently test a CRM or help desk for this comparison.</p>
+    <p>This guide compares the jobs the tools perform, not a ranking of vendors. Product capabilities and plan limits vary. I reviewed the linked vendor explanations on December 13, 2026; I did not independently test a CRM or help desk for this comparison.</p>
 
     <h2 id="differences">What is the difference between CRM and help desk software?</h2>
     <p>A CRM organizes customer and prospect information and can support sales, marketing, and service. A help desk centers on incoming requests, their owners, conversations, and resolution. A CRM can include ticketing, and a help desk can retain customer information; the categories overlap.</p>
@@ -46,7 +51,7 @@ const structuredData = {
     <p>A CRM can keep contacts, organizations, notes, opportunities, and follow-up tasks in a shared system. A sales team might use a deal record to see the current stage, the responsible person, and the next agreed action.</p>
     <p>Account managers may also record renewals and relationship history. Some CRM platforms offer service cases or connect to a separate support product. The feature list, permissions, and cost depend on the product and plan.</p>
     <p>For example, a fictional agency receives a referral and schedules a discovery call. It records the prospect, creates an opportunity, assigns an owner, and adds a follow-up date. If the proposal is accepted, the account team can use that history to prepare the handoff.</p>
-    <p>A CRM does not automatically make records accurate or resolve every service request. Someone must maintain ownership, update fields, and decide which information belongs in the shared record. Our <a href="/blog/what-is-crm/">CRM fundamentals guide</a> explains the broader category.</p>
+    <p>A CRM does not automatically make records accurate or resolve every service request. Someone must maintain ownership, update fields, and decide which information belongs in the shared record. My <a href="/blog/what-is-crm/">CRM fundamentals guide</a> explains the broader category.</p>
 
     <h2 id="help-desk">What does a help desk do?</h2>
     <p>A help desk organizes support requests so a team can identify the issue, assign responsibility, communicate with the requester, and record an outcome. Depending on the product, requests may arrive through email, a form, chat, or other channels.</p>
@@ -109,7 +114,7 @@ const structuredData = {
       <li><strong>Agree on a fallback.</strong> Record how the teams will work when a system or connection is unavailable and how updates will be reconciled.</li>
     </ol>
     <p>After the pilot, record unresolved questions and ask the vendor to answer them for the quoted plan. A feature shown in a trial or demo may require a higher tier. Avoid treating a short demonstration as proof of long-term reliability.</p>
-    <p>Our <a href="/best-tools/crm-software/">CRM software guide</a> helps with the sales-platform shortlist, while the <a href="/blog/crm-strategy/">CRM strategy guide</a> covers the process and ownership decisions that should precede a rollout. For marketing journeys, compare a <a href="/comparisons/customer-engagement-platform-vs-crm/">customer engagement platform and CRM</a>.</p>
+    <p>My <a href="/best-tools/crm-software/">CRM software guide</a> helps with the sales-platform shortlist, while the <a href="/blog/crm-strategy/">CRM strategy guide</a> covers the process and ownership decisions that should precede a rollout. For marketing journeys, compare a <a href="/comparisons/customer-engagement-platform-vs-crm/">customer engagement platform and CRM</a>.</p>
 
     <h2>How can you introduce the tools without disrupting customers?</h2>
     <p>Start with a small workflow and a named owner. Export and review existing records, remove unnecessary duplicates carefully, and agree on the fields needed for that workflow. Keep a recoverable copy according to your security and retention policies.</p>
@@ -128,5 +133,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <p>Reviewed December 13, 2026: <a href="https://www.salesforce.com/crm/what-is-crm/">Salesforce's CRM overview</a> and <a href="https://www.zendesk.com/service/ticketing-system/">Zendesk's ticketing overview</a>. These explain the categories from vendor perspectives; they do not establish that any particular product or plan meets your requirements.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

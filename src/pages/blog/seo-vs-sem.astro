@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "SEO vs SEM: Organic and Paid Search Compared";
 const description = "Compare SEO and SEM by cost, control, timing, measurement, and team requirements, then choose when organic search and paid search can work together.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,8 +29,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO vs SEM</span></nav>
  <span class="eyebrow">Search strategy</span>
  <h1>SEO vs SEM: how organic and paid search differ</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -90,7 +93,7 @@ const structuredData = {
  <p>Define the decision, observation period, audience, and outcome first. For SEO, Google Search Console can show Google Search impressions and clicks; for paid search, the ad platform reports campaign delivery and configured conversions. Site analytics can report recorded activity after a visit, subject to your setup and consent choices.</p>
  <p>Do not expect those systems to agree exactly. They use different scopes and definitions, and the available data may be incomplete. Search Console's <a href="https://support.google.com/webmasters/answer/7576553?hl=en">performance report documentation</a>, accessed December 5, defines its metrics. Record which report and filters produced each figure.</p>
  <p>Separate a recorded conversion from a qualified business outcome. A form submission can be a useful signal, but it may be a duplicate, a support request, or an inquiry outside your service area. Agree with the receiving team how qualification is defined and how feedback returns to the campaign and content owners.</p>
- <p>Attribution assigns credit under a model; it does not prove that a sale would not have happened without the touchpoint. If the budget decision depends on incremental impact, consider an appropriate experiment and its limits. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains the difference between observed attribution and a causal comparison.</p>
+ <p>Attribution assigns credit under a model; it does not prove that a sale would not have happened without the touchpoint. If the budget decision depends on incremental impact, consider an appropriate experiment and its limits. My <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains the difference between observed attribution and a causal comparison.</p>
  <p>Include the full cost of operating each approach over the chosen period. If an organic article is used across email and sales as well as search, do not assign its entire value or cost to one channel without explaining the assumption. The <a href="/blog/content-marketing-measurement/">content measurement guide</a> provides a broader framework for definitions and review.</p>
 
  <h2 id="example">What might a small budget comparison look like?</h2>
@@ -109,6 +112,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://support.google.com/google-ads/answer/1722080?hl=en">Google Ads: How search results differ from ads</a>, accessed December 5.</li><li><a href="https://support.google.com/google-ads/answer/6366577?hl=en">Google Ads: How the ad auction works</a>, accessed December 5.</li><li><a href="https://support.google.com/google-ads/answer/6167118?hl=en">Google Ads: About Quality Score</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/appearance/snippet">Google Search Central: Control your snippets</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console: Performance report</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

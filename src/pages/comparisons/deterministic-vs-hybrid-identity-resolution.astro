@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/comparisons/deterministic-vs-hybrid-identity-resolution/";
@@ -24,7 +27,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-03",
-  dateModified: "2026-12-03",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "Thing", name: "Deterministic identity resolution" }, { "@type": "Thing", name: "Hybrid identity resolution" }]
@@ -35,8 +38,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Deterministic vs. hybrid matching</span></nav>
     <span class="eyebrow">Method comparison</span>
     <h1>Deterministic vs. hybrid identity resolution</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Deterministic matching links records using set rules, such as an exact ID match. Hybrid matching adds other signals, such as similar names. Neither method is always right. Choose based on your data, the cost of mistakes, and your ability to review them.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
     <p>Based on vendor docs; not hands-on tested, Dec. 3.</p>
   </div></section>
   <section class="section"><div class="container article-layout">
@@ -45,7 +50,7 @@ const structuredData = {
       <h2 id="verdict">Quick verdict: should you choose deterministic or hybrid matching?</h2>
       <p>Choose deterministic matching when you have reliable IDs and need clear rules. Consider hybrid matching when records are incomplete or details vary. Test both against your own data before deciding.</p>
       <p>Hybrid methods may find more links, but they also make inferences. Your team needs a way to check uncertain results and fix mistakes.</p>
-      <p>For the broader buying context, see our <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a> and <a href="/blog/identity-resolution-platforms/">platform evaluation checklist</a>.</p>
+      <p>For the broader buying context, see my <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a> and <a href="/blog/identity-resolution-platforms/">platform evaluation checklist</a>.</p>
 
       <h2 id="definitions">How do deterministic and hybrid identity resolution work?</h2>
       <p>Deterministic resolution uses set conditions to link records. For example, a rule might require the same verified account ID. The rule is visible, but its result still depends on whether the ID is current and unique.</p>
@@ -123,6 +128,7 @@ const structuredData = {
       <h2 id="sources">Sources and review date</h2>
       <p>Vendor methodology checked December 3, 2026: <a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity Stitch results and matching strategies</a>; <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">LiveRamp RampID methodology</a>; and <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution matching methods</a>. Product statements describe vendor documentation, not independent outcome measurements. Review by March 3, 2027.</p>
       <p>See related <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a>, <a href="/best-tools/identity-resolution-services/">service providers</a>, and the <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic vs. probabilistic guide</a>.</p>
+    <AuthorBio />
     </article>
   </div></section>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Marketing Mix Modeling Tools: How to Evaluate Them";
 const description = "Evaluate marketing mix modeling tools by data requirements, causal assumptions, uncertainty, validation, operating costs, and decision usefulness.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Marketing mix modeling tools</span></nav>
  <span class="eyebrow">Marketing measurement</span>
  <h1>Check the data and assumptions behind mix-modeling tools</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your attribution report credits a channel, but it cannot show every influence on a sale. Marketing mix modeling uses aggregated data to estimate how marketing and other factors relate to an outcome. Before buying a tool, check the data it needs, its assumptions, and how it reports uncertainty.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -41,9 +44,9 @@ const structuredData = {
  <p>Your paid search report credits conversions to search. Your social platform reports its own conversions. Finance wants to know what would happen if the budget moved from one channel to another, and adding the platform totals doesn't answer that question.</p>
  <p>Marketing mix modeling, often called MMM, uses aggregated observations over time to estimate the relationship between marketing activity and a business outcome. A model may consider media spend or exposure alongside factors such as price, seasonality, promotions, distribution, and broader demand.</p>
  <p>The team then uses the model to explore questions such as how outcomes might change under different budgets. Those answers depend on the data, model structure, and assumptions. A model can be designed for causal analysis without automatically proving that every estimated effect is causal.</p>
- <p>MMM differs from a report that assigns observed conversions to individual touchpoints. It can cover activity that is difficult to trace to a person, but it typically works at an aggregated level and may not answer which particular person saw an ad. Our <a href="/blog/marketing-attribution-models/">attribution guide</a> explains the distinct questions behind common attribution methods.</p>
+ <p>MMM differs from a report that assigns observed conversions to individual touchpoints. It can cover activity that is difficult to trace to a person, but it typically works at an aggregated level and may not answer which particular person saw an ad. My <a href="/blog/marketing-attribution-models/">attribution guide</a> explains the distinct questions behind common attribution methods.</p>
  <p>A tool is only one part of the work. Someone must prepare data, define business context, review the model, communicate uncertainty, and decide whether a recommendation is practical. A polished budget chart cannot compensate for missing information or unexplained assumptions.</p>
- <p>We haven't tested specific modeling tools for this guide. A model's usefulness depends on your data, the decisions you need to make, and how its assumptions and estimates are checked.</p>
+ <p>I haven't tested specific modeling tools for this guide. A model's usefulness depends on your data, the decisions you need to make, and how its assumptions and estimates are checked.</p>
 
  <h2 id="decision">What decision should the model support?</h2>
  <p>Start with a budget question. For example: “Within our approved quarterly budget, what range of outcomes might we expect if we shift a small amount from one channel to another?” The answer needs to be timely enough to inform a decision that someone can actually make.</p>
@@ -82,7 +85,7 @@ const structuredData = {
  <p>Start with data checks and diagnostic review. Confirm that inputs match their source systems, missing values are handled as documented, and the model produces sensible results for the observed period. Ask an analyst to explain the diagnostics in terms that decision makers can understand.</p>
  <p>Holdout or out-of-sample prediction can reveal whether a model generalizes to data not used in fitting. But good prediction alone doesn't prove the model has identified the causal effect of each channel. Different explanations can fit the same historical pattern.</p>
  <p>Compare the estimates with independent evidence where possible. A well-designed incrementality experiment can provide useful information about a particular campaign or channel. Check whether the test and model cover the same population, period, outcome, and treatment before comparing their numbers.</p>
- <p>Our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains holdouts, lift, and uncertainty. Experiments have their own limitations, including insufficient power or interference between groups. Neither a test nor a model should be treated as infallible.</p>
+ <p>My <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains holdouts, lift, and uncertainty. Experiments have their own limitations, including insufficient power or interference between groups. Neither a test nor a model should be treated as infallible.</p>
  <p>Run sensitivity checks. Ask what happens when plausible inputs, controls, priors, or modeling choices change. If a recommendation reverses under small reasonable changes, that instability belongs in the decision discussion rather than in a technical appendix nobody reads.</p>
  <p>Review results with people who know the business. A model may report a change that coincides with a stockout, a pricing change, or a reporting migration. Business context can reveal a data problem, but it should not be used to adjust results until they match a preferred narrative.</p>
  <p>Record the model version, data period, assumptions, validation, and known limitations. If the same analysis is refreshed later, decision makers should be able to understand why the estimate changed.</p>
@@ -109,7 +112,7 @@ const structuredData = {
  <p>Request a demonstration of uncertainty and validation, not just a dashboard. Ask to see how the tool presents a weakly identified channel, an unexpected result, and a recommendation that changes under a sensitivity check. A provider should be willing to explain when its model may not answer your question.</p>
  <p>Check integration and export options. Can you inspect the input definitions, retrieve results, document model versions, and move your data if the contract ends? Ask about access controls, retention, support, and where processing takes place.</p>
  <p>Compare pricing on the actual scope. A proposal may depend on markets, channels, refresh frequency, analyst support, implementation, or data preparation. Obtain a written estimate and understand what changes when the business expands.</p>
- <p>For broader software context, see our <a href="/best-tools/analytics-attribution/">analytics and attribution buying guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>. A general platform review isn't an assessment of an MMM implementation; evaluate the proposed model and service separately.</p>
+ <p>For broader software context, see my <a href="/best-tools/analytics-attribution/">analytics and attribution buying guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>. A general platform review isn't an assessment of an MMM implementation; evaluate the proposed model and service separately.</p>
 
  <h2 id="operations">How do you keep the model useful?</h2>
  <p>Assign a business owner and an analytical owner. The business owner defines the decision and coordinates stakeholders; the analytical owner maintains data, modeling, diagnostics, and documentation. Finance and channel teams should understand how their inputs and constraints are used.</p>
@@ -132,6 +135,7 @@ const structuredData = {
  <li><a href="https://developers.google.com/meridian/docs/basics/meridian-introduction">Google: an introduction to Meridian</a></li>
  <li><a href="https://support.google.com/google-ads/answer/12003020">Google Ads: about Conversion Lift</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

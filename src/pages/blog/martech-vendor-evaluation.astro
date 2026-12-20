@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "MarTech Vendor Evaluation: A Practical Buying Process";
 const description = "Evaluate MarTech vendors using real workflows, security and data checks, full contract costs, reference calls, and a scorecard your team can explain.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-01",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Buying guides</a> / <span aria-current="page">Vendor evaluation</span></nav>
  <span class="eyebrow">Software buying</span>
  <h1>How to evaluate a MarTech vendor before you sign</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A polished demo can make almost any platform look easy. Vendor evaluation means testing whether the software, people, contract, and operating costs fit your actual work. Use the same task and evidence standard for each candidate, then check what happens when something goes wrong.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -43,7 +46,7 @@ const structuredData = {
  <p>Describe the desired result in terms the team can check. For example, an operations owner might need every valid demo request to reach an assigned queue with its original question. Agree on how the team will detect and resolve exceptions.</p>
  <p>Check whether a configuration change or clearer ownership could solve the issue first. Replacing software is expensive if the same unclear routing rules are copied into the new system. A purchase can still be justified, but it should address a gap the team has documented.</p>
  <p>Name the decision owner, the people who will operate the tool, and the teams that must approve it. Marketing may sponsor the project, while sales, engineering, security, finance, and customer service each see a different part of the risk.</p>
- <p>Set a decision date based on a real need, such as a contract renewal or product launch. Don't let a promotional discount become the only reason to skip a necessary review. Our <a href="/blog/martech-stack-audit-checklist/">stack audit checklist</a> can help establish what you already own.</p>
+ <p>Set a decision date based on a real need, such as a contract renewal or product launch. Don't let a promotional discount become the only reason to skip a necessary review. My <a href="/blog/martech-stack-audit-checklist/">stack audit checklist</a> can help establish what you already own.</p>
 
  <h2 id="requirements">How do you turn the problem into requirements?</h2>
  <p>Describe tasks instead of asking for broad capabilities. “Route a known account's request to its owner and send unmatched requests to a monitored queue” is easier to demonstrate than “supports lead management.”</p>
@@ -65,7 +68,7 @@ const structuredData = {
  <h2 id="shortlist">How should you build a manageable shortlist?</h2>
  <p>Start with products that can plausibly meet the mandatory requirements and fit the expected budget. Include an existing platform or a process change if it could solve the problem. A shortlist is a way to investigate options, not a commitment to buy a new product.</p>
  <p>Check which product and plan the vendor is proposing. Capabilities may depend on an add-on, a higher tier, an implementation partner, or an upcoming release. Ask the provider to distinguish what is available now from what it hopes to ship.</p>
- <p>Use current documentation and buyer guides to prepare questions, not as a substitute for testing. Our <a href="/best-tools/crm-software/">CRM buying guide</a>, <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>, and <a href="/blog/top-martech-companies-platforms/">MarTech companies and platforms guide</a> provide category context. None proves that a plan fits your data and workflow.</p>
+ <p>Use current documentation and buyer guides to prepare questions, not as a substitute for testing. My <a href="/best-tools/crm-software/">CRM buying guide</a>, <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>, and <a href="/blog/top-martech-companies-platforms/">MarTech companies and platforms guide</a> provide category context. None proves that a plan fits your data and workflow.</p>
  <p>Eliminate an option when a mandatory requirement clearly cannot be met, and record the reason. If a team overrides that requirement, the owner should explicitly accept the associated risk rather than quietly changing the score.</p>
  <p>Keep a common question log. A different salesperson may describe the same capability in different terms, so ask for written answers and the conditions behind them. Track unanswered questions until the people responsible can review them.</p>
  <p>Don't assume that a larger customer list or a familiar brand guarantees support for your use case. Ask for examples and references that resemble your implementation, while recognizing that another organization's success may not transfer directly.</p>
@@ -92,7 +95,7 @@ const structuredData = {
  <p>Model at least two usage scenarios. One can reflect the expected workload and another a credible increase in contacts, seats, or events. Ask what happens when a limit is reached: does the service stop, charge overages, or require a new contract?</p>
  <p>Consider the costs of keeping the current system for a transition period. Parallel contracts, dual data entry, and testing take time. Include those temporary costs in the first-year comparison rather than treating the switch as instantaneous.</p>
  <p>Imagine two hypothetical proposals. Product A costs $18,000 per year plus $6,000 for setup. Product B costs $21,000 per year and $2,000 for setup. On those figures alone, the first-year totals are $24,000 and $23,000 respectively; subsequent years and internal labor still need separate estimates.</p>
- <p>Don't subtract an assumed revenue gain from the quote and call the result a guaranteed saving. Forecast benefits separately, explain their uncertainty, and compare them with the current process. Our <a href="/blog/martech-roi-calculation/">ROI guide</a> shows how to define that boundary.</p>
+ <p>Don't subtract an assumed revenue gain from the quote and call the result a guaranteed saving. Forecast benefits separately, explain their uncertainty, and compare them with the current process. My <a href="/blog/martech-roi-calculation/">ROI guide</a> shows how to define that boundary.</p>
 
  <h2 id="pilot">What makes a pilot useful?</h2>
  <p>Agree on a small, representative workflow and a date for review. A pilot that explores every feature without testing the original problem can consume weeks without informing the purchase.</p>
@@ -141,6 +144,7 @@ const structuredData = {
  <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C: WCAG documents</a>, for accessibility evaluation resources.</li>
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO: data minimisation</a>, for limiting data use to an appropriate purpose.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

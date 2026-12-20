@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "CRM Database Guide: Structure, Schema, Best Practices";
 const description = "Learn how CRM databases are structured and organized. Best practices to maintain a reliable CRM database for your marketing team.";
@@ -12,7 +14,7 @@ const structuredData = {
   "headline": "CRM Database Guide: Structure, Schema, Best Practices",
   "description": "Learn how CRM databases are structured and organized. Best practices to maintain a reliable CRM database for your marketing team.",
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-20",
   "author": {
     "@type": "Organization",
     "name": "MarTech Blog",
@@ -46,8 +48,9 @@ const structuredData = {
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">CRM database guide</span></nav>
       <span class="eyebrow">CRM operations</span>
       <h1>CRM database guide: structure, schema, and best practices</h1>
+    <ArticleByline structuredData={structuredData} />
       <p class="lead">A CRM database is the structured collection of customer records, interactions, and pipeline data that powers a CRM system. Understanding how it is organized helps teams keep data clean, build useful reports, and avoid the common problems that make CRM databases unreliable.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+
     </div>
   </section>
 
@@ -205,7 +208,7 @@ const structuredData = {
         </tbody>
       </table>
 
-      <p>See our <a href="/best-tools/crm-software/">CRM software buying guide</a> for platforms with different database structures and customization options.</p>
+      <p>See my <a href="/best-tools/crm-software/">CRM software buying guide</a> for platforms with different database structures and customization options.</p>
 
       <h2 id="common-mistakes">Common mistakes</h2>
       <ul>
@@ -304,6 +307,7 @@ const structuredData = {
         <li><a href="/best-tools/crm-software/">Best CRM Software 2026: 5 Picks Compared by Price and Fit</a> — CRM platforms and their database structures.</li>
         <li><a href="/tools/crm-cost-calculator/">CRM cost and three-year TCO calculator</a> — tool for comparing CRM costs including database and storage considerations.</li>
       </ul>
+    <AuthorBio />
     </article>
   </div>
 </BaseLayout>

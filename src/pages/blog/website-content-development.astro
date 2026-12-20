@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Website Content Development: Plan Pages People Can Use";
 const description = "Plan and maintain website content around user tasks, clear page ownership, accessible publishing, reliable evidence, and useful next steps for readers.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-16", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Website content development</span></nav>
  <span class="eyebrow">Website content</span>
  <h1>Website content development: plan pages people can use</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Website content development turns reader questions into pages that people can find, understand, and use. It includes deciding what belongs on each page, checking evidence, connecting related information, publishing accessibly, and assigning an owner to keep the answer accurate after the launch date.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -45,7 +48,7 @@ const structuredData = {
  <p>Website content development covers the information and decisions that make pages useful: what the page answers, how it is organized, where its facts come from, how it connects to related pages, and who updates it. Writing is important, but it is one part of a larger publishing process.</p>
  <p>Think about a visitor evaluating a marketing platform. They may move between an overview, integration documentation, pricing information, and a help article. If those pages use different names for the same feature or point to outdated instructions, polished copy on one page will not fix the experience.</p>
  <p>The work spans marketing pages, guides, product information, support resources, and other content your organization publishes. Different teams may own each area. A shared inventory and clear handoffs help those teams make the experience coherent without requiring one person to write everything.</p>
- <p>This guide focuses on pages as a connected website. For the broader decisions about audience and priorities, see our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. For assigning production and review work, use the <a href="/blog/content-creation-workflow/">content creation workflow</a>.</p>
+ <p>This guide focuses on pages as a connected website. For the broader decisions about audience and priorities, see my <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. For assigning production and review work, use the <a href="/blog/content-creation-workflow/">content creation workflow</a>.</p>
 
  <h2 id="inventory">What should you learn from the pages you already have?</h2>
  <p>Before proposing a new page, make a small inventory of the pages involved in the reader's task. Record each URL, purpose, audience, owner, last meaningful review, key sources, and related pages. Add status notes such as current, needs verification, overlapping, or no known owner.</p>
@@ -119,7 +122,7 @@ const structuredData = {
  <p>Make corrections visible to the people who maintain related material. If a product name or process changes, search the inventory for dependent pages, downloads, images, and emails. Record what was updated and what remains pending. A single corrected page cannot fix a contradictory screenshot elsewhere.</p>
  <p>Measure against the page's task. A setup guide might be reviewed alongside support feedback and completion signals; a comparison might be assessed for whether readers can find the criteria they need. Visits and clicks are useful observations but do not establish understanding or causation on their own.</p>
  <p>Include qualitative feedback. Ask support what remains confusing, review form questions for missing information, and observe a willing user attempting the task where appropriate. Protect personal information and avoid treating one person's experience as representative of every visitor.</p>
- <p>When a page no longer serves a useful purpose, decide whether to improve it, consolidate it with another page, or retire it with an appropriate destination. Coordinate the change with content and technical owners so readers and existing links are not stranded. Our <a href="/blog/content-marketing-measurement/">measurement guide</a> covers broader reporting choices.</p>
+ <p>When a page no longer serves a useful purpose, decide whether to improve it, consolidate it with another page, or retire it with an appropriate destination. Coordinate the change with content and technical owners so readers and existing links are not stranded. My <a href="/blog/content-marketing-measurement/">measurement guide</a> covers broader reporting choices.</p>
 
  <h2 id="start">What is a sensible first step?</h2>
  <p>Choose one task that crosses more than one page: evaluating an integration, preparing a purchase, or completing a setup. Inventory the relevant pages, identify conflicting or missing information, and assign an owner to the highest-impact fix. Agree on the source and reviewer before changing the copy.</p>
@@ -129,6 +132,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

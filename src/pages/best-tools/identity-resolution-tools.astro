@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/best-tools/identity-resolution-tools/";
@@ -24,7 +27,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-03",
-  dateModified: "2026-12-16",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -34,8 +37,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Identity resolution tools</span></nav>
     <span class="eyebrow">Buyer’s guide</span>
     <h1>Identity resolution tools: how to choose a platform</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Identity resolution tools connect records that may describe the same person, household, or account. Choose a tool that fits your workflow and the risks of a wrong match. A warehouse team may need configurable jobs; a CDP team may need live profiles and activation.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
     <p>Documentation-based comparison, not a hands-on test. Selected vendor sources were rechecked December 16.</p>
   </div></section>
   <section class="section"><div class="container article-layout">
@@ -59,7 +64,7 @@ const structuredData = {
           <tr><th scope="row">AWS Entity Resolution</th><td>AWS teams matching records held in S3/Glue workflows</td><td>Data preparation, match technique, processing cadence, AWS region, provider-license costs</td><td>Usage pricing per processed record; see the dated note below.</td></tr>
         </tbody>
       </table></div>
-      <p>For a broader category overview, read our <a href="/blog/identity-resolution-platforms/">identity resolution platform evaluation guide</a>. If the choice is between a customer-data platform and a standalone match service, see <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs. identity resolution platforms</a>.</p>
+      <p>For a broader category overview, read my <a href="/blog/identity-resolution-platforms/">identity resolution platform evaluation guide</a>. If the choice is between a customer-data platform and a standalone match service, see <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs. identity resolution platforms</a>.</p>
 
       <h2 id="comparison">How do these identity resolution tools differ?</h2>
       <p>“Identity resolution” can mean several things. It may be a CDP feature, a customer graph, an identity network, or a cloud matching service. The interface and matching method matter. So do the location of your data and how results reach the next system.</p>
@@ -118,14 +123,15 @@ const structuredData = {
       <p>Compare vendor outputs with independently reviewed matches and non-matches from your own representative data. Track false joins, missed links, review effort, and the time and impact of correcting errors.</p>
 
       <h2 id="sources">Sources and review date</h2>
-      <p>We checked vendor documentation and pricing on December 3. On December 16, we rechecked selected product documentation for all four providers and pricing sources for Twilio, Amperity, and AWS. Individual contracts, coverage, integrations, and product behavior were not tested. Recheck terms before buying. Review this guide by March 16, 2027.</p>
+      <p>I checked vendor documentation and pricing on December 3. On December 16, I rechecked selected product documentation for all four providers and pricing sources for Twilio, Amperity, and AWS. Individual contracts, coverage, integrations, and product behavior were not tested. Recheck terms before buying. Review this guide by March 16, 2027.</p>
       <ul>
         <li><a href="https://www.twilio.com/docs/segment/unify/identity-resolution.md" rel="noopener noreferrer">Twilio Segment Identity Resolution</a> and <a href="https://www.twilio.com/en-us/pricing/customer-data" rel="noopener noreferrer">customer data pricing</a></li>
         <li><a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity Stitch results</a> and <a href="https://amperity.com/pricing" rel="noopener noreferrer">pricing</a></li>
         <li><a href="https://docs.liveramp.com/identity/en/rampid-identity-resolution.html" rel="noopener noreferrer">LiveRamp RampID resolution</a> and <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">methodology</a></li>
         <li><a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a>, <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html" rel="noopener noreferrer">ML workflow guide</a>, and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">pricing</a></li>
       </ul>
-      <p>Related reading: <a href="/best-tools/identity-resolution-services/">identity resolution services</a>, our <a href="/tools/identity-resolution-stack-estimator/">stack estimator</a>, and <a href="/blog/identity-resolution-platforms/">platform evaluation</a>.</p>
+      <p>Related reading: <a href="/best-tools/identity-resolution-services/">identity resolution services</a>, my <a href="/tools/identity-resolution-stack-estimator/">stack estimator</a>, and <a href="/blog/identity-resolution-platforms/">platform evaluation</a>.</p>
+    <AuthorBio />
     </article>
   </div></section>
 </BaseLayout>

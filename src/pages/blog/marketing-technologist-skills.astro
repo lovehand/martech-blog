@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Marketing Technologist Skills: Roles and Development";
 const description = "Develop marketing technologist skills through workflow mapping, data quality, integration, measurement, governance, and practical cross-team projects.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/marketing-technologist-skills/";
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "Marketing technologist skills: what the role needs and how to build them", description,
- mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01",
+ mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Marketing technologist skills</span></nav>
  <span class="eyebrow">Marketing operations</span>
  <h1>Marketing technologist skills: what the role needs and how to build them</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A campaign fails because a form, a CRM, and a sales queue disagree about who owns a request. A marketing technologist helps make that work reliable. The role combines marketing context with data, systems, and communication skills, but its boundaries differ from one organization to another.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -39,7 +42,7 @@ const structuredData = {
  <p>The common thread is translation. The technologist needs to understand what a marketer is trying to accomplish, how systems support that task, and where a change affects customers or colleagues.</p>
  <p>They do not have to be the sole expert in every system. A reliable operator knows when to involve engineering, security, privacy, analytics, procurement, or a platform administrator and can explain the question those specialists need to answer.</p>
  <p>Start by following a real customer interaction from beginning to end. A demo request, subscription change, or onboarding message can reveal more about the role than a list of software logos.</p>
- <p>For a broader view of the systems involved, read our <a href="/blog/martech-stack-guide/">MarTech stack guide</a> and <a href="/best-tools/">software buying guides</a>. Our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot and Salesforce comparison</a> illustrates why platform decisions depend on the workflow and team.</p>
+ <p>For a broader view of the systems involved, read my <a href="/blog/martech-stack-guide/">MarTech stack guide</a> and <a href="/best-tools/">software buying guides</a>. My <a href="/comparisons/hubspot-vs-salesforce/">HubSpot and Salesforce comparison</a> illustrates why platform decisions depend on the workflow and team.</p>
 
  <h2 id="workflow">How do you learn to map a workflow?</h2>
  <p>Choose an outcome a customer or colleague expects. For a demo request, the outcome might be a valid request reaching the right queue with enough context for a useful response.</p>
@@ -72,7 +75,7 @@ const structuredData = {
  <p>Understand the difference between an event and a scheduled batch. A near-real-time handoff may be important for an urgent request, while a daily update may be adequate for a less time-sensitive report.</p>
  <p>Work with engineers or administrators to test authentication, permissions, rate limits, retries, and alerts. You do not need to implement every API to ask whether a failed request will be visible and who will resolve it.</p>
  <p>Use test records and a safe environment where available. Check missing fields, duplicate submissions, changed values, and recovery after a failure. Record the expected result before testing so the team can distinguish a pass from a surprise.</p>
- <p>Our <a href="/blog/crm-marketing-automation-integration/">CRM integration guide</a> walks through field ownership, testing, and monitoring. The point is not to connect every tool; it is to make the necessary handoff dependable.</p>
+ <p>My <a href="/blog/crm-marketing-automation-integration/">CRM integration guide</a> walks through field ownership, testing, and monitoring. The point is not to connect every tool; it is to make the necessary handoff dependable.</p>
 
  <h2 id="measurement">How can you measure whether a change helped?</h2>
  <p>Define the decision and the outcome first. If the problem is unassigned demo requests, measure the share reaching an appropriate queue and the time until an owner can act, not just the number of automation rules created.</p>
@@ -144,6 +147,7 @@ const structuredData = {
  <li><a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a>, for organizing cybersecurity risk management.</li>
  <li><a href="https://developers.google.com/analytics/devguides/collection/ga4">Google Analytics: collection documentation</a>, for examples of event implementation and measurement.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

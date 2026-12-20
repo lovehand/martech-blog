@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Plan: Turn Strategy Into Assigned Work";
 const description = "Create a practical content marketing plan with priorities, owners, workflows, approvals, distribution, resourcing, maintenance, and clear review points.";
@@ -14,7 +16,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: published,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -37,8 +39,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing plan</span></nav>
  <span class="eyebrow">Content operations</span>
  <h1>Content marketing plan: turn strategy into assigned work</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A content marketing plan is the operating document that turns direction into work people can own. It connects each priority to a deliverable, responsible people, approvals, distribution, resources, and a review point. The <a href="/blog/content-marketing-strategy/">strategy</a> explains why and where to focus; the plan makes the next steps possible.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -92,7 +95,7 @@ const structuredData = {
  <p>Specify the output beyond “publish article.” A complete deliverable might include an accessible web page, a reviewed email summary, two channel-specific excerpts, and an update reminder. Add only the components that serve the audience and that the team can maintain.</p>
 
  <h2 id="workflow">How can you design a workflow with clear approval points?</h2>
- <p>Map the sequence from accepted idea to maintained publication. A common flow includes brief approval, research, draft, editorial review, specialist review, final approval, production, publication, distribution, and follow-up. Some work can happen in parallel; the plan should reflect real dependencies rather than assume every step waits in a single queue. For a closer look at stages, owners, and review handoffs, see our <a href="/blog/content-creation-workflow/">content creation workflow guide</a>.</p>
+ <p>Map the sequence from accepted idea to maintained publication. A common flow includes brief approval, research, draft, editorial review, specialist review, final approval, production, publication, distribution, and follow-up. Some work can happen in parallel; the plan should reflect real dependencies rather than assume every step waits in a single queue. For a closer look at stages, owners, and review handoffs, see my <a href="/blog/content-creation-workflow/">content creation workflow guide</a>.</p>
  <p>Set entry and exit criteria for important stages. A brief is ready when the reader, question, sources, and reviewers are identified. A draft is ready for specialist review when it contains the claims and examples that need verification. A page is ready to publish when links, metadata, accessibility, and approvals are checked.</p>
  <p>Give reviewers a useful request. Send the relevant material, the deadline, the questions they should answer, and the boundaries of their review. “Please review” can result in comments on tone when the urgent need was to verify a data-flow diagram.</p>
  <p>Set reasonable review windows and an escalation path. A plan can reserve a few business days for a routine review and longer for a sensitive subject, but choose timing based on the organization’s actual process rather than treating an invented standard as universal. If no one responds, the owner should know whom to contact and whether publication pauses.</p>
@@ -102,7 +105,7 @@ const structuredData = {
  <h2 id="schedule">How do you set a workable schedule?</h2>
  <p>Set dates around the work’s dependencies, not just the desired publication day. Estimate research and drafting, subject-expert availability, approval, design, accessibility checks, publishing, and distribution. If a launch date is fixed, plan backward and identify which decisions must happen first.</p>
  <p>Use a schedule to coordinate work and show status. Helpful fields may include the owner, due dates, approval stage, dependencies, publication window, channel, and review date. The tool can be a spreadsheet or a content operations system; what matters is that the people involved can see the same current information.</p>
- <p>Do not confuse a calendar with the editorial strategy. A calendar is good at displaying dates, titles, and status. It is not, by itself, the place to explain the audience need, evidence standard, business connection, or resourcing assumptions for every item. Keep the plan and detailed briefs linked to it rather than cramming everything into one cell. Our guide to <a href="/blog/how-to-create-a-content-calendar/">creating a content calendar</a> covers the calendar itself, including practical fields and maintenance.</p>
+ <p>Do not confuse a calendar with the editorial strategy. A calendar is good at displaying dates, titles, and status. It is not, by itself, the place to explain the audience need, evidence standard, business connection, or resourcing assumptions for every item. Keep the plan and detailed briefs linked to it rather than cramming everything into one cell. My guide to <a href="/blog/how-to-create-a-content-calendar/">creating a content calendar</a> covers the calendar itself, including practical fields and maintenance.</p>
  <p>Choose the planning horizon based on lead time and uncertainty. Work requiring expert research, compliance review, or coordinated launches may need more notice. Fast-changing news may need a shorter cycle. A plan can set a stable near-term commitment and keep later periods as provisional priorities.</p>
  <p>Limit work in progress. Starting more drafts than the team can review creates a backlog of half-finished work and context switching. Finish or deliberately pause existing assignments before adding more. Track blocked work honestly instead of leaving it marked “in progress” indefinitely.</p>
 
@@ -125,7 +128,7 @@ const structuredData = {
  <p>Define data access before publication. Confirm that analytics or campaign tracking is configured, that the team can access the report, and that the metric is understood. If the intended measure cannot be observed, choose a feasible proxy or change the objective rather than inventing a number later.</p>
  <p>Pair measures with qualitative review. Search impressions, page visits, downloads, or responses can show activity; reader feedback and questions can reveal confusion or missing context. Neither should be presented as complete proof of content effectiveness on its own.</p>
  <p>Assign an owner and review date. The owner checks whether the work was delivered, whether the assumptions held, what the evidence suggests, and what to do next: maintain, improve, redistribute, consolidate, or retire. Record the decision so a future planning cycle can use it.</p>
- <p>Keep causal claims measured. A page appearing in an attribution report does not mean it alone caused a sale. Consider other influences, the attribution method, time window, and data gaps. Our guides to <a href="/blog/marketing-attribution-models/">marketing attribution</a> and <a href="/blog/martech-roi-calculation/">calculating MarTech ROI</a> discuss related measurement limits.</p>
+ <p>Keep causal claims measured. A page appearing in an attribution report does not mean it alone caused a sale. Consider other influences, the attribution method, time window, and data gaps. My guides to <a href="/blog/marketing-attribution-models/">marketing attribution</a> and <a href="/blog/martech-roi-calculation/">calculating MarTech ROI</a> discuss related measurement limits.</p>
 
  <h2 id="example">What might a sample content marketing plan include?</h2>
  <p>Consider a fictional software firm planning content for operations leaders who are considering how to connect marketing automation and a CRM. The example is hypothetical; its dates, capacity, and outcomes are not industry benchmarks or a recommended universal cadence.</p>
@@ -158,6 +161,7 @@ const structuredData = {
  <li><a href="/blog/content-marketing-strategy/">Martech.blog: Content marketing strategy</a>, for the direction that an operational plan puts into practice.</li>
  <li><a href="/blog/content-marketing-goals-and-objectives/">Martech.blog: Content marketing goals and objectives</a>, for defining the measures linked to planned work.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

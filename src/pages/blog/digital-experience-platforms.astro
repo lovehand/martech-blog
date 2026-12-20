@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Digital Experience Platforms: How to Evaluate a DXP";
 const description = "Evaluate digital experience platforms by authoring, content delivery, integrations, accessibility, governance, implementation effort, and operating costs.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/digital-experience-platforms/";
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "Digital experience platforms: what to check before you choose a DXP", description,
- mainEntityOfPage: canonical, datePublished: "2026-11-30", dateModified: "2026-12-01",
+ mainEntityOfPage: canonical, datePublished: "2026-11-30", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Buying guides</a> / <span aria-current="page">Digital experience platforms</span></nav>
  <span class="eyebrow">Content operations</span>
  <h1>Digital experience platforms: what to check before you choose a DXP</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your team needs to update a product page, but the content lives in one system, the offer in another, and approvals in a spreadsheet. A digital experience platform may bring some of that work together. First, check which problems it actually solves and who will maintain it.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -38,7 +41,7 @@ const structuredData = {
  <p>The category has no single feature list. One provider may sell a broad suite; another may emphasize separate products connected through APIs. Ask what is included, what requires an additional product, and which work remains the customer's responsibility.</p>
  <p>A content management system focuses on creating, managing, and publishing content. A DXP may include a CMS along with other capabilities, but the label alone doesn't establish that it will meet your team's needs better than an existing CMS and a few well-maintained integrations.</p>
  <p>Start with the experience and workflow that need improvement. A platform cannot decide who approves a claim, which offer is current, or what happens when an integration fails. Those decisions still belong to the organization.</p>
- <p>We haven't tested specific DXP products for this guide. Start by mapping the work your team needs to do, then use our <a href="/blog/composable-and-headless-martech/">composable and headless MarTech guide</a> to consider the architecture trade-offs.</p>
+ <p>I haven't tested specific DXP products for this guide. Start by mapping the work your team needs to do, then use my <a href="/blog/composable-and-headless-martech/">composable and headless MarTech guide</a> to consider the architecture trade-offs.</p>
 
  <h2 id="scope">What work should the platform support?</h2>
  <p>List the experiences in scope, such as a public website, regional product pages, an authenticated portal, or an app. Identify who creates content, who approves it, and which systems provide prices, availability, account data, or other information.</p>
@@ -89,7 +92,7 @@ const structuredData = {
  <p>Test missing, delayed, and conflicting values. The page should not silently display a guessed price or expose an account-specific message to the wrong person. Establish a safe fallback and a way to alert the responsible team.</p>
  <p>Review access and privacy across the full path. A personalization service may receive more context than an editor expects. Document the purpose, destinations, permissions, and retention for each data flow with qualified specialists.</p>
  <p>Check vendor responsibilities. An integration described as “available” may require a separate license, custom development, or maintenance by a partner. Ask for the version supported, known limits, and the owner of upgrades.</p>
- <p>Our <a href="/blog/reverse-etl-and-data-clean-rooms/">reverse ETL and clean rooms guide</a> explains two different data workflows. Neither replaces the need to map the actual systems and permissions involved in your experience.</p>
+ <p>My <a href="/blog/reverse-etl-and-data-clean-rooms/">reverse ETL and clean rooms guide</a> explains two different data workflows. Neither replaces the need to map the actual systems and permissions involved in your experience.</p>
 
  <h2 id="quality">How do you assess the delivered experience?</h2>
  <p>Test pages for accessibility, including keyboard navigation, focus order, headings, text alternatives, contrast, and error messages. The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C WCAG resources</a> explain the guidelines and techniques used in accessibility evaluation.</p>
@@ -113,7 +116,7 @@ const structuredData = {
  <p>Score the results against your requirements, not only the number of features. Include authoring, accessibility, integration behavior, support, security, cost, and the team's ability to maintain the result.</p>
  <p>Plan migration in stages. Inventory content, define redirects, verify important pages and links, and agree on a rollback. Keep the existing system available until the new path has passed the agreed checks.</p>
  <p>Assign an owner for content, components, integrations, and incidents. Revisit the operating model after the pilot: if every small change still requires an unavailable specialist, address that before extending the rollout.</p>
- <p>Use our <a href="/best-tools/crm-software/">CRM software guide</a> when the experience needs customer records, and the <a href="/reviews/hubspot/">HubSpot review</a> for context on a broader marketing platform. Confirm current product capabilities and pricing directly for your own requirements.</p>
+ <p>Use my <a href="/best-tools/crm-software/">CRM software guide</a> when the experience needs customer records, and the <a href="/reviews/hubspot/">HubSpot review</a> for context on a broader marketing platform. Confirm current product capabilities and pricing directly for your own requirements.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  <div class="faq">
@@ -130,6 +133,7 @@ const structuredData = {
  <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C: WCAG documents</a>, for accessibility evaluation resources.</li>
  <li><a href="https://developers.google.com/search/docs/essentials">Google Search Essentials</a>, for general guidance on discoverable, useful pages.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

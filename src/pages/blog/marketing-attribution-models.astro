@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Marketing Attribution Models: Practical Guide";
 const description = "Compare marketing attribution models, understand their limits, and learn how to choose a model, validate tracking, and report results responsibly.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-16",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -23,8 +25,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Attribution models</span></nav>
  <span class="eyebrow">Marketing measurement</span>
  <h1>Marketing attribution models: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Marketing attribution models assign credit for a conversion to tracked interactions, such as an ad click or email visit. Each model answers a different reporting question. None sees every influence or proves that a channel caused a sale.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
  </div>
  </section>
  <div class="container article-layout">
@@ -50,7 +53,7 @@ const structuredData = {
  <p>Marketing attribution assigns credit for an outcome across recorded marketing interactions. A report might credit the last eligible visit before a purchase, or divide credit among several visits. The model sets the rule; the available data limits what it can see.</p>
  <p>First, define the outcome. An online store may count completed orders, while a B2B team tracks qualified opportunities or closed deals. A form submission is easier to see than a signed contract, but it does not prove a sale happened.</p>
  <p>Attribution organizes evidence; it does not show every influence. A customer might hear about a product from a colleague, watch an untracked video, and later search on another device. If the report sees only search, that does not mean the recommendation had no effect.</p>
- <p>Our <a href="/best-tools/analytics-attribution/">analytics and attribution software guide</a> compares product categories. Before choosing software, however, agree on the decision your team needs to make and the data you can collect appropriately.</p>
+ <p>My <a href="/best-tools/analytics-attribution/">analytics and attribution software guide</a> compares product categories. Before choosing software, however, agree on the decision your team needs to make and the data you can collect appropriately.</p>
 
  <h2 id="models">Which marketing attribution models are common?</h2>
  <p>Names and implementation details vary by product. The examples below describe general concepts; verify a platform's current definitions, eligible channels, lookback windows, and settings before comparing its reports with another system.</p>
@@ -92,7 +95,7 @@ const structuredData = {
 
  <h2 id="tracking">How do you prepare tracking before attribution?</h2>
  <p>List the actions you need to measure and the system that records each one. An order may come from a commerce platform, an opportunity from a CRM, and clicks from analytics. Decide which system owns the outcome and how records may be linked.</p>
- <p>Use consistent campaign names. Agree on source, medium, and campaign values, along with an approver and rules for missing values. Our <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> explains these choices.</p>
+ <p>Use consistent campaign names. Agree on source, medium, and campaign values, along with an approver and rules for missing values. My <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> explains these choices.</p>
  <p>Test a journey with safe data. Follow a tagged link, complete the action where permitted, and check its source and conversion in each system. Test redirects, payment steps, and forms too. A tag in a spreadsheet does not guarantee it reaches the report.</p>
  <p>Compare counts using each system's definitions. An ad platform may count clicks differently from an analytics tool. A CRM may remove duplicates or wait for a review. Investigate unexplained changes and name an owner for corrections.</p>
  <p>For a practical reconciliation, select a small approved sample of conversions and compare the outcome ID, date, value, eligible interactions, and refund status in each report. Record which differences come from missing records and which come from model or window settings. Use a secure review process; do not copy personal data into a broadly shared report.</p>
@@ -141,6 +144,7 @@ const structuredData = {
  <details><summary>Can a small team use attribution?</summary><p>Yes. A small team can begin with consistent campaign tags, a clearly defined outcome, and a simple report. Focus on reliable collection and a decision the team can act on before introducing a complex model.</p></details>
  <details><summary>What is an attribution window?</summary><p>It is the period in which an interaction may be considered eligible for credit relative to an outcome. The exact window and its direction depend on the platform and configuration, so record the setting with the report.</p></details>
  </div>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

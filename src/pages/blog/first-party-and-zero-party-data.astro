@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "First-Party and Zero-Party Data: A Practical Guide";
 const description = "Learn the difference between first-party and zero-party data, plan useful collection, manage preferences, and maintain accurate customer information.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -22,8 +24,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">First-party and zero-party data</span></nav>
  <span class="eyebrow">Customer data</span>
  <h1>Collect customer data with a clear purpose</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your form asks for a phone number, but nobody can explain how the team will use it. First-party and zero-party data can help you serve customers when the collection has a clear purpose. Decide what you need, respect people's choices, and keep the information accurate.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -87,8 +90,8 @@ const structuredData = {
  <p>Different systems may own different facts. A commerce platform may own order status, a CRM may own the sales relationship, and a preference service may own a communication choice. The right architecture depends on where a fact is created, corrected, and used. One application does not need to be the source of truth for every field.</p>
  <p>Map the necessary flows: source, destination, field, direction, timing, and owner. If a customer's preference changes, identify which system wins when another system holds an older value. Keep the original request available to the people who need it, but avoid copying the entire record to every tool simply because an integration allows it.</p>
  <p>Identity matching deserves special care. An email address can change or be shared; a company domain can represent several separate accounts. An incorrect merge may combine two people's preferences or expose one customer's history to another. Establish a review path for uncertain matches and check linked activities before merging records.</p>
- <p>A customer data platform may help some organizations unify information and create audiences, but it is not a prerequisite for collecting first-party data. A smaller team may be able to operate with a CRM, an email platform, and a documented integration. Our <a href="/blog/cdp-vs-crm-vs-dmp/">CDP, CRM, and DMP comparison</a> explains the different jobs those systems typically perform.</p>
- <p>When evaluating products, include exports, access controls, retention, logs, integration failures, and the staff time needed to maintain them. Our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and <a href="/reviews/hubspot/">HubSpot review</a> offer starting points for comparing software; confirm the current plan and data terms for your own requirements.</p>
+ <p>A customer data platform may help some organizations unify information and create audiences, but it is not a prerequisite for collecting first-party data. A smaller team may be able to operate with a CRM, an email platform, and a documented integration. My <a href="/blog/cdp-vs-crm-vs-dmp/">CDP, CRM, and DMP comparison</a> explains the different jobs those systems typically perform.</p>
+ <p>When evaluating products, include exports, access controls, retention, logs, integration failures, and the staff time needed to maintain them. My <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and <a href="/reviews/hubspot/">HubSpot review</a> offer starting points for comparing software; confirm the current plan and data terms for your own requirements.</p>
 
  <h2 id="quality">How do you keep the information accurate?</h2>
  <p>Accuracy begins at collection. Use clear field labels, validate only what you can validate reliably, and avoid forcing a person into an answer that does not fit. If a drop-down has no appropriate option, the resulting value may look tidy in a report while being misleading. Provide a suitable alternative or a way to request a correction.</p>
@@ -111,7 +114,7 @@ const structuredData = {
  <h2 id="measurement">What should you measure?</h2>
  <p>Measure whether the process works before judging a campaign. Can a person update a preference? How many updates fail to reach the sending platform? How old are unresolved errors? Can staff find the source of a disputed field? These measures reveal operational problems that a campaign dashboard may hide.</p>
  <p>Then look at the experience and outcome appropriate to the purpose. For a newsletter, review complaints, unsubscribes, and reader feedback alongside delivery and engagement indicators. Open tracking can be incomplete or misleading, so a missing open alone is not proof that a subscriber is uninterested. For a demo request, inspect whether the team received the original question and responded appropriately.</p>
- <p>Be cautious about causation. If a personalized campaign reports more sales than a previous generic campaign, the difference may also reflect seasonality, audience changes, offers, or tracking. A suitable experiment can help answer a causal question; our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains the comparison and its limits.</p>
+ <p>Be cautious about causation. If a personalized campaign reports more sales than a previous generic campaign, the difference may also reflect seasonality, audience changes, offers, or tracking. A suitable experiment can help answer a causal question; my <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains the comparison and its limits.</p>
  <p>Review the collection itself on a recurring schedule. Remove fields and copies that no longer serve an appropriate purpose, subject to retention and suppression needs. If a team cannot explain why it collects a value or who corrects it, the next step may be to stop collecting it rather than purchase another platform to store it.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
@@ -127,6 +130,7 @@ const structuredData = {
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/">UK Information Commissioner's Office: data protection principles</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

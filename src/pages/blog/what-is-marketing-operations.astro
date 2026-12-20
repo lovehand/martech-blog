@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 // TODO-EXPERIENCE: Add an authorized, verified marketing operations observation.
 
 const title = "What Is Marketing Operations? Roles and Processes";
@@ -12,7 +14,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -23,8 +25,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Marketing operations</span></nav>
     <span class="eyebrow">Marketing operations</span>
     <h1>What is marketing operations?</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Marketing operations is the work of organizing the people, processes, data, and technology that support marketing. Its responsibilities vary, but may include campaign operations, reporting, system administration, and coordination with other teams.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#role">What the function does</a></li><li><a href="#responsibilities">Responsibilities</a></li>
@@ -43,7 +46,7 @@ const structuredData = {
     <p>Marketing operations helps teams plan and carry out marketing work in a way they can manage and evaluate. Depending on the business, that may involve preparing campaigns, maintaining tools, defining data, documenting processes, or helping colleagues interpret reports.</p>
     <p>Some teams run campaign execution directly; others advise channel owners or manage only specific systems. Marketing operations can also participate in budgeting, training, vendor evaluation, or project planning. Don't assume those duties belong to the function without checking the actual organization.</p>
     <p>Good operational work connects an activity to a decision. A report, for example, needs an agreed question and a person who will use it. If the audience, measurement period, and source are unclear, a dashboard can look precise while answering the wrong question.</p>
-    <p>The role is not a substitute for strategy or creative judgment. It gives the people making those decisions a clearer process and information they can use. For the systems involved, see our <a href="/blog/martech-stack-guide/">MarTech stack guide</a>.</p>
+    <p>The role is not a substitute for strategy or creative judgment. It gives the people making those decisions a clearer process and information they can use. For the systems involved, see my <a href="/blog/martech-stack-guide/">MarTech stack guide</a>.</p>
 
     <h2 id="responsibilities">What responsibilities can marketing operations own?</h2>
     <div class="table-wrap"><table>
@@ -85,7 +88,7 @@ const structuredData = {
     <h2 id="teams">Who works in a marketing operations team?</h2>
     <p>A marketing operations function can be a dedicated team, part of another operations group, or a set of responsibilities shared by people with broader roles. The right structure depends on the work, available skills, and who has authority to make changes.</p>
     <p>A manager might coordinate priorities and stakeholders, while a specialist administers a platform or supports campaign execution. An analyst may define and investigate reports. A marketing technologist may focus on technical workflows and integrations. The same person can perform several of these jobs.</p>
-    <p>Read the actual scope instead of assuming that a title implies management of staff or control of a budget. A role focused on email operations may need different experience from one responsible for integration architecture. Our <a href="/blog/marketing-technologist-skills/">marketing technologist skills guide</a> looks more closely at developing those skills.</p>
+    <p>Read the actual scope instead of assuming that a title implies management of staff or control of a budget. A role focused on email operations may need different experience from one responsible for integration architecture. My <a href="/blog/marketing-technologist-skills/">marketing technologist skills guide</a> looks more closely at developing those skills.</p>
     <p>Teams outside marketing also matter. Sales may own lead acceptance, finance may approve spending, and IT or security may control access. A small responsibility map helps people distinguish who performs work, who approves it, and whom to consult.</p>
     <h3>How should a team prioritize requests?</h3>
     <p>Record the requested change, the problem behind it, the affected people, urgency, risk, and dependencies. A request to add a field might support a real decision, or it might duplicate a value captured elsewhere. Ask what action the answer enables before changing the form.</p>
@@ -155,5 +158,6 @@ const structuredData = {
       <li><a href="https://martech.org/what-is-marketing-operations-and-who-are-mops-professionals/">MarTech: What is marketing operations and what do MOps professionals do?</a> August 26, 2024; accessed December 13, 2026.</li>
       <li><a href="https://marketingops.com/the-background-11-skill-sets-of-amazing-marketing-operations-professionals/">MarketingOps.com: The background and skill sets of marketing operations professionals</a>. November 30, 2021; accessed December 13, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

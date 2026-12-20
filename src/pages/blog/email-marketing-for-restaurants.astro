@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Email Marketing for Restaurants: A Practical Guide";
 const description = "Plan restaurant email marketing with useful signup options, relevant messages, manageable campaigns, deliverability checks, and responsible measurement.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-11-30",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/email-marketing/">Email marketing</a> / <span aria-current="page">Restaurants</span></nav>
  <span class="eyebrow">Email marketing</span>
  <h1>Send restaurant emails guests can use</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Restaurant email works best when it gives people a reason to hear from you: a menu update, a useful event announcement, or an offer they can actually use. Start with a manageable schedule and respect the choices guests make.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -82,7 +85,7 @@ const structuredData = {
  <p>A welcome email can confirm what the subscriber signed up for and deliver a promised offer or resource. Keep the conditions current: if a discount expires, the workflow should not keep promising it indefinitely. Decide what happens if someone subscribes twice or if the same address already exists in the list.</p>
  <p>An event reminder can be helpful when a guest has registered and the details are stable. It should include the correct date, location, and route for changes or questions. If an event is canceled or rescheduled, the team needs a way to stop the old reminder and communicate the update. Do not assume the automation platform knows about a change made only in another system.</p>
  <p>Some restaurants consider a birthday message or a follow-up after a visit. Before creating one, decide whether the information was collected appropriately, whether the recipient expects the message, and whether the restaurant can honor the offer. A date field alone is not proof of permission to send every type of marketing communication.</p>
- <p>Write entry, timing, exit, and exception rules in plain language. An unsubscribe should stop the relevant marketing flow; a failed location match should not send an offer for a random branch. Give an owner access to a list of errors and a way to pause the workflow. Our <a href="/blog/lifecycle-marketing-automation/">lifecycle automation guide</a> covers these controls in more detail.</p>
+ <p>Write entry, timing, exit, and exception rules in plain language. An unsubscribe should stop the relevant marketing flow; a failed location match should not send an offer for a random branch. Give an owner access to a list of errors and a way to pause the workflow. My <a href="/blog/lifecycle-marketing-automation/">lifecycle automation guide</a> covers these controls in more detail.</p>
 
  <h2 id="deliverability">What should you check before sending?</h2>
  <p>Use a sending domain and authentication setup appropriate to your provider and the mailbox services you reach. Google and Yahoo publish sender requirements that vary by sending context. Ask your email provider or technical administrator how SPF, DKIM, DMARC, and unsubscribe handling apply to your setup, and check the current guidance rather than relying on an old vendor screenshot.</p>
@@ -98,7 +101,7 @@ const structuredData = {
 
  <h2 id="measure">How can a restaurant measure results?</h2>
  <p>Match the measure to the goal. For a menu announcement, link visits may show whether people reached the menu page. For an event, the team may review registrations or reservations associated with the event. For an hours update, fewer confused calls may be useful feedback, although it can be difficult to attribute a change to the email alone.</p>
- <p>Use consistent campaign links when your analytics setup supports them. Google describes how UTM parameters can identify campaign traffic in Analytics. Use a clear source, medium, and campaign name, and avoid putting names, email addresses, or other personal information in URLs. Our <a href="/blog/utm-campaign-tracking-guide/">UTM guide</a> walks through a naming convention and checks.</p>
+ <p>Use consistent campaign links when your analytics setup supports them. Google describes how UTM parameters can identify campaign traffic in Analytics. Use a clear source, medium, and campaign name, and avoid putting names, email addresses, or other personal information in URLs. My <a href="/blog/utm-campaign-tracking-guide/">UTM guide</a> walks through a naming convention and checks.</p>
  <p>Interpret the numbers carefully. A booking system may not preserve the source of every reservation, and a guest may read an email on one device and call later. A reported click is useful context, not a complete record of influence. Open data can also be unreliable, so do not remove a guest solely because the platform shows no recent opens.</p>
  <p>If you use an offer code, record its terms and count redemptions, but remember that some guests might have visited without the offer. A carefully designed comparison may help answer whether a campaign created additional visits; the <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains why a control and uncertainty matter. For a small restaurant, a formal test may not be practical, so use the evidence you have without overstating it.</p>
 
@@ -106,7 +109,7 @@ const structuredData = {
  <p>List the jobs first: a signup form, a welcome email, a simple newsletter, location preferences, unsubscribe handling, and an export may be enough to begin. If you need reservations or point-of-sale data, ask how the integration works and what information it sends. A long feature list does not make a product a good fit if nobody can maintain it.</p>
  <p>Compare the cost at your expected list size and sending volume. Ask whether pricing is based on contacts, messages, users, or a combination; which records count toward a billable limit; and what happens as the list grows. Include setup, support, and any integration fees. Confirm the current terms directly with the provider.</p>
  <p>Test the daily work with a person who will actually send the email. Can they update an offer, preview it on a phone, exclude an unsubscribed address, and find a failed import? Can the team export its subscribers and preferences if it changes providers? Use non-sensitive test data until the setup and permissions are approved.</p>
- <p>Our <a href="/best-tools/email-marketing/">email software guide</a> compares broader platform categories, and the <a href="/reviews/activecampaign/">ActiveCampaign review</a> discusses one automation-focused option. Those pages are starting points, not a claim that a particular product is best for every restaurant.</p>
+ <p>My <a href="/best-tools/email-marketing/">email software guide</a> compares broader platform categories, and the <a href="/reviews/activecampaign/">ActiveCampaign review</a> discusses one automation-focused option. Those pages are starting points, not a claim that a particular product is best for every restaurant.</p>
 
  <h2 id="mistakes">Common mistakes to avoid</h2>
  <p><strong>Adding every guest to the list.</strong> A booking or transaction and a marketing subscription serve different purposes. Explain the choice and follow the requirements applicable to your business rather than assuming that a customer expects ongoing promotions.</p>
@@ -129,6 +132,7 @@ const structuredData = {
  <li><a href="https://senders.yahooinc.com/best-practices/">Yahoo: sender requirements and recommendations</a></li>
  <li><a href="https://support.google.com/analytics/answer/10917952">Google Analytics: campaign URL parameters</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

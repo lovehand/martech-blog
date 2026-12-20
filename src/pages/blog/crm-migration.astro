@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "CRM Migration: A Practical Data and Cutover Checklist";
 const description = "Plan a CRM migration with a practical checklist for mapping records, testing relationships, reconciling changes, cutover, rollback, and user support.";
@@ -11,7 +13,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -22,8 +24,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM migration</span></nav>
     <span class="eyebrow">CRM operations</span>
     <h1>CRM migration: A practical data and cutover checklist</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A CRM migration moves selected customer records and workflows to a new system. Define what must move, test the mapping and relationships, and reconcile final changes before asking your team to rely on the new CRM.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#scope">Set the scope</a></li><li><a href="#approach">Choose an approach</a></li>
@@ -147,5 +150,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <ul><li><a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot: Format import files</a>. Updated December 1, 2026; accessed December 13, 2026.</li></ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

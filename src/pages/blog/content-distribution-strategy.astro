@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Distribution Strategy: Choose Channels and Measure";
 const description = "Build a practical content distribution strategy: choose channels by audience fit, plan owned, earned, and paid promotion, and hand off measurement.";
@@ -11,12 +13,12 @@ const faqs = [
  ["What is the difference between owned, earned, and paid distribution?", "Owned describes channels your organization operates, earned describes attention or sharing from others that you do not directly buy, and paid describes placements supported by advertising spend. These are practical planning labels; real channel relationships can overlap."],
  ["How many times should I promote one piece of content?", "There is no universal promotion frequency. Set a useful first action and follow-up based on the channel’s norms, the audience’s expectations, the asset’s continued relevance, and your ability to add value rather than repeat the same message."],
  ["How do I measure content distribution?", "Match the measure to the objective and channel. Search Console reports Google Search impressions, clicks, and queries; Analytics reports site interactions and traffic sources. Email, social, referral, and paid platforms have their own measures, definitions, and limitations."],
- ["Is content syndication the same as content distribution?", "Syndication is one specific way content may appear through another publisher or platform. Distribution is broader and includes choices such as linking from owned channels, earning coverage, or paid promotion. See our separate content syndication guide for that topic."]
+ ["Is content syndication the same as content distribution?", "Syndication is one specific way content may appear through another publisher or platform. Distribution is broader and includes choices such as linking from owned channels, earning coverage, or paid promotion. See my separate content syndication guide for that topic."]
 ];
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Content distribution strategy: choose channels and measure", description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Content distribution strategy: choose channels and measure", description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content distribution strategy</span></nav>
  <span class="eyebrow">Content promotion</span>
  <h1>Content distribution strategy: get the right work in front of readers</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A content distribution strategy helps the people you want to reach find and use your content. Choose channels based on audience fit, purpose, access, and team capacity; assign a specific action and owner for each. Then agree on what evidence you’ll review, without treating reach or clicks as proof of impact.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -132,7 +135,7 @@ const structuredData = {
  <h3>How do I measure content distribution?</h3>
  <p>Match the measure to the objective and channel. Search Console reports Google Search impressions, clicks, and queries; Analytics reports site interactions and traffic sources. Email, social, referral, and paid platforms have their own measures, definitions, and limitations.</p>
  <h3>Is content syndication the same as content distribution?</h3>
- <p>Syndication is one specific way content may appear through another publisher or platform. Distribution is broader and includes choices such as linking from owned channels, earning coverage, or paid promotion. See our separate <a href="/blog/content-syndication/">content syndication guide</a> for that topic.</p>
+ <p>Syndication is one specific way content may appear through another publisher or platform. Distribution is broader and includes choices such as linking from owned channels, earning coverage, or paid promotion. See my separate <a href="/blog/content-syndication/">content syndication guide</a> for that topic.</p>
 
  <h2 id="sources">Sources</h2>
  <ul>
@@ -141,6 +144,7 @@ const structuredData = {
  <li>Content Marketing Institute, Kelsey Raymond, <a href="https://contentmarketinginstitute.com/content-optimization/7-steps-to-a-more-strategic-editorial-calendar">“7 Steps to a More Strategic Editorial Calendar”</a>, January 6, 2022 (updated January 6, 2022); accessed December 4.</li>
  <li>W3C Web Accessibility Initiative, <a href="https://www.w3.org/WAI/tips/writing/">“Writing for Web Accessibility”</a>, accessed December 4.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

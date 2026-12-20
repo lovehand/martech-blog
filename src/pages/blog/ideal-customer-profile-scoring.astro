@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 // TODO-EXPERIENCE: Add an authorized, verified first-hand account-scoring observation.
 
 const title = "Ideal Customer Profile Scoring: Rubric and Examples";
@@ -12,7 +14,7 @@ const structuredData = {
   url: canonical,
   headline: title,
   description,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
@@ -23,8 +25,9 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">ICP scoring rubric</span></nav>
     <span class="eyebrow">Account selection</span>
     <h1>Ideal customer profile scoring: A rubric and examples</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">An ideal customer profile scoring rubric helps you compare accounts against the characteristics your team associates with a good fit. Assign points to defined criteria, show which information is unknown, and test the results before using them to prioritize outreach.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#meaning">What ICP scoring means</a></li><li><a href="#inputs">Choosing criteria</a></li>
@@ -139,5 +142,6 @@ const structuredData = {
       <li><a href="https://www.salesforce.com/sales/ideal-customer-profile/">Salesforce: What's an ideal customer profile?</a> May 14, 2026; accessed December 13, 2026.</li>
       <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/what-is-adm/">UK Information Commissioner's Office: What is automated decision-making?</a> Accessed December 13, 2026.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

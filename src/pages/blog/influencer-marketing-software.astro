@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Influencer Marketing Software: How to Evaluate a Platform";
 const description = "Evaluate influencer marketing software by creator discovery, disclosure, contracts, approvals, measurement, data protection, and ongoing program costs.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/influencer-marketing-software/";
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "Influencer marketing software: how to evaluate a platform", description,
- mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01",
+ mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Buying guides</a> / <span aria-current="page">Influencer marketing software</span></nav>
  <span class="eyebrow">Creator partnerships</span>
  <h1>Evaluate creator software against your campaign workflow</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A creator's audience looks like a fit, but the team can't find the approved contract or tell whether the disclosure appeared in the video. Influencer software can organize a program, yet it still needs clear human ownership, accurate claims, and a way to resolve mistakes.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -38,7 +41,7 @@ const structuredData = {
  <p>Before comparing tools, describe what the team cannot manage today. A small program may need a reliable contract and approval tracker, while a larger one may struggle to identify who owns a creator relationship across several regions.</p>
  <p>Set an audience and purpose for the partnership. A creator may help explain a product, demonstrate a specific use, or invite people to an event. Each objective requires a different brief and a different way to judge whether the work was useful.</p>
  <p>Decide what the software will not do. It cannot verify every claim made in a post, guarantee an audience is genuine, or replace a human review of disclosure and context. A reported metric is evidence to investigate, not proof of a business outcome.</p>
- <p>Use your actual creator workflow to compare platforms, from outreach to payment and reporting. We haven't tested specific influencer software vendors for this guide.</p>
+ <p>Use your actual creator workflow to compare platforms, from outreach to payment and reporting. I haven't tested specific influencer software vendors for this guide.</p>
 
  <h2 id="discovery">How do you assess creator fit?</h2>
  <p>Begin with the people you want to reach and the question they need answered. A specialist with a smaller, relevant audience may be a better fit for an implementation topic than a general account with a larger following.</p>
@@ -137,6 +140,7 @@ const structuredData = {
  <li><a href="https://www.w3.org/WAI/media/av/planning/">W3C: planning audio and video media</a>, for accessibility planning.</li>
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO: data minimisation</a>, for limiting information collected and used.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

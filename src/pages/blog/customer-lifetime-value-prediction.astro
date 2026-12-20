@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Customer Lifetime Value Prediction: A Marketing Guide";
 const description = "Learn how to estimate customer lifetime value, choose a forecast horizon, check model accuracy, and use predictions responsibly in marketing decisions.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-11-30",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">Customer lifetime value prediction</span></nav>
  <span class="eyebrow">Customer analytics</span>
  <h1>Customer lifetime value prediction: how to build a useful forecast</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A customer who spends more on the first order isn't always the one who brings more value over time. A lifetime value forecast estimates future value over a defined period so you can compare acquisition, retention, and service decisions without treating revenue as profit.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -44,7 +47,7 @@ const structuredData = {
  <p>Lifetime value can be calculated per person, account, household, or customer cohort. In B2B, several contacts may belong to one purchasing account. Counting the account's revenue once for each contact would inflate the result, so agree on the unit before joining sales and marketing data.</p>
  <p>A forecast is not a promise about any individual. It is an estimate based on available information and assumptions about the future. New products, price changes, economic conditions, or a change in customer behavior can make yesterday's patterns less useful.</p>
  <div class="callout"><p><strong>Working with subscription customers?</strong> <a href="/tools/saas-cac-payback-ltv-calculator/">Estimate SaaS LTV and CAC payback</a> with a simple monthly churn model, then compare the assumptions with your cohort data.</p></div>
- <p>For the system that holds account and opportunity records, see our <a href="/best-tools/crm-software/">CRM software guide</a>. Our <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> covers a different question: whether a technology investment is worth its cost.</p>
+ <p>For the system that holds account and opportunity records, see my <a href="/best-tools/crm-software/">CRM software guide</a>. My <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> covers a different question: whether a technology investment is worth its cost.</p>
 
  <h2 id="decision">Which decision should the estimate support?</h2>
  <p>Begin with a decision someone can make. You might compare the expected contribution of customers acquired through two channels, decide whether to test an onboarding program, or estimate the payback period for a customer segment.</p>
@@ -52,7 +55,7 @@ const structuredData = {
  <p>Choose a time horizon that fits both the decision and the available evidence. A twelve-month estimate can be more useful than an unsupported five-year projection when the product has only a year of history. Label it “12-month value” rather than implying it covers the entire relationship.</p>
  <p>Define the starting point. For acquisition, it may be the first paid order or contract start. For an existing customer, the question may be future value from today onward. Mixing past and future value can lead a team to spend money to “earn” revenue that has already arrived.</p>
  <p>Agree on a comparison before modeling. If a team currently budgets using observed six-month contribution by cohort, use that as a baseline. A prediction model should be judged against the simpler process, including the effort needed to maintain it.</p>
- <p>Also define the decision's limits. A forecast may help allocate a test budget, but it does not prove that a channel caused the customers' later purchases. For causal questions, see our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>.</p>
+ <p>Also define the decision's limits. A forecast may help allocate a test budget, but it does not prove that a channel caused the customers' later purchases. For causal questions, see my <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>.</p>
 
  <h2 id="data">What data do you need?</h2>
  <p>Start with a customer identifier and an order or contract history that can be reconciled to finance records. Depending on the business, useful fields may include transaction date, net revenue, returns, cancellations, product costs, and relevant service expenses.</p>
@@ -114,7 +117,7 @@ const structuredData = {
  <p>Ask a provider to explain the required inputs, update schedule, eligible customers, forecast horizon, and handling of refunds. Request a demonstration using a representative sample that your organization is authorized to share, or use safe test data.</p>
  <p>Ask whether predictions can be compared with later actuals, exported with model version and timestamp, and paused if an input fails. Check the contract for implementation, usage, support, and data-processing costs rather than relying on a starting price.</p>
  <p>Assign a business owner for the decision, a data owner for source definitions, an analyst for validation, and an operator for monitoring. Finance should approve the contribution and cost assumptions where the forecast affects financial plans.</p>
- <p>Our <a href="/reviews/hubspot/">HubSpot review</a> explains one CRM's broader features and pricing context. It is not a claim that a particular plan provides the forecast described here; verify the current product and your own requirements directly.</p>
+ <p>My <a href="/reviews/hubspot/">HubSpot review</a> explains one CRM's broader features and pricing context. It is not a claim that a particular plan provides the forecast described here; verify the current product and your own requirements directly.</p>
  <p>Choose one cohort and one decision for the first version. If the team cannot reconcile the historical numbers or explain the cost boundary, fix that foundation before commissioning a more elaborate model.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
@@ -132,6 +135,7 @@ const structuredData = {
  <li><a href="https://support.google.com/analytics/answer/9846734">Google Analytics: predictive metrics</a>, for product-specific forecast horizons and eligibility.</li>
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO: data minimisation</a>, for limiting information collected and used.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

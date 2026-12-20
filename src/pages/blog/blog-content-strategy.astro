@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Blog Content Strategy: How to Plan, Publish, and Maintain";
 const description = "Plan a blog content strategy around editorial scope, reader questions, useful briefs, formats, internal links, publishing, distribution, and maintenance.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Blog content strategy: how to plan, publish, and maintain", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Blog content strategy: how to plan, publish, and maintain", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Blog content strategy</span></nav>
  <span class="eyebrow">Editorial planning</span>
  <h1>Blog content strategy: how to develop an editorial plan that holds up</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published and updated <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -47,7 +50,7 @@ const structuredData = {
  <p>A blog content strategy gives this one channel a clear editorial role. It identifies the readers the blog serves, the kinds of questions it can answer credibly, and the standards each post should meet. It also sets practical expectations for how posts connect, go live, reach readers, and stay accurate.</p>
  <p>This is not a full content marketing strategy. It does not set every channel's goals or allocate the whole organization's marketing budget. It is the plan for how the blog should work as a channel within that wider effort.</p>
  <p>Nor does a blog strategy guarantee traffic, rankings, leads, or AI citations. A useful post can still receive little distribution, and search systems decide what they crawl and show. Google's <a href="https://developers.google.com/search/docs/essentials">Search Essentials</a> describe technical eligibility and general best practices, not a promise of visibility.</p>
- <p>For a broader decision process across content work, see our <a href="/blog/content-marketing-framework/">practical content marketing framework</a>. If you want a reusable worksheet for capturing choices, copy the <a href="/blog/content-strategy-template/">content strategy template</a>. This guide stays focused on the blog editorial channel.</p>
+ <p>For a broader decision process across content work, see my <a href="/blog/content-marketing-framework/">practical content marketing framework</a>. If you want a reusable worksheet for capturing choices, copy the <a href="/blog/content-strategy-template/">content strategy template</a>. This guide stays focused on the blog editorial channel.</p>
 
  <h2 id="scope">How do you define the blog's editorial scope?</h2>
  <p>Decide who the blog is for and what problems it can help them understand. Be more specific than an industry label: a new coordinator, an operations specialist, and a director may need different answers even when they work in the same field.</p>
@@ -105,7 +108,7 @@ const structuredData = {
  <p>Don't update a date unless the content has been reviewed and the date reflects the site's editorial policy. If the page changed materially, update it; if it did not, avoid implying a refresh simply to make the content look new.</p>
 
  <h2 id="distribution">How do you distribute a blog post?</h2>
- <p>Identify where the intended readers can use the post, then choose a few appropriate actions. The post might be linked from a related resource, shared with an opted-in newsletter audience, or passed to a support team that answers the same question. The right combination depends on the topic and who needs it. For a broader channel-selection process, see our <a href="/blog/content-distribution-strategy/">content distribution strategy guide</a>.</p>
+ <p>Identify where the intended readers can use the post, then choose a few appropriate actions. The post might be linked from a related resource, shared with an opted-in newsletter audience, or passed to a support team that answers the same question. The right combination depends on the topic and who needs it. For a broader channel-selection process, see my <a href="/blog/content-distribution-strategy/">content distribution strategy guide</a>.</p>
  <p>Adapt the message for each channel. A newsletter introduction can explain the practical reason to read. A professional network post can share one useful takeaway and the relevant link. An internal note can tell colleagues which question the post answers and where its limits are.</p>
  <p>Do not copy the same promotional text everywhere and assume it will fit. Consider community rules, consent, frequency, moderation, and the expectations of the audience. Distribution is a chance to help the right readers find a useful answer, not an excuse to send repeated messages to people who did not ask for them.</p>
 
@@ -131,6 +134,7 @@ const structuredData = {
  <li><a href="/blog/content-marketing-framework/">Content marketing framework</a></li>
  <li><a href="/blog/content-strategy-template/">Copyable content strategy template</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

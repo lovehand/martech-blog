@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized product comparison is completed.
 const title = "Semrush vs Moz: SEO Workflows, Limits, and Pricing";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Semrush" }, { "@type": "SoftwareApplication", name: "Moz Pro" }]
@@ -22,15 +25,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Semrush vs Moz</span></nav>
     <span class="eyebrow">SEO software comparison</span>
     <h1>Semrush vs Moz: SEO workflows, limits, and pricing</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Both tools support keyword research, rank tracking, and site audits. Semrush lists daily keyword tracking on its SEO plan; Moz Pro Standard lists more monthly crawl capacity and weekly prompt tracking. Compare the data, seats, and limits your team will actually use.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Comparison</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#keywords">Keywords</a></li><li><a href="#links">Links</a></li><li><a href="#audits">Audits</a></li><li><a href="#ai">AI visibility</a></li><li><a href="#pilot">Pilot</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>An SEO subscription is useful only if it answers questions your team can act on. A large keyword database or crawl allowance means little if you cannot track the locations you serve, export the report you need, or verify a finding on the site.</p>
-    <p>We reviewed vendor pricing and documentation on December 13, 2026. We did not independently test either product or compare the completeness of their indexes. Prices and limits can change; confirm the current terms before purchasing.</p>
+    <p>I reviewed vendor pricing and documentation on December 13, 2026. I did not independently test either product or compare the completeness of their indexes. Prices and limits can change; confirm the current terms before purchasing.</p>
 
     <h2 id="comparison">How do Semrush and Moz Pro compare?</h2>
     <p>The table compares specific published plans, not identical packages. Usage definitions, reporting features, and AI-tracking coverage need a closer look before a purchase.</p>
@@ -57,7 +62,7 @@ const structuredData = {
     <p>Keyword volume is an estimate, not a count of visits your page will receive. Difficulty scores are vendor models with different inputs and scales. A score from one tool should not be treated as directly equivalent to the same number in another.</p>
     <p>Start with the searcher's need. A query about choosing a CRM may call for a comparison, while a question about defining a CRM may call for an educational guide. Inspect the actual results and your existing pages before deciding to create a new article.</p>
     <p>Use <a href="https://search.google.com/search-console/about">Google Search Console</a> alongside third-party estimates when you have access. It can show queries and pages associated with your own site's Google Search performance; it does not disclose every query or provide a competitor's private data.</p>
-    <p>For your own workflow, keep the query, location, date, intended page, and reason for targeting it. Our <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> explains how to turn research into a practical page decision.</p>
+    <p>For your own workflow, keep the query, location, date, intended page, and reason for targeting it. My <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> explains how to turn research into a practical page decision.</p>
     <h3>How can you investigate a competing page?</h3>
     <p>Suppose a fictional software company wants to understand why another page appears for a buyer's question. Start by reading the competing page and the search results in the intended market. Note the answer it provides, the intended reader, the publication date, and any primary sources. Do not copy its wording or assume its traffic estimate is an actual analytics report.</p>
     <p>Use each tool to find related queries and pages, then compare the results with your own Search Console data. If your site already has a page answering the same need, improve that page before creating another. Separate a genuinely different buyer question from a minor wording variation.</p>
@@ -111,8 +116,8 @@ const structuredData = {
       <li><strong>Share a report.</strong> Test the export, permissions, branding, and schedule included in the quote.</li>
       <li><strong>Price the setup.</strong> Include seats, projects, add-ons, taxes, and the renewal term.</li>
     </ol>
-    <p>Do not score a tool solely by the number of findings. Check whether the information is current, understandable, and useful for a real decision. We did not run this head-to-head pilot, so we cannot claim one index is more complete or one interface is easier.</p>
-    <p>For additional context, compare our <a href="/comparisons/ahrefs-vs-moz/">Ahrefs vs Moz guide</a> and <a href="/best-tools/seo-software/">SEO software guide</a>.</p>
+    <p>Do not score a tool solely by the number of findings. Check whether the information is current, understandable, and useful for a real decision. I did not run this head-to-head pilot, so I cannot claim one index is more complete or one interface is easier.</p>
+    <p>For additional context, compare my <a href="/comparisons/ahrefs-vs-moz/">Ahrefs vs Moz guide</a> and <a href="/best-tools/seo-software/">SEO software guide</a>.</p>
 
     <h2>Which tool should you choose?</h2>
     <p><strong>Consider Semrush</strong> when the monitored sites, daily keyword tracking, and specific research or AI features in the quoted plan fit your work. Include seats and reporting add-ons in the budget.</p>
@@ -130,5 +135,6 @@ const structuredData = {
 
     <h2 id="sources">Sources</h2>
     <p>Reviewed December 13, 2026: <a href="https://www.semrush.com/pricing/">Semrush pricing</a>, <a href="https://moz.com/products/pro/pricing">Moz Pro pricing</a>, <a href="https://moz.com/moz-starter-direct">Moz Starter</a>, <a href="https://moz.com/learn/seo/domain-authority">Moz Domain Authority</a>, and <a href="https://developers.google.com/search/docs/fundamentals/third-party-seo">Google's guidance on third-party SEO tools</a>. Vendor descriptions are not independent product tests.</p>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

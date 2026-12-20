@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add a verified observation from an authorized hands-on comparison.
 const title = "Ahrefs vs Moz: SEO Workflows, Limits, and Cost";
@@ -11,7 +14,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-13",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Ahrefs" }, { "@type": "SoftwareApplication", name: "Moz Pro" }]
@@ -22,15 +25,17 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Ahrefs vs Moz</span></nav>
     <span class="eyebrow">SEO software comparison</span>
     <h1>Ahrefs vs Moz: SEO workflows, limits, and cost</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Ahrefs and Moz Pro both support keyword research, link analysis, site audits, and tracking. Choose between them by testing the reports your team needs and the plan limits that support those tasks, rather than assuming either vendor has the best data for every site.</p>
-    <div class="meta"><span>By <a href="/about/">MarTech Blog</a></span><span>Reviewed <strong><time datetime="2026-12-13">December 13, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#comparison">Comparison</a></li><li><a href="#price">Pricing and limits</a></li><li><a href="#keywords">Keyword research</a></li><li><a href="#links">Backlinks</a></li><li><a href="#audit">Site audits</a></li><li><a href="#tracking">Tracking and AI</a></li><li><a href="#pilot">Pilot checklist</a></li><li><a href="#fit">Which fits?</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
     <p>An SEO subscription can produce a long list of keywords and crawl warnings without helping anyone decide what to fix. Before you buy, identify the questions your writers, developers, and reporting team need the tool to answer.</p>
-    <p>This comparison uses vendor documentation and US prices reviewed December 13, 2026. We did not independently test the platforms or their datasets. Plans, limits, and local pricing may change; confirm the current terms before paying.</p>
+    <p>This comparison uses vendor documentation and US prices reviewed December 13, 2026. I did not independently test the platforms or their datasets. Plans, limits, and local pricing may change; confirm the current terms before paying.</p>
     <h2 id="comparison">How do Ahrefs and Moz compare?</h2>
     <p>Both are candidates for a team that needs more than first-party search reports. Their plan allowances and data definitions differ, so use the table as a shortlist, not a feature-by-feature equivalence.</p>
     <div class="table-wrap"><table>
@@ -45,7 +50,7 @@ const structuredData = {
       </tbody>
     </table></div>
     <p>The Lite and Standard examples are not equivalent packages. A larger allowance in one row does not establish that the products collect the same data or that one will answer your team's question better.</p>
-    <p>For a wider shortlist that includes Google Search Console and Semrush, read our <a href="/best-tools/seo-software/">SEO software guide</a> or compare <a href="/comparisons/semrush-vs-moz/">Semrush and Moz</a>. Search Console is a useful first-party source for your own Google Search data, even if you also buy a research tool.</p>
+    <p>For a wider shortlist that includes Google Search Console and Semrush, read my <a href="/best-tools/seo-software/">SEO software guide</a> or compare <a href="/comparisons/semrush-vs-moz/">Semrush and Moz</a>. Search Console is a useful first-party source for your own Google Search data, even if you also buy a research tool.</p>
 
     <h2 id="price">What do the plans cost, and what counts against the limits?</h2>
     <p>Compare the plan that supports your real workload, including users, sites, tracked queries, reports, and any add-ons. A lower entry price is not the final cost if the team needs a higher tier.</p>
@@ -65,7 +70,7 @@ const structuredData = {
     <p>Give both tools the same small research brief. A fictional CRM software team might want to identify questions about migrating customer records. An editor can group questions about preparation, field mapping, validation, and rollback, then check whether existing pages already answer them.</p>
     <p>Record the date, country, query wording, and suggested terms for each test. A suggested phrase may be useful even when its estimated volume is unavailable; a large volume estimate may be irrelevant if the searcher wants a different answer. Inspect the search results and the evidence you can publish before assigning a page.</p>
     <p>Do not add the tools' volume estimates together or present them as exact searches by your customers. Ask each provider how its estimates are produced and refreshed. For your own Google property, compare relevant observations with <a href="https://support.google.com/webmasters/answer/9128668?hl=en">Search Console</a>, while recognizing that its reporting has its own scope and limitations.</p>
-    <p>Difficulty scores are also vendor metrics, not promises. They may reflect different inputs and do not replace a review of the pages already available, your expertise, and the work required to create a better answer. Our <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> explains how to map questions to pages without treating a score as the decision.</p>
+    <p>Difficulty scores are also vendor metrics, not promises. They may reflect different inputs and do not replace a review of the pages already available, your expertise, and the work required to create a better answer. My <a href="/blog/how-to-choose-keywords-for-seo/">keyword selection guide</a> explains how to map questions to pages without treating a score as the decision.</p>
 
     <h2 id="links">How should you compare backlink reports?</h2>
     <p>Use link reports to find pages worth checking, not as an unquestionable count of every link on the web. Vendors crawl and index independently, and a link that appeared in a report may have changed by the time you inspect it.</p>
@@ -73,7 +78,7 @@ const structuredData = {
     <p>Ahrefs describes <a href="https://help.ahrefs.com/en/articles/1409408-what-is-domain-rating-dr">Domain Rating</a> as its relative measure of backlink-profile strength. Moz describes <a href="https://moz.com/help/domain-overview/introduction">Domain Authority</a> as its own predictive metric. They are different vendor measures, not interchangeable units or official Google scores.</p>
     <p>When you find a potentially relevant source, open the linking page and check the context. Does the page still exist? Is the link visible to a reader? Does it point to the intended destination, and would the audience reasonably benefit from it? Those questions matter more than a single score.</p>
     <p>For a fictional example, a software guide has moved to a new URL and an industry resource page still links to the old one. Confirm the old address, the current destination, and whether a redirect is appropriate before contacting the publisher. Keep a record of what you checked rather than treating a reported lost link as proof.</p>
-    <p>Do not purchase manipulative links or select outreach targets by authority score alone. Our <a href="/blog/backlink-building-strategy/">backlink strategy guide</a> covers relevant references and link reclamation without promising rankings.</p>
+    <p>Do not purchase manipulative links or select outreach targets by authority score alone. My <a href="/blog/backlink-building-strategy/">backlink strategy guide</a> covers relevant references and link reclamation without promising rankings.</p>
 
     <h2 id="audit">What should a site audit reveal?</h2>
     <p>A useful crawl gives an owner a reproducible issue and the affected URLs. Ask each vendor to show how the chosen plan handles your site's templates, redirects, crawl frequency, and page limits.</p>
@@ -89,7 +94,7 @@ const structuredData = {
     <p>On the pricing pages reviewed for this article, Ahrefs Lite lists 150 checks per month and five prompts, while Moz Standard lists 150 tracked prompts with weekly tracking across three listed AI models. Ahrefs says a check tracks one prompt on one platform in one location. Confirm the settings, coverage, and any overage terms with each vendor before estimating how long an allowance will last.</p>
     <p>For a useful evaluation, take a small set of customer questions and document why each matters. Keep the wording and location consistent when reviewing a change over time. If a report identifies a source, inspect that source and note its context rather than copying the answer into a marketing claim.</p>
     <p>One answer to one prompt is a limited observation. It does not show every response a customer sees, explain why an assistant cited a source, or prove that a page will be recommended. Treat a monitoring report as a sample to investigate, not a guaranteed measure of all AI visibility.</p>
-    <p>Check whether the tracked questions resemble actual buyer questions and whether results include source links. Protect sensitive business information when sharing prompts with a provider. Our <a href="/blog/seo-visibility/">SEO visibility guide</a> explains how to interpret measured visibility alongside its limits.</p>
+    <p>Check whether the tracked questions resemble actual buyer questions and whether results include source links. Protect sensitive business information when sharing prompts with a provider. My <a href="/blog/seo-visibility/">SEO visibility guide</a> explains how to interpret measured visibility alongside its limits.</p>
 
     <h2 id="pilot">How can your team run a fair pilot?</h2>
     <p>Use the same tasks and a written decision record. A trial or demonstration is most helpful when the people who will perform the work can try or inspect the reports they actually need.</p>
@@ -106,7 +111,7 @@ const structuredData = {
     <p>Keep a short record of the chosen plan, limits, owner, and renewal date. Revisit the decision when the number of sites or users changes. A successful demonstration does not remove the need to monitor usage and train the people who rely on the output.</p>
 
     <h2 id="fit">Which should you choose?</h2>
-    <p>Consider Ahrefs when the specific Site Explorer, Keywords Explorer, or Site Audit workflows you need fit its verified-project, credit, and user terms. Its published Lite plan and paid additional-user option are a starting point for a quote, not proof that Lite is the right tier. Our <a href="/reviews/ahrefs/">Ahrefs review</a> covers those workflows and usage limits in more detail.</p>
+    <p>Consider Ahrefs when the specific Site Explorer, Keywords Explorer, or Site Audit workflows you need fit its verified-project, credit, and user terms. Its published Lite plan and paid additional-user option are a starting point for a quote, not proof that Lite is the right tier. My <a href="/reviews/ahrefs/">Ahrefs review</a> covers those workflows and usage limits in more detail.</p>
     <p>Consider Moz Pro when its campaigns, tracked-site and keyword allowances, and included users fit your reporting workload. Its Standard plan has a lower listed monthly price than Ahrefs Lite in the examples above, while Medium includes two users. Compare the remaining features and terms before drawing a cost conclusion.</p>
     <p>If you mostly need to inspect your own Google Search performance, start by reviewing your Search Console data. Add a paid suite only when a specific recurring task justifies it. Neither suite guarantees a ranking or a citation.</p>
 
@@ -119,7 +124,7 @@ const structuredData = {
     <h3>Do AI prompt reports cover every answer?</h3><p>No. Ask each provider which systems, prompts, locations, and dates it samples. A tracked result is not every user's experience.</p>
     <h3>Should a small team buy both?</h3><p>Only if each supports a distinct recurring decision worth its cost. Test one workflow first and compare the result with your existing data and capacity.</p>
     <h2 id="sources">Sources and review method</h2>
-    <p>Sources and US monthly prices were reviewed December 13, 2026. We did not conduct independent hands-on testing. Review the comparison by March 13, 2027, and confirm terms before purchase.</p>
+    <p>Sources and US monthly prices were reviewed December 13, 2026. I did not conduct independent hands-on testing. Review the comparison by March 13, 2027, and confirm terms before purchase.</p>
     <ul>
       <li><a href="https://ahrefs.com/pricing">Ahrefs pricing and plan limits</a>.</li>
       <li><a href="https://moz.com/products/pro/pricing">Moz Pro pricing and plan limits</a>.</li>
@@ -128,5 +133,6 @@ const structuredData = {
       <li><a href="https://moz.com/help/domain-overview/introduction">Moz: Domain Overview and Domain Authority</a>.</li>
       <li><a href="https://support.google.com/webmasters/answer/9128668?hl=en">Google: About Search Console</a>.</li>
     </ul>
-  </article></div>
+  <AuthorBio />
+    </article></div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2B vs B2C Content Marketing: Practical Differences";
 const description = "Compare B2B and B2C content marketing by audience, decisions, evidence, channels, and measurement without relying on stereotypes about either buyer.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">B2B vs B2C content marketing</span></nav>
  <span class="eyebrow">Content strategy comparison</span>
  <h1>B2B vs B2C content marketing: differences that matter</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">B2B content helps people make decisions or complete tasks for an organization; B2C content helps individuals or households. Both need clear answers, credible evidence, and useful next steps. The practical differences come from the actual decision, participants, constraints, and support needs—not from assuming one audience is more rational or emotional.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -46,7 +49,7 @@ const structuredData = {
  <p>The distinction is the context in which the reader is acting. A B2B reader may be evaluating software for an employer or explaining a service to colleagues. A B2C reader may be choosing a product, service, or subscription for personal or household use. In either case, a real person needs an answer they can understand and trust.</p>
  <p>Business decisions can involve shared requirements, approvals, implementation, and ongoing ownership. Consumer decisions can also involve comparison, significant cost, other household members, and after-purchase support. Neither category tells you exactly how long a decision takes or which format a person prefers.</p>
  <p>Do not build your plan on the idea that business readers are rational and consumers are emotional. Both can care about price, risk, convenience, confidence, and the experience of using a product. Research the task and the consequences of a choice instead of assigning motives from a label.</p>
- <p>For a deeper business-focused plan, see our <a href="/blog/b2b-content-marketing-strategy/">B2B content marketing strategy guide</a>. For online stores, see <a href="/blog/ecommerce-content-marketing-strategy/">ecommerce content marketing</a>. This comparison helps a team decide what changes when it serves organizations, individuals, or both.</p>
+ <p>For a deeper business-focused plan, see my <a href="/blog/b2b-content-marketing-strategy/">B2B content marketing strategy guide</a>. For online stores, see <a href="/blog/ecommerce-content-marketing-strategy/">ecommerce content marketing</a>. This comparison helps a team decide what changes when it serves organizations, individuals, or both.</p>
 
  <h2 id="compare">How do the content decisions compare?</h2>
  <p>Use this table to generate questions, not to classify every purchase. A small business buying a simple subscription may have a shorter process than a household choosing a complicated service. Verify the circumstances for your audience.</p>
@@ -68,7 +71,7 @@ const structuredData = {
  <p>For a consumer purchase, ask who will use and pay for the product, what they need to compare, and what happens if the product does not fit. A household may make a decision together, while an individual may ask a professional for advice. Avoid assuming that a consumer is always acting alone or needs only a short answer.</p>
  <p>Use customer conversations, support questions, and existing search data with appropriate permission. Ask about a recent decision: what prompted it, what information was missing, and what happened after purchase. Avoid asking participants to confirm a stereotype such as “business buyers always want long reports.”</p>
  <p>Document who you could reach and whose perspective is missing. A sales team hears from people who agreed to speak; a support team hears from people who needed help. Those perspectives are valuable but incomplete. Compare them before deciding that a question represents the entire audience.</p>
- <p>Our <a href="/blog/b2b-content-research/">B2B content research guide</a> provides a method for gathering and checking these questions. The same discipline—specific tasks, appropriate permission, and clear uncertainty—also helps when researching a consumer audience.</p>
+ <p>My <a href="/blog/b2b-content-research/">B2B content research guide</a> provides a method for gathering and checking these questions. The same discipline—specific tasks, appropriate permission, and clear uncertainty—also helps when researching a consumer audience.</p>
 
  <h2 id="evidence">What evidence does each reader need?</h2>
  <p>Match the evidence to the consequence of the decision. A business evaluating an integration may need current documentation, a data-flow explanation, plan limits, and ownership details. A consumer choosing a product may need dimensions, compatibility, delivery conditions, and return information. The exact requirements depend on the offering.</p>
@@ -122,6 +125,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: writing for web accessibility</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

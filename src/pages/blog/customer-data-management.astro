@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Customer Data Management: Collect, Store, Use Responsibly";
 const description = "Manage customer data across systems: collection, storage, quality, privacy, and activation. A practical guide for marketing teams.";
@@ -12,7 +14,7 @@ const structuredData = {
   "headline": "Customer Data Management: Collect, Store, Use Responsibly",
   "description": "Manage customer data across systems: collection, storage, quality, privacy, and activation. A practical guide for marketing teams.",
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-16",
+  "dateModified": "2026-12-20",
   "author": {
     "@type": "Organization",
     "name": "MarTech Blog",
@@ -46,8 +48,9 @@ const structuredData = {
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">Customer data management</span></nav>
       <span class="eyebrow">Customer data</span>
       <h1>Customer data management: collect, store, and use data responsibly</h1>
+    <ArticleByline structuredData={structuredData} />
       <p class="lead">Customer data management is the practice of collecting, storing, organizing, and using customer information across systems. Clear ownership and controls can reduce duplicate records, privacy risks, and unreliable reporting, but they do not eliminate them automatically.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-16">December 16, 2026</time></strong></span></div>
+
     </div>
   </section>
 
@@ -364,6 +367,7 @@ const structuredData = {
         <li><a href="/best-tools/crm-software/">Best CRM Software 2026: 5 Picks Compared by Price and Fit</a> — CRM platforms that serve as customer data stores.</li>
         <li><a href="/tools/identity-resolution-stack-estimator/">Identity resolution stack and match-risk estimator</a> — tool for exploring customer matching approaches.</li>
       </ul>
+    <AuthorBio />
     </article>
   </div>
 </BaseLayout>

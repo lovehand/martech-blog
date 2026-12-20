@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "SaaS Content Marketing: Build a Useful Program";
 const description = "Plan SaaS content marketing around product tasks, buyer questions, trials, onboarding, and retention without confusing traffic with business impact.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">SaaS content marketing</span></nav>
  <span class="eyebrow">Software content strategy</span>
  <h1>SaaS content marketing: build a useful program around the product</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">SaaS content marketing helps people understand a problem, evaluate software, begin using it, and solve problems after signup. A useful program connects those questions to accurate product information and a relevant next step. It also has owners who can update answers when features, plans, or integrations change.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -45,7 +48,7 @@ const structuredData = {
  <p>SaaS content marketing supports a reader before and after the decision to use subscription software. An introductory guide might explain the problem; a comparison can help someone evaluate options; a setup guide can help a new customer complete a first task. These assets have different jobs even when they describe the same product.</p>
  <p>The product itself can change while the article stays in place. A setting moves, an integration gains a requirement, or a plan changes its limits. A team that treats content as a one-time campaign can leave readers with instructions that no longer work. Maintenance is therefore part of the strategy, not an optional cleanup exercise.</p>
  <p>SaaS also offers opportunities to connect education with a working product. A useful example can show how a workflow operates, explain prerequisites, and disclose limitations. That is different from placing a product screenshot in every article: the product should be present when it helps answer the question, not simply because a call to action is due.</p>
- <p>For the wider business buying group, see our <a href="/blog/b2b-content-marketing-strategy/">B2B content marketing strategy guide</a>. For early-stage teams with limited evidence, see <a href="/blog/content-marketing-for-tech-startups/">content marketing for tech startups</a>. This page concentrates on subscription software, including evaluation, onboarding, product changes, and the handoffs between marketing, product, support, and customer success.</p>
+ <p>For the wider business buying group, see my <a href="/blog/b2b-content-marketing-strategy/">B2B content marketing strategy guide</a>. For early-stage teams with limited evidence, see <a href="/blog/content-marketing-for-tech-startups/">content marketing for tech startups</a>. This page concentrates on subscription software, including evaluation, onboarding, product changes, and the handoffs between marketing, product, support, and customer success.</p>
 
  <h2 id="questions">Where should you find SaaS content ideas?</h2>
  <p>Begin with questions that already interrupt a real workflow. A support conversation may reveal that customers cannot find an export. A sales call may reveal uncertainty about data ownership. An onboarding specialist may notice that people skip a required setup step because the interface does not explain why it matters.</p>
@@ -102,7 +105,7 @@ const structuredData = {
  <p>A product walkthrough can become misleading when screenshots no longer match the interface. Record the version or review date, keep the original assets accessible to the owner, and replace screenshots when the relevant screen changes. Include text that explains what the reader is meant to do, rather than relying on an image alone.</p>
  <p>A case study needs a customer willing to approve the account and evidence sufficient for each outcome. Clarify the starting conditions and timeframe. If you lack that permission, create a labeled hypothetical example or explain the workflow without inventing a customer result.</p>
  <p>Use channels to reach people where the information is helpful. A product announcement can link from a release note to updated setup guidance. A sales email can share an evaluation checklist in response to a specific question. An educational article can link to product information for readers who are ready for it.</p>
- <p>Repurposing is useful when each version still serves a reader. An email summary should preserve a material limitation from the source article, and a short social post should not turn a qualified claim into a guarantee. Our <a href="/blog/content-distribution-strategy/">distribution strategy guide</a> covers channel choice and ownership.</p>
+ <p>Repurposing is useful when each version still serves a reader. An email summary should preserve a material limitation from the source article, and a short social post should not turn a qualified claim into a guarantee. My <a href="/blog/content-distribution-strategy/">distribution strategy guide</a> covers channel choice and ownership.</p>
 
  <h2 id="measurement">How should you measure SaaS content?</h2>
  <p>Match the measure to the asset's purpose. A problem explainer might be assessed for relevant discovery and whether readers find the next useful resource. An onboarding guide might be assessed using support feedback, successful completion signals where available, and reports of confusing steps.</p>
@@ -125,6 +128,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://support.google.com/analytics/answer/10089681">Google Analytics: event-based data overview</a>.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C Web Accessibility Initiative: writing for web accessibility</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

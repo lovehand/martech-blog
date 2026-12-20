@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "AI Content Marketing: A Practical Editorial Workflow";
 const description = "Use AI in content marketing with a clear brief, safe inputs, source verification, human review, and a practical workflow your team can actually maintain.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">AI content marketing</span></nav>
  <span class="eyebrow">Content operations</span>
  <h1>AI content marketing: a useful workflow without the shortcuts</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">AI can help a content team explore an outline or adapt an approved draft, but it cannot take responsibility for the answer. Start with a real reader question, use information your team is allowed to share, and verify every material claim before the work reaches an audience.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -41,7 +44,7 @@ const structuredData = {
  <p>AI content marketing means using AI-assisted tools for part of the work involved in planning, creating, distributing, or maintaining content. A writer might use an approved tool to organize notes, suggest questions for a brief, or produce a first draft for review. A team might also use it to identify passages that need updating or to adapt an approved resource for another format.</p>
  <p>The tool's output is a proposal, not evidence that a claim is true or that a page is ready to publish. A plausible paragraph can contain an incorrect date, an unsupported conclusion, or a source that does not say what the text claims. The publisher remains responsible for checking the work, including material a tool summarized or rewrote.</p>
  <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">guidance on generative AI content</a>, accessed December 5, recommends manual fact-checking and review for accuracy and trustworthiness. It also notes that generating many pages without adding value may violate its scaled content abuse policy. The guidance does not promise visibility for a page merely because a person reviewed it.</p>
- <p>This guide focuses on the editorial workflow. Our <a href="/blog/ai-marketing-governance-and-ethics/">AI marketing governance guide</a> covers broader risk ownership, vendor assessment, and incident response. For the underlying publishing process, see <a href="/blog/content-creation-workflow/">content creation workflows</a>.</p>
+ <p>This guide focuses on the editorial workflow. My <a href="/blog/ai-marketing-governance-and-ethics/">AI marketing governance guide</a> covers broader risk ownership, vendor assessment, and incident response. For the underlying publishing process, see <a href="/blog/content-creation-workflow/">content creation workflows</a>.</p>
 
  <h2 id="selection">Which content tasks are suitable for assistance?</h2>
  <p>Choose a task that has a clear input, an observable output, and a person who can assess the result. Asking for an outline from an approved brief is easier to review than asking a tool to invent a complete strategy. A request to identify unclear headings can also be useful if an editor checks the suggestions against the actual article.</p>
@@ -58,7 +61,7 @@ const structuredData = {
  <p>Write the brief for the reader, not for the tool. Identify the audience, the question, the decision the reader needs to make, the answer's boundaries, and the evidence required. A useful brief also names the editor and subject expert and says where the finished material will appear.</p>
  <p>Supply only sources you are allowed to use and specify what they can establish. An approved product specification may support a feature description; it does not prove that the feature improved a customer's revenue. Ask for uncertainty to be marked rather than filled with a persuasive-sounding estimate. If the evidence is missing, leave the claim out until it can be checked.</p>
  <p>Give practical constraints: the format, the reader's level of knowledge, related pages to avoid duplicating, and any terminology the team has defined. A prompt asking for “the ultimate guide” gives little useful direction. A better instruction might ask for an outline that explains three verified setup decisions and identifies questions for a human reviewer.</p>
- <p>Keep the original brief available through editing. A draft can drift from a specific customer question into a broad collection of general advice. Compare the output with the intended answer and remove sections that do not help the reader. Our <a href="/blog/content-strategy-template/">content strategy template</a> can help record those choices.</p>
+ <p>Keep the original brief available through editing. A draft can drift from a specific customer question into a broad collection of general advice. Compare the output with the intended answer and remove sections that do not help the reader. My <a href="/blog/content-strategy-template/">content strategy template</a> can help record those choices.</p>
 
  <h2 id="inputs">What information can you safely put into a tool?</h2>
  <p>Follow the organization's approved data and vendor policies for the actual product and configuration. Before entering material, understand who can access it, how it is retained or used, whether connected systems can expose additional data, and whether the intended use is permitted. If those answers are unclear, stop and ask the responsible security, privacy, or procurement team.</p>
@@ -94,12 +97,13 @@ const structuredData = {
  <p>Compare the whole process, not just the time it takes to generate a draft. Include briefing, source checking, specialist review, editing, implementation, corrections, and maintenance. If the first draft is quick but introduces extra verification work, the overall result may not be an improvement.</p>
  <p>Agree on a small set of checks before trying the workflow: did the article answer the intended question, were claims supported, did reviewers find errors, and could the team publish and maintain it responsibly? Record the type and severity of corrections, not just a count of pages produced.</p>
  <p>Use comparable assignments where possible and note differences in topic complexity, available evidence, and reviewer experience. A single trial can reveal a problem or a useful practice, but it does not prove an organization-wide productivity gain. Ask the people doing the review where the process helped and where it created extra work.</p>
- <p>Start with one suitable assignment, document the result, and decide whether to repeat, change, or stop the experiment. Keep a person accountable for the final page. If you need a software shortlist, compare the actual tasks and data controls in our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a>, rather than buying a tool solely because it can produce more text.</p>
+ <p>Start with one suitable assignment, document the result, and decide whether to repeat, change, or stop the experiment. Keep a person accountable for the final page. If you need a software shortlist, compare the actual tasks and data controls in my <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a>, rather than buying a tool solely because it can produce more text.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">Google Search Central: Guidance on generative AI content</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Creating helpful, reliable, people-first content</a>, accessed December 5.</li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI Risk Management Framework</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

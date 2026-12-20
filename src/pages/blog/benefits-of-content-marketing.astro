@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Benefits of Content Marketing: What to Expect and Measure";
 const description = "Explore the benefits of content marketing, the work each one requires, and how to assess results without confusing activity with business impact.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Benefits of content marketing</span></nav>
  <span class="eyebrow">Content strategy</span>
  <h1>Benefits of content marketing: what can it actually do for your team?</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Content marketing can help people find answers, compare options, and get more from a product. For your team, those resources may support discovery, sales conversations, and customer education. None of those benefits is automatic: each depends on the audience, the quality of the answer, and how you distribute and maintain it.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -53,7 +56,7 @@ const structuredData = {
  <p>A useful comparison or checklist can make an unfamiliar decision easier to examine. A team buying marketing automation software, for example, may need to compare workflow triggers, integration requirements, access controls, and the cost of growth. A resource that explains those questions gives the buyer a way to evaluate options before a sales conversation.</p>
  <p>Include trade-offs and limits. If a guide discusses a tool, distinguish verified product information from your editorial interpretation and show when material details were checked. If the reader may reasonably decide not to buy, leave room for that conclusion. Confidence comes from being able to inspect the reasoning, not from a blanket claim that one product suits everyone.</p>
  <p>Content can also give sales and service teams a shared starting point. A representative answering a recurring implementation question can point to an approved explanation instead of creating a fresh answer each time. That only helps if the page is current, easy to find, and clear about when specialist review is still required.</p>
- <p>A case study can make a decision concrete, but one customer's experience does not establish a typical outcome. Our <a href="/blog/content-marketing-case-studies/">case study guide</a> explains how to verify the account and describe its limits. A reader should be able to see what the customer did, what was observed, and which details may not apply to their own situation.</p>
+ <p>A case study can make a decision concrete, but one customer's experience does not establish a typical outcome. My <a href="/blog/content-marketing-case-studies/">case study guide</a> explains how to verify the account and describe its limits. A reader should be able to see what the customer did, what was observed, and which details may not apply to their own situation.</p>
 
  <h2 id="customers">Can content support existing customers as well as prospects?</h2>
  <p>Yes. Content marketing can include resources that help customers onboard, use a feature, troubleshoot a problem, or prepare for a change. Those resources serve a different immediate need from a pre-purchase comparison, so they should be planned and reviewed with the teams that understand the customer's actual task.</p>
@@ -94,13 +97,14 @@ const structuredData = {
 
  <h2 id="start">Where should a team start?</h2>
  <p>Choose one audience and one consequential question. Look for an existing answer before creating a new page: the most useful change may be correcting an outdated resource, adding a missing link, or giving an internal team an approved explanation. Agree on who can verify the answer and how the intended reader will encounter it.</p>
- <p>Write down the desired reader action, the business reason for supporting it, the full work required, and a review date. Keep the first scope small enough that you can finish and maintain it. Our <a href="/blog/content-marketing-campaign/">campaign guide</a> provides a brief for coordinating the work, while <a href="/blog/content-marketing-roi/">content marketing ROI</a> covers financial evaluation when the inputs are available.</p>
+ <p>Write down the desired reader action, the business reason for supporting it, the full work required, and a review date. Keep the first scope small enough that you can finish and maintain it. My <a href="/blog/content-marketing-campaign/">campaign guide</a> provides a brief for coordinating the work, while <a href="/blog/content-marketing-roi/">content marketing ROI</a> covers financial evaluation when the inputs are available.</p>
  <p>After publication, check the page in its actual destination, ask whether it resolves the original question, and make the next decision from the evidence you have. If the resource does not help, revise or retire it. The goal is not a growing page count; it is a useful answer that earns its place in your program.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://contentmarketinginstitute.com/what-is-content-marketing">Content Marketing Institute: What is content marketing?</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

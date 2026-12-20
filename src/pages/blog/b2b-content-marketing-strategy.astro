@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2B Content Marketing Strategy: A Practical Guide";
 const description = "Build a B2B content marketing strategy around buyer questions, useful evidence, clear sales handoffs, and measurement your team can actually maintain.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">B2B content marketing strategy</span></nav>
  <span class="eyebrow">B2B content strategy</span>
  <h1>B2B content marketing strategy: a practical guide for your team</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A B2B content marketing strategy connects the questions business buyers and customers ask with information that helps them make a decision or complete a task. It also names the people who will produce, check, distribute, and maintain that information, so a helpful first article can become a reliable program.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -45,13 +48,13 @@ const structuredData = {
  <p>B2B content marketing helps people working at other organizations understand a problem, compare options, implement a solution, or use something they have already bought. The information can take many forms: a guide, a product walkthrough, a comparison, a customer story, a template, or an answer in a support center.</p>
  <p>The important distinction is the job the content does. A buyer evaluating a CRM integration might need to know which fields sync, what happens when the connection fails, and who will own the data. A broad article about the benefits of automation will not answer those questions, even if it attracts visitors.</p>
  <p>Good content can make a commercial conversation more useful. It should not force every reader into one. Sometimes the right next step is another guide; sometimes it is a worksheet to share with colleagues; sometimes it is a conversation about a real requirement. Make that choice explicit instead of attaching the same call to action to every page.</p>
- <p>This guide focuses on a B2B program: the buying group, evidence, handoffs, and ongoing decisions. If you need the broader foundations first, start with our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>, then use the <a href="/blog/content-marketing-plan/">content marketing plan</a> to assign the work. For subscription software, see <a href="/blog/saas-content-marketing/">SaaS content marketing</a>; smaller teams can use our <a href="/blog/content-marketing-for-small-business/">small-business content plan</a>.</p>
+ <p>This guide focuses on a B2B program: the buying group, evidence, handoffs, and ongoing decisions. If you need the broader foundations first, start with my <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>, then use the <a href="/blog/content-marketing-plan/">content marketing plan</a> to assign the work. For subscription software, see <a href="/blog/saas-content-marketing/">SaaS content marketing</a>; smaller teams can use my <a href="/blog/content-marketing-for-small-business/">small-business content plan</a>.</p>
 
  <h2 id="buyers">Who are you writing for when a purchase involves several people?</h2>
  <p>Write for the person carrying out a particular task, while recognizing that a business decision can involve colleagues with different concerns. A marketing operations manager, an IT reviewer, and a finance lead may all look at the same platform, but they do not need identical answers.</p>
  <p>Start with roles you can actually identify in your own sales and customer conversations. Ask what each person needs to approve, implement, use, or maintain. A role is not a fixed personality type: a small company may combine several responsibilities in one person, while a larger organization may divide a single job across teams.</p>
  <p>For example, the day-to-day user may ask whether a workflow is easy to run. The technical reviewer may ask about data movement and access. A finance lead may want to understand the full cost and contract commitments. A procurement colleague may need supporting documents and a clear process for raising concerns.</p>
- <p>These are research prompts, not a universal buying-committee diagram. If you also serve individuals, compare their tasks in our <a href="/blog/b2b-vs-b2c-content-marketing/">B2B vs B2C content guide</a>.</p>
+ <p>These are research prompts, not a universal buying-committee diagram. If you also serve individuals, compare their tasks in my <a href="/blog/b2b-vs-b2c-content-marketing/">B2B vs B2C content guide</a>.</p>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Reader's task</th><th scope="col">Useful information</th><th scope="col">Possible next step</th></tr></thead>
  <tbody>
@@ -64,7 +67,7 @@ const structuredData = {
  <p>Explain the problem and limitations on the page itself so it makes sense when a colleague forwards it.</p>
 
  <h2 id="research">How do you find the questions worth answering?</h2>
- <p>Use evidence you already have before commissioning a long list of topics. Sales notes, support tickets, implementation calls, product feedback, site search, and search-query reports can reveal where people repeatedly need clarification. Review each source with appropriate permission and remove personal or confidential details. Our <a href="/blog/b2b-content-research/">B2B content research guide</a> walks through the method.</p>
+ <p>Use evidence you already have before commissioning a long list of topics. Sales notes, support tickets, implementation calls, product feedback, site search, and search-query reports can reveal where people repeatedly need clarification. Review each source with appropriate permission and remove personal or confidential details. My <a href="/blog/b2b-content-research/">B2B content research guide</a> walks through the method.</p>
  <p>Ask a salesperson or support specialist for a recent question that took time to answer. Then ask what the person was trying to decide, which information was missing, and whether an existing resource helped. One clear example is often more useful than a request for a generic list of content ideas.</p>
  <p>Search data adds another view, but a query is not a complete explanation of intent. Someone searching for a platform name may be researching prices, looking for login help, or trying to solve a problem after purchase. Examine the actual language and any page context before assigning it to a new article.</p>
  <p>Keep a small research log: question, source, reader's task, evidence available, and an existing page that might answer it. Separate things you observed from your interpretation. If a sales team says a question comes up often, record that as team feedback unless you have reliable counts; do not turn it into a made-up statistic.</p>
@@ -75,13 +78,13 @@ const structuredData = {
  <p>Use four questions in a planning meeting. Does the question affect a decision or task your audience genuinely has? Can you offer a specific answer rather than a generic summary? Can someone check the claims? And will someone own updates after publication? If an answer is no, decide whether to gather evidence, revise an existing asset, or defer the topic.</p>
  <p>Consider the cost of being wrong. A technical integration guide with incorrect field behavior can create more trouble than a slightly incomplete introductory article. Give high-consequence claims a named reviewer and a clear source, and do not publish them until the relevant owner has checked the details.</p>
  <p>A strategy also says no. You may decide not to publish a vendor comparison until you can verify plan limitations, or not to write a customer story until the customer approves the details. That restraint keeps your calendar from turning unverified ideas into obligations.</p>
- <p>Record the reason for each priority so you can revisit it as circumstances change. Our <a href="/blog/content-strategy-template/">strategy template</a> captures the audience, evidence, and owner.</p>
+ <p>Record the reason for each priority so you can revisit it as circumstances change. My <a href="/blog/content-strategy-template/">strategy template</a> captures the audience, evidence, and owner.</p>
 
  <h2 id="journey">What content belongs at different decision points?</h2>
  <p>Think in terms of questions rather than a rigid sequence. A person can begin with a pricing page, return to an introductory guide, and later share a technical article with a colleague. Content should connect those tasks without assuming that every reader follows the same path.</p>
  <p>Early research may call for definitions, problem diagnosis, or an explanation of common approaches. Evaluation may call for comparisons, cost considerations, security information, and realistic implementation questions. After a purchase, a reader may need setup instructions, troubleshooting, or advice on measuring adoption.</p>
  <p>A funnel model is useful when it helps you find a missing answer, but it can become misleading when each asset is assigned one permanent stage. A customer looking for implementation guidance might also be considering an upgrade. A prospect can read a support article before speaking with sales. Design links around the task in front of the reader.</p>
- <p>For a broader view of those transitions, see our <a href="/blog/content-marketing-funnel/">content marketing funnel guide</a>. For a direct request to talk with your team, explain what will happen next, who will respond, and what information is actually needed. Avoid a form that asks for details no one will use.</p>
+ <p>For a broader view of those transitions, see my <a href="/blog/content-marketing-funnel/">content marketing funnel guide</a>. For a direct request to talk with your team, explain what will happen next, who will respond, and what information is actually needed. Avoid a form that asks for details no one will use.</p>
  <p>Do not overlook the internal audience. Sales, implementation, and support teams need to find the current version of an asset and understand when to use it. A useful guide buried in an unmanaged folder is not a reliable part of the customer experience.</p>
 
  <h2 id="example">What might a B2B content strategy look like in practice?</h2>
@@ -90,7 +93,7 @@ const structuredData = {
  <p>The second asset is a comparison of common integration approaches. It explains when a native connection, an integration platform, or a custom build might be appropriate. The comparison includes maintenance responsibilities and failure monitoring, not just an attractive feature list. If the company cannot verify a competitor's current capability, the page asks readers to check rather than guessing.</p>
  <p>The third asset is a customer-approved implementation story. Before publishing, the team agrees what can be named, which dates and results can be substantiated, and what context is needed. If permission or evidence is missing, the team uses a clearly labeled hypothetical scenario instead. It does not invent a customer or attach a made-up percentage to the story.</p>
  <p>Each asset has a different purpose: the mapping guide helps someone prepare, the comparison supports an approach decision, and the story illustrates a documented implementation. Together they create a connected set without requiring three versions of the same article. For observable programs rather than hypothetical assets, explore these <a href="/blog/b2b-content-marketing-examples/">B2B content marketing examples</a>.</p>
- <p>Sales and support check whether the materials answer the original questions. Those observations guide revisions but do not prove that content caused a deal. Our <a href="/blog/technology-content-marketing/">technology content marketing guide</a> covers technical review and maintenance.</p>
+ <p>Sales and support check whether the materials answer the original questions. Those observations guide revisions but do not prove that content caused a deal. My <a href="/blog/technology-content-marketing/">technology content marketing guide</a> covers technical review and maintenance.</p>
 
  <h2 id="formats">Which formats and channels should you use?</h2>
  <p>Choose the format after you know the task. A complex approval process may benefit from a checklist that colleagues can share. A visual setup may need a walkthrough with text alternatives. A comparison needs criteria and trade-offs, not simply a product list. An explanation of a changing feature needs an owner who can update it.</p>
@@ -111,14 +114,14 @@ const structuredData = {
  <p>Highlight the claims each reviewer needs to check and record unresolved questions. Do not publish an unconfirmed statement as fact to meet a deadline.</p>
  <p>At the sales handoff, tell the team what the reader requested and what they have agreed to receive. A content download may show interest in a topic, but it does not necessarily mean the person asked for a sales call. Keep consent, source, and routing information accurate, and give someone responsibility for correcting an inappropriate handoff.</p>
  <p>After publication, make the asset easy to find. A short internal note can explain its intended reader, the question it answers, its last review date, and where to report a problem. Retire old copies or mark them clearly so a colleague does not share outdated pricing or unsupported claims.</p>
- <p>For the system side of that work, see <a href="/blog/sales-enablement-martech-alignment/">sales enablement and MarTech alignment</a>. Our comparison of <a href="/blog/content-marketing-vs-product-marketing/">content marketing and product marketing</a> covers ownership and launch handoffs. The goal is not to add another dashboard; it is to make the next conversation more relevant and reduce avoidable confusion for the reader.</p>
+ <p>For the system side of that work, see <a href="/blog/sales-enablement-martech-alignment/">sales enablement and MarTech alignment</a>. My comparison of <a href="/blog/content-marketing-vs-product-marketing/">content marketing and product marketing</a> covers ownership and launch handoffs. The goal is not to add another dashboard; it is to make the next conversation more relevant and reduce avoidable confusion for the reader.</p>
 
  <h2 id="measure">How do you know whether the strategy is useful?</h2>
  <p>Start with the decision you want the measurement to support. If the question is whether buyers can find an implementation guide, inspect relevant search queries, entry pages, and internal navigation. If the question is whether sales uses a checklist, ask the team and look at the sharing process where that information is available.</p>
  <p>Check the next action as well as visits. A high click count does not establish that readers understood the answer or were a good fit.</p>
  <p>When connecting content to opportunities, document what your system can and cannot observe. Shared links, untracked conversations, consent choices, and visits from people not associated with a CRM record can leave gaps. An opportunity that touched a page is not proof that the page caused the opportunity.</p>
  <p>Pair quantitative observations with feedback. Ask an implementation specialist which section customers still misunderstand; ask a salesperson whether the comparison handles the questions they hear. A disagreement between reports and interviews is a reason to investigate, not a reason to discard whichever evidence is less convenient.</p>
- <p>Set an owner and review trigger for each important asset. A product release, pricing change, corrected source, or repeated support question may require an immediate update. Our <a href="/blog/content-marketing-measurement/">content measurement guide</a> and <a href="/blog/content-marketing-roi/">content ROI guide</a> explain how to choose measures and state their limits.</p>
+ <p>Set an owner and review trigger for each important asset. A product release, pricing change, corrected source, or repeated support question may require an immediate update. My <a href="/blog/content-marketing-measurement/">content measurement guide</a> and <a href="/blog/content-marketing-roi/">content ROI guide</a> explain how to choose measures and state their limits.</p>
 
  <h2 id="start">What can you do in the next planning cycle?</h2>
  <p>Choose one audience and one recurring question. Find the existing material that already addresses it, ask the relevant specialist what is missing, and decide whether to update that resource or create a distinct one. Write down what you will not cover so the draft remains focused.</p>
@@ -128,6 +131,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C Web Accessibility Initiative: writing for web accessibility</a>.</li><li><a href="https://www.salesforce.com/eu/marketing/b2b-automation/b2b-marketing-guide/b2b-content-marketing/">Salesforce: B2B content marketing guide</a>; its funnel descriptions are one planning model, not a guaranteed buyer journey.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

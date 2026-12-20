@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const title = "HubSpot Review: Features & Pricing";
 const description = "Explore HubSpot CRM, Marketing, Sales, and Service Hubs, Breeze AI, pricing and fees, key limitations, and alternatives for your team.";
@@ -9,11 +12,11 @@ const structuredData = {
     {
       "@type": "Article",
       "headline": "HubSpot Review: Features, Pricing, Pros and Cons",
-      "description": "Our HubSpot review: Smart CRM, Marketing, Sales, Service and Content Hub, Breeze AI, real pricing with seats and onboarding fees, pros, cons and alternatives.",
+      "description": "My HubSpot review: Smart CRM, Marketing, Sales, Service and Content Hub, Breeze AI, real pricing with seats and onboarding fees, pros, cons and alternatives.",
       "url": "https://martech.blog/reviews/hubspot/",
       "mainEntityOfPage": "https://martech.blog/reviews/hubspot/",
       "datePublished": "2026-11-18",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-20",
       "author": {
         "@type": "Organization",
         "name": "MarTech Blog",
@@ -29,13 +32,7 @@ const structuredData = {
         "name": "HubSpot",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "8.2",
-          "bestRating": "10",
-          "worstRating": "0",
-          "ratingCount": 1
-        },
+        "review": { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "8.6", "bestRating": "10", "worstRating": "0" } },
         "offers": {
           "@type": "AggregateOffer",
           "priceCurrency": "USD",
@@ -124,7 +121,7 @@ const structuredData = {
           "name": "Is HubSpot better than Salesforce?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "HubSpot is easier to set up and better for teams that want marketing and sales together without hiring an admin. Salesforce is more customizable and suits large or complex sales organizations. Our HubSpot vs Salesforce comparison goes through the trade offs in detail."
+            "text": "HubSpot is easier to set up and better for teams that want marketing and sales together without hiring an admin. Salesforce is more customizable and suits large or complex sales organizations. My HubSpot vs Salesforce comparison goes through the trade offs in detail."
           }
         },
         {
@@ -154,8 +151,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">HubSpot Review</span></nav>
     <span class="eyebrow">CRM review</span>
     <h1>HubSpot Review: Features, Pricing, Pros and Cons</h1>
+    <ArticleByline structuredData={structuredData}><span>Pricing last verified: November 2026</span></ArticleByline>
     <p class="lead">Marketing has one customer record and sales has another. HubSpot connects both teams around a shared CRM, but the cost can grow with seats, contacts, and onboarding. Compare the work your team needs to automate with the plan that includes it before committing.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span><span>Pricing last verified: November 2026</span></div>
+    <EvaluationCallout />
+
   </div>
 </section>
 
@@ -167,18 +166,18 @@ const structuredData = {
     <li><a href="#faq">FAQ</a></li><li><a href="#final-verdict">Final verdict</a></li><li><a href="#sources">Sources</a></li></ol></div></aside>
 
   <article class="article prose">
-    <p><strong>Is HubSpot worth it?</strong> It can suit growing teams that want CRM, marketing, sales, and service data in one system. The free tools and Starter plans give teams a way to begin small; Professional is a larger commitment because onboarding fees, seats, and marketing contacts increase the bill. We score HubSpot <strong>8.6 out of 10</strong>.</p>
+    <p><strong>Is HubSpot worth it?</strong> It can suit growing teams that want CRM, marketing, sales, and service data in one system. The free tools and Starter plans give teams a way to begin small; Professional is a larger commitment because onboarding fees, seats, and marketing contacts increase the bill. I score HubSpot <strong>8.6 out of 10</strong>.</p>
 
     <h2 id="verdict">Quick verdict</h2>
     <div class="callout">
-      <p><strong>Our score: 8.6 / 10</strong></p>
+      <p><strong>My score: 8.6 / 10</strong></p>
       <p><strong>Best for:</strong> small and midsize B2B teams, service businesses and marketing led companies that want one connected platform instead of five separate tools.</p>
       <p><strong>Skip it if:</strong> you only need a simple sales pipeline on a tight budget, or you run a large sales organization with heavy custom requirements.</p>
       <p><strong>Price:</strong> free for up to 2 users. Paid plans from a Starter seat price, up to Enterprise plans quoted by sales. Pricing checked November.</p>
-      <p><a class="btn btn--primary" href="https://www.hubspot.com/pricing" rel="noopener" target="_blank">See HubSpot pricing</a> <a class="btn btn--ghost" href="#pricing">Jump to our pricing breakdown</a></p>
+      <p><a class="btn btn--primary" href="https://www.hubspot.com/pricing" rel="noopener" target="_blank">See HubSpot pricing</a> <a class="btn btn--ghost" href="#pricing">Jump to my pricing breakdown</a></p>
     </div>
 
-    <p>We scored HubSpot using the same weighted criteria as our other CRM reviews, which makes the results comparable across products.</p>
+    <p>I scored HubSpot using the same weighted criteria as my other CRM reviews, which makes the results comparable across products.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Criteria</th><th scope="col">Weight</th><th scope="col">Score</th><th scope="col">Why</th></tr></thead>
       <tbody>
@@ -198,11 +197,11 @@ const structuredData = {
     <p>HubSpot combines many tools in one platform, but its plan limits and mix of seats, contacts and credits can make costs difficult to compare. This review focuses on the features your team may need and the limits to check before buying.</p>
 
     <h2 id="features">Key features</h2>
-    <p>Below we cover each part of the platform, what it does well and where the limits sit by plan. Limits come from HubSpot's official pricing pages, checked November.</p>
+    <p>Below I cover each part of the platform, what it does well and where the limits sit by plan. Limits come from HubSpot's official pricing pages, checked November.</p>
 
     <h3 id="smart-crm">Smart CRM</h3>
     <p>The Smart CRM is the foundation. It stores contacts, companies, deals, tickets and activity history, and it is included with every HubSpot account, free or paid. HubSpot describes Sales Hub as the tools built on top of it, with the CRM as the system of record.</p>
-    <p>What we like is how little setup it needs. You can import a spreadsheet, connect your inbox and start logging emails and meetings in an afternoon. Records show a clean timeline of every touchpoint, and filters and views are easy to build without training.</p>
+    <p>What I like is how little setup it needs. You can import a spreadsheet, connect your inbox and start logging emails and meetings in an afternoon. Records show a clean timeline of every touchpoint, and filters and views are easy to build without training.</p>
     <p>The free version has real limits now. HubSpot's free tools allow up to 1,000 contacts and 1,000 records across other standard object types per account, for up to 2 users. That is fine for testing or a very small business. Growing teams will hit it quickly.</p>
     <ul>
       <li>Contact, company, deal and ticket records with a full activity timeline</li>
@@ -270,7 +269,7 @@ const structuredData = {
     <p>The free tools give you room to evaluate HubSpot before paying. Growing teams should budget for a paid plan when they outgrow the record, email, or automation limits.</p>
 
     <h3 id="starter">Starter</h3>
-    <p>Starter is now sold as one Starter plan that covers essential marketing, sales, service, content and data tools. HubSpot priced it per seat. When we checked, the pricing pages showed $7 per seat per month as a limited time offer for new customers (marketed as saving up to 65%), next to a standard price of $20 per seat per month. HubSpot does not make the offer's duration clear on the page, so assume renewal at the standard rate and confirm terms at checkout.</p>
+    <p>Starter is now sold as one Starter plan that covers essential marketing, sales, service, content and data tools. HubSpot priced it per seat. When I checked, the pricing pages showed $7 per seat per month as a limited time offer for new customers (marketed as saving up to 65%), next to a standard price of $20 per seat per month. HubSpot does not make the offer's duration clear on the page, so assume renewal at the standard rate and confirm terms at checkout.</p>
     <p>Starter removes HubSpot branding, raises limits and adds email and chat support. It also adds automation, payments, electronic signatures, multi currency support, 500 calling minutes, a dedicated phone number and 500 HubSpot Credits a month. Marketing Hub Starter includes 1,000 marketing contacts. There is no required onboarding fee on Starter.</p>
     <p>For a team of 1 to 5 people, Starter is one of the best value plans in the CRM market.</p>
 
@@ -304,7 +303,7 @@ const structuredData = {
 
     <h3 id="onboarding">Onboarding fees</h3>
     <p>Professional and Enterprise plans of Marketing Hub, Sales Hub and Service Hub carry a required one time onboarding fee. It is charged per Hub. HubSpot's guide says onboarding covers implementation guidance, data migration help and training with a HubSpot specialist. It does not mean HubSpot builds your account for you.</p>
-    <p>Our advice: treat onboarding as part of the first year cost, not a surprise. If you work with a HubSpot partner agency, ask whether they can handle onboarding as part of their work, as arrangements vary.</p>
+    <p>My advice: treat onboarding as part of the first year cost, not a surprise. If you work with a HubSpot partner agency, ask whether they can handle onboarding as part of their work, as arrangements vary.</p>
 
     <h3 id="contact-tiers">Marketing contact tier pricing</h3>
     <p>Marketing Hub is priced on <strong>marketing contacts</strong>, the contacts you can send marketing emails and ads to. Starter includes 1,000, Professional 2,000 and Enterprise 10,000. You can store other contacts as non marketing contacts for free, up to a limit of 15 million overall contacts, but you cannot target them with marketing emails or ads.</p>
@@ -320,7 +319,7 @@ const structuredData = {
         <tr><td>Marketing Hub Professional, 3 core seats, 2,000 contacts, annual billing</td><td>$800</td><td>$12,600 ($9,600 plus $3,000 onboarding)</td></tr>
         <tr><td>Sales Hub Professional, 10 reps, annual billing</td><td>$900</td><td>$12,300 ($10,800 plus $1,500 onboarding)</td></tr>
       </tbody></table></div>
-    <p>Add Sales Hub to Marketing Hub, or add more contacts and seats, and the totals climb quickly. Our tip is to price your plan at around one and a half times your current contacts and users so the second year doesn't surprise you.</p>
+    <p>Add Sales Hub to Marketing Hub, or add more contacts and seats, and the totals climb quickly. My tip is to price your plan at around one and a half times your current contacts and users so the second year doesn't surprise you.</p>
 
     <h2 id="pros">Pros</h2>
     <ul>
@@ -360,7 +359,7 @@ const structuredData = {
       <li><strong>Large enterprises with complex processes</strong> and an admin team. Salesforce offers more customization.</li>
       <li><strong>Very cost sensitive teams</strong> that need many users. Zoho CRM is hard to beat on price.</li>
     </ul>
-    <p>Still deciding? Our guide to the <a href="/best-tools/crm-software/">best CRM software</a> ranks HubSpot against the full field.</p>
+    <p>Still deciding? My guide to the <a href="/best-tools/crm-software/">best CRM software</a> ranks HubSpot against the full field.</p>
 
     <h2 id="alternatives">HubSpot alternatives</h2>
     <p>No CRM is right for everyone. These are the four alternatives buyers most often compare with HubSpot. Starting prices come from each vendor's official pricing page, checked November.</p>
@@ -376,30 +375,30 @@ const structuredData = {
 
     <h3 id="alt-salesforce">Salesforce</h3>
     <p>Salesforce is the most customizable CRM on the market. Its pricing page lists a Free Suite, Starter Suite at $25 per user per month, Pro Suite at $100 per user per month billed annually, and Sales Cloud editions called Core at $195, Advanced at $395 and Max at $550 per user per month billed annually.</p>
-    <p>Choose Salesforce if you have complex territories, custom objects everywhere and an admin team to manage it. Choose HubSpot if you want faster setup and marketing built in. Read our <a href="/reviews/salesforce/">Salesforce review</a> and our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
+    <p>Choose Salesforce if you have complex territories, custom objects everywhere and an admin team to manage it. Choose HubSpot if you want faster setup and marketing built in. Read my <a href="/reviews/salesforce/">Salesforce review</a> and my <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
 
     <h3 id="alt-pipedrive">Pipedrive</h3>
     <p>Pipedrive is a sales first CRM built around a visual pipeline. Its plans start at $14 per seat per month billed annually ($168 per seat per year), with the top plan at $79 per seat per month billed annually. It offers a 14 day free trial, 500+ integrations and add ons for lead capture and email campaigns.</p>
-    <p>Pick Pipedrive if your main need is managing deals and you don't need marketing automation. Read our <a href="/reviews/pipedrive/">Pipedrive review</a>.</p>
+    <p>Pick Pipedrive if your main need is managing deals and you don't need marketing automation. Read my <a href="/reviews/pipedrive/">Pipedrive review</a>.</p>
 
     <h3 id="alt-activecampaign">ActiveCampaign</h3>
     <p>ActiveCampaign is an email marketing and automation platform with a CRM. ActiveCampaign says its Starter plan starts at $15 a month for 1,000 contacts. Higher plans (Plus, Pro and Enterprise) add landing pages, more seats, predictive sending and attribution. Pipelines and sales engagement are paid add ons.</p>
-    <p>Pick ActiveCampaign if email automation is your main channel and you want lower cost per contact than HubSpot. Read our <a href="/reviews/activecampaign/">ActiveCampaign review</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>.</p>
+    <p>Pick ActiveCampaign if email automation is your main channel and you want lower cost per contact than HubSpot. Read my <a href="/reviews/activecampaign/">ActiveCampaign review</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>.</p>
 
     <h3 id="alt-zoho">Zoho CRM</h3>
     <p>Zoho CRM is a flexible, budget friendly CRM. It is free forever for up to 3 users, with paid Standard, Professional, Enterprise and Ultimate editions priced per user. Zoho also sells Zoho One, a bundle of 50+ apps starting at $30 per user per month. Paid edition prices vary by region and billing term, so check the <a href="https://www.zoho.com/crm/zohocrm-pricing.html" rel="noopener" target="_blank">Zoho CRM pricing page</a>.</p>
-    <p>Pick Zoho if you need lots of users on a tight budget and are happy trading some polish for price. More options are in our <a href="/best-tools/">best tools hub</a> and <a href="/comparisons/">comparisons hub</a>.</p>
+    <p>Pick Zoho if you need lots of users on a tight budget and are happy trading some polish for price. More options are in my <a href="/best-tools/">best tools hub</a> and <a href="/comparisons/">comparisons hub</a>.</p>
 
     <h2 id="methodology">Why trust this review</h2>
-    <p>We review every CRM with the same process and the same scoring framework, described on our <a href="/about/#research-process">research process page</a>. For this review we:</p>
+    <p>I review every CRM with the same process and the same scoring framework, described on my <a href="/about/#research-process">research process page</a>. For this review I:</p>
     <ol class="steps">
       <li><strong>Defined the buyer.</strong> Small and midsize teams choosing their first or second serious CRM.</li>
       <li><strong>Walked through the core workflows</strong> a new customer would set up: importing contacts, building a pipeline, creating an email and an automation, and building a report.</li>
       <li><strong>Verified pricing and limits</strong> against HubSpot's official pricing pages and its own pricing guide, in November.</li>
       <li><strong>Compared HubSpot with realistic alternatives</strong> using each vendor's official pricing pages.</li>
-      <li><strong>Scored it on our framework:</strong> features 25%, ease of use 20%, pricing and value 20%, integrations 15%, support 10% and scalability 10%.</li>
+      <li><strong>Scored it on my framework:</strong> features 25%, ease of use 20%, pricing and value 20%, integrations 15%, support 10% and scalability 10%.</li>
     </ol>
-    <p>HubSpot did not review or approve this page. Browse more of our <a href="/reviews/">software reviews</a>.</p>
+    <p>HubSpot did not review or approve this page. Browse more of my <a href="/reviews/">software reviews</a>.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <div class="faq">
@@ -409,12 +408,12 @@ const structuredData = {
       <details><summary>Does HubSpot charge an onboarding fee?</summary><p>Yes, on Professional and Enterprise. HubSpot lists a one time fee of $3,000 for Marketing Hub Professional and $1,500 for Sales Hub or Service Hub Professional. HubSpot's own pricing guide lists $7,000 for Marketing Hub Enterprise, and HubSpot's regional pricing page shows $3,500 for Sales Hub Enterprise. Starter has no required onboarding.</p></details>
       <details><summary>What are HubSpot marketing contacts?</summary><p>Marketing contacts are the contacts you can send marketing emails and ads to. They are what you pay for in Marketing Hub. Starter includes 1,000, Professional 2,000 and Enterprise 10,000. You can store other contacts as non marketing contacts for free, but you cannot email them with marketing campaigns.</p></details>
       <details><summary>What is HubSpot Breeze?</summary><p>Breeze is the name HubSpot uses for its AI layer. It covers Breeze Assistant inside the app plus a set of AI agents, such as Customer Agent, Data Agent and Prospecting Agent, that run on HubSpot Credits. Paid plans include a monthly allowance of credits and you can buy more.</p></details>
-      <details><summary>Is HubSpot better than Salesforce?</summary><p>HubSpot is easier to set up and better for teams that want marketing and sales together without hiring an admin. Salesforce is more customizable and suits large or complex sales organizations. Our HubSpot vs Salesforce comparison goes through the trade offs in detail.</p></details>
+      <details><summary>Is HubSpot better than Salesforce?</summary><p>HubSpot is easier to set up and better for teams that want marketing and sales together without hiring an admin. Salesforce is more customizable and suits large or complex sales organizations. My HubSpot vs Salesforce comparison goes through the trade offs in detail.</p></details>
       <details><summary>Can I cancel HubSpot at any time?</summary><p>You can turn off auto renewal, but paid plans run to the end of the term you signed up for. On annual billing that means you pay for the full year. When the term ends, your account drops back to the free tools rather than being deleted.</p></details>
     </div>
 
     <h2 id="final-verdict">Final verdict</h2>
-    <p>HubSpot is the CRM we recommend most often to small and midsize teams, and it earns an <strong>8.6 out of 10</strong>. The free tools let you try it with no risk. Starter is excellent value. Professional is genuinely powerful and still easy enough to run without a full time admin.</p>
+    <p>HubSpot is the CRM I recommend most often to small and midsize teams, and it earns an <strong>8.6 out of 10</strong>. The free tools let you try it with no risk. Starter is excellent value. Professional is genuinely powerful and still easy enough to run without a full time admin.</p>
     <p>Cost is the main trade-off. Professional plans add charges for seats, contacts, onboarding, and sometimes credits. Those costs may make sense if you use the automation and reporting; they are harder to justify if all you need is a sales pipeline.</p>
     <p>Start with the free tools and move to Starter when you reach their limits. Consider Professional when you have specific workflows, sequences, or reporting needs, and include onboarding in your first-year budget.</p>
     <p><a class="btn btn--primary" href="https://www.hubspot.com/pricing" rel="noopener" target="_blank">Check HubSpot plans and pricing</a> <a class="btn btn--ghost" href="/best-tools/crm-software/">Compare the best CRMs</a></p>
@@ -433,11 +432,12 @@ const structuredData = {
       <li><a href="https://www.salesforce.com/sales/pricing/" rel="noopener" target="_blank">Salesforce Sales Cloud pricing</a>, <a href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Pipedrive pricing</a>, and <a href="https://www.activecampaign.com/pricing" rel="noopener" target="_blank">ActiveCampaign pricing</a></li>
     </ul>
 
+    <AuthorBio />
     <h2 id="related">Related</h2>
     <div class="grid grid--3">
       <article class="card"><span class="tag tag--compare">Comparison</span><h3 style="margin-top:12px"><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3><p>Ease of use against deep customization. Which CRM fits your team?</p></article>
       <article class="card"><span class="tag tag--compare">Comparison</span><h3 style="margin-top:12px"><a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a></h3><p>Email automation value against an all in one platform.</p></article>
-      <article class="card"><span class="tag tag--guide">Buying guide</span><h3 style="margin-top:12px"><a href="/best-tools/crm-software/">Best CRM Software</a></h3><p>Our ranked shortlist of the top CRMs for every team size.</p></article>
+      <article class="card"><span class="tag tag--guide">Buying guide</span><h3 style="margin-top:12px"><a href="/best-tools/crm-software/">Best CRM Software</a></h3><p>My ranked shortlist of the top CRMs for every team size.</p></article>
     </div>
   </article>
 </div>

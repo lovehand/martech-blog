@@ -27,6 +27,7 @@ test("sitemap and RSS cover published canonical content", () => {
   for (const [, item] of rss.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const url = item.match(/<link>([^<]+)<\/link>/)?.[1];
     assert.ok(url && dates.has(url), `RSS URL missing from sitemap: ${url}`);
+    assert.ok(dates.get(url), `Sitemap lastmod missing for RSS URL: ${url}`);
     assert.equal(item.match(/<dcterms:modified>([^<]+)<\/dcterms:modified>/)?.[1], dates.get(url), url);
   }
   const expected = [];

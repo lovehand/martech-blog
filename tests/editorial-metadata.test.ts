@@ -79,6 +79,22 @@ test("hub pages identify their editor without article-only components", () => {
   }
 });
 
+test("homepage and directory update dates match the sitemap and collection schema", () => {
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  for (const section of ["", "best-tools", "blog", "comparisons", "reviews", "tools"]) {
+    const page = section ? html(section) : html();
+    const label = section ? "Directory" : "Homepage";
+    const date = page.match(new RegExp(`${label} updated <time datetime="([^"]+)"`))?.[1];
+    assert.ok(date, `${section || "homepage"}: missing visible update date`);
+    const url = `https://martech.blog/${section ? `${section}/` : ""}`;
+    assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>${date}</lastmod>`), url);
+    if (section) {
+      const collection = nodes(page).find((node) => node["@type"] === "CollectionPage");
+      assert.equal(collection?.dateModified?.slice(0, 10), date, url);
+    }
+  }
+});
+
 test("blog directory dates and starting guides match its collection markup", () => {
   const page = html("blog");
   const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");

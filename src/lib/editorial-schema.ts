@@ -1,3 +1,5 @@
+import { author, authorDescription } from "../data/author.ts";
+
 const site = "https://martech.blog";
 export const organizationId = `${site}/#organization`;
 export const personId = `${site}/author/kurma-prasad/#person`;
@@ -47,14 +49,14 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
   const person: Node = {
     "@type": "Person",
     "@id": personId,
-    name: "Kurma Prasad",
-    url: `${site}/author/kurma-prasad/`,
-    jobTitle: "Performance Marketing Specialist",
-    description: "Founder of MarTech Blog and Performance Marketing Specialist; LinkedIn describes more than 10 years of experience in performance marketing and marketing technology.",
-    worksFor: { "@type": "Organization", name: "Stirista", url: "https://www.stirista.com/" },
+    name: author.name,
+    url: `${site}${author.path}`,
+    jobTitle: author.jobTitle,
+    description: authorDescription,
+    worksFor: { "@type": "Organization", name: author.employer.name, url: author.employer.url },
     affiliation: { "@id": organizationId },
-    sameAs: ["https://www.linkedin.com/in/kurma-prasad/"],
-    knowsAbout: ["Marketing Technology", "B2B SaaS", "Customer Relationship Management (CRM)", "Email Marketing Software", "Marketing Automation", "Performance Marketing", "Search Engine Optimization (SEO)", "B2B Data and Identity Resolution", "Lead Generation"]
+    sameAs: [author.linkedin],
+    knowsAbout: ["B2B performance marketing", "Paid acquisition", "Account-based marketing (ABM)", "Audience targeting", "CRM implementation", "Lead routing", "Marketing automation", "Email marketing", "Technical SEO", "Analytics"]
   };
   const graph = data?.["@graph"];
   const nodes: Node[] = (Array.isArray(graph) ? graph : data ? [data] : [])

@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import HubCardIcon from "../../components/HubCardIcon.astro";
+import HubFilter from "../../components/HubFilter.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+import { hubCategory } from "../../lib/hub-categories";
 import HubTrustLine from "../../components/HubTrustLine.astro";
 
 const title = "Marketing Software Buying Guides | MarTech Blog";
@@ -61,14 +65,15 @@ const structuredData = {
   title={title}
   description={description}
   canonical="https://martech.blog/best-tools/"
-  themeColor="#4f46e5"
+  themeColor="#0b1c34"
   structuredData={structuredData}
 >
-  <section class="page-hero">
+  <section class="page-hero hub-page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> / <span aria-current="page">Best Tools</span>
       </nav>
+<div class="hub-hero"><div>
       <span class="eyebrow">Buying guides</span>
       <h1>Find the right marketing software for the job</h1>
       <p class="lead">
@@ -76,9 +81,17 @@ const structuredData = {
       </p>
       <HubTrustLine />
       <p class="meta">Directory updated <time datetime={updated}>December 21, 2026</time>. Check each guide for its own update date and pricing limitations.</p>
-      <nav aria-label="On this page">
-        <a href="#categories">Browse categories</a> · <a href="#category-fit">Compare category fit</a> · <a href="#buying-checks">Check costs and evidence</a> · <a href="#trial-plan">Plan a trial</a> · <a href="#editorial">Research and corrections</a> · <a href="#buying-faq">Buying FAQs</a>
+      <nav class="hub-jump-nav" aria-label="On this page">
+        <a href="#categories">Browse categories</a>
+<a href="#category-fit">Compare category fit</a>
+<a href="#buying-checks">Check costs and evidence</a>
+<a href="#trial-plan">Plan a trial</a>
+<a href="#editorial">Research and corrections</a>
+<a href="#buying-faq">Buying FAQs</a>
       </nav>
+</div>
+<img class="hub-hero__image" src="/assets/images/editorial/buying-guides-hub.svg" alt="Illustration of a software buying checklist and an option card." width="720" height="480" decoding="async" />
+</div>
     </div>
   </section>
 
@@ -93,7 +106,7 @@ const structuredData = {
       <div class="prose">
         <div class="callout">
           <p>
-            <strong>How I evaluate tools:</strong> My guides explain their criteria and evidence. Some comparisons use scores; others are documentation-based and unscored. I draw on marketing experience and vendor materials and distinguish that research from independently documented testing. Vendors can't pay for placement.
+            <strong>How I evaluate tools:</strong> My guides explain their criteria and evidence. Some comparisons use scores; others are documentation-based and unscored. I draw on marketing experience and vendor materials and distinguish that research from independently documented testing. Vendors can't pay for placement.{" "}
             <a href="/about/#research-process">See my research process</a>.
           </p>
         </div>
@@ -109,62 +122,63 @@ const structuredData = {
         </ul>
       </div>
 
-      <div class="grid grid--3">
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/abm-platforms/">ABM platforms</a></h3><p>Compare account selection, advertising, CRM workflows, and costs.</p><div class="card__foot"><span>Account-based marketing</span><a class="link-arrow" href="/best-tools/abm-platforms/" aria-label="Compare ABM platforms">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/webinar-platforms/">Webinar platforms</a></h3><p>Compare event capacity, production, integrations, and costs.</p><div class="card__foot"><span>Virtual events</span><a class="link-arrow" href="/best-tools/webinar-platforms/" aria-label="Compare webinar platforms">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/enterprise-crm-software/">Enterprise CRM software</a></h3><p>Compare governance, integrations, administration, and costs.</p><div class="card__foot"><span>Enterprise CRM</span><a class="link-arrow" href="/best-tools/enterprise-crm-software/" aria-label="Compare enterprise CRM software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/ecommerce-crm/">Ecommerce CRM</a></h3><p>Compare store connections, order events, customer data, and costs.</p><div class="card__foot"><span>Ecommerce</span><a class="link-arrow" href="/best-tools/ecommerce-crm/" aria-label="Compare ecommerce CRM options">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/crm-for-manufacturing/">Manufacturing CRM</a></h3><p>Compare accounts, ERP handoffs, quotes, and service workflows.</p><div class="card__foot"><span>Manufacturing</span><a class="link-arrow" href="/best-tools/crm-for-manufacturing/" aria-label="Compare manufacturing CRM options">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/crm-for-accountants/">Accounting CRM</a></h3><p>Compare client records, recurring work, document requests, and costs.</p><div class="card__foot"><span>Professional services</span><a class="link-arrow" href="/best-tools/crm-for-accountants/" aria-label="Compare accounting CRM tools">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/customer-engagement-platforms/">Customer engagement platforms</a></h3><p>Compare customer data, messaging channels, journey controls, and costs.</p><div class="card__foot"><span>Customer engagement</span><a class="link-arrow" href="/best-tools/customer-engagement-platforms/" aria-label="Compare customer engagement platforms">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/consent-management-platforms/">Consent management platforms</a></h3><p>Compare consent tools, pricing, integrations, and implementation checks.</p><div class="card__foot"><span>Privacy operations</span><a class="link-arrow" href="/best-tools/consent-management-platforms/" aria-label="Compare consent management platforms">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/crm-with-project-management/">CRM with project management</a></h3><p>Compare the handoff from sales to project delivery.</p><div class="card__foot"><span>Client operations</span><a class="link-arrow" href="/best-tools/crm-with-project-management/" aria-label="Compare CRM and project management tools">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/crm-for-marketing-agencies/">Marketing agency CRM</a></h3><p>Compare client access, pipeline, delivery handoffs, and agency costs.</p><div class="card__foot"><span>Agency operations</span><a class="link-arrow" href="/best-tools/crm-for-marketing-agencies/" aria-label="Compare marketing agency CRM options">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/free-crm/">Free CRM software</a></h3><p>Compare free plans, user limits, and upgrade questions.</p><div class="card__foot"><span>CRM</span><a class="link-arrow" href="/best-tools/free-crm/" aria-label="Compare free CRM plans">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/mobile-field-sales-crm/">Mobile CRM for field sales</a></h3><p>Compare mobile apps, offline access, and field workflows.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/mobile-field-sales-crm/" aria-label="Compare mobile CRM apps">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/sales-territory-mapping-software/">Sales mapping software</a></h3><p>Compare territory design, field visits, routes, and account coverage.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/sales-territory-mapping-software/" aria-label="Compare sales mapping software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/sales-forecasting-software/">Sales forecasting software</a></h3><p>Compare CRM forecasts, scenario planning, and the inputs behind each estimate.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/sales-forecasting-software/" aria-label="Compare sales forecasting software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/sales-management-software/">Sales management software</a></h3><p>Compare pipeline management, forecasting, calling, and plan costs.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/sales-management-software/" aria-label="Compare sales management software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/contact-management-software/">Contact management software</a></h3><p>Compare shared records, follow-ups, permissions, and costs.</p><div class="card__foot"><span>Contact management</span><a class="link-arrow" href="/best-tools/contact-management-software/" aria-label="Compare contact management software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/client-management-software/">Client management software</a></h3><p>Compare client proposals, project delivery, invoicing, and plan costs.</p><div class="card__foot"><span>Client operations</span><a class="link-arrow" href="/best-tools/client-management-software/" aria-label="Compare client management software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/cro-ab-testing-tools/">A/B testing software</a></h3><p>Compare experimentation platforms by implementation, statistics, and cost.</p><div class="card__foot"><span>Experimentation</span><a class="link-arrow" href="/best-tools/cro-ab-testing-tools/" aria-label="Compare A/B testing software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/social-media-management-tools/">Social media management tools</a></h3><p>Compare publishing, inbox, approvals, and the cost of five options.</p><div class="card__foot"><span>Social media</span><a class="link-arrow" href="/best-tools/social-media-management-tools/" aria-label="Compare social media management tools">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/seo-software/">SEO software</a></h3><p>Compare search research, site audits, reporting, and published plan limits.</p><div class="card__foot"><span>Search tools</span><a class="link-arrow" href="/best-tools/seo-software/" aria-label="Compare SEO software">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/identity-resolution-tools/">Identity resolution tools</a></h3><p>Compare matching architectures, operational controls, and vendor fit.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/best-tools/identity-resolution-tools/">Compare tools</a></div></article>
-        <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/identity-resolution-services/">Identity resolution services</a></h3><p>Evaluate managed identity, onboarding, and data services.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/best-tools/identity-resolution-services/">Compare services</a></div></article>
-        <article class="card">
-          <span class="tag tag--guide">Buying guide</span>
-          <h3 style="margin-top: 12px"><a href="/best-tools/crm-software/">CRM Software</a></h3>
+      <HubFilter target="best-tools-directory-grid" />
+      <div class="grid grid--3" id="best-tools-directory-grid">
+        <article class="card" data-hub-category={hubCategory("Account-based marketing ABM platforms")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Account-based marketing ABM platforms")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/abm-platforms/">ABM platforms</a></h3><p>Compare account selection, advertising, CRM workflows, and costs.</p><div class="card__foot"><span>Account-based marketing</span><a class="link-arrow" href="/best-tools/abm-platforms/" aria-label="Compare ABM platforms">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Virtual events Webinar platforms")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Virtual events Webinar platforms")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/webinar-platforms/">Webinar platforms</a></h3><p>Compare event capacity, production, integrations, and costs.</p><div class="card__foot"><span>Virtual events</span><a class="link-arrow" href="/best-tools/webinar-platforms/" aria-label="Compare webinar platforms">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Enterprise CRM Enterprise CRM software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Enterprise CRM Enterprise CRM software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/enterprise-crm-software/">Enterprise CRM software</a></h3><p>Compare governance, integrations, administration, and costs.</p><div class="card__foot"><span>Enterprise CRM</span><a class="link-arrow" href="/best-tools/enterprise-crm-software/" aria-label="Compare enterprise CRM software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Ecommerce Ecommerce CRM")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Ecommerce Ecommerce CRM")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/ecommerce-crm/">Ecommerce CRM</a></h3><p>Compare store connections, order events, customer data, and costs.</p><div class="card__foot"><span>Ecommerce</span><a class="link-arrow" href="/best-tools/ecommerce-crm/" aria-label="Compare ecommerce CRM options">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Manufacturing Manufacturing CRM")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Manufacturing Manufacturing CRM")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/crm-for-manufacturing/">Manufacturing CRM</a></h3><p>Compare accounts, ERP handoffs, quotes, and service workflows.</p><div class="card__foot"><span>Manufacturing</span><a class="link-arrow" href="/best-tools/crm-for-manufacturing/" aria-label="Compare manufacturing CRM options">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Professional services Accounting CRM")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Professional services Accounting CRM")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/crm-for-accountants/">Accounting CRM</a></h3><p>Compare client records, recurring work, document requests, and costs.</p><div class="card__foot"><span>Professional services</span><a class="link-arrow" href="/best-tools/crm-for-accountants/" aria-label="Compare accounting CRM tools">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer engagement Customer engagement platforms")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer engagement Customer engagement platforms")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/customer-engagement-platforms/">Customer engagement platforms</a></h3><p>Compare customer data, messaging channels, journey controls, and costs.</p><div class="card__foot"><span>Customer engagement</span><a class="link-arrow" href="/best-tools/customer-engagement-platforms/" aria-label="Compare customer engagement platforms">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Privacy operations Consent management platforms")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Privacy operations Consent management platforms")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/consent-management-platforms/">Consent management platforms</a></h3><p>Compare consent tools, pricing, integrations, and implementation checks.</p><div class="card__foot"><span>Privacy operations</span><a class="link-arrow" href="/best-tools/consent-management-platforms/" aria-label="Compare consent management platforms">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Client operations CRM with project management")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Client operations CRM with project management")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/crm-with-project-management/">CRM with project management</a></h3><p>Compare the handoff from sales to project delivery.</p><div class="card__foot"><span>Client operations</span><a class="link-arrow" href="/best-tools/crm-with-project-management/" aria-label="Compare CRM and project management tools">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Agency operations Marketing agency CRM")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Agency operations Marketing agency CRM")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/crm-for-marketing-agencies/">Marketing agency CRM</a></h3><p>Compare client access, pipeline, delivery handoffs, and agency costs.</p><div class="card__foot"><span>Agency operations</span><a class="link-arrow" href="/best-tools/crm-for-marketing-agencies/" aria-label="Compare marketing agency CRM options">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("CRM Free CRM software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("CRM Free CRM software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/free-crm/">Free CRM software</a></h3><p>Compare free plans, user limits, and upgrade questions.</p><div class="card__foot"><span>CRM</span><a class="link-arrow" href="/best-tools/free-crm/" aria-label="Compare free CRM plans">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Sales operations Mobile CRM for field sales")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Sales operations Mobile CRM for field sales")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/mobile-field-sales-crm/">Mobile CRM for field sales</a></h3><p>Compare mobile apps, offline access, and field workflows.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/mobile-field-sales-crm/" aria-label="Compare mobile CRM apps">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Sales operations Sales mapping software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Sales operations Sales mapping software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/sales-territory-mapping-software/">Sales mapping software</a></h3><p>Compare territory design, field visits, routes, and account coverage.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/sales-territory-mapping-software/" aria-label="Compare sales mapping software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Sales operations Sales forecasting software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Sales operations Sales forecasting software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/sales-forecasting-software/">Sales forecasting software</a></h3><p>Compare CRM forecasts, scenario planning, and the inputs behind each estimate.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/sales-forecasting-software/" aria-label="Compare sales forecasting software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Sales operations Sales management software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Sales operations Sales management software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/sales-management-software/">Sales management software</a></h3><p>Compare pipeline management, forecasting, calling, and plan costs.</p><div class="card__foot"><span>Sales operations</span><a class="link-arrow" href="/best-tools/sales-management-software/" aria-label="Compare sales management software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Contact management Contact management software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Contact management Contact management software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/contact-management-software/">Contact management software</a></h3><p>Compare shared records, follow-ups, permissions, and costs.</p><div class="card__foot"><span>Contact management</span><a class="link-arrow" href="/best-tools/contact-management-software/" aria-label="Compare contact management software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Client operations Client management software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Client operations Client management software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/client-management-software/">Client management software</a></h3><p>Compare client proposals, project delivery, invoicing, and plan costs.</p><div class="card__foot"><span>Client operations</span><a class="link-arrow" href="/best-tools/client-management-software/" aria-label="Compare client management software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Experimentation A/B testing software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Experimentation A/B testing software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/cro-ab-testing-tools/">A/B testing software</a></h3><p>Compare experimentation platforms by implementation, statistics, and cost.</p><div class="card__foot"><span>Experimentation</span><a class="link-arrow" href="/best-tools/cro-ab-testing-tools/" aria-label="Compare A/B testing software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Social media Social media management tools")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Social media Social media management tools")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/social-media-management-tools/">Social media management tools</a></h3><p>Compare publishing, inbox, approvals, and the cost of five options.</p><div class="card__foot"><span>Social media</span><a class="link-arrow" href="/best-tools/social-media-management-tools/" aria-label="Compare social media management tools">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Search tools SEO software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Search tools SEO software")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/seo-software/">SEO software</a></h3><p>Compare search research, site audits, reporting, and published plan limits.</p><div class="card__foot"><span>Search tools</span><a class="link-arrow" href="/best-tools/seo-software/" aria-label="Compare SEO software">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data Identity resolution tools")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data Identity resolution tools")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/identity-resolution-tools/">Identity resolution tools</a></h3><p>Compare matching architectures, operational controls, and vendor fit.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/best-tools/identity-resolution-tools/">Compare tools</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data Identity resolution services")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data Identity resolution services")} /><span class="tag tag--guide">Buying guide</span></div><h3><a href="/best-tools/identity-resolution-services/">Identity resolution services</a></h3><p>Evaluate managed identity, onboarding, and data services.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/best-tools/identity-resolution-services/">Compare services</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Buying guide CRM Software")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Buying guide CRM Software")} /><span class="tag tag--guide">Buying guide</span></div>
+          <h3><a href="/best-tools/crm-software/">CRM Software</a></h3>
           <p>Manage contacts, pipelines and deals in one place. Compare HubSpot, Salesforce, Pipedrive and more.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/crm-software/" aria-label="Compare tools: CRM Software">Compare tools</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--guide">Buying guide</span>
-          <h3 style="margin-top: 12px"><a href="/best-tools/marketing-automation/">Marketing Automation</a></h3>
+        <article class="card" data-hub-category={hubCategory("Buying guide Marketing Automation")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Buying guide Marketing Automation")} /><span class="tag tag--guide">Buying guide</span></div>
+          <h3><a href="/best-tools/marketing-automation/">Marketing Automation</a></h3>
           <p>Compare tools for automated email sequences, lead follow-up, and campaign workflows.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/marketing-automation/" aria-label="Compare tools: Marketing Automation">Compare tools</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--guide">Buying guide</span>
-          <h3 style="margin-top: 12px"><a href="/best-tools/email-marketing/">Email Marketing</a></h3>
+        <article class="card" data-hub-category={hubCategory("Buying guide Email Marketing")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Buying guide Email Marketing")} /><span class="tag tag--guide">Buying guide</span></div>
+          <h3><a href="/best-tools/email-marketing/">Email Marketing</a></h3>
           <p>Compare email platforms by deliverability features, list management, automation, and price.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/email-marketing/" aria-label="Compare tools: Email Marketing">Compare tools</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--guide">Buying guide</span>
-          <h3 style="margin-top: 12px"><a href="/best-tools/analytics-attribution/">Analytics &amp; Attribution</a></h3>
+        <article class="card" data-hub-category={hubCategory("Buying guide Analytics &amp; Attribution")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Buying guide Analytics &amp; Attribution")} /><span class="tag tag--guide">Buying guide</span></div>
+          <h3><a href="/best-tools/analytics-attribution/">Analytics &amp; Attribution</a></h3>
           <p>Compare analytics tools for tracking conversions across channels, from basic reports to multi-touch attribution.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/analytics-attribution/" aria-label="Compare tools: Analytics &amp; Attribution">Compare tools</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--guide">Buying guide</span>
-          <h3 style="margin-top: 12px"><a href="/best-tools/ai-marketing-tools/">AI Marketing Tools</a></h3>
+        <article class="card" data-hub-category={hubCategory("Buying guide AI Marketing Tools")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Buying guide AI Marketing Tools")} /><span class="tag tag--guide">Buying guide</span></div>
+          <h3><a href="/best-tools/ai-marketing-tools/">AI Marketing Tools</a></h3>
           <p>Compare AI tools for writing, visual content, SEO, and video workflows.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/ai-marketing-tools/" aria-label="Compare tools: AI Marketing Tools">Compare tools</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--guide">Buying guide</span>
-          <h3 style="margin-top: 12px"><a href="/best-tools/content-marketing-software/">Content Marketing Software</a></h3>
+        <article class="card" data-hub-category={hubCategory("Buying guide Content Marketing Software")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Buying guide Content Marketing Software")} /><span class="tag tag--guide">Buying guide</span></div>
+          <h3><a href="/best-tools/content-marketing-software/">Content Marketing Software</a></h3>
           <p>Compare CMS, planning, SEO, collaboration, and content measurement workflows.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/content-marketing-software/" aria-label="Compare tools: Content Marketing Software">Compare tools</a></div>
         </article>
@@ -246,21 +260,21 @@ const structuredData = {
       </div>
 
       <div class="grid grid--3">
-        <article class="card">
-          <span class="tag tag--review">Buying guide</span>
-          <h3 style="margin-top: 12px"><a href="/best-tools/crm-software/">Best CRM Software</a></h3>
+        <article class="card" data-hub-category={hubCategory("Start here Best CRM Software")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Start here Best CRM Software")} /><span class="tag tag--review">Buying guide</span></div>
+          <h3><a href="/best-tools/crm-software/">Best CRM Software</a></h3>
           <p>Compare shared customer records, pipeline workflows, and plan limits.</p>
           <div class="card__foot"><span>Start here</span><a class="link-arrow" href="/best-tools/crm-software/" aria-label="Compare tools: Best CRM Software">Compare tools</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--review">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3>
+        <article class="card" data-hub-category={hubCategory("Comparison HubSpot vs Salesforce")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Comparison HubSpot vs Salesforce")} /><span class="tag tag--review">Comparison</span></div>
+          <h3><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3>
           <p>Compare two CRMs built for different sales team needs.</p>
           <div class="card__foot"><span>Comparison</span><a class="link-arrow" href="/comparisons/hubspot-vs-salesforce/" aria-label="Compare options: HubSpot vs Salesforce">Compare options</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--review">Review</span>
-          <h3 style="margin-top: 12px"><a href="/reviews/hubspot/">HubSpot Review</a></h3>
+        <article class="card" data-hub-category={hubCategory("Review HubSpot Review")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Review HubSpot Review")} /><span class="tag tag--review">Review</span></div>
+          <h3><a href="/reviews/hubspot/">HubSpot Review</a></h3>
           <p>Features, pricing, and where HubSpot fits in a marketing stack.</p>
           <div class="card__foot"><span>Review</span><a class="link-arrow" href="/reviews/hubspot/" aria-label="Read review: HubSpot Review">Read review</a></div>
         </article>
@@ -309,32 +323,31 @@ const structuredData = {
 
   <section class="section" aria-labelledby="trial-plan">
     <div class="container">
-      <div class="article prose">
+      <div class="article-layout hub-article-layout">
+        <ArticleToc items={[{"id":"trial-plan","label":"How can you run a fair software trial?"},{"id":"hub-before-the-trial-agree-on-the-work","label":"Before the trial: agree on the work"},{"id":"hub-during-the-trial-capture-the-whole-workflow","label":"During the trial: capture the whole workflow"},{"id":"hub-after-the-trial-make-a-decision-you-can-revisit","label":"After the trial: make a decision you can revisit"},{"id":"buying-faq","label":"Marketing software buying questions"}]} />
+        <article class="article prose">
         <h2 id="trial-plan">How can you run a fair software trial?</h2>
         <p>Give each shortlisted product the same task, sample data, time limit, and decision criteria. A trial is most useful when the people who will operate the software can perform the work, not just watch a sales demonstration.</p>
-        <h3>Before the trial: agree on the work</h3>
+        <h3 id="hub-before-the-trial-agree-on-the-work">Before the trial: agree on the work</h3>
         <p>Choose one task that matters and one exception that commonly causes delays. For example, a hypothetical team might create a lead, assign an owner, send an approved follow-up, and investigate a failed sync. This is an example of a trial design, not a claim that I tested these products.</p>
         <p>Write down the starting conditions and the expected result. Identify the people who need access and any plan-specific features the task requires. Ask vendors to identify where a specialist or paid service would be needed. Exclude real customer data unless your team has approved its use.</p>
-        <h3>During the trial: capture the whole workflow</h3>
+        <h3 id="hub-during-the-trial-capture-the-whole-workflow">During the trial: capture the whole workflow</h3>
         <p>Have each participant note the steps they completed, where they needed help, and what they could not try. Record the plan and trial restrictions, because a demonstration account may have permissions or features that are not in your proposed subscription.</p>
         <p>Check what happens after the happy path. Can an owner correct a wrong assignment? Is there a clear error if an integration fails? Can a teammate find the history without asking the administrator? Screenshots and notes from your own approved trial provide more useful context than a generic feature checklist.</p>
-        <h3>After the trial: make a decision you can revisit</h3>
+        <h3 id="hub-after-the-trial-make-a-decision-you-can-revisit">After the trial: make a decision you can revisit</h3>
         <p>Compare the results with the written requirements and the quoted cost. Separate a blocking gap from an inconvenience that has an acceptable workaround. Assign an owner to every open question and a date for the vendor to respond.</p>
         <p>Keep a short decision record: what you chose, what you ruled out, the expected cost, the assumptions, and who will own the rollout. If no option meets a non-negotiable requirement, consider improving the current workflow or extending the evaluation instead of buying on deadline.</p>
 
         <h2 id="buying-faq">Marketing software buying questions</h2>
-        <h3>Should a small team buy an all-in-one platform or separate tools?</h3>
-        <p>Start with the tasks the team actually needs. One platform may reduce handoffs, while separate tools may offer capabilities that matter for a specific job. Compare the total subscription, integration work, permissions, and effort to move data before treating either approach as cheaper or simpler.</p>
-        <h3>Do I need both a CRM and marketing automation?</h3>
-        <p>Not necessarily. Some products cover shared customer records and basic campaign workflows together. Compare your required sales handoffs, segmentation, triggers, and reporting with the capabilities already available. If a separate system is needed, test how records and consent information move between them.</p>
-        <h3>Is a free plan enough?</h3>
-        <p>A free plan can be a reasonable starting point when its limits cover your actual workload and required controls. Check user, record, automation, support, and export limits. Also ask what changes when the team grows or the free plan's terms change. The <a href="/best-tools/free-crm/">free CRM guide</a> is a starting point for that category.</p>
-        <h3>How much weight should I give an editorial score?</h3>
-        <p>Use a score as a prompt to inspect its criteria, not as proof that a product fits your team. Some guides are unscored. Read the underlying tradeoffs, evidence, and limitations; then compare them with your own requirements and trial notes. A score does not replace a current quote or an integration check.</p>
-        <h3>How current are the prices in these guides?</h3>
-        <p>Each guide has its own update date and qualifications. Some price and plan details remain unverified, and a page update does not establish that every figure was rechecked. Consult the vendor's current terms and confirm the applicable plan, region, taxes, and renewal price in writing.</p>
-        <h3>What if my current tool already has the feature I need?</h3>
-        <p>Check whether your existing plan supports the complete workflow, not just the feature name. A short trial with the right users may reveal a configuration or training issue. Compare the cost of fixing that issue with the cost and maintenance of adding another product.</p>
+        <div class="faq">
+        <details><summary><h3>Should a small team buy an all-in-one platform or separate tools?</h3></summary><p>Start with the tasks the team actually needs. One platform may reduce handoffs, while separate tools may offer capabilities that matter for a specific job. Compare the total subscription, integration work, permissions, and effort to move data before treating either approach as cheaper or simpler.</p></details>
+        <details><summary><h3>Do I need both a CRM and marketing automation?</h3></summary><p>Not necessarily. Some products cover shared customer records and basic campaign workflows together. Compare your required sales handoffs, segmentation, triggers, and reporting with the capabilities already available. If a separate system is needed, test how records and consent information move between them.</p></details>
+        <details><summary><h3>Is a free plan enough?</h3></summary><p>A free plan can be a reasonable starting point when its limits cover your actual workload and required controls. Check user, record, automation, support, and export limits. Also ask what changes when the team grows or the free plan's terms change. The <a href="/best-tools/free-crm/">free CRM guide</a> is a starting point for that category.</p></details>
+        <details><summary><h3>How much weight should I give an editorial score?</h3></summary><p>Use a score as a prompt to inspect its criteria, not as proof that a product fits your team. Some guides are unscored. Read the underlying tradeoffs, evidence, and limitations; then compare them with your own requirements and trial notes. A score does not replace a current quote or an integration check.</p></details>
+        <details><summary><h3>How current are the prices in these guides?</h3></summary><p>Each guide has its own update date and qualifications. Some price and plan details remain unverified, and a page update does not establish that every figure was rechecked. Consult the vendor's current terms and confirm the applicable plan, region, taxes, and renewal price in writing.</p></details>
+        <details><summary><h3>What if my current tool already has the feature I need?</h3></summary><p>Check whether your existing plan supports the complete workflow, not just the feature name. A short trial with the right users may reveal a configuration or training issue. Compare the cost of fixing that issue with the cost and maintenance of adding another product.</p></details>
+      </div>
+      </article>
       </div>
     </div>
   </section>
@@ -343,7 +356,7 @@ const structuredData = {
     <div class="container">
       <div class="article prose">
         <h2 id="editorial">Who writes these buying guides, and what is the evidence?</h2>
-        <p><a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, founder of MarTech Blog and a Performance Marketing Specialist at Stirista, writes and researches the guides. His <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a> describes more than 10 years of B2B performance marketing and marketing technology experience. These career details are self-reported, not independent product-test credentials.</p>
+        <p><a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, founder of MarTech Blog and a Performance Marketing Specialist at Stirista, writes and researches the guides. He brings more than 10 years of B2B marketing experience; see his <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>. He distinguishes that experience from documented product testing.</p>
         <p>Marketing experience informs the evaluation criteria. Published vendor sources support feature and pricing claims; they do not prove ease of use, integration reliability, or results in your account. General experience is not evidence that a particular product was tested. Standalone lab test logs are not on file; read each guide's method and limitations.</p>
         <p>According to <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews" target="_blank" rel="noopener noreferrer">Google's review guidance</a>, useful reviews should explain decision-making factors, comparable options, benefits, drawbacks, and evidence of experience. Linking that guidance is not a certification that every guide meets it.</p>
         <h3>Can vendors influence a recommendation?</h3>

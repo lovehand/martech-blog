@@ -43,7 +43,7 @@ test("pages without a canonical use their own path as og:url", () => {
 test("share controls follow page content and retain the page URL", () => {
   for (const route of ["reviews/salesforce", "comparisons/activecampaign-vs-hubspot", "best-tools/crm-software", "blog/what-is-crm", "tools/crm-roi-calculator"]) {
     const html = readFileSync(join("dist", route, "index.html"), "utf8");
-    const main = html.match(/<main id="main">([\s\S]*?)<\/main>/)?.[1];
+    const main = html.match(/<main id="main"[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main, `${route}: missing main content`);
     const share = main.indexOf('aria-label="Share this page"');
     assert.ok(share > main.indexOf("</article>"), `${route}: share controls should follow the article`);

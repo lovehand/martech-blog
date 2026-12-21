@@ -7,6 +7,12 @@ const sections = ["blog", "reviews", "comparisons", "best-tools"];
 const person = "https://martech.blog/author/kurma-prasad/#person";
 const organization = "https://martech.blog/#organization";
 interface SchemaNode {
+  "@id"?: string;
+  description?: string;
+  jobTitle?: string;
+  worksFor?: { name?: string; url?: string };
+  sameAs?: string[];
+  knowsAbout?: string[];
   "@type"?: string;
   author?: { "@id"?: string };
   publisher?: { "@id"?: string };
@@ -231,4 +237,51 @@ test("reviews directory provides substantial guidance with truthful collection m
   assert.match(guidance, /Google also emphasizes quality and originality rather than length/);
   assert.ok(guidance.includes('href="https://knowledge.hubspot.com/records/marketing-contacts"'));
   assert.ok(guidance.includes('href="https://mailchimp.com/help/about-your-contacts/"'));
+});
+
+test("author card and Person schema share the verified biography", () => {
+  const biography = "Kurma Prasad is the founder of MarTech Blog and has spent more than 5 years as a Performance Marketing Specialist at Stirista, a B2B data and identity platform, working on data-driven B2B campaigns, multi-channel execution, and audience targeting. With over 10 years across paid acquisition, account-based marketing (ABM), CRM implementation, lead routing, marketing automation, and technical SEO, he writes software reviews and buying guides that clearly separate practical campaign experience from public vendor documentation.";
+  for (const path of [["reviews", "hubspot"], ["author", "kurma-prasad"]]) {
+    const page = html(...path);
+    const bio = page.match(/<aside class="callout author-bio"[\s\S]*?<\/aside>/)?.[0];
+    assert.ok(bio, `${path.join("/")}: missing bio`);
+    const body = bio.match(/<p class="author-bio__text">([\s\S]*?)<\/p>/)?.[1];
+    assert.equal(body?.replace(/<[^>]*>/g, ""), biography);
+    assert.match(bio, /class="author-bio__avatar" aria-hidden="true">KP<\/div>/);
+    assert.match(bio, /href="\/author\/kurma-prasad\/" rel="author">Kurma Prasad<\/a>/);
+    assert.doesNotMatch(bio, /href="https:\/\/www\.stirista\.com\/"/);
+    assert.match(bio, /href="\/author\/kurma-prasad\/">More by Kurma/);
+    assert.match(bio, /href="https:\/\/www\.linkedin\.com\/in\/kurma-prasad\/" target="_blank" rel="noopener noreferrer">LinkedIn<\/a>/);
+    assert.ok(bio.includes('href="/editorial-policy/"'));
+    const personNode = nodes(page).find((node) => node["@id"] === person);
+    assert.equal(personNode?.description, biography);
+    assert.equal(personNode?.jobTitle, "Performance Marketing Specialist");
+    assert.deepEqual(personNode?.worksFor, { "@type": "Organization", name: "Stirista", url: "https://www.stirista.com/" });
+    assert.deepEqual(personNode?.sameAs, ["https://www.linkedin.com/in/kurma-prasad/"]);
+    for (const topic of ["B2B performance marketing", "Account-based marketing (ABM)", "Audience targeting", "CRM implementation", "Lead routing", "Marketing automation", "Email marketing", "Technical SEO", "Analytics"]) {
+      assert.ok(personNode?.knowsAbout?.includes(topic), topic);
+    }
+  }
+  assert.match(html("author", "kurma-prasad"), /not independently documented test results/);
+  for (const path of [["reviews"], ["best-tools"], ["author", "kurma-prasad"]]) {
+    assert.doesNotMatch(html(...path), /career details are self-reported|professional profile describes|roles and dates are self-reported/i);
+  }
+});
+
+test("Stirista is linked only from the author and About pages", () => {
+  const allowed = new Set([join("dist", "author", "kurma-prasad", "index.html"), join("dist", "about", "index.html")]);
+  const checkDirectory = (directory: string) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        checkDirectory(path);
+      } else if (entry.isFile() && entry.name.endsWith(".html")) {
+        const page = readFileSync(path, "utf8");
+        const links = [...page.matchAll(/<a\b[^>]*href="https:\/\/www\.stirista\.com\/"[^>]*>/g)];
+        assert.equal(links.length, allowed.has(path) ? 1 : 0, path);
+        for (const [link] of links) assert.match(link, /target="_blank" rel="noopener noreferrer"/);
+      }
+    }
+  };
+  checkDirectory("dist");
 });

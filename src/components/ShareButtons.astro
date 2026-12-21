@@ -16,7 +16,7 @@ const encodedShareText = encodeURIComponent(shareText);
     <span class="share__label">Share this page</span>
     <div class="share__actions">
       <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)" title="Share on LinkedIn">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="22" height="22" x="1" y="1" rx="3" fill="currentColor" /><text x="12" y="17" text-anchor="middle" fill="var(--c-bg)" font-family="Arial, sans-serif" font-size="16" font-weight="bold">in</text></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 18.74H4.97V9.2h2.96v9.54ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.84H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.72H9.5V9.2h2.84v1.3h.04c.39-.74 1.36-1.52 2.8-1.52 3 0 3.56 1.98 3.56 4.55v5.21Z" /></svg>
       </a>
       <!-- X and Facebook icon paths are from Simple Icons (CC0 1.0). -->
       <a href={`https://x.com/intent/post?url=${encodedUrl}&text=${encodedShareText}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)" title="Share on X">
@@ -83,7 +83,7 @@ const encodedShareText = encodeURIComponent(shareText);
     width: 44px;
     min-height: 44px;
     padding: 0;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--c-muted);
@@ -94,7 +94,8 @@ const encodedShareText = encodeURIComponent(shareText);
     cursor: pointer;
   }
   .share__actions a:hover, .share__copy:hover {
-    background: var(--c-soft);
+    border-color: var(--c-line);
+    background: var(--c-paper-raised);
     color: var(--c-brand-dark);
   }
   .share__actions svg {

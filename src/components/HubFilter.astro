@@ -1,0 +1,56 @@
+---
+import { hubCategories } from "../lib/hub-categories";
+
+interface Props { target: string }
+const { target } = Astro.props;
+---
+<div class="hub-filter-bar" data-hub-filter={target} hidden>
+  <div class="hub-filter-bar__buttons" role="group" aria-label="Filter by category">
+    <button type="button" data-category="All" aria-pressed="true" aria-controls={target}>All</button>
+    {hubCategories.map((category) => <button type="button" data-category={category} aria-pressed="false" aria-controls={target}>{category}</button>)}
+  </div>
+  <div class="hub-filter-bar__search">
+    <label for={`${target}-search`}>Search</label>
+    <input id={`${target}-search`} type="search" data-hub-search aria-controls={target} placeholder="Search the directory" />
+    <output data-hub-count aria-live="polite"></output>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-hub-filter]").forEach((bar) => {
+    const target = document.getElementById(bar.dataset.hubFilter ?? "");
+    const input = bar.querySelector<HTMLInputElement>("[data-hub-search]");
+    const count = bar.querySelector<HTMLOutputElement>("[data-hub-count]");
+    if (!target || !input || !count) return;
+    const cards = Array.from(target.querySelectorAll<HTMLElement>(".card[data-hub-category]"));
+    if (!cards.length) return;
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>("[data-category]"));
+    const available = new Set(cards.map((card) => card.dataset.hubCategory));
+    buttons.forEach((button) => {
+      button.hidden = button.dataset.category !== "All" && !available.has(button.dataset.category);
+    });
+    let category = "All";
+    const update = () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const matches = (category === "All" || card.dataset.hubCategory === category)
+          && (card.textContent ?? "").toLocaleLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+      target.querySelectorAll<HTMLElement>("[data-hub-group]").forEach((group) => {
+        group.hidden = !group.querySelector(".card[data-hub-category]:not([hidden])");
+      });
+      count.textContent = `${visible} of ${cards.length} results`;
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      category = button.dataset.category ?? "All";
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      update();
+    }));
+    input.addEventListener("input", update);
+    update();
+    bar.hidden = false;
+  });
+</script>

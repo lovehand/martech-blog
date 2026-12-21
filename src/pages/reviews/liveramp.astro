@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
@@ -33,22 +34,26 @@ const structuredData = {
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
+  <section class="page-hero article-hero">
+  <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">LiveRamp</span></nav>
     <span class="eyebrow">Product review</span>
     <h1>LiveRamp review: RampID identity resolution and fit</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">LiveRamp RampID helps organizations connect pseudonymous identities for activation, measurement, and partner workflows. Its documented options include APIs, cloud workflows, and mapping files. Before moving customer data, confirm coverage, permissions, and contract scope.</p>
-    <EvaluationCallout />
 
-    <p>Vendor docs; no hands-on testing; checked Dec. 3.</p>
-  </div></section>
+
+
+    <p><a href="#methodology">How this review was researched</a></p>
+  </div>
+  <ReviewHeroAside title={title} checked="Vendor docs; no hands-on testing; checked Dec. 3." pricingUrl="#limits" />
+  </div>
+</section>
   <section class="section"><div class="container article-layout">
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <h2 id="verdict">Verdict: who should consider LiveRamp?</h2>
-      <p>Consider LiveRamp if you need to connect known or pseudonymous IDs across digital, mobile, or connected-TV workflows. LiveRamp describes RampID as a pseudonymous person-based ID. Its documented methods include APIs, cloud workflows, mapping files, and local encoding.</p>
-      <p>Skip or defer it if you only need to remove duplicate records from a small CRM list. The same applies if you cannot confirm the permitted use or destination. RampID is part of an identity network, not a ready-made CDP with campaign management. Check eligibility, partner coverage, data rights, and implementation needs before deciding.</p>
+      <div class="verdict-box"><dl><div class="verdict-box__item"><dt>Best suited for</dt><dd><p>Consider LiveRamp if you need to connect known or pseudonymous IDs across digital, mobile, or connected-TV workflows. LiveRamp describes RampID as a pseudonymous person-based ID. Its documented methods include APIs, cloud workflows, mapping files, and local encoding.</p></dd></div><div class="verdict-box__item"><dt>Watch out for</dt><dd><p>Skip or defer it if you only need to remove duplicate records from a small CRM list. The same applies if you cannot confirm the permitted use or destination. RampID is part of an identity network, not a ready-made CDP with campaign management. Check eligibility, partner coverage, data rights, and implementation needs before deciding.</p></dd></div></dl></div>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Decision point</th><th scope="col">What LiveRamp documents</th><th scope="col">What to verify</th></tr></thead>
         <tbody>
@@ -122,7 +127,8 @@ const structuredData = {
       <h2 id="sources">Sources and review date</h2>
       <p>Reviewed December 3, 2026: <a href="https://docs.liveramp.com/identity/en/rampid-identity-resolution.html" rel="noopener noreferrer">LiveRamp RampID Identity Resolution</a> and <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">LiveRamp RampID Methodology</a>. Public documentation does not settle a universal price for every identity workflow; confirm current product scope and commercial terms directly. Review by March 3, 2027.</p>
       <p>Related reading: <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a>, <a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">deterministic vs. hybrid resolution</a>, and <a href="/blog/ai-identity-resolution/">AI identity resolution</a>.</p>
-    <AuthorBio />
+    <section aria-labelledby="methodology"><h2 id="methodology">How this review was researched</h2><EvaluationCallout /></section>
+  <AuthorBio />
     </article>
   </div></section>
 </BaseLayout>

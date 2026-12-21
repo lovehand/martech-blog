@@ -275,6 +275,7 @@ const searchItems = [
   const results = document.querySelector("#search-results");
 
   if (input instanceof HTMLInputElement) input.value = query;
+  if (input instanceof HTMLInputElement && params.get("focus") === "1") input.focus();
 
   if (status && results && query) {
     const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

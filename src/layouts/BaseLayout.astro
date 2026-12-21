@@ -5,11 +5,13 @@ import Newsletter from "../components/Newsletter.astro";
 import ShareButtons from "../components/ShareButtons.astro";
 import { editorialGraph } from "../lib/editorial-schema";
 
-import "@fontsource-variable/inter";
-import "@fontsource-variable/archivo";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/source-serif-4";
+import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/global.css";
-import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
+import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import sourceSerifLatin from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url";
+import plexMonoLatin from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
 
 interface Props {
   title?: string;
@@ -26,7 +28,7 @@ const {
   description = "",
   canonical,
   openGraphType = "website",
-  themeColor,
+  themeColor = "#0b1c34",
   structuredData,
   noIndex = false
 }: Props = Astro.props;
@@ -53,6 +55,41 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 <!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHV8975R"></script>
 <script>
+  const legacyToc = document.querySelector<HTMLElement>(".article-layout > aside.toc:not([data-article-toc])");
+  const legacyArticle = document.querySelector<HTMLElement>("article.article");
+  if (legacyToc && legacyArticle) {
+    const list = legacyToc.querySelector("ol");
+    if (list) {
+      if (!legacyToc.nextElementSibling?.matches(".toc-mobile")) {
+        const mobile = document.createElement("details");
+        mobile.className = "toc-mobile";
+        const summary = document.createElement("summary");
+        summary.textContent = "On this page";
+        mobile.append(summary, list.cloneNode(true));
+        legacyToc.after(mobile);
+      }
+      legacyToc.classList.add("is-mobile-enhanced");
+      const label = document.createElement("p");
+      label.className = "toc__reading-time";
+      legacyToc.querySelector(".toc__inner")?.append(label);
+      const words = (legacyArticle.textContent ?? "").trim().split(/\s+/).filter(Boolean).length;
+      const updateTime = () => {
+        const bounds = legacyArticle.getBoundingClientRect();
+        const fraction = Math.min(1, Math.max(0, (window.innerHeight * 0.3 - bounds.top) / Math.max(1, bounds.height)));
+        label.textContent = `~${Math.ceil(words / 220 * (1 - fraction))} min left`;
+      };
+      let scheduled = false;
+      const scheduleTime = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => { scheduled = false; updateTime(); });
+      };
+      window.addEventListener("scroll", scheduleTime, { passive: true });
+      window.addEventListener("resize", scheduleTime);
+      updateTime();
+    }
+  }
+
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -62,8 +99,9 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="alternate" type="application/rss+xml" title="MarTech Blog Editorial" href="/rss.xml" />
 
-<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={sourceSerifLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={plexMonoLatin} as="font" type="font/woff2" crossorigin />
 
 <title>{title}</title>
 
@@ -84,7 +122,7 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 <meta property="og:image" content={openGraphImage} />
 <meta name="twitter:card" content="summary_large_image" />
 
-{themeColor && <meta name="theme-color" content={themeColor} />}
+{themeColor && <meta name="theme-color" content={themeColor === "#4f46e5" ? "#0b1c34" : themeColor} />}
 
 <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, "\\u003c")} />
 
@@ -98,7 +136,9 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 
 <Header />
 
-<main id="main">
+<div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+
+<main id="main" data-article-tools={showShareButtons ? "true" : undefined} data-page-title={title}>
   <slot />
 
   {showShareButtons && <ShareButtons title={title} description={description} url={shareUrl} />}
@@ -161,6 +201,333 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     updateActiveLink();
+  }
+
+  const savedStorageKey = "martech-saved-items-v1";
+  const savedButton = document.querySelector<HTMLButtonElement>("[data-saved-open]");
+  const savedDialog = document.querySelector<HTMLDialogElement>("[data-saved-dialog]");
+  const savedList = document.querySelector<HTMLElement>("[data-saved-items]");
+  const savedEmpty = document.querySelector<HTMLElement>("[data-saved-empty]");
+  const savedStatus = document.querySelector<HTMLElement>("[data-saved-status]");
+
+  type SavedItem = { title: string; url: string };
+  const readSavedItems = (): SavedItem[] => {
+    try {
+      const saved = localStorage.getItem(savedStorageKey);
+      if (!saved) return [];
+      const parsed: unknown = JSON.parse(saved);
+      if (!Array.isArray(parsed)) throw new Error("Saved items are not a list.");
+      return parsed.filter(
+        (item): item is SavedItem =>
+          typeof item === "object" &&
+          item !== null &&
+          "title" in item &&
+          typeof item.title === "string" &&
+          "url" in item &&
+          typeof item.url === "string" &&
+          item.url.startsWith("/") &&
+          !item.url.startsWith("//")
+      );
+    } catch (error) {
+      if (savedStatus) savedStatus.textContent = "Saved items could not be read from this browser.";
+      console.error("Could not read saved items.", error);
+      return [];
+    }
+  };
+
+  const writeSavedItems = (items: SavedItem[]) => {
+    try {
+      localStorage.setItem(savedStorageKey, JSON.stringify(items));
+      if (savedStatus) savedStatus.textContent = "";
+      return true;
+    } catch (error) {
+      if (savedStatus) savedStatus.textContent = "Your browser could not save this item. Check its storage settings and try again.";
+      console.error("Could not save this page.", error);
+      return false;
+    }
+  };
+
+  const refreshSavedItems = () => {
+    if (!savedButton || !savedList || !savedEmpty) return;
+    const items = readSavedItems();
+    savedButton.setAttribute("aria-label", `Saved articles, ${items.length} saved`);
+    savedButton.querySelector("[data-saved-count]")!.textContent = String(items.length);
+    savedList.replaceChildren();
+    savedEmpty.hidden = items.length > 0;
+
+    items.forEach((item) => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      const remove = document.createElement("button");
+      link.href = item.url;
+      link.textContent = item.title;
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${item.title} from saved items`);
+      remove.addEventListener("click", () => {
+        writeSavedItems(readSavedItems().filter((savedItem) => savedItem.url !== item.url));
+        refreshSavedItems();
+        syncBookmarkButtons();
+      });
+      row.append(link, remove);
+      savedList.append(row);
+    });
+  };
+
+  const syncBookmarkButtons = () => {
+    const savedUrls = new Set(readSavedItems().map((item) => item.url));
+    document.querySelectorAll<HTMLButtonElement>("[data-bookmark-button]").forEach((button) => {
+      const isSaved = savedUrls.has(button.dataset.bookmarkUrl ?? "");
+      button.setAttribute("aria-pressed", String(isSaved));
+      if (button.classList.contains("article-card-save")) {
+        const title = button.dataset.bookmarkTitle ?? "";
+        button.setAttribute("aria-label", isSaved ? `Remove ${title} from saved` : `Save ${title}`);
+        button.title = isSaved ? "Saved" : "Save";
+      } else {
+        button.textContent = isSaved ? "Saved" : button.dataset.bookmarkLabel ?? "Save";
+      }
+    });
+    refreshSavedItems();
+  };
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>("[data-bookmark-button]");
+    if (!button) return;
+    const url = button.dataset.bookmarkUrl;
+    const title = button.dataset.bookmarkTitle;
+    if (!url || !title) return;
+    const items = readSavedItems();
+    const isSaved = items.some((item) => item.url === url);
+    const updated = isSaved
+      ? items.filter((item) => item.url !== url)
+      : [...items, { title, url }];
+    if (writeSavedItems(updated)) syncBookmarkButtons();
+  });
+
+  savedButton?.addEventListener("click", () => {
+    refreshSavedItems();
+    savedDialog?.showModal();
+  });
+
+  document.querySelector<HTMLButtonElement>("[data-saved-close]")?.addEventListener("click", () => {
+    savedDialog?.close();
+    savedButton?.focus();
+  });
+
+  const createCardBookmark = (url: string, title: string) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "article-card-save";
+    button.dataset.bookmarkButton = "";
+    button.dataset.bookmarkUrl = url;
+    button.dataset.bookmarkTitle = title;
+    button.setAttribute("aria-label", `Save ${title}`);
+    button.setAttribute("aria-pressed", "false");
+    button.title = "Save";
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    for (const [name, value] of Object.entries({
+      viewBox: "0 0 24 24",
+      width: "16",
+      height: "16",
+      stroke: "currentColor",
+      "stroke-width": "1.8",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      fill: "none",
+      "aria-hidden": "true"
+    })) svg.setAttribute(name, value);
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z");
+    svg.append(path);
+    button.append(svg);
+    return button;
+  };
+
+  document.querySelectorAll<HTMLElement>("article.card").forEach((card) => {
+    const isHubCard = card.hasAttribute("data-hub-category");
+    const link = card.querySelector<HTMLAnchorElement>("h2 a[href^='/'], h3 a[href^='/'], .card__foot a[href^='/']")
+      ?? (isHubCard ? card.querySelector<HTMLAnchorElement>("a[href^='/']") : null);
+    if (!link || link.origin !== location.origin) return;
+    if (!isHubCard && !/^\/(reviews|comparisons|blog|best-tools)\/[^/]+\/?$/.test(link.pathname)) return;
+    let head = card.querySelector<HTMLElement>(":scope > .hub-card-head");
+    if (!head) {
+      head = document.createElement("div");
+      head.className = "hub-card-head";
+      for (const child of Array.from(card.children)) {
+        if (child.matches("h2, h3")) break;
+        if (child.matches(".tag, .eyebrow, .card__icon")) head.append(child);
+      }
+      card.prepend(head);
+    }
+    head.append(createCardBookmark(
+      isHubCard ? `${link.pathname}${link.search}${link.hash}` : link.pathname,
+      card.querySelector("h2, h3")?.textContent?.trim() || link.textContent?.trim() || link.pathname
+    ));
+  });
+  document.querySelectorAll<HTMLAnchorElement>("a.card[href], a.home-feature[href], a.home-article[href], a.home-decision[href]").forEach((link) => {
+    if (link.origin !== location.origin) return;
+    const wrapper = document.createElement("div");
+    wrapper.className = "saveable-card";
+    if (link.classList.contains("home-article--featured")) wrapper.classList.add("home-article--featured");
+    link.before(wrapper);
+    wrapper.append(link, createCardBookmark(
+      `${link.pathname}${link.search}${link.hash}`,
+      link.querySelector("h2, h3, .home-feature__title, .home-article__title, .home-decision__title")?.textContent?.trim() || link.pathname
+    ));
+  });
+  syncBookmarkButtons();
+
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      window.location.assign("/search/?focus=1");
+    }
+  });
+
+  const progressBar = document.querySelector<HTMLElement>("[data-reading-progress] span");
+  if (progressBar) {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    };
+    let progressScheduled = false;
+    const scheduleProgress = () => {
+      if (progressScheduled) return;
+      progressScheduled = true;
+      requestAnimationFrame(() => { progressScheduled = false; updateProgress(); });
+    };
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress);
+    updateProgress();
+  }
+
+  document.querySelectorAll<HTMLElement>(".table-wrap").forEach((tableWrap) => {
+    const updateTableOverflow = () => {
+      const hasOverflow = tableWrap.scrollWidth > tableWrap.clientWidth + 1;
+      tableWrap.classList.toggle("has-overflow", hasOverflow);
+      tableWrap.classList.toggle(
+        "is-scrolled-end",
+        tableWrap.scrollLeft + tableWrap.clientWidth >= tableWrap.scrollWidth - 1
+      );
+      if (hasOverflow) {
+        if (!tableWrap.hasAttribute("tabindex")) {
+          tableWrap.tabIndex = 0;
+          tableWrap.dataset.scrollTabindexAdded = "true";
+        }
+        if (!tableWrap.hasAttribute("role")) {
+          tableWrap.setAttribute("role", "region");
+          tableWrap.dataset.scrollRoleAdded = "true";
+        }
+        if (!tableWrap.hasAttribute("aria-label")) {
+          const caption = tableWrap.querySelector("caption")?.textContent?.trim();
+          tableWrap.setAttribute("aria-label", caption || "Scrollable table");
+          tableWrap.dataset.scrollLabelAdded = "true";
+        }
+      } else {
+        if (tableWrap.dataset.scrollTabindexAdded) {
+          tableWrap.removeAttribute("tabindex");
+          delete tableWrap.dataset.scrollTabindexAdded;
+        }
+        if (tableWrap.dataset.scrollRoleAdded) {
+          tableWrap.removeAttribute("role");
+          delete tableWrap.dataset.scrollRoleAdded;
+        }
+        if (tableWrap.dataset.scrollLabelAdded) {
+          tableWrap.removeAttribute("aria-label");
+          delete tableWrap.dataset.scrollLabelAdded;
+        }
+      }
+    };
+    tableWrap.addEventListener("scroll", updateTableOverflow, { passive: true });
+    window.addEventListener("resize", updateTableOverflow);
+    updateTableOverflow();
+  });
+
+  const article = document.querySelector<HTMLElement>("article.article");
+  if (article && !article.closest(".hub-article-layout")) {
+    const main = document.querySelector<HTMLElement>("[data-article-tools='true']");
+    if (main && !article.querySelector(":scope > .article-page-tools [data-bookmark-button]") && !document.querySelector(".article-hero__aside [data-bookmark-button]")) {
+      const tools = document.createElement("div");
+      tools.className = "article-page-tools";
+      const bookmark = document.createElement("button");
+      bookmark.type = "button";
+      bookmark.className = "btn btn--ghost";
+      bookmark.dataset.bookmarkButton = "";
+      bookmark.dataset.bookmarkUrl = window.location.pathname;
+      bookmark.dataset.bookmarkTitle = main.dataset.pageTitle ?? document.title;
+      bookmark.setAttribute("aria-pressed", "false");
+      bookmark.textContent = "Save";
+      tools.append(bookmark);
+      article.prepend(tools);
+      syncBookmarkButtons();
+    }
+    if (main && !article.querySelector("[data-helpfulness]")) {
+      const helpfulness = document.createElement("section");
+      helpfulness.className = "helpfulness";
+      helpfulness.dataset.helpfulness = "";
+      helpfulness.setAttribute("aria-labelledby", "helpfulness-title");
+      const heading = document.createElement("h2");
+      heading.id = "helpfulness-title";
+      heading.textContent = "Was this useful?";
+      const intro = document.createElement("p");
+      intro.textContent = "Your response stays in this browser and is not submitted.";
+      const actions = document.createElement("div");
+      const status = document.createElement("p");
+      status.className = "helpfulness__status";
+      status.dataset.helpfulnessStatus = "";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      ["Yes", "Needs work"].forEach((label) => {
+        const vote = document.createElement("button");
+        vote.type = "button";
+        vote.className = "btn btn--ghost";
+        vote.dataset.helpfulnessVote = label.toLowerCase();
+        vote.textContent = label;
+        vote.addEventListener("click", () => {
+          actions.querySelectorAll<HTMLButtonElement>("button").forEach((otherVote) => {
+            otherVote.setAttribute("aria-pressed", String(otherVote === vote));
+            otherVote.disabled = true;
+          });
+          status.textContent = "Thanks for letting us know.";
+        });
+        actions.append(vote);
+      });
+      helpfulness.append(heading, intro, actions, status);
+      article.append(helpfulness);
+    }
+
+    const usedIds = new Set(Array.from(document.querySelectorAll<HTMLElement>("[id]")).map((element) => element.id));
+    article.querySelectorAll<HTMLHeadingElement>("h2").forEach((heading) => {
+      if (!heading.id) {
+        const baseId = heading.textContent?.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+        let id = baseId;
+        let suffix = 2;
+        while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+        heading.id = id;
+        usedIds.add(id);
+      }
+
+      if (heading.querySelector("[data-copy-heading-link]")) return;
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "copy-heading-link";
+      copyButton.dataset.copyHeadingLink = "";
+      copyButton.textContent = "Copy link";
+      copyButton.setAttribute("aria-label", `Copy link to ${heading.textContent?.trim()}`);
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#${heading.id}`);
+          copyButton.textContent = "Copied";
+        } catch (error) {
+          copyButton.textContent = "Copy failed";
+          console.error("Could not copy the heading link.", error);
+        }
+        window.setTimeout(() => { copyButton.textContent = "Copy link"; }, 2000);
+      });
+      heading.append(copyButton);
+    });
   }
 </script>
 

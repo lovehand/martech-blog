@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CrmCostMiniCalc from "../components/CrmCostMiniCalc.astro";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -33,15 +34,14 @@ const structuredData = {
         <p class="hero__lead">
           Compare CRM, email, analytics, and other marketing software with MarTech Blog. Our reviews, comparisons, guides, and free tools help you weigh the costs and trade-offs before you choose.
         </p>
-        <form class="search" id="search-form" role="search" action="/search/" method="get">
-          <label class="visually-hidden" for="q">Search reviews and guides</label>
-          <input id="q" name="q" type="search" placeholder="Search reviews and guides">
-          <button class="btn btn--primary" type="submit">Search</button>
-        </form>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="/best-tools/">Explore MarTech buying guides</a>
-          <a class="link-arrow" href="/reviews/">Read marketing software reviews <span aria-hidden="true">→</span></a>
+          <a class="btn btn--primary" href="/best-tools/">Explore buying guides</a>
         </div>
+        <form class="home-search" action="/search/" method="get" role="search">
+          <label class="visually-hidden" for="home-search">Search reviews and guides</label>
+          <input id="home-search" name="q" type="search" placeholder="Search reviews and guides" />
+          <button type="submit">Search <kbd>⌘K</kbd></button>
+        </form>
         <p class="home-hero__proof">Independent research, practical comparisons, and free planning tools</p>
       </div>
 
@@ -54,25 +54,13 @@ const structuredData = {
           fetchpriority="high"
         />
         <span class="home-feature__copy">
-          <span class="eyebrow">Featured checklist · CRM rollout</span>
+        <span class="eyebrow">Featured guide: CRM rollout</span>
           <span class="home-feature__title">Make your next CRM rollout easier to manage</span>
-          <span class="home-feature__link">Get the CRM implementation checklist <span aria-hidden="true">→</span></span>
+        <span class="home-feature__link">Read the CRM implementation checklist</span>
         </span>
       </a>
     </div>
   </section>
-
-  <nav class="home-start" aria-label="Explore MarTech Blog">
-    <div class="container">
-      <p class="home-start__label">What are you working on?</p>
-      <ul class="home-start__links">
-        <li><a href="/reviews/"><strong>Software reviews</strong><span>See strengths and limitations</span></a></li>
-        <li><a href="/comparisons/"><strong>MarTech comparisons</strong><span>Weigh options side by side</span></a></li>
-        <li><a href="/blog/"><strong>Marketing guides</strong><span>Plan, launch, and measure</span></a></li>
-        <li><a href="/tools/"><strong>Free marketing tools</strong><span>Work through the numbers</span></a></li>
-      </ul>
-    </div>
-  </nav>
 
   <section class="section section--soft" aria-labelledby="identity-hub">
     <div class="container">
@@ -87,12 +75,15 @@ const structuredData = {
         <a class="card" href="/comparisons/cdp-vs-identity-resolution-platforms/"><h3>CDP or dedicated identity platform?</h3><p>Understand what each approach does before adding another system.</p></a>
         <a class="card" href="/tools/identity-resolution-stack-estimator/"><h3>Plan your matching approach</h3><p>Explore identifier categories and privacy constraints for your use case.</p></a>
       </div>
-      <div class="prose">
-        <h3>What should you check before matching customer records?</h3>
-        <p>Start with the decision the match needs to support. A sales team combining account records has different requirements from a retailer connecting an email address to a purchase. List the identifiers you have, who can use them, and where the resulting records will go.</p>
-        <p>Ask what happens when two records are linked incorrectly or a real match is missed. Request a way to inspect, correct, or undo matches. Before using customer data in a pilot, involve the people responsible for privacy and security and agree on what data can be used.</p>
-        <p>A vendor's advertised match rate is not a forecast for your database. Ask how it defines a match, what sample it used, and how it checked the results. Our <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> explains the concepts and trade-offs.</p>
-      </div>
+      <p class="home-accordion-intro">Before connecting customer records, agree what a match is for and who can use the result.</p>
+      <details class="home-accordion">
+        <summary>What should you check before matching customer records?</summary>
+        <div class="prose">
+          <p>Start with the decision the match needs to support. A sales team combining account records has different requirements from a retailer connecting an email address to a purchase. List the identifiers you have, who can use them, and where the resulting records will go.</p>
+          <p>Ask what happens when two records are linked incorrectly or a real match is missed. Request a way to inspect, correct, or undo matches. Before using customer data in a pilot, involve the people responsible for privacy and security and agree on what data can be used.</p>
+          <p>A vendor's advertised match rate is not a forecast for your database. Ask how it defines a match, what sample it used, and how it checked the results. Our <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> explains the concepts and trade-offs.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -104,84 +95,81 @@ const structuredData = {
         <p>Start with the problem you need to solve. Compare software in our buying guides, or use a <a href="/tools/">free marketing calculator</a> to work through your own costs and assumptions.</p>
       </div>
       <div class="home-decision-list">
-        <a class="home-decision" href="/tools/crm-cost-calculator/">
-          <span class="home-decision__label">Free planning tool</span>
-          <span class="home-decision__title">Work out the cost of a CRM</span>
-          <span class="home-decision__detail">Compare your quotes, onboarding costs, contact growth, and renewals over three years.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
-        </a>
         <a class="home-decision" href="/best-tools/crm-software/">
-          <span class="home-decision__label">Choosing software</span>
-          <span class="home-decision__title">Find CRM software that fits your sales process</span>
+          <span class="home-decision__label">CRM software</span>
+          <span class="home-decision__title">Find CRM software for your sales process</span>
           <span class="home-decision__detail">Compare pipeline features, plan limits, and the work involved in getting started.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-decision" href="/best-tools/free-crm/">
-          <span class="home-decision__label">Comparing free plans</span>
-          <span class="home-decision__title">Explore free CRM software</span>
-          <span class="home-decision__detail">Check user limits, features, and the costs that may come with an upgrade.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-decision" href="/tools/martech-stack-cost-calculator/">
-          <span class="home-decision__label">Free planning tool</span>
-          <span class="home-decision__title">Estimate your marketing software costs</span>
-          <span class="home-decision__detail">Add recurring tool charges and paid seats to see a monthly and annual estimate.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/email-marketing/">
-          <span class="home-decision__label">Choosing software</span>
+          <span class="home-decision__label">Email marketing</span>
           <span class="home-decision__title">Choose an email marketing platform</span>
           <span class="home-decision__detail">Look beyond the starting price to contact limits, automation, and deliverability features.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/marketing-automation/">
-          <span class="home-decision__label">Choosing software</span>
+          <span class="home-decision__label">Marketing automation</span>
           <span class="home-decision__title">Compare marketing automation software</span>
           <span class="home-decision__detail">See which tools support your workflows, connect to your CRM, and fit your budget as you grow.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/analytics-attribution/">
-          <span class="home-decision__label">Measuring campaigns</span>
+          <span class="home-decision__label">Analytics and attribution</span>
           <span class="home-decision__title">Make sense of marketing analytics</span>
           <span class="home-decision__detail">Explore tools for web analytics, attribution, and campaign reporting.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/ai-marketing-tools/">
-          <span class="home-decision__label">Choosing software</span>
+          <span class="home-decision__label">AI marketing tools</span>
           <span class="home-decision__title">Find AI tools for marketing tasks</span>
           <span class="home-decision__detail">Choose tools for the work you actually do, with a close look at data rules and usage limits.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/seo-software/">
-          <span class="home-decision__label">Search research</span>
+          <span class="home-decision__label">SEO software</span>
           <span class="home-decision__title">Compare SEO software</span>
           <span class="home-decision__detail">Evaluate search research, site audits, reporting, and plan limits.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-decision" href="/best-tools/content-marketing-software/">
-          <span class="home-decision__label">Content operations</span>
+          <span class="home-decision__label">Content marketing</span>
           <span class="home-decision__title">Choose content marketing software</span>
           <span class="home-decision__detail">Find the right mix of publishing, planning, and measurement tools.</span>
-          <span class="home-decision__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="home-decision" href="/best-tools/identity-resolution-tools/">
+          <span class="home-decision__label">Customer data</span>
+          <span class="home-decision__title">Compare identity resolution platforms</span>
+          <span class="home-decision__detail">Review matching methods, data needs, and how teams manage errors.</span>
         </a>
       </div>
-      <div class="prose">
-        <h3>How do you choose marketing software?</h3>
-        <p>Write down the task you need the software to do, who will use it, and what success would look like. Then shortlist products that can handle that task. A longer feature list is less useful if your team cannot import its data, approve a campaign, or get the report it needs.</p>
-        <p>Test the same representative workflow with each option. For a CRM, that could mean importing a small set of approved sample records, assigning an owner, moving a deal, and exporting a report. For email software, try building a segment and checking how a subscriber enters and leaves it.</p>
-        <p>Give the people who will maintain the system a chance to take part. Ask what permissions they need, who can fix an error, and what happens when the original administrator leaves. The person approving the contract may not be the person handling the work each day.</p>
-        <h3>What should you include in the real cost?</h3>
-        <p>Start with the vendor's current quote for the right plan, billing period, users, and contact volume. Then ask about implementation, training, integrations, extra storage, support, and renewal terms. A low entry price can change once the people and features you need are included.</p>
-        <p>Check what happens as your list or team grows, and what it costs to export your data if you leave. The <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> can help you compare your own assumptions over three years. It is a planning aid, not a vendor quote or a prediction of future charges.</p>
-        <p>Before signing, ask the provider to confirm the plan limits and contract terms in writing. Our guides give you a starting point for that conversation; a current quote and a trial using your own requirements are more useful than a generic price comparison alone.</p>
-        <p>Keep a short record of each option so the people approving and running the system can compare:</p>
-        <ul>
-          <li>The quoted price and billing terms for the same expected number of users and contacts.</li>
-          <li>Required features, integration costs, and any limits that affect the job.</li>
-          <li>Unanswered questions, such as renewal terms or how to export your data.</li>
-        </ul>
-        <p>Consider the time your team has available after purchase, too. Someone will need to manage access, monitor integrations, and maintain your data. Ask whether onboarding covers those tasks, what support is included, and where you can find documentation after the sales process ends.</p>
-      </div>
+      <nav class="home-more-categories" aria-label="More software categories">
+        <strong>More categories:</strong>
+        <a href="/best-tools/free-crm/">Free CRM</a>
+        <a href="/best-tools/content-marketing-software/">Content marketing software</a>
+        <a href="/best-tools/abm-platforms/">Account-based marketing</a>
+        <a href="/best-tools/ecommerce-crm/">Ecommerce CRM</a>
+        <a href="/best-tools/webinar-platforms/">Webinar platforms</a>
+        <a href="/best-tools/customer-engagement-platforms/">Customer engagement</a>
+        <a href="/best-tools/crm-for-marketing-agencies/">CRM for marketing agencies</a>
+        <a href="/best-tools/crm-with-project-management/">CRM with project management</a>
+      </nav>
+      <CrmCostMiniCalc />
+      <p>Also <a href="/tools/martech-stack-cost-calculator/">estimate your marketing software costs</a>.</p>
+      <p class="home-accordion-intro">A useful shortlist starts with the work your team needs to do, not the longest feature list.</p>
+      <details class="home-accordion">
+        <summary>How do you choose marketing software and compare its real cost?</summary>
+        <div class="prose">
+          <h3>How do you choose marketing software?</h3>
+          <p>Write down the task you need the software to do, who will use it, and what success would look like. Then shortlist products that can handle that task. A longer feature list is less useful if your team cannot import its data, approve a campaign, or get the report it needs.</p>
+          <p>Test the same representative workflow with each option. For a CRM, that could mean importing a small set of approved sample records, assigning an owner, moving a deal, and exporting a report. For email software, try building a segment and checking how a subscriber enters and leaves it.</p>
+          <p>Give the people who will maintain the system a chance to take part. Ask what permissions they need, who can fix an error, and what happens when the original administrator leaves. The person approving the contract may not be the person handling the work each day.</p>
+          <h3>What should you include in the real cost?</h3>
+          <p>Start with the vendor's current quote for the right plan, billing period, users, and contact volume. Then ask about implementation, training, integrations, extra storage, support, and renewal terms. A low entry price can change once the people and features you need are included.</p>
+          <p>Check what happens as your list or team grows, and what it costs to export your data if you leave. The <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> can help you compare your own assumptions over three years. It is a planning aid, not a vendor quote or a prediction of future charges.</p>
+          <p>Before signing, ask the provider to confirm the plan limits and contract terms in writing. Our guides give you a starting point for that conversation; a current quote and a trial using your own requirements are more useful than a generic price comparison alone.</p>
+          <p>Keep a short record of each option so the people approving and running the system can compare:</p>
+          <ul>
+            <li>The quoted price and billing terms for the same expected number of users and contacts.</li>
+            <li>Required features, integration costs, and any limits that affect the job.</li>
+            <li>Unanswered questions, such as renewal terms or how to export your data.</li>
+          </ul>
+          <p>Consider the time your team has available after purchase, too. Someone will need to manage access, monitor integrations, and maintain your data. Ask whether onboarding covers those tasks, what support is included, and where you can find documentation after the sales process ends.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -193,65 +181,62 @@ const structuredData = {
           <h2 id="workflows">Put your marketing tools to work</h2>
           <p>Choosing software is only the start. Use these guides to plan a migration, set up campaigns, and understand what your reports are telling you.</p>
         </div>
-        <a class="link-arrow" href="/blog/">Browse marketing technology guides <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/blog/">Browse marketing technology guides</a>
       </div>
+      <a class="home-article home-article--featured" href="/blog/martech-stack-audit-checklist/">
+        <span class="home-article__topic">Featured guide · Marketing operations</span>
+        <span class="home-article__title">Audit your marketing technology stack</span>
+        <span class="home-article__detail">Review the tools, costs, ownership, and handoffs behind your marketing work.</span>
+      </a>
       <div class="home-article-list">
         <a class="home-article" href="/blog/crm-migration/">
           <span class="home-article__topic">CRM operations</span>
           <span class="home-article__title">Plan a CRM migration</span>
           <span class="home-article__detail">Map records, test the transfer, and plan for cutover and recovery.</span>
-          <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-article" href="/blog/email-deliverability-checklist/">
           <span class="home-article__topic">Email operations</span>
           <span class="home-article__title">Email deliverability checklist</span>
           <span class="home-article__detail">Check authentication, subscriber expectations, and monitoring before your next send.</span>
-          <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-article" href="/blog/google-search-console-monthly-review/">
           <span class="home-article__topic">Search measurement</span>
           <span class="home-article__title">A monthly Google Search Console review</span>
           <span class="home-article__detail">Use your search queries and page data to decide what to improve next.</span>
-          <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-article" href="/blog/utm-campaign-tracking-guide/">
           <span class="home-article__topic">Campaign measurement</span>
           <span class="home-article__title">A practical guide to UTM campaign tracking</span>
           <span class="home-article__detail">Build consistent campaign links and make your reports easier to read.</span>
-          <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-article" href="/blog/seo-content-writing/">
           <span class="home-article__topic">Search content</span>
           <span class="home-article__title">SEO content writing that answers the question</span>
           <span class="home-article__detail">Turn a search question into a useful, well-sourced page.</span>
-          <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-article" href="/blog/content-marketing-measurement/">
           <span class="home-article__topic">Content measurement</span>
           <span class="home-article__title">Measure what your content is doing</span>
           <span class="home-article__detail">Choose measures that help you make a specific decision.</span>
-          <span class="home-article__arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-article" href="/blog/social-media-campaign-examples/">
-          <span class="home-article__topic">Campaign ideas</span>
-          <span class="home-article__title">Social media campaign examples</span>
-          <span class="home-article__detail">Learn from real campaigns without assuming their results will be yours.</span>
-          <span class="home-article__arrow" aria-hidden="true">→</span>
         </a>
       </div>
-      <div class="prose">
-        <h3>How do you get more from the tools you already have?</h3>
-        <p>Before buying another platform, map the work across your existing systems. Note where a customer record starts, who changes it, and which reports depend on it. A missed handoff or an unclear field definition can cause trouble even when every integration is connected.</p>
-        <p>For a CRM migration, agree on the fields and records to move, clean a sample, and test the import before cutover. Keep a way to recover if the transfer fails. The <a href="/blog/crm-migration/">CRM migration guide</a> walks through mapping, reconciliation, and rollback planning.</p>
-        <p>For email campaigns, check sender authentication, consent, and your subscriber list before focusing on design. According to <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener noreferrer">Google's sender guidelines</a>, all senders to personal Gmail accounts need SPF or DKIM authentication. Senders delivering more than 5,000 messages a day to Gmail accounts have additional requirements, including SPF, DKIM, and DMARC. Check the current guidelines for the full conditions.</p>
-        <p>Review your sending practices and investigate delivery problems rather than assuming a tool can guarantee inbox placement. Our <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> helps you work through the setup.</p>
-        <p>Measurement needs the same care. <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener noreferrer">Google Analytics' UTM guidance</a> explains how campaign parameters appear in traffic reports and recommends consistent naming. An attributed conversion does not by itself prove a campaign caused the sale. Our <a href="/blog/utm-campaign-tracking-guide/">UTM guide</a> and <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> cover those different jobs.</p>
-        <p>For example, agree whether a campaign report is meant to show traffic, leads, or a change in sales before selecting a metric. Check for missing campaign tags and duplicate records, and keep the reporting period consistent when comparing results. If the underlying data is incomplete, say so when sharing the report.</p>
-      </div>
+      <p>Explore <a href="/blog/social-media-campaign-examples/">social media campaign examples</a>.</p>
+      <p class="home-accordion-intro">Before adding software, check whether a clearer process or a better use of existing tools will solve the same problem.</p>
+      <details class="home-accordion">
+        <summary>How do you get more from the tools you already have?</summary>
+        <div class="prose">
+          <p>Before buying another platform, map the work across your existing systems. Note where a customer record starts, who changes it, and which reports depend on it. A missed handoff or an unclear field definition can cause trouble even when every integration is connected.</p>
+          <p>For a CRM migration, agree on the fields and records to move, clean a sample, and test the import before cutover. Keep a way to recover if the transfer fails. The <a href="/blog/crm-migration/">CRM migration guide</a> walks through mapping, reconciliation, and rollback planning.</p>
+          <p>For email campaigns, check sender authentication, consent, and your subscriber list before focusing on design. According to <a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener noreferrer">Google's sender guidelines</a>, all senders to personal Gmail accounts need SPF or DKIM authentication. Senders delivering more than 5,000 messages a day to Gmail accounts have additional requirements, including SPF, DKIM, and DMARC. Check the current guidelines for the full conditions.</p>
+          <p>Review your sending practices and investigate delivery problems rather than assuming a tool can guarantee inbox placement. Our <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> helps you work through the setup.</p>
+          <p>Measurement needs the same care. <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener noreferrer">Google Analytics' UTM guidance</a> explains how campaign parameters appear in traffic reports and recommends consistent naming. An attributed conversion does not by itself prove a campaign caused the sale. Our <a href="/blog/utm-campaign-tracking-guide/">UTM guide</a> and <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> cover those different jobs.</p>
+          <p>For example, agree whether a campaign report is meant to show traffic, leads, or a change in sales before selecting a metric. Check for missing campaign tags and duplicate records, and keep the reporting period consistent when comparing results. If the underlying data is incomplete, say so when sharing the report.</p>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="comparisons">
+  <section class="section home-comparisons" aria-labelledby="comparisons">
     <div class="container">
       <div class="section__row">
         <div class="section__head">
@@ -259,37 +244,45 @@ const structuredData = {
           <h2 id="comparisons">Compare marketing software side by side</h2>
           <p>Our marketing technology comparisons look at features, setup, and costs so you can see which differences matter to your team.</p>
         </div>
-        <a class="link-arrow" href="/comparisons/">Browse MarTech comparisons <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/comparisons/">Browse MarTech comparisons</a>
+      </div>
+      <div class="home-comparison-spotlight" aria-label="HubSpot versus Salesforce comparison">
+        <div class="home-comparison-spotlight__side">
+          <h3>HubSpot</h3>
+          <p>Consider the breadth of its CRM suite and the setup your team needs.</p>
+        </div>
+        <div class="home-comparison-spotlight__side">
+          <h3>Salesforce</h3>
+          <p>Consider customization, administration, and the processes you need to support.</p>
+        </div>
+        <a class="home-comparison-spotlight__link" href="/comparisons/hubspot-vs-salesforce/">
+          <span>Compare HubSpot and Salesforce side by side</span><span aria-hidden="true">Read the comparison</span>
+        </a>
       </div>
       <div class="home-comparison-list">
-        <a class="home-comparison" href="/comparisons/hubspot-vs-salesforce/">
-          <span class="home-comparison__title">HubSpot vs Salesforce</span>
-          <span class="home-comparison__detail">Weigh ease of setup, customization, and costs for your sales team.</span>
-          <span class="home-comparison__arrow" aria-hidden="true">→</span>
-        </a>
         <a class="home-comparison" href="/comparisons/activecampaign-vs-hubspot/">
           <span class="home-comparison__title">ActiveCampaign vs HubSpot</span>
           <span class="home-comparison__detail">See how an automation-focused platform stacks up against a broader CRM suite.</span>
-          <span class="home-comparison__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-comparison" href="/comparisons/semrush-vs-ahrefs/">
           <span class="home-comparison__title">Semrush vs Ahrefs</span>
           <span class="home-comparison__detail">Compare SEO research tools, reporting, and plan costs.</span>
-          <span class="home-comparison__arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-comparison" href="/comparisons/mailchimp-vs-klaviyo/">
           <span class="home-comparison__title">Mailchimp vs Klaviyo</span>
           <span class="home-comparison__detail">Compare email plans, audience limits, and ecommerce workflows.</span>
-          <span class="home-comparison__arrow" aria-hidden="true">→</span>
         </a>
       </div>
-      <div class="prose">
-        <h3>What makes a useful software comparison?</h3>
-        <p>A useful comparison helps you rule products in or out for a particular job. Start with the workflow that matters most, then check the plan that supports it. A feature shown on a vendor's website may be limited to a higher tier, an add-on, or a particular number of users.</p>
-        <p>Look at what you would give up as well as what you gain. One CRM may fit a small team's existing process, while another may offer more customization that requires more administration. A simpler email platform may be enough for a newsletter, while a store may need customer and order data in its campaigns.</p>
-        <p>Our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a> comparison covers CRM trade-offs. For email and ecommerce, start with <a href="/comparisons/mailchimp-vs-klaviyo/">Mailchimp vs Klaviyo</a>. Use the sources and dates on each page, then check current terms with the providers before making a decision.</p>
-        <p>If both options look suitable, ask each vendor to show the same scenario using your requirements. Include a difficult case, such as a duplicate record, a permission change, or a report with missing data. Compare the work your team must do after the demonstration, not only what the presenter can show.</p>
-      </div>
+      <p class="home-accordion-intro">Compare the plan and workflow you would actually use, and keep the setup work in view.</p>
+      <details class="home-accordion">
+        <summary>What makes a useful software comparison?</summary>
+        <div class="prose">
+          <p>A useful comparison helps you rule products in or out for a particular job. Start with the workflow that matters most, then check the plan that supports it. A feature shown on a vendor's website may be limited to a higher tier, an add-on, or a particular number of users.</p>
+          <p>Look at what you would give up as well as what you gain. One CRM may fit a small team's existing process, while another may offer more customization that requires more administration. A simpler email platform may be enough for a newsletter, while a store may need customer and order data in its campaigns.</p>
+          <p>Our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a> comparison covers CRM trade-offs. For email and ecommerce, start with <a href="/comparisons/mailchimp-vs-klaviyo/">Mailchimp vs Klaviyo</a>. Use the sources and dates on each page, then check current terms with the providers before making a decision.</p>
+          <p>If both options look suitable, ask each vendor to show the same scenario using your requirements. Include a difficult case, such as a duplicate record, a permission change, or a report with missing data. Compare the work your team must do after the demonstration, not only what the presenter can show.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -300,14 +293,20 @@ const structuredData = {
         <h2 id="method">How we research our recommendations</h2>
       </div>
       <div class="home-method__copy">
-        <p>MarTech Blog is founded and written by <a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, a Performance Marketing Specialist at Stirista. His <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a> describes more than 10 years of experience in B2B performance marketing and marketing technology. His background informs the questions he brings to software research; it does not, by itself, prove that a particular product was tested.</p>
+        <p class="home-accordion-intro">Our product pages distinguish documented evidence from conclusions and reader-run exercises.</p>
+        <details class="home-accordion">
+          <summary>Read how we research software</summary>
+          <div class="prose">
+          <p>MarTech Blog is founded and written by <a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, a Performance Marketing Specialist at Stirista. His <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a> describes more than 10 years of experience in B2B performance marketing and marketing technology. His background informs the questions he brings to software research; it does not, by itself, prove that a particular product was tested.</p>
         <p>Our reviews and comparisons consider features, costs, integrations, and the teams each product may suit. Research can include vendor documentation and published pricing. Check the method on each page to see what evidence supports its conclusions and whether hands-on work is documented.</p>
         <p>For example, our <a href="/reviews/webflow/">Webflow review</a> and <a href="/reviews/thinkific/">Thinkific review</a> explain that the author has no records of a hands-on test for those articles. Their suggested trial exercises are for readers to try, not claims about completed tests.</p>
         <p>We use vendor sources to check product information, but plans and prices can change. A page's update date does not guarantee that every fact was rechecked on that date. Look for the source and pricing-check date, and confirm the details and your quote with the provider.</p>
         <p>Vendors cannot pay for placement, review a draft, or approve a verdict. Some pages use editorial scores; a score is an opinion, not proof of an independent product test or a substitute for your own requirements. Read the limitations and alternatives alongside it.</p>
         <p>If you find a mistake, send the page address and a supporting source through our <a href="/contact/">contact page</a>. The linked issue tracker is public, so please keep private information out of your report. You can also read the full <a href="/editorial-policy/">editorial policy</a> and <a href="/reviews/">software reviews</a>.</p>
         <p>Homepage updated <time datetime="2026-12-21">December 21, 2026</time>.</p>
-        <a class="link-arrow" href="/about/#research-process">See how we research software <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="/about/#research-process">See the full research process</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>

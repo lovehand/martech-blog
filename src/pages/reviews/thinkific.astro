@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
@@ -19,33 +22,103 @@ const structuredData = {
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   about: { "@type": "Thing", name: "Thinkific" }
 };
+const reviewTocItems = [
+  {
+    "id": "who-is-thinkific-a-good-fit-for",
+    "label": "Who is Thinkific a good fit for?"
+  },
+  {
+    "id": "what-should-you-verify-in-a-trial",
+    "label": "What should you verify in a trial?"
+  },
+  {
+    "id": "which-learning-problem-are-you-trying-to-solve",
+    "label": "Which learning problem are you trying to solve?"
+  },
+  {
+    "id": "how-much-does-thinkific-cost",
+    "label": "How much does Thinkific cost?"
+  },
+  {
+    "id": "how-do-course-creation-and-assessments-work",
+    "label": "How do course creation and assessments work?"
+  },
+  {
+    "id": "what-should-teams-check-about-the-learner-experience",
+    "label": "What should teams check about the learner experience?"
+  },
+  {
+    "id": "how-do-communities-and-memberships-fit",
+    "label": "How do communities and memberships fit?"
+  },
+  {
+    "id": "how-do-sales-payments-and-reporting-work-together",
+    "label": "How do sales, payments and reporting work together?"
+  },
+  {
+    "id": "what-should-a-migration-plan-include",
+    "label": "What should a migration plan include?"
+  },
+  {
+    "id": "when-might-another-setup-fit-better",
+    "label": "When might another setup fit better?"
+  },
+  {
+    "id": "what-are-the-main-trade-offs",
+    "label": "What are the main trade-offs?"
+  },
+  {
+    "id": "how-should-you-evaluate-thinkific-before-migrating",
+    "label": "How should you evaluate Thinkific before migrating?"
+  },
+  {
+    "id": "frequently-asked-questions",
+    "label": "Frequently asked questions"
+  },
+  {
+    "id": "next-step",
+    "label": "Next step"
+  },
+  {
+    "id": "methodology",
+    "label": "How this review was researched"
+  }
+];
+
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
+  <section class="page-hero article-hero">
+  <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Thinkific</span></nav>
     <span class="eyebrow">Software review</span>
     <h1>Thinkific review: pricing, course creation and trade-offs</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">Thinkific is worth considering if you want to sell and deliver courses without building a learning platform from scratch. Check the cost of the plan that supports your reporting, branding and learner requirements, not just its entry price.</p>
-    <EvaluationCallout />
 
-    <p>This review draws on Thinkific's published plan details, checked December 17, 2026. The author has no records of a hands-on test for this article. Features and prices can change; verify your own course workflow in a trial.</p>
-  </div></section>
-  <section class="section"><div class="container article-layout article-layout--single"><article class="article prose">
-    <h2>Who is Thinkific a good fit for?</h2>
-    <p>Thinkific suits creators and businesses that need a place to organize lessons, take payments and give learners access to courses. It can also be relevant for customer education, provided its learning, reporting and integration options match the way your team works.</p>
+
+
+    <p><a href="#methodology">How this review was researched</a></p>
+  </div>
+  <ReviewHeroAside title={title} checked="This review draws on Thinkific's published plan details, checked December 17, 2026. The author has no records of a hands-on test for this article. Features and prices can change; verify your own course workflow in a trial." pricingUrl="https://www.thinkific.com/pricing/" />
+  </div>
+</section>
+  <section class="section"><div class="container article-layout"><ArticleToc items={reviewTocItems} /><article class="article prose">
+    <h2 id="who-is-thinkific-a-good-fit-for">Who is Thinkific a good fit for?</h2>
+    <div class="verdict-box" id="verdict"><dl><div class="verdict-box__item"><dt>Review summary</dt><dd><p>Thinkific suits creators and businesses that need a place to organize lessons, take payments and give learners access to courses. It can also be relevant for customer education, provided its learning, reporting and integration options match the way your team works.</p></dd></div></dl></div>
     <p>Be more cautious if you need detailed enterprise training controls on a small budget. Thinkific lists capabilities such as single sign-on, SCORM support and custom analytics dashboards under its Plus offering, so confirm the full requirements and quote before committing.</p>
-    <h2>What should you verify in a trial?</h2>
+    <h2 id="what-should-you-verify-in-a-trial">What should you verify in a trial?</h2>
     <p>The published plan details describe course creation, assessments and certificates, but the author has no records of building a course in Thinkific for this review. Test one representative lesson and assessment in a trial before migrating existing content.</p>
     <p>Your content preparation, assessment requirements and experience with the platform will affect setup time. Treat any workflow suggestions on this page as evaluation steps, not observations from an independent product test.</p>
     <p>The distinction between building and preparing a course is important. A platform can organize finished videos and worksheets, but it does not decide what learners need to know or verify whether your material is accurate. Budget separately for writing, recording, accessibility, assessment design and support after launch.</p>
-    <h2>Which learning problem are you trying to solve?</h2>
+    <h2 id="which-learning-problem-are-you-trying-to-solve">Which learning problem are you trying to solve?</h2>
     <p>A paid course for individual customers, a customer onboarding academy and an internal certification program can all involve lessons and quizzes. They do not necessarily need the same purchase experience, permissions or reporting. Start with the people who will learn, the action you want them to complete and the team responsible for helping them.</p>
     <p>A solo creator may prioritize an easy checkout and a manageable subscription. A software company may care more about inviting customer teams, knowing who completed a course and keeping learning content current after product changes. A regulated training program may need evidence and controls that require a deeper review or a different platform.</p>
     <p>Write those requirements before comparing plans. Mark each as essential, useful or optional; include the owner and the evidence you need from a trial. This prevents a long feature list from hiding the one missing capability that would make your course difficult to operate.</p>
-    <h2>How much does Thinkific cost?</h2>
+    <h2 id="how-much-does-thinkific-cost">How much does Thinkific cost?</h2>
     <p><a href="https://www.thinkific.com/pricing/">Thinkific's pricing page</a>, checked December 17, lists the following US-dollar subscription prices. Annual rates are monthly equivalents billed annually. Check checkout for taxes, payment fees and any add-ons.</p>
+
+    <MonthlyCostBars title="Monthly plan costs" description={"Monthly billing; annual billing and plan allowances differ."} items={[{"label":"Start","amount":109,"display":"$109/month"},{"label":"Grow","amount":219,"display":"$219/month"},{"label":"Expand","amount":499,"display":"$499/month"}]} />
     <div class="table-wrap"><table><thead><tr><th scope="col">Plan</th><th scope="col">Monthly billing</th><th scope="col">Annual billing</th><th scope="col">What to check</th></tr></thead><tbody>
       <tr><th scope="row">Start</th><td>$109/month</td><td>$82/month</td><td>Courses, quizzes, assignments, certificates and a custom domain.</td></tr>
       <tr><th scope="row">Grow</th><td>$219/month</td><td>$164/month</td><td>Branding removal, student engagement reports, API and webhooks.</td></tr>
@@ -57,7 +130,7 @@ const structuredData = {
     <p>Start with the plan that supports your required learners, administrators and reports. Add payment processing, any third-party email or analytics tools, domain costs and the time needed to migrate and maintain content. If you are selling to organizations, include the work of invoicing, assigning seats and answering learner questions.</p>
     <p>Thinkific's pricing comparison lists different video bandwidth allowances by plan. Before choosing, estimate the number of learners, the amount of video they will watch and whether they are likely to revisit lessons. Ask the vendor how usage is measured and what happens if your actual traffic exceeds the allowance.</p>
     <p>Check how an annual commitment affects cash flow as well as the monthly equivalent. A lower displayed monthly figure does not mean you pay month to month. For a first launch, compare the flexibility of monthly billing with the annual price and the cost of switching later.</p>
-    <h2>How do course creation and assessments work?</h2>
+    <h2 id="how-do-course-creation-and-assessments-work">How do course creation and assessments work?</h2>
     <p>Thinkific's product information describes a visual course builder and lessons containing video, multimedia and discussions. Verify the chapter-and-lesson organization and the features your course needs in your own trial.</p>
     <p>Start includes quizzes, assignments and completion certificates in the current plan comparison. Before choosing it, build the assessment you actually need: test question types, learner feedback, manual grading, completion requirements and the certificate experience with a second account.</p>
     <p>If you already use an external course-authoring tool, verify how your content transfers. A video or PDF upload is not the same requirement as SCORM tracking; Thinkific places SCORM support in Plus.</p>
@@ -65,29 +138,29 @@ const structuredData = {
     <p>Use an assessment with the same complexity as your real course. Try a passing submission, a failing submission and a learner who stops partway through. Review what feedback appears, how a learner resumes and what an instructor can see. For assignments, check who reviews submissions and how feedback reaches the learner.</p>
     <p>For a certificate, agree on exactly what completion means. It could mean viewing every lesson, passing a quiz or having an assignment reviewed. Do not promise an automated credential until you have tested your actual criteria and confirmed whether staff must intervene. A certificate of completion is not necessarily a professional accreditation.</p>
     <p>Try editing a lesson after a learner has started. Your team should know whether existing learners see the revision, whether prior progress is affected and how you will communicate a material change. Record what you observe; the answer can depend on the configuration and the type of content.</p>
-    <h2>What should teams check about the learner experience?</h2>
+    <h2 id="what-should-teams-check-about-the-learner-experience">What should teams check about the learner experience?</h2>
     <p>Thinkific's product information describes a learner dashboard and course player. Use your own trial to check a learner's path from purchase and enrollment to watching a lesson, submitting work and returning later on a phone.</p>
     <p>For customer or employee training, also test administrator permissions, how learners are enrolled and removed, and the reports available to the people responsible for completion. Grow lists bulk enrollment and engagement reports; verify your exact reporting and export needs rather than assuming every plan supports them.</p>
     <h3>What makes a course usable on different devices?</h3>
     <p>A course may be technically available on a phone but still be hard to use. Check the size of text, navigation, downloadable files and any embedded exercise with the devices your learners actually use. If a lesson depends on a spreadsheet or long document, explain whether a larger screen is recommended.</p>
     <p>Review captions, transcripts, keyboard navigation and the accessibility of your own uploaded materials. The platform and the course author share responsibility for different parts of the experience. Ask a learner to find a lesson, pause it and return later without help; the points where they hesitate are useful observations for your launch checklist.</p>
     <p>Also make the support route clear. A learner who cannot sign in or find a receipt needs a named contact and a reasonable process for getting help. Test the messages sent after enrollment, a password reset and course completion using an account that is not an administrator.</p>
-    <h2>How do communities and memberships fit?</h2>
+    <h2 id="how-do-communities-and-memberships-fit">How do communities and memberships fit?</h2>
     <p>Thinkific lists communities and paid memberships in its plan comparison. The published allowances differ: Start lists one community, Grow three and Expand ten. Check the associated space limits and current terms if you plan to separate cohorts, clients or topics.</p>
     <p>A community is not automatically valuable because a course includes one. Decide what members can ask, who will respond and how the team will handle private customer information. A small, well-moderated discussion around a specific course can be more useful than an empty general forum.</p>
     <p>Before selling a recurring membership, test how enrollment, cancellation and access changes work. Explain the learning content and support members receive, then check whether your team can deliver that promise after the initial launch. Pricing and platform features cannot substitute for an operating plan.</p>
-    <h2>How do sales, payments and reporting work together?</h2>
+    <h2 id="how-do-sales-payments-and-reporting-work-together">How do sales, payments and reporting work together?</h2>
     <p>The vendor lists bundles, upsells, payment plans and subscriptions on Start. Grow adds B2B sales and invoicing in the published comparison. Availability and payment terms can depend on your business and location, so confirm supported payment methods, fees, tax handling and refunds before announcing an offer.</p>
     <p>Map a real sale from the first click to learner access. For an individual buyer, test the checkout confirmation and receipt. For an organization buying seats, check who receives the invoice, who assigns learners and how an administrator replaces a learner. Use test transactions or vendor-provided test procedures rather than guessing from a product tour.</p>
     <p>Decide what you want to measure before wiring reports together. Purchases, enrollments, lesson starts, completions and support requests answer different questions. Give each metric a definition and an owner, and check whether your plan provides the report or export needed. A completion count alone does not prove that the course changed behavior or business results.</p>
-    <h2>What should a migration plan include?</h2>
+    <h2 id="what-should-a-migration-plan-include">What should a migration plan include?</h2>
     <p>Inventory the courses, files, learners and access rules in the existing system. For every course, list its public URL, lesson order, downloadable materials, assessment and certificate requirements. Identify content that is out of date before moving it; copying an old course unchanged can transfer confusion to the new platform.</p>
     <p>Run a small pilot with a course owner and a few representative learners. Reconcile who should have access, compare sample lessons with the source and verify how the team will handle unfinished courses. If you need to import learner progress or assessment history, ask Thinkific to demonstrate the supported process and its limits.</p>
     <p>Plan the cutover and a way to resolve exceptions. Tell learners where to sign in, what happens to existing access and who can help. Keep a record of source and destination URLs, validate any redirects you control, and avoid removing the old access path until the transition has been checked and approved.</p>
-    <h2>When might another setup fit better?</h2>
+    <h2 id="when-might-another-setup-fit-better">When might another setup fit better?</h2>
     <p>If you only need to distribute a short guide to a small group, a full course platform may add unnecessary cost and administration. Compare the learner experience, support load and reporting needs with a simpler delivery method. If you need a branded academy with formal enterprise controls, ask for a demonstration and written quote rather than assuming an entry plan will be sufficient.</p>
     <p>An all-in-one marketing platform can be attractive when email, funnels and a basic course live in one account. A dedicated course platform may be a better fit when assessment, learner management or course operations drive the decision. Test the workflow that matters most; neither approach is automatically the right choice for every team.</p>
-    <h2>What are the main trade-offs?</h2>
+    <h2 id="what-are-the-main-trade-offs">What are the main trade-offs?</h2>
     <div class="table-wrap"><table><thead><tr><th scope="col">Potential benefit</th><th scope="col">Trade-off to investigate</th></tr></thead><tbody>
       <tr><td>Course delivery and commerce in one platform.</td><td>Check payment availability and the fees that apply to your business and customers.</td></tr>
       <tr><td>Quizzes, assignments and certificates on Start.</td><td>Confirm the assessment and grading workflow you need.</td></tr>
@@ -95,7 +168,7 @@ const structuredData = {
       <tr><td>Custom domain and site builder.</td><td>Removing Thinkific branding is listed on Grow and above.</td></tr>
       <tr><td>Enterprise learning features are available.</td><td>SSO and SCORM are listed under Plus; request a quote.</td></tr>
     </tbody></table></div>
-    <h2>How should you evaluate Thinkific before migrating?</h2>
+    <h2 id="how-should-you-evaluate-thinkific-before-migrating">How should you evaluate Thinkific before migrating?</h2>
     <ol>
       <li><strong>Choose a representative course.</strong> Include a mix of video, downloadable materials and the assessment type your learners need.</li>
       <li><strong>Test enrollment and payment.</strong> Follow the buyer journey with the payment methods, currencies and regions relevant to you.</li>
@@ -104,14 +177,15 @@ const structuredData = {
       <li><strong>Price the full operation.</strong> Include subscription, payment processing, any add-ons and migration work.</li>
     </ol>
     <p>For another perspective on a platform that includes course features, see my <a href="/reviews/systeme-io/">Systeme.io review</a>.</p>
-    <h2>Frequently asked questions</h2>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
     <h3>Does Thinkific have a free trial?</h3><p>Thinkific advertises a free trial on its pricing page. Check its current terms and duration before starting.</p>
     <h3>Can you issue course certificates?</h3><p>Thinkific lists completion certificates on Start and higher plans. Test the design and completion requirements for your course.</p>
     <h3>Can you remove Thinkific branding?</h3><p>The vendor lists branding removal on Grow and higher plans. Check the details for each customer-facing surface you use.</p>
     <h3>Does Thinkific support SCORM?</h3><p>The current pricing comparison lists SCORM support under Plus. Confirm your particular package and tracking requirements with Thinkific.</p>
     <h3>Is Thinkific suitable for a first course?</h3><p>It may be, if you need a hosted course and commerce setup and the cost fits your budget. Build a sample lesson and compare the complete cost with your alternatives first.</p>
-    <h2>Next step</h2>
+    <h2 id="next-step">Next step</h2>
     <p>Check <a href="https://www.thinkific.com/pricing/">Thinkific's current plan comparison</a>, then trial the course, payment and reporting workflow your business actually needs.</p>
+  <section aria-labelledby="methodology"><h2 id="methodology">How this review was researched</h2><EvaluationCallout /></section>
   <AuthorBio />
     </article></div></section>
 </BaseLayout>

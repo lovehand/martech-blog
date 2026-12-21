@@ -1,0 +1,67 @@
+<section class="crm-mini" aria-labelledby="crm-mini-title" data-crm-mini>
+  <div class="crm-mini__intro">
+    <p class="eyebrow">Plan with your own quote</p>
+    <h3 id="crm-mini-title">What might a CRM cost over three years?</h3>
+    <p>Adjust these example assumptions to match your quote. The estimate is not vendor pricing.</p>
+    <a class="link-arrow" href="/tools/crm-cost-calculator/">Open the full CRM cost calculator</a>
+  </div>
+  <form class="crm-mini__form" data-crm-mini-form>
+    <label>Paid seats <output for="mini-seats">12</output>
+      <input id="mini-seats" name="seats" type="range" min="1" max="200" step="1" value="12" />
+    </label>
+    <label>Monthly price per seat <output for="mini-price">$35</output>
+      <input id="mini-price" name="price" type="range" min="0" max="500" step="1" value="35" />
+    </label>
+    <label>One-time onboarding <output for="mini-setup">$1,000</output>
+      <input id="mini-setup" name="setup" type="range" min="0" max="25000" step="250" value="1000" />
+    </label>
+    <label>Annual renewal uplift <output for="mini-increase">5%</output>
+      <input id="mini-increase" name="increase" type="range" min="0" max="30" step="1" value="5" />
+    </label>
+    <p class="crm-mini__result" data-crm-mini-result aria-live="polite">Enable JavaScript to calculate this estimate.</p>
+    <div class="crm-mini__bar" data-crm-mini-bar role="img" aria-label="Three-year estimate breakdown">
+      <span data-cost="base"></span><span data-cost="setup"></span><span data-cost="renewal"></span>
+    </div>
+    <div class="crm-mini__legend" aria-hidden="true">
+      <span><i data-color="base"></i>Base subscription</span>
+      <span><i data-color="setup"></i>Onboarding</span>
+      <span><i data-color="renewal"></i>Renewal uplift</span>
+    </div>
+  </form>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-crm-mini]").forEach((calculator) => {
+    const form = calculator.querySelector<HTMLFormElement>("[data-crm-mini-form]");
+    const result = calculator.querySelector<HTMLElement>("[data-crm-mini-result]");
+    const bar = calculator.querySelector<HTMLElement>("[data-crm-mini-bar]");
+    if (!form || !result || !bar) return;
+
+    const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    const updateEstimate = () => {
+      const inputs = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="range"]'));
+      const fields = new FormData(form);
+      const seats = Number(fields.get("seats"));
+      const price = Number(fields.get("price"));
+      const setup = Number(fields.get("setup"));
+      const uplift = Number(fields.get("increase")) / 100;
+      inputs.forEach((input) => {
+        const output = form.querySelector<HTMLOutputElement>(`output[for="${input.id}"]`);
+        if (output) output.value = input.name === "increase" ? `${input.value}%` : input.name === "seats" ? input.value : currency.format(Number(input.value));
+      });
+      const annualBase = seats * price * 12;
+      const years = [annualBase + setup, annualBase * (1 + uplift), annualBase * (1 + uplift) ** 2];
+      const base = annualBase * 3;
+      const renewal = years[1] + years[2] - annualBase * 2;
+      const total = years.reduce((sum, year) => sum + year, 0);
+      result.textContent = `Year 1: ${currency.format(years[0])}; Year 2: ${currency.format(years[1])}; Year 3: ${currency.format(years[2])}. Three-year total: ${currency.format(total)}.`;
+      for (const [name, amount] of Object.entries({ base, setup, renewal })) {
+        const segment = bar.querySelector<HTMLElement>(`[data-cost="${name}"]`);
+        if (segment) segment.style.width = `${total > 0 ? amount / total * 100 : 0}%`;
+      }
+      bar.setAttribute("aria-label", `Three-year breakdown: ${currency.format(base)} base subscription, ${currency.format(setup)} onboarding, and ${currency.format(renewal)} renewal uplift.`);
+    };
+    form.addEventListener("input", updateEstimate);
+    updateEstimate();
+  });
+</script>

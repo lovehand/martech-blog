@@ -1,40 +1,91 @@
 ---
 interface Props {
-  items: { id: string; label: string }[];
+  items?: { id: string; label: string }[];
 }
 
-const { items } = Astro.props;
+const { items = [] } = Astro.props;
 ---
 
-<aside class="toc toc--expandable" aria-label="On this page">
-  <details class="toc__inner" open>
-    <summary>On this page</summary>
-    <ol>
+<aside class="toc is-mobile-enhanced" aria-label="On this page" data-article-toc>
+  <div class="toc__inner">
+    <p>On this page</p>
+    <ol data-toc-list>
       {items.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
     </ol>
-  </details>
+    <p class="toc__reading-time">Reading time left: <span data-reading-left>Calculating</span></p>
+  </div>
 </aside>
 
-<style>
-  summary {
-    margin-bottom: var(--space-2);
-    color: var(--c-ink);
-    cursor: pointer;
-    font-size: var(--fs-xs);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+<details class="toc-mobile" data-article-toc>
+  <summary>On this page</summary>
+  <ol data-toc-list>
+    {items.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}
+  </ol>
+  <p class="toc__reading-time">Reading time left: <span data-reading-left>Calculating</span></p>
+</details>
 
-  @media (min-width: 1100px) {
-    .toc__inner {
-      max-height: calc(100vh - 112px);
-      overflow-y: auto;
+<script>
+  document.querySelectorAll<HTMLElement>("[data-article-toc]").forEach((toc) => {
+    const list = toc.querySelector<HTMLOListElement>("[data-toc-list]");
+    const article = document.querySelector<HTMLElement>("article.article");
+    if (!list || !article) return;
+
+    if (!list.children.length) {
+      const headings = Array.from(article.querySelectorAll<HTMLHeadingElement>("h2"));
+      const usedIds = new Set(
+        Array.from(document.querySelectorAll<HTMLElement>("[id]")).map((element) => element.id)
+      );
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          const label = Array.from(heading.childNodes)
+            .filter((node) => !(node instanceof Element && node.matches("[data-copy-heading-link]")))
+            .map((node) => node.textContent)
+            .join("")
+            .trim();
+          const baseId = label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `section-${index + 1}`;
+          let id = baseId;
+          let suffix = 2;
+          while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+          heading.id = id;
+          usedIds.add(id);
+        }
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `#${heading.id}`;
+        link.textContent = Array.from(heading.childNodes)
+          .filter((node) => !(node instanceof Element && node.matches("[data-copy-heading-link]")))
+          .map((node) => node.textContent)
+          .join("")
+          .trim() || `Section ${index + 1}`;
+        list.append(item);
+        item.append(link);
+      });
     }
-  }
 
-  @media (max-width: 1099px) {
-    .toc--expandable { display: block; }
-    .toc__inner { position: static; }
-  }
-</style>
+    const readingLabel = toc.querySelector<HTMLElement>("[data-reading-left]");
+    const totalWords = (article.textContent ?? "").trim().split(/\s+/).filter(Boolean).length;
+    const totalMinutes = Math.max(1, Math.ceil(totalWords / 220));
+    const updateReadingTime = () => {
+      if (!readingLabel) return;
+      const bounds = article.getBoundingClientRect();
+      const articleTop = window.scrollY + bounds.top;
+      const articleHeight = Math.max(1, article.offsetHeight);
+      const progress = Math.min(1, Math.max(0, (window.scrollY + window.innerHeight * 0.3 - articleTop) / articleHeight));
+      const remaining = Math.max(0, Math.ceil(totalMinutes * (1 - progress)));
+      readingLabel.textContent = `~${remaining} min`;
+    };
+
+    let updateQueued = false;
+    const scheduleUpdate = () => {
+      if (updateQueued) return;
+      updateQueued = true;
+      window.requestAnimationFrame(() => {
+        updateQueued = false;
+        updateReadingTime();
+      });
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    updateReadingTime();
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  items: { label: string; amount: number; display: string }[];
+}
+
+const { title, description, items } = Astro.props;
+const maximum = Math.max(0, ...items.map(({ amount }) => amount));
+---
+
+<section class="monthly-costs" aria-label={title}>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <ul>
+    {items.map(({ label, amount, display }) => (
+      <li>
+        <div class="monthly-costs__label"><span>{label}</span><strong>{display}</strong></div>
+        <div class="monthly-costs__track" aria-hidden="true"><span style={`width: ${maximum ? amount / maximum * 100 : 0}%`}></span></div>
+      </li>
+    ))}
+  </ul>
+</section>

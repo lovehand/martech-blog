@@ -1,5 +1,18 @@
+---
+import { author, authorDescription } from "../data/author";
+---
+
 <aside class="callout author-bio" aria-label="About the author">
-  <h2>About the Author: Kurma Prasad</h2>
-  <p><strong>Kurma Prasad</strong> founded <strong>MarTech.blog</strong> in June 2026 and is a Performance Marketing Specialist at B2B data and identity platform <strong>Stirista</strong>. His <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a> describes more than 10 years of experience and lists earlier roles in performance marketing, digital marketing, and SEO. He writes the site's software evaluations and distinguishes published-source research from documented hands-on testing.</p>
-  <p><em>Connect with Kurma on <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</em></p>
+  <div class="author-bio__avatar" aria-hidden="true">KP</div>
+  <div class="author-bio__content">
+    <p class="author-bio__eyebrow">About the author</p>
+    <p class="author-bio__name"><a href={author.path} rel="author">{author.name}</a></p>
+    <p class="author-bio__role">Founder &amp; Lead Reviewer, MarTech Blog · Performance Marketing Specialist at Stirista</p>
+    <p class="author-bio__text">{authorDescription}</p>
+    <nav class="author-bio__links" aria-label="Author links">
+      <a href={author.path}>More by Kurma &#8594;</a>
+      <a href="/editorial-policy/">Editorial policy</a>
+      <a href={author.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
 </aside>

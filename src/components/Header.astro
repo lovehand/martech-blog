@@ -1,48 +1,57 @@
 <header class="site-header">
   <div class="container site-header__inner">
-
     <a class="logo" href="/" aria-label="MarTech Blog home">
-      <img
-        src="/assets/images/logo.svg"
-        alt="MarTech Blog"
-        class="logo-image"
-        width="320"
-        height="64"
-      />
+      <img src="/assets/images/logo.svg" alt="MarTech Blog" class="logo-image" width="320" height="64" />
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/best-tools/" aria-current={Astro.url.pathname.startsWith("/best-tools/") ? "page" : undefined}>Best Tools</a></li>
+        <li><a href="/best-tools/" aria-current={Astro.url.pathname.startsWith("/best-tools/") ? "page" : undefined}>Best tools</a></li>
         <li><a href="/reviews/" aria-current={Astro.url.pathname.startsWith("/reviews/") ? "page" : undefined}>Reviews</a></li>
         <li><a href="/comparisons/" aria-current={Astro.url.pathname.startsWith("/comparisons/") ? "page" : undefined}>Comparisons</a></li>
         <li><a href="/blog/" aria-current={Astro.url.pathname.startsWith("/blog/") ? "page" : undefined}>Guides</a></li>
-        <li><a href="/tools/" aria-current={Astro.url.pathname.startsWith("/tools/") ? "page" : undefined}>Free Tools</a></li>
-        <li><a href="/about/" aria-current={Astro.url.pathname.startsWith("/about/") ? "page" : undefined}>About</a></li>
+        <li><a href="/tools/" aria-current={Astro.url.pathname.startsWith("/tools/") ? "page" : undefined}>Free tools</a></li>
       </ul>
     </nav>
 
-    <a
-      class="btn btn--primary btn--sm header-cta"
-      href="/best-tools/crm-software/"
-    >
-      Compare CRM software
-    </a>
-
-    <button
-      class="nav-toggle"
-      type="button"
-      aria-controls="site-nav"
-      aria-expanded="false"
-      aria-label="Open menu"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" />
-      </svg>
-    </button>
-
+    <div class="header-tools">
+      <a class="header-search" href="/search/?focus=1" aria-label="Search (Ctrl+K)" aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 4 4" />
+        </svg>
+        <span>Search</span>
+        <kbd>Ctrl K</kbd>
+      </a>
+      <button class="saved-list-trigger" type="button" data-saved-open aria-label="Saved articles, 0 saved">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z" />
+        </svg>
+        <span>Saved</span>
+        <span class="saved-list-count" data-saved-count>0</span>
+      </button>
+      <a class="header-cta btn btn--primary btn--sm" href="/best-tools/crm-software/">Compare CRM</a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<dialog class="saved-dialog" data-saved-dialog aria-labelledby="saved-dialog-title">
+  <div class="saved-dialog__head">
+    <div>
+      <p class="eyebrow">Your reading list</p>
+      <h2 id="saved-dialog-title">Saved articles</h2>
+    </div>
+    <button class="saved-dialog__close" type="button" data-saved-close aria-label="Close saved articles">Close</button>
+  </div>
+  <p data-saved-empty>No saved articles yet. Use the Save button on a review or guide to keep it here.</p>
+  <ul class="saved-dialog__list" data-saved-items></ul>
+  <p class="saved-dialog__status" data-saved-status role="status" aria-live="polite"></p>
+</dialog>
 
 <script>
   const navToggle = document.querySelector<HTMLButtonElement>(".nav-toggle");

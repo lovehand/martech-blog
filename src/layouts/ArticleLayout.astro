@@ -1,62 +1,110 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import ArticleToc from "../components/ArticleToc.astro";
+import VerdictBox from "../components/VerdictBox.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  category?: string;
+  author?: string;
+  updated?: string;
+  tocItems?: { id: string; label: string }[];
+  verdict?: { term: string; description: string }[];
+  monthlyCosts?: { label: string; amount: number; note?: string }[];
+}
 
 const {
   title,
   description,
   category = "",
   author = "MarTech Blog",
-  updated = ""
-} = Astro.props;
+  updated = "",
+  tocItems = [],
+  verdict,
+  monthlyCosts = []
+}: Props = Astro.props;
+
+const safeMonthlyCosts = monthlyCosts.map((cost) => ({
+  ...cost,
+  amount: Number.isFinite(cost.amount) ? Math.max(0, cost.amount) : 0
+}));
+const maxMonthlyCost = Math.max(0, ...safeMonthlyCosts.map(({ amount }) => amount));
+const formattedUpdated = updated;
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
->
-
-<section class="page-hero">
-
-  <div class="container">
-
-    {category && (
-      <span class="eyebrow">
-        {category}
-      </span>
-    )}
-
-    <h1>{title}</h1>
-
-    <p class="lead">
-      {description}
-    </p>
-
-    <div class="meta">
-
-      <span>
-        By <strong>{author}</strong>
-      </span>
-
-      {updated && (
-        <span>
-          Updated <strong>{updated}</strong>
-        </span>
-      )}
-
+<BaseLayout title={title} description={description}>
+  <section class="page-hero article-hero">
+    <div class="container article-hero__grid">
+      <div>
+        {category && <span class="eyebrow">{category}</span>}
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        <div class="meta">
+          <span>By <strong>{author}</strong></span>
+          {formattedUpdated && <span>Updated <strong>{formattedUpdated}</strong></span>}
+        </div>
+      </div>
+      <aside class="article-hero__aside" aria-label="Article tools">
+        <p class="article-hero__label">MarTech Blog field notes</p>
+        <p>Independent software research, with the costs and trade-offs kept in view.</p>
+        <button
+          class="btn btn--ghost"
+          type="button"
+          data-bookmark-button
+          data-bookmark-url={Astro.url.pathname}
+          data-bookmark-title={title}
+          aria-pressed="false"
+        >Save</button>
+      </aside>
     </div>
+  </section>
 
+  <div class="container article-layout">
+    <ArticleToc items={tocItems} />
+    <article class="article prose">
+      {verdict?.length && <VerdictBox items={verdict} />}
+      {monthlyCosts.length > 0 && (
+        <section class="monthly-costs" aria-labelledby="monthly-costs-title">
+          <h2 id="monthly-costs-title">Monthly cost comparison</h2>
+          <p>Use current quotes for the same team size and billing period; amounts shown here are supplied by the page author.</p>
+          <ul>
+            {safeMonthlyCosts.map(({ label, amount, note }) => (
+              <li>
+                <div class="monthly-costs__label"><span>{label}</span><strong>{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount)} / month</strong></div>
+                <div class="monthly-costs__track" aria-hidden="true"><span style={`width: ${maxMonthlyCost > 0 ? Math.max(0, Math.min(100, (amount / maxMonthlyCost) * 100)) : 0}%`}></span></div>
+                {note && <small>{note}</small>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <slot />
+      <section class="helpfulness" data-helpfulness aria-labelledby="helpfulness-title">
+        <h2 id="helpfulness-title">Was this useful?</h2>
+        <p>Your response stays in this browser and is not submitted.</p>
+        <div>
+          <button type="button" class="btn btn--ghost" data-helpfulness-vote="yes">Yes</button>
+          <button type="button" class="btn btn--ghost" data-helpfulness-vote="no">Needs work</button>
+        </div>
+        <p class="helpfulness__status" data-helpfulness-status role="status" aria-live="polite"></p>
+      </section>
+    </article>
   </div>
-
-</section>
-
-<div class="container article-layout">
-
-  <article class="article prose">
-
-    <slot />
-
-  </article>
-
-</div>
-
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-helpfulness]").forEach((widget) => {
+    const buttons = Array.from(widget.querySelectorAll<HTMLButtonElement>("[data-helpfulness-vote]"));
+    const status = widget.querySelector<HTMLElement>("[data-helpfulness-status]");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((voteButton) => {
+          voteButton.disabled = true;
+          voteButton.setAttribute("aria-pressed", String(voteButton === button));
+        });
+        if (status) status.textContent = "Thanks for letting us know.";
+      });
+    });
+  });
+</script>

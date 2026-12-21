@@ -5,6 +5,7 @@ import ToolAttribution from "../../components/ToolAttribution.astro";
 const title = "SERP Title & Meta Pixel Checker | Free Tool";
 const description = "Measure title and meta description pixel widths, compare sample desktop and mobile budgets, and preview search snippet copy before publishing for free.";
 const canonical = "https://martech.blog/tools/serp-title-meta-pixel-checker/";
+const updated = "2026-12-21";
 const faqs = [
   { question: "Is there an exact Google title tag pixel limit?", answer: "Google does not publish a universal pixel limit. Its title links can be truncated to fit the device, and the available space and displayed text may vary. This tool uses illustrative budgets, not Google limits." },
   { question: "Does a meta description directly control Google's snippet?", answer: "No. Google primarily creates snippets from page content and may use a meta description when it better describes the page. A different snippet can appear for a different query." },
@@ -16,7 +17,7 @@ const faqs = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "SERP title and meta pixel checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "SERP title and meta pixel checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -29,7 +30,7 @@ const structuredData = {
       <span class="eyebrow">Free SEO tool</span>
       <h1>SERP title and meta description pixel checker</h1>
       <p class="lead">Measure your title and description in sample fonts, then compare them with illustrative desktop or mobile budgets. Use the preview to edit your copy, not to predict exactly what Google will display.</p>
-      <ToolAttribution />
+      <ToolAttribution updated={updated} />
     </div>
   </section>
 
@@ -128,7 +129,7 @@ const structuredData = {
       <p>Give each page a distinct, descriptive title. If several pages begin with the same generic brand message, a reader may struggle to tell them apart. A concise brand suffix can help identify the source, but it should not crowd out the information that distinguishes the page.</p>
       <p>Consider what appears early. “CRM implementation checklist for small teams” communicates a task and audience sooner than “Everything you need to know about our latest guide to CRM implementation.” Front-loading the subject can help a reader even if a result is shortened.</p>
       <p>Don't force the title and main heading to be identical. They can serve different contexts, provided both accurately describe the same page. A misleading promise, an obsolete year, or a title that points to a different topic is a more serious problem than a small difference in wording.</p>
-      <p>Google recommends descriptive, concise titles and warns against keyword stuffing and repeated boilerplate. Its <a href="https://developers.google.com/search/docs/appearance/title-link">title-link documentation</a> explains the sources Google may use and the changes a publisher can make. Those recommendations influence, but do not dictate, the eventual title link.</p>
+      <p>According to <a href="https://developers.google.com/search/docs/appearance/title-link">Google's title-link documentation</a>, titles should be descriptive and concise, without keyword stuffing or repeated boilerplate. Google does not set a universal title-character limit; truncation typically depends on device width. This checker measures a sample font, not Google's current rendering.</p>
 
       <h2>Why might Google display a different title?</h2>
       <p>Google generates title links automatically using multiple sources. These can include the title element, prominent page text, headings, and links. The system may choose different text when it considers another source more useful for describing the page.</p>
@@ -140,7 +141,7 @@ const structuredData = {
       <p>Describe the specific page and the decision it helps a reader make. A comparison might mention the criteria covered, while a tutorial might identify the problem and expected outcome. Keep claims consistent with the content the person will see after clicking.</p>
       <p>For example, “Compare email platforms by automation, deliverability, and implementation needs” tells the reader what the comparison covers. “The best tool for every company” promises more than the page can responsibly establish.</p>
       <p>A clear verb can make a description easier to scan, but there is no magic list of words that guarantees clicks. Avoid repeated calls to action that say little about the page. For a product page, include details such as specifications only when they are accurate and available on that page.</p>
-      <p>Google says snippets are primarily generated from page content and may use a meta description when it provides a better summary. Different searches can produce different snippets for the same page. Read <a href="https://developers.google.com/search/docs/appearance/snippet">Google's snippet guidance</a> before treating the meta description as a guaranteed script.</p>
+      <p>According to <a href="https://developers.google.com/search/docs/appearance/snippet">Google's snippet guidance</a>, snippets are primarily generated from page content and may use a meta description when it provides a better summary. Different searches can produce different snippets for the same page. Neither a width result nor a meta description guarantees the snippet Google will show.</p>
       <p>Descriptions are not a substitute for helpful page content. Avoid claiming that a shorter description automatically improves ranking, that clicks necessarily cause higher rankings, or that a description will be used in an AI-generated answer. Those outcomes cannot be established by this checker.</p>
 
       <h2>How should you approach desktop and mobile previews?</h2>

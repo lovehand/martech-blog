@@ -49,9 +49,9 @@ test("the tool hub and each tool identify their creator and appear in discovery 
 
 test("dated tools show their update date without a duplicate brand byline", () => {
   for (const [route, date, label] of [
-    ["crm-cost-calculator", "2026-12-03", "December 3, 2026"],
+    ["crm-cost-calculator", "2026-12-21", "December 21, 2026"],
     ["identity-resolution-stack-estimator", "2026-12-03", "December 3, 2026"],
-    ["ad-copy-landing-page-message-match-checker", "2026-12-05", "December 5, 2026"],
+    ["ad-copy-landing-page-message-match-checker", "2026-12-21", "December 21, 2026"],
     ["ab-test-significance-calculator", "2026-12-06", "December 6, 2026"],
     ["incrementality-holdout-planner", "2026-12-06", "December 6, 2026"]
   ]) {
@@ -63,4 +63,26 @@ test("dated tools show their update date without a duplicate brand byline", () =
     assert.ok(hero.includes(label), route);
     assert.match(hero, /Updated\s*<strong/);
   }
+});
+
+test("revised tools connect visible update dates and source limits to application markup", () => {
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  for (const route of [
+    "crm-cost-calculator", "spf-dkim-dmarc-generator", "saas-cac-payback-ltv-calculator",
+    "serp-title-meta-pixel-checker", "ad-copy-landing-page-message-match-checker",
+    "email-subject-line-preview-checker"
+  ]) {
+    const page = html("tools", route);
+    const nodes = graph(page);
+    const application = nodes.find((node: { "@type": string }) => node["@type"] === "WebApplication");
+    const date = application.dateModified.slice(0, 10);
+    assert.ok(page.includes(`datetime="${date}"`), route);
+    assert.ok(sitemap.includes(`<loc>${origin}/tools/${route}/</loc><lastmod>${date}</lastmod>`), route);
+    assert.match(page, /According to/);
+    assert.match(page, /not independent certification/);
+    assert.ok(!nodes.some((node: { "@type": string }) => ["Article", "BlogPosting"].includes(node["@type"])), route);
+  }
+  const email = html("tools", "email-subject-line-preview-checker");
+  assert.match(email, /not a spam-filter prediction/);
+  assert.doesNotMatch(email, /cheapest open-rate improvements|can trip filters/);
 });

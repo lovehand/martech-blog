@@ -6,6 +6,7 @@ import ArticleToc from "../../components/ArticleToc.astro";
 const title = "Ad Copy & Landing Page Message-Match Checker | Free Tool";
 const description = "Check message match between your ad and landing page. Spot gaps in headlines, offers, calls to action, and keywords before launch.";
 const canonical = "https://martech.blog/tools/ad-copy-landing-page-message-match-checker/";
+const updated = "2026-12-21";
 
 const tocItems = [
   { id: "checker", label: "Check message match" },
@@ -55,6 +56,7 @@ const structuredData = {
       operatingSystem: "Any",
       description,
       url: canonical,
+      dateModified: updated,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
     },
     {
@@ -76,8 +78,7 @@ const structuredData = {
       <span class="eyebrow">Free paid media &amp; CRO tool</span>
       <h1>Ad copy &amp; landing page message-match checker</h1>
       <p class="lead">Compare your ad headlines, body copy, offers, and calls to action against your landing page hero copy. Spot missing promises, conflicting CTAs, and keyword gaps before sending paid traffic to a page.</p>
-      <ToolAttribution />
-      <div class="meta"><span>Updated <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+      <ToolAttribution updated={updated} />
     </div>
   </section>
 
@@ -254,6 +255,8 @@ const structuredData = {
         </section>
       </div>
       <h2 id="how-it-works">How does this message-match checker work?</h2>
+      <p>According to <a href="https://support.google.com/google-ads/answer/6167118" target="_blank" rel="noopener noreferrer">Google Ads' Quality Score documentation</a>, the diagnostic combines expected clickthrough rate, ad relevance, and landing page experience. It is not an input in the ad auction. This tool's text index is a different editorial measure and should not be reported as Google's score.</p>
+      <p>According to the same documentation, Quality Score reflects historical comparisons for keyword searches. Pasted text cannot reproduce those live observations. Use this checker to identify a promise that needs review, then evaluate page usability and actual campaign performance with the appropriate platform reports.</p>
       <p>The checker splits your ad copy and landing page hero copy into normalized words, numbers, and commercial offer signals, then evaluates four weighted dimensions on a 0–100 illustrative scale:</p>
       <ul>
         <li><strong>Headline-to-hero alignment (35%):</strong> Measures how well your ad headline(s) carry over into the landing page H1 and hero subheadline, using light word-stem normalization so minor plural or verb-form changes still count.</li>
@@ -264,6 +267,15 @@ const structuredData = {
       <p>Because it uses deterministic text rules rather than an external API or ad-platform data feed, the score is a structured editing prompt, not an official Google Ads or Meta relevance rating.</p>
 
       <h2 id="what-is-message-match">Why does ad-to-landing-page message match matter?</h2>
+      <h3>How should you review a flagged promise?</h3>
+      <p>Start with the specific claim, not the overall index. If an ad says “14-day trial,” look for the duration, eligibility, payment requirement, and next step on the page. Matching the number 14 is not enough if the page offers a different product or requires an unexpected sales conversation.</p>
+      <p>Treat a missing token as a prompt to read both pieces of copy. The page may express the same idea with different words, or the ad may promise something the product cannot deliver. Do not add an unsupported claim to the page just to improve overlap. Correct the ad, the page, or both using the current offer's terms.</p>
+      <p>For responsive ads, review the headline combinations that can actually serve. A pasted collection of every possible headline may include promises that never appear together. Keep a separate record of the intended audience, final URL, offer, and permitted combinations, then check representative variants against the same page.</p>
+      <h3>What should a pre-launch review record contain?</h3>
+      <p>Keep the ad variant, landing page version, date, channel, and offer source alongside each finding. Assign an owner and a decision: corrected, accepted with explanation, or awaiting evidence. This is a proposed QA process, not a claim that MarTech Blog has recorded a campaign result for your business.</p>
+      <p>Open the destination on the devices you intend to support. Check that the main promise is readable, the button leads to the expected action, important conditions are visible, and a form failure gives a useful message. This checker does not open the page or observe any of those interactions.</p>
+      <p>Finally, separate a copy fix from a performance claim. After changing an ad or page, track the relevant outcomes over an appropriate period and document other changes. A later increase in conversions does not by itself establish that a higher text-overlap score caused the increase.</p>
+      <p>When a mismatch cannot be resolved from current terms, stop the affected claim rather than guessing. Ask the product or commercial owner to confirm availability, price, region, and expiry. A transparent limitation protects the visitor better than a persuasive headline that the destination cannot support.</p>
       <p>Paid clicks carry very little patience. When someone clicks an ad promising a specific outcome, price, or trial, they immediately scan the landing page headline and primary button to confirm they are in the right place.</p>
       <p>If the ad says <em>“SOC 2 Compliance Checklist for Startups”</em> and the landing page opens with a generic <em>“The Modern Security Cloud for Enterprise Teams,”</em> visitors have to work to figure out whether the checklist exists on that page. Even small discontinuities, like advertising a 14-day free trial while showing only a “Request a demo” form, create hesitation.</p>
       <p>Strong message match reduces cognitive friction, helps preserve “information scent” across the click, and makes A/B tests cleaner because you are not losing visitors to basic expectation mismatches before they read your offer. For experiment planning after fixing copy alignment, see our <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing guide</a>.</p>

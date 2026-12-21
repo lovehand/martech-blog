@@ -138,3 +138,19 @@ test("pricing check dates and limitations remain visible", () => {
   assert.match(crm, /Where a current price could not be confirmed/);
   assert.doesNotMatch(crm, /Pricing and plan details need review/);
 });
+
+test("comparison directory identifies its own update and linked starting guides", () => {
+  const page = html("comparisons");
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+  const collection = graph["@graph"].find((node: SchemaNode) => node["@type"] === "CollectionPage");
+  const date = collection.dateModified.slice(0, 10);
+  assert.ok(page.includes(`Directory updated <time datetime="${date}"`));
+  assert.equal(collection.datePublished, undefined);
+  for (const item of collection.mainEntity.itemListElement) {
+    const path = new URL(item.url).pathname;
+    assert.ok(page.includes(`href="${path}"`));
+    assert.ok(html("comparisons", path.split("/")[2]).includes(`href="${item.url}"`));
+  }
+  assert.match(page, /general experience is not evidence that a particular product was tested/);
+  assert.ok(!graph["@graph"].some((node: SchemaNode) => ["Article", "BlogPosting"].includes(node["@type"] ?? "")));
+});

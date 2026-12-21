@@ -2,15 +2,34 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HubTrustLine from "../../components/HubTrustLine.astro";
 
-const title = "Marketing Software Comparisons | Martech.blog";
+const title = "Marketing Software Comparisons | MarTech Blog";
 const description =
   "Compare HubSpot, Salesforce, Semrush, Ahrefs, and ActiveCampaign side by side. Review pricing, features, trade-offs, and team fit.";
+const updated = "2026-12-21";
+const startingComparisons = [
+  { name: "HubSpot vs Salesforce", path: "/comparisons/hubspot-vs-salesforce/", task: "Compare CRM workflows and administration" },
+  { name: "ActiveCampaign vs HubSpot", path: "/comparisons/activecampaign-vs-hubspot/", task: "Compare marketing automation and CRM needs" },
+  { name: "Semrush vs Ahrefs", path: "/comparisons/semrush-vs-ahrefs/", task: "Compare SEO research and reporting" },
+  { name: "Systeme.io vs ClickFunnels", path: "/comparisons/systeme-io-vs-clickfunnels/", task: "Compare funnels and publishing workflows" }
+];
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
+  "@id": "https://martech.blog/comparisons/#collection",
   name: "Marketing software, compared side by side",
   url: "https://martech.blog/comparisons/",
+  dateModified: updated,
+  mainEntity: {
+    "@type": "ItemList",
+    name: "Choose a comparison for the decision you need to make",
+    itemListElement: startingComparisons.map((comparison, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: comparison.name,
+      url: `https://martech.blog${comparison.path}`
+    }))
+  },
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -49,6 +68,8 @@ const structuredData = {
         Narrowed your list to two? I compare features, pricing, setup, integrations, and support to show where each option fits.
       </p>
     <HubTrustLine />
+      <p class="meta">Directory updated <time datetime={updated}>December 21, 2026</time>. Individual comparisons have their own update dates and source limitations.</p>
+      <nav aria-label="On this page"><a href="#matchups">Browse comparisons</a> · <a href="#evidence">Check the evidence</a> · <a href="#editorial">Research and corrections</a></nav>
     </div>
   </section>
 
@@ -56,8 +77,16 @@ const structuredData = {
     <div class="container">
       <div class="section__head">
         <span class="eyebrow">All comparisons</span>
-        <h2>Choose your matchup</h2>
+        <h2 id="matchups">Choose your matchup</h2>
         <p>Compare software options and architectures, then explore related reviews where available.</p>
+      </div>
+
+      <div class="prose">
+        <h3>Choose a comparison for the decision you need to make</h3>
+        <p>Start with two options you could realistically buy. If you do not yet know which kind of software you need, use the <a href="/best-tools/">category buying guides</a> first.</p>
+        <ul>{startingComparisons.map((comparison) => (
+          <li><strong>{comparison.task}:</strong> read <a href={comparison.path}>{comparison.name}</a>.</li>
+        ))}</ul>
       </div>
 
       <div class="prose">
@@ -141,6 +170,47 @@ const structuredData = {
           <p>Compare email automation with HubSpot's broader CRM suite.</p>
           <div class="card__foot"><span>Email &amp; CRM</span><a class="link-arrow" href="/comparisons/activecampaign-vs-hubspot/" aria-label="Compare options: ActiveCampaign vs HubSpot">Compare options</a></div>
         </article>
+      </div>
+    </div>
+  </section>
+  <section class="section section--soft" aria-labelledby="evidence">
+    <div class="container">
+      <div class="article prose">
+        <h2 id="evidence">What should a software comparison help you decide?</h2>
+        <p>A useful comparison explains which option fits your work, which trade-offs matter, and what still needs verification. It should not turn a difference in feature counts into an automatic winner. Use the guide to prepare a shortlist and questions, then check the plan and workflow you would actually use.</p>
+        <p>Start with the same scenario for both products: the people involved, data needed, action to perform, and expected output. A platform that looks simpler in a demonstration may need an extra integration for your workflow. A more configurable product may be unnecessary if your team cannot maintain it.</p>
+        <h3>Which evidence deserves the most weight?</h3>
+        <ul>
+          <li><strong>Current vendor documentation:</strong> useful for published capabilities and limits, but not proof of ease of use or reliability in your account.</li>
+          <li><strong>A written quote:</strong> useful for the package, commitment, and charges offered to you; check which assumptions could change the price.</li>
+          <li><strong>A relevant trial:</strong> useful for observing your workflow under stated conditions; keep the inputs, steps, errors, and limitations.</li>
+          <li><strong>An editorial verdict:</strong> an interpretation of the available evidence, not an independent certification or guarantee of results.</li>
+        </ul>
+        <p>Read the sources and limitations next to the important claim. A guide's update date is not a promise that every vendor price or feature was freshly checked. A worked example is not a customer case study unless it is explicitly documented as one.</p>
+        <h3>Why should you compare billing definitions, not just starting prices?</h3>
+        <p>According to <a href="https://knowledge.hubspot.com/records/marketing-contacts" target="_blank" rel="noopener noreferrer">HubSpot's marketing-contact documentation</a>, only marketing contacts count toward the contact tier in eligible Marketing Hub accounts. Non-marketing contacts do not. That rule applies to accounts with marketing contacts rather than every HubSpot subscription.</p>
+        <p>According to <a href="https://mailchimp.com/help/about-your-contacts/" target="_blank" rel="noopener noreferrer">Mailchimp's contact documentation</a>, subscribed, unsubscribed, and non-subscribed contacts count toward monthly marketing-plan contact limits; archived contacts do not. Legacy plans can differ. Equal record counts can therefore produce different billable usage.</p>
+        <p>These examples explain billing definitions, not current price quotes or a recommendation to delete records. Ask both vendors to price the same workload and identify any excluded integration, support, onboarding, or usage charge. Do not assume similarly named plans are equivalent.</p>
+        <h3>What should you record before making a choice?</h3>
+        <div class="table-wrap"><table>
+          <caption>A comparison record for your own software decision.</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">Evidence to keep</th><th scope="col">Reason to pause</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Does the required workflow work?</th><td>Trial steps and observed output.</td><td>A demonstration omits a critical handoff.</td></tr>
+            <tr><th scope="row">What will the workload cost?</th><td>Written quote, billing units, and included limits.</td><td>Seats, usage, or required add-ons are unclear.</td></tr>
+            <tr><th scope="row">Who can maintain it?</th><td>Named owner, permissions, and support scope.</td><td>No team can handle failures or changes.</td></tr>
+            <tr><th scope="row">Can the team leave later?</th><td>Export, cancellation, and migration terms.</td><td>A critical record or workflow cannot be moved.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Keep one decision record for both vendors rather than relying on separate sales presentations. Explain why a missing feature matters to your workflow, and keep the rows where the other product is stronger. A fair comparison can recommend different options to different teams.</p>
+        <h3>How should you use a comparison score?</h3>
+        <p>Where a guide uses numerical scores, treat them as editorial judgments based on its stated criteria. A high total does not overcome a missing required integration, an unsuitable contract, or an unaffordable workload. Unscored research can still be useful when it makes the evidence and uncertainty clear.</p>
+        <p>Run an appropriate trial before a consequential commitment. Use permitted sample data, document the version and plan, and check failure handling as well as the successful path. The guide cannot observe your environment or determine which product your team can support.</p>
+        <h2 id="editorial">Who writes the comparisons, and how can you report an error?</h2>
+        <p><a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, founder of MarTech Blog and a Performance Marketing Specialist, writes and researches the comparisons. His professional profile describes more than 10 years of B2B marketing and marketing technology experience. These details are self-reported; general experience is not evidence that a particular product was tested.</p>
+        <p>Vendors cannot pay for placement, review drafts, or approve verdicts. Review the <a href="/editorial-policy/">editorial policy</a> and <a href="/about/#research-process">research process</a> for the distinction between documented research and firsthand testing.</p>
+        <p>According to <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews" target="_blank" rel="noopener noreferrer">Google's review guidance</a>, comparisons should explain decision-making factors, comparable options, benefits, drawbacks, and evidence of experience. This guidance is not a certification of the guides on this site.</p>
+        <p>Use the <a href="/contact/">contact page</a> to report an incorrect price, missing limitation, or unsupported claim. Include the guide URL, statement, product edition or region, and a reliable current source. The linked issue tracker is public, so keep private quotes, credentials, and customer data out of it.</p>
       </div>
     </div>
   </section>

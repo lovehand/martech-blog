@@ -104,6 +104,53 @@ test("author profile lists every individual article and about links the entities
   assert.deepEqual(about?.about, [{ "@id": organization }, { "@id": person }]);
 });
 
+test("trust pages identify their page type and current modification date", () => {
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  for (const [path, type] of [
+    ["author/kurma-prasad", "ProfilePage"],
+    ["editorial-policy", "WebPage"],
+    ["affiliate-disclosure", "WebPage"],
+    ["privacy-policy", "WebPage"],
+    ["terms-of-service", "WebPage"],
+    ["contact", "ContactPage"]
+  ]) {
+    const page = html(...path.split("/"));
+    const graph = nodes(page);
+    const matching = graph.filter((node) => node["@type"] === type);
+    assert.equal(matching.length, 1, path);
+    const date = matching[0].dateModified?.slice(0, 10);
+    assert.ok(date, path);
+    assert.ok(page.includes(`datetime="${date}"`), path);
+    assert.ok(sitemap.includes(`<loc>https://martech.blog/${path}/</loc><lastmod>${date}</lastmod>`), path);
+    assert.ok(!graph.some((node) => ["Article", "BlogPosting", "Review"].includes(node["@type"] ?? "")), path);
+    if (type === "ProfilePage") assert.equal(matching[0].mainEntity?.["@id"], person);
+  }
+  assert.match(html("privacy-policy"), /current tag configuration has not been independently verified/);
+  assert.match(html("editorial-policy"), /not evidence of an independently documented test/);
+  assert.match(html("contact"), /Do not post a private quote or contract in a public issue/);
+});
+
+test("buying directory provides dated guidance and truthful examples", () => {
+  const page = html("best-tools");
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+  const collection = graph["@graph"].find((node: SchemaNode) => node["@type"] === "CollectionPage");
+  const date = collection.dateModified.slice(0, 10);
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  assert.ok(page.includes(`Directory updated <time datetime="${date}"`));
+  assert.ok(sitemap.includes(`<loc>https://martech.blog/best-tools/</loc><lastmod>${date}</lastmod>`));
+  assert.equal(collection.mainEntity["@type"], "ItemList");
+  for (const item of collection.mainEntity.itemListElement) {
+    assert.ok(page.includes(`href="${new URL(item.url).pathname}"`));
+  }
+  assert.match(page, /hypothetical example/);
+  assert.match(page, /This is not a price for any product/);
+  assert.match(page, /not a claim that I tested these products/);
+  for (const id of ["trial-plan", "buying-faq"]) {
+    assert.ok(page.includes(`href="#${id}"`));
+    assert.ok(page.includes(`id="${id}"`));
+  }
+});
+
 test("ratings match visible review scores and unscored research is not assigned a rating", () => {
   for (const [slug, score] of Object.entries({ activecampaign: "8.5", hubspot: "8.6", pipedrive: "8.7", salesforce: "8.9", semrush: "8.3" })) {
     const review = nodes(html("reviews", slug)).find((node) => node["@type"] === "Review");

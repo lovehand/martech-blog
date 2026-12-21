@@ -3,13 +3,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "Editorial Policy: How We Review Software";
 const description =
-  "See how Martech.blog researches marketing software, checks product details, describes testing limits, and keeps recommendations independent.";
+  "Learn how MarTech Blog researches software, explains evidence and testing limits, handles corrections, and maintains editorial independence.";
+const updated = "2026-12-21";
+const structuredData = {
+  "@type": "WebPage",
+  "@id": "https://martech.blog/editorial-policy/#webpage",
+  name: "Editorial policy",
+  url: "https://martech.blog/editorial-policy/",
+  dateModified: updated
+};
 ---
 
 <BaseLayout
   title={title}
   description={description}
   canonical="https://martech.blog/editorial-policy/"
+  structuredData={structuredData}
 >
   <section class="page-hero">
     <div class="container">
@@ -19,6 +28,7 @@ const description =
       <span class="eyebrow">Our standards</span>
       <h1>Editorial policy</h1>
       <p class="lead">Independent research, consistent evaluation, and clear disclosures guide everything we publish.</p>
+      <p class="meta">Policy updated <time datetime={updated}>December 21, 2026</time>.</p>
     </div>
   </section>
 
@@ -28,15 +38,17 @@ const description =
       <p>Martech.blog is an independent publication. Vendors cannot pay for rankings, review a draft, or approve a verdict. Commercial relationships do not change scores or recommendations.</p>
 
       <h2>How we research and test</h2>
-      <p>Kurma Prasad writes and researches the site's content using vendor documentation and other published sources available when each page is reviewed. Product information is a dated snapshot, not a continuously updated feed.</p>
-      <p>Before writing a review or buying guide, we define the intended buyer and use case. When we have direct access, we create an account, set up the product, and test relevant workflows. If we rely on vendor documentation or published information instead, we say so and do not present that research as hands-on testing.</p>
-      <p>We check features, plan limits, and pricing against vendor pages and documentation. Comparisons consider realistic alternatives, and recommendations explain which teams each product may suit.</p>
+      <p>Kurma Prasad writes our reviews and buying guides, combining his B2B marketing experience with vendor documentation and published information. Standalone lab test logs for individual articles are not on file. Vendor research and general marketing experience are not evidence of an independently documented test of a particular product.</p>
+      <p>We use vendor pages and documentation to check features, plan limits, and pricing where available. Some details remain unverified. Comparisons consider realistic alternatives, and recommendations explain which teams each product may suit.</p>
+      <p>Documentation-based research can describe a vendor's published feature or plan. It cannot, on its own, establish how easy a product is to use or how reliably it will work in your environment. Read the method and caveats on the individual page rather than assuming every product received the same level of hands-on evaluation.</p>
+      <p>For a broader view of useful product reviews, <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews" target="_blank" rel="noopener noreferrer">Google's review guidance</a> discusses evidence, decision factors, alternatives, and tradeoffs. Linking to it is not a certification of this site's reviews.</p>
 
       <h2>Consistent evaluation</h2>
-      <p>We assess products using the same core criteria: features, ease of use, pricing and value, integrations, support, and scalability. A high score is not a claim that a product is right for everyone; our reviews also describe limitations and alternatives.</p>
+      <p>We consider features, ease of use, pricing and value, integrations, support, and scalability. Where numerical scores appear, they are subjective editorial judgments rather than independent test results; not every guide assigns them. A high score does not mean a product is right for everyone, so compare the limitations and alternatives too.</p>
 
       <h2>Accuracy and updates</h2>
-      <p>We check product information against vendor sources and show when pricing was last verified. Software changes, so we revisit pages when features, plans, or prices change materially. If we find an error, we correct it.</p>
+      <p>We use vendor sources for product information and identify pricing checks where available. Software changes, so we aim to revisit pages when features, plans, or prices change materially. If we find an error, we correct it. An article's update date does not mean every price or feature was checked on that date.</p>
+      <p>When comparing prices, check the plan, billing period, region, included usage, and any extra fees. Some published details may be unverified or require a quote. A vendor's current terms and your own written quote take precedence when you make a purchase.</p>
 
       <h2>Fairness and transparency</h2>
       <p>Reviews describe meaningful strengths and weaknesses in plain language. We distinguish editorial opinions from vendor claims.</p>
@@ -44,6 +56,8 @@ const description =
 
       <h2>Corrections and suggestions</h2>
       <p>Readers can submit corrections or suggest products through the public issue tracker linked from our <a href="/contact/">Contact page</a>. Please include a page URL and a source where possible, and do not post private or sensitive information.</p>
+      <p>For a product change, include the relevant plan and a link to the current vendor documentation. For a tool problem, include the steps and a fictional example that reproduces it. Use the private channel on the contact page for privacy requests, not the public tracker.</p>
+      <p>Read the <a href="/affiliate-disclosure/">affiliate disclosure</a> for how referral links relate to our work, and the <a href="/author/kurma-prasad/">author profile</a> for Kurma's self-reported background.</p>
     </article>
   </div>
 </BaseLayout>

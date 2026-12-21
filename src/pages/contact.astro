@@ -1,15 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Contact Martech.blog: Corrections & Feedback";
+const title = "Contact MarTech Blog: Corrections and Feedback";
 const description =
-  "Contact Martech.blog to send a correction, suggest marketing software for review, or share feedback about our guides and comparisons.";
+  "Contact MarTech Blog about a correction, tool issue, product suggestion, or privacy request. Find the right public or private channel.";
+const updated = "2026-12-21";
+const structuredData = {
+  "@type": "ContactPage",
+  "@id": "https://martech.blog/contact/#contact",
+  name: "Contact MarTech Blog",
+  url: "https://martech.blog/contact/",
+  dateModified: updated
+};
 ---
 
 <BaseLayout
   title={title}
   description={description}
   canonical="https://martech.blog/contact/"
+  structuredData={structuredData}
 >
   <section class="page-hero">
     <div class="container">
@@ -17,8 +26,9 @@ const description =
         <a href="/">Home</a> / <span aria-current="page">Contact</span>
       </nav>
       <span class="eyebrow">Get in touch</span>
-      <h1>Contact Martech.blog</h1>
+      <h1>Contact MarTech Blog</h1>
       <p class="lead">Corrections, product suggestions, and feedback help us make our research more useful.</p>
+      <p class="meta">Contact information updated <time datetime={updated}>December 21, 2026</time>.</p>
     </div>
   </section>
 
@@ -27,7 +37,7 @@ const description =
       <div class="callout">
         <p><strong>Public channel:</strong> Use the <a href="https://github.com/lovehand/martech-blog/issues/new" target="_blank" rel="noopener noreferrer">Martech.blog GitHub issue tracker</a> to report a website issue, suggest a product, or request a correction.</p>
         <p>Issues are public. Do not include passwords, private customer information, or other sensitive details.</p>
-        <p>For privacy requests, email <a href="mailto:kurma14e@duck.com">kurma14e@duck.com</a>. Do not submit personal data or privacy requests through the public issue tracker.</p>
+        <p>For privacy requests, email <a href="mailto:kurma14e@duck.com">kurma14e@duck.com</a> instead. Do not submit personal data or privacy requests through the public issue tracker.</p>
       </div>
 
       <h2>What to include</h2>
@@ -36,6 +46,18 @@ const description =
         <li><strong>Product suggestions:</strong> the product name, who it is for, and the marketing task it helps with.</li>
         <li><strong>Other feedback:</strong> a short description of what would make the site more useful.</li>
       </ul>
+
+      <h2>How do I report a tool issue?</h2>
+      <p>Share the tool URL, the steps you took, what you expected, and what happened. Use fictional or non-sensitive example inputs so someone can reproduce the problem without exposing customer data, passwords, private URLs, or account details.</p>
+
+      <h2>How do I request a correction?</h2>
+      <p>Identify the specific sentence or claim and include a current source. For a pricing or feature correction, identify the product, plan, billing period, and region if relevant. Do not post a private quote or contract in a public issue.</p>
+
+      <h2>Can a vendor suggest a product?</h2>
+      <p>Yes. Use the public tracker and describe the product and its intended users. Suggestions do not guarantee coverage. Vendors cannot pay for placement, review drafts, or approve verdicts; see the <a href="/editorial-policy/">editorial policy</a>.</p>
+
+      <h2>Where should I send a privacy request?</h2>
+      <p>Use the private email address above, not a public GitHub issue. Our <a href="/privacy-policy/">privacy policy</a> describes the site's information handling and available choices.</p>
 
       <p>For more about how we evaluate products, see our <a href="/about/#research-process">research process</a> and <a href="/editorial-policy/">editorial policy</a>.</p>
     </div>

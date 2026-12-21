@@ -1,6 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
+const updated = "2026-12-21";
+const structuredData = {
+  "@type": "ProfilePage",
+  "@id": "https://martech.blog/author/kurma-prasad/#profile",
+  name: "Kurma Prasad",
+  url: "https://martech.blog/author/kurma-prasad/",
+  dateModified: updated
+};
 const sources = import.meta.glob("../{blog,reviews,comparisons,best-tools}/*.astro", { eager: true, query: "?raw", import: "default" }) as Record<string, string>;
 const articles = Object.entries(sources)
   .filter(([path]) => !path.endsWith("/index.astro"))
@@ -14,17 +22,19 @@ const articles = Object.entries(sources)
   .sort((a, b) => a.title.localeCompare(b.title));
 ---
 <BaseLayout
-  title="Kurma Prasad - Founder & Lead MarTech Reviewer | MarTech.blog"
-  description="Kurma Prasad founded MarTech.blog and is a Performance Marketing Specialist; his LinkedIn profile describes more than 10 years of experience."
+  title="Kurma Prasad: MarTech Blog Founder and Reviewer"
+  description="Meet Kurma Prasad, founder of MarTech Blog. Read his self-reported marketing background, editorial approach, and articles."
   canonical="https://martech.blog/author/kurma-prasad/"
+  structuredData={structuredData}
 >
   <section class="page-hero"><div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Kurma Prasad</span></nav>
     <h1>Kurma Prasad</h1>
     <p class="lead">Founder &amp; Lead MarTech Reviewer | Performance Marketing Specialist</p>
+    <p class="meta">Profile updated <time datetime={updated}>December 21, 2026</time>.</p>
   </div></section>
   <div class="container article-layout article-layout--single"><article class="article prose">
-    <p>Kurma Prasad is a B2B performance marketer and the founder of <strong>MarTech.blog</strong>. His LinkedIn profile describes more than 10 years of experience in performance marketing and marketing technology. The site publishes software reviews and comparisons that distinguish published-source research from documented hands-on testing.</p>
+    <p>Kurma Prasad is a B2B performance marketer and founder of <strong>MarTech Blog</strong>. His LinkedIn profile describes more than a decade of experience in performance marketing and marketing technology. The site's reviews and comparisons draw on that background and published sources; standalone lab test logs for individual articles are not on file.</p>
     <h2>Areas of expertise</h2>
     <ul>
       <li><strong>Marketing Technology &amp; Automation:</strong> CRM implementation, email marketing platforms, lead routing, and multi-channel attribution.</li>
@@ -42,7 +52,12 @@ const articles = Object.entries(sources)
     </ul>
     <p>These roles and dates are self-reported on LinkedIn. The profile also describes more than 10 years of experience in performance marketing and B2B MarTech.</p>
     <h2>Editorial standards</h2>
-    <p>Kurma uses a consistent evaluation framework for features, ease of use, pricing, integrations, support, and scalability. Scores are editorial judgments, not independently documented test results. Read the <a href="/about/#research-process">research process and scoring rubric</a>.</p>
+    <p>Kurma considers features, ease of use, pricing, integrations, support, and scalability. Where scores appear, they are editorial judgments, not independently documented test results. Read the <a href="/about/#research-process">research process and scoring rubric</a>.</p>
+    <p>Vendor documentation can establish what a provider says a plan offers; it does not establish that a workflow was independently tested. Readers should check each article's method, sources, date, and stated limitations. Current prices and plan terms should also be confirmed with the provider.</p>
+    <h2>Where to start</h2>
+    <p>Explore <a href="/reviews/">software reviews</a>, <a href="/comparisons/">product comparisons</a>, and <a href="/best-tools/">marketing software buying guides</a>. For calculation and planning tasks, browse the <a href="/tools/">free marketing tools</a>. Each format serves a different decision, so use the page that matches the question you need to answer.</p>
+    <h2>Corrections and editorial questions</h2>
+    <p>To flag an error, use the public issue tracker linked from the <a href="/contact/">contact page</a>. Include the page URL and a source that supports the correction, but leave out private information. The <a href="/editorial-policy/">editorial policy</a> explains the site's approach to independence and updates.</p>
     <p><em>Connect with Kurma on <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</em></p>
     <h2>Articles by Kurma Prasad</h2>
     <ul>{articles.map((article) => <li><a href={article.url}>{article.title}</a></li>)}</ul>

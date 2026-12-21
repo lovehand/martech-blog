@@ -105,7 +105,12 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
     collection.publisher = { "@id": organizationId };
     collection.editor = { "@id": personId };
   } else if (path === "/author/kurma-prasad/") {
-    nodes.push({ "@type": "ProfilePage", "@id": `${site}${path}#profile`, url: `${site}${path}`, mainEntity: { "@id": personId } });
+    let profile = nodes.find((node) => node["@type"] === "ProfilePage");
+    if (!profile) {
+      profile = { "@type": "ProfilePage", "@id": `${site}${path}#profile`, url: `${site}${path}` };
+      nodes.push(profile);
+    }
+    profile.mainEntity = { "@id": personId };
   } else if (path === "/about/") {
     nodes.push({ "@type": "AboutPage", "@id": `${site}${path}#about`, url: `${site}${path}`, author: { "@id": personId }, publisher: { "@id": organizationId }, about: [{ "@id": organizationId }, { "@id": personId }] });
   } else if (toolMatch?.[1]) {

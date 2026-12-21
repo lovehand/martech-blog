@@ -47,6 +47,27 @@ test("the tool hub and each tool identify their creator and appear in discovery 
   assert.ok(graph(html("tools", "crm-cost-calculator")).some((node: { "@type": string }) => node["@type"] === "FAQPage"));
 });
 
+test("tools directory dates its own guidance and distinguishes tool limitations", () => {
+  const page = html("tools");
+  const nodes = graph(page);
+  const collection = nodes.find((node: { "@type": string }) => node["@type"] === "CollectionPage");
+  const date = collection.dateModified.slice(0, 10);
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  assert.ok(page.includes(`<h1>${collection.name}</h1>`));
+  assert.ok(page.includes(`<p class="lead">${collection.description}</p>`));
+  assert.ok(page.includes(`Directory updated <time datetime="${date}"`));
+  assert.ok(sitemap.includes(`<loc>${origin}/tools/</loc><lastmod>${date}</lastmod>`));
+  assert.equal(collection.datePublished, undefined);
+  assert.ok(!nodes.some((node: { "@type": string }) => ["Article", "BlogPosting", "WebApplication"].includes(node["@type"])));
+  assert.match(page, /This example is not a vendor quote or an observed customer result/);
+  assert.match(page, /Do not assume every tool has the same network or storage behavior/);
+  assert.match(page, /geo tests need a separate design/);
+  for (const id of ["choose-a-tool", "use-results", "tool-trust", "tool-questions"]) {
+    assert.ok(page.includes(`href="#${id}"`));
+    assert.ok(page.includes(`id="${id}"`));
+  }
+});
+
 test("dated tools show their update date without a duplicate brand byline", () => {
   for (const [route, date, label] of [
     ["crm-cost-calculator", "2026-12-21", "December 21, 2026"],

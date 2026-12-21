@@ -154,3 +154,34 @@ test("comparison directory identifies its own update and linked starting guides"
   assert.match(page, /general experience is not evidence that a particular product was tested/);
   assert.ok(!graph["@graph"].some((node: SchemaNode) => ["Article", "BlogPosting"].includes(node["@type"] ?? "")));
 });
+
+test("reviews directory provides substantial guidance with truthful collection metadata", () => {
+  const page = html("reviews");
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+  const collection = graph["@graph"].find((node: SchemaNode) => node["@type"] === "CollectionPage");
+  assert.ok(collection);
+  assert.ok(page.includes(`<h1>${collection.name}</h1>`));
+  assert.ok(page.includes(`<p class="lead">${collection.description}</p>`));
+  assert.ok(page.includes(`<h3>${collection.mainEntity.name}</h3>`));
+  const date = collection.dateModified.slice(0, 10);
+  assert.ok(page.includes(`Directory updated <time datetime="${date}"`));
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes(`<loc>https://martech.blog/reviews/</loc><lastmod>${date}</lastmod>`));
+  assert.equal(collection.datePublished, undefined);
+  assert.ok(!graph["@graph"].some((node: SchemaNode) => ["Article", "BlogPosting", "Review"].includes(node["@type"] ?? "")));
+  for (const item of collection.mainEntity.itemListElement) {
+    const path = new URL(item.url).pathname;
+    assert.ok(page.includes(`href="${path}"`));
+    assert.ok(html("reviews", path.split("/")[2]).includes(`href="${item.url}"`));
+  }
+  const guidance = page.match(/<section[^>]*id="review-guidance"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(guidance);
+  const text = guidance.replace(/<[^>]+>/g, " ").replace(/&[^;]+;/g, " ");
+  assert.ok((text.match(/\b[\w]+(?:['-][\w]+)*\b/g) ?? []).length > 2500);
+  assert.match(guidance, /Standalone lab test logs for individual articles are not on file/);
+  assert.match(guidance, /subjective editorial judgment/);
+  assert.match(guidance, /hypothetical quote/);
+  assert.match(guidance, /Google also emphasizes quality and originality rather than length/);
+  assert.ok(guidance.includes('href="https://knowledge.hubspot.com/records/marketing-contacts"'));
+  assert.ok(guidance.includes('href="https://mailchimp.com/help/about-your-contacts/"'));
+});

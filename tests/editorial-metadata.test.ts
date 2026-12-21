@@ -73,6 +73,25 @@ test("hub pages identify their editor without article-only components", () => {
   }
 });
 
+test("blog directory dates and starting guides match its collection markup", () => {
+  const page = html("blog");
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+  const collection = graph["@graph"].find((node: SchemaNode) => node["@type"] === "CollectionPage");
+  assert.ok(collection);
+  assert.match(page, new RegExp(`Directory updated <time datetime="${collection.dateModified.slice(0, 10)}"`));
+  const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes(`<loc>https://martech.blog/blog/</loc><lastmod>${collection.dateModified.slice(0, 10)}</lastmod>`));
+  assert.equal(collection.mainEntity["@type"], "ItemList");
+  for (const item of collection.mainEntity.itemListElement) {
+    const path = new URL(item.url).pathname;
+    assert.ok(page.includes(`href="${path}"`), `${path}: schema entry is not linked`);
+    const destination = readFileSync(join("dist", path.slice(1), "index.html"), "utf8");
+    assert.ok(destination.includes(`href="${item.url}"`), `${path}: destination is not canonical`);
+  }
+  assert.ok(!graph["@graph"].some((node: SchemaNode) => ["Article", "BlogPosting"].includes(node["@type"] ?? "")));
+  assert.match(page, /General experience is not evidence that a particular product was tested/);
+});
+
 test("author profile lists every individual article and about links the entities", () => {
   const profile = html("author", "kurma-prasad");
   assert.equal(nodes(profile).find((node) => node["@type"] === "ProfilePage")?.mainEntity?.["@id"], person);

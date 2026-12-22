@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Google Search Console Monthly Review: Workflow";
 const description = "Use a monthly Google Search Console review to compare dates, investigate page and query changes, and choose a practical next step.";
@@ -10,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/google-search-console-monthly-review/",
  datePublished: "2026-11-27",
- dateModified: "2026-11-27",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -28,8 +30,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Search Console review</span></nav>
  <span class="eyebrow">Search measurement</span>
  <h1>Google Search Console: a monthly review workflow</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A page is getting impressions, but few people visit. Another has disappeared from search. A monthly Search Console review helps you find questions worth investigating and turn the data into an editorial or technical action, without treating every fluctuation as a problem.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Reviewed <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span></div>
+
  </div>
  </section>
 
@@ -112,7 +115,7 @@ const structuredData = {
 
  <h2 id="limits">What Search Console cannot tell you</h2>
  <p>Search Console is about visibility and activity in Google Search, not the whole customer journey. Pair it with analytics or CRM data when you need to understand on-site behavior, leads, or revenue. Search data also has reporting and aggregation limits, so trends are more useful than trying to account for every individual search.</p>
- <p>For a broader view of marketing measurement, see our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>. Use the site’s <a href="/privacy-policy/">privacy notice</a> when deciding which analytics data to collect.</p>
+ <p>For a broader view of marketing measurement, see my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>. Use the site’s <a href="/privacy-policy/">privacy notice</a> when deciding which analytics data to collect.</p>
 
  <h2 id="routine">A 30-minute monthly review you can actually repeat</h2>
  <p>The best review is the one you will still do in six months, so keep it short and fixed. Block thirty minutes on the same day each month. Open the Performance report, set a 28-day window, and compare it with the previous 28 days. Look at the chart first, then the Pages tab, then the Queries tab. Write down one or two observations and one action. That is the whole routine. A short, repeatable review beats an exhaustive one you skip because it takes two hours.</p>
@@ -127,7 +130,7 @@ const structuredData = {
  <h2 id="reports">Which reports to check beyond the Performance chart</h2>
  <p>The Performance chart is the headline, but the supporting reports are where you confirm a diagnosis. URL Inspection tells you whether a specific page is indexed and how Google sees it, which matters when a page that used to rank disappears. The indexing reports show coverage and reasons pages are excluded, which is more reliable than guessing from a sitemap. If a page is not appearing as expected, start there rather than rewriting it.</p>
  <p>The security and manual action views belong at the top of every review, not the bottom. A manual action or a security issue can suppress visibility across the site, and no amount of content editing will fix it. Check the property dashboard for alerts first, then move to performance. It takes a minute and can save a month of confused editing.</p>
- <p>Pair Search Console with analytics when you need the full picture. Search Console covers visibility and clicks from Google Search; it does not measure on-site behavior, leads, or revenue. For a broader view of measurement, see our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>. Use the report that answers the question you actually have, and do not expect Search Console to explain the whole journey.</p>
+ <p>Pair Search Console with analytics when you need the full picture. Search Console covers visibility and clicks from Google Search; it does not measure on-site behavior, leads, or revenue. For a broader view of measurement, see my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>. Use the report that answers the question you actually have, and do not expect Search Console to explain the whole journey.</p>
 
  <h2 id="mistakes">Common monthly review mistakes</h2>
  <p>The first mistake is reacting to a single chart. One month of movement, especially on a small site, is often noise. A disciplined reviewer confirms a change over a longer window and against the same period last year before editing anything. Reacting to every wobble leads to constant tweaks that make it impossible to know what actually helped.</p>
@@ -154,6 +157,7 @@ const structuredData = {
  <li><a href="https://support.google.com/webmasters/answer/9012289?hl=en" rel="noopener" target="_blank">Google Search Console: URL Inspection</a></li>
  <li><a href="https://support.google.com/webmasters/answer/7451001?hl=en" rel="noopener" target="_blank">Google Search Console: submit a sitemap</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+// TODO-EXPERIENCE: Add an authorized, verified first-hand planning observation.
+const title = "MarTech Trends 2027: A Quarterly Action Calendar";
+const description = "Turn 2027 MarTech trends into a quarterly action calendar for owners, evidence, AI pilots, customer data, measurement, and renewal decisions.";
+const canonical = "https://martech.blog/blog/martech-trends-2027/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData} noIndex={true}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech trends 2027</span></nav>
+    <span class="eyebrow">2027 planning</span>
+    <h1>MarTech trends 2027: A quarterly action calendar</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">Turn MarTech trends into a 2027 action calendar by assigning an owner, evidence, and a decision date to each proposed change. Start with the work your team already depends on, then run bounded tests before adding or retiring tools.</p>
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#priorities">Quarterly calendar</a></li><li><a href="#agents">First quarter</a></li>
+    <li><a href="#measurement">Second quarter</a></li><li><a href="#search">Search reporting</a></li>
+    <li><a href="#data">Third quarter</a></li><li><a href="#stack">Fourth quarter</a></li>
+    <li><a href="#roadmap">Decision register</a></li><li><a href="#faq">Frequently asked questions</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <div class="callout"><p><strong>Start with a decision:</strong> Pick one workflow that needs attention, name its owner, and set a date for deciding what to keep, change, test, or stop.</p></div>
+    <p>A new AI feature, a reporting change, and a renewal notice can arrive in the same week. A calendar helps you decide which work needs attention first and who must be involved before a change reaches customers.</p>
+    <p>This is a planning framework as of December 13, 2026, not a forecast of what will happen in 2027. Move the suggested quarters to fit your contracts, staffing, and risk. For a cost plan rather than an operating schedule, use the separate <a href="/blog/martech-budget-2027/">2027 MarTech budget guide</a>.</p>
+
+    <h2 id="priorities">What should be on a 2027 MarTech action calendar?</h2>
+    <p>Start by mapping a workflow, then test a proposed change, check the handoffs it affects, and make a renewal or rollout decision with the results. The table below is a sequence, not a rule that every team must follow on these dates.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Period</th><th scope="col">Work to schedule</th><th scope="col">Decision or output</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Q1</th><td>Map the workflow, baseline, owners, and permissions.</td><td>Choose one bounded task or defer a pilot.</td></tr>
+        <tr><th scope="row">Q2</th><td>Test the proposed change against the existing process.</td><td>Record quality, review effort, exceptions, and a stop decision.</td></tr>
+        <tr><th scope="row">Q3</th><td>Test customer-data handoffs and operational recovery.</td><td>Resolve errors and document who owns each handoff.</td></tr>
+        <tr><th scope="row">Q4</th><td>Review evidence, dependencies, and upcoming renewal deadlines.</td><td>Keep, change, retire, or extend a tool with a named owner.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Industry forecasts provide context, not a budget for your company. In September 2026, the <a href="https://www.iab.com/news/iab-raises-2026-u-s-ad-spend-forecast/">IAB forecast</a> projected 12.3% growth in U.S. advertising spend for 2026. That is a forecast for a defined market, not a result for your business or a prediction of its 2027 spending.</p>
+    <p>For the background behind these themes, read my <a href="/blog/martech-trends-2026/">2026 MarTech trends review</a>. This page is about scheduling and recording the work, rather than repeating that overview.</p>
+
+    <h2 id="agents">Q1: What should you map before choosing a pilot?</h2>
+    <p>In the first quarter, document the current workflow and its risks before selecting a new feature. The output is a short decision brief, not a purchase order.</p>
+    <p>Choose a real task with a clear start and finish. For example, an internal campaign brief begins with approved source material and ends when a reviewer accepts a draft. Record who supplies inputs, who corrects errors, and what happens if the work is late. Include the manual steps that sit between products.</p>
+    <p>Ask the people doing the work for a small set of typical cases and exceptions. A missing product detail, an outdated offer, or conflicting instructions can matter more than an average completion time. Record which details a reviewer must check and where the authoritative source lives.</p>
+    <p>Next, describe the permissions a proposed tool would actually have. Drafting a document is different from changing a CRM record or sending a customer message. Specify approved inputs, expected output, reviewer, systems involved, prohibited actions, and any human approval point.</p>
+    <p>Bring privacy and security owners into the decision before supplying customer information. Ask the provider about access, retention, subprocessors, contractual terms, and how to disable the feature. Use fictional or otherwise approved test data until the intended use is authorized.</p>
+    <p>Record the baseline using comparable work: preparation, drafting, review, corrections, and handoff. If the team has no trustworthy baseline, say so and collect one instead of claiming a percentage improvement. The <a href="/blog/agentic-ai-in-marketing/">agentic AI guide</a> explains the underlying permission and oversight questions.</p>
+    <h3>What is the Q1 decision?</h3>
+    <p>Choose a bounded pilot only when there is an owner, an approved test set, an accessible reviewer, and a way to stop. If any of those are missing, record what is needed and when the team will revisit the decision. Deferral is a useful outcome when it prevents an unsafe or unmeasurable trial.</p>
+    <p>Write down the fallback as well. If the feature is unavailable during a campaign, identify the person and existing process that can complete the work. Test the fallback with the team that would actually use it.</p>
+
+    <h2 id="measurement">Q2: How should you run and evaluate the pilot?</h2>
+    <p>In the second quarter, compare the proposed workflow with the existing method on a defined set of cases. Decide in advance what evidence would justify continuing, changing, or stopping it.</p>
+    <p>Give reviewers the same task and approved source material for each approach. Log the input, proposed output, factual corrections, handoff delays, and review time. Include missing information and conflicting instructions. A plausible answer is not proof that its source is correct.</p>
+    <p>Set stop conditions before the test starts. An unauthorized action, a possible data exposure, or an uncorrectable record may require an immediate pause. Name the person who can pause the feature, what happens to pending actions, and who needs to be notified.</p>
+    <p>Choose measures that fit the decision. If the question is whether a briefing is ready for approval, define what “ready” means and count corrections as well as time. If the question is whether a campaign caused additional sales, a faster briefing does not answer it.</p>
+    <p>Attribution assigns credit under a chosen model; it does not by itself show what would have happened without the campaign. My <a href="/blog/marketing-attribution-models/">attribution guide</a> explains the distinction. An <a href="/blog/incrementality-testing-in-marketing/">incrementality test</a> can address a causal question when a suitable comparison is feasible, but its result depends on design and execution.</p>
+    <p>Before comparing reports, record each population, date range, conversion definition, and data source. Check whether cancelled orders, duplicate submissions, and test records are included. Consent choices, delayed updates, and offline interactions can leave gaps; do not average incompatible figures just to create one chart.</p>
+    <h3>What goes into the Q2 review?</h3>
+    <p>Summarize what was tested, who reviewed it, the exceptions, and the full effort required. If a pilot appears faster, check that the cases were comparable and errors were not missed. If it adds work, narrow the task or stop. Neither result proves that another organization will see the same outcome.</p>
+
+    <h2 id="search">What can AI search reporting show?</h2>
+    <p>Google's <a href="https://support.google.com/webmasters/answer/16984139?hl=en">generative AI performance report</a> covers impressions and clicks for links in AI Overviews and AI Mode on Google Search. Google says the report excludes Search Labs experiments, the Gemini app, and other non-Search products. Availability and reporting can change.</p>
+    <p>In a <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">December 1, 2026 announcement</a>, Google also described query groups and impression share in Search Console Insights. Google said that card was rolling out gradually to an initial subset of properties. It displays impression share as a range for eligible query groups with more than 100 impressions.</p>
+    <p>Those are separate views with different scopes. An impression means a link was shown under the report's counting rules; it does not mean someone clicked, became a customer, or saw an accurate description of your brand. A missing report or query group does not prove that no one mentioned the business.</p>
+    <p>When you review the report, record the dates, property, pages, countries or devices examined, and the report used. Compare changes with site updates and ordinary search data, but do not assume a change caused a result without evidence. If access is unavailable, mark the data unavailable rather than estimating it.</p>
+    <p>Analytics and search reports count different things. A search impression, a site session, and a purchase are not interchangeable, and adding them together produces no meaningful total. The <a href="/blog/generative-engine-optimization-geo/">AI search optimization guide</a> discusses content and access alongside measurement.</p>
+    <h3>What should you do with a visible page?</h3>
+    <p>Open the page and check whether it answers the question clearly, has current sources, and supports the reader's next step. A page with impressions but few clicks may invite investigation, but the report alone does not explain why people did or did not click.</p>
+    <p>For a page receiving visits, review the relevant site outcome with the limitations of your analytics setup. A helpful support article may serve a different purpose from a buying guide. Choose a suitable outcome before declaring either page a success or failure.</p>
+
+    <h2 id="data">Q3: Which customer-data handoffs should you test?</h2>
+    <p>In the third quarter, follow a change through the systems and people that depend on it. Prioritize a handoff where an error would be difficult to spot or correct.</p>
+    <p>For a preference update, identify the authoritative source, the owner of the integration, and each relevant destination. Agree what the field means and how a correction travels. A field with the same label in two products does not prove that the values or update timing match.</p>
+    <p>With authorized test data, exercise a normal update, a delayed update, conflicting values, and an unavailable destination. Record the expected result, the actual result, the alert, and the person responsible for resolving an exception. Confirm the corrected value reaches downstream senders before closing the test.</p>
+    <p>Review identity matching separately. A shared email address or device can connect different people, while one person may have multiple accounts. Keep uncertain matches visible and provide a correction route before using a profile for a customer-facing action. The <a href="/blog/customer-identity-resolution/">identity resolution guide</a> explains these trade-offs.</p>
+    <p>The <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a> is a voluntary resource for managing privacy risk, not a certification or legal advice. Use it to organize a discussion about processing and responsibilities, and involve qualified advisers for rules that apply to your organization.</p>
+    <p>Include exports, testing environments, and vendor tools in the inventory. Record access, retention, ownership, and where copies go. When the integration changes, repeat the relevant tests instead of assuming a previous result still applies. My <a href="/blog/customer-data-management/">customer data management guide</a> offers an inventory starting point.</p>
+    <h3>What if the handoff fails?</h3>
+    <p>Do not widen a pilot while a material failure remains unresolved. Assign a fix, define the retest, and agree on a temporary manual process if appropriate. Record who will tell affected teams and who is allowed to resume the workflow.</p>
+
+    <h2 id="stack">Q4: How do you make a keep, change, or retire decision?</h2>
+    <p>Use the fourth-quarter review to make a documented decision, but move it earlier whenever a contract notice date requires it. A calendar quarter does not override the deadline in your agreement.</p>
+    <p>Put the pilot findings next to the workflow inventory. List the product owner, purpose, users, contract dates, data, connected systems, and recurring cost. Ask operators what the tool supports before treating a low login count as evidence that it is unnecessary.</p>
+    <p>Trace dependencies before replacing anything. A quiet integration may feed a finance report or a suppression list. Confirm export format, access period, destination capability, migration ownership, and how the replacement will be tested. Include the people who resolve failures, not only the buyer.</p>
+    <p>For each option, note what must be true before it can proceed. A bundled feature may avoid a separate subscription but still need a new contract, permission review, or usage charge. Verify the plan and controls instead of assuming a feature shown in a demonstration is included.</p>
+    <p>For a usage-based agreement, record what is metered, how overages work, who receives alerts, and what happens if a limit is reached. Consider plausible usage scenarios alongside committed fees. The separate <a href="/blog/martech-budget-2027/">budget guide</a> covers financial planning in more detail.</p>
+    <p>The <a href="/blog/martech-stack-audit-checklist/">stack audit checklist</a> helps structure the inventory. The <a href="/tools/martech-stack-cost-calculator/">stack cost calculator</a> models recurring base and paid-seat charges from your assumptions; it does not add migration or every usage charge.</p>
+    <h3>What happens after the decision?</h3>
+    <p>If you retain the product, name the owner and next review. If you retire it, assign the export, access checks, connected-workflow changes, and replacement test. A signed cancellation is not proof that every dependency has been handled.</p>
+    <p>If the evidence is incomplete, record the missing item, who will obtain it, and the latest safe decision date. An extension may be preferable to rushing a migration, but check whether the contract permits it and what it will cost.</p>
+
+    <h2 id="roadmap">How do you keep the calendar useful when plans change?</h2>
+    <p>Choose a small number of problems, assign owners, and define the evidence needed for a decision. A roadmap can include maintaining an existing process as well as piloting a new one. Not every trend needs a project.</p>
+    <ol>
+      <li><strong>Describe the problem.</strong> Name the customer or team affected, the current process, and the consequence of leaving it unchanged.</li>
+      <li><strong>Agree the decision.</strong> State what the team will decide after the review: keep, change, expand, or stop a workflow.</li>
+      <li><strong>Define evidence.</strong> Choose a baseline, data source, owner, and limitations. Include quality and operational effort, not only speed or volume.</li>
+      <li><strong>Set boundaries.</strong> Document approved data, permissions, reviewers, budget, and a stop or rollback path.</li>
+      <li><strong>Test and review.</strong> Compare expected with actual outcomes, investigate exceptions, and decide the next action with the people who will operate it.</li>
+    </ol>
+    <p>For example, a fictional team might test a tool that drafts internal campaign briefs. Its owner supplies approved source material, compares the draft with the existing process, and records factual corrections and review time. It does not permit the tool to publish or send messages during the pilot.</p>
+    <p>If the pilot appears faster, check whether the work was comparable and whether any errors were missed. If it creates extra review work, the team can adjust the task or stop. Either result is useful when it informs a documented decision; neither proves a result for another organization.</p>
+    <h3>What might the calendar look like for that team?</h3>
+    <p>In Q1, the campaign owner maps the existing brief approval and asks the reviewer to define a usable draft. The team selects approved fictional cases and confirms that the proposed tool cannot publish or message customers.</p>
+    <p>In Q2, the reviewer compares both processes and logs corrections. In Q3, the integration owner tests how the approved brief reaches the project system, including a failed transfer. In Q4, the owners decide whether to retain the tool, adjust the workflow, or stop, taking any earlier notice deadline into account.</p>
+    <p>These are suggested milestones, not results from an actual test. A team facing a renewal in February would bring the contract review forward. A team without an integration could replace the Q3 handoff test with another meaningful operational check.</p>
+    <h3>A decision register for the planning cycle</h3>
+    <p>Keep a short register alongside the budget. For each proposal, record the decision owner, the latest date a decision can be made, the contract or workflow affected, and what evidence is still missing. A renewal may need a decision before the annual planning meeting; a reporting change may need a data owner before a new dashboard can be built.</p>
+    <p>Separate committed costs from options. If a team is considering an AI pilot, record the existing subscription, any additional quoted charge, staff review time, and the condition for continuing. If the vendor has not supplied a firm price, mark the amount as unresolved rather than assuming it is included.</p>
+    <p>At the review, note the decision and what would reopen it. For example, a team may retain an integration until its replacement has passed preference-update and failure tests. That decision is different from promising to consolidate by a calendar date regardless of readiness. Share the record with finance and the people who operate the workflow.</p>
+    <p>Schedule reviews around your actual planning and renewal cycles. A quarterly check may suit some teams, while a critical integration or a contract deadline may need a different cadence. Revisit priorities when the underlying problem, customer need, or evidence changes.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>What are the main MarTech planning areas for 2027?</h3>
+    <p>Useful areas include AI workflow controls, measurement, search reporting, customer data, and software costs. Their importance depends on the work and risks in your organization.</p>
+    <h3>Should every team buy an AI agent?</h3>
+    <p>No. Start with a defined task and compare a controlled pilot with the existing process. Include permissions, review, cost, and a fallback.</p>
+    <h3>Does an AI search impression mean someone visited the site?</h3>
+    <p>No. An impression and a click are different measures. <a href="https://support.google.com/webmasters/answer/16984139?hl=en">Google's report</a> has its own counting rules and covers specified Google Search features, not every AI assistant.</p>
+    <h3>Are AI query groups available to every Search Console property?</h3>
+    <p>Google's December 2026 announcement described a gradual rollout to an initial subset of properties. Check your own Insights report and Google's current documentation.</p>
+    <h3>Should you remove tools with low usage?</h3>
+    <p>Not automatically. Check their purpose, dependencies, contract terms, and the cost of a replacement before deciding. Some important integrations may have few direct users.</p>
+    <h3>Is a smaller stack always better?</h3>
+    <p>No. A smaller stack can reduce work, but a change can also remove needed capabilities or create migration risk. Compare the whole workflow and ownership requirements.</p>
+    <h3>How often should a roadmap be reviewed?</h3>
+    <p>Choose a cadence that fits the risk, evidence, and contract deadlines. Review sooner when a material change affects the workflow or its assumptions.</p>
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.iab.com/news/iab-raises-2026-u-s-ad-spend-forecast/">IAB: 2026 U.S. ad spend forecast</a>. September 10, 2026; accessed December 13, 2026.</li>
+      <li><a href="https://support.google.com/webmasters/answer/16984139?hl=en">Google Search Console Help: Generative AI performance report</a>. Accessed December 13, 2026.</li>
+      <li><a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">Google Search Central: Deeper insights into Search generative AI</a>. December 1, 2026; accessed December 13, 2026.</li>
+      <li><a href="https://www.nist.gov/privacy-framework">NIST: Privacy Framework</a>. Accessed December 13, 2026.</li>
+    </ul>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

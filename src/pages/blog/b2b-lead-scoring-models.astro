@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2B Lead Scoring Models: A Practical Guide";
-const description = "Compare B2B lead scoring models and learn how to combine fit and engagement, set thresholds, involve sales, and review results as your business changes.";
+const description = "Compare B2B lead scoring models and learn to combine fit and engagement, set thresholds, and review results.";
 const structuredData = {
  "@context": "https://schema.org",
  "@type": "Article",
@@ -10,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/b2b-lead-scoring-models/",
  datePublished: "2026-11-30",
- dateModified: "2026-11-30",
+ dateModified: "2026-12-21",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -28,8 +30,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">B2B Lead Scoring Models</span></nav>
  <span class="eyebrow">Sales & marketing alignment</span>
  <h1>B2B lead scoring models: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A lead reaches the top of the queue because someone opened three emails, while a direct pricing question waits. Lead scoring helps teams prioritize inquiries, but the rules need to reflect what sales can act on. Compare four approaches and test a sample model before relying on its scores.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div>
  </section>
 
@@ -53,6 +56,7 @@ const structuredData = {
  <p>Lead scoring ranks leads using signals such as company fit and engagement. Teams can use the score to prioritize follow-up or choose an appropriate nurture path, while continuing to handle direct requests and communication preferences separately.</p>
 
  <p>A score is an estimate based on available data, not a guarantee that someone will buy. Review it alongside the prospect's request and the sales team's judgment.</p>
+ <p>For a worked account-fit template, see my <a href="/blog/ideal-customer-profile-scoring/">ideal customer profile scoring rubric</a>.</p>
 
  <h3>Explicit vs implicit scoring</h3>
  <p><strong>Explicit scoring:</strong> Information the prospect told you. Company size, budget, timeline. If they said "we have $100K to spend in Q1," that's explicit data.</p>
@@ -242,7 +246,7 @@ const structuredData = {
  </tbody>
  </table>
 
- <p>For this illustration, count each other behavior once in the chosen review period. With email opens capped at 10 points, the maximum engagement score is 85 points. Open data can be unreliable; consider using it as a weak signal or leaving it out. Define how points expire and obtain appropriate permission for the data you use.</p>
+ <p>For this illustration, count each other behavior once in the chosen review period. With email opens capped at 10 points, the maximum engagement score is 85 points. Open data can be unreliable; <a href="https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/">Apple explains</a> that Mail Privacy Protection can download remote content even when a recipient does not engage. Consider leaving opens out or treating them as a weak signal. Define how points expire and obtain appropriate permission for the data you use.</p>
 
  <h3>Step 4: Set sales thresholds</h3>
  <p>The example has a maximum combined score of 175 points. These illustrative thresholds are starting hypotheses, not recommended universal cutoffs:</p>
@@ -296,21 +300,21 @@ const structuredData = {
  <h2 id="tools">Tools that do lead scoring</h2>
 
  <p>Some CRM and marketing automation platforms offer rule-based scoring, predictive features, or both. Availability and limits vary by product and plan. Ask vendors to demonstrate fit and engagement scores, expiration rules, CRM handoffs, reporting, and how sales can override a result.</p>
-  <p>Compare the options in our <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
+  <p>Compare the options in my <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/best-tools/marketing-automation/">marketing automation guide</a>, then confirm current capabilities and pricing with each vendor.</p>
 
   <h2 id="fit-vs-intent">Fit and intent are different signals</h2>
-  <p>A common scoring mistake is treating a high company-fit score as proof that someone is ready to buy. Fit tells you whether a prospect matches your ideal customer; engagement tells you whether they are actually interested right now. A VP at a target company who has never visited your site is a strong fit but low intent. An engaged website visitor from a tiny non-target firm is high intent but poor fit. Both can score highly on a single combined number for very different reasons.</p>
+  <p>A common scoring mistake is treating a high company-fit score as proof that someone is ready to buy. Fit describes how closely a prospect matches your target profile; recorded engagement describes observed activity, not necessarily current interest or intent. A VP at a target company with no recorded site visits may be a strong fit with little observed activity. An active visitor from a non-target firm may show the opposite pattern. A combined number can obscure that difference.</p>
   <p>This is why the demographic-and-behavioral model keeps fit and engagement visible separately. A sales rep can see that a lead has 30 fit points for matching the target profile but only 5 engagement points, and decide to nurture rather than call. If your model collapses everything into one score, you risk calling people who fit on paper but are not buying, and missing people who are active but outside your usual profile.</p>
-  <p>Weigh the signals against your sales cycle. For a high-ACV enterprise deal with a long cycle, fit matters more because you are looking for the right account, and you can afford to nurture intent over months. For a self-serve product with low price points, engagement matters more because you want to catch people while they are actively evaluating.</p>
+  <p>Weigh the signals against your sales cycle and the decisions your team needs to make. An enterprise team may want to prioritize account fit, while a self-serve team may put more weight on actions associated with product evaluation. Treat these as hypotheses to review against your own outcomes, not rules that apply to every business.</p>
 
   <h2 id="negative-scoring">Negative scoring and disqualification</h2>
-  <p>Scoring should also tell you who to stop chasing. Negative fit signals keep the model from overstating interest. Examples: an unsubscribed contact, a domain outside your served regions, a job title that indicates a student or job seeker rather than a buyer, or a company that explicitly says they are not buying this year.</p>
+  <p>Negative fit signals can help prevent a model from overstating priority. Examples might include a domain outside your served regions, a job title associated with a different audience, or a company saying it is not buying this year. Separately, an unsubscribe is a communication preference that must be honored, not a score adjustment.</p>
   <p>Apply negative points carefully and only when the signal is reliable. An unsubscribe is a communication preference that must be honored regardless of score, not merely a point deduction. A student email domain might still belong to a future buyer, so treat it as a weak negative rather than a hard block. Document each negative rule and review it quarterly, because a disqualifier that made sense last year may not apply now.</p>
-  <p>Disqualification is a feature, not a failure. A model that flags poor-fit leads early saves the sales team from spending hours on conversations that will never convert. The goal of scoring is to direct limited sales time toward the leads most likely to become customers, not to give every inquiry a high score.</p>
+  <p>Flagging a possible poor fit can help a team prioritize its time, but a score cannot prove that a conversation will never lead to a sale. Review disqualification rules and a sample of low-scoring inquiries with sales so the team can spot missed opportunities and correct unreliable signals.</p>
 
   <h2 id="handoff">The sales handoff and feedback loop</h2>
   <p>A score is only useful if it changes what happens next. Define the handoff before launch: which scores route to a sales owner, which go to nurture, and how fast a direct demo request is contacted regardless of score. A lead who asks for pricing should reach a person quickly even if their score is still low.</p>
-  <p>Set response-time expectations inside the model's thresholds. A high-scoring inbound lead contacted within minutes converts far better than one contacted the next day. Assign owners by territory or product so the lead lands with someone who can actually help, and make sure the handoff includes context: what the lead viewed, what they downloaded, and what score triggered the routing.</p>
+  <p>Set response-time expectations for different request types and measure whether the team meets them. A direct inquiry may need a faster response than a content download. Assign owners by territory or product, and pass along the original request and other relevant, appropriately collected context. Do not assume a particular response time guarantees a conversion.</p>
   <p>Close the loop with feedback. After launch, review examples with sales every month: which high-scoring leads converted, which low-scoring leads slipped through, and where the scores disagreed with rep judgment. Use those conversations to adjust thresholds and rules. A model that never talks to sales becomes a reporting exercise instead of a selling tool.</p>
 
   <h2 id="data-hygiene">Data quality, permission, and decay</h2>
@@ -335,6 +339,7 @@ const structuredData = {
 
  <details><summary>What if my lead scoring is too harsh?</summary><p>If useful leads fall below the handoff threshold, consider lowering it or revising the scoring rules. If too many leads qualify for the team's capacity, consider raising it after checking the evidence. Keep a direct-request override in either case.</p></details>
  </div>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

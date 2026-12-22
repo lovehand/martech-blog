@@ -1,18 +1,21 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+// TODO-EXPERIENCE: Add a verified first-hand customer data management observation.
 
-const title = "Customer Data Management: Collect, Store, Use Responsibly";
-const description = "Manage customer data across systems: collection, storage, quality, privacy, and activation. A practical guide for marketing teams.";
+const title = "Customer Data Management: A Practical Guide";
+const description = "Learn customer data management, including how to collect, organize, protect and use customer information across your systems.";
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://martech.blog/blog/customer-data-management/#article",
   "url": "https://martech.blog/blog/customer-data-management/",
-  "headline": "Customer Data Management: Collect, Store, Use Responsibly",
-  "description": "Manage customer data across systems: collection, storage, quality, privacy, and activation. A practical guide for marketing teams.",
+  "headline": title,
+  "description": description,
   "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-20",
   "author": {
     "@type": "Organization",
     "name": "MarTech Blog",
@@ -45,9 +48,10 @@ const structuredData = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">Customer data management</span></nav>
       <span class="eyebrow">Customer data</span>
-      <h1>Customer data management: collect, store, and use data responsibly</h1>
-      <p class="lead">Customer data management is the practice of collecting, storing, organizing, and using customer information across systems. Done well, it gives teams a single source of truth for decisions. Done poorly, it creates duplicate records, privacy violations, and unreliable reporting.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+      <h1>Customer data management: A practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
+      <p class="lead">Customer data management is the work of collecting, organizing, protecting, and using customer information across systems. Assign owners and check data quality and permissions so teams can make decisions without relying on conflicting records.</p>
+
     </div>
   </section>
 
@@ -59,7 +63,7 @@ const structuredData = {
       <li><a href="#data-lifecycle">The customer data lifecycle</a></li>
       <li><a href="#data-quality">Data quality and hygiene</a></li>
       <li><a href="#privacy">Privacy and consent</a></li>
-      <li><a href="#systems">Systems that hold customer data</a></li>
+      <li><a href="#systems">Customer data management software</a></li>
       <li><a href="#implementation">Customer data management framework</a></li>
       <li><a href="#examples">Examples and comparison tables</a></li>
       <li><a href="#common-mistakes">Common mistakes</a></li>
@@ -74,7 +78,7 @@ const structuredData = {
       </div>
 
       <h2 id="what-is-customer-data-management">What is customer data management?</h2>
-      <p>Customer data management (CDM) covers the policies, processes, and tools that govern how an organization handles customer information. It starts at collection—when a visitor fills out a form, makes a purchase, or contacts support—and continues through storage, segmentation, activation, and deletion.</p>
+      <p>Customer data management (CDM) covers the policies, processes, and tools that govern how an organization handles customer information. It starts at collection, such as a form or purchase, and continues through storage, segmentation, activation, and deletion.</p>
       <p>CDM differs from a customer data platform (CDP), which is a specific type of software. CDM is the practice; a CDP is one tool that can support it. Organizations can manage customer data well with a CRM, a database, and clear processes, or poorly with an expensive CDP and no governance.</p>
       <p>The scope of CDM includes contact information, behavioral data (website visits, email clicks), transactional data (purchases, subscriptions), and demographic data (industry, company size, role). Each type has different collection methods, retention needs, and privacy implications.</p>
 
@@ -119,10 +123,10 @@ const structuredData = {
       <p>Data moves between systems through integrations and between teams through exports and reports. Each transfer should be documented: what data moves, to where, and under what legal basis.</p>
 
       <h3>5. Retention</h3>
-      <p>Keep data only as long as needed. Define retention periods for different types: transaction records may need to be kept for tax reasons, while marketing preferences can be deleted when the customer opts out.</p>
+      <p>Keep data only as long as needed, taking applicable obligations into account. Preserve the information needed to honor an opt-out, subject to your retention and privacy policies.</p>
 
       <h3>6. Deletion</h3>
-      <p>When a customer requests deletion or the retention period ends, remove the data from all systems, not just the CRM. This includes backups, analytics, and email platforms.</p>
+      <p>When a deletion request or retention deadline applies, identify copies in connected systems and backups. Follow your documented process, including any applicable exceptions and the information needed to honor an opt-out.</p>
 
       <h2 id="data-quality">Data quality and hygiene</h2>
       <p>Customer data decays. People change jobs, companies merge, email addresses expire. Without maintenance, data quality falls quickly.</p>
@@ -145,16 +149,18 @@ const structuredData = {
       </ol>
 
       <h2 id="privacy">Privacy and consent</h2>
-      <p>Privacy regulations such as GDPR and CCPA give customers rights over their data: the right to access, correct, delete, and opt out of marketing. Customer data management must support these rights.</p>
+      <p>Privacy rights and marketing rules differ by jurisdiction and circumstance. Provide a process for reviewing and responding to applicable requests, and consult qualified advisers rather than assuming every right applies in the same way.</p>
+      <p>The <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a> is a voluntary resource for identifying and managing privacy risks across an organization.</p>
       <ul>
-        <li><strong>Consent:</strong> Collect marketing data only with clear consent. Keep a record of when and how consent was given.</li>
-        <li><strong>Purpose limitation:</strong> Use data only for the purpose it was collected. Do not use support data for marketing without consent.</li>
+        <li><strong>Legal basis and preferences:</strong> Record the basis and communication choices relevant to each use. Where consent is required, record when and how it was given.</li>
+        <li><strong>Purpose limitation:</strong> Document the purposes for collection and assess whether any proposed new use is appropriate and lawful.</li>
         <li><strong>Data minimization:</strong> Collect only what you need. Do not collect phone numbers if you never call customers.</li>
         <li><strong>Access and deletion:</strong> Provide a way for customers to request their data or request deletion, and respond within the legal timeframe.</li>
         <li><strong>Vendor management:</strong> Ensure that any vendor processing customer data (email platforms, analytics, support tools) has appropriate security and privacy commitments.</li>
       </ul>
 
-      <h2 id="systems">Systems that hold customer data</h2>
+      <h2 id="systems">Which customer data management software do you need?</h2>
+      <p>For customer data management software, compare the systems you already have before adding another database. My <a href="/blog/crm-database-guide/">CRM database management guide</a> explains records and ownership. If you are new to CRM, start with <a href="/blog/what-is-crm/">what CRM means</a>, then compare <a href="/best-tools/crm-software/">CRM software</a> for your team's workflow.</p>
       <table>
         <thead>
           <tr><th scope="col">System type</th><th scope="col">Typical data</th><th scope="col">Primary users</th></tr>
@@ -168,7 +174,7 @@ const structuredData = {
         </tbody>
       </table>
 
-      <p>See our <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs CRM vs identity resolution guide</a> for help choosing the right system.</p>
+      <p>See my <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs CRM vs identity resolution guide</a> for help choosing the right system.</p>
 
       <h2 id="governance">Data governance roles and responsibilities</h2>
       <p>Customer data management fails without clear ownership. Assign these roles:</p>
@@ -216,19 +222,19 @@ const structuredData = {
       </ul>
 
       <h2 id="retention-schedule">Customer data retention schedule</h2>
-      <p>Define how long each type of customer data is kept. Retention should balance business needs with privacy obligations:</p>
+      <p>Set retention periods with your privacy and legal advisers. Requirements depend on the data, purpose, jurisdiction, and applicable obligations. The table identifies decisions to make, not universal deadlines.</p>
 
       <table>
         <thead>
-          <tr><th scope="col">Data type</th><th scope="col">Retention period</th><th scope="col">Reason</th></tr>
+          <tr><th scope="col">Data type</th><th scope="col">Retention decision</th><th scope="col">Consideration</th></tr>
         </thead>
         <tbody>
-          <tr><td>Transaction records</td><td>7 years</td><td>Tax and accounting requirements</td></tr>
-          <tr><td>Customer contracts</td><td>Duration of contract plus 7 years</td><td>Legal and dispute resolution</td></tr>
-          <tr><td>Marketing preferences</td><td>Until customer opts out</td><td>Consent management</td></tr>
-          <tr><td>Support tickets</td><td>3 years</td><td>Service history and dispute resolution</td></tr>
-          <tr><td>Website analytics</td><td>2 years</td><td>Trend analysis without individual identification</td></tr>
-          <tr><td>Inactive customer records</td><td>Delete after 24 months of no activity</td><td>Privacy minimization</td></tr>
+          <tr><td>Transaction records</td><td>Set a period for each jurisdiction</td><td>Tax and accounting obligations may apply.</td></tr>
+          <tr><td>Customer contracts</td><td>Review the contract and applicable requirements</td><td>Consider dispute resolution and legal holds.</td></tr>
+          <tr><td>Marketing preferences</td><td>Maintain the information needed to honor choices</td><td>Deleting an opt-out record can cause an unwanted future send.</td></tr>
+          <tr><td>Support tickets</td><td>Set a documented review and deletion schedule</td><td>Consider service needs and sensitive information.</td></tr>
+          <tr><td>Website analytics</td><td>Check product settings and applicable rules</td><td>Assess whether records identify a person.</td></tr>
+          <tr><td>Inactive customer records</td><td>Review purpose and obligations before deletion</td><td>Keep only what remains necessary.</td></tr>
         </tbody>
       </table>
 
@@ -240,14 +246,14 @@ const structuredData = {
           <tr><th scope="col">Metric</th><th scope="col">What it measures</th><th scope="col">Target</th></tr>
         </thead>
         <tbody>
-          <tr><td>Duplicate rate</td><td>Share of customer records that are duplicates</td><td>Below 2%</td></tr>
-          <tr><td>Completeness rate</td><td>Share of records with required fields populated</td><td>Above 95%</td></tr>
-          <tr><td>Accuracy rate</td><td>Share of records verified as correct in a sample audit</td><td>Above 90%</td></tr>
-          <tr><td>Timeliness</td><td>Average age of customer contact information</td><td>Under 12 months</td></tr>
+          <tr><td>Duplicate rate</td><td>Share of customer records identified as duplicates</td><td>Set a target after measuring the baseline</td></tr>
+          <tr><td>Completeness rate</td><td>Share of records with required fields populated</td><td>Set a target for each necessary field</td></tr>
+          <tr><td>Accuracy rate</td><td>Share of records verified as correct in a sample audit</td><td>Agree a target for the intended use</td></tr>
+          <tr><td>Timeliness</td><td>Age of a field or its last verification</td><td>Choose a review interval for each field</td></tr>
         </tbody>
       </table>
 
-      <p>Run a sample audit quarterly: select 100 records at random and verify each against the customer's most recent interaction. If accuracy falls below target, investigate the collection point where errors originate.</p>
+      <p>Run a sample audit on a schedule suited to the data. Select records using a documented method, verify them against an appropriate source, and investigate where errors originate. The sample size and target depend on the decision and the confidence you need.</p>
 
       <h2 id="implementation">Customer data management framework</h2>
       <p>Implement CDM in stages:</p>
@@ -314,15 +320,21 @@ const structuredData = {
 
       <p>A data dictionary prevents the same concept from being tracked in multiple fields with different names (for example, "company size," "employee count," and "org size" all meaning the same thing).</p>
 
+      <h3>Example: reconcile a preference across systems</h3>
+      <p>Imagine a retailer stores email preferences in its storefront, CRM, and campaign platform. A customer opts out through an email link, but the next audience export comes from the CRM. If the preference change has not reached that system, the export may include someone who asked not to receive marketing.</p>
+      <p>Document which system receives the request, which system holds the authoritative preference, and where each sending system obtains its suppression data. Record the event time, scope, and processing status. Have the responsible privacy team decide the appropriate records and access controls for the circumstances.</p>
+      <p>Test the path with a test address. Change its preference, confirm that the receiving system recorded the change, and check every downstream system before a scheduled campaign runs. Repeat the test with a delayed sync and a duplicate event. If the change fails to arrive, pause the affected audience and give an owner a way to resolve the exception.</p>
+      <p>Deletion and suppression are not always the same operation. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/">UK ICO's storage-limitation guidance</a> (accessed 2026) gives an example in which retaining enough information to honor a direct-marketing objection is appropriate. Apply the rules relevant to your location and request with qualified advice.</p>
+
       <h2 id="first-30-days">First 30 days: a starting plan</h2>
-      <p>If you are just beginning customer data management, do not try to fix everything at once. Use the first 30 days to build a foundation:</p>
+      <p>If you are just beginning customer data management, do not try to fix everything at once. This example schedule spreads the foundation over 30 days; adjust it to your team and the systems involved:</p>
       <ul>
         <li><strong>Week 1:</strong> Inventory every system that holds customer data and name one owner for each.</li>
         <li><strong>Week 2:</strong> Document how data moves between systems and identify duplicate records.</li>
         <li><strong>Week 3:</strong> Set required fields and naming conventions for new records.</li>
         <li><strong>Week 4:</strong> Review consent records and build a deletion process for customer requests.</li>
       </ul>
-      <p>After 30 days, move to quarterly reviews and ongoing data quality monitoring.</p>
+      <p>After the initial work, consider quarterly reviews alongside ongoing data quality monitoring. Set a different cadence if your risks or rate of change call for it.</p>
 
       <h2 id="faq">FAQ</h2>
       <table>
@@ -340,11 +352,11 @@ const structuredData = {
           </tr>
           <tr>
             <td>How often should customer data be cleaned?</td>
-            <td>At minimum quarterly. High-volume teams may review monthly. Event-driven cleanup (after imports or migrations) should happen immediately.</td>
+            <td>Choose a schedule based on how quickly the data changes and the risk of errors. Check imports and migrations as they happen, and adjust recurring reviews to what you find.</td>
           </tr>
           <tr>
             <td>What should happen when a customer requests data deletion?</td>
-            <td>Remove the customer's data from all systems where it is stored, including backups and analytics, within the legal timeframe. Confirm deletion to the customer.</td>
+            <td>Identify the affected systems and assess the request under applicable rules. Retention duties, suppression records, backups, and exceptions may require different handling. Document the decision and involve your privacy or legal team.</td>
           </tr>
           <tr>
             <td>Can third-party data be used for customer profiles?</td>
@@ -355,13 +367,16 @@ const structuredData = {
 
       <h2 id="sources">Sources</h2>
       <ul>
-        <li><a href="/blog/crm-benefits/">CRM benefits: what a customer relationship management system actually delivers</a> — how CRM systems centralize customer data.</li>
-        <li><a href="/blog/crm-implementation-checklist/">CRM implementation checklist: a practical rollout plan</a> — rollout guidance that applies to customer data setup.</li>
-        <li><a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs dedicated identity resolution platform</a> — comparison of systems for unifying customer data.</li>
-        <li><a href="/reviews/twilio-segment-unify/">Twilio Segment Unify review</a> — assessment of a customer data platform for identity resolution.</li>
-        <li><a href="/best-tools/crm-software/">Best CRM Software 2026: 5 Picks Compared by Price and Fit</a> — CRM platforms that serve as customer data stores.</li>
-        <li><a href="/tools/identity-resolution-stack-estimator/">Identity resolution stack and match-risk estimator</a> — tool for exploring customer matching approaches.</li>
+        <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/">UK ICO: storage limitation</a> (accessed 2026).</li>
+        <li><a href="https://knowledge.hubspot.com/data-management/maintain-a-trusted-source-of-customer-data">HubSpot: maintaining trusted customer data</a> (2026).</li>
+        <li><a href="/blog/crm-benefits/">CRM benefits: what a customer relationship management system actually delivers</a>: how CRM systems centralize customer data.</li>
+        <li><a href="/blog/crm-implementation-checklist/">CRM implementation checklist: a practical rollout plan</a>: rollout guidance that applies to customer data setup.</li>
+        <li><a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs dedicated identity resolution platform</a>: comparison of systems for unifying customer data.</li>
+        <li><a href="/reviews/twilio-segment-unify/">Twilio Segment Unify review</a>: assessment of a customer data platform for identity resolution.</li>
+        <li><a href="/best-tools/crm-software/">Best CRM Software 2026: 5 Picks Compared by Price and Fit</a>: CRM platforms that serve as customer data stores.</li>
+        <li><a href="/tools/identity-resolution-stack-estimator/">Identity resolution stack and match-risk estimator</a>: tool for exploring customer matching approaches.</li>
       </ul>
+    <AuthorBio />
     </article>
   </div>
 </BaseLayout>

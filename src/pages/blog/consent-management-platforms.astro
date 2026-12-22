@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Consent Management Platforms: How to Evaluate a CMP";
 const description = "Evaluate consent management platforms by consent choices, tag controls, testing, records, integrations, accessibility, costs, and ongoing ownership.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/consent-management-platforms/";
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "Consent management platforms: what to test before you choose one", description,
- mainEntityOfPage: canonical, datePublished: "2026-11-30", dateModified: "2026-11-30",
+ mainEntityOfPage: canonical, datePublished: "2026-11-30", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Consent management platforms</span></nav>
  <span class="eyebrow">Privacy operations</span>
  <h1>Consent management platforms: what to test before you choose one</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A visitor rejects optional cookies, but a marketing tag still fires. The banner may look finished while the underlying controls are broken. A consent management platform can record and communicate choices, but your team must verify what each connected system actually does.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -38,7 +41,7 @@ const structuredData = {
  <p>A banner is only the visible interface. The actual work includes identifying technologies, deciding which controls apply, configuring tags and server-side destinations, testing behavior, and keeping the setup current as the site changes.</p>
  <p>Products use the word “consent” in different ways. A cookie preference on a website is not necessarily the same thing as permission to send an email or text. Keep the purpose, channel, source, and applicable rule clear rather than copying one status into every system.</p>
  <p>Requirements differ by jurisdiction, technology, purpose, and relationship with the visitor. This article is a technical and operational evaluation guide, not legal advice. Work with qualified privacy and legal advisers to decide the correct design and obligations for your organization.</p>
- <p>For related measurement decisions, see our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and <a href="/blog/server-side-tagging-guide/">server-side tagging guide</a>. Moving a tag to a server doesn't remove the need to examine the data flow and applicable choices.</p>
+ <p>For related measurement decisions, see my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and <a href="/blog/server-side-tagging-guide/">server-side tagging guide</a>. Moving a tag to a server doesn't remove the need to examine the data flow and applicable choices.</p>
 
  <h2 id="scope">What should you map before comparing platforms?</h2>
  <p>List your websites, apps, domains, and embedded experiences. Include regional sites, campaign landing pages, checkout pages, and properties maintained by agencies. A CMP on the main domain will not automatically govern a separate event site or app.</p>
@@ -104,7 +107,7 @@ const structuredData = {
  <p>Ask how the product discovers technologies and how it handles ones that appear after a scan. Automated discovery can help maintain an inventory, but your team remains responsible for investigating unknown or incorrectly classified activity.</p>
  <p>Review accessibility testing, customization, change history, incident notification, and support response. Ask what happens if the CMP service is unavailable and whether your team can detect a failure.</p>
  <p>Estimate the full cost: domains, page views or other usage, implementation, integrations, translations, testing, legal review, and ongoing maintenance. A free tier may be sufficient for a small scope but still require staff time to operate.</p>
- <p>Our <a href="/reviews/semrush/">Semrush review</a> provides context on one marketing platform, not a CMP recommendation. When connecting any marketing product, verify its actual data flows and how it responds to the controls your team implements.</p>
+ <p>My <a href="/reviews/semrush/">Semrush review</a> provides context on one marketing platform, not a CMP recommendation. When connecting any marketing product, verify its actual data flows and how it responds to the controls your team implements.</p>
 
  <h2 id="operations">How do you keep the implementation working?</h2>
  <p>Assign a policy owner, an engineering owner, and an operations owner. The policy owner decides the approved requirements with advisers; engineering implements and tests controls; operations maintains the inventory and routes exceptions.</p>
@@ -112,6 +115,7 @@ const structuredData = {
  <p>Monitor for changes that can break the mapping: a renamed category, a new vendor, a site redesign, a tag manager update, or a server-side integration. Review alerts and test results on a schedule appropriate to the volume of change.</p>
  <p>Keep a documented incident path. If an optional tag fires when it should not, pause or remove the affected integration, preserve relevant evidence, and involve the people responsible for investigation and any required response.</p>
  <p>Begin with one property and a complete inventory. Once the team can explain and demonstrate the behavior for that property, use the same test discipline to extend the rollout to other sites and apps.</p>
+ <p>For a vendor shortlist and plan questions, compare <a href="/best-tools/consent-management-platforms/">consent management platforms</a>.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  <div class="faq">
@@ -128,6 +132,7 @@ const structuredData = {
  <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/plan-direct-marketing/">ICO: plan direct marketing</a>, for UK-specific guidance on choices and electronic marketing.</li>
  <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C: WCAG documents</a>, for accessibility evaluation resources.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,14 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Framework: A Practical Editorial Model";
 const description = "Use a practical content marketing framework to scope work, verify evidence, create useful content, distribute it, measure outcomes, and maintain it.";
 const canonical = "https://martech.blog/blog/content-marketing-framework/";
-const summary = "A content marketing framework is a repeatable way to decide what to make, why it matters, what evidence it needs, how it reaches people, and who will keep it accurate. The six-part model here is a practical editorial aid—not an established industry standard—and is designed to help a team make those decisions before production begins.";
+const summary = "A content marketing framework is a repeatable way to decide what to make, why it matters, what evidence it needs, how it reaches people, and who will keep it accurate. The six-part model here is a practical editorial aid, not an established industry standard, and is designed to help a team make those decisions before production begins.";
 const faqs = [
  ["What is a content marketing framework?", "It is a repeatable way to make content decisions, from the reader and purpose through evidence, production, distribution, measurement, and maintenance. Frameworks vary; the model in this guide is a practical editorial aid, not an established industry standard."],
  ["How is a framework different from a content strategy?", "A framework describes the questions and sequence a team can use to make decisions. A strategy applies those choices to a particular organization, audience, goals, channels, resources, and time period."],
- ["How is a content framework different from a template?", "A framework explains how to think through the work. A template is a reusable artifact that captures a specific set of decisions. Use our content strategy template to record those choices."],
+ ["How is a content framework different from a template?", "A framework explains how to think through the work. A template is a reusable artifact that captures a specific set of decisions. Use my content strategy template to record those choices."],
  ["Does following a content marketing framework guarantee results?", "No. A framework can make decisions and handoffs clearer, but it cannot guarantee audience response, revenue, search rankings, or AI citations. Review the evidence and outcomes and adjust the work."],
  ["How often should a content framework be reviewed?", "Review it when audience needs, business priorities, available resources, channels, or evidence standards change. Review individual pieces when their sources or underlying facts change."],
  ["Can a small team use this model?", "Yes. A small team can use the same six decision points with a short brief and a named owner. Keep the process proportionate; the framework is not a requirement to add a committee or software."]
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Content marketing framework: a practical editorial model", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Content marketing framework: a practical editorial model", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content marketing framework</span></nav>
  <span class="eyebrow">Content strategy</span>
  <h1>Content marketing framework: a practical model for better editorial decisions</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published and updated <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -47,7 +50,7 @@ const structuredData = {
  <p>A content marketing framework gives a team a repeatable set of decision points. It helps you move from a proposed idea to an owned piece of work, and it makes the reasons behind that choice visible to writers, reviewers, and the people who will use the finished content.</p>
  <p>The word “framework” is used in many ways. The six-part model in this article is a practical editorial aid, not an established industry standard, a validated score, or a branded methodology. Adapt the sequence to fit the work; do not treat it as a rulebook.</p>
  <p>Think of the model as six handoffs: scope the reader's problem, establish the evidence, create an answer, plan distribution, measure useful outcomes, and maintain or retire the work. The steps help expose missing decisions. They do not predict how an audience or a search engine will respond.</p>
- <p>This is deliberately not a complete marketing strategy or a fill-in-the-blank plan. For the organization-specific choices, use our <a href="/blog/content-strategy-template/">content strategy template</a>. For a blog channel plan, see <a href="/blog/blog-content-strategy/">blog content strategy</a>. To compare how different organizations make content useful, see these <a href="/blog/content-marketing-examples/">content marketing examples</a>; their public pages show mechanisms, not proof of business impact.</p>
+ <p>This is deliberately not a complete marketing strategy or a fill-in-the-blank plan. For the organization-specific choices, use my <a href="/blog/content-strategy-template/">content strategy template</a>. For a blog channel plan, see <a href="/blog/blog-content-strategy/">blog content strategy</a>. To compare how different organizations make content useful, see these <a href="/blog/content-marketing-examples/">content marketing examples</a>; their public pages show mechanisms, not proof of business impact.</p>
 
  <h2 id="model">What are the six decision points in this model?</h2>
  <p>The six points are connected, but work can move back when new information appears. A subject expert may reveal that a planned article is based on an outdated assumption. An early distribution conversation may show that the intended audience uses a different format. Revising the brief is a sign of learning, not process failure.</p>
@@ -69,7 +72,7 @@ const structuredData = {
  <p>Ask what the reader already knows and what would help them decide. Learn from support, sales, implementation, customer research, site search, and search queries, but treat each as a clue: a phrase does not explain a whole situation, and one anecdote is not a general pattern.</p>
  <p>Then state the purpose in a sentence. “Explain how to identify ownership gaps in a lead-routing workflow” is more actionable than “raise awareness of automation.” The purpose should be useful to the reader and credible for the organization to address. A content piece should not be assigned a business result it cannot reasonably influence.</p>
  <p>Set the boundary. Name what the piece will cover, what it will not cover, and where a reader can go for adjacent details. A guide about evaluating data quality need not become a complete analytics manual. A separate resource should exist only when it serves a distinct need and can be kept accurate.</p>
- <p>Check existing pages before commissioning another. Improve the page that already answers the same question, or make the new piece's difference clear. An inventory should record audience need, purpose, owner, and review status—not just title and URL.</p>
+ <p>Check existing pages before commissioning another. Improve the page that already answers the same question, or make the new piece's difference clear. An inventory should record audience need, purpose, owner, and review status, not just title and URL.</p>
  <p>Confirm the work is feasible. If it depends on specialist review, permission, or current pricing, make sure the people and evidence are available. Otherwise, narrow the claim or pause it rather than asking a writer to fill the gap.</p>
 
  <h2 id="evidence">How should you set the evidence bar?</h2>
@@ -78,7 +81,7 @@ const structuredData = {
  <p>Separate fact, interpretation, and recommendation. “The documented export includes these fields” is a factual statement that can be checked against documentation. “That may be adequate for a monthly reconciliation” is a judgment that needs context. “Your team should migrate now” is advice that should account for cost, risk, and alternatives.</p>
  <p>Assign review based on the risk of being wrong. A subject-matter expert can check technical details; a legal or privacy reviewer can assess claims that require their expertise; an editor can check whether a reader can follow the argument. Reviewers should receive specific questions rather than a vague request to “take a look.”</p>
  <p>Use examples responsibly. Label invented scenarios as hypothetical. Use real customer details only with permission and an agreed description of how the material will appear. Do not invent a quotation, result, benchmark, or personal experience to make a page sound authoritative.</p>
- <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a> asks publishers to consider whether material is useful, trustworthy, and created for people. It is an editorial self-assessment, not a guarantee of placement. This model uses the same general discipline—answer a real need and support claims—without claiming a search outcome.</p>
+ <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a> asks publishers to consider whether material is useful, trustworthy, and created for people. It is an editorial self-assessment, not a guarantee of placement. This model uses the same general discipline, answer a real need and support claims, without claiming a search outcome.</p>
  <p>Keep source notes close to the work: URL, check date, the claim supported, and conditions that could change the answer. This gives reviewers and future maintainers a practical starting point.</p>
 
  <h2 id="creation">How do you create an answer that serves the task?</h2>
@@ -118,7 +121,7 @@ const structuredData = {
 
  <h2 id="implementation">How can a team put the framework to work?</h2>
  <p>Try the six questions on one proposed piece before assigning a draft. Put the answers in a short brief; if a question has no answer, find the evidence, narrow the work, or pause it. Adjust the depth of review to the topic's risk and complexity.</p>
- <p>After several pieces, fix recurring friction: clarify evidence standards, assign real distribution owners, or reserve time for updates. The model is useful when it makes choices clearer—not when it becomes another document completed for its own sake.</p>
+ <p>After several pieces, fix recurring friction: clarify evidence standards, assign real distribution owners, or reserve time for updates. The model is useful when it makes choices clearer, not when it becomes another document completed for its own sake.</p>
  <p>For a reusable record of decisions, adapt the <a href="/blog/content-strategy-template/">content strategy template</a>; for the blog channel, see <a href="/blog/blog-content-strategy/">blog content strategy</a>. Start with one reader, one question, and the source that could support the most important claim.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
@@ -132,6 +135,7 @@ const structuredData = {
  <li><a href="/blog/content-strategy-template/">Content strategy template</a></li>
  <li><a href="/blog/blog-content-strategy/">Blog content strategy</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

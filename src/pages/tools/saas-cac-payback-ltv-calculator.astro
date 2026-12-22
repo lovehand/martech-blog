@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 
 const title = "SaaS CAC Payback & LTV Calculator | Free Tool";
 const description = "Calculate SaaS customer acquisition cost, gross-margin payback, lifetime value and LTV to CAC. Test monthly churn and revenue assumptions for free.";
 const canonical = "https://martech.blog/tools/saas-cac-payback-ltv-calculator/";
+const updated = "2026-12-21";
 const faqs = [
   {
     question: "How do you calculate CAC payback for SaaS?",
@@ -48,6 +50,7 @@ const structuredData = {
       operatingSystem: "Any",
       description: "Estimate customer acquisition cost, gross-margin payback, and lifetime value from your monthly SaaS assumptions.",
       url: canonical,
+      dateModified: updated,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
     },
     {
@@ -69,6 +72,7 @@ const structuredData = {
       <span class="eyebrow">Free SaaS metrics tool</span>
       <h1>SaaS CAC payback and LTV calculator</h1>
       <p class="lead">Estimate customer acquisition cost, gross-margin payback, and lifetime value from your monthly SaaS assumptions. See how retention and acquisition spending change the picture before you commit more budget. This is a simple planning model, not a forecast of actual cash recovery.</p>
+      <ToolAttribution updated={updated} />
     </div>
   </section>
 
@@ -157,7 +161,8 @@ const structuredData = {
           </tbody>
         </table>
       </div>
-      <p>ChartMogul describes the same basic <a href="https://chartmogul.com/saas-metrics/cac-payback/">gross-margin payback formula</a> and a <a href="https://chartmogul.com/saas-metrics/ltv/">simple churn-based LTV formula</a>. Other reports and software may use different cost boundaries, churn windows, or margin adjustments. Check the definition before comparing results.</p>
+      <p>According to <a href="https://chartmogul.com/saas-metrics/cac-payback/">ChartMogul's payback guide</a>, basic CAC payback divides acquisition cost by average revenue per account multiplied by gross margin. According to its <a href="https://chartmogul.com/saas-metrics/ltv/">LTV guide</a>, the simple LTV formula divides that monthly gross-profit amount by customer churn. These are formula references, not validation of your inputs or evidence that this calculator predicts actual cash recovery.</p>
+      <p>The LTV source also cautions that expansion, contraction, and changing churn can make the shortcut unreliable. Other reports and software may use different cost boundaries, churn windows, or margin adjustments. Check the definition before comparing results, and use a cohort forecast when the decision depends on changing retention or payment timing.</p>
 
       <h2>What does a worked CAC and LTV example look like?</h2>
       <p>Suppose a fictional SaaS team spends $12,000 on acquisition and wins 10 new paying customers. It estimates monthly revenue of $200 per customer, an 80% gross margin, and 4% monthly customer churn for the relevant segment.</p>

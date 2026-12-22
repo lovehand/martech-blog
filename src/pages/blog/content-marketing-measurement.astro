@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Measurement: Goals, Metrics, and Action";
 const description = "Build a practical content marketing measurement plan: connect goals to KPIs, use Search Console and Analytics carefully, and turn evidence into action.";
@@ -14,7 +16,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: published,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -37,8 +39,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing measurement</span></nav>
  <span class="eyebrow">Measurement and planning</span>
  <h1>Content marketing measurement: goals, metrics, and action</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A useful content measurement plan connects a business goal to a clear content contribution, a small set of defined metrics, and a decision the team can take. Search Console and Analytics can help answer different questions, but neither turns a click or conversion into proof that content caused a business result.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -94,7 +97,7 @@ const structuredData = {
  <h2 id="tools">What do Search Console and Google Analytics each tell you?</h2>
  <p>Google Search Console and Google Analytics describe different parts of a reader's path. Google Search Central's <a href="https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console">comparison of Search Console and Analytics</a> explains that Search Console focuses on performance in Google Search, while Analytics focuses on activity after people reach a site or app, as configured there.</p>
  <p>Search Console's performance report includes measures such as clicks, impressions, click-through rate, and average position for Google Search results. Google documents the report and its dimensions in the <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console Performance report guide</a>. Use it to investigate which queries and pages are receiving search visibility, while remembering that its data has reporting and aggregation boundaries.</p>
- <p>Average position is an aggregate measure, not a fixed rank that every searcher sees. Results can vary by query, context, and other factors. A change in the report is a reason to investigate the relevant pages, queries, dates, and search appearance—not a complete explanation of why performance changed.</p>
+ <p>Average position is an aggregate measure, not a fixed rank that every searcher sees. Results can vary by query, context, and other factors. A change in the report is a reason to investigate the relevant pages, queries, dates, and search appearance, not a complete explanation of why performance changed.</p>
  <p>Google Analytics can report visits and interactions that the site or app has been configured to collect. Its <a href="https://support.google.com/analytics/answer/9212670?hl=en">GA4 documentation on events</a> describes events as the way to measure interactions. An event name such as a form submission needs a correct implementation and a stable definition before it can support a useful comparison.</p>
  <p>Do not expect the tools' counts to match. Search Console reports search activity associated with Google's systems; Analytics records site or app activity under its own instrumentation and settings. A person may click a result but not load the page fully, decline measurement, use another device, or trigger a configuration that the analytics property does not capture. Different reporting periods and processing can also matter.</p>
  <p>Use each tool for the question it can help answer. Search Console can show whether a guide is appearing and getting clicks in Google Search. Analytics may show what a visit did after arrival, if that activity was recorded. Neither system alone explains reader intent, all exposure, or the causal effect of the content.</p>
@@ -138,6 +141,7 @@ const structuredData = {
  <li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console Help: Performance report</a></li>
  <li><a href="https://support.google.com/analytics/answer/9212670?hl=en">Google Analytics Help: About events</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

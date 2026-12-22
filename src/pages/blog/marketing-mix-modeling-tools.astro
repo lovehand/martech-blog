@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Marketing Mix Modeling Tools: How to Evaluate Them";
-const description = "Evaluate marketing mix modeling tools by data requirements, causal assumptions, uncertainty, validation, operating costs, and decision usefulness.";
+const description = "Compare marketing mix modeling tools by data needs, costs, and validation. Evaluate Meridian, Recast, Sellforte, and Measured before choosing.";
 const canonical = "https://martech.blog/blog/marketing-mix-modeling-tools/";
 const structuredData = {
  "@context": "https://schema.org",
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,12 +23,13 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Marketing mix modeling tools</span></nav>
  <span class="eyebrow">Marketing measurement</span>
  <h1>Marketing mix modeling tools: how to evaluate them</h1>
- <p class="lead">Your attribution report credits a channel, but it cannot show every influence on a sale. Marketing mix modeling uses aggregated data to estimate how marketing and other factors relate to an outcome. Before buying a tool, check the data it needs, its assumptions, and how it reports uncertainty.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+    <ArticleByline structuredData={structuredData} />
+ <p class="lead">Marketing mix modeling uses aggregated data to estimate how marketing and other factors relate to an outcome. Compare Meridian, Recast, Sellforte, and Measured by the data, expertise, validation, and budget your decision requires.</p>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
- <li><a href="#definition">What MMM does</a></li><li><a href="#decision">Choose a decision</a></li>
+ <li><a href="#comparison">Compare tools</a></li><li><a href="#definition">What MMM does</a></li><li><a href="#decision">Choose a decision</a></li>
  <li><a href="#data">Review data readiness</a></li><li><a href="#models">Understand model assumptions</a></li>
  <li><a href="#validation">Validate the estimates</a></li><li><a href="#example">Worked example</a></li>
  <li><a href="#budget">Use a budget scenario</a></li><li><a href="#selection">Evaluate tools and services</a></li>
@@ -37,13 +40,36 @@ const structuredData = {
   <div class="callout">
   <p><strong>Practical takeaway:</strong> Marketing mix modeling, often called MMM, uses aggregated observations over time to estimate the relationship between marketing activity and a business outcome. A model may consider media spend or exposure alongside factors such as price, seasonality, promotions, distribution, and broader demand. Adding platform totals does not answer what would happen if the budget moved from one channel to another.</p>
   </div>
+ <h2 id="comparison">Which marketing mix modeling tools should you compare?</h2>
+ <p>Consider Google's Meridian if your team can prepare data and operate an open-source model. Compare Recast, Sellforte, and Measured when you want to evaluate a commercial offering alongside its measurement and planning support. The right choice depends on your data, the decisions you need to make, and the work your team can own.</p>
+ <p>I reviewed public provider pages on December 13, 2026. I have not independently tested these tools or ranked them. Plans and features can change; confirm a current proposal. My next review is due by March 2027.</p>
+ <div class="table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Consider for</th><th scope="col">Published pricing signal</th><th scope="col">Check before choosing</th></tr></thead><tbody>
+ <tr><th scope="row">Google Meridian</th><td>Teams with analysts who can work with an open-source modeling framework.</td><td>Google says the framework is free to use.</td><td>Data preparation, computing, staff time, and independent validation.</td></tr>
+ <tr><th scope="row">Recast</th><td>Comparing a proprietary Bayesian model with forecasting and experiment tools.</td><td>Request a proposal; the reviewed homepage did not show an MMM price.</td><td>Implementation support, model access, experiment costs, and contract terms.</td></tr>
+ <tr><th scope="row">Sellforte</th><td>Retail or ecommerce teams comparing modeling, testing, and attribution.</td><td>Its pricing display showed Digital MMM &amp; MTA at $3,000 per month plus customizations for the displayed settings.</td><td>Quote assumptions, channels, regions, customizations, and offline media needs.</td></tr>
+ <tr><th scope="row">Measured</th><td>Enterprise teams evaluating experiments, MMM, and media planning together.</td><td>Request a proposal; the reviewed homepage did not show a price.</td><td>Data requirements, testing design, service scope, and budget constraints.</td></tr>
+ </tbody></table></div>
+ <p>Sources reviewed December 13, 2026: <a href="https://developers.google.com/meridian/docs/basics/meridian-introduction">Google Meridian documentation</a>, <a href="https://getrecast.com/">Recast</a>, <a href="https://sellforte.com/pricing">Sellforte pricing</a>, and <a href="https://www.measured.com/">Measured</a>. Sellforte's displayed example used $300,000 in average monthly media spend; its selector also asks about sales channels and currency. It is not a quote for your business.</p>
+ <h3>Google Meridian: what does an open-source model require?</h3>
+ <p>Google describes Meridian as a free, open-source MMM framework with accessible code, priors, control variables, and scenario planning. It describes a workflow for preparing data, modeling, and evaluating results. Free software does not eliminate the cost of data preparation, computing, expert review, or maintenance.</p>
+ <p>Ask an analyst to explain how the team will select controls, inspect diagnostics, and communicate uncertainty. Confirm who can maintain the model when the original analyst is unavailable. Use Meridian when that ownership is realistic, not simply because the software itself has no license price.</p>
+ <h3>Recast: what should you ask about the model and service?</h3>
+ <p>Recast describes a proprietary Bayesian MMM, forecasting, scenario planning, and tools for designing and analyzing GeoLift experiments. Ask what your proposal includes, how the model handles your specific channels, and what access you have to assumptions, diagnostics, and exports.</p>
+ <p>Request an example of a forecast compared with later observations and an explanation of how experiments inform estimates. Review the limits of that example and the support needed to reproduce a similar process with your own data. A vendor's accuracy claim is not a guarantee for your business.</p>
+ <h3>Sellforte: which plan covers the media you need?</h3>
+ <p>Sellforte's pricing page distinguishes an incrementality-testing plan from Digital MMM &amp; MTA and Full MMM. In the reviewed display, the digital MMM plan was $3,000 per month plus customizations, while Full MMM was $4,500 per month plus customizations and included offline media. Confirm current terms, selected channels, geography, and the assumptions behind the displayed price.</p>
+ <p>If offline media matters, ask how it enters the model and whether your proposed plan includes the necessary data connections. Request a walkthrough of one campaign and an explanation of how an experiment influences an estimate. Do not assume a model or test automatically establishes a causal effect in every situation.</p>
+ <h3>Measured: how do experiments and planning connect?</h3>
+ <p>Measured describes incrementality testing, media mix modeling, a media plan optimizer, and cross-channel reporting. Its homepage positions the product for enterprise teams. Ask the provider to show how a test result is incorporated into the model, including the assumptions, uncertainty, and cases where the test is not comparable.</p>
+ <p>Request a proposal covering your channels, markets, implementation, and support. Have the people responsible for data and budget decisions review the example output together. A polished recommendation is only useful if they can understand its evidence and apply its constraints.</p>
+ <p>For a broader view of reporting options, see my <a href="/best-tools/analytics-attribution/">analytics and attribution software guide</a>. For experiment design, use the <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>.</p>
   <h2 id="definition">What is marketing mix modeling?</h2>
  <p>Your paid search report credits conversions to search. Your social platform reports its own conversions. Finance wants to know what would happen if the budget moved from one channel to another, and adding the platform totals doesn't answer that question.</p>
  <p>Marketing mix modeling, often called MMM, uses aggregated observations over time to estimate the relationship between marketing activity and a business outcome. A model may consider media spend or exposure alongside factors such as price, seasonality, promotions, distribution, and broader demand.</p>
  <p>The team then uses the model to explore questions such as how outcomes might change under different budgets. Those answers depend on the data, model structure, and assumptions. A model can be designed for causal analysis without automatically proving that every estimated effect is causal.</p>
- <p>MMM differs from a report that assigns observed conversions to individual touchpoints. It can cover activity that is difficult to trace to a person, but it typically works at an aggregated level and may not answer which particular person saw an ad. Our <a href="/blog/marketing-attribution-models/">attribution guide</a> explains the distinct questions behind common attribution methods.</p>
+ <p>MMM differs from a report that assigns observed conversions to individual touchpoints. It can cover activity that is difficult to trace to a person, but it typically works at an aggregated level and may not answer which particular person saw an ad. My <a href="/blog/marketing-attribution-models/">attribution guide</a> explains the distinct questions behind common attribution methods.</p>
  <p>A tool is only one part of the work. Someone must prepare data, define business context, review the model, communicate uncertainty, and decide whether a recommendation is practical. A polished budget chart cannot compensate for missing information or unexplained assumptions.</p>
- <p>We haven't tested specific modeling tools for this guide. A model's usefulness depends on your data, the decisions you need to make, and how its assumptions and estimates are checked.</p>
+ <p>I haven't tested specific modeling tools for this guide. A model's usefulness depends on your data, the decisions you need to make, and how its assumptions and estimates are checked.</p>
 
  <h2 id="decision">What decision should the model support?</h2>
  <p>Start with a budget question. For example: “Within our approved quarterly budget, what range of outcomes might we expect if we shift a small amount from one channel to another?” The answer needs to be timely enough to inform a decision that someone can actually make.</p>
@@ -82,7 +108,7 @@ const structuredData = {
  <p>Start with data checks and diagnostic review. Confirm that inputs match their source systems, missing values are handled as documented, and the model produces sensible results for the observed period. Ask an analyst to explain the diagnostics in terms that decision makers can understand.</p>
  <p>Holdout or out-of-sample prediction can reveal whether a model generalizes to data not used in fitting. But good prediction alone doesn't prove the model has identified the causal effect of each channel. Different explanations can fit the same historical pattern.</p>
  <p>Compare the estimates with independent evidence where possible. A well-designed incrementality experiment can provide useful information about a particular campaign or channel. Check whether the test and model cover the same population, period, outcome, and treatment before comparing their numbers.</p>
- <p>Our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains holdouts, lift, and uncertainty. Experiments have their own limitations, including insufficient power or interference between groups. Neither a test nor a model should be treated as infallible.</p>
+ <p>My <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains holdouts, lift, and uncertainty. Experiments have their own limitations, including insufficient power or interference between groups. Neither a test nor a model should be treated as infallible.</p>
  <p>Run sensitivity checks. Ask what happens when plausible inputs, controls, priors, or modeling choices change. If a recommendation reverses under small reasonable changes, that instability belongs in the decision discussion rather than in a technical appendix nobody reads.</p>
  <p>Review results with people who know the business. A model may report a change that coincides with a stockout, a pricing change, or a reporting migration. Business context can reveal a data problem, but it should not be used to adjust results until they match a preferred narrative.</p>
  <p>Record the model version, data period, assumptions, validation, and known limitations. If the same analysis is refreshed later, decision makers should be able to understand why the estimate changed.</p>
@@ -109,7 +135,7 @@ const structuredData = {
  <p>Request a demonstration of uncertainty and validation, not just a dashboard. Ask to see how the tool presents a weakly identified channel, an unexpected result, and a recommendation that changes under a sensitivity check. A provider should be willing to explain when its model may not answer your question.</p>
  <p>Check integration and export options. Can you inspect the input definitions, retrieve results, document model versions, and move your data if the contract ends? Ask about access controls, retention, support, and where processing takes place.</p>
  <p>Compare pricing on the actual scope. A proposal may depend on markets, channels, refresh frequency, analyst support, implementation, or data preparation. Obtain a written estimate and understand what changes when the business expands.</p>
- <p>For broader software context, see our <a href="/best-tools/analytics-attribution/">analytics and attribution buying guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>. A general platform review isn't an assessment of an MMM implementation; evaluate the proposed model and service separately.</p>
+ <p>For broader software context, see my <a href="/best-tools/analytics-attribution/">analytics and attribution buying guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>. A general platform review isn't an assessment of an MMM implementation; evaluate the proposed model and service separately.</p>
 
  <h2 id="operations">How do you keep the model useful?</h2>
  <p>Assign a business owner and an analytical owner. The business owner defines the decision and coordinates stakeholders; the analytical owner maintains data, modeling, diagnostics, and documentation. Finance and channel teams should understand how their inputs and constraints are used.</p>
@@ -132,6 +158,7 @@ const structuredData = {
  <li><a href="https://developers.google.com/meridian/docs/basics/meridian-introduction">Google: an introduction to Meridian</a></li>
  <li><a href="https://support.google.com/google-ads/answer/12003020">Google Ads: about Conversion Lift</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

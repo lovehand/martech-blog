@@ -1,0 +1,147 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
+
+// TODO-EXPERIENCE: Add verified observations if an authorized product evaluation is completed.
+const title = "Segment Alternatives: Compare Customer Data Tools";
+const description = "Compare Segment alternatives including Hightouch, RudderStack, Tealium, and Amperity by data workflow, pricing, identity, and your team's requirements.";
+const canonical = "https://martech.blog/comparisons/segment-alternatives/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Segment alternatives</span></nav>
+    <span class="eyebrow">Customer data platforms</span>
+    <h1>Segment alternatives: Compare customer data tools</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">Segment alternatives include Hightouch, RudderStack, Tealium, and Amperity. Each takes a different approach to collecting and using customer data. Start with the work you need to replace. Then compare the products, limits, and full costs.</p>
+    <EvaluationCallout />
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#shortlist">Shortlist</a></li><li><a href="#segment">Segment baseline</a></li><li><a href="#hightouch">Hightouch</a></li><li><a href="#rudderstack">RudderStack</a></li><li><a href="#tealium">Tealium</a></li><li><a href="#amperity">Amperity</a></li><li><a href="#migration">Migration</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>You might want to replace Segment's event pipeline, identity tools, audience tools, or all three. A product that does one job well may not replace the rest. Map your current setup before asking for quotes.</p>
+    <p>I reviewed vendor pages on December 13, 2026. My next review is due by March 2027. I did not independently test these products or rank their data quality. Prices and features change, so confirm the current plan and terms for your requirements.</p>
+
+    <h2 id="shortlist">Which Segment alternatives should you consider?</h2>
+    <p>Use this shortlist to select a demonstration, not as a claim that one platform is best for every team. Each row describes a different starting point.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Option</th><th scope="col">Consider for</th><th scope="col">Check before switching</th><th scope="col">Public pricing signal</th></tr></thead><tbody>
+      <tr><th scope="row">Hightouch</th><td>Warehouse-based data activation and selectable CDP products.</td><td>Whether the exact collection, identity, and audience products are included.</td><td>Basic Reverse ETL free tier lists up to two active syncs.</td></tr>
+      <tr><th scope="row">RudderStack</th><td>Event pipelines and warehouse-oriented customer data workflows.</td><td>Profiles and Data Apps are listed as available on Enterprise.</td><td>Core Free lists 250,000 events per month; Growth lists paid tiers.</td></tr>
+      <tr><th scope="row">Tealium</th><td>Collection, identity, governance, and activation across sources.</td><td>Specific integrations, deployment, support, and contracted costs.</td><td>Request a current proposal; no price was found on the reviewed homepage.</td></tr>
+      <tr><th scope="row">Amperity</th><td>Connecting fragmented customer records and reviewing profile identity.</td><td>Matching outcomes, implementation, consumption, and data handling.</td><td>Usage is measured in Amps; request an estimate.</td></tr>
+    </tbody></table></div>
+    <p>The <a href="https://hightouch.com/pricing">Hightouch</a>, <a href="https://www.rudderstack.com/pricing/">RudderStack</a>, <a href="https://tealium.com/">Tealium</a>, and <a href="https://amperity.com/pricing">Amperity</a> pages were reviewed on December 13, 2026. Free collection or synchronization plans are not necessarily full CDP plans.</p>
+
+    <h2 id="segment">What are you replacing in Segment?</h2>
+    <p>Twilio describes Connections as a customer data pipeline. Its customer data platform (CDP) combines Connections, Unify, and Engage for broader profile and audience work. Replacing event routing alone is a different project from replacing identity and journeys.</p>
+    <p>Twilio's <a href="https://www.twilio.com/en-us/products/connections/pricing">Connections page</a> lists Free at $0 with 1,000 monthly tracked users and Team starting at $120 per month for 10,000 monthly tracked users. Its <a href="https://www.twilio.com/en-us/pricing/customer-data">CDP pricing page</a> directs buyers to sales for the full offering.</p>
+    <p>Make an inventory before you compare tools. Include:</p>
+    <ul>
+      <li><strong>Incoming data:</strong> Active sources, event names, and changes made to events.</li>
+      <li><strong>Identity and audiences:</strong> IDs, matching rules, and audience definitions.</li>
+      <li><strong>Outputs and controls:</strong> Destinations, access rules, and handling of errors.</li>
+    </ul>
+    <p>Ask owners which features they use and which sit idle. A replacement must handle errors as well as routine events.</p>
+    <p>Record the reason for considering a change. It might be an expected cost increase, a warehouse architecture decision, missing functionality, a contract renewal, or a need for a different identity workflow. The reason helps you avoid comparing products on features that do not solve the original problem.</p>
+    <p>Staying with the current platform is also an option. If the required workflow already works, compare the cost of improving its configuration with the cost and risk of migration. A new subscription does not repair unclear field definitions or missing ownership by itself.</p>
+
+    <h2 id="hightouch">When should you evaluate Hightouch?</h2>
+    <p>Hightouch is worth evaluating when a team wants to use warehouse data in downstream tools. Its <a href="https://hightouch.com/pricing">pricing page</a> lists Reverse ETL, Events, Customer Studio, real-time personalization, identity resolution, and other selectable products under its composable CDP offering.</p>
+    <p>Its Basic Reverse ETL free tier lists up to two active syncs, unlimited destination count, and unlimited user seats. That does not mean every customer data feature or unlimited sync activity is included for free. Check the current definition of an active sync and which functions require a paid agreement.</p>
+    <p>Ask a data owner to show the warehouse model behind an intended audience, then have the campaign owner demonstrate how the output reaches the chosen destination. Verify how changes to that model are reviewed and how a sync failure becomes visible.</p>
+    <p>Hightouch may be less suitable if the team has no maintained source model or expects a free reverse ETL tier to replace collection, identity, and orchestration. Confirm which products and engineering work are needed before treating a free starting point as the total cost.</p>
+    <p><strong>Next step:</strong> Request a quote for the specific collection, identity, and activation products you need, plus a demonstration of the destination and removal workflow.</p>
+
+    <h2 id="rudderstack">When should you evaluate RudderStack?</h2>
+    <p>RudderStack may fit a team that wants event collection and warehouse-oriented data workflows. Its documentation describes Event Stream, reverse ETL, and Profiles for building a customer view in a warehouse.</p>
+    <p>Its reviewed <a href="https://www.rudderstack.com/pricing/">pricing page</a> lists Core Free at 250,000 events per month and Core Growth at $265 per month for one million events, or $225 per month billed annually. The page lists Profiles and Data Apps, including identity resolution, as available on Enterprise, not Free or Growth.</p>
+    <p>RudderStack sells Lookout separately for audience work. Ask which Core and Lookout products your scenario requires and how events, activated records, warehouse costs, and support affect the proposal. An event allowance cannot be compared directly with Segment's tracked-user allowance.</p>
+    <p>Check where data is processed and retained. The pricing table lists sample-event debugging retention and paid event backup options. A warehouse-first profile model does not mean the vendor never handles or stores any customer data.</p>
+    <p><strong>Next step:</strong> Use the <a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack comparison</a> to prepare a plan-specific test of collection, profile rules, and activation.</p>
+
+    <h2 id="tealium">When should you evaluate Tealium?</h2>
+    <p>Tealium is worth a closer look when collection and governance across web, mobile, APIs, and other sources are part of the decision. Its <a href="https://tealium.com/">platform page</a> describes tag management, event streaming, mobile SDKs, identity, and activation.</p>
+    <p>Ask the vendor to show your actual source and destination, including supported events, consent controls, and the settings available in the proposed package. A marketplace listing is a starting point, not confirmation that every field and use case is supported.</p>
+    <p>I did not find a public price on the reviewed homepage. Request the scope, billing units, support, implementation work, and contract length in writing. Compare that complete proposal with the Segment products your team uses, not just a pipeline entry price.</p>
+    <p>Tealium may be more than a team needs if the only task is a simple transfer already covered by an existing integration. On the other hand, a broader collection and governance requirement deserves evaluation beyond that single transfer. Test the combination of functions you need.</p>
+    <p><strong>Next step:</strong> Provide one event, one preference change, and one destination to demonstrate. Ask the operators who will maintain the connection to review the setup.</p>
+
+    <h2 id="amperity">When should you evaluate Amperity?</h2>
+    <p>Amperity is relevant when connecting fragmented customer records is a major part of the project. Its <a href="https://amperity.com/platform/identity-resolution">identity page</a> describes configured rules and AI-assisted matching, and its profile page describes connected store, ecommerce, loyalty, and CRM records.</p>
+    <p>Its <a href="https://amperity.com/pricing">pricing page</a> describes usage units called Amps and directs buyers to sales for an estimate. Ask how source processing, segmentation, activation, support, and infrastructure affect the proposal. Do not equate Amps with events or monthly tracked users.</p>
+    <p>Test identity quality on authorized cases with independently reviewed matches and nonmatches. Include shared identifiers, changed details, incomplete records, and corrections. Ask how an incorrect merge is investigated and how a correction affects downstream audiences.</p>
+    <p>Amperity may be a larger commitment than needed for a one-time transfer or simple event forwarding. If identity stewardship across several sources is the problem, however, compare the complete operating workflow rather than only the number of connectors.</p>
+    <p><strong>Next step:</strong> Read <a href="/comparisons/amperity-vs-segment/">Amperity vs Segment</a> for a closer look at matching, architecture, and quote questions.</p>
+
+    <h2>How do you compare identity and data handling?</h2>
+    <p>Define what an identity represents: an individual, a household, an account, or something else. Then identify the sources and evidence allowed for matching. A single “customer” label can hide important differences between a loyalty account, an email address, and a device.</p>
+    <p>Give each shortlisted vendor the same approved sample with known matches and nonmatches. Inspect false merges and missed matches, not only the number of profiles produced. An apparently high match rate can be harmful if it joins people who should remain separate.</p>
+    <p>Ask where source records, profile models, logs, backups, and destination copies are processed or retained. A “warehouse-first” or “zero-copy” claim should be checked against the actual data path. These descriptions do not automatically mean no information leaves your environment.</p>
+    <p>Review access, retention, deletion, and suppression with the relevant privacy and security owners. A platform feature is only one part of a process that may also include source systems, your cloud, implementation partners, and downstream destinations.</p>
+    <p>For more detail, the <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> explains matching concepts and the consequences of errors.</p>
+
+    <h2>How can you run a useful pilot across vendors?</h2>
+    <p>Choose one important workflow and write the expected result before each demo. For example, test an abandoned-cart audience. A shopper who later buys should leave the audience before the next message.</p>
+    <p>Record the event fields, ID, consent status, refresh timing, and destination. Include a shopper who withdraws permission and one whose records do not clearly match. Use synthetic data when possible. Share real customer data only with proper approval and safeguards.</p>
+    <p>Ask each vendor to show where audience rules run and how staff make changes. Also test how an operator investigates a missing or duplicate record. Note manual steps, their owners, and whether the quote includes each demonstrated feature.</p>
+    <p>Agree on success criteria with the destination owner. Check audience additions and removals, update speed, error alerts, and the correction process. Mark each result as pass, fail, or not tested. Keep the evidence and open questions.</p>
+    <p>A pilot result applies to the tested workflow and sample, not automatically to every source or production workload. If the vendor cannot demonstrate a required integration, ask for a scoped proof or reference documentation before treating it as supported. Escalate unresolved data-handling questions to your security and privacy reviewers.</p>
+
+    <h2>What should be in a comparable quote?</h2>
+    <p>Give vendors the same volume assumptions and business scenario. List monthly users, events, sources, destinations, audience refreshes, and identity processing where relevant. Identify typical and peak periods, and separate measured usage from estimates.</p>
+    <p>Ask which products are included, which are optional, and what happens when an allowance is exceeded. Confirm the price, currency, billing frequency, contract length, renewal terms, support, implementation, and any minimum commitment. Treat the advertised starting price as one input, not a quote.</p>
+    <p>Include cloud compute, storage, data engineering, training, and the time needed to maintain the integration. A product can have a lower subscription price but require more work elsewhere; the reverse can also be true. Those costs depend on your setup and should not be invented.</p>
+    <p>For a fictional company with seasonal peaks, ask each vendor to model a normal month and a promotion month. One may charge for events, another for a different usage measure, and a third may quote a contracted volume. Compare the total commitments and documented assumptions.</p>
+    <p>Check whether a trial includes the identity, governance, and destinations required for the evaluation. A limited free plan can demonstrate a connection without demonstrating the full production workflow.</p>
+
+    <h2 id="migration">How should you plan a Segment migration?</h2>
+    <p>Inventory before disconnecting anything. Document event schemas, source SDKs, destination credentials, transformations, identity rules, audiences, and downstream reports. Identify the owner of every critical workflow and the contract or retention obligations that affect the transition.</p>
+    <ol>
+      <li><strong>Define the replacement scope.</strong> Decide whether the project covers collection, identity, activation, or only part of the stack.</li>
+      <li><strong>Map dependencies.</strong> Identify which systems consume each event or profile and which teams rely on them.</li>
+      <li><strong>Prepare test cases.</strong> Include duplicate events, missing identifiers, preference changes, and destination failures.</li>
+      <li><strong>Test an authorized sample.</strong> Compare expected results and investigate differences before expanding.</li>
+      <li><strong>Plan the cutover.</strong> Assign an owner, observation period, rollback criteria, and a way to pause an incorrect activation.</li>
+      <li><strong>Reconcile afterward.</strong> Check records, audience membership, delivery errors, and downstream reporting before retiring the old path.</li>
+    </ol>
+    <p>A parallel run can help expose differences, but duplicate events or audiences may cause unintended messages or charges. Use test destinations or carefully controlled production rules and agree the handling of duplicates in advance.</p>
+    <p>Plan the treatment of historical data. A new tool may receive future events while older records remain elsewhere, and identity identifiers may change. Ask how historical profiles, opt-outs, and audience membership will be preserved or rebuilt where appropriate.</p>
+    <p>Compare pipelines using agreed event IDs and a set time window. Record counts by event type and destination, then inspect mismatches. Counts alone will not reveal a changed field or an opt-out that failed to reach an ad platform.</p>
+    <p>Assign a named owner to the first days after cutover and set an escalation route for failed deliveries. Decide how late-arriving records, retries, and duplicate messages will be handled. A rollback should specify which connections to pause and how destination teams will recognize the restored source.</p>
+    <p>Do not cancel the old contract simply because a new source is connected. Confirm that destinations receive correct records, critical reports reconcile within agreed tolerances, and owners can handle failures. Keep a documented rollback while it is still technically and contractually available.</p>
+    <p>My <a href="/blog/crm-integration/">integration planning guide</a> covers field ownership and error handling that also apply to customer data handoffs.</p>
+
+    <h2>Which alternative fits your team?</h2>
+    <p>If the main task is syncing existing warehouse models to a destination, start with a reverse ETL demonstration and check whether the free allowance covers the intended test. If the project includes event collection, add source instrumentation and delivery monitoring to the evaluation.</p>
+    <p>If identity is the bottleneck, include a reviewed match dataset and a correction workflow. If a team needs cross-channel governance, ask about permissions, consent, deletion, and alerting. Avoid selecting a platform solely because it appears in a competitor list.</p>
+    <p>Include the people who will operate the chosen system. A marketer may build audiences, a data engineer may maintain models, and a privacy owner may approve use. Agree how those roles interact and who responds when a destination stops accepting data.</p>
+    <p>Finally, allow for an inconclusive pilot. If a required integration or plan feature is unavailable during the test, record the gap and ask for evidence before making a decision. A short demonstration cannot establish long-term reliability or performance at scale.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>Is Hightouch a free replacement for the full Segment CDP?</h3><p>Its reviewed pricing page lists a free Basic Reverse ETL tier with up to two active syncs. Confirm paid products for other requirements.</p>
+    <h3>Does RudderStack Free include Profiles identity resolution?</h3><p>Its reviewed pricing table lists Profiles and Data Apps as available on Enterprise, not Free or Growth.</p>
+    <h3>Does Tealium publish a price?</h3><p>I did not find one on the reviewed homepage. Request a current proposal for your scope.</p>
+    <h3>How is Amperity priced?</h3><p>Amperity says usage is measured in Amps and asks buyers to contact sales for an estimate.</p>
+    <h3>Can Segment use warehouse data?</h3><p>Yes. <a href="https://www.twilio.com/en-us/pricing/customer-data">Twilio describes</a> using warehouse data to enrich unified profiles.</p>
+    <h3>Which alternative has the best identity matching?</h3><p>I did not test these products. Evaluate matching against representative, independently reviewed cases.</p>
+
+    <p>For identity translation and partner eligibility, compare <a href="/comparisons/liveramp-alternatives/">LiveRamp alternatives</a> against the specific destinations you need.</p>
+    <h2 id="sources">Sources</h2>
+    <p>Reviewed December 13, 2026: <a href="https://www.twilio.com/en-us/pricing/customer-data">Twilio customer data pricing</a>, <a href="https://www.twilio.com/en-us/products/connections/pricing">Twilio Connections pricing</a>, <a href="https://hightouch.com/pricing">Hightouch pricing</a>, <a href="https://www.rudderstack.com/pricing/">RudderStack pricing</a>, <a href="https://www.rudderstack.com/docs/">RudderStack documentation</a>, <a href="https://tealium.com/">Tealium</a>, <a href="https://amperity.com/pricing">Amperity pricing</a>, and <a href="https://amperity.com/platform/identity-resolution">Amperity identity resolution</a>.</p>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

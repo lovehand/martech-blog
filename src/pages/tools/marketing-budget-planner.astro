@@ -1,0 +1,198 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
+
+const title = "Marketing Budget Planner: Allocate Your Budget";
+const description = "Use this marketing budget planner to allocate spending across five categories. Enter your own shares, verify they total 100%, and review your plan.";
+const canonical = "https://martech.blog/tools/marketing-budget-planner/";
+const categories = [
+  { name: "Email", share: "40" },
+  { name: "Paid social", share: "20" },
+  { name: "Content", share: "20" },
+  { name: "Events", share: "10" },
+  { name: "Tools", share: "10" }
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Marketing budget planner",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description,
+  url: canonical,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / <span aria-current="page">Marketing budget planner</span></nav>
+    <span class="eyebrow">Free budget planning tool</span>
+    <h1>Marketing budget planner</h1>
+    <p class="lead">Divide a marketing budget across five categories using shares you choose. The planner checks that the shares add up to 100% and shows the amount for each category. It doesn't recommend a mix or predict results.</p>
+    <ToolAttribution />
+  </div></section>
+
+  <div class="container article-layout article-layout--single"><article class="article prose">
+    <div class="callout"><p><strong>Start with one period:</strong> Enter the amount available for the same month, quarter, or year as your allocation. The sample categories and shares are examples, not recommendations. Rename them to match your plan.</p></div>
+    <div data-record-tool>
+      <section class="card">
+        <h2>Allocate your marketing budget</h2>
+        <p>Use dollars and cents, and enter shares with up to two decimal places. Every category needs a name; use 0% for one you don't need.</p>
+        <form id="budget-form" class="tool-form" hidden>
+          <div class="tool-field">
+            <label for="budget-total"><strong>Total budget for the period ($)</strong></label>
+            <input id="budget-total" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="50000" required />
+            <small>Enter a nonnegative amount up to $100,000,000.</small>
+          </div>
+          <fieldset>
+            <legend><strong>Categories and shares</strong></legend>
+            {categories.map((category, index) => (
+              <div class="crm-grid" data-budget-category>
+                <div class="tool-field">
+                  <label for={`budget-name-${index}`}>Category {index + 1}</label>
+                  <input id={`budget-name-${index}`} data-name type="text" maxlength="80" value={category.name} required />
+                </div>
+                <div class="tool-field">
+                  <label for={`budget-share-${index}`}>Category {index + 1} share (%)</label>
+                  <input id={`budget-share-${index}`} data-share type="number" min="0" max="100" step="0.01" inputmode="decimal" value={category.share} required />
+                </div>
+              </div>
+            ))}
+          </fieldset>
+          <div class="crm-actions"><button class="btn btn--primary" type="submit">Calculate allocation</button><button class="btn btn--ghost" type="reset">Reset</button></div>
+        </form>
+        <p id="budget-status" class="tool-status" role="status" aria-live="polite"></p>
+        <p class="tool-note"><small>The calculation runs in your browser and the planner doesn't save or submit the amounts. Site analytics may record form interaction metadata.</small></p>
+        <noscript><p>Enable JavaScript to use the planner. The formulas and examples below remain available without it.</p></noscript>
+      </section>
+    </div>
+    <section id="budget-results" class="callout" hidden aria-labelledby="budget-results-heading">
+      <h2 id="budget-results-heading">Your budget allocation</h2>
+      <p>Amounts are rounded to cents. When needed, remaining cents go to the largest fractional amounts so the displayed allocations add up to your total.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Category</th><th scope="col">Share</th><th scope="col">Amount</th></tr></thead>
+        <tbody id="budget-rows"></tbody>
+      </table></div>
+    </section>
+
+    <h2>How do you use the marketing budget planner?</h2>
+    <p>Choose the total you can allocate for a defined period, then give each category a name and a share. The five default categories are a starting example. You can rename them for campaigns, teams, customer segments, or a mix of work that makes sense for your organization.</p>
+    <ol>
+      <li><strong>Set the boundary.</strong> Decide whether the amount covers a month, quarter, or year, and whether it includes salaries, software, agency fees, and taxes.</li>
+      <li><strong>Enter the total.</strong> Use the amount available for that same period, not an annual figure beside monthly expenses.</li>
+      <li><strong>Name the categories.</strong> Keep them mutually exclusive so one invoice is not counted twice. Combine smaller items where five rows are not enough.</li>
+      <li><strong>Choose the shares.</strong> Enter a percentage for each category. Shares must add up to exactly 100%; a category you don't need can have a share of zero.</li>
+      <li><strong>Check the result.</strong> Compare the allocations with commitments, cash timing, and the work each owner can deliver. Revise the shares if a category cannot fund its obligations.</li>
+    </ol>
+    <p>The tool only applies your choices. A larger allocation is not evidence that a channel deserves more money, and a neatly balanced plan is not necessarily affordable when invoices arrive. Use the result as a starting point for a conversation with the people who own the work.</p>
+
+    <h2>How does the allocation formula work?</h2>
+    <p>For each category, multiply the total budget by its percentage and divide by 100. If the total is $50,000 and email receives 40%, the email allocation is $20,000. The five example shares add to 100%, so the complete budget is allocated across them.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Example category</th><th scope="col">Share</th><th scope="col">Allocation</th></tr></thead><tbody>
+      <tr><td>Email</td><td>40%</td><td>$20,000</td></tr>
+      <tr><td>Paid social</td><td>20%</td><td>$10,000</td></tr>
+      <tr><td>Content</td><td>20%</td><td>$10,000</td></tr>
+      <tr><td>Events</td><td>10%</td><td>$5,000</td></tr>
+      <tr><td>Tools</td><td>10%</td><td>$5,000</td></tr>
+    </tbody></table></div>
+    <p>These are hypothetical amounts, not benchmarks. The example uses dollars, but the same arithmetic works in another currency if every input and output uses that currency. This interface labels amounts in US dollars; convert and document any other currency before entering it.</p>
+    <p>Some allocations produce fractions of a cent. The planner first allocates whole cents, then distributes the remaining cents to the categories with the largest fractional remainders. If remainders are tied, the category listed first receives the cent first. This keeps the displayed amounts equal to the total instead of losing or creating money through independent rounding.</p>
+
+    <h2>What should be included in the total?</h2>
+    <p>Include the costs your plan is meant to govern. For one team that may be discretionary campaign spend; for another it may also include employee time, agencies, creative production, software, research, and travel. Neither definition is automatically right. Write down what is inside the total before comparing it with another plan.</p>
+    <p>Separate existing commitments from choices you can still change. If an annual software contract and an event deposit are already approved, list those amounts and due dates first. The remaining budget is the amount available for decisions about new work. You can run the planner on the whole budget or just the uncommitted remainder, but don't mix the two interpretations.</p>
+    <p>Check whether your finance team records taxes, overhead, and shared subscriptions inside the marketing budget. A shared analytics platform, for example, might be allocated across departments rather than paid entirely by marketing. Record the agreed treatment alongside the plan so a later comparison doesn't mistake a change in accounting for a change in spending.</p>
+
+    <h2>How should you choose category shares?</h2>
+    <p>Start with the decisions and constraints in your own plan rather than copying the example percentages. List the work required to support your goals, its owner, the audience it serves, and the cost already committed. Then estimate what remains available for testing, production, distribution, and maintenance.</p>
+    <p>For a hypothetical product launch, the team might reserve money for customer research, landing pages, paid distribution, events, and measurement. An established team with a small launch may use a different mix. The important question is not whether one category matches an industry average; it is whether the funded activities support a defined task and have someone responsible for delivery.</p>
+    <p>Use historical costs as evidence, not as an instruction to repeat last year. Separate one-time production from recurring costs, and check whether last year's results were measured consistently. If a campaign's reported revenue is attributed rather than proven incremental, don't treat that number alone as the profit caused by the spend.</p>
+    <p>If you need more than five lines, group related costs in the planner and keep a supporting worksheet for the detail. For example, a single events category could contain venue, travel, promotion, and follow-up. Make sure those same costs are not also included in content or paid media. The planner cannot find duplicate invoices for you.</p>
+
+    <h2>What happens when priorities or costs change?</h2>
+    <p>Save your assumptions in your own planning document: the period, total, category names, shares, owner, and date of the decision. The planner does not save them. When a contract changes or a campaign is delayed, enter the revised total and shares again and record why the plan changed.</p>
+    <p>Review actual commitments and spending against the plan on a cadence that fits the business. A quarterly plan can need a monthly cash check when an annual invoice is due early. An underspend in one category does not automatically mean money is available elsewhere; confirm whether it is uncommitted, delayed, or reserved for another invoice.</p>
+    <p>If a change leaves shares at 99% or 101%, the planner asks you to correct them rather than silently reallocating the difference. Agree on which category should receive or release the difference. Keep the prior version of the plan so that your team can distinguish an approved change from an unexplained variance.</p>
+
+    <h2>What does this planner leave out?</h2>
+    <p>It doesn't forecast revenue, recommend channel percentages, calculate return on investment, or connect to financial systems. It doesn't verify whether your total has been approved. The result is a proportional allocation of the values you enter, not a financial forecast or a purchase authorization.</p>
+    <p>It also doesn't model monthly cash flow, contract minimums, exchange rates, taxes, or changes in spend during the period. An annual allocation of $12,000 is not a promise that invoices will arrive at $1,000 per month. Record payment dates separately and reconcile against your finance system.</p>
+    <p>Use the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> to compare the quote assumptions behind a CRM line item, and read the <a href="/blog/martech-consolidation-strategy/">MarTech consolidation guide</a> when software overlap is part of the decision. For measurement, the <a href="/blog/marketing-kpis/">marketing KPI guide</a> helps define the decisions your reporting should support.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Do my shares have to total 100%?</h3>
+    <p>Yes. The planner requires exactly 100% so that the entire entered budget is assigned. If you want an uncommitted reserve, name one category “Reserve” and give it the share you want to hold back.</p>
+    <h3>Can I use a zero budget or zero share?</h3>
+    <p>Yes. A zero total produces zero-dollar allocations. A category can also have a 0% share, provided all category names are filled in and the shares together total 100%.</p>
+    <h3>Does this recommend how much to spend on each channel?</h3>
+    <p>No. You choose the percentages. The default names and percentages illustrate the interface and should not be treated as recommended allocations or evidence of expected performance.</p>
+    <h3>Can I plan an annual budget?</h3>
+    <p>Yes. Enter the annual total and interpret each result as an annual amount. The calculator does not schedule payments across months or account for costs that vary during the year.</p>
+    <h3>Why might a result differ by one cent from a separate calculation?</h3>
+    <p>The planner distributes leftover fractional cents across categories so that the displayed amounts add to the total. An independently rounded calculation may place the cent in a different category.</p>
+    <h3>Are my inputs saved?</h3>
+    <p>No. The planner calculates in the browser and does not save or submit the amounts. Record the plan elsewhere before leaving the page; site analytics may record form interaction metadata.</p>
+  </article></div>
+</BaseLayout>
+
+<script>
+  import { allocateBudget } from "../../lib/marketing-budget";
+  import { parseHundredths } from "../../lib/decimal";
+
+  const form = document.querySelector<HTMLFormElement>("#budget-form");
+  const total = document.querySelector<HTMLInputElement>("#budget-total");
+  const status = document.querySelector<HTMLElement>("#budget-status");
+  const results = document.querySelector<HTMLElement>("#budget-results");
+  const tbody = document.querySelector<HTMLTableSectionElement>("#budget-rows");
+  if (!form || !total || !status || !results || !tbody) {
+    throw new Error("Marketing budget planner controls are missing.");
+  }
+  const controls = Array.from(form.querySelectorAll<HTMLElement>("[data-budget-category]")).map((row) => {
+    const name = row.querySelector<HTMLInputElement>("[data-name]");
+    const share = row.querySelector<HTMLInputElement>("[data-share]");
+    if (!name || !share) throw new Error("Marketing budget category controls are missing.");
+    return { name, share };
+  });
+  const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  form.hidden = false;
+  form.addEventListener("input", () => {
+    if (!results.hidden) status.textContent = "Inputs changed. Calculate again to update the results.";
+    results.hidden = true;
+  });
+  form.addEventListener("reset", () => {
+    results.hidden = true;
+    status.textContent = "";
+    tbody.replaceChildren();
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    results.hidden = true;
+    tbody.replaceChildren();
+    try {
+      const totalCents = parseHundredths(total.value, 10_000_000_000);
+      const categories = controls.map(({ name, share }) => ({
+        name: name.value,
+        basisPoints: parseHundredths(share.value, 10_000)
+      }));
+      const rows = allocateBudget(totalCents, categories);
+      for (const row of rows) {
+        const tr = document.createElement("tr");
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = row.name;
+        const share = document.createElement("td");
+        share.textContent = `${row.basisPoints / 100}%`;
+        const amount = document.createElement("td");
+        amount.textContent = currency.format(row.cents / 100);
+        tr.append(heading, share, amount);
+        tbody.append(tr);
+      }
+      results.hidden = false;
+      status.textContent = "Allocation calculated.";
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      status.textContent = error.message;
+    }
+  });
+</script>

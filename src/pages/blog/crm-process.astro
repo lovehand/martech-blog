@@ -1,0 +1,173 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+
+const title = "CRM Process: Stages, Handoffs, and Practical Examples";
+const description = "Map your CRM process from first contact to renewal, with clear stages, owners, handoffs, and metrics.";
+const canonical = "https://martech.blog/blog/crm-process/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM process</span></nav>
+    <span class="eyebrow">CRM operations</span>
+    <h1>CRM process: From first contact to renewal</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">A CRM process is the way your team manages customer relationships, from the first interaction through the work after a sale. Define the decisions, owners, and handoffs first; then use your CRM to support them.</p>
+
+  </div></section>
+
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#stages">Seven example stages</a></li>
+    <li><a href="#handoffs">Handoffs and records</a></li>
+    <li><a href="#motions">Different sales motions</a></li>
+    <li><a href="#metrics">Measures that help</a></li>
+    <li><a href="#build">Build your process</a></li>
+    <li><a href="#problems">Common problems</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+
+  <article class="article prose">
+    <div class="callout"><p><strong>Start here:</strong> Follow one recent customer journey from first contact to the next agreed action. At each handoff, write down who owns it, what the next person needs to know, and what happens if the customer does not proceed.</p></div>
+    <p>If a prospect has to repeat their requirements after a sales call, or a customer starts onboarding without the implementation team knowing what was promised, the issue may not be the CRM itself. The teams involved may be working from different assumptions about what happens next. A <a href="/blog/crm-strategy/">CRM strategy</a> connects these handoffs to customer goals and ownership.</p>
+    <p>A useful process makes those assumptions visible. It can start in a spreadsheet, although a CRM can provide shared records, reminders, and reports when the product and its configuration support them. For the software basics, see <a href="/blog/what-is-crm/">what CRM means</a>.</p>
+    <p>If you want to test the process without a subscription, compare <a href="/best-tools/free-crm/">free CRM plans</a> and their user and workflow limits.</p>
+
+    <h2 id="stages">What are the stages of a CRM process?</h2>
+    <p>One practical model has seven stages: capture, qualify, engage, close, onboard, retain, and renew or expand. This is an example, not a required industry standard. A transaction that needs no onboarding or renewal may use fewer stages; a complex purchase may need more detail.</p>
+    <p>A sales pipeline usually describes the progress of a potential sale. The broader relationship process also includes what happens after purchase. <a href="https://www.salesforce.com/sales/pipeline/stages/">Salesforce's pipeline guide</a> describes a different set of sales stages and discusses follow-up after the sale. Choose definitions that fit your own customers rather than copying a vendor's labels.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Stage</th><th scope="col">Decision or action</th><th scope="col">Example owner</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Capture</th><td>Record an inquiry and assign someone to respond.</td><td>Marketing or sales</td></tr>
+        <tr><th scope="row">Qualify</th><td>Decide whether to continue, nurture, or decline.</td><td>Sales development or sales</td></tr>
+        <tr><th scope="row">Engage</th><td>Understand the need and agree on a possible solution.</td><td>Sales</td></tr>
+        <tr><th scope="row">Close</th><td>Record the outcome and agreed terms.</td><td>Sales, with finance or legal as needed</td></tr>
+        <tr><th scope="row">Onboard</th><td>Help the customer start using what was purchased.</td><td>Implementation or customer success</td></tr>
+        <tr><th scope="row">Retain</th><td>Address ongoing needs and issues.</td><td>Support or account owner</td></tr>
+        <tr><th scope="row">Renew or expand</th><td>Review the next contract or a change in scope.</td><td>Account owner</td></tr>
+      </tbody>
+    </table></div>
+    <p>The table separates responsibilities for clarity. In a small business, one person may handle several of them. A customer can also return to an earlier conversation, pause a purchase, or leave without completing every stage.</p>
+
+    <h3>1. Capture the inquiry</h3>
+    <p>A conversation might begin with a form, a referral, an event, or an outbound reply. Record enough information to identify the person, understand the request, and route it to an owner. Check existing records before creating another one, and follow your organization's rules for collecting and using personal data.</p>
+    <p>Agree on a response target that matches your capacity and the type of inquiry. A request for a sales conversation might need a different route from a general newsletter signup. If the owner is unavailable, decide who receives the request instead of leaving it in an unattended queue.</p>
+    <p><strong>Example handoff:</strong> An inquiry includes a question about connecting two systems. Marketing records the question and assigns a sales owner, who can ask a technical colleague for help. The buyer should not have to explain the request from the beginning.</p>
+
+    <h3>2. Qualify without treating a score as a decision</h3>
+    <p>Qualification means deciding whether and how to continue. Depending on the business, useful questions might cover the problem, who is involved, constraints, timing, and whether your offering can help. Not every answer will be available in the first conversation.</p>
+    <p>Record the reason when a lead is not a fit, or the next review date when timing is uncertain. A score can organize a queue if your team has agreed what it represents, but a score alone does not establish buyer intent. Review cases that were wrongly prioritized and revise the criteria when needed.</p>
+    <p>Use a qualification framework if it helps the conversation, not simply to fill a row of required fields. A representative should be able to record “not yet known” rather than invent a budget or decision maker to move a record forward.</p>
+
+    <h3>3. Engage and document the proposed next step</h3>
+    <p>During discovery, demonstrations, and proposals, record the customer's needs and decisions in a place the relevant team can find. An opportunity might include an owner, stage, estimated amount, expected close date, and next step. Which fields matter depends on the sale and the reporting your team actually uses.</p>
+    <p>If several people are involved, link their records where your CRM supports it and note their roles when known. A contact count is not evidence that a deal will close. Instead, ask whether the people affected by the decision have had an opportunity to raise their requirements.</p>
+    <p>Agree on a next action with the customer when possible: for example, review an integration requirement by a specified date. An internal reminder is useful, but it is not the same as a commitment from the buyer.</p>
+
+    <h3>4. Close and record the outcome</h3>
+    <p>Before marking a deal won, agree internally what “won” means. One team may require a signed agreement; another may use a completed purchase. Record the final terms and any commitments the delivery team needs, subject to your access and document-handling rules.</p>
+    <p>Lost and postponed opportunities deserve clear outcomes too. A short reason such as “scope did not fit” or “decision postponed” can help a manager investigate patterns. Avoid forcing a precise reason when the customer has not provided one.</p>
+    <p>Discount approvals and contract reviews should follow your company's policies, not an arbitrary threshold copied from a template. Confirm who can approve an exception and where the decision is recorded.</p>
+
+    <h3>5. Onboard the customer</h3>
+    <p>For products or services that need implementation, transfer the customer's goals, scope, key contacts, and agreed commitments to the team responsible for delivery. Identify the owner of the first customer conversation and the next milestone.</p>
+    <p>A hypothetical onboarding handoff could say: “The customer wants a weekly pipeline report; data import and administrator training are included. The implementation owner will confirm the data source at kickoff.” That gives the next team a starting point without promising a result the customer has not achieved.</p>
+    <p>Keep open questions visible. If an integration was discussed but not included in the agreement, flag that distinction before work begins. Record changes to the agreed scope so sales, delivery, and the customer can refer to the same decision.</p>
+
+    <h3>6. Support and retain the relationship</h3>
+    <p>After onboarding, customers may need support, a review of their goals, or help with a change in requirements. Decide who owns ongoing communication and how that person learns about unresolved issues. Support details may remain in a separate system; the account owner still needs an appropriate route to the relevant context.</p>
+    <p>Some teams use a customer health score combining usage, support, or relationship information. Treat it as a prompt to investigate, not proof that someone will stay or leave. A fall in logins, for example, may reflect a changed workflow rather than dissatisfaction.</p>
+    <p>Ask what the customer is trying to accomplish before proposing more products or seats. Expansion is not a substitute for resolving an outstanding delivery problem.</p>
+
+    <h3>7. Renew, change, or end the agreement</h3>
+    <p>Where a contract renews, give the account owner enough notice to review the customer's needs and the contract's actual terms. The appropriate lead time depends on the customer, procurement process, and agreement; a fixed 90-day reminder is not right for every relationship.</p>
+    <p>Record whether the customer renewed, changed scope, postponed, or left. If they share a reason, capture it accurately. When there is no renewal model, replace this stage with the follow-up that fits, such as a service review or a future purchase conversation.</p>
+
+    <h2 id="handoffs">What should pass between teams?</h2>
+    <p>A good handoff gives the next owner enough context to act without exposing information they do not need. At a minimum, identify the customer or opportunity, the agreed next step, its owner, and any relevant deadline. Add the reason for the transfer and unresolved questions when they affect the next conversation.</p>
+    <p>The exact records differ by platform. <a href="https://knowledge.hubspot.com/records/understand-objects">HubSpot's object documentation</a>, updated October 2, 2026, describes contacts, companies, deals, properties, and associations; it also notes that some capabilities depend on subscription. Other CRMs may organize the same relationship differently.</p>
+    <p>Before requiring a field, name the decision it supports and the person who uses it. If no one acts on the answer, consider making it optional or removing it. Test required fields with the people who enter them, including cases where the information genuinely is not available yet.</p>
+    <p>Agree what happens when the transfer fails. If an assigned colleague is absent or a connected system does not create the expected task, someone needs a way to find and correct the missed handoff. A weekly exception list can be a reasonable starting point, with a cadence appropriate to the business.</p>
+
+    <h2 id="motions">How should the process change for different sales motions?</h2>
+    <p>Keep the customer decision at the center, then adapt ownership and evidence to how the sale happens. The examples below are starting points, not descriptions of every team using that motion.</p>
+    <ul>
+      <li><strong>Inbound:</strong> Route a requested conversation to an owner and preserve the original question. General content subscribers may need a different follow-up from people asking for a quote.</li>
+      <li><strong>Outbound:</strong> Record why the account is relevant, the contact attempt, and any response. Check your organization's contact and privacy requirements before outreach.</li>
+      <li><strong>Self-serve:</strong> A customer may sign up and purchase without speaking to sales. Define when a person should intervene, what context they can see, and how the customer can request help.</li>
+      <li><strong>Partner-led:</strong> Agree who owns the customer communication and how both organizations handle the handoff. Share only information covered by the relevant agreements and permissions.</li>
+    </ul>
+    <p>A single company may use more than one motion. Avoid forcing a self-service purchase through sales stages designed for a long procurement process merely to make a dashboard look uniform. Where reporting needs a shared view, document how each process maps to that view.</p>
+
+    <h2 id="metrics">Which CRM process metrics are useful?</h2>
+    <p>Choose measures that help someone decide what to investigate or change. Record the definition, reporting period, source, and owner beside the report. A number without a consistent definition can make two teams appear to disagree when they are counting different records.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Question to investigate</th><th scope="col">Important limitation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Response time</th><td>Are inquiries reaching an owner promptly?</td><td>Define the starting event, response, and business hours.</td></tr>
+        <tr><th scope="row">Stage conversion</th><td>Where do opportunities advance or stop?</td><td>Use a consistent group and time period; recent records may still be open.</td></tr>
+        <tr><th scope="row">Time in stage</th><td>Which decisions or handoffs take longer than expected?</td><td>A longer stage can reflect a different deal mix, not just a process failure.</td></tr>
+        <tr><th scope="row">Handoff completeness</th><td>Does the next owner have the agreed information?</td><td>A completed field does not prove its contents are useful.</td></tr>
+        <tr><th scope="row">Renewal outcomes</th><td>What happened to agreements due in the period?</td><td>Define the eligible customer group and distinguish customers from revenue.</td></tr>
+      </tbody>
+    </table></div>
+    <p>For example, define lead-to-opportunity conversion as the number of leads from a specified group that became opportunities divided by the number of leads in that group. Decide how long to allow for conversion and how to handle duplicates before comparing periods.</p>
+    <p>Do not assume a dashboard improvement was caused by a new CRM. Changes in staffing, demand, pricing, or reporting can affect results too. The <a href="/blog/crm-analytics/">CRM analytics guide</a> explains metric definitions and reporting limits. The <a href="/tools/crm-roi-calculator/">CRM ROI calculator</a> helps organize an estimate using your own incremental benefits and costs, but it cannot establish causation.</p>
+
+    <h2 id="build">How do you build a CRM process?</h2>
+    <ol>
+      <li><strong>Map what actually happens.</strong> Talk with people who receive inquiries, sell, deliver, and support customers. Follow a few recent journeys, including a lost or paused opportunity. Note work happening outside the CRM.</li>
+      <li><strong>Define decisions and owners.</strong> Write the entry and exit conditions in plain language. Identify who acts next and how exceptions are handled. Do not force every customer through an identical path.</li>
+      <li><strong>Agree on a small set of fields.</strong> Include the information needed for handoffs, customer care, and reporting. Define allowed values and who can update them; document how to record an unknown answer.</li>
+      <li><strong>Configure and test.</strong> Set up the stages, permissions, and any reminders your product supports. Walk through a new inquiry, an unsuccessful sale, a won sale, and a failed handoff before using the process with customers.</li>
+      <li><strong>Pilot and revise.</strong> Ask a small group to use the process, collect examples of friction, and compare the results with your baseline. Review unexpected outcomes before adding more rules.</li>
+      <li><strong>Assign ongoing ownership.</strong> Give someone responsibility for definitions, training, exceptions, and approved changes. Record the date of changes and explain which reports may no longer be comparable.</li>
+    </ol>
+    <p>Automation comes after the handoff is clear. A reminder can help an owner notice an overdue task; it cannot decide whether the task belongs to the right team. Test duplicate triggers and failure notifications before relying on an integration for customer-facing work. The <a href="/blog/crm-workflow-automation/">CRM automation guide</a> covers workflow design and testing.</p>
+    <p>Use the <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a> for rollout planning and the <a href="/blog/crm-database-guide/">CRM database guide</a> for record structure and data maintenance. If you are assessing software, compare requirements and costs in the <a href="/best-tools/crm-software/">CRM software guide</a> and <a href="/tools/crm-cost-calculator/">CRM cost calculator</a>.</p>
+
+    <h2 id="problems">What commonly goes wrong?</h2>
+    <p><strong>Too many stages:</strong> If people cannot explain the difference between adjacent stages, review whether each represents a distinct decision. Some detail may belong in an optional field instead.</p>
+    <p><strong>Stale opportunities:</strong> A deal with no next step may need a conversation, a revised date, or a closed outcome. Set a review interval suited to the sales cycle rather than assuming every inactive record is lost.</p>
+    <p><strong>Missing post-sale context:</strong> A won deal is not a complete handoff. Test whether the implementation owner can find what was promised and knows whom to contact about an exception.</p>
+    <p><strong>Busy dashboards, unclear action:</strong> Ask who uses each report and what decision it supports. Remove measures that create work without a useful decision, and investigate unexpected changes before drawing conclusions.</p>
+    <p><strong>Required fields filled with guesses:</strong> When a representative cannot know an answer, a mandatory value can produce misleading data. Allow an unknown status and define when the information should be revisited.</p>
+    <p><strong>Changes without a record:</strong> Renaming or merging stages can affect historical comparisons. Document the effective date, mapping, and owner, and tell report users how the change affects their interpretation.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>How many CRM stages should a business use?</h3>
+    <p>There is no universal number. Use enough to distinguish meaningful decisions and handoffs, but not so many that colleagues cannot tell when to move a record. The seven stages above are an example of a wider customer process, not a required sales pipeline.</p>
+    <h3>What is the difference between a lead and a contact?</h3>
+    <p>Definitions vary by product and team. A contact commonly represents a person, while a lead may represent a prospective sales interest or a record being qualified. Check your CRM's data model and document how your team uses each term.</p>
+    <h3>Should closed lost be a stage or a field?</h3>
+    <p>It depends on the CRM and how you report outcomes. A closed-lost stage or status can identify the outcome; a separate reason field can explain it. Test how both appear in reports and whether an unknown reason is allowed.</p>
+    <h3>Can you use this process without CRM software?</h3>
+    <p>Yes. People can agree on owners, steps, and handoffs using a spreadsheet or another shared system. A CRM may help when the team needs more structured records, permissions, or reminders, but it still requires maintenance.</p>
+    <h3>Should every stage be automated?</h3>
+    <p>No. Automate a repeatable action only when the trigger, owner, and exception handling are clear. Keep human review where context or customer consent matters, and check the product's actual capabilities and plan.</p>
+    <h3>How often should the process change?</h3>
+    <p>Review it regularly and change it when there is a clear reason, such as a recurring failed handoff or a new sales motion. Record the change and its effect on reporting rather than changing definitions silently.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.salesforce.com/sales/pipeline/stages/">Salesforce: What are the stages of a sales pipeline?</a> Accessed December 13, 2026.</li>
+      <li><a href="https://knowledge.hubspot.com/records/understand-objects">HubSpot: How to use objects for business processes</a>. Updated October 2, 2026; accessed December 13, 2026.</li>
+    </ul>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

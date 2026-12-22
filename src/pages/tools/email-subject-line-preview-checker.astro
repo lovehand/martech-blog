@@ -1,12 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 
 const title = "Email Subject Line Tester & Preview Text Checker | Free Tool";
 const description = "Test email subject lines and preview text for length, pixel width, all-caps, and common promotional phrases before you send.";
 const canonical = "https://martech.blog/tools/email-subject-line-preview-checker/";
+const updated = "2026-12-21";
 
 const faqs = [
-  { question: "How long should an email subject line be?", answer: "Around 40 to 60 characters is a common target, but the real constraint is pixel width on the device your audience uses. This tool measures both characters and sample pixel width so you can see when important words fall late." },
+  { question: "How long should an email subject line be?", answer: "Mailchimp recommends no more than 9 words and 60 characters as a starting point. That is vendor guidance, not a universal inbox limit. This tool measures characters and sample pixel width; test actual messages on the clients your audience uses." },
   { question: "What is a subject line tester?", answer: "A subject line tester checks an email subject before you send it. It measures length and pixel width, flags risky patterns like all-caps or spam trigger words, and previews how the subject and preview text read together in an inbox." },
   { question: "What are email spam trigger words?", answer: "Spam trigger words are phrases often associated with bulk promotional mail, such as 'act now,' 'free money,' or '100% guaranteed.' They are signals to review, not hard rules, and this checker flags common ones so you can rephrase with your audience in mind." },
   { question: "What is preview text?", answer: "Preview text is the snippet inbox providers show next to the subject. If you do not set it, the client pulls the first lines of your email body, which often reads poorly. Good preview text extends the subject instead of repeating it." },
@@ -18,7 +20,7 @@ const faqs = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "Email subject line and preview text checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "Email subject line and preview text checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -30,7 +32,8 @@ const structuredData = {
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Email subject line checker</span></nav>
       <span class="eyebrow">Free email tool</span>
       <h1>Email Subject Line Tester &amp; Preview Text Checker</h1>
-      <p class="lead">Test your subject line and preview text before you send. Measure length and pixel width, catch spam trigger words and all-caps, and see how long an email subject line should be so the important words survive on mobile.</p>
+      <p class="lead">Review your subject line and preview text before you send. Measure length and sample pixel width, flag repeated punctuation and promotional phrases, and check whether the two lines set an accurate expectation. The flags are editing prompts, not a spam-filter prediction.</p>
+      <ToolAttribution updated={updated} />
     </div>
   </section>
 
@@ -95,9 +98,9 @@ const structuredData = {
       </div>
 
       <h2>Why subject lines and preview text matter</h2>
-      <p>The subject line is the first thing a reader sees, and the preview text is the second. Together they decide whether the email gets opened or archived unread. A clear subject sets an accurate expectation, and preview text that extends it gives the reader a reason to continue instead of repeating the same words.</p>
+      <p>Subject lines and preview text help a reader decide whether an email is relevant. Sender recognition, timing, and the reader's needs also matter. A clear subject sets an accurate expectation, and preview text can add useful context instead of repeating the same words.</p>
       <p>Length is only part of the story. A subject can fit the character budget and still bury the useful part behind a long brand prefix. Measuring pixel width in a sample font helps you notice when the meaningful words sit far to the right, where a narrow screen may cut them off.</p>
-      <p>Preview text is easy to forget. When it is missing, inbox providers fall back to the first lines of the body, which are often an unsubscribe line or a tracking blurb. Writing it deliberately is one of the cheapest open-rate improvements available.</p>
+      <p>Preview text is easy to forget. When it is missing, a client may use body text instead, which can include an unhelpful navigation or unsubscribe line. Write it deliberately and check a test message; this does not guarantee a higher open rate.</p>
 
       <h2>How does the checker work?</h2>
       <p>The tool counts Unicode characters and measures the text in your browser using the canvas API with a 20px sample font for the subject and 14px for the preview. It compares those widths against illustrative desktop and mobile budgets and flags common risky patterns such as all-caps words, repeated exclamation or dollar signs, and a high proportion of capital letters.</p>
@@ -110,7 +113,8 @@ const structuredData = {
       <p>Write the preview text as a continuation, not a repeat. If the subject is the headline, the preview is the supporting sentence that adds the detail the subject could not fit.</p>
 
       <h2>How long should an email subject line be?</h2>
-      <p>Aim for roughly 40 to 60 characters, but treat that as a starting point rather than a rule. The real limit is pixel width on the device your audience reads on. A subject of 50 narrow characters can fit where 50 wide ones overflow, which is why this tester measures both count and sample width.</p>
+      <p>According to <a href="https://mailchimp.com/help/best-practices-for-email-subject-lines/" target="_blank" rel="noopener noreferrer">Mailchimp's subject-line guidance</a>, a useful starting point is no more than 9 words and 60 characters. That is a vendor recommendation, not a universal inbox limit. A subject of 50 narrow characters can fit differently from 50 wide ones, so review both the wording and an actual test message.</p>
+      <p>According to the same guide, subject lines should be descriptive and different wording should be tested with the audience. Its recommendations do not certify this checker's budgets or phrase list. The sample fonts and desktop/mobile widths are MarTech Blog's illustrative editing assumptions.</p>
       <p>Front-load the useful words. If a subject is truncated on a phone, the reader should still understand the topic from the first few words. "Your June report is ready" survives better than "We wanted to share an important update about your June report," where the point arrives late.</p>
       <p>Short is not automatically better. A vague three-word subject can underperform a clear, slightly longer one that says what is inside. Optimize for clarity first, then trim only what does not add meaning.</p>
 
@@ -120,8 +124,8 @@ const structuredData = {
 
       <h2>Which patterns should you review?</h2>
       <ul>
-        <li><strong>All-caps words:</strong> common in bulk promotions and sometimes filtered, so review before sending.</li>
-        <li><strong>Repeated punctuation:</strong> "!!!" or "$$$" reads as promotional and can trip filters.</li>
+        <li><strong>All-caps words:</strong> review readability and whether the word is a legitimate acronym. The flag does not predict filtering.</li>
+        <li><strong>Repeated punctuation:</strong> review whether "!!!" or "$$$" adds useful meaning. The checker has no access to a mailbox provider's spam model.</li>
         <li><strong>Spam-adjacent phrases:</strong> "free money," "act now," "100% guaranteed" are worth rephrasing unless truly accurate.</li>
         <li><strong>Vague subjects:</strong> "Don't miss this" tells the reader nothing about the content.</li>
         <li><strong>Missing preview text:</strong> leaving it blank hands the snippet to the body's first lines.</li>

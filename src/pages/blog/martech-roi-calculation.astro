@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "MarTech ROI Calculation: Costs, Benefits, and Examples";
 const description = "Calculate marketing technology ROI with a clear cost boundary, defensible benefit estimates, sensitivity analysis, and a worked example.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">MarTech ROI</span></nav>
  <span class="eyebrow">Marketing operations</span>
  <h1>MarTech ROI calculation: costs, benefits, and examples</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A vendor promises that its platform will pay for itself. Before accepting the estimate, add up the implementation and ongoing costs, then ask which benefits would actually be new. A useful MarTech ROI calculation makes those assumptions visible and shows how the result changes when they do.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -41,19 +44,21 @@ const structuredData = {
  <p>That alternative might be the current process, a configuration change in an existing product, or another vendor. Define it before calculating a return. If the team would have hired an administrator for both options, count the difference in cost rather than assigning the entire salary to the new tool. Likewise, do not claim credit for revenue that would likely have occurred without the investment.</p>
  <p>ROI is one part of a decision. A security improvement, a more reliable unsubscribe process, or an accessible customer experience may be important even when it is difficult to assign a defensible dollar value. Show those benefits separately instead of inventing a precise number to make the spreadsheet look complete.</p>
  <div class="callout"><p><strong>Evaluating SaaS customer economics?</strong> <a href="/tools/saas-cac-payback-ltv-calculator/">Estimate CAC payback and customer lifetime value</a> using your acquisition, margin, and churn assumptions. This is a separate calculation from MarTech investment ROI.</p></div>
- <p>The numbers below are illustrations, not estimates of a particular product's performance. Use your finance team's definitions and accounting treatment for a real decision. For software comparisons, start with our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and check the current terms for the actual plan you are considering.</p>
+ <p>The numbers below are illustrations, not estimates of a particular product's performance. Use your finance team's definitions and accounting treatment for a real decision. For software comparisons, start with my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and check the current terms for the actual plan you are considering.</p>
 
  <h2 id="formula">How do you calculate ROI?</h2>
  <p>A common simple formula is: <strong>ROI = (incremental benefit − incremental cost) ÷ incremental cost × 100</strong>. Compare benefits and costs over the same period and against the same baseline. If the incremental benefit is $18,000 and the incremental cost is $12,000, the net benefit is $6,000 and the simple ROI is 50%.</p>
  <p>The formula does not decide which numbers belong in it. “Benefit” should reflect the economic value of the change, not a sum of every positive metric on a dashboard. “Cost” should include the resources needed to implement and operate the change, not only the first subscription invoice. Use the same currency and time period throughout the calculation.</p>
  <p>For multi-year decisions, timing matters. A dollar received or spent several years from now is not always equivalent to one today. Your finance team may use discounted cash flow or net present value rather than a simple ROI. Ask it to apply the organization's normal assumptions, including how to treat taxes, capitalized work, and ongoing contracts.</p>
- <p>Do not confuse ROI with return on ad spend. ROAS typically compares attributed or measured revenue with advertising spend. ROI for a technology investment should account for the relevant technology and operating costs, and revenue is not the same as contribution or profit. State the calculation in plain language so readers know what the percentage represents. For the separate question of evaluating a content program, see our <a href="/blog/content-marketing-roi/">content marketing ROI guide</a>.</p>
+ <p>Do not confuse ROI with return on ad spend. ROAS typically compares attributed or measured revenue with advertising spend. ROI for a technology investment should account for the relevant technology and operating costs, and revenue is not the same as contribution or profit. State the calculation in plain language so readers know what the percentage represents. For the separate question of evaluating a content program, see my <a href="/blog/content-marketing-roi/">content marketing ROI guide</a>.</p>
 
  <h2 id="costs">Which costs should you include?</h2>
  <p>Start with the plan that supports the intended workflow, not necessarily the cheapest advertised tier. Record subscription fees, seats, contacts or usage allowances, add-ons, support, implementation, and any onboarding charges. Ask for written pricing at the volume you expect, including what happens if usage grows or a contract renews.</p>
  <p>Include the work to make the product usable: cleaning and migrating data, configuring fields, building integrations, testing permissions, training staff, and creating reports. Some work may be performed by an agency or implementation partner; other work uses employee time. Avoid counting the same work in two categories.</p>
  <p>Ongoing administration is easy to miss. Someone may need to monitor failed syncs, manage access, update templates, investigate billing, and support users. Estimate the time with the people who will perform the work, and include a contingency where the scope is uncertain. A tool that reduces one manual task can create a different maintenance task.</p>
  <p>Also consider transition and exit costs. During a migration, the team may pay for two products temporarily. It may need to export historical data, rebuild an integration, or retain records after a contract ends. These costs belong in the comparison if the proposed change creates them; do not assume an export is free or complete without checking the terms.</p>
+ <p>Once costs are agreed, use the <a href="/tools/marketing-budget-planner/">marketing budget planner</a> to see how they fit into your overall allocation. The planner allocates a budget; it does not calculate ROI.</p>
+ <p>For a broader funding plan, my <a href="/blog/martech-budget-2027/">2027 MarTech budget guide</a> covers commitments, usage forecasts, and reserves.</p>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Cost category</th><th scope="col">Examples</th><th scope="col">Question to ask</th></tr></thead>
  <tbody>
@@ -68,7 +73,7 @@ const structuredData = {
  <p>Separate the type of benefit from the evidence behind it. A reduction in processing time might be estimated from a measured pilot. Fewer errors might be estimated from a baseline and the cost to correct each error. Additional revenue is harder: the tool may support a campaign, but a report assigning sales to that campaign does not establish that the tool caused those sales.</p>
  <p>For time savings, measure a representative task before and after the change. Include preparation, exceptions, review, and rework. If an automated draft takes two minutes to generate but twenty minutes to verify, the full task took more than two minutes. Use a sample that reflects ordinary work and difficult cases rather than only the smoothest demonstration.</p>
  <p>Decide whether time saved is a cash saving, capacity released for other work, or an unverified estimate. If an employee spends fewer hours on a report but their pay and total working hours remain unchanged, the organization has not necessarily reduced payroll. The capacity may still be valuable if it supports a specific, useful activity; describe that outcome instead of presenting it as cash in the bank.</p>
- <p>For revenue or conversion claims, identify the mechanism and a credible comparison. A new routing system might reduce unassigned inquiries, but a rise in sales could also reflect lead volume, seasonality, pricing, or staffing. A suitable experiment can help estimate incremental impact where feasible. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains treatment, control, and uncertainty.</p>
+ <p>For revenue or conversion claims, identify the mechanism and a credible comparison. A new routing system might reduce unassigned inquiries, but a rise in sales could also reflect lead volume, seasonality, pricing, or staffing. A suitable experiment can help estimate incremental impact where feasible. My <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> explains treatment, control, and uncertainty.</p>
  <p>Keep non-financial benefits visible. Better access controls, less dependence on a manual spreadsheet, or a more dependable preference update can reduce operational risk and improve customer experience. If the team cannot quantify the benefit credibly, record the expected outcome and how it will be checked rather than assigning an arbitrary value.</p>
 
  <h2 id="example">A worked example: a reporting workflow</h2>
@@ -92,11 +97,11 @@ const structuredData = {
 
  <h2 id="alternatives">How do you compare alternatives fairly?</h2>
  <p>Use the same time period, workload, and outcome for each option. Compare the current process, improving an existing product, and buying a new one where those are realistic choices. Include the costs each option actually creates. The status quo may have subscription and labor costs too; “do nothing” is not necessarily free.</p>
- <p>Give vendors the same scenario and ask them to show the required workflow on the proposed plan. For a CRM handoff, that might include an existing account, a missing owner, and an integration failure. Ask about implementation and support rather than comparing feature lists alone. Our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a> illustrates how setup and administration can affect the decision.</p>
+ <p>Give vendors the same scenario and ask them to show the required workflow on the proposed plan. For a CRM handoff, that might include an existing account, a missing owner, and an integration failure. Ask about implementation and support rather than comparing feature lists alone. My <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a> illustrates how setup and administration can affect the decision.</p>
  <p>Record the decision even when the answer is not to buy. A team might discover that a configuration change solves the immediate problem or that data cleanup must happen first. Document the expected outcome, owner, and conditions that would trigger another review. This makes the next evaluation faster and helps prevent the same proposal from being rebuilt from scratch.</p>
 
  <h2 id="mistakes">Common ROI mistakes</h2>
- <p><strong>Counting attributed revenue as incremental revenue.</strong> A platform may assign credit to a campaign according to its model. That does not establish what would have happened without the campaign or the tool. Use a credible comparison where possible and label uncertainty. Our <a href="/blog/marketing-attribution-models/">attribution guide</a> covers these limitations.</p>
+ <p><strong>Counting attributed revenue as incremental revenue.</strong> A platform may assign credit to a campaign according to its model. That does not establish what would have happened without the campaign or the tool. Use a credible comparison where possible and label uncertainty. My <a href="/blog/marketing-attribution-models/">attribution guide</a> covers these limitations.</p>
  <p><strong>Counting the same benefit twice.</strong> If faster reporting releases hours that are used to produce another campaign, do not automatically count both the full value of those hours and all revenue associated with the campaign. Decide which economic effect is being valued and avoid overlapping claims.</p>
  <p><strong>Ignoring adoption and upkeep.</strong> A feature cannot save time for a team that does not use it, and integrations require monitoring. Include training, administration, exceptions, and the possibility that adoption takes longer than planned.</p>
  <p><strong>Using a precise percentage to hide uncertain inputs.</strong> A calculated 48.7% return can look authoritative even when the largest benefit is a guess. Show ranges and the source of each assumption. The arithmetic may be correct while the forecast is not.</p>
@@ -114,6 +119,7 @@ const structuredData = {
  <ul>
  <li><a href="https://support.google.com/google-ads/answer/12003020">Google Ads: Conversion Lift and incremental measurement</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

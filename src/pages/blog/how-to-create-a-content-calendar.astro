@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "How to Create a Content Calendar Your Team Can Maintain";
 const description = "Build a practical content calendar with clear priorities, useful fields, realistic timing, owners, review routines, and a copyable editorial template.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "How to create a content calendar that your team can maintain", description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "How to create a content calendar that your team can maintain", description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">How to create a content calendar</span></nav>
  <span class="eyebrow">Content operations</span>
  <h1>How to create a content calendar your team can actually maintain</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A useful content calendar makes planned work visible: what you’re creating, why it matters, who owns it, when it needs attention, and what happens next. Start with your priorities and production capacity, choose only fields the team will use, then review the calendar often enough to keep it honest.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -49,7 +52,7 @@ const structuredData = {
 
  <h2 id="inputs">Which inputs should you gather before adding dates?</h2>
  <p>Begin with the audience and the work they need to do. Name the question or decision each proposed item will help with. “Publish a post about analytics” is a topic label; “help a demand-generation manager decide which campaign signals belong in a monthly review” gives the editor a more useful starting point.</p>
- <p>Check existing pages before making a new assignment. An existing guide may need a factual update, a clearer example, or a link to a related resource rather than a competing URL. Our <a href="/blog/content-strategy-template/">content strategy template</a> can help record the audience need, evidence, scope, distribution, and maintenance owner before an idea enters the schedule.</p>
+ <p>Check existing pages before making a new assignment. An existing guide may need a factual update, a clearer example, or a link to a related resource rather than a competing URL. My <a href="/blog/content-strategy-template/">content strategy template</a> can help record the audience need, evidence, scope, distribution, and maintenance owner before an idea enters the schedule.</p>
  <p>Gather the people and constraints that shape delivery. Identify the writer or editor, required subject expert, designer or developer, approver, channel owner, and any outside contributor. Ask about their actual availability, review lead times, events, product or campaign dates, and planned leave. A calendar built from assumed capacity will look orderly until work starts.</p>
  <p>Bring forward the goals and evidence behind priorities. A query report, support question, sales conversation, customer interview, or product release can all contribute context, but each has limits. Note what the evidence says and what it does not. Do not equate repeated internal requests with proven audience demand without checking.</p>
  <p>Set a planning horizon that matches your work. A team producing research-heavy guides may need more advance coordination than a team sharing short timely updates. The CMI guide recommends planning in quarters as one way to stay flexible; treat that as a useful example, not a calendar rule for every organization.</p>
@@ -165,6 +168,7 @@ Review: check when process documentation changes`}</code></pre>
  <li>Google Search Central, <a href="https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console">“Using Search Console and Google Analytics Data for SEO”</a>, accessed December 4.</li>
  <li>W3C Web Accessibility Initiative, <a href="https://www.w3.org/WAI/tips/writing/">“Writing for Web Accessibility”</a>, accessed December 4.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

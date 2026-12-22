@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Types of Keywords in SEO: Examples and When to Use Them";
-const description = "Learn the types of SEO keywords, from informational and commercial queries to branded and long-tail terms, with examples and a practical mapping method.";
+const description = "Learn the types of SEO keywords, from informational to long-tail terms, with examples and a keyword mapping method.";
 const canonical = "https://martech.blog/blog/types-of-keywords-in-seo/";
 const published = "2026-12-05";
 const summary = "SEO keywords can describe a searcher's likely task, the specificity of a phrase, or its relationship to a brand or location. These categories overlap: a long-tail query can also be commercial and branded. Use them to understand what a reader needs, then choose the page that can answer it.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Types of SEO keywords</span></nav>
  <span class="eyebrow">Search research</span><h1>Types of keywords in SEO, with examples for marketers</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#overview">How do keyword types work?</a></li><li><a href="#informational">Informational queries</a></li><li><a href="#navigational">Navigational queries</a></li><li><a href="#commercial">Commercial investigation</a></li><li><a href="#transactional">Transactional queries</a></li><li><a href="#branded">Branded and non-branded terms</a></li><li><a href="#length">Broad and long-tail queries</a></li><li><a href="#local">Local and contextual queries</a></li><li><a href="#mapping">How do you map them to pages?</a></li><li><a href="#example">A worked example</a></li><li><a href="#measurement">How do you review the map?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -47,7 +50,7 @@ const structuredData = {
  <tr><td>Branded</td><td>Example CRM migration guide</td><td>Find information about a named product</td><td>An accurate, appropriately maintained answer</td></tr>
  <tr><td>Long-tail</td><td>how to map CRM fields before migration</td><td>Solve a specific problem</td><td>Instructions with prerequisites and a field map</td></tr>
  </tbody></table></div>
- <p>“Example CRM” is a fictional product name, and the queries throughout this article are illustrative. They are not claims about measured search volumes or real customer behavior. For deciding which opportunities to pursue, use our <a href="/blog/how-to-choose-keywords-for-seo/">guide to choosing SEO keywords</a>.</p>
+ <p>“Example CRM” is a fictional product name, and the queries throughout this article are illustrative. They are not claims about measured search volumes or real customer behavior. For deciding which opportunities to pursue, use my <a href="/blog/how-to-choose-keywords-for-seo/">guide to choosing SEO keywords</a>.</p>
 
  <h2 id="informational">What are informational keywords?</h2>
  <p>Informational queries suggest that someone wants an explanation, instructions, or an answer. “What is CRM data migration?” and “how do I map CRM fields?” both seek information, but they call for different levels of detail. The first might need definitions and context; the second needs a usable procedure.</p>
@@ -64,7 +67,7 @@ const structuredData = {
  <h2 id="commercial">What are commercial-investigation keywords?</h2>
  <p>Commercial-investigation queries suggest a reader is evaluating options, costs, or suitability. Examples include “CRM migration services comparison” and “CRM integration cost.” The task is usually to weigh choices, not merely learn a definition or submit an order.</p>
  <p>A useful comparison states who each option may suit, the criteria that matter, and where the evidence is limited. For software, those criteria might include data requirements, implementation workload, security review, support, contract terms, and total cost. A list of names without those details leaves the decision unfinished.</p>
- <p>Verify product-specific claims against current primary sources and show when you checked them. If a vendor publishes no price, say that instead of guessing. If two products solve different problems, explain that difference rather than declaring a universal winner. Our <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a> provides a practical set of questions.</p>
+ <p>Verify product-specific claims against current primary sources and show when you checked them. If a vendor publishes no price, say that instead of guessing. If two products solve different problems, explain that difference rather than declaring a universal winner. My <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a> provides a practical set of questions.</p>
  <p>Commercial wording doesn't prove the person is ready to buy. A consultant might be researching for a client, or an existing customer might be checking contract alternatives. Make the evidence useful without forcing an immediate sales step.</p>
 
  <h2 id="transactional">What are transactional keywords?</h2>
@@ -126,5 +129,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/17011259?hl=en">Google Search Console: Dimensions and data grouping</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console: Performance report</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

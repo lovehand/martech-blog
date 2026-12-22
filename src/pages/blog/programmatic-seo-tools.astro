@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Programmatic SEO Tools: Build Useful Pages";
 const description = "Evaluate programmatic SEO tools and workflows for data quality, useful variation, crawlability, editorial review, and Google's scaled content policies.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Programmatic SEO tools in 2026: build pages that help people", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Programmatic SEO tools in 2026: build pages that help people", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/content-marketing-software/">Content marketing software</a> / <span aria-current="page">Programmatic SEO</span></nav>
  <span class="eyebrow">Search operations</span>
  <h1>Programmatic SEO tools in 2026: build pages that help people</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -41,7 +44,7 @@ const structuredData = {
  <p>Programmatic SEO is the use of structured data, reusable templates, and repeatable publishing processes to create or maintain pages for a family of distinct search needs. A travel service might have pages for destinations it actually serves. A software company might publish integration pages for supported connections, provided each page explains a real integration and its limits.</p>
  <p>The important distinction is not whether software created the page. It is whether the page gives the reader a useful answer. A template can make accurate information easier to publish consistently. It can also multiply thin, repetitive pages with little more than a place name or keyword swapped in.</p>
  <p>Programmatic SEO should be treated as a content product. It has users, data inputs, editorial rules, a technical delivery system, maintenance costs, and a retirement plan. If nobody can explain who needs the pages or why they differ, automation will make the weakness larger, not solve it.</p>
- <p>Before looking at software, decide whether you have a repeatable content need. Our <a href="/best-tools/content-marketing-software/">content marketing software guide</a> covers the wider publishing stack. This article focuses on when scaled templates are appropriate and how to keep them useful.</p>
+ <p>Before looking at software, decide whether you have a repeatable content need. My <a href="/best-tools/content-marketing-software/">content marketing software guide</a> covers the wider publishing stack. This article focuses on when scaled templates are appropriate and how to keep them useful.</p>
 
  <h2 id="fit">When does a programmatic approach fit?</h2>
  <p>The method is a stronger fit when a team has a reliable data set and a repeated user task. Each generated page should answer a query that can be answered accurately from that data and should give a visitor a practical next step. Examples include a current directory, a product compatibility catalog, or a location page for a service that is genuinely offered there.</p>
@@ -72,7 +75,7 @@ const structuredData = {
  <p>The tool stack depends on where the data lives and how the site is built. A basic system may need a structured content source, a CMS or static site generator, a template, editorial review, testing, analytics, and a way to refresh or remove records. Search research software can help discover demand, but it does not validate the data or determine whether a page deserves to exist.</p>
  <p>A CMS can provide structured fields, revisions, roles, and publishing workflows. A static site generator can produce fast pages and make deployment predictable, but it may require development work when the data changes. A headless content platform can distribute content across channels, though editors may need technical support for previews and model changes.</p>
  <p>Use analytics and Search Console to monitor discoverability and user behavior. Search data is not a substitute for checking usefulness. A page can receive impressions because it matches a query and still fail to help the reader. Include a way to gather direct feedback and identify pages with inaccurate or incomplete records.</p>
- <p>For research products, check the collection method and limits. Keyword volumes, difficulty scores, traffic estimates, and competitor visibility are modeled measures. Use them to prioritize investigation, not as ground truth. See our <a href="/reviews/semrush/">Semrush review</a> and <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> for examples of evaluating research tools.</p>
+ <p>For research products, check the collection method and limits. Keyword volumes, difficulty scores, traffic estimates, and competitor visibility are modeled measures. Use them to prioritize investigation, not as ground truth. See my <a href="/reviews/semrush/">Semrush review</a> and <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> for examples of evaluating research tools.</p>
 
  <h2 id="quality">What quality checks should happen before publishing?</h2>
  <p>Use automated checks for things a machine can verify: required fields, valid dates, duplicate canonical URLs, broken links, missing titles, repeated descriptions, and schema syntax. Set thresholds that stop deployment when a critical condition fails. A tool should report which records failed, not merely say that the batch passed.</p>
@@ -108,6 +111,7 @@ const structuredData = {
  <li><a href="/blog/b2b-seo-topical-authority/">B2B SEO and topical authority</a></li>
  <li><a href="/blog/how-to-rank-in-ai-search-results/">AI search visibility guide</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

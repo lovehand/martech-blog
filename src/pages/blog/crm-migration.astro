@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+
+const title = "CRM Migration: A Practical Data and Cutover Checklist";
+const description = "Plan a CRM migration with a practical checklist for mapping records, testing relationships, reconciling changes, cutover, rollback, and user support.";
+const canonical = "https://martech.blog/blog/crm-migration/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM migration</span></nav>
+    <span class="eyebrow">CRM operations</span>
+    <h1>CRM migration: A practical data and cutover checklist</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">A CRM migration moves selected customer records and workflows to a new system. Define what must move, test the mapping and relationships, and reconcile final changes before asking your team to rely on the new CRM.</p>
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#scope">Set the scope</a></li><li><a href="#approach">Choose an approach</a></li>
+    <li><a href="#mapping">Map data and relationships</a></li><li><a href="#duplicates">Handle duplicates</a></li>
+    <li><a href="#pilot">Pilot and validate</a></li><li><a href="#cutover">Plan cutover and rollback</a></li>
+    <li><a href="#after">Support users after launch</a></li><li><a href="#costs">Estimate costs</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <div class="callout"><p><strong>Before moving data:</strong> Identify the records and relationships people need, assign owners to the mapping, and agree on evidence required for go-live. A successful import message does not establish that customer history, permissions, and reports are usable.</p></div>
+    <p>An account appears in the new CRM, but the open opportunity has no owner and its meeting notes are missing. The import succeeded as a file operation; the sales team still cannot continue its work. A migration plan should test that a person can complete the task, not just that rows arrived.</p>
+    <p>Migration is the transition of selected data and processes from one environment to another. Ongoing connections may also be needed before or after the move, but they are separate decisions. The <a href="/blog/crm-integration/">CRM integration guide</a> covers field ownership and monitoring for continuing syncs.</p>
+
+    <h2 id="scope">What should be included in a CRM migration?</h2>
+    <p>Inventory the records, workflows, users, and connected systems that support actual work. Then decide what to migrate, archive, rebuild, or leave behind. Do not assume that every historic field or automation deserves a place in the new system.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Area</th><th scope="col">Questions for the owner</th><th scope="col">Evidence to collect</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Records and history</th><td>Which accounts, people, deals, notes, and attachments are needed?</td><td>Record counts, representative examples, retention decisions.</td></tr>
+        <tr><th scope="row">Relationships</th><td>Which people, activities, and deals must remain linked?</td><td>Source identifiers and relationship examples.</td></tr>
+        <tr><th scope="row">Workflows</th><td>Which assignments, reminders, approvals, and reports support daily work?</td><td>Current rules, owners, and a test for each critical path.</td></tr>
+        <tr><th scope="row">Access</th><td>Who needs to view or change each type of information?</td><td>Approved roles, permissions, and exception cases.</td></tr>
+        <tr><th scope="row">Connected systems</th><td>Which forms, support tools, finance systems, and other apps exchange data?</td><td>Connection owners, directions, credentials, and cutover dependencies.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ask sales, service, marketing, finance, and administrators to identify the tasks they cannot safely lose. A report that appears unused to the project team may support a monthly finance process. Conversely, an old field may exist only because a discontinued workflow once required it.</p>
+    <p>Document exclusions as deliberately as inclusions. If older attachments will stay in an archive, record who can access them, how users find them, how long they are kept, and what happens when the archive is retired. Involve the appropriate privacy, security, and legal owners in retention and deletion decisions.</p>
+    <p>Set acceptance criteria before implementation. For example, the owner of the sales process might require that every open opportunity in the agreed scope has an assigned owner and a linked account, or an approved exception. The right thresholds depend on your data and risk; unexplained discrepancies should not be hidden behind a generic percentage.</p>
+
+    <h2 id="approach">Should you migrate all at once, in phases, or in parallel?</h2>
+    <p>Each approach trades a different set of coordination and recovery risks. A single cutover changes the system of work at one agreed point. A phased move changes groups or workflows over time. A parallel period keeps both environments available for a defined purpose, which requires explicit rules about who can write where.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Approach</th><th scope="col">Potential benefit</th><th scope="col">Risk to plan for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Single cutover</th><td>One clear point when users switch to the new system.</td><td>Critical issues can affect all moving teams at once; the switch requires a rehearsed decision and recovery plan.</td></tr>
+        <tr><th scope="row">Phased</th><td>Teams can learn from an earlier group before later groups move.</td><td>Shared customers and dependencies can cross the boundary between phases.</td></tr>
+        <tr><th scope="row">Parallel</th><td>Teams can compare selected results while the older environment remains available.</td><td>Duplicate entry and conflicting changes can make reconciliation harder.</td></tr>
+      </tbody>
+    </table></div>
+    <p>No approach is automatically the cheapest, fastest, or safest for a company of a particular size. Evaluate data quality, available staff, source-system constraints, business deadlines, and how much disruption the workflow can tolerate. Use a pilot to improve the estimate before committing to a cutover window.</p>
+    <p>For a phased or parallel approach, define the authority for each group of records and the exact behavior of any temporary sync. If both systems can accept changes, identify how conflicts are resolved, how duplicates are prevented, and when the temporary connection will be reviewed or removed.</p>
+
+    <h2 id="mapping">How do you map fields and preserve relationships?</h2>
+    <p>A mapping specifies how a source field or relationship becomes a target field or relationship. For each item, record its definition, source and destination, transformation, allowed values, owner, and test. Where the destination cannot represent the source faithfully, document an alternative before loading.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Decision to document</th><th scope="col">Validation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Company to account</th><td>Which source identifier corresponds to the destination record?</td><td>Open sample records and verify their names, owners, and links.</td></tr>
+        <tr><th scope="row">Deal stage</th><td>How do source stages map to the new pipeline?</td><td>Compare counts by mapped stage and inspect exceptions.</td></tr>
+        <tr><th scope="row">Activity history</th><td>Which calls, notes, and attachments are required, and where will they reside?</td><td>Verify representative activities remain linked and accessible.</td></tr>
+        <tr><th scope="row">Communication choice</th><td>What does each value mean and which system is authoritative?</td><td>Test the value and downstream behavior with the relevant owner.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Retain an approved source-to-target identifier map where feasible. It helps connect related records, investigate failed imports, and reconcile later changes. Protect the mapping and agree how long it is retained; identifiers can themselves be sensitive in context.</p>
+    <p>Loading related records may require a particular order or a separate association step. Check the target tool's requirements rather than assuming every parent-child relationship works the same way. Test people linked to multiple organizations, deals with several contacts, and activities related to more than one record if those cases matter to your team.</p>
+    <p>Dates, time zones, currencies, and picklist values deserve explicit rules. A close date interpreted in the wrong time zone or an amount imported in the wrong currency can change a report even though every row is present. Avoid replacing an unknown value with a confident-looking default merely to satisfy an import.</p>
+    <p>Check actual importer requirements close to the project date. For example, <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot's file-format guide</a>, updated December 1, 2026, describes supported file structures and notes that some limits depend on subscription. Those details are specific to HubSpot and should not be assumed for another CRM.</p>
+
+    <h2 id="duplicates">How should you handle duplicates safely?</h2>
+    <p>Agree on a matching and review process before merging. An exact email address may be a useful clue, but shared inboxes, address changes, and historical records mean it does not prove that two records represent the same person. Similar company names are also not sufficient evidence by themselves.</p>
+    <p>Separate clear matches, uncertain cases, and records that should remain distinct. Give a trained owner the context needed to review ambiguous cases and record the reason for the decision. Define which values, associations, and communication choices survive a merge, and test the outcome before processing a large batch.</p>
+    <p>Review merges in the source and destination during the project. If a record is merged after an initial extract, a later change may refer to a different identifier. Your final reconciliation needs to account for those changes rather than simply copying records that have a recent modification date.</p>
+    <p>Some cleanup can happen before the move; other issues may be better handled afterward or left in an archive with a documented exception. Prioritize data that affects active customer work, access, and required reporting. Do not let a cosmetic cleanup delay conceal a missing owner or a lost preference.</p>
+
+    <h2 id="pilot">What should a migration pilot validate?</h2>
+    <p>Use an approved, representative sample rather than only the easiest records. Include an active account with several contacts, an open deal, a closed deal, recent activities, a record with missing information, and any unusual relationship that matters to the business. Use test data or an authorized environment as appropriate.</p>
+    <ol>
+      <li><strong>Extract and map:</strong> Verify the selected records and relationships can be exported and transformed according to the agreed mapping.</li>
+      <li><strong>Load and reconcile:</strong> Compare expected and actual counts by record type, investigate rejected rows, and review each approved exclusion.</li>
+      <li><strong>Inspect the details:</strong> Check owners, dates, currency, stage, links, notes, and permissions on representative records.</li>
+      <li><strong>Test real tasks:</strong> Ask users to find an account, update an opportunity, resolve a service issue, and run critical reports as applicable.</li>
+      <li><strong>Test connected systems:</strong> Confirm forms, routing, reporting, and other integrations point to the intended environment and behave as designed.</li>
+      <li><strong>Record defects:</strong> Assign each issue an owner, severity, expected fix, and retest. Agree which unresolved issues block cutover.</li>
+    </ol>
+    <p>Counts are necessary but insufficient. Ten imported contacts can include a duplicate and a missing person; a total deal amount can match while individual currencies or owners are wrong. Combine aggregate reconciliation with relationship checks and meaningful record-level samples.</p>
+    <p>Test permissions with realistic roles. A system administrator may be able to see a record that an account manager cannot, or a user may receive access to information they should not see. Verify both necessary access and inappropriate access with the security owner.</p>
+    <p>Rehearse the final load and record how long each step actually takes in the available environment. Include extraction, transformation, loading, validation, and decision time. A rehearsal is evidence for your own plan, not a universal timeline for another migration.</p>
+
+    <h2 id="cutover">What belongs in a cutover and rollback plan?</h2>
+    <p>The cutover plan defines when the new CRM becomes authoritative, who can approve the switch, and how changes made near that boundary are accounted for. The recovery plan describes what happens if the team cannot proceed. Both should be rehearsed before users depend on them.</p>
+    <ol>
+      <li><strong>Before the window:</strong> Confirm the approved scope, latest mapping, backups or exports, access, contacts, dependencies, and go/no-go criteria. Tell users what to expect and where to ask for help.</li>
+      <li><strong>Control writes:</strong> Stop or otherwise account for changes from users, APIs, forms, and connected systems according to the plan. A user-interface freeze alone may not stop an integration from writing.</li>
+      <li><strong>Capture the final delta:</strong> After writes are controlled, extract changes since the agreed checkpoint, including relevant updates, deletions, and merges. Reconcile overlap and boundary conditions using the source system's actual capabilities.</li>
+      <li><strong>Load and verify:</strong> Apply the final changes, investigate failures, reconcile expected records and relationships, and run critical workflow and access checks.</li>
+      <li><strong>Decide and communicate:</strong> The designated owners compare results with the agreed criteria. If the decision is go, switch authorized users and connections and announce which system is authoritative.</li>
+      <li><strong>Monitor:</strong> Check critical integrations, error queues, user access, and customer-facing actions. Keep an issue owner available during the agreed support period.</li>
+    </ol>
+    <p>A delta based only on a modification timestamp may miss cases if the source does not expose deletions, if timestamps have different precision, or if the extraction boundary is not handled correctly. Test the chosen method against the source documentation and reconcile its results. Do not assume that a single timestamp filter covers every change.</p>
+    <p>Plan for work that arrives during the pause, too. Decide where form submissions, support requests, and sales updates will wait, who reviews the backlog, and how the team will avoid processing an item twice after the switch.</p>
+    <p>Rollback is not simply reopening the old CRM. If users or integrations have written to the new system, those changes need to be identified and safely transferred, retained, or otherwise resolved before switching back. Decide who can stop the move, how to prevent further writes during recovery, and how customers and staff will be informed.</p>
+    <p>Also define the point at which a rollback is no longer the preferred option. After significant new activity, forward repair may be safer than reverting. The right decision depends on the issue, data written since cutover, and the recovery options your team has actually tested.</p>
+
+    <h2 id="after">What happens after the new CRM goes live?</h2>
+    <p>Provide a clear support route and triage process. Record whether each issue concerns missing data, access, a workflow, a connected system, training, or a product limitation. Assign ownership and tell users when they can expect an update, using service targets your team can meet.</p>
+    <p>Review critical records and reports again after live activity begins. Investigate discrepancies rather than assuming all differences are migration errors: reporting definitions, time zones, and business changes may also differ. Document the reason before accepting a variance.</p>
+    <p>Train people on the tasks they actually perform. A sales representative may need to find an account and record a next step; a manager may need to understand a new pipeline report. Give users a way to flag incorrect mappings or permissions and show who owns the correction.</p>
+    <p>Do not cancel the old system merely because the new login works. Confirm contractual, retention, archive, export, and access requirements with the responsible teams. Verify that required history is available, retire unused integrations and credentials, and document the final disposition of old data.</p>
+
+    <h2 id="costs">How do you estimate migration cost and choose help?</h2>
+    <p>Build an estimate from your own scope: discovery, mapping, data cleanup, licenses, migration tooling, configuration, integration changes, testing, training, cutover support, and internal staff time. Include any overlap between subscriptions and the cost of retaining an archive when relevant.</p>
+    <p>Request written quotes from potential providers and clarify what is excluded. Ask who supplies the mapping, who approves merges, how failed records are handled, what validation evidence is delivered, and who owns the configuration after handoff. Compare assumptions, not just the headline price.</p>
+    <p>Use ranges when effort is uncertain and update the estimate after a pilot. If a provider quotes a fixed fee, check the permitted record types, number of test cycles, change process, and support period. The <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> can help compare your own subscription and implementation assumptions.</p>
+    <p>Keep an internal owner even when a partner performs the technical work. Your organization remains responsible for deciding which customer information is needed, who can access it, and whether the migrated process is fit for use. The <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a> covers the wider rollout.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>How long does a CRM migration take?</h3>
+    <p>It depends on the scope, data quality, relationships, integrations, access requirements, and team availability. Test a representative sample and rehearse the cutover before treating a schedule as reliable.</p>
+    <h3>Should we migrate every historical record?</h3>
+    <p>Not automatically. Decide which history supports customer work, reporting, and retention requirements. Document the archive, access, and deletion approach for anything that will not move.</p>
+    <h3>Can matching email addresses be merged automatically?</h3>
+    <p>An email match alone does not prove identity. Shared addresses and changed ownership can produce false matches. Define a reviewed matching policy, test its exceptions, and involve the data owner before any automated merge.</p>
+    <h3>Can both CRMs run during the transition?</h3>
+    <p>Yes, but define which system owns each record and how changes are reconciled. A parallel period can create conflicts or duplicate work if both systems accept updates without a tested process.</p>
+    <h3>What is the difference between migration and integration?</h3>
+    <p>Migration moves selected data and work to a new environment; integration exchanges information or triggers actions between systems. A migration may use temporary integrations, and some ongoing connections may remain afterward.</p>
+    <h3>How do we know the migration is complete?</h3>
+    <p>Compare the result with your agreed acceptance criteria: reconciled records and exceptions, validated relationships and permissions, working critical workflows, and an approved plan for remaining issues and old-system access.</p>
+    <h3>What if the new CRM cannot store a custom object?</h3>
+    <p>Evaluate whether the information can be represented in another supported structure, retained in an accessible archive, or addressed through a different product or plan. Test the effect on relationships, reports, and access before accepting a substitute.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul><li><a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot: Format import files</a>. Updated December 1, 2026; accessed December 13, 2026.</li></ul>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

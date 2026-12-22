@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "How to Rank in AI Search Results: A Practical Guide";
 const description = "A practical AI search checklist for crawlability, useful content, evidence, and measurement, grounded in Google's published guidance and its limits.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "How to rank in AI search results: a practical guide", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-08", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "How to rank in AI search results: a practical guide", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">AI search visibility</span></nav>
  <span class="eyebrow">Search and content</span>
  <h1>How to rank in AI search results: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -41,13 +44,13 @@ const structuredData = {
  <p>People use “AI search” to describe several different products. A search engine may show a generated summary with supporting links. An assistant may retrieve pages for a response. A chatbot may answer from its training data or connected sources. These systems do not share one ranking formula, crawler, or reporting method.</p>
  <p>For Google Search, AI Overviews and AI Mode are search features. Google says a page must be indexed and eligible to appear with a snippet to be eligible as a supporting link. It also says eligibility does not guarantee that the page will be crawled, indexed, served, or cited. That distinction matters: meeting the technical conditions is a prerequisite, not a result.</p>
  <p>There is no dependable “rank first in every AI answer” tactic. A page may be selected for one query and not another. Results can vary as the question, context, location, product, or time changes. Treat a citation as an observable result in a particular sample, not a permanent position in a stable list.</p>
- <p>This guide focuses on work a site owner can verify. It complements our <a href="/blog/generative-engine-optimization-geo/">GEO guide</a>, which explains the terminology and current claims. The starting point is still the reader's task, not a new acronym.</p>
+ <p>This guide focuses on work a site owner can verify. It complements my <a href="/blog/generative-engine-optimization-geo/">GEO guide</a>, which explains the terminology and current claims. The starting point is still the reader's task, not a new acronym.</p>
 
  <h2 id="google-guidance">What does Google say about AI search visibility?</h2>
  <p>Google's Search Central documentation says existing SEO best practices remain relevant to AI features. It lists technical accessibility, helpful and reliable content, internal links, text availability, page experience, and accurate structured data as relevant considerations. It says there are no additional technical requirements or special schema for inclusion in AI Overviews or AI Mode.</p>
  <p>Google also says AI feature traffic is included in the overall Search Console Performance report under Web search. That report is useful for tracking search performance, but teams should not claim it gives a complete, isolated count of every AI Overview or AI Mode citation unless a current report explicitly provides that measure.</p>
  <p>Other search and assistant products may use different methods. Check each provider's public crawler and content guidance. A statement that is true for Google's search features should not be turned into a universal guarantee about every answer engine.</p>
- <p>Read the current <a href="https://developers.google.com/search/docs/appearance/ai-features">Google AI features guidance</a> before changing technical settings. Our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> can help you assess software, but a paid monitoring product cannot override a platform's selection system.</p>
+ <p>Read the current <a href="https://developers.google.com/search/docs/appearance/ai-features">Google AI features guidance</a> before changing technical settings. My <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> can help you assess software, but a paid monitoring product cannot override a platform's selection system.</p>
 
  <h2 id="audit">How do you audit crawlability and indexing?</h2>
  <p>Start with the pages that matter to your audience and business. Confirm the page returns the expected status, has a self-consistent canonical, is not unintentionally blocked, and can be reached through meaningful internal links. Inspect the rendered page, not only the source template. Important text should be available as text, and links should be crawlable.</p>
@@ -59,7 +62,7 @@ const structuredData = {
  <p>Pick a question your customers actually ask and that your team can answer with useful detail. Search Console queries, support tickets, sales calls, onboarding questions, and product documentation can reveal the job behind a search. A high-volume keyword is not a content plan by itself.</p>
  <p>Write a one-sentence answer before outlining the page. Then list the conditions that change it, the evidence needed, and the decision a reader can make afterward. If two pages would answer essentially the same question, combine them or give them distinct jobs. Do not publish several near-identical pages just to target slightly different wordings.</p>
  <p>Google's spam policy describes scaled content abuse as creating many low-value pages to manipulate search systems, regardless of how those pages are produced. A content program should invest in original explanation, usable examples, source checking, and maintenance. More URLs are not automatically more coverage.</p>
- <p>A comparison page might explain when one workflow fits better, not simply repeat feature lists. A technical guide might show how to diagnose a broken event and what to verify after a fix. The form depends on the question. Our <a href="/blog/b2b-seo-topical-authority/">B2B SEO guide</a> covers page intent and useful topic planning.</p>
+ <p>A comparison page might explain when one workflow fits better, not simply repeat feature lists. A technical guide might show how to diagnose a broken event and what to verify after a fix. The form depends on the question. My <a href="/blog/b2b-seo-topical-authority/">B2B SEO guide</a> covers page intent and useful topic planning.</p>
 
  <h2 id="evidence">What evidence makes an answer more useful?</h2>
  <p>Support factual claims with sources that can substantiate them. Use a vendor's current documentation for a feature, a regulator's source for a legal text, and your own documented testing for a firsthand observation. Do not describe a vendor's marketing claim as independent proof that every customer will get the same outcome.</p>
@@ -71,7 +74,7 @@ const structuredData = {
  <p>Put the answer near the start, then explain the reasoning and the important exceptions. Use headings that tell a reader what each section resolves. A table can help compare options, but it should not hide conditions that are necessary to interpret the comparison.</p>
  <p>Write in ordinary language and define specialized terms the first time they appear. Use descriptive link text. Make citations point to the source behind a claim. Use lists for steps, decisions, or requirements, not as a substitute for explaining why a step matters.</p>
  <p>Structured data is for describing page content in a supported format. It must match what visitors can see and should be tested for syntax and required properties. Google says special AI schema is not required for AI search. Do not add a made-up entity, rating, or FAQ only because a tool suggests a schema field.</p>
- <p>For an implementation-focused discussion, read our <a href="/blog/schema-markup-for-ai-search/">schema markup guide for AI search</a>. It distinguishes general structured data from unsupported promises about generated answers.</p>
+ <p>For an implementation-focused discussion, read my <a href="/blog/schema-markup-for-ai-search/">schema markup guide for AI search</a>. It distinguishes general structured data from unsupported promises about generated answers.</p>
 
  <h2 id="internal-links">How do internal links help discovery?</h2>
  <p>Link from relevant pages that already explain the subject or the next decision. A new guide about a CRM field should be reachable from the CRM hub, a related implementation checklist, and the supporting comparison. Links help readers move through the topic and help crawlers find pages. They do not guarantee a citation.</p>
@@ -93,7 +96,7 @@ const structuredData = {
  <h2 id="tools">Which tools can help, and what can they not promise?</h2>
  <p>Search Console can help diagnose Google indexing and performance. Analytics can show site behavior according to its collection and attribution setup. SEO research platforms can help with topic research, technical checks, and competitive analysis. AI visibility products may sample responses from selected services. Each tool measures a different slice.</p>
  <p>Before paying for a specialized AI visibility tool, ask which engines it covers, whether its samples are reproducible, how it treats personalized responses, and whether it exposes the underlying evidence. Confirm data retention, team access, exports, and plan limits. A vendor cannot guarantee inclusion in an independent search feature.</p>
-  <p>Our <a href="/reviews/semrush/">Semrush review</a> and <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> help with SEO tool selection. Compare them against the work you need, not a promise of AI citations.</p>
+  <p>My <a href="/reviews/semrush/">Semrush review</a> and <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> help with SEO tool selection. Compare them against the work you need, not a promise of AI citations.</p>
 
   <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
@@ -105,6 +108,7 @@ const structuredData = {
  <li><a href="/blog/generative-engine-optimization-geo/">Generative engine optimization guide</a></li>
  <li><a href="/blog/schema-markup-for-ai-search/">Schema markup and AI search</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

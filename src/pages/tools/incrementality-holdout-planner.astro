@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const title = "Incrementality & Holdout Test Planner | Free Tool";
@@ -19,16 +20,16 @@ const tocItems = [
 
 const faqs = [
   { question: "What is incrementality testing?", answer: "Incrementality testing answers whether marketing actually caused an increase in sales, conversions, or revenue, rather than merely being associated with sales by attribution rules." },
-  { question: "What is a holdout test?", answer: "A holdout test assigns a randomly selected control group that does not see the paid campaign changes, while the rest of the audience sees them. Comparing the two groups isolates the true lift from the campaign." },
-  { question: "What is a geo-lift test?", answer: "A geo-lift test compares regions where paid media was on with regions where it was off (for the same baseline period). Any difference is attributed to paid media." },
+  { question: "What is a holdout test?", answer: "A holdout test randomly assigns eligible units to a treatment group and a control group held out from the campaign. Their outcome difference estimates incremental lift, but its reliability depends on assignment, measurement, and how the test is run." },
+  { question: "What is a geo-lift test?", answer: "A geo-lift test compares outcomes across geographic regions with different advertising treatments. Differences can also reflect other factors, so the design and analysis must account for the choice of regions, timing, and uncertainty." },
   { question: "How long should the test run?", answer: "The required duration depends on baseline conversion, the expected lift, and the significance level. The calculator estimates a minimum duration based on your inputs." },
-  { question: "Does this tool replace experiment results?", answer: "No. The tool calculates planning inputs from your assumptions. The result only counts if you run the experiment and the lift appears in your data with acceptable statistical uncertainty." }
+  { question: "Does this tool replace experiment results?", answer: "No. The tool estimates a plan from your assumptions; it does not measure lift. Analyze the completed experiment and its uncertainty, including inconclusive or negative results, against the decision you planned." }
 ];
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "Incrementality & Holdout Test Planner", applicationCategory: "BusinessApplication", operatingSystem: "Any", description: "Plan holdout or geo-lift tests to isolate true paid media lift before scaling budget.", url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "Incrementality & Holdout Test Planner", applicationCategory: "BusinessApplication", operatingSystem: "Any", description: "Estimate audience and duration for a simple independent-unit paid media holdout test.", url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -41,7 +42,8 @@ const structuredData = {
       <span class="eyebrow">Free incrementality planner</span>
       <h1>Incrementality &amp; Holdout Test Planner</h1>
       <p class="lead">Estimate the audience and time needed to test whether paid media causes more conversions. Enter your baseline conversion rate, expected lift, eligible monthly traffic, and holdout split to plan a test before changing your budget.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+      <ToolAttribution />
+      <div class="meta"><span>Updated <strong><time datetime="2026-12-21">December 21, 2026</time></strong></span></div>
     </div>
   </section>
 
@@ -49,12 +51,12 @@ const structuredData = {
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <div class="callout">
-        <p><strong>Before you plan:</strong> This tool uses your assumptions to estimate a sample size and duration. It does not access your analytics, assign visitors, or analyze completed experiment results. A sample-size estimate is not a guarantee that a test will detect a real effect.</p>
+        <p><strong>Before you plan:</strong> This tool uses your assumptions to estimate a sample size and duration for independent units. It does not access your analytics, assign visitors, or analyze completed experiment results. Geo and other clustered tests need a separate design; this calculator does not account for their clustering. A sample-size estimate is not a guarantee that a test will detect a real effect.</p>
       </div>
 
       <h2 id="overview">Overview of incrementality testing</h2>
       <p>Incrementality testing asks whether an advertising treatment caused outcomes that would not otherwise have happened. The practical comparison is between a group eligible to receive a campaign and a comparable control group that is deliberately held out. The difference in conversion rates is an estimate of lift, subject to the quality of the assignment and the assumptions of the analysis.</p>
-      <p>Attribution systems assign credit to touchpoints according to a chosen rule. That can help describe a customer journey, but it does not by itself show what would have happened without an ad. A person may see an ad and later purchase for another reason. A randomized holdout creates a counterfactual comparison; a geographic test can provide one when random assignment is not feasible.</p>
+      <p>Attribution systems assign credit to touchpoints according to a chosen rule. That can help describe a customer journey, but it does not by itself show what would have happened without an ad. A person may see an ad and later purchase for another reason. A randomized holdout can provide a comparison for estimating that counterfactual. Geographic tests can also use random assignment or other designs, each with its own assumptions.</p>
       <p>Use an incrementality test when a budget decision depends on causal impact: whether to scale a channel, change a bid strategy, launch a promotion, or keep advertising in a region. Define the decision and the primary outcome before the test. This planner is a starting point for audience-size planning, not a substitute for an experiment design, implementation, or analysis.</p>
 
       <h2 id="how-it-works">How does a holdout or geo-lift test work?</h2>
@@ -63,7 +65,7 @@ const structuredData = {
         <li><strong>Geographic test:</strong> Select treatment and control regions that are similar enough to compare, then change media exposure in the treatment regions. Geo tests may use matched markets or a pre/post model; they need more care than a simple comparison because regions can differ and outside events can affect them.</li>
         <li><strong>Outcome definition:</strong> Use the same conversion event, attribution window, eligibility rules, and observation period for both groups. Keep the assignment stable and record exclusions before looking at results.</li>
       </ul>
-      <p>A holdout split is the share of the total eligible audience assigned to control. For example, a 10% holdout leaves about 90% in treatment. A smaller control group preserves more treatment reach but reduces the information available from the control arm. This planner accounts for the uneven split in its approximate sample estimate; it does not decide which split is operationally or commercially appropriate.</p>
+      <p>A holdout split is the share of the total eligible audience assigned to control. For example, a 10% holdout leaves about 90% in treatment. A smaller control group preserves more treatment reach but reduces the information available from the control arm. This planner accounts for the uneven split in its approximate sample estimate; it does not decide which split is operationally or commercially appropriate. Google's <a href="https://services.google.com/fh/files/blogs/geo_experiments_final_version.pdf" rel="noopener" target="_blank">geo-experiment methodology</a> describes randomized geographic assignment and its design assumptions.</p>
 
       <h2 id="inputs">Inputs needed</h2>
       <p>Use a consistent audience, conversion event, and time period. Monthly eligible traffic should be the number of unique people or units that can actually be assigned to the experiment, not page views or total site sessions unless those are your true randomization units. Ad spend should represent the treatment media spend for one month. An average contribution value is optional; leave it blank if you only want audience planning.</p>
@@ -98,7 +100,7 @@ const structuredData = {
                 <option value="0.9">90%</option>
                 <option value="0.95">95%</option>
               </select>
-              <small>Lower levels need smaller samples. Most test planners use 80% or 90%.</small>
+              <small>Lower confidence levels generally need smaller samples but use a higher false-positive threshold.</small>
             </div>
             <div class="tool-field">
               <label for="ipl-currency"><strong>Currency</strong></label>
@@ -167,7 +169,7 @@ const structuredData = {
       <p>For example, if the baseline is 4% and the expected relative lift is 25%, the implied treatment rate is 5%. The absolute difference is one percentage point, not 25 percentage points. The planner uses that difference, the selected confidence level, the fixed power assumption, and the requested holdout split to estimate the visitor count. The example only describes the inputs; your own traffic quality and test setup determine whether the estimate is useful.</p>
 
       <h2 id="detect-effect">What is the minimum detectable effect?</h2>
-      <p>The minimum detectable effect (MDE) is the smallest difference this plan is designed to distinguish from the baseline under its assumptions. The page estimates a one-month MDE from the monthly traffic you entered, your holdout split, your baseline conversion rate, the selected confidence level, and 80% power. It reports the result as a relative lift over baseline, which makes it easier to compare with the expected-lift input.</p>
+      <p>The minimum detectable effect (MDE) is the smallest difference this plan is designed to distinguish from the baseline under its assumptions. The page estimates a one-month MDE from the monthly traffic you entered, your holdout split, your baseline conversion rate, the selected confidence level, and 80% power. It reports the result as a relative lift over baseline. The MDE uses baseline variance in both arms, while the sample-size estimate uses the assumed treatment rate for its variance, so the two approximations are not exact inverses.</p>
       <p>MDE is not the lift your campaign will produce and is not a threshold that proves a campaign worked. If the true effect is smaller than the MDE, a test may not detect it even when the effect is real. If the test detects a difference, statistical evidence alone does not establish that the impact is profitable or that the campaign caused it; implementation and measurement quality still matter.</p>
       <p>A planned MDE should be tied to the smallest business effect that would change your decision. If a smaller lift would still justify the spend, plan for a smaller MDE by increasing eligible sample, extending the observation period, or improving the design. Avoid choosing an unrealistically large effect just to make a short test appear adequately powered.</p>
       <p>Confidence and power answer different questions. The selected confidence level controls the two-sided threshold used by this approximation; power is the assumed chance of detecting the specified effect if that effect is real. The planner fixes power at 80% so the input form stays simple. Raising confidence or power generally increases the required audience. A formal analysis plan may choose different values and account for sequential testing or multiple comparisons.</p>
@@ -343,7 +345,7 @@ const structuredData = {
       write(
         "mde",
         mdeRelative === null
-          ? "Not detectable within the possible conversion-rate range at this traffic level"
+          ? "The approximation exceeds the possible lift range; use a different planning method"
           : `${numberFormat.format(mdeRelative)}% relative lift`
       );
       write("conversions", numberFormat.format(incrementalConversions));

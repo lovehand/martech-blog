@@ -1,12 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 const title = 'How Do Identity Resolution Algorithms Work?';
 const description = 'Understand identity resolution algorithms, from candidate generation and scoring to testing, review, and correcting links.';
 const canonical = 'https://martech.blog/blog/identity-resolution-algorithms/';
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article", headline: title, description,
- mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-03",
+ mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -26,8 +28,9 @@ const toc = [
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
  <span class="eyebrow">Customer data</span>
  <h1>How Do Identity Resolution Algorithms Work?</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Identity resolution algorithms compare records and propose links between those that may describe the same entity. They typically select candidates, evaluate evidence, and apply a decision rule. Good results depend on representative testing, careful handling of shared identifiers, and a way to review and reverse incorrect links.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <ArticleToc items={toc} />
@@ -99,6 +102,7 @@ const toc = [
  <details><summary>Are missing fields evidence of a match?</summary><p>No. Missing information reduces the evidence available; it is not agreement. Define how the algorithm handles absence and test incomplete records separately.</p></details>
  <details><summary>How often should matching rules be reviewed?</summary><p>Set a regular review schedule and revalidate after material source, schema or population changes. Investigate shifts in errors, reversals and unmatched records rather than relying only on total match volume.</p></details>
  </div>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

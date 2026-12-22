@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "GDPR and CCPA for Marketing Teams: Checklist";
 const description = "A practical GDPR and CCPA marketing operations checklist for data mapping, notices, preferences, vendors, campaigns, and request handling with counsel.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "GDPR and CCPA for marketing teams: a operations checklist", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "GDPR and CCPA for marketing teams: a operations checklist", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/marketing-automation/">Marketing automation</a> / <span aria-current="page">Privacy operations</span></nav>
  <span class="eyebrow">Privacy operations</span>
  <h1>GDPR and CCPA for marketing teams: a checklist</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -60,14 +63,14 @@ const structuredData = {
  <p>Notices should accurately reflect the data practices in production. Review the categories collected, reasons for use, recipients or categories of recipients, retention approach, rights, and how people can exercise those rights. The exact content and timing depend on applicable law and business circumstances.</p>
  <p>Make choices understandable and testable. A preference center might separate email topics, channel choices, or measurement settings where the organization's approved design requires that distinction. Avoid visual patterns that make rejection harder than acceptance. Confirm that choices are retained and respected after a browser refresh, device change, or CRM update.</p>
  <p>When a site uses a consent management platform, check the full behavior. Test in a clean browser profile, accept and reject optional categories, and inspect which tags and requests fire. Check how a withdrawal affects existing tags, server-side events, and advertising destinations. The banner's appearance is only one part of the system.</p>
- <p>Our <a href="/blog/consent-management-platforms/">consent management platform guide</a> covers practical CMP testing. Keep a versioned copy of notices and the approved configuration so the team can explain what visitors saw when a campaign ran.</p>
+ <p>My <a href="/blog/consent-management-platforms/">consent management platform guide</a> covers practical CMP testing. Keep a versioned copy of notices and the approved configuration so the team can explain what visitors saw when a campaign ran.</p>
 
  <h2 id="campaigns">How should teams control email and advertising campaigns?</h2>
  <p>Keep campaign eligibility rules connected to the recorded preference. Test an unsubscribe from the message through the email platform, CRM, and any connected audience. Make sure suppressed contacts do not re-enter through an import or a stale segment. Keep a monitored route for requests that cannot be handled automatically.</p>
  <p>US commercial email campaigns also need review against the CAN-SPAM Act and other applicable requirements. The FTC's business guidance explains duties such as honoring opt-out requests within the stated time and not making the unsubscribe process unnecessarily difficult. Other jurisdictions can have different rules, including consent requirements for some electronic messages.</p>
  <p>For advertising, review pixel and audience behavior by region, purpose, and platform. Check whether an audience upload uses personal data, how long it remains available, and what the vendor says about its use. A hashed identifier can still be personal data if it can be matched or linked.</p>
  <p>Suppression and opt-out logic must be reliable across channels. A person who opts out of promotional email may still receive a necessary service notice under the organization's approved policy, but teams should not use that distinction to send promotions under a different label. Ask the privacy owner to define the categories and review edge cases.</p>
- <p>If you are selecting a campaign platform, compare how it manages preferences, suppression, access, and exports. Our <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> can help with product evaluation, but it is not legal advice or a compliance certification.</p>
+ <p>If you are selecting a campaign platform, compare how it manages preferences, suppression, access, and exports. My <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> can help with product evaluation, but it is not legal advice or a compliance certification.</p>
 
  <h2 id="vendors">What should you ask vendors and partners?</h2>
  <p>Identify the vendor's role in each processing activity and have counsel review the relevant contract terms. Ask what data the vendor receives, which subprocessors are involved, where data is handled, how it is secured, and how it responds to access, correction, deletion, or opt-out instructions.</p>
@@ -94,7 +97,7 @@ const structuredData = {
   <h2 id="counsel">When to involve privacy counsel and the data owner</h2>
   <p>Marketing teams should not self-certify compliance. Involve qualified counsel or a data protection officer when launching a new channel, combining offline and online records, sharing data with a new advertising partner, or changing the purpose for which data was collected. A feature being available in a vendor interface does not mean the organization has approved that use.</p>
   <p>Know which role owns each decision. The privacy owner or counsel assesses lawful basis, notice, and retention. Marketing operations owns campaign configuration and tag behavior. The data owner knows where records live and how to pause a feed. If a campaign cannot name who can stop it, it should not launch.</p>
-  <p>Document the review decision itself — the form version, notice, and systems affected — so the team can show what was reviewed and when. The amount of evidence and its retention period should be set with counsel, not invented after a regulator or customer asks.</p>
+  <p>Document the review decision itself - the form version, notice, and systems affected - so the team can show what was reviewed and when. The amount of evidence and its retention period should be set with counsel, not invented after a regulator or customer asks.</p>
 
   <h2 id="ai-vendors">AI tools, model training, and vendor data flows</h2>
   <p>AI features change what happens to marketing data. An AI writing tool may process campaign drafts; a measurement feature may send user-level events; an audience connector may transfer identifiers. Before adopting one, ask what data the vendor receives, whether it is used for model training, which controls are available, and how long prompts or logs remain.</p>
@@ -116,6 +119,7 @@ const structuredData = {
  <li><a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">FTC CAN-SPAM Act compliance guide</a></li>
  <li><a href="/blog/consent-management-platforms/">Consent management platform guide</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

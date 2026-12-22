@@ -1,15 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const title = "Affiliate Disclosure: How Links Support Us";
+const title = "Affiliate Disclosure: How Links Support MarTech Blog";
 const description =
-  "Learn how affiliate links may support Martech.blog. Commissions do not determine our scores, product reviews, or editorial recommendations.";
+  "Learn how affiliate links may support MarTech Blog and how editorial independence applies to reviews, scores, and recommendations.";
+const updated = "2026-12-21";
+const structuredData = {
+  "@type": "WebPage",
+  "@id": "https://martech.blog/affiliate-disclosure/#webpage",
+  name: "Affiliate disclosure",
+  url: "https://martech.blog/affiliate-disclosure/",
+  dateModified: updated
+};
 ---
 
 <BaseLayout
   title={title}
   description={description}
   canonical="https://martech.blog/affiliate-disclosure/"
+  structuredData={structuredData}
 >
   <section class="page-hero">
     <div class="container">
@@ -19,6 +28,7 @@ const description =
       <span class="eyebrow">Transparency</span>
       <h1>Affiliate disclosure</h1>
       <p class="lead">Our recommendations are editorial decisions. If we earn a commission from a link, it does not change our review or ranking.</p>
+      <p class="meta">Disclosure updated <time datetime={updated}>December 21, 2026</time>.</p>
     </div>
   </section>
 
@@ -30,13 +40,16 @@ const description =
 
       <h2>How affiliate links work</h2>
       <p>When an affiliate program is available and we use its referral link, the vendor may pay us a commission if you purchase a product or plan. Other links are ordinary links, and we may review or recommend products without earning a commission.</p>
+      <p>Following a link takes you to the provider's site. The provider controls its own prices, offers, and purchase terms. Check the current plan and conditions there before buying; a link or mention is not a promise that an offer is still available.</p>
 
       <h2>What commissions do not mean</h2>
-      <p>Vendors cannot pay for placement, change a score, or approve our reviews. We use the same evaluation criteria across products, verify information against vendor sources, and explain which types of teams each product fits.</p>
+      <p>Vendors cannot pay for placement, change a score, or approve our reviews. We consider core evaluation criteria, use vendor sources where available, and explain which types of teams each product may fit. Some details remain unverified.</p>
       <p>A commission does not guarantee a positive recommendation. If a product is not a good fit, we say so. If a non-affiliate product is the better choice, we can recommend it.</p>
+      <p>Some comparisons use editorial scores and others do not. Scores are subjective judgments, not independently documented test results. The <a href="/editorial-policy/">editorial policy</a> explains how research, sources, limitations, and corrections are handled.</p>
 
       <h2>How this supports the site</h2>
       <p>If we earn referral commissions, they help support the research, writing, and maintenance of Martech.blog. They do not increase the price you pay.</p>
+      <p>You can compare products without using a referral link. Consider your requirements, read each guide's evidence and limitations, and verify any important features or prices with the provider.</p>
 
       <h2>Questions</h2>
       <p>For public questions or corrections, use our <a href="/contact/">Contact page</a>. Our <a href="/about/#research-process">research process</a> explains how we evaluate software.</p>

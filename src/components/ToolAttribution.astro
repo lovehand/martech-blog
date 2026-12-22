@@ -1,0 +1,25 @@
+---
+interface Props {
+  purpose?: string;
+  updated?: string;
+}
+
+const { purpose, updated } = Astro.props;
+const updateLabel = updated
+  ? new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(updated))
+  : undefined;
+---
+
+<p class="tool-attribution">Built by <a href="/author/kurma-prasad/">Kurma Prasad</a> for MarTech Blog{purpose ? ` ${purpose}` : ""}.</p>
+{updated && <>
+  <div class="meta"><span>Updated <strong><time datetime={updated}>{updateLabel}</time></strong></span></div>
+  <p class="tool-attribution">Kurma is a Performance Marketing Specialist with more than 10 years of B2B marketing experience, <a href="/author/kurma-prasad/">self-reported on his professional profile</a>. This background informs the tool's design; it is not independent certification of its results. Report a reproducible issue through the <a href="/contact/">contact page</a>.</p>
+</>}
+
+<style>
+  .tool-attribution {
+    margin: var(--space-3) 0 0;
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+  }
+</style>

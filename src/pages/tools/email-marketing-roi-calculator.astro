@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
+
+const title = "Email Marketing ROI Calculator: Estimate Return";
+const description = "Estimate email marketing ROI using your own incremental financial benefit and campaign costs. See the formula, a worked example, and attribution limits.";
+const canonical = "https://martech.blog/tools/email-marketing-roi-calculator/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Email marketing ROI calculator",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description,
+  url: canonical,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / <span aria-current="page">Email marketing ROI calculator</span></nav>
+    <span class="eyebrow">Free measurement tool</span>
+    <h1>Email marketing ROI calculator</h1>
+    <p class="lead">Estimate email marketing ROI from the incremental financial benefit and investment cost you provide. The calculator applies a simple formula; it does not determine whether email caused a sale or verify your assumptions.</p>
+    <ToolAttribution />
+  </div></section>
+  <div class="container article-layout article-layout--single"><article class="article prose">
+    <div class="callout"><p><strong>Choose a baseline:</strong> Estimate the financial difference email made compared with a realistic alternative over the same period. Attributed revenue is not automatically incremental profit. Count relevant email costs once, in the cost field.</p></div>
+    <div data-record-tool><section class="card">
+      <h2>Estimate your email marketing ROI</h2>
+      <p>Enter US dollars for one defined period and comparison. Benefits can be negative if the estimated change made the financial outcome worse.</p>
+      <form id="email-roi-form" class="tool-form" hidden>
+        <div class="tool-field"><label for="email-benefit"><strong>Estimated incremental financial benefit ($)</strong></label><input id="email-benefit" type="number" min="-100000000" max="100000000" step="0.01" inputmode="decimal" placeholder="2500" required /><small>Estimate the benefit before the email investment cost entered below, after other relevant costs.</small></div>
+        <div class="tool-field"><label for="email-cost"><strong>Incremental email investment cost ($)</strong></label><input id="email-cost" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" placeholder="1000" required /><small>Include relevant incremental costs once. The amount must be greater than zero.</small></div>
+        <div class="crm-actions"><button type="submit" class="btn btn--primary">Calculate email ROI</button><button type="reset" class="btn btn--ghost">Reset</button></div>
+      </form>
+      <p id="email-roi-status" class="tool-status" role="status" aria-live="polite"></p>
+      <p class="tool-note"><small>The calculation runs in your browser and does not save or submit the amounts. Site analytics may record form interaction metadata.</small></p>
+      <noscript><p>Enable JavaScript to calculate. The formula and examples remain available below.</p></noscript>
+    </section></div>
+    <section id="email-roi-results" class="callout" hidden aria-labelledby="email-roi-results-heading">
+      <h2 id="email-roi-results-heading">Your estimated return</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Estimate</th></tr></thead><tbody>
+        <tr><th scope="row">Net incremental benefit after email cost</th><td id="email-result-net"></td></tr>
+        <tr><th scope="row">Estimated ROI</th><td id="email-result-roi"></td></tr>
+      </tbody></table></div>
+      <p>This result follows your inputs; it is not proof of incrementality or a forecast. ROI is rounded to two decimal places.</p>
+    </section>
+
+    <h2>How do you calculate email marketing ROI?</h2>
+    <p>Subtract the incremental cost of the email investment from its estimated incremental financial benefit, divide the result by that cost, and multiply by 100. Compare the email activity with a realistic alternative over the same period. The cost must be greater than zero for this percentage to be defined.</p>
+    <p>For a hypothetical example, suppose an agreed comparison suggests that email produced $2,500 in incremental financial benefit before email costs. If the additional email investment cost $1,000, the net incremental benefit is $1,500. The calculation is $1,500 divided by $1,000, or 150%.</p>
+    <p>That answer is only as credible as the $2,500 estimate and the included costs. The calculator cannot check the comparison group, determine which sales would have occurred anyway, or identify costs you forgot. Keep the assumptions beside the result when you share it.</p>
+
+    <h2>What counts as an incremental financial benefit?</h2>
+    <p>An incremental benefit is the estimated financial difference between the scenario with the email activity and the chosen alternative. Depending on the question, it might include contribution from additional orders or a documented reduction in an operating expense. It should not simply be every order a reporting tool associates with an email click.</p>
+    <p>For additional orders, consider the financial contribution after relevant product, fulfillment, return, and other non-email costs. Revenue alone is not the same as contribution or profit. Enter a benefit before the email investment cost that goes in the second field; otherwise, subtracting that cost again would count it twice.</p>
+    <p>A benefit can be negative. Imagine an email change increased unsubscribes or resulted in fewer orders than a credible comparison, and your financial estimate reflects that loss. A negative input lets the result fall below minus 100%, because the estimated financial harm and the email investment are both included. This is a hypothetical illustration, not a prediction.</p>
+    <p>Be careful with time savings. If a new workflow frees an employee to work on another task, that capacity may be valuable but is not automatically cash saved. If you include a dollar estimate for capacity, explain the assumption and avoid also counting an unchanged salary as a cash reduction.</p>
+
+    <h2>Which costs belong in the investment?</h2>
+    <p>Include the additional costs that belong to the comparison and period. Depending on the decision, those might include email platform charges, design, writing, testing, list work, agency fees, and employee time. The right boundary depends on whether you are evaluating one campaign, a new program, or a proposed change to an existing workflow.</p>
+    <p>For a single campaign, allocate shared platform and staff costs using a consistent method if those costs are part of the question. For a decision between two platforms, compare the cost difference between the alternatives rather than assigning the same shared expense to the new option twice. Include implementation or migration when the change creates those costs within the chosen period.</p>
+    <p>Separate the cost from the benefit input. If your estimated financial benefit already subtracts email production, either remove that subtraction from the benefit or redefine the calculation; do not subtract the same $1,000 again. If a cost is unknown, record it as unknown and test a range instead of treating it as free.</p>
+
+    <h2>Why isn't attributed revenue the same as ROI?</h2>
+    <p>Attribution describes how a reporting system assigns credit under its rules. A sale attributed to an email may also have been influenced by other channels or may have happened without that message. The assigned amount can help investigate a journey, but the assignment alone does not establish the incremental financial effect.</p>
+    <p>Revenue also leaves out costs needed to deliver an order. If an attribution report assigns $3,000 of revenue to a campaign and the campaign cost was $1,000, subtracting those two numbers gives $2,000 of attributed revenue after campaign spend. It does not by itself establish $2,000 of profit or an incremental return.</p>
+    <p>Use a suitable comparison when you can, such as a carefully designed holdout, and review whether the groups and measurement window support the conclusion. Where an experiment is impractical, document the weaker assumptions and test a range. The calculator accepts your estimate; it does not make the evidence stronger.</p>
+
+    <h2>How should you choose a baseline and period?</h2>
+    <p>The baseline is the alternative against which the email investment is evaluated. For a new campaign, it could be the outcome without that campaign. For a platform change, it could be the existing process. Write down the audience, activity, and costs in both scenarios so that the comparison answers one clear decision.</p>
+    <p>Choose the same time window for benefit and cost. A campaign may incur production costs before messages are sent, while orders or returns arrive later. Decide how long you will observe outcomes and whether the period captures the costs and benefits relevant to the decision. An annual benefit compared with one month's cost produces a misleading ratio.</p>
+    <p>Define how you handle shared customers and repeated messages. If a report credits a single order to several campaigns, summing every campaign's credited revenue can count the order more than once. Check the reporting model and reconcile totals before constructing an incremental benefit estimate.</p>
+    <p>For longer investments, a simple undiscounted percentage may omit payment timing and the value of money over time. This tool does not calculate discounted cash flow or payback time. Use a separate financial model when timing or a multi-year commitment matters to the decision.</p>
+
+    <h2>How can you use the result responsibly?</h2>
+    <p>Write a short note with the result: the decision, comparison, audience, period, benefit estimate, included costs, and evidence. If the benefit depends on a model or a small test, say so. A precise percentage does not eliminate uncertainty in the underlying inputs.</p>
+    <p>Run a low, central, and high scenario when the financial benefit is uncertain. For example, with a $1,000 investment, benefits of $500, $1,000, and $2,500 produce estimated returns of minus 50%, 0%, and 150%. These are examples of arithmetic, not expected outcomes for an email program.</p>
+    <p>Compare the result with practical constraints as well as a target return. Deliverability, permission, customer experience, workload, and the ability to measure outcomes may affect whether a campaign should proceed. A high modeled return does not justify ignoring subscriber preferences or sending messages your team cannot support.</p>
+    <p>Use the <a href="/blog/content-marketing-roi/">content marketing ROI guide</a> for another view of costs and benefits, and the <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a> when planning a comparison. The <a href="/blog/email-automation-workflows/">email automation workflows guide</a> can help you map the work before estimating its cost.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Can I enter revenue directly as the benefit?</h3>
+    <p>Not if that revenue includes sales that would have happened anyway or ignores relevant non-email costs. Estimate the incremental financial contribution for your defined comparison before entering a benefit.</p>
+    <h3>What does a negative ROI mean?</h3>
+    <p>It means the entered benefit is less than the entered investment cost. If the benefit itself is negative, the result can be below minus 100%. The result remains an estimate based on your inputs.</p>
+    <h3>What if my email investment cost is zero?</h3>
+    <p>The percentage is undefined because the formula would divide by zero. Check whether labor, software, and other incremental costs were omitted; the calculator requires a positive cost.</p>
+    <h3>Does this calculate payback time?</h3>
+    <p>No. A return percentage alone does not describe when costs are paid or benefits arrive. Payback requires a time-based model and assumptions about the timing of cash flows or benefits.</p>
+    <h3>Can I compare two campaigns?</h3>
+    <p>Yes, if each calculation uses comparable cost and benefit definitions, periods, and baselines. Differences in attribution or audience can make a simple comparison misleading, so keep those limitations with the results.</p>
+    <h3>Are my inputs saved?</h3>
+    <p>No. The calculation runs in your browser and the tool does not save or submit the amounts. Save your assumptions elsewhere before leaving; site analytics may record form interaction metadata.</p>
+  </article></div>
+</BaseLayout>
+
+<script>
+  import { parseHundredths, parseSignedHundredths } from "../../lib/decimal";
+  import { calculateInvestmentReturn } from "../../lib/investment-return";
+
+  const form = document.querySelector<HTMLFormElement>("#email-roi-form");
+  const benefit = document.querySelector<HTMLInputElement>("#email-benefit");
+  const cost = document.querySelector<HTMLInputElement>("#email-cost");
+  const status = document.querySelector<HTMLElement>("#email-roi-status");
+  const results = document.querySelector<HTMLElement>("#email-roi-results");
+  const net = document.querySelector<HTMLElement>("#email-result-net");
+  const roi = document.querySelector<HTMLElement>("#email-result-roi");
+  if (!form || !benefit || !cost || !status || !results || !net || !roi) {
+    throw new Error("Email ROI calculator controls are missing.");
+  }
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  form.hidden = false;
+  form.addEventListener("input", () => {
+    if (!results.hidden) status.textContent = "Inputs changed. Calculate again to update the results.";
+    results.hidden = true;
+  });
+  form.addEventListener("reset", () => {
+    results.hidden = true;
+    status.textContent = "";
+    net.textContent = "";
+    roi.textContent = "";
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    results.hidden = true;
+    try {
+      const estimate = calculateInvestmentReturn(
+        parseSignedHundredths(benefit.value, 10_000_000_000),
+        parseHundredths(cost.value, 10_000_000_000)
+      );
+      net.textContent = money.format(estimate.netCents / 100);
+      roi.textContent = `${percent.format(estimate.roiPercent)}%`;
+      results.hidden = false;
+      status.textContent = "Email ROI calculated.";
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      status.textContent = error.message;
+    }
+  });
+</script>

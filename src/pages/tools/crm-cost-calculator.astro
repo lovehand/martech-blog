@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { affiliates } from "../../data/affiliates";
 
 const title = "CRM Cost Calculator: Compare 3-Year TCO";
 const description = "Compare CRM quotes over three years, including seats, contact assumptions, onboarding, add-ons, and possible renewal increases.";
 const canonical = "https://martech.blog/tools/crm-cost-calculator/";
+const updated = "2026-12-21";
 const vendors = [
   { id: "hubspot", name: "HubSpot CRM", review: "/reviews/hubspot/", model: "Sales seats; marketing contacts may cost extra" },
   { id: "salesforce", name: "Salesforce Sales Cloud", review: "/reviews/salesforce/", model: "Sales seats; additional products may cost extra" },
@@ -39,7 +41,7 @@ const toc = [
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "CRM cost calculator", url: canonical, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "Compare CRM cost scenarios using your own quotes and assumptions.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "CRM cost calculator", url: canonical, dateModified: updated, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "Compare CRM cost scenarios using your own quotes and assumptions.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -50,7 +52,7 @@ const structuredData = {
     <span class="eyebrow">Free CRM planning tool</span>
     <h1>CRM cost calculator: compare three-year ownership costs</h1>
     <p class="lead">A CRM's advertised seat price is only part of its cost. Your total may also include marketing contacts, required onboarding, optional modules, support, and renewal changes. Compare the quotes and assumptions you have, then check what each plan actually includes before choosing a system.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+    <ToolAttribution updated={updated} purpose="to help B2B teams compare SaaS pricing, contact tiers, and renewal costs" />
   </div></section>
   <div class="container article-layout">
     <ArticleToc items={toc} />
@@ -128,6 +130,8 @@ const structuredData = {
       </div>
 
       <h2 id="method">How does this CRM cost calculator work?</h2>
+      <p>According to <a href="https://knowledge.hubspot.com/records/marketing-contacts" target="_blank" rel="noopener noreferrer">HubSpot's marketing-contact documentation</a>, only marketing contacts count toward the contact tier in eligible Marketing Hub accounts. Non-marketing contacts do not. That rule applies to accounts with marketing contacts, not to every HubSpot product or subscription.</p>
+      <p>According to <a href="https://mailchimp.com/help/about-your-contacts/" target="_blank" rel="noopener noreferrer">Mailchimp's contact documentation</a>, subscribed, unsubscribed, and non-subscribed contacts count toward monthly marketing-plan contact limits, while archived contacts do not. Legacy plans can differ. These billing definitions, checked December 21, 2026, show why equal record counts do not guarantee equal billable usage. They are not current vendor quotes.</p>
       <p>The calculator multiplies the number of seats by the seat price you enter. It adds the fixed monthly platform charge and any extra contact blocks above your included allowance. Selected add-ons are additional monthly amounts you enter; onboarding is a one-time amount. The result is a scenario based on your quotes, not a current price feed.</p>
       <p>For example, suppose a hypothetical offer is $20 per seat per month, with 10 seats, a $100 fixed monthly charge, and no contact overage or optional add-ons. The monthly software assumption is $300. At a 0% renewal increase, year-one software is $3,600 and three-year software is $10,800; a $1,000 setup charge makes the totals $4,600 and $11,800.</p>
       <p>Enter the monthly equivalent of an annual contract, not the annual invoice amount. With monthly billing selected, use the quoted month-to-month price. Annual contracts often require the year's subscription to be paid up front; the table's monthly figure is for comparison and is not your payment schedule.</p>

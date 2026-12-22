@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "MarTech Trends 2026: Decisions to Review in Your Stack";
 const description = "Review MarTech trends in 2026 through practical decisions on AI, measurement, search, data governance, and integration, using current industry sources.";
@@ -13,7 +15,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-01",
- dateModified: "2026-12-07",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -36,8 +38,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech trends 2026</span></nav>
  <span class="eyebrow">Marketing technology</span>
  <h1>MarTech trends in 2026: decisions to review in your stack</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your team may already have AI features in its CRM, analytics tools, and content platform. The hard part is deciding which ones belong in the workflow. Instead of chasing a trend list, use this review to check the data, controls, measurement, and ownership behind your stack.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-07">December 7, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -58,6 +61,7 @@ const structuredData = {
  <p>Google added a dedicated generative AI performance report in Search Console in 2026. This is a practical change for site owners because it gives additional visibility into appearances in supported Google Search AI features. It does not show performance across every AI assistant or guarantee a visit when a page appears.</p>
  <p>Across these sources, a careful summary is that teams are evaluating AI-assisted work, measurement, and customer discovery while still dealing with data and governance constraints. The useful question is not "Which trend is biggest?" It is "Which decision will change how we operate this quarter?"</p>
  <p>Use this guide as a stack review, not a forecast of inevitable adoption. If a capability is already working and well governed, there is no need to replace it simply because a report names a new category.</p>
+ <p>For the next planning cycle, see my <a href="/blog/martech-budget-2027/">2027 MarTech budget guide</a>.</p>
 
  <h2 id="ai">How should you assess AI features in marketing software?</h2>
  <p>Begin with a task that has a clear boundary. Drafting a first version of an internal campaign brief is different from deciding which customer receives a discount or publishing a claim about a regulated product. Match the tool's autonomy to the risk of the action.</p>
@@ -66,7 +70,7 @@ const structuredData = {
  <p>Set a human approval point before external publication or customer action. Assign the reviewer by the type of risk: product claims need product review, customer targeting may need privacy and analytics review, and public copy needs editorial review.</p>
  <p>Measure the whole workflow. Include time to set up, review, correct, and maintain the tool. Compare it with the existing method and capture quality, not just output volume. A faster production process can create more work if it floods editors with weak drafts.</p>
  <p>For agentic systems, define allowed tools and actions, permissions, approval thresholds, and stop conditions. Use a test environment and synthetic data before granting access to live accounts or sending systems. Log actions so the team can reconstruct what happened.</p>
- <p>For more detail, see our <a href="/blog/agentic-ai-in-marketing/">agentic AI guide</a>, <a href="/blog/ai-marketing-governance-and-ethics/">AI governance guide</a>, and <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a>.</p>
+ <p>For more detail, see my <a href="/blog/agentic-ai-in-marketing/">agentic AI guide</a>, <a href="/blog/ai-marketing-governance-and-ethics/">AI governance guide</a>, and <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a>.</p>
 
  <h2 id="measurement">Why is measurement getting more attention?</h2>
  <p>Marketing teams still need to decide how to distribute budgets across channels, audiences, and customer journeys. Changes in privacy, device use, platform reporting, and campaign formats can make a single dashboard an incomplete view of performance.</p>
@@ -75,17 +79,18 @@ const structuredData = {
  <p>Start by improving the inputs. Standardize campaign names, document events, validate conversion records, and identify where data is missing. A sophisticated model cannot reliably correct a broken event taxonomy or an inconsistent definition of revenue.</p>
  <p>Use more than one view when the decision is important. A team might compare platform reports, CRM outcomes, and a controlled test, then document where their results differ. Do not average incompatible numbers simply to make a chart look consistent.</p>
  <p>Check whether the analytics system reflects consent and data-quality rules. Understand what the model can observe, what it omits, how long the data is retained, and who can change the assumptions. Keep the method visible to the people using the result.</p>
- <p>When a workflow connects owned marketing systems with paid media platforms, our <a href="/blog/martech-vs-adtech/">MarTech vs AdTech guide</a> explains the different roles and data handoffs.</p>
- <p>Our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a>, <a href="/blog/marketing-mix-modeling-tools/">marketing mix modeling guide</a>, and <a href="/blog/marketing-attribution-models/">attribution guide</a> explain how to choose a method for a specific question.</p>
+ <p>When a workflow connects owned marketing systems with paid media platforms, my <a href="/blog/martech-vs-adtech/">MarTech vs AdTech guide</a> explains the different roles and data handoffs.</p>
+ <p>My <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a>, <a href="/blog/marketing-mix-modeling-tools/">marketing mix modeling guide</a>, and <a href="/blog/marketing-attribution-models/">attribution guide</a> explain how to choose a method for a specific question.</p>
 
  <h2 id="search">How is search reporting changing in 2026?</h2>
  <p>Search journeys now include more than a standard list of blue links. Google documents AI Overviews and AI Mode and describes how its Search features can help people explore more complex questions. Other platforms have their own products and reporting, so one tool cannot represent all AI discovery.</p>
- <p>Google Search Console's generative AI performance report, introduced in 2026, reports impressions and page visibility for supported AI features in Google Search. Use it to understand changes in that environment, not as a proxy for every answer engine or as a direct measure of leads.</p>
+ <p>Google Search Console's <a href="https://support.google.com/webmasters/answer/16984139?hl=en">generative AI performance report</a> reports impressions and clicks for supported AI features in Google Search. Use it to understand changes in that environment, not as a proxy for every answer engine or as a direct measure of leads.</p>
+ <p>In its <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">December 1, 2026 announcement</a>, Google also described AI query groups and impression share in Search Console Insights. Google said the query-groups card was rolling out gradually to an initial subset of properties. Check availability and the current documentation before comparing periods.</p>
  <p>Keep the content work practical. Answer the reader's question accurately, show how a recommendation was reached, keep dates and product information current, and make important content available as text. Google's guidance for AI features emphasizes the same search fundamentals and a good page experience.</p>
  <p>Do not add structured data that is not visible on the page or use a markup type simply because a blog says it improves AI rankings. Structured data should accurately describe the content and follow the relevant search documentation.</p>
  <p>Track business outcomes alongside visibility. A report might show impressions without clicks, or clicks without qualified conversions. Combine Search Console observations with appropriate analytics and CRM data, subject to your consent and measurement setup.</p>
  <p>Review how the organization explains performance to stakeholders. Make clear which data comes from Google Search, which comes from other channels, and which is inferred. Avoid claiming that a page is "cited everywhere" based on a small manual sample.</p>
- <p>Our <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> covers content and measurement in more detail. This trend article focuses on what to review in the stack and reporting process.</p>
+ <p>My <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> covers content and measurement in more detail. This trend article focuses on what to review in the stack and reporting process.</p>
 
  <h2 id="data">What should you review about customer data?</h2>
  <p>More tools can create more copies of customer data, but access alone does not make that information useful. Review the fields you collect, the systems that receive them, the people who can see them, and the purpose for each use.</p>
@@ -94,16 +99,16 @@ const structuredData = {
  <p>Review identity resolution and measurement against the data actually available. A stitched profile can be incomplete or wrong. Keep uncertainty visible and provide a correction path when an identity match affects a customer-facing action.</p>
  <p>Limit collection to what the workflow needs. Remove fields that have no owner or known use. Set retention and deletion rules that apply across warehouses, exports, testing systems, and vendor tools, not just the primary application.</p>
  <p>Use a governance framework to organize privacy risk and stakeholder responsibilities. NIST's Privacy Framework is a voluntary resource that can help structure discussion; it is not legal advice or proof of compliance.</p>
- <p>See our <a href="/blog/first-party-and-zero-party-data/">first-party data guide</a>, <a href="/blog/identity-resolution-platforms/">identity resolution guide</a>, and <a href="/blog/consent-management-platforms/">consent management guide</a> for implementation details.</p>
+ <p>See my <a href="/blog/first-party-and-zero-party-data/">first-party data guide</a>, <a href="/blog/identity-resolution-platforms/">identity resolution guide</a>, and <a href="/blog/consent-management-platforms/">consent management guide</a> for implementation details.</p>
 
  <h2 id="stack">Should you consolidate tools or add new ones?</h2>
  <p>Consolidation is useful when it removes real overlap, lowers operating burden, or simplifies a customer workflow. It is not a goal in itself. A smaller stack that loses a preference record, a needed report, or a service alert can cost more than it saves.</p>
  <p>Before adding a platform, define the capability gap and the process that will use it. If the team's main problem is unclear ownership, a new product may create another place for work to stall. Fix the process first, then decide whether a tool is needed.</p>
  <p>Before retiring a platform, map dependencies, data, permissions, contracts, and active workflows. Confirm that the destination supports the required features and that migration, support, training, and internal time fit the budget.</p>
  <p>Watch for "rebundling": an existing vendor may add a new AI capability or include a related module. That can reduce integration work, but it can also expand lock-in or hide costs in a broader package. Ask which capabilities are active, what can be disabled, and what happens if the contract ends.</p>
- <p>For an example of a platform change with multiple products and migration paths, see our guide to <a href="/comparisons/salesforce-marketing-cloud-alternatives/">Salesforce Marketing Cloud alternatives</a>. The same questions apply to any suite: which workflows move, which integrations remain, and who will own the new setup?</p>
+ <p>For an example of a platform change with multiple products and migration paths, see my guide to <a href="/comparisons/salesforce-marketing-cloud-alternatives/">Salesforce Marketing Cloud alternatives</a>. The same questions apply to any suite: which workflows move, which integrations remain, and who will own the new setup?</p>
  <p>Evaluate interoperability directly. Test APIs, exports, event schemas, error handling, and data deletion. A vendor's integration catalog does not prove that the specific fields and timing your team needs are supported.</p>
- <p>Keep a stack inventory with owner, contract date, use case, data, integrations, and renewal decision. Review it before each renewal, not only during an urgent cost-cutting project. Our <a href="/blog/martech-stack-audit-checklist/">stack audit checklist</a> and <a href="/blog/martech-consolidation-strategy/">consolidation guide</a> provide a structured starting point.</p>
+ <p>Keep a stack inventory with owner, contract date, use case, data, integrations, and renewal decision. Review it before each renewal, not only during an urgent cost-cutting project. My <a href="/blog/martech-stack-audit-checklist/">stack audit checklist</a> and <a href="/blog/martech-consolidation-strategy/">consolidation guide</a> provide a structured starting point.</p>
 
  <h2 id="roadmap">How do you turn trends into a practical roadmap?</h2>
  <p>Choose one business problem, one owner, and a small set of evidence. A quarterly roadmap does not need a project for every trend. It needs a short list of changes that remove a real bottleneck and can be evaluated.</p>
@@ -137,8 +142,9 @@ const structuredData = {
  <li><a href="/blog/martech-stack-guide/">How to build a MarTech stack</a></li>
  <li><a href="/affiliate-disclosure/">Affiliate disclosure and review standards</a></li>
  </ul>
- <p>Industry reports cited here describe survey findings and expectations, not outcomes for every business. Product and search documentation was reviewed on December 1. Recheck vendor and platform materials before acting on changes.</p>
- </article>
+ <p>Industry reports cited here describe survey findings and expectations, not outcomes for every business. The Google reporting updates linked above were reviewed on December 13, 2026. Recheck vendor and platform materials before acting on changes.</p>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>
 

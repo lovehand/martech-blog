@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Creation Workflow: Roles, Reviews, and Handoffs";
 const description = "Design a content creation workflow with accountable owners, clear stages, focused reviews, practical handoffs, and quality checks before publication.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Content creation workflow: roles, reviews, and handoffs", description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Content creation workflow: roles, reviews, and handoffs", description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content creation workflow</span></nav>
  <span class="eyebrow">Content operations</span>
  <h1>Content creation workflow: make ownership and handoffs clear</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A content creation workflow defines who does what, which decisions move work forward, and what “ready” means at each handoff. Build one around the work your team actually produces: assign an accountable owner, set focused review stages, and make quality checks part of production rather than a last-minute scramble.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -127,7 +130,7 @@ const structuredData = {
  <tr><td>High-assurance review path</td><td>Topics with documented policy, regulatory, safety, privacy, or material business requirements.</td><td>More controls require clear scope and qualified approvers; do not improvise or bypass mandated processes.</td></tr>
  </tbody>
  </table></div>
- <p>Do not force all content into the same route. A social caption and an evidence-heavy technical guide may need different checks. Maintain a common foundation—an owner, a brief, a source expectation, and a final destination check—then add or remove stages based on risk, format, and need.</p>
+ <p>Do not force all content into the same route. A social caption and an evidence-heavy technical guide may need different checks. Maintain a common foundation, an owner, a brief, a source expectation, and a final destination check, then add or remove stages based on risk, format, and need.</p>
 
  <h2 id="improve">How can you improve the workflow without adding bureaucracy?</h2>
  <p>Start by watching a few real assignments move through the current process. Note where work waits, which information is requested twice, where responsibilities overlap, and what problems appear near release. Ask creators and reviewers what is unclear. A process diagram made without those observations can formalize the wrong thing.</p>
@@ -156,6 +159,7 @@ const structuredData = {
  <li>Google Search Central, <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">“Creating Helpful, Reliable, People-First Content”</a>, accessed December 4.</li>
  <li>W3C Web Accessibility Initiative, <a href="https://www.w3.org/WAI/tips/writing/">“Writing for Web Accessibility”</a>, accessed December 4.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

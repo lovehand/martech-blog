@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Composable and Headless MarTech: A Practical Guide";
 const description = "Understand composable and headless MarTech, compare architecture trade-offs, and plan ownership, integrations, costs, and a manageable initial pilot.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-08",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Buying guides</a> / <span aria-current="page">Composable MarTech</span></nav>
  <span class="eyebrow">Marketing architecture</span>
  <h1>Composable and headless MarTech: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your team wants to change the website, but every update depends on the same platform and a developer's schedule. Composable and headless tools may give you more options, although someone still has to connect, secure, and maintain the pieces.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -42,7 +45,7 @@ const structuredData = {
  <p>Headless usually describes a system that separates the back-end content or service from the front-end interface. A headless content management system, for example, can expose content to a website or application through an interface such as an API. The team still needs a way to build, display, preview, and maintain that content.</p>
  <p>The terms aren't interchangeable. A headless CMS can be one component in a composable architecture, but a composable stack doesn't require every component to be headless. A traditional platform can also expose APIs and connect to other tools. Examine the actual capabilities and constraints rather than treating labels as a technical specification.</p>
  <p>An integrated suite makes a different trade-off. It may provide a more consistent interface and prebuilt connections, while limiting some choices or requiring features to be purchased together. Neither approach guarantees lower costs, faster work, or easier governance for every team.</p>
- <p>Start with the workflow that needs to change. Our <a href="/blog/martech-stack-guide/">MarTech stack guide</a> covers the broader selection process; this article focuses on architecture choices and the work of connecting and operating components.</p>
+ <p>Start with the workflow that needs to change. My <a href="/blog/martech-stack-guide/">MarTech stack guide</a> covers the broader selection process; this article focuses on architecture choices and the work of connecting and operating components.</p>
 
  <h2 id="fit">When should you consider a composable approach?</h2>
  <p>Consider it when a specific requirement is difficult to meet with the current system and the team can explain why. Perhaps several customer-facing applications need the same approved product information, or a regional team needs a capability that the current platform cannot support without a costly workaround.</p>
@@ -98,7 +101,7 @@ const structuredData = {
  <p>Compare alternatives over the same period and against the same baseline. A lower license fee may be offset by engineering work; a higher fee may include support or features that would otherwise need separate contracts. Verify the terms rather than assuming either outcome.</p>
  <p>Separate one-time migration costs from recurring costs. Content modeling, template development, testing, data cleanup, and staff training may happen during migration. Monitoring, vendor management, security updates, and new integrations continue afterward.</p>
  <p>Include switching and exit costs. Can the team export content in a useful format? Who will rebuild templates and redirects? How long must two systems run in parallel? A component may be technically replaceable while still requiring substantial coordination and retesting.</p>
- <p>Test uncertain assumptions. If the business case assumes a reduction in publishing time, define the current process and measure a representative task. Saved time may create useful capacity without reducing cash expenditure. Our <a href="/blog/martech-roi-calculation/">ROI guide</a> explains how to distinguish those benefits.</p>
+ <p>Test uncertain assumptions. If the business case assumes a reduction in publishing time, define the current process and measure a representative task. Saved time may create useful capacity without reducing cash expenditure. My <a href="/blog/martech-roi-calculation/">ROI guide</a> explains how to distinguish those benefits.</p>
  <p>Show nonfinancial considerations separately. Accessibility, reliability, security, and the ability to meet an important customer requirement may matter even when the team cannot assign a credible dollar value. Don't invent a precise benefit to make a spreadsheet look complete.</p>
 
  <h2 id="security">Who owns security and governance?</h2>
@@ -113,7 +116,7 @@ const structuredData = {
  <p>Test the complete editorial and technical path. Create and approve content, preview each destination, publish, inspect the result, and reverse a change. Then simulate a missing field, a failed connection, and a person without the expected permission.</p>
  <p>Invite the people who will do the daily work. Ask editors to complete a representative task without a developer narrating every click. Ask support and operations staff to locate an error and identify the next action. Record the friction rather than dismissing it as a training issue.</p>
  <p>Review the result against the baseline and the expected costs. A faster publishing step may be offset by a slower approval or deployment. Report sample size and limitations, and avoid treating one successful demonstration as evidence of long-term reliability.</p>
- <p>Compare software in context. Our <a href="/best-tools/">buying guides</a> and <a href="/reviews/hubspot/">HubSpot review</a> can help frame the suite-versus-components discussion, but a general review cannot tell you whether an integration fits your data, team, or contract.</p>
+ <p>Compare software in context. My <a href="/best-tools/">buying guides</a> and <a href="/reviews/hubspot/">HubSpot review</a> can help frame the suite-versus-components discussion, but a general review cannot tell you whether an integration fits your data, team, or contract.</p>
  <p>Start by mapping one change that currently takes too long. Follow it through content, approval, code, and publication. That map will tell you more about the architecture you need than a list of fashionable product categories.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
@@ -131,6 +134,7 @@ const structuredData = {
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
  <li><a href="https://www.nist.gov/cyberframework">NIST: Cybersecurity Framework</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

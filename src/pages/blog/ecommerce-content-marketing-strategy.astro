@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Ecommerce Content Marketing Strategy: A Practical Guide";
 const description = "Plan ecommerce content around product fit, category choices, checkout questions, customer care, and accurate information across your store and feeds.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Ecommerce content marketing</span></nav>
  <span class="eyebrow">Ecommerce content strategy</span>
  <h1>Ecommerce content marketing: help shoppers choose and use products</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Ecommerce content marketing helps shoppers understand what a product is, whether it fits, how to buy it, and what happens afterward. Start with accurate product and category information, then add guides for questions those pages cannot answer. Keep prices, availability, policies, and supporting feeds consistent as they change.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -107,7 +110,7 @@ const structuredData = {
  <p>Choose channels based on the shopper's task and your ability to keep the information current. Search can help someone find a comparison or product page; an email can help an opted-in customer discover a guide; support can share care instructions in response to a question.</p>
  <p>A short social post or email should not contradict the product page. If an offer has conditions or a limited availability, preserve the material qualification and link to the current details. Plan who updates or stops a message when the offer or inventory changes.</p>
  <p>Make channel ownership explicit. Someone needs to respond to questions, correct inaccurate product information, and identify when a link points to an unavailable item. A channel that no one monitors can add friction instead of helping the shopper.</p>
- <p>Our <a href="/blog/content-distribution-strategy/">content distribution guide</a> covers how to select channels, adapt an asset, and review results. Start with a manageable set rather than publishing every guide everywhere.</p>
+ <p>My <a href="/blog/content-distribution-strategy/">content distribution guide</a> covers how to select channels, adapt an asset, and review results. Start with a manageable set rather than publishing every guide everywhere.</p>
 
  <h2 id="measurement">How can you tell whether content helps shoppers?</h2>
  <p>Measure against the page's purpose. A category page may help shoppers reach appropriate products; a comparison guide may help them understand differences; a care article may answer questions after purchase. Choose signals for those tasks rather than treating every page as if it has the same conversion goal.</p>
@@ -124,6 +127,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/specialty/ecommerce">Google Search Central: ecommerce best practices</a>.</li><li><a href="https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites">Google Search Central: ecommerce URL structure</a>.</li><li><a href="https://support.google.com/merchants/answer/7052112">Google Merchant Center: product data specification</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

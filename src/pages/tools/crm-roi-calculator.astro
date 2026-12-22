@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
+
+const title = "CRM ROI Calculator: Estimate Your Investment Return";
+const description = "Estimate CRM ROI using your own incremental financial benefit and investment costs. See the formula, a practical example, and the limits of the result.";
+const canonical = "https://martech.blog/tools/crm-roi-calculator/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "CRM ROI calculator",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description,
+  url: canonical,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / <span aria-current="page">CRM ROI calculator</span></nav>
+    <span class="eyebrow">Free CRM planning tool</span>
+    <h1>CRM ROI calculator</h1>
+    <p class="lead">Estimate the return on a CRM investment using your own incremental financial benefit and cost. Compare the investment with a realistic alternative over the same period; the calculator cannot prove that the CRM caused a benefit.</p>
+    <ToolAttribution />
+  </div></section>
+  <div class="container article-layout article-layout--single"><article class="article prose">
+    <div class="callout"><p><strong>Define the comparison first:</strong> Estimate what changes because of the CRM compared with the alternative, not all revenue recorded in the system. Enter benefits before the CRM investment cost below, and count each cost only once.</p></div>
+    <div data-record-tool><section class="card">
+      <h2>Estimate your CRM investment return</h2>
+      <p>Use US dollars and one consistent time period. A benefit can be negative if your estimated outcome is worse than the alternative.</p>
+      <form id="crm-roi-form" class="tool-form" hidden>
+        <div class="tool-field"><label for="crm-roi-benefit"><strong>Estimated incremental financial benefit ($)</strong></label><input id="crm-roi-benefit" type="number" min="-100000000" max="100000000" step="0.01" inputmode="decimal" placeholder="18000" required /><small>Enter the estimated change before the CRM investment cost below, after other relevant costs.</small></div>
+        <div class="tool-field"><label for="crm-roi-cost"><strong>Incremental CRM investment cost ($)</strong></label><input id="crm-roi-cost" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" placeholder="12000" required /><small>Include incremental software, implementation, and operating costs for the same period. The cost must be greater than zero.</small></div>
+        <div class="crm-actions"><button type="submit" class="btn btn--primary">Calculate CRM ROI</button><button type="reset" class="btn btn--ghost">Reset</button></div>
+      </form>
+      <p id="crm-roi-status" class="tool-status" role="status" aria-live="polite"></p>
+      <p class="tool-note"><small>The calculation runs in your browser and does not save or submit the amounts. Site analytics may record form interaction metadata.</small></p>
+      <noscript><p>Enable JavaScript to calculate. The formula and examples remain available below.</p></noscript>
+    </section></div>
+    <section id="crm-roi-results" class="callout" hidden aria-labelledby="crm-roi-results-heading">
+      <h2 id="crm-roi-results-heading">Your estimated CRM return</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Estimate</th></tr></thead><tbody>
+        <tr><th scope="row">Net incremental benefit after CRM cost</th><td id="crm-roi-result-net"></td></tr>
+        <tr><th scope="row">Estimated ROI</th><td id="crm-roi-result-percent"></td></tr>
+      </tbody></table></div>
+      <p>The result follows the assumptions you entered; it is not proof of causation or a forecast. ROI is rounded to two decimal places.</p>
+    </section>
+
+    <h2>How do you calculate CRM ROI?</h2>
+    <p>Subtract the incremental CRM investment cost from the estimated incremental financial benefit, divide the difference by the cost, and multiply by 100. The benefit and cost must describe the same comparison and time period. A positive result means the entered benefit exceeds the entered cost; it does not prove that the estimate will occur.</p>
+    <p>Suppose a hypothetical team estimates $18,000 in additional financial benefit before CRM investment costs, compared with keeping its existing process. If the additional CRM investment costs $12,000 over the same year, the estimated net benefit is $6,000. Divide $6,000 by $12,000 to get an estimated ROI of 50%.</p>
+    <p>The arithmetic is straightforward. Establishing what actually changed because of the CRM is harder. Record the baseline, the source of each assumption, and the costs included before using the result in a purchase or renewal decision.</p>
+
+    <h2>What should you compare the CRM against?</h2>
+    <p>The baseline is the alternative you would otherwise choose. It might be keeping an existing CRM, improving a manual workflow, or selecting a different product. Describe the people, process, and tools in that alternative; a comparison with an unrealistic “do nothing” scenario can exaggerate the benefit.</p>
+    <p>Include costs and benefits that differ between the choices. If both options require the same administrator for the same amount of time, that unchanged cost does not belong entirely to the new CRM. If a replacement requires an additional migration project, that project belongs in the comparison for the period you are evaluating.</p>
+    <p>A before-and-after report can be useful but does not automatically isolate the CRM's effect. Staffing, lead quality, prices, seasonality, and other changes may also affect outcomes. A pilot or other comparison can strengthen the estimate when it fits the decision; describe its limitations instead of assuming every change came from the software.</p>
+
+    <h2>Which CRM costs should you include?</h2>
+    <p>List the additional expenses required to implement and operate the proposed option over your chosen period. Subscription charges are one part of the picture. Depending on the project, the list may also include onboarding, configuration, integration work, data cleanup, training, support, and internal staff time.</p>
+    <p>Check whether a quote depends on paid seats, records, marketing contacts, usage, or optional products. Use your actual quote and expected usage, not a generic starting price. If a rate changes at renewal, model the relevant periods separately rather than assuming the introductory rate continues indefinitely.</p>
+    <p>Migration and transition can involve overlapping subscriptions, export work, testing, and support for users during the change. These costs may be one-time rather than recurring. Include them in the period where they occur and record any future exit costs that are material to the comparison.</p>
+    <p>Enter the total incremental CRM investment in the cost field. If the benefit figure has already subtracted those same costs, revise it before entering it. Subtracting them twice would understate the result. If your estimated incremental investment is zero or negative, this calculator's positive-cost ROI formula does not apply; compare the alternatives in a fuller financial model.</p>
+
+    <h2>How can you estimate CRM benefits without overstating them?</h2>
+    <p>Start with a change your team can observe. For example, a CRM integration might reduce the time required to prepare a recurring report. Measure the current task, estimate the time after the change, and explain how often the task occurs. Confirm whether the time reduction results in an actual expense reduction or simply creates capacity for other work.</p>
+    <p>Additional sales require a different check. Revenue recorded in a CRM is not necessarily revenue caused by the CRM. If you have evidence of additional sales compared with a credible baseline, use the financial contribution after relevant product and delivery costs rather than treating gross revenue as profit. Document the uncertainty in the estimate.</p>
+    <p>A reduction in duplicate work, missed follow-ups, or correction effort may also be relevant if you can explain its financial effect. Avoid adding overlapping benefits twice. For example, if the value of a faster workflow is already included as reduced labor cost, do not add the same hours again as a separate saving.</p>
+    <p>The benefit input can be negative if your estimated outcome is worse than the alternative. A negative benefit combined with a positive investment cost produces an ROI below minus 100%. This can describe an estimated loss beyond the investment itself; it is not a prediction that a CRM will cause such a loss.</p>
+
+    <h2>What does a worked CRM example look like?</h2>
+    <p>Imagine a team comparing a new CRM workflow with its current process over one year. After reviewing a pilot, it estimates $18,000 in incremental financial benefit before the CRM investment. It estimates $8,000 in additional subscription and operating costs plus $4,000 in implementation and training, for $12,000 total.</p>
+    <p>The net estimate is $18,000 minus $12,000, or $6,000. The simple ROI is $6,000 divided by $12,000, which equals 50%. The figures are hypothetical; they are not a benchmark, a vendor claim, or evidence that another team's project will have the same outcome.</p>
+    <p>Now test a less favorable case. If the benefit is only $9,000 and the cost remains $12,000, the net estimate is minus $3,000 and ROI is minus 25%. A decision-maker can then investigate which assumption matters most: adoption, implementation cost, the comparison period, or the financial value assigned to the workflow change.</p>
+
+    <h2>What does the result leave out?</h2>
+    <p>The calculator does not find prices, measure adoption, estimate conversion lift, or verify your baseline. It does not show when money is paid or received, calculate payback time, discount future cash flows, or forecast changing benefits across years. Use a time-based financial model when those details affect the decision.</p>
+    <p>It also cannot value every operational risk. Data migration, security, access permissions, reliability, and the ability to export records may matter even if you have not assigned a dollar amount. Review those factors separately and note the potential consequences before approving a change.</p>
+    <p>For cost inputs, use the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> to compare your own quote assumptions. The <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a> helps identify work that might otherwise be missed, and the <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> explains baselines and sensitivity analysis in more detail.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Can I use all revenue recorded in the CRM as the benefit?</h3>
+    <p>No. The CRM may record sales that would have happened without it. Estimate the incremental financial contribution compared with your baseline, after relevant non-CRM costs, and explain the evidence.</p>
+    <h3>What does a negative ROI mean?</h3>
+    <p>The entered benefit is smaller than the entered investment cost. If the benefit itself is negative, the estimate can be below minus 100%. The result reflects your assumptions rather than a measured guarantee.</p>
+    <h3>What if my incremental CRM cost is zero?</h3>
+    <p>The percentage is undefined because it would divide by zero. Check for overlooked costs. If there truly is no incremental cost, describe the benefit separately rather than reporting an ROI percentage from this calculator.</p>
+    <h3>Should I include the whole subscription price?</h3>
+    <p>Include the cost difference relevant to the decision and period. If the alternative has its own subscription, compare the options consistently rather than attributing a shared cost entirely to the proposed CRM.</p>
+    <h3>Does this calculate payback time?</h3>
+    <p>No. A percentage does not show when costs and benefits occur. Payback requires a time-based model and assumptions about the timing of the benefits.</p>
+    <h3>Are my inputs saved?</h3>
+    <p>No. The tool calculates in your browser and does not save or submit the amounts. Record the assumptions elsewhere before leaving; site analytics may record form interaction metadata.</p>
+  </article></div>
+</BaseLayout>
+
+<script>
+  import { parseHundredths, parseSignedHundredths } from "../../lib/decimal";
+  import { calculateInvestmentReturn } from "../../lib/investment-return";
+
+  const form = document.querySelector<HTMLFormElement>("#crm-roi-form");
+  const benefit = document.querySelector<HTMLInputElement>("#crm-roi-benefit");
+  const cost = document.querySelector<HTMLInputElement>("#crm-roi-cost");
+  const status = document.querySelector<HTMLElement>("#crm-roi-status");
+  const results = document.querySelector<HTMLElement>("#crm-roi-results");
+  const net = document.querySelector<HTMLElement>("#crm-roi-result-net");
+  const roi = document.querySelector<HTMLElement>("#crm-roi-result-percent");
+  if (!form || !benefit || !cost || !status || !results || !net || !roi) {
+    throw new Error("CRM ROI calculator controls are missing.");
+  }
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  form.hidden = false;
+  form.addEventListener("input", () => {
+    if (!results.hidden) status.textContent = "Inputs changed. Calculate again to update the results.";
+    results.hidden = true;
+  });
+  form.addEventListener("reset", () => {
+    results.hidden = true;
+    status.textContent = "";
+    net.textContent = "";
+    roi.textContent = "";
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    results.hidden = true;
+    try {
+      const estimate = calculateInvestmentReturn(
+        parseSignedHundredths(benefit.value, 10_000_000_000),
+        parseHundredths(cost.value, 10_000_000_000)
+      );
+      net.textContent = money.format(estimate.netCents / 100);
+      roi.textContent = `${percent.format(estimate.roiPercent)}%`;
+      results.hidden = false;
+      status.textContent = "CRM ROI calculated.";
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      status.textContent = error.message;
+    }
+  });
+</script>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2B Content Marketing Examples: Four Programs to Study";
 const description = "Study four B2B content marketing examples from HubSpot, Salesforce, Stripe, and Webflow, with practical lessons and clear evidence limits for your team.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">B2B content marketing examples</span></nav>
  <span class="eyebrow">B2B content examples</span>
  <h1>B2B content marketing examples: four useful programs to study</h1>
- <p class="lead">Useful B2B content examples show how a company helps someone learn, make a decision, or use a product—not just how many assets it publishes. These four public programs illustrate different mechanisms: a resource library, guided learning, a subject-focused guide collection, and product education. Their public pages do not establish revenue impact.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+    <ArticleByline structuredData={structuredData} />
+ <p class="lead">Useful B2B content examples show how a company helps someone learn, make a decision, or use a product, not just how many assets it publishes. These four public programs illustrate different mechanisms: a resource library, guided learning, a subject-focused guide collection, and product education. Their public pages do not establish revenue impact.</p>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -43,9 +46,9 @@ const structuredData = {
 </div>
  <h2 id="method">How should you use B2B content marketing examples?</h2>
  <p>Look for the specific job a resource helps a reader do. A library may help a marketer find a template. A learning pathway may help an administrator practice a product task. A guide collection may help a company understand a subject before choosing an implementation. Those are different jobs, even if all appear under the broad label of content marketing.</p>
- <p>Separate the visible mechanism from claims about performance. A public page can show categories, a course listing, or a guide title. It usually cannot show how many visitors later became customers, what else influenced a deal, or whether the program would work for your team. We do not infer those results here.</p>
- <p>We reviewed the primary pages linked below on December 4. Features, pages, and access conditions can change. Descriptions identify what was visible on those pages at review time; the lessons are editorial interpretations, not statements about a company's private strategy or internal results.</p>
- <p>These examples focus on business and software learning. For a wider mix of observable programs, including community participation and repair information, see our <a href="/blog/content-marketing-examples/">general content marketing examples</a>. For deciding what your own team should create, use the <a href="/blog/b2b-content-marketing-strategy/">B2B content marketing strategy guide</a>.</p>
+ <p>Separate the visible mechanism from claims about performance. A public page can show categories, a course listing, or a guide title. It usually cannot show how many visitors later became customers, what else influenced a deal, or whether the program would work for your team. I do not infer those results here.</p>
+ <p>I reviewed the primary pages linked below on December 4. Features, pages, and access conditions can change. Descriptions identify what was visible on those pages at review time; the lessons are editorial interpretations, not statements about a company's private strategy or internal results.</p>
+ <p>These examples focus on business and software learning. For a wider mix of observable programs, including community participation and repair information, see my <a href="/blog/content-marketing-examples/">general content marketing examples</a>. For deciding what your own team should create, use the <a href="/blog/b2b-content-marketing-strategy/">B2B content marketing strategy guide</a>.</p>
 
  <h2 id="hubspot">What can HubSpot's resource library teach about finding a useful asset?</h2>
  <p><strong>Observed:</strong> HubSpot's <a href="https://www.hubspot.com/resources">Resource Library</a> describes a collection of ebooks, tools, guides, templates, and webinars. Its page offers browsing by topic and content type and displays resource titles and format labels. At the time of review, featured items included a marketing dashboard template and a marketing report.</p>
@@ -62,7 +65,7 @@ const structuredData = {
  <p>Do not assume that a badge or completion event proves someone can perform a task in every setting. Define what the activity actually checks, disclose the scope, and give the learner a way to get help. The value comes from a clear learning experience, not a decorative completion marker.</p>
 
  <h2 id="stripe">What can Stripe's guide collection teach about topic selection?</h2>
- <p><strong>Observed:</strong> Stripe's <a href="https://stripe.com/guides">guides and resources page</a> presents a collection of articles organized around subjects including payments, product resources, and industry updates. The page we reviewed linked to guides on collecting online payments, payment methods, and payments pricing for SaaS platforms.</p>
+ <p><strong>Observed:</strong> Stripe's <a href="https://stripe.com/guides">guides and resources page</a> presents a collection of articles organized around subjects including payments, product resources, and industry updates. The page I reviewed linked to guides on collecting online payments, payment methods, and payments pricing for SaaS platforms.</p>
  <p>The collection makes different levels of questions visible. A reader can explore a broad payment topic or move toward a more specific business decision. The guide names give the visitor a reason to choose one resource over another before opening it.</p>
  <p><strong>Transferable idea:</strong> build a subject collection around real decisions rather than a list of unrelated keywords. A marketing software company might organize a set around collecting consent, sending an initial campaign, and checking delivery. Each piece should have its own purpose and link to the next relevant answer.</p>
  <p><strong>Limit:</strong> topics such as payments, tax, and regulation can change or vary by jurisdiction. A title in a vendor's collection is not a substitute for checking whether the underlying guidance applies to your situation. Readers should verify current requirements with appropriate specialists where needed.</p>
@@ -72,7 +75,7 @@ const structuredData = {
  <p><strong>Observed:</strong> <a href="https://university.webflow.com/">Webflow University</a> offers links to courses, learning paths, videos, documentation, and other learning resources. Its homepage includes a getting-started course and directs visitors to tasks such as onboarding a team, editing content, and learning building fundamentals.</p>
  <p>The navigation connects learning to actions a user may want to complete. It offers more than one entry point: someone new to the product can begin with an introduction, while another visitor can look for a particular workflow. This is a useful distinction because existing customers and prospective buyers may arrive with different levels of knowledge.</p>
  <p><strong>Transferable idea:</strong> make product education findable by task as well as by feature name. A software team could link an onboarding checklist from a trial welcome message and a more detailed setup guide from its help center. Each resource should state prerequisites and where to ask for help.</p>
- <p><strong>Limit:</strong> the public homepage does not tell us how many learners complete a course, how those learners use the product, or what effect the program has on retention. It also does not mean every business needs video courses. Choose a format the team can keep accurate as the product changes.</p>
+ <p><strong>Limit:</strong> the public homepage does not tell me how many learners complete a course, how those learners use the product, or what effect the program has on retention. It also does not mean every business needs video courses. Choose a format the team can keep accurate as the product changes.</p>
  <p>Where a lesson uses a screenshot or video, maintain a text explanation and update it after relevant interface changes. W3C's <a href="https://www.w3.org/WAI/tips/writing/">web writing guidance</a> recommends descriptive structure and link text, which can help readers navigate regardless of the format they use.</p>
 
  <h2 id="compare">How do the four approaches differ?</h2>
@@ -105,7 +108,7 @@ const structuredData = {
  <p>Give it a place in the workflow where someone needs the answer. A sales team can share an evaluation checklist when a prospect asks about requirements. Support can link to a troubleshooting page when a customer encounters an error. A newsletter can introduce a relevant guide for subscribers who have chosen to receive it.</p>
  <p>Tell internal teams what the asset does and what it does not do. A short note with the intended reader, last review date, and owner makes the resource easier to use responsibly. If a guide is not appropriate for a particular product plan or region, say so in the note and in the guide itself.</p>
  <p>Check that the resource is accessible and easy to find. Use a descriptive title and link text, provide a working route to related information, and test the page on a phone. An impressive resource does little good if the only link points to an old file or the contact form does not reach anyone.</p>
- <p>When adapting material for another channel, preserve the qualifications that matter. A short post can invite a reader to explore a comparison, but it should not convert a nuanced trade-off into a claim that one product is always best. Our <a href="/blog/content-distribution-strategy/">distribution strategy guide</a> covers channel choice and ownership.</p>
+ <p>When adapting material for another channel, preserve the qualifications that matter. A short post can invite a reader to explore a comparison, but it should not convert a nuanced trade-off into a claim that one product is always best. My <a href="/blog/content-distribution-strategy/">distribution strategy guide</a> covers channel choice and ownership.</p>
 
  <h2 id="measure">How should you assess an idea you borrowed?</h2>
  <p>Write down the task and the decision before selecting a metric. If the asset is a setup checklist, ask whether users can complete the steps and whether support still receives the same confusion. If it is a comparison guide, ask whether readers can identify the criteria that matter for their situation.</p>
@@ -121,6 +124,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://www.hubspot.com/resources">HubSpot Resource Library</a>.</li><li><a href="https://trailhead.salesforce.com/">Salesforce Trailhead</a>.</li><li><a href="https://stripe.com/guides">Stripe guides and resources</a>.</li><li><a href="https://university.webflow.com/">Webflow University</a>.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: writing for web accessibility</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  score?: string;
+  pricingUrl?: string;
+  checked?: string;
+}
+
+const { title, score, pricingUrl, checked } = Astro.props;
+---
+
+<aside class="article-hero__aside" aria-label="Review at a glance">
+  {score && <><p class="article-hero__label">Editorial score</p><p><strong class="is-num">{score} / 10</strong></p></>}
+  {checked && <p>{checked}</p>}
+  {pricingUrl && <a class="btn btn--primary" href={pricingUrl}>See pricing</a>}
+  <button class="btn btn--ghost" type="button" data-bookmark-button data-bookmark-label="Save review" data-bookmark-url={Astro.url.pathname} data-bookmark-title={title} aria-pressed="false">Save review</button>
+</aside>

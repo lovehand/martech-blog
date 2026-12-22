@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing ROI: A Practical Formula and Example";
 const description = "Estimate content marketing ROI by defining costs, separating attributable from incremental benefits, documenting assumptions, and testing timing limits.";
@@ -14,7 +16,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: published,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -37,8 +39,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing ROI</span></nav>
  <span class="eyebrow">Content measurement</span>
  <h1>Content marketing ROI: a practical formula and example</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Content marketing ROI compares the cost of a defined content program with the financial benefit you decide to include. The arithmetic is simple; the hard part is deciding which costs and benefits belong, how to handle shared credit, and what the evidence can support. Make those assumptions visible before you calculate.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -100,7 +103,7 @@ const structuredData = {
  <p>Attribution is a rule for assigning credit across observed touchpoints. A first-touch model, last-touch model, or multi-touch model can describe a journey differently because each uses different rules. The <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a> covers those choices and their limitations.</p>
  <p>Causation asks a different question: would the outcome have changed if the content had not been available, while other relevant conditions were comparable? A person who reads an article and later buys may have been more likely to buy already. Observing the sequence is not enough to know what would have happened without the exposure.</p>
  <p>A credible experiment or comparison can improve causal reasoning when it is feasible and suitable. A randomized test may compare eligible groups under defined conditions; a quasi-experimental approach may compare carefully selected periods or populations. Each design has assumptions and limits, including whether groups are comparable and whether the result applies beyond the observed setting. For more on estimating incremental impact, see the <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>.</p>
- <p>Content programs are often difficult to isolate. Readers may encounter a guide through search, share it privately, return later, or use it as background for a sales conversation. Tracking can miss some exposure, and withholding a useful resource may not be practical. In that case, report the kind of evidence you do have—association, contribution, or a measured operational change—without overstating it as causation.</p>
+ <p>Content programs are often difficult to isolate. Readers may encounter a guide through search, share it privately, return later, or use it as background for a sales conversation. Tracking can miss some exposure, and withholding a useful resource may not be practical. In that case, report the kind of evidence you do have, association, contribution, or a measured operational change, without overstating it as causation.</p>
  <p>Use careful language in dashboards and presentations. “Revenue attributed to content under the last-touch model” is more specific than “content-generated revenue.” “Contribution among accounts that used the guide” describes an observed group, not necessarily an incremental effect. Precision in wording protects decision-makers from treating an allocation rule as a causal finding.</p>
 
  <h2 id="timing">How should you choose a time window?</h2>
@@ -132,6 +135,7 @@ const structuredData = {
  <li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console Help: Performance report</a></li>
  <li><a href="https://support.google.com/analytics/answer/9212670?hl=en">Google Analytics Help: About events</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Backlink Building Strategy: Earn Relevant Links Responsibly";
 const description = "Build a backlink strategy with useful resources, relevant outreach, link reclamation, and a practical review process that avoids manipulative tactics.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,8 +29,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Backlink building strategy</span></nav>
  <span class="eyebrow">Search and digital PR</span>
  <h1>Backlink building strategy: give people a reason to reference your work</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -73,7 +76,7 @@ const structuredData = {
 
  <h2 id="prospects">How do you find sites where a reference would fit?</h2>
  <p>Begin with the topic and the reader, then inspect individual pages. A partner's implementation checklist, a trade publication's explainer, or a community resource list may contain a section where your work resolves an unanswered question. Read the page before adding it to a prospect list; a domain name alone does not establish relevance.</p>
- <p>Use your available backlink exports to find publishers that already reference related material. Some webmaster tools also provide competitor backlink samples; their coverage and permissions differ, so document which source you used and its limits. A site that links to a competitor is not automatically interested in your page, and the competitor's link may reflect a relationship you cannot see.</p>
+ <p>Use your available backlink exports to find publishers that already reference related material. Some webmaster tools also provide competitor backlink samples; their coverage and permissions differ, so document which source you used and its limits. My <a href="/comparisons/ahrefs-vs-moz/">Ahrefs vs Moz comparison</a> explains how to evaluate link reports. A site that links to a competitor is not automatically interested in your page, and the competitor's link may reflect a relationship you cannot see.</p>
  <p>Build a small prospect record: the specific page, its audience, the passage where the resource could help, your proposed destination, and why that destination adds something. Note whether the publisher accepts submissions or has a correction process. Skip sites that are irrelevant, inaccessible, or visibly sell manipulative links.</p>
  <p>Prioritize relevance and a clear reason to contact over the size of an exported list. For example, a guide about CRM migration that cites an obsolete cost worksheet might be a reasonable place to offer a current calculator. A broad article about unrelated consumer apps is not a good prospect simply because it has a high third-party score.</p>
  <p>Separate the prospecting status from the outcome. “Relevant page found,” “message drafted,” “sent,” “declined,” and “linked after verification” describe different facts. If someone does not reply, do not mark the link as earned or repeatedly contact them through several channels.</p>
@@ -113,6 +116,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">Google Search Central: Link best practices</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/9049606?hl=en">Google Search Console: Links report</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/essentials/spam-policies#link-spam">Google Search Central: Spam policies and link spam</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links">Google Search Central: Qualify outbound links</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify">Google Search Central: Evolving nofollow</a>, September 10, 2019; accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/2648487?hl=en">Google Search Console: Disavow links</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

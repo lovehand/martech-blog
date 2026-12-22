@@ -1,8 +1,79 @@
 import type { APIRoute } from "astro";
+import sitemap from "../../public/sitemap.xml?raw";
 
 const siteUrl = "https://martech.blog";
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
+  { title: "ABM platforms", description: "Compare account selection, advertising, CRM workflows, and costs.", path: "/best-tools/abm-platforms/" },
+  { title: "Client management software", description: "Compare proposals, onboarding, projects, invoicing, and permissions.", path: "/best-tools/client-management-software/" },
+  { title: "Consent management platforms", description: "Compare consent controls, integrations, and tests to run before buying.", path: "/best-tools/consent-management-platforms/" },
+  { title: "Contact management software", description: "Compare shared records, follow-ups, email integration, and migration.", path: "/best-tools/contact-management-software/" },
+  { title: "CRM for accountants", description: "Compare client records, recurring work, billing, and security.", path: "/best-tools/crm-for-accountants/" },
+  { title: "CRM for manufacturing", description: "Compare account management, ERP handoffs, quotes, and implementation.", path: "/best-tools/crm-for-manufacturing/" },
+  { title: "CRM for marketing agencies", description: "Compare client access, sales pipelines, automation, and delivery handoffs.", path: "/best-tools/crm-for-marketing-agencies/" },
+  { title: "CRM with project management", description: "Compare sales handoff, client access, delivery workflows, and costs.", path: "/best-tools/crm-with-project-management/" },
+  { title: "A/B testing software", description: "Compare experimentation tools by implementation, statistics, and team needs.", path: "/best-tools/cro-ab-testing-tools/" },
+  { title: "Customer engagement platforms", description: "Compare channels, customer data, journey controls, and evaluation tests.", path: "/best-tools/customer-engagement-platforms/" },
+  { title: "Ecommerce CRM", description: "Compare store connections, customer profiles, order events, and consent.", path: "/best-tools/ecommerce-crm/" },
+  { title: "Enterprise CRM software", description: "Compare access controls, integration, deployment, and operating costs.", path: "/best-tools/enterprise-crm-software/" },
+  { title: "Free CRM software", description: "Compare free plans, user limits, features, and upgrade costs.", path: "/best-tools/free-crm/" },
+  { title: "Mobile CRM for field sales", description: "Compare offline access, record updates, visit workflows, and costs.", path: "/best-tools/mobile-field-sales-crm/" },
+  { title: "Sales forecasting software", description: "Compare forecasts, scenario planning, reporting, and permissions.", path: "/best-tools/sales-forecasting-software/" },
+  { title: "Sales management software", description: "Compare pipeline, forecasting, calling, and team workflows.", path: "/best-tools/sales-management-software/" },
+  { title: "Sales territory mapping software", description: "Compare territory design, field visits, routes, and account coverage.", path: "/best-tools/sales-territory-mapping-software/" },
+  { title: "Social media management tools", description: "Compare publishing, inbox, approvals, pricing, and team needs.", path: "/best-tools/social-media-management-tools/" },
+  { title: "Webinar platforms", description: "Compare attendee limits, event formats, integrations, and accessibility.", path: "/best-tools/webinar-platforms/" },
+  { title: "AI shopping agents and ecommerce marketing", description: "Prepare product pages and feeds, and check prices, availability, and policies.", path: "/blog/ai-shopping-agents-marketing/" },
+  { title: "ChatGPT Ads vs Google Ads", description: "Compare availability, campaign controls, budgets, and measurement.", path: "/blog/chatgpt-ads-vs-google-ads/" },
+  { title: "CRM analytics", description: "Build useful reports with clear definitions, examples, and data-quality checks.", path: "/blog/crm-analytics/" },
+  { title: "CRM examples", description: "Explore hypothetical customer workflows, records, handoffs, and checks.", path: "/blog/crm-examples/" },
+  { title: "CRM integration", description: "Plan field ownership, record matching, sync tests, and recovery.", path: "/blog/crm-integration/" },
+  { title: "CRM manager role", description: "Explore responsibilities, skills, hiring questions, and career preparation.", path: "/blog/crm-manager-role/" },
+  { title: "CRM migration", description: "Plan record mapping, reconciliation, cutover, rollback, and support.", path: "/blog/crm-migration/" },
+  { title: "CRM process", description: "Map stages, owners, handoffs, and performance measures.", path: "/blog/crm-process/" },
+  { title: "CRM strategy", description: "Build a customer relationship plan around goals, owners, data, and measures.", path: "/blog/crm-strategy/" },
+  { title: "CRM workflow automation", description: "Plan triggers, actions, exception handling, and realistic measures.", path: "/blog/crm-workflow-automation/" },
+  { title: "Ideal customer profile scoring", description: "Build a scoring rubric with examples and missing-data rules.", path: "/blog/ideal-customer-profile-scoring/" },
+  { title: "MarTech budget for 2027", description: "Plan contracts, usage costs, implementation, and team capacity.", path: "/blog/martech-budget-2027/" },
+  { title: "Types of CRM", description: "Compare operational, analytical, and collaborative CRM capabilities.", path: "/blog/types-of-crm/" },
+  { title: "What is a customer data platform?", description: "Understand profiles, audiences, identity matching, and evaluation.", path: "/blog/what-is-a-customer-data-platform/" },
+  { title: "What is marketing operations?", description: "Learn about roles, processes, systems, reporting, and handoffs.", path: "/blog/what-is-marketing-operations/" },
+  { title: "ActiveCampaign alternatives", description: "Compare email, automation, ecommerce, and CRM options.", path: "/comparisons/activecampaign-alternatives/" },
+  { title: "ActiveCampaign vs Mailchimp", description: "Compare email automation, contact limits, CRM costs, and plans.", path: "/comparisons/activecampaign-vs-mailchimp/" },
+  { title: "Ahrefs vs Moz", description: "Compare keyword research, links, site audits, tracking, and plan limits.", path: "/comparisons/ahrefs-vs-moz/" },
+  { title: "Amperity vs Segment", description: "Compare identity resolution, customer profiles, architecture, and implementation.", path: "/comparisons/amperity-vs-segment/" },
+  { title: "CRM vs help desk", description: "Compare sales and support workflows, data, costs, and integrations.", path: "/comparisons/crm-vs-help-desk/" },
+  { title: "Customer engagement platform vs CRM", description: "Compare messaging, sales workflows, customer data, and integrations.", path: "/comparisons/customer-engagement-platform-vs-crm/" },
+  { title: "GA4 vs Adobe Analytics", description: "Compare data models, reporting, attribution, exports, and costs.", path: "/comparisons/ga4-vs-adobe-analytics/" },
+  { title: "GA4 vs Matomo", description: "Compare hosting, data access, reporting, privacy controls, and costs.", path: "/comparisons/ga4-vs-matomo/" },
+  { title: "HubSpot alternatives", description: "Compare CRM options for sales, marketing, customer data, and costs.", path: "/comparisons/hubspot-alternatives/" },
+  { title: "Klaviyo vs Omnisend", description: "Compare ecommerce email, SMS, push channels, pricing, and migration.", path: "/comparisons/klaviyo-vs-omnisend/" },
+  { title: "LiveRamp alternatives", description: "Compare customer identity, activation, and data collaboration options.", path: "/comparisons/liveramp-alternatives/" },
+  { title: "Mailchimp alternatives", description: "Compare email sending, contact limits, automation, and ecommerce.", path: "/comparisons/mailchimp-alternatives/" },
+  { title: "Mailchimp vs Brevo", description: "Compare free plans, billable contacts, sending limits, and automation.", path: "/comparisons/mailchimp-vs-brevo/" },
+  { title: "Mailchimp vs Klaviyo", description: "Compare email plans, billable contacts, ecommerce data, and SMS costs.", path: "/comparisons/mailchimp-vs-klaviyo/" },
+  { title: "Pipedrive alternatives", description: "Compare sales pipelines, calling, automation, and CRM costs.", path: "/comparisons/pipedrive-alternatives/" },
+  { title: "Segment alternatives", description: "Compare customer data workflows, identity, pricing, and team requirements.", path: "/comparisons/segment-alternatives/" },
+  { title: "Segment vs mParticle", description: "Compare data collection, identity, activation, and implementation.", path: "/comparisons/segment-vs-mparticle/" },
+  { title: "Segment vs RudderStack", description: "Compare event collection, profiles, warehouse workflows, and governance.", path: "/comparisons/segment-vs-rudderstack/" },
+  { title: "Semrush alternatives", description: "Compare keyword research, audits, backlink data, and pricing limits.", path: "/comparisons/semrush-alternatives/" },
+  { title: "Semrush vs Moz", description: "Compare keyword research, rank tracking, site audits, and plan limits.", path: "/comparisons/semrush-vs-moz/" },
+  { title: "Zoho CRM vs HubSpot", description: "Compare free tiers, sales workflows, permissions, and total costs.", path: "/comparisons/zoho-crm-vs-hubspot/" },
+  { title: "Ahrefs review", description: "Review SEO research, site audits, pricing, and usage limits.", path: "/reviews/ahrefs/" },
+  { title: "Brevo review", description: "Review email plans, sending limits, automation, and costs.", path: "/reviews/brevo/" },
+  { title: "ElevenLabs review", description: "Review voice tools, pricing, credits, and usage terms.", path: "/reviews/elevenlabs/" },
+  { title: "Kit review", description: "Review email plans, subscriber pricing, automation, and creator commerce.", path: "/reviews/kit/" },
+  { title: "Klaviyo review", description: "Review ecommerce email, SMS, pricing, and integration requirements.", path: "/reviews/klaviyo/" },
+  { title: "Mailchimp review", description: "Review email plans, billable contacts, automation limits, and overages.", path: "/reviews/mailchimp/" },
+  { title: "Adobe Marketo Engage review", description: "Review automation, CRM integration, implementation, and pricing questions.", path: "/reviews/marketo/" },
+  { title: "monday.com review", description: "Review work management plans, collaboration, and costs.", path: "/reviews/monday-com/" },
+  { title: "Thinkific review", description: "Review course creation, pricing, and learner workflows.", path: "/reviews/thinkific/" },
+  { title: "Webflow review", description: "Review website plans, CMS, collaboration, and costs.", path: "/reviews/webflow/" },
+  { title: "Zoho CRM review", description: "Review editions, the free plan, pipelines, permissions, and implementation.", path: "/reviews/zoho-crm/" },
+  { title: "CRM ROI calculator", description: "Estimate investment return using your own incremental benefit and costs.", path: "/tools/crm-roi-calculator/" },
+  { title: "Email marketing ROI calculator", description: "Estimate return using incremental benefit and campaign costs.", path: "/tools/email-marketing-roi-calculator/" },
+  { title: "Marketing budget planner", description: "Allocate a budget across five categories using your own shares.", path: "/tools/marketing-budget-planner/" },
+  { title: "MarTech stack cost calculator", description: "Estimate monthly and annualized costs from your own tool and seat assumptions.", path: "/tools/martech-stack-cost-calculator/" },
   { title: "SEO software: compare tools, pricing, and team fit", description: "Compare search research, site audits, reporting, and published plan limits.", path: "/best-tools/seo-software/", category: "Search tools" },
   { title: "Types of keywords in SEO: examples for marketers", description: "Understand intent, branded and long-tail terms, and how to map them to pages.", path: "/blog/types-of-keywords-in-seo/", category: "Search research" },
   { title: "Social media campaign examples: three approaches worth studying", description: "Study participation, shareable experiences, and brand commitments.", path: "/blog/social-media-campaign-examples/", category: "Campaign analysis" },
@@ -270,43 +341,43 @@ const posts: { title: string; description: string; path: string; category?: stri
   {
     title: "HubSpot vs Salesforce: Pricing, Features and Which to Choose",
     description:
-      "HubSpot vs Salesforce compared for 2026: verified pricing at 5 and 25 users, features, ease of use, integrations, support, pros and cons, and a clear verdict.",
+      "HubSpot vs Salesforce compared for 2026: pricing examples, features, ease of use, integrations, support, pros and cons, and a verdict.",
     path: "/comparisons/hubspot-vs-salesforce/",
   },
   {
     title: "Semrush vs Ahrefs: Pricing, Features and Which to Choose",
     description:
-      "Semrush vs Ahrefs compared for 2026: verified pricing for a solo user and a small agency, features, data, ease of use, integrations, support and a clear verdict.",
+      "Semrush vs Ahrefs compared for 2026: pricing examples for a solo user and a small agency, features, data, integrations, support and a verdict.",
     path: "/comparisons/semrush-vs-ahrefs/",
   },
   {
     title: "ActiveCampaign Review: Features, Pricing, Pros and Cons",
     description:
-      "Our ActiveCampaign review for 2026: email marketing, automation builder, Enhanced CRM add ons, Active Intelligence AI, deliverability, real pricing by plan, pros, cons and alternatives.",
+      "My ActiveCampaign review for 2026: email marketing, automation, Enhanced CRM add-ons, pricing, pros, cons and alternatives.",
     path: "/reviews/activecampaign/",
   },
   {
     title: "HubSpot Review: Features, Pricing, Pros and Cons",
     description:
-      "Our HubSpot review for 2026: Smart CRM, Marketing, Sales, Service and Content Hub, Breeze AI, real pricing with seats and onboarding fees, pros, cons and alternatives.",
+      "My HubSpot review for 2026: Smart CRM, Marketing, Sales, Service and Content Hub, pricing, pros, cons and alternatives.",
     path: "/reviews/hubspot/",
   },
   {
     title: "Pipedrive Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Pipedrive review for 2026: the visual pipeline, automations, Nova and AI Sales Assistant, add-ons, real pricing from $14 per seat, pros, cons and alternatives.",
+      "My Pipedrive review for 2026: the visual pipeline, automations, AI features, add-ons, pricing, pros, cons and alternatives.",
     path: "/reviews/pipedrive/",
   },
   {
     title: "Salesforce Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Salesforce review for 2026: Sales Cloud, Starter and Pro Suites, Core, Advanced and Max editions, Agentforce AI, Data 360, real pricing, pros, cons and alternatives.",
+      "My Salesforce review for 2026: Sales Cloud, editions, Agentforce AI, Data 360, pricing, pros, cons and alternatives.",
     path: "/reviews/salesforce/",
   },
   {
     title: "Semrush Review: Features, Pricing, Pros and Cons",
     description:
-      "Our Semrush review for 2026: keyword research, Site Audit, Position Tracking, backlinks, AI Visibility, the new SEO, Starter, Pro+ and Advanced plans, add ons, pros, cons and alternatives.",
+      "My Semrush review for 2026: keyword research, site audits, position tracking, backlinks, plan details, pros, cons and alternatives.",
     path: "/reviews/semrush/",
   },
   {
@@ -333,6 +404,111 @@ const posts: { title: string; description: string; path: string; category?: stri
       "A practical email deliverability checklist for marketers covering SPF, DKIM, DMARC, consent, unsubscribe handling, list quality, and ongoing monitoring.",
     path: "/blog/email-deliverability-checklist/",
   },
+  {
+    title: "CRM benefits: How a CRM can help your team",
+    description: "Understand practical CRM benefits for sales, marketing, service, operations, and reporting.",
+    path: "/blog/crm-benefits/",
+  },
+  {
+    title: "CRM database management: A practical guide",
+    description: "Learn how to structure, maintain, govern, and improve CRM records and relationships.",
+    path: "/blog/crm-database-guide/",
+  },
+  {
+    title: "Customer data management: A practical guide",
+    description: "Plan collection, quality, access, governance, and activation for customer data.",
+    path: "/blog/customer-data-management/",
+  },
+  {
+    title: "Email automation: Workflows and practical examples",
+    description: "Design email workflows around triggers, timing, consent, exceptions, and useful outcomes.",
+    path: "/blog/email-automation-workflows/",
+  },
+  {
+    title: "What is marketing automation? A practical guide",
+    description: "Learn how marketing automation uses customer data and workflows to coordinate useful experiences.",
+    path: "/blog/marketing-automation-guide/",
+  },
+  {
+    title: "Best content marketing software: how to choose in 2026",
+    description: "Compare content planning, creation, workflow, distribution, analytics, and team needs.",
+    path: "/best-tools/content-marketing-software/",
+  },
+  {
+    title: "Close vs Pipedrive in 2026: compare the sales workflows",
+    description: "Compare calling, pipeline management, automation, reporting, and CRM fit.",
+    path: "/comparisons/close-vs-pipedrive/",
+  },
+  {
+    title: "HubSpot vs Marketo in 2026: how to choose marketing automation",
+    description: "Compare marketing automation workflows, CRM fit, implementation, and operating costs.",
+    path: "/comparisons/hubspot-vs-marketo/",
+  },
+  {
+    title: "Pipedrive vs HubSpot in 2026: which CRM fits your team?",
+    description: "Compare sales pipeline workflows, marketing features, reporting, integrations, and pricing.",
+    path: "/comparisons/pipedrive-vs-hubspot/",
+  },
+  {
+    title: "Salesforce Marketing Cloud alternatives in 2026",
+    description: "Compare enterprise marketing platforms by use case, architecture, data, and implementation.",
+    path: "/comparisons/salesforce-marketing-cloud-alternatives/",
+  },
+  {
+    title: "Systeme.io vs ClickFunnels: which fits your funnel?",
+    description: "Compare funnel building, email, courses, automation, pricing, and migration needs.",
+    path: "/comparisons/systeme-io-vs-clickfunnels/",
+  },
+  {
+    title: "Close CRM review 2026",
+    description: "Review Close CRM features, calling workflows, pricing, strengths, and limitations.",
+    path: "/reviews/close-crm/",
+  },
+  {
+    title: "Systeme.io review",
+    description: "Evaluate Systeme.io for funnel building, email, courses, automation, and site operations.",
+    path: "/reviews/systeme-io/",
+  },
+  {
+    title: "Bulk UTM builder",
+    description: "Create multiple consistently formatted campaign URLs for marketing measurement.",
+    path: "/tools/bulk-utm-builder/",
+  },
+  {
+    title: "Email subject line and preview text checker",
+    description: "Preview email subject lines and preheader text against common pixel-width limits.",
+    path: "/tools/email-subject-line-preview-checker/",
+  },
+  {
+    title: "Redirect mapper and 301 redirect generator",
+    description: "Map old URLs to destinations and generate redirect rules for site migrations.",
+    path: "/tools/redirect-mapper-generator/",
+  },
+  {
+    title: "ROAS and break-even ROAS calculator",
+    description: "Calculate return on ad spend and the break-even ROAS for your margins and costs.",
+    path: "/tools/roas-break-even-calculator/",
+  },
+  {
+    title: "SaaS CAC payback and LTV calculator",
+    description: "Estimate customer acquisition payback and lifetime value from your own assumptions.",
+    path: "/tools/saas-cac-payback-ltv-calculator/",
+  },
+  {
+    title: "Schema markup generator",
+    description: "Create JSON-LD schema markup for common organizations, pages, articles, and products.",
+    path: "/tools/schema-markup-generator/",
+  },
+  {
+    title: "SERP title and meta description pixel checker",
+    description: "Check how search title and description text may fit in desktop and mobile previews.",
+    path: "/tools/serp-title-meta-pixel-checker/",
+  },
+  {
+    title: "SPF, DKIM and DMARC record checker",
+    description: "Review sender authentication record concepts and generate DNS setup guidance.",
+    path: "/tools/spf-dkim-dmarc-generator/",
+  },
 ];
 
 const escapeXml = (value: string) =>
@@ -354,9 +530,17 @@ const escapeXml = (value: string) =>
   });
 
 export const GET: APIRoute = () => {
+  const sitemapDates = new Map(
+    [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(([, url, entry]): [string, string | undefined] => [
+      url,
+      entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
+    ]),
+  );
   const items = posts
     .map((post) => {
       const url = `${siteUrl}${post.path}`;
+      if (!sitemapDates.has(url)) throw new Error(`RSS URL missing from sitemap: ${url}`);
+      const modified = sitemapDates.get(url);
 
       return `    <item>
       <title>${escapeXml(post.title)}</title>
@@ -364,12 +548,13 @@ export const GET: APIRoute = () => {
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.description)}</description>
       ${post.category ? `<category>${escapeXml(post.category)}</category>` : ""}
+      ${modified ? `<dcterms:modified>${escapeXml(modified)}</dcterms:modified>` : ""}
     </item>`;
     })
     .join("\n");
 
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
-  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/">
   <channel>
       <title>MarTech Blog Editorial</title>
     <link>${siteUrl}/blog/</link>

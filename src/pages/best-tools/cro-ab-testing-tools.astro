@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
+
+// TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
+const title = "A/B Testing Software: Compare Experimentation Tools";
+const description = "Compare A/B testing software by implementation, pricing, statistics, and team needs. Use a practical checklist to choose an experimentation tool.";
+const canonical = "https://martech.blog/best-tools/cro-ab-testing-tools/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">A/B testing software</span></nav>
+    <span class="eyebrow">Experimentation buying guide</span>
+    <h1>A/B testing software: Compare experimentation tools</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">Compare Convert, Optimizely, Wingify, GrowthBook, and PostHog against your experiment, implementation, and reporting needs. Check how each tool assigns users, measures outcomes, and charges for usage before deciding. A platform cannot compensate for a broken event or an unclear decision rule.</p>
+    <EvaluationCallout />
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#comparison">Comparison</a></li><li><a href="#convert">Convert</a></li><li><a href="#optimizely">Optimizely</a></li><li><a href="#wingify">Wingify</a></li><li><a href="#growthbook">GrowthBook</a></li><li><a href="#posthog">PostHog</a></li><li><a href="#pricing">Costs</a></li><li><a href="#evaluation">Evaluation</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>A checkout test can look successful while its variants count different events. Before paying for a testing tool, decide who will design the experiment, who will implement it, and how the team will verify the result.</p>
+    <p>This shortlist uses vendor product and pricing pages reviewed December 13, 2026. I did not independently test or rank these platforms. Confirm current features, pricing, access, and statistical methods for the specific plan before purchasing.</p>
+    <h2 id="comparison">Which A/B testing platforms should you compare?</h2>
+    <p>The products below package experimentation differently. Compare the work you need to do, not just the presence of an A/B testing checkbox. Features in a vendor's broader suite may require another tier or separate usage.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Platform</th><th scope="col">Published starting point</th><th scope="col">Question to ask</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Convert</th><td>Growth is listed at $299 per month billed annually, excluding tax, at the displayed allowance.</td><td>Does the tested-user allowance and plan cover your traffic and implementation?</td></tr>
+        <tr><th scope="row">Optimizely</th><td>Requests a custom quote for its plans.</td><td>Which web and feature experimentation products are included?</td></tr>
+        <tr><th scope="row">Wingify</th><td>Lists web experimentation tiers and requests a demo.</td><td>Which targeting, guardrails, and governance features are in the quote?</td></tr>
+        <tr><th scope="row">GrowthBook</th><td>Lists a free cloud Starter plan and a per-seat Pro plan.</td><td>Which data source and event-processing costs apply?</td></tr>
+        <tr><th scope="row">PostHog</th><td>Lists a monthly free allowance for feature flags and experiments, then usage-based charges.</td><td>How do flag requests and other products contribute to the bill?</td></tr>
+      </tbody>
+    </table></div>
+    <p>These are not equivalent packages. For the underlying design and statistical safeguards, read my <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing framework</a>. It explains why a tool's reported winner is not a substitute for checking the experiment.</p>
+
+    <h2 id="convert">When might Convert fit?</h2>
+    <p><a href="https://www.convert.com/pricing/">Convert's pricing page</a> lists Growth at $299 per month billed annually, or $399 per month billed monthly, for its displayed 100,000 monthly tested-user setting. The page shows $3,588 billed for the annual option and says taxes are additional.</p>
+    <p>The vendor lists A/B and split URL testing on Growth. Its displayed Pro tier adds features including full-stack and feature flags, sequential testing, and single sign-on. Check the current plan details if you need those capabilities; do not assume the entry plan includes every product on the pricing page.</p>
+    <p>Bring a representative test to a demonstration. Ask how the tool defines a tested user, handles repeat visits, and applies the allowance across projects. Confirm what happens when traffic exceeds the contracted amount and whether the annual allowance can be used unevenly.</p>
+    <p>For a team comparing a landing-page change, ask the person responsible for implementation to verify how variants are delivered and removed. The analyst should inspect the event definition and reporting options before the team relies on the result. A visual interface does not remove the need for quality checks.</p>
+
+    <h2 id="optimizely">When might Optimizely fit?</h2>
+    <p><a href="https://www.optimizely.com/plans">Optimizely's plans page</a> requests a custom quote and describes A/B, multi-page, feature, and server-side testing as part of its experimentation offering. Ask the vendor to identify the products and limits needed for your proposed implementation.</p>
+    <p>Consider it when your shortlist needs to cover both web experiences and product or feature experiments. Explain which teams own those experiences and whether the same people must review assignments, metrics, and releases. An enterprise quote should describe these responsibilities rather than only naming a package.</p>
+    <p>Ask how the statistical method works for the configuration you intend to use. In particular, request written guidance on repeated looks, stopping rules, multiple metrics, and how a result should be interpreted. Do not assume that any sequential method permits arbitrary stopping under every configuration.</p>
+    <p>Separate license, implementation, training, and support in the quote. If you already use another analytics or release system, ask how the required events and identifiers reach the experiment report. Test a representative integration before assuming a connector provides every field.</p>
+
+    <h2 id="wingify">When might Wingify fit?</h2>
+    <p><a href="https://wingify.com/pricing/">Wingify's pricing page</a>, reached from VWO's pricing address, lists Growth, Pro, and Enterprise web experimentation tiers. Growth describes visual and code editors; Pro lists guardrail metrics and sample-ratio-mismatch detection; Enterprise lists approval workflows and single sign-on.</p>
+    <p>Its displayed pricing page asks buyers to schedule a demo rather than presenting a single price for these tiers. Request a quote for the traffic, number of users, and products you actually need. If behavior analytics or personalization are important, ask whether they are included or separately priced.</p>
+    <p>During evaluation, compare the editor with the process used to review a change before release. A marketer may be able to prepare a visual variant, while a developer still needs to check responsive behavior, accessibility, and interactions with the site. Agree on those responsibilities before a test reaches visitors.</p>
+    <p>Ask how sample-ratio-mismatch alerts are calculated and who investigates them. An alert is a signal to examine assignment, collection, and exclusions, not an instruction to ignore a result or to declare a particular cause. Confirm the plan supports the checks your analyst expects.</p>
+
+    <h2 id="growthbook">When might GrowthBook fit?</h2>
+    <p><a href="https://www.growthbook.io/pricing">GrowthBook's pricing page</a> lists a cloud Starter plan with up to three users and one project, along with unlimited experiments and feature flags. It also describes a managed warehouse option and the ability to bring your own warehouse. Confirm the current limits for your intended configuration.</p>
+    <p>The displayed cloud Pro price is $40 per seat per month and includes additional capabilities such as advanced permissioning and a visual editor. The page also shows managed-warehouse event allowances and usage charges, so an unlimited experiment count does not mean every supporting data cost is unlimited.</p>
+    <p>Consider it when your team wants to evaluate experiments alongside feature flags and has a clear owner for data access. Ask engineering and analytics to demonstrate how assignment, exposure, and outcome data are joined. Confirm whether the same identifier is used consistently across the relevant systems.</p>
+    <p>If you are considering self-hosting, include the people and infrastructure needed to deploy, secure, monitor, and upgrade the system. If you use a managed service, ask about retention, access, and the responsibilities that remain with your team. A lower license price does not eliminate operating work.</p>
+
+    <h2 id="posthog">When might PostHog fit?</h2>
+    <p><a href="https://posthog.com/pricing">PostHog's pricing page</a> describes usage-based pricing and lists a monthly free allowance of one million feature-flag and experiment requests. It separately lists allowances and charges for other products, including analytics events and session replay.</p>
+    <p>Consider it when the team wants to examine experimentation alongside product analytics and feature flags. Ask how requests are counted for your applications, how experiments use flags, and which events are required for the proposed outcome. Compare the complete expected usage rather than only the free allowance for one product.</p>
+    <p>For a fictional product team, the useful test might be whether a new onboarding step changes completed setup. The developer needs to confirm assignment and exposure, while the analyst needs to define completion and the observation window. Ask the vendor to demonstrate those steps for your actual architecture.</p>
+    <p>Check data retention, event volumes, and access on the selected plan. If session recordings would help investigate a problem, assess consent, privacy, and the separate recording allowance before enabling them. A recording can suggest a question, but a few sessions do not establish the size of an effect.</p>
+
+    <h2 id="pricing">How should you compare experimentation costs?</h2>
+    <p>Document a normal month and a busy month. Count eligible traffic, expected experiment exposure, users who need access, projects, and the integrations that supply outcome data. Ask each vendor which of these quantities affects the quote and whether concurrent tests change the calculation.</p>
+    <p>A tested user, flag request, analytics event, and seat are different units. An allowance for one cannot be directly compared with a larger allowance for another. Request an example invoice using your volumes, including any add-ons, taxes, implementation services, storage, and renewal terms.</p>
+    <p>For annual billing, calculate the full commitment rather than only the monthly equivalent. Ask what happens if a traffic forecast is wrong, a project is paused, or the team needs more users. Record the quote date and whether a promotion changes the renewal price.</p>
+    <p>Include internal costs as well. A tool still needs an experiment owner, implementation review, analytics support, and a way to monitor live changes. My <a href="/tools/martech-stack-cost-calculator/">MarTech stack cost calculator</a> can help organize recurring subscription and seat costs; add other costs separately when they fall outside its inputs.</p>
+
+    <h2 id="evaluation">How can you evaluate a tool fairly?</h2>
+    <p>Use the same decision and measurement brief with each vendor. A useful pilot should show whether the team can implement, monitor, and interpret a test, not only whether a demo can display a percentage lift.</p>
+    <ol>
+      <li><strong>Define the decision.</strong> Name the audience, comparison, primary outcome, and owner.</li>
+      <li><strong>Trace assignment.</strong> Check the unit randomized, persistence, and how an exposure is recorded.</li>
+      <li><strong>Validate events.</strong> Confirm that both variants count the same outcome over the same window.</li>
+      <li><strong>Inspect guardrails.</strong> Review errors, accessibility, performance, and allocation checks relevant to the change.</li>
+      <li><strong>Understand analysis.</strong> Ask an analyst to review the method and planned decision rule before launch.</li>
+      <li><strong>Review the quote.</strong> Include the plan, traffic, users, data services, and implementation support required by the pilot.</li>
+    </ol>
+    <p>For a hypothetical form test, define a valid request per assigned eligible visitor rather than counting button clicks in one version and completed submissions in the other. Check the event in a test environment and compare it with the server-side record where appropriate.</p>
+    <p>Inspect the experience on representative devices and with keyboard navigation. A variant that increases an apparent conversion count but breaks form validation needs attention before its result can support a decision. Agree on who can pause the test and how to restore the previous experience.</p>
+    <p>Make a record of what was demonstrated, what the team actually tested, and what remains uncertain. If a necessary feature is only available in a higher plan, obtain the corresponding quote. A favorable sales demonstration is not evidence that your own integration works.</p>
+
+    <h2>What should you ask about experiment design?</h2>
+    <p>Choose the unit that matches the decision. A visitor-level assignment might suit a website change, while a team may need account-level assignment when several people from the same customer organization interact with a shared sales process. An analyst should review the design for the question.</p>
+    <p>Specify the eligible population and how long outcomes are observed. If a change applies only to existing customers, an average across all visitors may answer a different question. Decide how to handle repeat visits, multiple devices, and missing identifiers before examining results.</p>
+    <p>Define one primary outcome and any guardrails in advance. A form might generate more submissions while increasing duplicates or invalid requests. A useful report makes those trade-offs visible rather than treating a single percentage as the whole decision.</p>
+    <p>Agree on a planned duration or decision rule that matches the statistical method. Repeatedly checking a conventional fixed-horizon test and stopping when it appears favorable can distort error rates. If a platform supports a sequential method, understand its assumptions and documented use before applying it.</p>
+    <p>Investigate unexpected allocation differences before interpreting a lift. A mismatch may arise from assignment, logging, exclusions, or data processing; it is not automatically proof of one particular defect. Document what was checked and involve the people responsible for the data.</p>
+    <p>Not every improvement needs a test. Fixing an obvious broken link or inaccessible control may be the right action without withholding the fix from a group. Use <a href="/blog/incrementality-testing-in-marketing/">incrementality testing</a> when a causal comparison is appropriate and feasible, and be clear about the question it can answer.</p>
+
+    <h2>How do implementation choices affect your shortlist?</h2>
+    <p>A change made in a visitor's browser has different operating considerations from a change delivered by an application or server. Ask where the variant is applied, which team can change it, and how the tool records the experience actually shown. The right approach depends on the system and the decision.</p>
+    <p>For a browser-based test, check loading behavior on a representative slow connection and whether a visitor can briefly see the original content before the variant appears. Test layouts, form validation, and other scripts on the page. A visual change should not obscure an essential label or block a required action.</p>
+    <p>For a feature test, ask how the application receives an assignment and what happens if the flag service or data connection is unavailable. Decide whether the default behavior is safe, how a release is rolled back, and who can make that change. These decisions belong in the implementation plan, not just the purchase agreement.</p>
+    <p>Check how the system identifies exposure. Being assigned to a variant is not always the same as seeing it. If the analysis uses exposed visitors, ask whether exposure can be affected by the variant itself and have an analyst assess the implications before interpreting results.</p>
+    <h3>Which data checks should happen before launch?</h3>
+    <p>Write down the event name, source, timestamp, identifier, and expected value for assignment and the primary outcome. Then walk through each variant with test data and compare the application behavior with the recorded events. A dashboard can only report what it receives.</p>
+    <p>Check that an order event handles cancellations and refunds in a way that matches the decision. For a lead form, agree whether duplicate or invalid requests count. If the event definition changes during the test, record the date and consult the analyst before combining periods.</p>
+    <p>Review access and retention with the people responsible for privacy and security. Share only the data needed for the evaluation, and confirm where the vendor processes it. If consent or browser restrictions affect measurement, describe the resulting population instead of assuming every visitor was observed.</p>
+    <h3>What should happen after a test ends?</h3>
+    <p>Preserve the hypothesis, allocation, analysis settings, dates, and decision with the result. Note unexpected outages, changes to targeting, and any reason the planned procedure was not followed. A future team should be able to understand the conditions without reconstructing a chat thread.</p>
+    <p>If the team ships a variant, assign an owner to remove temporary experiment code and verify the production behavior. Compare the released experience with the version that was evaluated. Monitor the agreed business and operational measures, while recognizing that a later change in a metric may have many causes.</p>
+    <p>If the result is inconclusive, document the uncertainty instead of calling the test a tie. The next step could be a revised hypothesis, a more informative measurement plan, or a decision not to invest further. The choice should reflect the cost of the change and the evidence available, not pressure to produce a winner.</p>
+    <p>Review the subscription periodically against the actual program. Count active experiments, the teams using the system, the support they require, and any unanticipated data or implementation costs. A smaller package may be sufficient for one program; another team may need controls that justify a different quote.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>What does A/B testing software do?</h3><p>It helps assign eligible units to experiences and compare defined outcomes. The team still needs to design and verify the experiment.</p>
+    <h3>Is CRO the same as A/B testing?</h3><p>No. Conversion rate optimization can include research, accessibility work, measurement, and fixing defects as well as controlled experiments.</p>
+    <h3>Does a visual editor remove the need for a developer?</h3><p>Not necessarily. The team may still need technical review for tracking, accessibility, performance, and interactions with other code.</p>
+    <h3>Is a free plan always free at scale?</h3><p>No. Check event, request, warehouse, traffic, and support costs as applicable to the product and plan.</p>
+    <h3>Can you stop a test as soon as the dashboard shows a winner?</h3><p>Do not assume so. Follow a decision rule appropriate to the method, and ask an analyst to review its assumptions before launch.</p>
+    <h3>What is a sample ratio mismatch?</h3><p>It is an unexpectedly different allocation from the configured split. Investigate assignment and data collection before drawing conclusions.</p>
+    <h3>Which tool is best?</h3><p>Choose based on your implementation, data, statistical requirements, people, and total cost. Run the same representative evaluation with each candidate.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Vendor pages reviewed December 13, 2026: <a href="https://www.convert.com/pricing/">Convert pricing</a>, <a href="https://www.optimizely.com/plans">Optimizely plans</a>, <a href="https://wingify.com/pricing/">Wingify pricing</a>, <a href="https://www.growthbook.io/pricing">GrowthBook pricing</a>, and <a href="https://posthog.com/pricing">PostHog pricing</a>.</p>
+    <p>For implementation and analysis, continue with my <a href="/blog/cro-and-ab-testing-software/">CRO framework</a>, <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a>, and <a href="/tools/ab-test-significance-calculator/">A/B test significance calculator</a>. Understand each tool's assumptions before using its output to make a decision.</p>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

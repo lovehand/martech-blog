@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Syndication: A Guide to Distribution Partnerships";
 const description = "Plan content syndication with clear permissions, audience fit, canonical and indexing checks, governance, and a practical way to evaluate results.";
@@ -14,7 +16,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: published,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -37,8 +39,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content syndication</span></nav>
  <span class="eyebrow">Content distribution</span>
  <h1>Content syndication: a practical guide to distribution partnerships</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Content syndication lets another publisher or partner republish or distribute a piece of your content to reach people beyond your own channels. It can extend useful work, but only when the audience fits, permissions are clear, and both sides agree how the copy, search signals, reporting, and future updates will be handled.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -138,6 +141,7 @@ const structuredData = {
  <li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google Search Central: Consolidate duplicate URLs</a></li>
  <li><a href="https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting">Google Search Central: Troubleshoot canonicalization issues</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Video Content Strategy for Marketing Teams";
-const description = "Plan a video content strategy around a viewer's task, accurate demonstrations, accessible media, manageable production, and ongoing content maintenance.";
+const description = "Plan a video content strategy with useful demonstrations, accessible media, and manageable production.";
 const canonical = "https://martech.blog/blog/video-content-strategy/";
 const faqs = [
  { question: "What is a video content strategy?", answer: "A video content strategy defines the viewers and tasks a video program will support, the evidence and formats it needs, where videos will be distributed, and who will review, maintain, and measure them." },
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Video content strategy</span></nav>
  <span class="eyebrow">Content formats</span>
  <h1>Video content strategy: plan videos that help viewers act</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A video content strategy explains which audience questions are better served by demonstration or discussion, then plans the evidence, production, accessibility, distribution, and maintenance needed to answer them. A useful video has a clear job for the viewer and an owner who can correct it when the information changes.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -45,7 +48,7 @@ const structuredData = {
  <p>Video is useful when seeing an action, hearing a discussion, or following a visual sequence helps a person understand something. A demonstration can show where a setting appears and what happens after a test. A recorded discussion can present different perspectives on a decision.</p>
  <p>Video is not automatically the best way to answer every question. A reader comparing contract terms may prefer a table they can scan and share. An administrator troubleshooting a specific error may need a searchable written answer rather than a long recording. Choose the format for the task, not because a channel favors video.</p>
  <p>Consider the costs beyond filming. A useful video may need a script, verified screens, captions, a transcript, visual description, approvals, a player, and a plan for correction. If the underlying interface changes frequently, those maintenance costs can be significant.</p>
- <p>Pair video with written information when that gives people a useful alternative. A demonstration and a step-by-step guide can support different needs, provided both remain accurate. Our <a href="/blog/content-marketing-formats/">content formats guide</a> compares video with other ways to answer a question.</p>
+ <p>Pair video with written information when that gives people a useful alternative. A demonstration and a step-by-step guide can support different needs, provided both remain accurate. My <a href="/blog/content-marketing-formats/">content formats guide</a> compares video with other ways to answer a question.</p>
 
  <h2 id="audience">How do you define a viewer's task?</h2>
  <p>Write a sentence describing who the video helps and what they should be able to do. “A CRM administrator needs to check which fields will sync before enabling a connection” gives the team a clearer brief than “make an engaging product video.”</p>
@@ -121,6 +124,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://www.w3.org/WAI/media/av/">W3C WAI: making audio and video media accessible</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

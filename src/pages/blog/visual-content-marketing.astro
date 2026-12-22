@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Visual Content Marketing: Plan Clear, Accessible Visuals";
 const description = "Plan visual content marketing around reader tasks, accurate charts and screenshots, accessible alternatives, permissions, and a practical review process.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Visual content marketing</span></nav>
  <span class="eyebrow">Content formats</span>
  <h1>Visual content marketing: make the information easier to use</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Visual content marketing uses charts, diagrams, screenshots, and images to help people understand a question or complete a task. The visual needs a clear purpose, accurate information, appropriate permissions, and a text alternative. A polished graphic cannot make an unsupported claim or a confusing process reliable.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -45,7 +48,7 @@ const structuredData = {
  <p>A useful visual makes a particular piece of information easier to understand or use. A diagram might show how data moves between two systems. A chart might help a reader compare values. A screenshot might identify the control used in a setup step. Each has a different purpose and needs a different review.</p>
  <p>Start by writing the point in a sentence. If the team cannot explain what a graphic helps the reader understand, it may be decoration rather than an answer. Decoration can have a role in design, but it should not displace space needed for a clear explanation.</p>
  <p>Do not assume that every reader can see or interpret the visual as intended. Provide the essential information in an appropriate text alternative, nearby explanation, or data table. The precise choice depends on what the image contributes and how complex its information is.</p>
- <p>Visuals are one part of a larger content plan. Use the <a href="/blog/content-marketing-formats/">content formats guide</a> to choose between a visual, written explanation, video, or another approach. For moving images and recordings, see our <a href="/blog/video-content-strategy/">video content strategy</a>.</p>
+ <p>Visuals are one part of a larger content plan. Use the <a href="/blog/content-marketing-formats/">content formats guide</a> to choose between a visual, written explanation, video, or another approach. For moving images and recordings, see my <a href="/blog/video-content-strategy/">video content strategy</a>.</p>
 
  <h2 id="choose">Which type of visual fits the task?</h2>
  <p>Choose the form that makes the relevant relationship clear. A comparison table may be easier to inspect than a decorative infographic. A simple diagram can show a handoff, while a screenshot can help a reader find a control. An image that merely repeats the headline may add little to the task.</p>
@@ -113,7 +116,7 @@ const structuredData = {
 
  <h2 id="measurement">How do you measure and maintain visual content?</h2>
  <p>Measure against the task. For a diagram, ask whether readers can identify the handoff and owner. For a screenshot, ask whether they can locate the control and complete the step. Feedback from support, user testing, and relevant next steps may be more informative than image impressions alone.</p>
- <p>Metrics have limits. A click does not establish that the reader understood a chart, and an image view does not prove that a campaign caused a sale. Consider what your analytics can observe, what it misses, and what other changes occurred at the same time. Our <a href="/blog/content-marketing-measurement/">content measurement guide</a> covers these distinctions.</p>
+ <p>Metrics have limits. A click does not establish that the reader understood a chart, and an image view does not prove that a campaign caused a sale. Consider what your analytics can observe, what it misses, and what other changes occurred at the same time. My <a href="/blog/content-marketing-measurement/">content measurement guide</a> covers these distinctions.</p>
  <p>Review the effort required to keep the visual correct. Maintain the source file, data, approvals, and a list of publication locations. When a product, source, or permission changes, decide whether to update, replace, or retire the graphic. Do not continue promoting an image you know is misleading.</p>
  <p>Start with one visual that solves a specific problem in an existing page. Verify it, provide the appropriate text support, and ask a reader whether it helped. Expand the visual library only when the team can preserve the accuracy and ownership of what it creates.</p>
 
@@ -121,6 +124,7 @@ const structuredData = {
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li><li><a href="https://www.w3.org/WAI/tutorials/images/">W3C WAI: images tutorial</a>.</li><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

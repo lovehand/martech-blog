@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { affiliates } from "../../data/affiliates";
 
@@ -32,7 +35,7 @@ const structuredData = {
   url: canonical,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-02",
-  dateModified: "2026-12-02",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "Thing", name: "Systeme.io" }, { "@type": "Thing", name: "ClickFunnels" }]
@@ -45,8 +48,10 @@ const structuredData = {
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Systeme.io vs ClickFunnels</span></nav>
       <span class="eyebrow">Head-to-head comparison</span>
       <h1>Systeme.io vs ClickFunnels: which fits your funnel?</h1>
+    <ArticleByline structuredData={structuredData} />
       <p class="lead">Systeme.io offers a free way to start a small funnel and email list. ClickFunnels costs more to start but its Launch plan lists more contacts, team members and domains; compare the features your team will actually use.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span></div>
+    <EvaluationCallout />
+
       <p>Prices and features checked against each vendor's published pages on December 2. This comparison is based on vendor documentation, not hands-on testing.</p>
     </div>
   </section>
@@ -82,7 +87,7 @@ const structuredData = {
 
     <h2 id="integrations">What if you need more people or integrations?</h2>
     <p>ClickFunnels lists two team members on Launch and five on Scale, plus a custom code editor and full API access on Scale. That can matter for a team that needs those specific capabilities. Its Launch plan does not list the same custom code and API access as Scale, so verify your integration requirements rather than assuming every plan supports them.</p>
-    <p>Systeme.io lists integrations and sub-accounts, but don't treat a feature list as proof that your exact CRM, payment or reporting workflow is supported. Ask both vendors about the connection, data ownership, export and support you require. Our <a href="/blog/martech-vendor-evaluation/">vendor evaluation guide</a> has a practical checklist.</p>
+    <p>Systeme.io lists integrations and sub-accounts, but don't treat a feature list as proof that your exact CRM, payment or reporting workflow is supported. Ask both vendors about the connection, data ownership, export and support you require. My <a href="/blog/martech-vendor-evaluation/">vendor evaluation guide</a> has a practical checklist.</p>
 
     <h2 id="total-cost">How do you compare the real cost of each platform?</h2>
     <p>Compare the least expensive plan from each vendor that actually supports your workflow, not just the cheapest plan on the pricing page. A solo creator who needs one funnel has a different decision from a team that needs several domains, named users and an external CRM connection.</p>
@@ -108,7 +113,7 @@ const structuredData = {
     <p>Systeme.io describes simple trigger-and-action rules as well as visual workflows. Its pricing FAQ lists one automation rule on Free; verify the separate campaign and workflow allowances before designing a sequence that relies on several branches. ClickFunnels distinguishes workflow capabilities by plan, so request a demonstration of your exact logic.</p>
     <p>The send allowances also differ in how they are presented. Systeme.io advertises unlimited email sends, subject to its terms; ClickFunnels Launch lists 50,000 emails per month. Estimate your own sends by multiplying the number of recipients by the messages you expect to send, then add a sensible margin for transactional or other messages where applicable.</p>
     <p>For example, a hypothetical list of 4,000 people receiving four broadcasts would produce 16,000 broadcast sends before any other messages. That calculation alone doesn't establish deliverability or eligibility for a plan. Confirm how each vendor counts sends and what happens if you approach a limit.</p>
-    <p>Check sender authentication, consent records, unsubscribes and the ability to suppress an existing customer from the wrong campaign. Test messages using addresses you control before importing a full list. Our <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> covers preparation that matters whichever platform you choose.</p>
+    <p>Check sender authentication, consent records, unsubscribes and the ability to suppress an existing customer from the wrong campaign. Test messages using addresses you control before importing a full list. My <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> covers preparation that matters whichever platform you choose.</p>
 
     <h2 id="courses">Which works better for selling a course?</h2>
     <p>The published course allowances favor different starting situations: Systeme.io Free lists one course and Startup lists five, while ClickFunnels Launch lists three. A single course may be enough for a first launch; a business with several distinct products should count them before comparing prices.</p>
@@ -131,14 +136,14 @@ const structuredData = {
     <h2 id="reporting">Which reporting features matter for your decision?</h2>
     <p>Ask both vendors to show how a visit becomes an opt-in and how an opt-in becomes a completed order in their reports. The useful question is not simply whether a dashboard exists, but whether you can explain what each number counts and investigate a discrepancy.</p>
     <p>For a hypothetical campaign, suppose 200 people visit a landing page and 30 complete the form. That is a 15% signup rate for the measured period. If six purchases are recorded, reconcile them against payment records before assuming every purchase came from the same campaign or that all six came from those 30 signups.</p>
-    <p>Check whether your chosen plan supports the tracking, attribution and exports your team needs. Use consistent campaign tags and a naming convention across channels; our <a href="/tools/bulk-utm-builder/">bulk UTM builder</a> can help. Test how parameters survive the path from landing page to checkout rather than assuming every system passes them through.</p>
+    <p>Check whether your chosen plan supports the tracking, attribution and exports your team needs. Use consistent campaign tags and a naming convention across channels; my <a href="/tools/bulk-utm-builder/">bulk UTM builder</a> can help. Test how parameters survive the path from landing page to checkout rather than assuming every system passes them through.</p>
     <p>For a team with an established analytics stack, a confirmed integration or export may matter more than an attractive built-in dashboard. For a first offer, a few trustworthy counts can be enough to identify a broken page or follow-up. Neither dashboard replaces a clear definition of success.</p>
 
     <h2 id="migration">What happens if you want to leave later?</h2>
     <p>Before investing in either platform, ask what you can export and what would need rebuilding. Contacts, consent information, unsubscribes, page content, course materials and purchase history are different kinds of data. A contact export alone may not preserve the full relationship with a customer.</p>
     <p>Request a sample export and check the fields your team relies on. If an external CRM is involved, verify which system owns the current record and how changes move between them. Ask about access to reports and assets after cancellation, and confirm any deadlines in writing.</p>
     <p>For an existing funnel, document page addresses, email sequences, payment connections and access rules before migration. Run a small test using records you're permitted to move, preserve suppression information and keep the old setup available until the new journey is verified.</p>
-    <p>The right switching decision includes transition time as well as subscription price. If a change saves a monthly fee but interrupts an important campaign or requires a difficult reconstruction, include that work in your comparison. Our <a href="/blog/martech-consolidation-strategy/">consolidation guide</a> outlines questions to resolve before replacing tools.</p>
+    <p>The right switching decision includes transition time as well as subscription price. If a change saves a monthly fee but interrupts an important campaign or requires a difficult reconstruction, include that work in your comparison. My <a href="/blog/martech-consolidation-strategy/">consolidation guide</a> outlines questions to resolve before replacing tools.</p>
 
     <h2 id="scenarios">Which option fits three common buying situations?</h2>
     <h3>A solo creator testing one paid workshop</h3>
@@ -158,7 +163,7 @@ const structuredData = {
       <li><strong>Test with your team.</strong> Have the person who will maintain the funnel make a page edit, check a contact and find a purchase record. Record where outside help was needed.</li>
       <li><strong>Check exceptions.</strong> Test an unsubscribe, a failed payment where supported and a customer who needs help accessing the offer. Confirm what happens without exposing real customer information.</li>
       <li><strong>Review the exit.</strong> Ask for a sample export and identify anything that would need to be rebuilt. Document open questions and get vendor answers before moving an established list.</li>
-      <li><strong>Decide against your requirements.</strong> Compare the confirmed costs and operational trade-offs. Choose the simplest option that supports the journey—or delay the purchase if neither does.</li>
+      <li><strong>Decide against your requirements.</strong> Compare the confirmed costs and operational trade-offs. Choose the simplest option that supports the journey, or delay the purchase if neither does.</li>
     </ol>
     <p>Record the date, plan and terms used for your trial. Vendor pricing and promotional allowances can change after this comparison's December 2, 2026 check, so a fresh confirmation matters more than an old screenshot.</p>
 
@@ -169,7 +174,7 @@ const structuredData = {
       <li><strong>Evaluate higher plans carefully</strong> if you need advanced workflows, specific integrations or additional users. Get confirmation from the vendor.</li>
       <li><strong>Choose neither yet</strong> if you haven't validated the offer or your current stack already supports the journey without costly workarounds.</li>
     </ul>
-    <p><a class="btn btn--primary" href={affiliates.systeme.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a> <a class="link-arrow" href="/reviews/systeme-io/">Read our Systeme.io review</a></p>
+    <p><a class="btn btn--primary" href={affiliates.systeme.url} rel="sponsored nofollow">Explore Systeme.io's free plan</a> <a class="link-arrow" href="/reviews/systeme-io/">Read my Systeme.io review</a></p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <div class="faq">
@@ -179,5 +184,6 @@ const structuredData = {
       <details><summary>What is the Systeme.io free sales limit?</summary><p>Its terms cap free accounts at $10,000 in lifetime sales revenue, excluding affiliate commissions. After a three-day upgrade window, payment pages stop accepting new sales if the account is not upgraded.</p></details>
       <details><summary>Which platform is better for a team?</summary><p>ClickFunnels lists two team members on Launch and more on higher plans. Check Systeme.io's current assistant and sub-account terms and compare the permissions your team needs.</p></details>
     </div>
-  </article></div></section>
+  <AuthorBio />
+    </article></div></section>
 </BaseLayout>

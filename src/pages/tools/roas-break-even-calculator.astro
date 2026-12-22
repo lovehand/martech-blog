@@ -1,14 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 
 const title = "ROAS Calculator & Break-Even ROAS Calculator | Free Tool";
 const description = "Calculate ROAS, gross profit, and break-even ROAS from ad spend, attributed revenue, and gross margin before you scale a campaign.";
 const canonical = "https://martech.blog/tools/roas-break-even-calculator/";
 
 const faqs = [
-  { question: "How do you calculate ROAS?", answer: "ROAS is attributed revenue divided by ad spend. If a campaign spent $1,000 and returned $4,000 in attributed revenue, the ROAS is 4.0. Multiply by 100 if you prefer a percentage. This calculator does that step and then compares the result to your break-even ROAS so you know whether the number is profitable." },
+  { question: "How do you calculate ROAS?", answer: "ROAS is attributed revenue divided by ad spend. If a campaign spent $1,000 and received $4,000 in attributed revenue, the ROAS is 4.0. Multiply by 100 if you prefer a percentage. This calculator compares it with break-even ROAS for the supplied margin, but attribution and omitted costs limit what it can tell you about profit." },
   { question: "What is a good ROAS?", answer: "A good ROAS depends on your gross margin and other costs. At a 25% margin, a ROAS of 4.0 breaks even on product costs and ad spend alone; at a 10% margin, break-even ROAS is 10.0. Set a target above break-even that accounts for your other costs and profit goals." },
-  { question: "What is a target ROAS?", answer: "A target ROAS is the return you aim for, set above break-even so the campaign contributes profit after product costs. Start at your break-even ROAS (1 divided by gross margin) and add the margin you want, then optimize toward that number." },
+  { question: "What is a target ROAS?", answer: "A target ROAS is the revenue-to-ad-spend ratio you aim for. To retain a chosen share of revenue after ad spend under this simplified model, divide 1 by gross margin minus that desired share, using decimals for both. The desired share must be lower than gross margin. Account for other costs separately." },
   { question: "What is ROAS?", answer: "ROAS (return on ad spend) is attributed revenue divided by ad spend. A ROAS of 4 means you earned $4 in revenue for every $1 you spent on ads. It measures revenue efficiency, not profit." },
   { question: "What is break-even ROAS?", answer: "Break-even ROAS is the ROAS at which your gross profit exactly covers your ad spend. It equals 1 divided by your gross margin. At a 40% margin, break-even ROAS is 2.5, so any ROAS below 2.5 loses money after product costs." },
   { question: "Why is break-even ROAS not 1.0?", answer: "Because ad spend has to be covered by gross profit, not revenue. If your margin is 40%, only $0.40 of every revenue dollar is available to pay for ads, so you need $2.50 in revenue to cover $1 of spend." },
@@ -33,13 +34,14 @@ const structuredData = {
       <span class="eyebrow">Free paid media tool</span>
       <h1>ROAS Calculator &amp; Break-Even ROAS Calculator</h1>
       <p class="lead">Enter your ad spend, attributed revenue, and gross margin to calculate return on ad spend (ROAS), gross profit, and the break-even ROAS your campaign has to clear before it makes money. Free, instant, and private to your browser.</p>
+      <ToolAttribution />
     </div>
   </section>
 
   <div class="container article-layout article-layout--single">
     <article class="article prose">
       <div class="callout">
-        <p><strong>Before you start:</strong> ROAS measures revenue efficiency, not profit. This calculator adds a gross-margin step so you can see whether a campaign clears its real break-even point. It does not model returns, fees, or overhead unless you include them in your margin.</p>
+        <p><strong>Before you start:</strong> ROAS measures revenue efficiency, not profit. This calculator estimates break-even using attributed revenue and the margin you enter. It does not establish that ads caused the attributed revenue or model returns, fees, or overhead unless you include them in your inputs.</p>
       </div>
 
       <div data-record-tool>

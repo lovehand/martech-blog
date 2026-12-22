@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Strategy Agency: How to Choose One";
 const description = "Choose a content strategy agency by comparing research, editorial deliverables, team fit, ownership, contract terms, and the work required after handoff.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -27,14 +29,16 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content strategy agency</span></nav>
  <span class="eyebrow">Content services</span>
  <h1>How to choose a content strategy agency and scope the work</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#role">What does an agency do?</a></li><li><a href="#need">When should you hire?</a></li><li><a href="#scope">What should the brief include?</a></li><li><a href="#deliverables">Which deliverables matter?</a></li><li><a href="#compare">How do you compare candidates?</a></li><li><a href="#evidence">How should research work?</a></li><li><a href="#commercial">What should the agreement cover?</a></li><li><a href="#governance">Who owns the work?</a></li><li><a href="#example">A worked example</a></li><li><a href="#measurement">How do you assess the engagement?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
  </ol></div></aside>
  <article class="article prose">
+  <p>Agencies managing proposals, delivery, and invoices can compare <a href="/best-tools/client-management-software/">client management software</a> against their own workflow.</p>
   <div class="callout">
   <p><strong>Practical takeaway:</strong> A content strategy agency helps an organization decide which audiences it serves, what information those people need, and what content work will support them. Depending on the assignment, an agency may research customer questions, audit existing material, recommend priorities, or define editorial standards. Strategy and production are different: a strategy identifies the need, production turns it into a published resource.</p>
   </div>
@@ -79,7 +83,7 @@ const structuredData = {
  <p>Ask which sources will inform the strategy and what each can establish. Customer interviews can reveal context and language; support records can identify recurring issues among people who contacted support; search data can show queries associated with your site. None alone represents every potential customer.</p>
  <p>Agree how interviewees will be selected, what consent or permissions are needed, and how notes will be protected. If an agency uses a small number of conversations, ask it to describe the sample and avoid turning individual comments into market-wide percentages. A useful finding can be important without claiming statistical representativeness.</p>
  <p>Check any proposed keyword analysis. Tool estimates should name their source, geography, date, and limits. Search Console data can help identify existing visibility, but some queries are anonymized or omitted. Ask the agency to map each selected reader need to an existing or proposed page rather than delivering an unexplained list of phrases.</p>
- <p>Review how the agency handles source material and AI-assisted tools. Your organization should decide what information can be shared and which tools or vendors are approved. Generated text and citations still need editorial and subject-matter verification; do not assume a tool has checked the underlying facts. Our <a href="/blog/ai-content-marketing/">AI content marketing workflow</a> covers these checks.</p>
+ <p>Review how the agency handles source material and AI-assisted tools. Your organization should decide what information can be shared and which tools or vendors are approved. Generated text and citations still need editorial and subject-matter verification; do not assume a tool has checked the underlying facts. My <a href="/blog/ai-content-marketing/">AI content marketing workflow</a> covers these checks.</p>
 
  <h2 id="commercial">What should you check in the proposal and agreement?</h2>
  <p>Compare the full scope and fee structure, not only the headline amount. Ask whether pricing covers research, interviews, content audits, workshops, writing, revisions, implementation, and post-handoff support. Identify expenses, taxes where applicable, and work billed separately. Without the same scope, two prices do not describe the same purchase.</p>
@@ -103,12 +107,13 @@ const structuredData = {
  <p>First check whether the agency delivered the agreed work in a form the team can use. Were research sources and limitations recorded? Can an editor explain why a topic was prioritized? Does the inventory identify an owner and a next decision? These checks assess the deliverable, not the eventual business impact of every recommendation.</p>
  <p>Then track implementation separately. A strategy may recommend improving a service page, interviewing users, or consolidating overlapping content. Record which action was approved, who performed it, when it shipped, and how it will be reviewed. If nothing was implemented, a disappointing search report does not necessarily tell you whether the strategy was sound.</p>
  <p>Choose measures appropriate to the task: the quality of an answer, whether a customer can complete a step, recorded discovery through a channel, or the relevance of inquiries. Account for tracking gaps and other changes. A page visit or a sale after an engagement does not prove that the agency caused it.</p>
- <p>Start the selection with a focused brief and ask each candidate to explain the decisions it would help your team make. The strongest handoff is one your organization can understand, challenge, and maintain—not one that requires a permanent dependency just to interpret the recommendations.</p>
+ <p>Start the selection with a focused brief and ask each candidate to explain the decisions it would help your team make. The strongest handoff is one your organization can understand, challenge, and maintain, not one that requires a permanent dependency just to interpret the recommendations.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://contentmarketinginstitute.com/strategy-planning/write-one-page-content-marketing-strategy">Content Marketing Institute: One-page content marketing strategy</a>, January 16, 2025; accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo">Google Search Central: Do you need an SEO?</a>, accessed December 5.</li><li><a href="https://support.google.com/webmasters/answer/17011259?hl=en">Google Search Console: Dimensions and data groupings</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">Google Search Central: Guidance on generative AI content</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

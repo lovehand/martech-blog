@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "MarTech Stack Audit Checklist: Costs, Data, and Workflows";
 const description = "Audit your MarTech stack with a practical checklist for software inventory, contracts, workflows, data flows, access, overlap, and next steps.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Stack audit</span></nav>
  <span class="eyebrow">Marketing operations</span>
  <h1>MarTech stack audit checklist: costs, data, and workflows</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Two teams may be paying for similar tools while a critical integration has no owner. A stack audit helps you find those gaps before renewal. Map the work, costs, data flows, and workarounds; then decide what to improve, keep, or retire.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -39,7 +42,7 @@ const structuredData = {
   </div>
   <h2 id="purpose">What is a MarTech stack audit?</h2>
  <p>A MarTech stack audit is a structured review of the tools, data flows, contracts, people, and processes supporting marketing work. It helps a team answer questions such as: Which system sends this message? Who owns its customer data? Why does a report require a manual export? What would break if we stopped paying for a product?</p>
- <p>An audit is different from designing a new stack from scratch. Begin with what exists, including workarounds and spreadsheets, and verify how it is used. Our <a href="/blog/martech-stack-guide/">MarTech stack guide</a> covers building and selecting capabilities; this checklist focuses on examining the operation you already have.</p>
+ <p>An audit is different from designing a new stack from scratch. Begin with what exists, including workarounds and spreadsheets, and verify how it is used. My <a href="/blog/martech-stack-guide/">MarTech stack guide</a> covers building and selecting capabilities; this checklist focuses on examining the operation you already have.</p>
  <p>Choose a reason for the review. An upcoming renewal, duplicated campaign tools, unreliable reporting, or a company acquisition may each lead to a different scope. A small team could review one important workflow and its systems first. A larger organization may need to involve finance, security, privacy, procurement, and regional teams.</p>
  <p>Agree on what the audit can and cannot decide. The marketing team may be able to recommend consolidating email platforms, while security and legal specialists assess access and contractual obligations. A checklist is not a security certification or legal determination. Keep a named owner for findings that need specialist review.</p>
 
@@ -63,7 +66,9 @@ const structuredData = {
  <p>Collect current invoices and agreements for each significant product. Separate base subscription, extra seats, contact or event charges, add-ons, support, implementation services, and any overlapping contracts. A low entry price may not represent the plan or volume the team actually uses.</p>
  <p>Record renewal dates and notice periods, but do not assume that cancellation is immediately possible. Confirm the terms, any minimum commitment, export rights, and the time needed to migrate. Include internal administration and agency work in the discussion where they differ between options. Finance or procurement can help reconcile a marketing team's estimate with the actual invoices.</p>
  <p>Look at usage against the purchased plan. Unused seats can be a signal to investigate, but a user who logs in rarely may still approve an important release or maintain an integration. Ask the owner before removing access. Conversely, a high login count does not prove that the tool supports a useful outcome.</p>
- <p>For a proposed change, compare incremental costs and benefits over the same period. Our <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> shows how to distinguish cash savings from capacity and how to test uncertain assumptions. Avoid counting a tool's attributed revenue as proof of the financial return it caused.</p>
+ <p>For a proposed change, compare incremental costs and benefits over the same period. My <a href="/blog/martech-roi-calculation/">MarTech ROI guide</a> shows how to distinguish cash savings from capacity and how to test uncertain assumptions. Avoid counting a tool's attributed revenue as proof of the financial return it caused.</p>
+ <p>To turn the inventory into a funding plan, use my <a href="/blog/martech-budget-2027/">2027 MarTech budget guide</a> to review commitments, forecasts, and reserves.</p>
+ <p>For a simple recurring-cost estimate, use the <a href="/tools/martech-stack-cost-calculator/">MarTech stack cost calculator</a>. It uses your own averages and does not include transition costs automatically.</p>
 
  <h2 id="workflow">3. Follow a real workflow from start to finish</h2>
  <p>Choose a task that matters to a customer or the team. A demo request, newsletter signup, campaign launch, or customer renewal is a useful starting point. Ask the people involved to walk through a recent representative case, using appropriate access and avoiding unnecessary exposure of personal information.</p>
@@ -76,7 +81,7 @@ const structuredData = {
  <p>For important fields, identify the source of truth and the rule for conflicts. The CRM may own an account manager, while an order system owns payment status and a preference service owns a communication choice. If two systems update the same value, ask which update wins and how a person can correct an error.</p>
  <p>Review matching and duplication. A company domain may represent more than one account, and a shared email address may not uniquely identify an individual. Sample records with the people who use them and inspect how the system handles uncertainty. Do not merge records solely because they look similar or because a vendor reports a high match rate.</p>
  <p>Check data collection and retention against an identified purpose. A field that was useful for a retired campaign may no longer be necessary in every connected product. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK ICO's data minimisation guidance</a> explains the principle for its jurisdiction and notes that its guidance is under review. Work with qualified advisers on the requirements that apply to your organization.</p>
- <p>Do not assume that a data platform is required to fix every problem. A dedicated product may be appropriate, but an unclear field definition or an unmonitored sync also needs a process owner. Our <a href="/blog/cdp-vs-crm-vs-dmp/">CDP, CRM, and DMP guide</a> explains the different roles those systems can play.</p>
+ <p>Do not assume that a data platform is required to fix every problem. A dedicated product may be appropriate, but an unclear field definition or an unmonitored sync also needs a process owner. My <a href="/blog/cdp-vs-crm-vs-dmp/">CDP, CRM, and DMP guide</a> explains the different roles those systems can play.</p>
 
  <h2 id="access">5. Review access, permissions, and security ownership</h2>
  <p>Ask an administrator for the user and service-account list, then compare it with current staff, agencies, and integrations. Identify shared accounts, former users, excessive privileges, and accounts without an owner. Before removing access, check whether a service account supports a live integration and arrange a safe transition.</p>
@@ -120,6 +125,7 @@ const structuredData = {
  <li><a href="https://www.nist.gov/cyberframework">NIST: Cybersecurity Framework</a></li>
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Top MarTech Companies and Platforms to Shortlist";
 const description = "Compare leading MarTech company categories and platforms by the work they support, trade-offs, integrations, and how to build a defensible shortlist.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Top MarTech companies and platforms to shortlist", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Top MarTech companies and platforms to shortlist", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech companies and platforms</span></nav>
  <span class="eyebrow">Software selection</span>
  <h1>Top MarTech companies and platforms to shortlist</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -41,8 +44,8 @@ const structuredData = {
  <p>A list that puts a CRM, an analytics platform, and a CMS in rank order does not help you choose among them. Those products solve different jobs. Even within one category, the right option depends on your data, workflows, team skills, contract, and the systems you already operate.</p>
  <p>Vendor lists can still help you discover names worth researching. Treat them as a starting point, not evidence that a product is the best or that its features match your needs. A ranking should disclose how candidates were selected, what was tested, how plans were compared, and whether the publisher has a commercial relationship with a vendor.</p>
  <p>This guide uses category examples rather than a winner list. The companies below are not ordered by quality, revenue, or market share. Their own product pages describe what they sell; you still need to verify current capabilities and plan limits before shortlisting.</p>
- <p>For changes that may affect your stack decisions, see our <a href="/blog/martech-trends-2026/">MarTech trends review</a>.</p>
- <p>For a broader category map, see our <a href="/best-tools/">marketing software buying guides</a> and <a href="/blog/martech-stack-guide/">MarTech stack guide</a>. If you are assessing a specific supplier, use the process in our <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a>.</p>
+ <p>For changes that may affect your stack decisions, see my <a href="/blog/martech-trends-2026/">MarTech trends review</a>.</p>
+ <p>For a broader category map, see my <a href="/best-tools/">marketing software buying guides</a> and <a href="/blog/martech-stack-guide/">MarTech stack guide</a>. If you are assessing a specific supplier, use the process in my <a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a>.</p>
 
  <h2 id="categories">Which MarTech categories should you map first?</h2>
  <p>Start with the work, not the vendor names. A company may market products across several categories, but your shortlist should be tied to the capability and owner you need.</p>
@@ -63,7 +66,7 @@ const structuredData = {
  <p>Choose candidates that are plausible for your use case and include at least one alternative that challenges the current assumption. For a CRM evaluation, that may mean one all-in-one platform and one sales-focused tool. For content publishing, compare a hosted suite with a system that gives the team more architectural control.</p>
  <p>HubSpot describes products for CRM, marketing, sales, service, and content. Salesforce offers products across customer relationship management and marketing. Adobe Experience Cloud covers a range of digital experience and marketing products. Contentful focuses on a content platform used to structure and deliver digital content. Semrush and Ahrefs provide search and marketing research products, while Google Analytics provides web analytics. These examples describe broad product areas, not endorsements.</p>
  <p>Do not assume that a company with a large portfolio is the best fit for a small team. A broad suite may be convenient if your workflows and support model align. It may also introduce more modules, seats, implementation, and administration than the team can use. A specialist may solve one problem well but require integration work that your team must own.</p>
- <p>Review the products against your category and current requirements. Our <a href="/reviews/hubspot/">HubSpot review</a>, <a href="/reviews/semrush/">Semrush review</a>, and <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> illustrate how a focused evaluation can explain fit and limitations more usefully than a generic top-ten ranking.</p>
+ <p>Review the products against your category and current requirements. My <a href="/reviews/hubspot/">HubSpot review</a>, <a href="/reviews/semrush/">Semrush review</a>, and <a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs comparison</a> illustrate how a focused evaluation can explain fit and limitations more usefully than a generic top-ten ranking.</p>
 
  <h2 id="suite">Should you choose a suite or specialist tools?</h2>
  <p>A suite can reduce the number of contracts and make customer records or permissions easier to share. That value is real only if the product supports the workflows you need and the teams will use it. A bundle can also make it harder to replace one module, compare products independently, or understand which features account for the bill.</p>
@@ -83,7 +86,7 @@ const structuredData = {
  <p>Inventory the data that the platform will receive and create. Include personal information, event data, campaign records, consent and preference signals, and any sensitive business information. Specify who may access it, the intended purpose, retention, export requirements, and the process for correction or deletion.</p>
  <p>For each integration, identify the source of truth and the fields that move in each direction. Ask whether the connection is native, partner-built, or custom. Check synchronization frequency, rate limits, retries, duplicate handling, error logs, and support boundaries. “Integrates with your CRM” is not enough to prove that the fields and timing meet your needs.</p>
  <p>Test an export before you sign. Confirm that records, attachments, metadata, campaign history, and permissions can be retrieved in a usable format. Ask what support is available during migration and what happens to the data after contract termination. Portability is easier to negotiate before the tool becomes critical.</p>
- <p>For related platform and architecture questions, read our <a href="/blog/composable-and-headless-martech/">composable MarTech guide</a> and <a href="/blog/reverse-etl-and-data-clean-rooms/">guide to reverse ETL and data clean rooms</a>.</p>
+ <p>For related platform and architecture questions, read my <a href="/blog/composable-and-headless-martech/">composable MarTech guide</a> and <a href="/blog/reverse-etl-and-data-clean-rooms/">guide to reverse ETL and data clean rooms</a>.</p>
 
  <h2 id="security">How should you assess governance, security, and support?</h2>
  <p>Ask for the current security documentation, data processing terms, subprocessor list, access model, and incident notification process. Involve the organization’s security and privacy owners early enough to evaluate the product. A marketing demo is not a substitute for review of data flows, permissions, or contractual commitments.</p>
@@ -130,6 +133,7 @@ const structuredData = {
  <li><a href="https://www.contentful.com/">Contentful platform</a></li>
  <li><a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

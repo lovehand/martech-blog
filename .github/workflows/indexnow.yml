@@ -1,0 +1,24 @@
+name: Submit sitemap URLs to IndexNow
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Cloudflare Pages deployment
+        run: sleep 60
+      - name: Submit recently updated URLs
+        uses: jakob-bagterp/index-now-submit-sitemap-urls-action@v2
+        with:
+          host: martech.blog
+          api_key: ${{ secrets.INDEXNOW_KEY }}
+          api_key_location: https://martech.blog/${{ secrets.INDEXNOW_KEY }}.txt
+          sitemap_locations: https://martech.blog/sitemap.xml
+          sitemap_days_ago: '1'

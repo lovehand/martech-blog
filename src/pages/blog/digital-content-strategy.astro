@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Digital Content Strategy: Website and Channel Planning";
 const description = "Build a digital content strategy around audience needs, site architecture, channel roles, governance, accessibility, publishing, and maintenance.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-04",
- dateModified: "2026-12-04",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -33,8 +35,9 @@ const faqSchema = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Digital content strategy</span></nav>
  <span class="eyebrow">Content strategy</span>
  <h1>Digital content strategy: plan a useful website and channel system</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">If your website has pages for every department but visitors still cannot find the answer they need, the problem may be the content system rather than the design. A digital content strategy connects user needs to a clear information structure, channel roles, accountable owners, and a realistic plan to keep content accurate.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -86,7 +89,7 @@ const faqSchema = {
  <p>Do not copy entire pages into every channel by default. Adapt the material to the context and link to a maintained source when appropriate. A social post may summarize one useful point; a product interface may present the next action; a detailed page can hold qualifications and supporting information.</p>
  <p>Decide which channel is authoritative for information that changes. If a product requirement changes, there should be a known location to update first, plus a method to find related email templates, sales materials, and help content that repeat it. Avoid leaving critical facts in an unowned campaign archive.</p>
  <p>Plan for people who move between channels. A reader might discover a guide in search, ask a support agent a follow-up question, then return to the website on a phone. Keep terms consistent, make links work on mobile, and avoid requiring a person to repeat information that the organization has already collected when it is appropriate to reuse.</p>
- <p>For customer journeys involving different systems, a <a href="/blog/digital-experience-platforms/">digital experience platform overview</a> can help clarify how content and interaction layers fit together. For channel selection and promotion ownership, see our <a href="/blog/content-distribution-strategy/">content distribution strategy guide</a>; its related <a href="/blog/content-syndication/">content syndication guide</a> covers republishing partnerships. Tool selection should follow the actual service and publishing requirements, not define them.</p>
+ <p>For customer journeys involving different systems, a <a href="/blog/digital-experience-platforms/">digital experience platform overview</a> can help clarify how content and interaction layers fit together. For channel selection and promotion ownership, see my <a href="/blog/content-distribution-strategy/">content distribution strategy guide</a>; its related <a href="/blog/content-syndication/">content syndication guide</a> covers republishing partnerships. Tool selection should follow the actual service and publishing requirements, not define them.</p>
 
  <h2 id="governance">How do you set governance and ownership?</h2>
  <p>Give each important content item an accountable owner. The owner ensures that it has a purpose, a source, an appropriate reviewer, and a next review point. The writer may be different from the owner, and subject-matter experts may verify claims without taking responsibility for publication.</p>
@@ -115,14 +118,14 @@ const faqSchema = {
  <p>Use a shared brief with the reader need, purpose, evidence, scope, owner, reviewers, destination, and review trigger. Ask for the minimum information contributors need to start. If every brief demands a long persona deck and ten metrics before anyone can write, people will route around it.</p>
  <p>Schedule work according to the whole job, not just writing time. Research, subject-matter review, design, translation, accessibility checks, and publishing all take capacity. If an approver is unavailable, adjust the commitment rather than pretending the review can happen instantly.</p>
  <p>Establish how edits move between people. Give reviewers a specific question and a deadline; ask them to flag factual issues separately from preferences. A single editor should reconcile feedback and record a decision when comments conflict.</p>
- <p>CMS features, content calendars, and project tools can support this process, but they are not the strategy itself. Before buying software, test a real page revision, approval, and correction. Our <a href="/blog/marketing-project-management-software/">marketing project management guide</a> offers a workflow-first way to assess project tools.</p>
+ <p>CMS features, content calendars, and project tools can support this process, but they are not the strategy itself. Before buying software, test a real page revision, approval, and correction. My <a href="/blog/marketing-project-management-software/">marketing project management guide</a> offers a workflow-first way to assess project tools.</p>
 
  <h2 id="measure">How can you measure and improve the strategy?</h2>
  <p>Start with the task the content supports. For an answer page, look at whether people can locate it, whether its links work, and what questions remain. For an onboarding guide, combine usage signals with support feedback and task completion evidence where available.</p>
  <p>Use quantitative measures as clues, not proof of understanding. A page view does not establish that someone read or acted on the content. Search impressions do not reveal every reason a page appeared. A conversion following a content visit does not, by itself, prove the content caused the conversion.</p>
  <p>Pair analytics with direct observation and qualitative feedback. Review search queries, site searches, support themes, usability findings, and accessibility reports. Each method answers a different question, so keep the method and its limits beside the conclusion.</p>
  <p>Track content health as well as campaign response: pages without owners, overdue reviews, broken links, duplicate answers, unresolved accessibility defects, and outdated claims. These operational indicators can help a team decide what to fix even when attribution is uncertain.</p>
- <p>For measurement questions beyond page health, see our <a href="/blog/google-search-console-monthly-review/">Google Search Console review guide</a> and <a href="/blog/marketing-attribution-models/">marketing attribution explainer</a>. Neither turns an observed association into guaranteed causation.</p>
+ <p>For measurement questions beyond page health, see my <a href="/blog/google-search-console-monthly-review/">Google Search Console review guide</a> and <a href="/blog/marketing-attribution-models/">marketing attribution explainer</a>. Neither turns an observed association into guaranteed causation.</p>
 
  <h2 id="example">What does a practical planning exercise look like?</h2>
  <p>Suppose a fictional company hears repeated questions about how a new customer should prepare for implementation. This example is hypothetical. The team should not publish a promised outcome or a step unless product and service owners verify it.</p>
@@ -146,6 +149,7 @@ const faqSchema = {
  <li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Creating helpful, reliable, people-first content</a>, for search-focused content self-assessment.</li>
  <li><a href="https://www.w3.org/WAI/people-use-web/">W3C WAI: How people with disabilities use the web</a>, for accessibility perspectives and user needs.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

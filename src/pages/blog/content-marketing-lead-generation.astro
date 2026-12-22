@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Lead Generation: Build a Useful Next Step";
 const description = "Build a practical content-to-lead journey with useful offers, low-friction forms, thoughtful qualification, and sales handoffs that respect readers.";
@@ -14,7 +16,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: published,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -37,8 +39,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing lead generation</span></nav>
  <span class="eyebrow">Content strategy and demand</span>
  <h1>Content marketing for lead generation: build a useful next step</h1>
- <p class="lead">Content generates leads most responsibly when it helps someone make progress before asking for their details. Match a useful resource to a real question, make any exchange clear and accessible, then agree how the resulting inquiry will be qualified and handled. A download is a signal—not a promise of a sale.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+    <ArticleByline structuredData={structuredData} />
+ <p class="lead">Content generates leads most responsibly when it helps someone make progress before asking for their details. Match a useful resource to a real question, make any exchange clear and accessible, then agree how the resulting inquiry will be qualified and handled. A download is a signal, not a promise of a sale.</p>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -112,7 +115,7 @@ const structuredData = {
  <p>Separate activity from outcomes. Page visits, downloads, and form submissions describe interactions; they do not prove that the content created demand or caused a sale. Qualified conversations, opportunity progression, and customer outcomes are later signals influenced by many people and conditions. Report what you observe, then be careful with the explanation.</p>
  <p>Google’s guide to using <a href="https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console">Search Console and Google Analytics data</a> distinguishes search visibility and clicks from what visitors do after arriving. The tools answer different questions, use different measurement systems, and may not produce matching totals. Use them as complementary evidence rather than trying to force a single perfect number.</p>
  <p>Document attribution rules, time windows, definitions, and missing data. If a reader encounters an article, email, event, and sales conversation before an opportunity, a last-touch report cannot establish that the final touch caused the result. A recorded association is useful for understanding a path, but it is not an experiment.</p>
- <p>Review qualitative evidence alongside analytics: reader feedback, questions raised in sales conversations, and repeated support issues can explain where a journey helps or fails. Keep examples anonymized where needed, and do not present one anecdote as proof of a broad trend. Our <a href="/blog/data-driven-content-marketing/">data-driven content marketing guide</a> covers using data to inform choices while keeping its limitations in view.</p>
+ <p>Review qualitative evidence alongside analytics: reader feedback, questions raised in sales conversations, and repeated support issues can explain where a journey helps or fails. Keep examples anonymized where needed, and do not present one anecdote as proof of a broad trend. My <a href="/blog/data-driven-content-marketing/">data-driven content marketing guide</a> covers using data to inform choices while keeping its limitations in view.</p>
 
  <h2 id="improve">How can you improve the program without pressuring readers?</h2>
  <p>Change one meaningful part of the experience at a time when practical. If few readers follow the offer, check whether it addresses the page topic, appears at a useful point, and explains its value. If submissions are plentiful but irrelevant, revisit audience fit and qualification rather than adding more fields by default.</p>
@@ -142,6 +145,7 @@ const structuredData = {
  <li><a href="/blog/content-marketing-funnel/">Martech.blog: Content marketing funnel</a></li>
  <li><a href="/blog/b2b-lead-scoring-models/">Martech.blog: B2B lead scoring models</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

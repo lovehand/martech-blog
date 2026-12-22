@@ -1,0 +1,20 @@
+---
+interface Props {
+  title?: string;
+  items: { term: string; description: string }[];
+}
+
+const { title = "At a glance", items } = Astro.props;
+---
+
+<section class="verdict-box" aria-labelledby="verdict-box-title">
+  <h2 id="verdict-box-title">{title}</h2>
+  <dl>
+    {items.map(({ term, description }) => (
+      <div class="verdict-box__item">
+        <dt>{term}</dt>
+        <dd>{description}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

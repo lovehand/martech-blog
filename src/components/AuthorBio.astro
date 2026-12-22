@@ -1,0 +1,18 @@
+---
+import { author, authorDescription } from "../data/author";
+---
+
+<aside class="callout author-bio" aria-label="About the author">
+  <div class="author-bio__avatar" aria-hidden="true">KP</div>
+  <div class="author-bio__content">
+    <p class="author-bio__eyebrow">About the author</p>
+    <p class="author-bio__name"><a href={author.path} rel="author">{author.name}</a></p>
+    <p class="author-bio__role">Founder &amp; Lead Reviewer, MarTech Blog · Performance Marketing Specialist at Stirista</p>
+    <p class="author-bio__text">{authorDescription}</p>
+    <nav class="author-bio__links" aria-label="Author links">
+      <a href={author.path}>More by Kurma &#8594;</a>
+      <a href="/editorial-policy/">Editorial policy</a>
+      <a href={author.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
+</aside>

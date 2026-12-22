@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2B SEO Strategy and Topical Authority: A Guide";
 const description = "Build a B2B SEO strategy with audience research, clear page intent, useful topic clusters, technical checks, measurement, and ongoing content reviews.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/b2b-seo-topical-authority/";
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "B2B SEO and topical authority: build a useful search strategy", description,
- mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01",
+ mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">B2B SEO strategy</span></nav>
  <span class="eyebrow">Search strategy</span>
  <h1>B2B SEO and topical authority: build a useful search strategy</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Your team has published dozens of articles, yet buyers still cannot find a clear answer to their most basic questions. A B2B SEO strategy connects real customer problems to useful pages, makes those pages accessible to search engines, and gives someone responsibility for keeping the answers current.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -40,7 +43,7 @@ const structuredData = {
  <p>Start with a manageable subject that connects to customer needs and the organization's expertise. Broad coverage can wait until you can maintain the first set of pages accurately.</p>
  <p>When the priorities are clear, turn them into an <a href="/blog/seo-project-plan/">SEO project plan</a> with owners, dependencies, release checks, and a review date.</p>
  <p>Google's <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">people-first content guidance</a> encourages useful content made for people rather than material created primarily to attract search traffic. It does not promise rankings for a particular structure or word count.</p>
- <p>This guide addresses search strategy and page relationships. For research tools, compare the <a href="/comparisons/semrush-vs-ahrefs/">Semrush and Ahrefs comparison</a>; our <a href="/blog/technology-content-marketing/">technology content marketing guide</a> covers editorial research and review.</p>
+ <p>This guide addresses search strategy and page relationships. For research tools, compare the <a href="/comparisons/semrush-vs-ahrefs/">Semrush and Ahrefs comparison</a>; my <a href="/blog/technology-content-marketing/">technology content marketing guide</a> covers editorial research and review.</p>
  <div class="callout"><p><strong>Drafting a search result?</strong> Use the <a href="/tools/serp-title-meta-pixel-checker/">SERP title and meta pixel checker</a> to compare snippet copy before publishing. Actual search results can differ.</p></div>
 
  <h2 id="research">Where can you find questions worth answering?</h2>
@@ -73,8 +76,8 @@ const structuredData = {
  <h2 id="clusters">What is a useful topic cluster?</h2>
  <p>A topic cluster is a group of related pages connected by reader needs. A hub introduces the subject and helps readers choose a path; supporting pages explain particular questions in enough detail to be useful on their own.</p>
  <p>For a CRM implementation topic, a hub might explain planning, data, training, and measurement. Supporting pages could cover field mapping, migration checks, and user adoption. Link between them where the next topic helps the reader continue the task.</p>
- <p>A cluster is an editorial and navigation choice, not a guaranteed ranking mechanism. Publishing a large number of thin pages or adding repetitive links does not establish expertise. For the broader decisions behind a content program, see our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>.</p>
- <p>Use descriptive link text that explains the destination. A reader should know whether a link opens a checklist, an explanation, or a comparison without relying on “click here.” Keep links relevant to the surrounding discussion. Our <a href="/blog/data-driven-content-marketing/">data-driven content marketing guide</a> covers using search and audience evidence to choose what to improve next.</p>
+ <p>A cluster is an editorial and navigation choice, not a guaranteed ranking mechanism. Publishing a large number of thin pages or adding repetitive links does not establish expertise. For the broader decisions behind a content program, see my <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>.</p>
+ <p>Use descriptive link text that explains the destination. A reader should know whether a link opens a checklist, an explanation, or a comparison without relying on “click here.” Keep links relevant to the surrounding discussion. My <a href="/blog/data-driven-content-marketing/">data-driven content marketing guide</a> covers using search and audience evidence to choose what to improve next.</p>
  <p>Make sure the hub remains useful. It should answer the basic question, summarize the important decisions, and direct readers to deeper material. A list of links with no explanation leaves the reader to do the organizing.</p>
  <p>Track each page's purpose, owner, source requirements, and review date in a simple inventory. Add a page only when the team can explain what it contributes and how it will be maintained.</p>
 
@@ -115,7 +118,7 @@ const structuredData = {
  <p>Compare a consistent date range and record changes that affect interpretation, such as a redesign, a page merge, seasonality, or a reporting change. Small query volumes can fluctuate considerably.</p>
  <p>Combine search data with useful on-site and qualitative signals where appropriate. A support team may report fewer repeated questions, or readers may identify an unclear step. Avoid treating every interaction as a conversion.</p>
  <p>For commercial pages, define qualified inquiries with the sales team and check the limitations of attribution. A buyer can visit multiple pages and channels before contacting you, and analytics may not observe every interaction.</p>
- <p>Use a page-level review to choose an action: correct an outdated claim, clarify the opening, improve navigation, investigate an indexing issue, or leave a useful page alone. Our <a href="/blog/google-search-console-monthly-review/">Search Console review guide</a> offers a repeatable routine.</p>
+ <p>Use a page-level review to choose an action: correct an outdated claim, clarify the opening, improve navigation, investigate an indexing issue, or leave a useful page alone. My <a href="/blog/google-search-console-monthly-review/">Search Console review guide</a> offers a repeatable routine.</p>
  <p>Do not use a fixed ranking or traffic target as the only measure of editorial quality. A page may serve an important narrow audience without attracting large volumes, while a popular page may need corrections.</p>
 
  <h2 id="maintenance">How do you keep the content accurate?</h2>
@@ -148,6 +151,7 @@ const structuredData = {
  <li><a href="https://developers.google.com/search/docs/essentials">Google Search Essentials</a>.</li>
  <li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google Search Central: sitemaps overview</a>.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

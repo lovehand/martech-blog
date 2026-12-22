@@ -1,0 +1,147 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+
+const title = "CRM Examples: 10 Practical Customer Workflows";
+const description = "Explore 10 hypothetical CRM examples, from sales follow-up to onboarding and renewals. See the records, handoffs, and checks each workflow needs.";
+const canonical = "https://martech.blog/blog/crm-examples/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM examples</span></nav>
+    <span class="eyebrow">CRM workflows</span>
+    <h1>CRM examples: 10 practical customer workflows</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">CRM examples are most useful when they show the work behind the software: who receives a request, what they need to know, and what happens next. These 10 hypothetical scenarios illustrate different customer workflows, not tested products or customer results.</p>
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#overview">Compare the examples</a></li><li><a href="#sales">Sales and onboarding</a></li>
+    <li><a href="#projects">Projects and field teams</a></li><li><a href="#customers">Customers and supporters</a></li>
+    <li><a href="#accounts">Accounts and partners</a></li><li><a href="#evaluate">Test your own workflow</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <div class="callout"><p><strong>How to use these examples:</strong> Choose the scenario closest to your work, then list what you would keep, change, or leave out. Test the handoff and exceptions with the people who will use it before selecting a product.</p></div>
+    <p>A CRM can help a team keep track of a customer relationship, but a list of features does not show whether a particular handoff will work. A sales representative, an agency account manager, and a nonprofit fundraiser may all need records and follow-ups for very different reasons.</p>
+    <p>The scenarios below are fictional and product-neutral. They do not claim that a specific CRM includes an integration, meets a legal requirement, or delivered a particular result. Product features and plan limits need to be verified against current documentation and your own requirements.</p>
+    <p>For terminology, <a href="https://knowledge.hubspot.com/records/understand-objects">HubSpot's record documentation</a>, updated October 2, 2026, describes objects, properties, and associations in its own system. Other CRMs may use different structures. Start with <a href="/blog/what-is-crm/">what CRM means</a> if you need the basics.</p>
+
+    <h2 id="overview">Which CRM workflow resembles your work?</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Work to support</th><th scope="col">A key question</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Software trial</th><td>Respond to a request for help during a trial.</td><td>Who owns the request and what context can they see?</td></tr>
+        <tr><th scope="row">2. Agency client</th><td>Transfer an agreed project scope from sales to delivery.</td><td>Can the delivery owner distinguish commitments from ideas?</td></tr>
+        <tr><th scope="row">3. Equipment inquiry</th><td>Coordinate a request with a dealer or partner.</td><td>Which organization owns the next customer response?</td></tr>
+        <tr><th scope="row">4. Property showing</th><td>Record a buyer's request and schedule a follow-up.</td><td>Can an authorized colleague find the current appointment?</td></tr>
+        <tr><th scope="row">5. Construction bid</th><td>Move an accepted proposal to a project team.</td><td>Are the correct scope and open assumptions available?</td></tr>
+        <tr><th scope="row">6. Online order support</th><td>Help a customer with an order question.</td><td>How current is the order status and who can view it?</td></tr>
+        <tr><th scope="row">7. Advisory review</th><td>Prepare for an agreed client meeting.</td><td>Which information is appropriate to record and share?</td></tr>
+        <tr><th scope="row">8. Nonprofit grant</th><td>Coordinate a grant deadline and required follow-up.</td><td>Who owns each task and verifies the deadline?</td></tr>
+        <tr><th scope="row">9. Wholesale account</th><td>Investigate an order or pricing question.</td><td>Which system is authoritative for the answer?</td></tr>
+        <tr><th scope="row">10. Enterprise renewal</th><td>Review a customer agreement and unresolved issues.</td><td>Are the terms, contacts, and support context current?</td></tr>
+      </tbody>
+    </table></div>
+    <p>One organization may have several of these workflows, and an industry may use very different processes from the example shown. Treat team size, industry labels, and software categories as context, not proof that a particular tool is suitable.</p>
+
+    <h2 id="sales">What are examples of CRM use in sales and onboarding?</h2>
+    <h3>1. A software team responds to a trial question</h3>
+    <p>A fictional software company offers a trial. A user requests help connecting an existing data source. The sales or support owner needs the question, an appropriate way to contact the person, and enough account context to route the request to someone who can answer it.</p>
+    <p>The team records the request and assigns a next action. If product-usage information is available and approved for this purpose, the owner may use it as context. A usage score is not proof of purchase intent, and a lack of activity may have several explanations.</p>
+    <p><strong>Test:</strong> Submit a request for an existing account, one without an account match, and one with no assigned owner. Check that the right person receives each case and that an uncertain match goes to review. Verify the integration and permissions in the actual products before relying on them.</p>
+    <h3>2. An agency hands a new client to delivery</h3>
+    <p>A fictional marketing agency wins a project. The sales lead records the agreed services, timing, client contact, and unresolved questions. The delivery lead checks the agreement before scheduling kickoff; an idea discussed during sales is not automatically part of the signed scope.</p>
+    <p>The CRM may link to a project system or hold a handoff task, depending on the setup. The relevant requirement is that the delivery owner can find the correct scope and raise a discrepancy. A client-facing portal is optional and should expose only information the agency has approved for the client.</p>
+    <p><strong>Test:</strong> Change the project scope after the initial handoff and verify how the delivery team learns about it. Confirm who approves the change and which version of the agreement remains authoritative.</p>
+    <h3>3. A manufacturer coordinates a dealer inquiry</h3>
+    <p>A fictional equipment manufacturer receives a request from a customer served by a dealer. The team records the account, request, dealer relationship, and next owner. The manufacturer and dealer agree who will reply and what information each party can access.</p>
+    <p>The CRM might display an opportunity while product availability and final prices remain in another system. A sales representative should know where the information came from and when it was updated. Do not promise that a quote is valid merely because a value appears on a customer record.</p>
+    <p><strong>Test:</strong> Review a request with no matching dealer, one with two possible dealer relationships, and one where the account owner changes. Confirm how conflicts are resolved and how an authorized user sees the outcome.</p>
+
+    <h2 id="projects">How can project and field teams use CRM records?</h2>
+    <h3>4. A property team follows up after a showing request</h3>
+    <p>A fictional property team receives a request to view a listing. The assigned agent records the request, contact method, appointment status, and agreed next step. A colleague covering for the agent needs to see the current appointment without assuming an old calendar entry is still valid.</p>
+    <p>If a mobile workflow matters, test the actual device and connection conditions. Confirm what can be viewed or updated, what happens when the device reconnects, and how the organization protects customer information. The appropriate records and communication rules depend on the business and applicable requirements.</p>
+    <p><strong>Test:</strong> Reschedule an appointment and check whether the people who rely on it see the change. Verify the process when a customer shares an address with another person or asks not to receive a particular type of message.</p>
+    <h3>5. A contractor hands an accepted bid to a project team</h3>
+    <p>A fictional contractor tracks a bid through review and receives an acceptance. The project lead needs the accepted scope, relevant documents, customer contact, and assumptions that still require confirmation. The CRM can point to the authoritative project documents without becoming the only place they exist.</p>
+    <p>Define how the team handles an amendment after the handoff. A change discussed in a call may need approval before it becomes part of the project. Make the current decision visible to authorized people and avoid presenting an unapproved estimate as an agreed contract term.</p>
+    <p><strong>Test:</strong> Use a sample bid with an attachment, a revised scope, and an unresolved question. Ask a project user to find the accepted version and identify who can approve the open item.</p>
+
+    <h2 id="customers">What are CRM examples for customers and supporters?</h2>
+    <h3>6. An online retailer answers an order question</h3>
+    <p>A fictional retailer receives a message about a delayed order. The service representative needs to identify the relevant customer and order, see an appropriately current status, and know how to escalate a discrepancy. The CRM may display information from an order system rather than owning the order itself.</p>
+    <p>Confirm which system is authoritative for shipping, refunds, and communication preferences. If an update is delayed, the representative should have a way to see the age of the information or check the source. A CRM record should not promise an outcome that the order system has not confirmed.</p>
+    <p><strong>Test:</strong> Look up a customer with two orders and an order that is not yet visible in the CRM. Verify identity using your organization's process and check what the representative should say when the status is uncertain.</p>
+    <h3>7. An advisory team prepares for a client review</h3>
+    <p>A fictional advisory firm schedules a review with a client. The assigned team needs the meeting date, participants, prior agreed actions, and a secure route to relevant documents. Different people may have different access to financial or personal information.</p>
+    <p>Identify what belongs in the CRM, what stays in a separate approved system, and who can see or export each item. A software feature does not by itself establish compliance with a particular regulation. Involve the firm's security, privacy, and compliance specialists when defining the process.</p>
+    <p><strong>Test:</strong> Have an authorized colleague prepare for the meeting using a sample record. Also test that a user without the appropriate role cannot access restricted notes or documents.</p>
+    <h3>8. A nonprofit coordinates a grant application</h3>
+    <p>A fictional nonprofit tracks a potential grant, its deadline, a funder contact, and the staff members responsible for the application. The team records the next action and checks the deadline against the funder's current instructions instead of relying on an old note.</p>
+    <p>After submission, staff can record the outcome and any agreed reporting obligations. A donor relationship, an application, and a payment are different facts; decide how the organization represents and links them. Access to sensitive supporter information should be limited appropriately.</p>
+    <p><strong>Test:</strong> Change a sample deadline, assign a backup owner, and check that the correct people can find the current task. Confirm how the team handles an application that is declined or postponed.</p>
+
+    <h2 id="accounts">How do account and partner teams use a CRM?</h2>
+    <h3>9. A distributor investigates an account question</h3>
+    <p>A fictional distributor's account manager receives a question about an order and an agreed price. The CRM provides the customer relationship context, while an order or finance system may contain the authoritative transaction details. The account manager needs to know which information is current and whom to contact about a mismatch.</p>
+    <p>A connected view can be useful, but a CRM should not silently overwrite an approved price or credit status without a documented rule. Define ownership, permissions, update timing, and a fallback when a source system is unavailable. The <a href="/blog/crm-integration/">CRM integration guide</a> covers these decisions.</p>
+    <p><strong>Test:</strong> Use a sample account with an open order, a changed price, and a delayed update. Ask the account manager to identify the source and next action without assuming a stale value is final.</p>
+    <h3>10. A sales team reviews an upcoming renewal</h3>
+    <p>A fictional enterprise sales team prepares for a customer's renewal. The account owner checks the agreement date, current scope, key contacts, and unresolved support issues. The team also asks the customer whether its needs have changed; a health score alone cannot answer that question.</p>
+    <p>Define who owns the renewal conversation and which team can approve changes to terms. A reminder date should reflect the actual contract and buying process, not a universal schedule. Record the outcome and any open issues so the next owner does not have to reconstruct the conversation.</p>
+    <p><strong>Test:</strong> Review a sample account with a changed renewal date, multiple contacts, and an unresolved issue. Confirm which team sees the issue and how it can be resolved before a proposal is sent.</p>
+
+    <h2 id="evaluate">How do you turn an example into a CRM requirement?</h2>
+    <p>Choose a task your team performs, then write the trigger, owner, information needed, expected action, and exception path. The <a href="/blog/crm-process/">CRM process guide</a> provides a framework for defining those handoffs. Ask the people performing the work to review the description before a vendor demonstration.</p>
+    <ol>
+      <li><strong>Map a normal case.</strong> Follow the request from the first interaction to the agreed next step, including work outside the CRM.</li>
+      <li><strong>Add an exception.</strong> Try a missing owner, duplicate candidate, changed date, unavailable integration, or user without access.</li>
+      <li><strong>Define success.</strong> Decide what a user must see or do and how the team will notice a failure. A populated field is not always a completed handoff.</li>
+      <li><strong>Test the actual setup.</strong> Verify the features, plan, devices, permissions, integrations, and data required for the scenario.</li>
+      <li><strong>Compare total cost and ownership.</strong> Include implementation, training, ongoing administration, and any migration or connected-system work.</li>
+    </ol>
+    <p>Use approved test records or a safe environment where possible. Do not send customer data to a potential provider before the appropriate access, agreements, and security review are in place. Ask who will maintain the configuration after launch and how the organization can export its information.</p>
+    <p>For a shortlist, use the <a href="/best-tools/crm-software/">CRM software comparison</a> and ask each provider to demonstrate the same cases. The <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> helps compare your own subscription and implementation assumptions. A demonstration or calculator result is not proof of long-term fit.</p>
+    <h3>A sample evaluation exercise</h3>
+    <p>Suppose the fictional agency in the second example wants to compare two approaches: a CRM with a project handoff and a CRM connected to a separate project tool. The agency writes down the same test for both: transfer an approved scope, assign a delivery owner, and flag an unresolved requirement before kickoff.</p>
+    <p>For each approach, the delivery lead checks whether the correct agreement is available, who can see it, and how a later change is communicated. An administrator tests what happens if the project record is not created or the connection is unavailable. The agency records the work needed to find and correct each exception.</p>
+    <p>The team then compares the current quotes and the effort to configure, train, and maintain each approach. It also checks whether staff can export the information and whether the client-facing view reveals only approved details. A tool with fewer steps in a demonstration is not necessarily cheaper or easier to maintain over the contract term.</p>
+    <p>Finally, the team agrees what evidence would justify a pilot and who will make the decision. If a necessary capability is not available in the quoted plan, the team records that gap rather than assuming it will appear later.</p>
+    <p>Review the workflow after a pilot. Talk with the people using it, inspect exceptions, and decide whether to revise the process or expand it. If several other changes occurred at the same time, a before-and-after improvement cannot automatically be attributed to the CRM.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>What is an example of a CRM?</h3>
+    <p>A CRM can provide records and workflows for managing contacts, opportunities, and follow-up. For example, a team might record a customer inquiry, assign an owner, and track the agreed next action. Features vary by product and plan.</p>
+    <h3>Are these real customer case studies?</h3>
+    <p>No. The 10 scenarios are hypothetical illustrations, not descriptions of actual customers, tested implementations, or measured results.</p>
+    <h3>Can one CRM support several teams?</h3>
+    <p>Some products support multiple functions, but the available records, permissions, and integrations vary. Test each team's handoff and data-access needs in the actual configuration.</p>
+    <h3>Does an industry need a specialized CRM?</h3>
+    <p>Not always. Compare the required workflows, data structure, integrations, support, and obligations against both industry-specific and general products. An industry label alone does not establish fit or compliance.</p>
+    <h3>Can CRM software automate every step in these examples?</h3>
+    <p>Not necessarily. Some steps need human judgment or a separate system, and automation capabilities depend on the product and plan. Test triggers, exceptions, and recovery before relying on an automated action.</p>
+    <h3>How much does a CRM implementation cost?</h3>
+    <p>Costs depend on the software, number of users, setup, integrations, data work, training, and ongoing support. Request current quotes and compare the complete scope rather than using an unsourced industry estimate.</p>
+    <h3>What should be included in a CRM pilot?</h3>
+    <p>Include representative users, realistic approved test cases, access checks, exceptions, and a way to record issues. Agree on the decision criteria and who will review the results before the pilot begins.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul><li><a href="https://knowledge.hubspot.com/records/understand-objects">HubSpot: How to use objects for business processes</a>. Updated October 2, 2026; accessed December 13, 2026.</li></ul>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

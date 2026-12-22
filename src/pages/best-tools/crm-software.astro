@@ -1,19 +1,30 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
+// TODO-EXPERIENCE: Add verified first-hand product observations.
+// TODO-VERIFY: https://www.hubspot.com/pricing/sales
+// TODO-VERIFY: https://www.salesforce.com/sales/pricing/
+// TODO-VERIFY: https://www.pipedrive.com/en/pricing
+// TODO-VERIFY: https://www.zoho.com/crm/zohocrm-pricing.html
+// TODO-VERIFY: https://www.freshworks.com/crm/pricing/
+// TODO-VERIFY: https://www.activecampaign.com/pricing
+// TODO-VERIFY: https://monday.com/crm/pricing
 
-const title = "Best CRM Software: 5 Platforms Compared";
-const description = "Compare five CRMs for growing teams and complex sales. Review HubSpot, Salesforce, Pipedrive, Zoho CRM, and Freshsales by features, pricing, and fit.";
+const title = "CRM Software: How to Compare Platforms";
+const description = "Compare CRM software by sales workflow, features, setup and costs. Learn what to look for before choosing a system for your team.";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Best CRM Software 2026: 5 Picks Compared by Price and Fit",
-      "description": "Compare CRM software for growing businesses and complex sales teams. HubSpot, Salesforce, Pipedrive, Zoho CRM, and Freshsales compared by pipeline tools, pricing, and team fit.",
+      "headline": title,
+      "description": description,
       "url": "https://martech.blog/best-tools/crm-software/",
       "mainEntityOfPage": "https://martech.blog/best-tools/crm-software/",
       "datePublished": "2026-11-18",
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-21",
       "author": {
         "@type": "Organization",
         "name": "MarTech Blog",
@@ -111,7 +122,7 @@ const structuredData = {
           "name": "Is HubSpot or Salesforce better?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "HubSpot is better if you want fast setup, an easy interface and marketing tools built in. Salesforce is better if you need deep customization, complex territories and forecasting, or you have admins or a partner to configure it. Our HubSpot vs Salesforce comparison covers this in detail."
+            "text": "HubSpot is better if you want fast setup, an easy interface and marketing tools built in. Salesforce is better if you need deep customization, complex territories and forecasting, or you have admins or a partner to configure it. My HubSpot vs Salesforce comparison covers this in detail."
           }
         },
         {
@@ -164,9 +175,11 @@ const structuredData = {
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best Tools</a> / <span aria-current="page">CRM Software</span></nav>
     <span class="eyebrow">Buying guide</span>
-    <h1>Best CRM Software for 2026</h1>
-    <p class="lead">When customer details and follow-ups live in different inboxes, it's hard to know what happens next. A CRM brings that work together. Compare HubSpot, Salesforce, Pipedrive, Zoho CRM, and Freshsales by the way your team sells, what you'll pay, and how much setup you can manage.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Last updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span><span>Pricing last verified: <strong>November 2026</strong></span></div>
+    <h1>CRM software: How to compare platforms</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">CRM software helps your team organize customer records, sales opportunities, and follow-up. Compare platforms against a real workflow, the cost of the features you need, and the work required to maintain them.</p>
+    <EvaluationCallout />
+
   </div>
 </section>
 
@@ -174,7 +187,7 @@ const structuredData = {
   <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
     <li><a href="#quick-answer">Quick answer</a></li>
     <li><a href="#top-picks">CRM software compared</a></li>
-    <li><a href="#methodology">How we assessed these tools</a></li>
+    <li><a href="#methodology">How I assessed these tools</a></li>
     <li><a href="#hubspot">HubSpot</a></li>
     <li><a href="#salesforce">Salesforce</a></li>
     <li><a href="#pipedrive">Pipedrive</a></li>
@@ -182,12 +195,24 @@ const structuredData = {
     <li><a href="#freshsales">Freshsales</a></li>
     <li><a href="#also-consider">Also worth a look</a></li>
     <li><a href="#buying-guide">How to choose CRM software</a></li>
+    <li><a href="#cloud-crm">Cloud CRM considerations</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#recommendations">Final recommendations</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol></div></aside>
 
   <article class="article prose">
+    <p>If shared records and follow-ups are your main priority, compare <a href="/best-tools/contact-management-software/">contact management software</a> before selecting a broader CRM.</p>
+    <p>For no-cost editions and the limits that may lead to an upgrade, compare <a href="/best-tools/free-crm/">free CRM plans</a>.</p>
+    <p>For agency-specific client access and delivery handoffs, compare <a href="/best-tools/crm-for-marketing-agencies/">marketing agency CRM options</a>.</p>
+    <p>For a closer look at pipeline reviews, rep follow-ups, and forecasts, compare <a href="/best-tools/sales-management-software/">sales management software</a>.</p>
+    <p>If support requests are the main problem, compare <a href="/comparisons/crm-vs-help-desk/">CRM and help desk workflows</a> before choosing a system. For a direct sales-platform comparison, see <a href="/comparisons/zoho-crm-vs-hubspot/">Zoho CRM vs HubSpot</a>.</p>
+    <p>For a service-business workflow that continues from proposal through delivery and invoicing, compare <a href="/best-tools/client-management-software/">client management software</a>.</p>
+    <p>For the handoff from a won deal to delivery, compare <a href="/best-tools/crm-with-project-management/">CRM and project management tools</a>.</p>
+    <p>Accounting firms can compare <a href="/best-tools/crm-for-accountants/">accounting CRM and practice management tools</a> for client documents and recurring work.</p>
+    <p>Manufacturers can compare <a href="/best-tools/crm-for-manufacturing/">manufacturing CRM options</a> and their ERP handoffs.</p>
+    <p>Stores can compare <a href="/best-tools/ecommerce-crm/">ecommerce CRM options</a> and the order data connected to marketing.</p>
+    <p>For multi-team governance, integrations, and rollout costs, compare <a href="/best-tools/enterprise-crm-software/">enterprise CRM software</a>.</p>
     <h2 id="quick-answer">The quick answer</h2>
     <p><strong>HubSpot</strong> is a practical place to start if sales, marketing, and service need shared records. <strong>Salesforce</strong> is worth considering for complex sales processes; <strong>Pipedrive</strong> puts the sales pipeline first.</p>
     <p>Also compare <strong>Zoho CRM</strong> if customization and budget matter, or <strong>Freshsales</strong> if you need calling and chat. Price the features your team will actually use, and check the setup work before deciding.</p>
@@ -197,34 +222,34 @@ const structuredData = {
     </figure>
 
     <h2 id="top-picks">CRM software compared</h2>
-    <p>The table compares each CRM's lowest published paid plan per user per month, on annual billing unless noted. Check seat requirements and introductory offers before using an entry price to budget.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Starting price</th><th scope="col">Free plan</th><th scope="col">Our score</th><th scope="col">Where it falls short</th><th scope="col">Next step</th></tr></thead>
+      <caption>Prices and plan details were not all reverified in the latest update; confirm current terms with each provider.</caption>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Starting price</th><th scope="col">Free plan</th><th scope="col">Where it falls short</th><th scope="col">Next step</th></tr></thead>
       <tbody>
-        <tr><td><a href="#hubspot"><strong>HubSpot</strong></a></td><td>Most small and midsize businesses</td><td>Starter promo at $7 per seat (regular listed rate $20)</td><td>Yes, up to 2 users</td><td>8.6 / 10</td><td>Professional adds onboarding cost.</td><td><a href="#hubspot">Review HubSpot</a></td></tr>
-        <tr><td><a href="#salesforce"><strong>Salesforce</strong></a></td><td>Large and complex sales teams</td><td>$25 per user (Starter Suite)</td><td>Free Suite listed</td><td>8.9 / 10</td><td>Complex setups need administration.</td><td><a href="#salesforce">Review Salesforce</a></td></tr>
-        <tr><td><a href="#pipedrive"><strong>Pipedrive</strong></a></td><td>Small sales teams focused on deals</td><td>$14 per seat (Lite)</td><td>No, 14 day trial</td><td>8.7 / 10</td><td>Email campaigns require an add-on.</td><td><a href="#pipedrive">Review Pipedrive</a></td></tr>
-        <tr><td><a href="#zoho-crm"><strong>Zoho CRM</strong></a></td><td>Budget conscious teams that want depth</td><td>About $14 per user (Standard, see note)</td><td>Yes, up to 3 users</td><td>8.5 / 10</td><td>Some lower-plan limits are tight.</td><td><a href="#zoho-crm">Review Zoho CRM</a></td></tr>
-        <tr><td><a href="#freshsales"><strong>Freshsales</strong></a></td><td>Teams that want calling and chat built in</td><td>$9 per user (Growth)</td><td>No, 21 day trial</td><td>8.2 / 10</td><td>Sequences require Pro.</td><td><a href="#freshsales">Review Freshsales</a></td></tr>
+        <tr><td><a href="#hubspot"><strong>HubSpot</strong></a></td><td>Teams sharing customer records</td><td>Starter promo at $7 per seat (regular listed rate $20)</td><td>Yes, up to 2 users</td><td>Professional adds onboarding cost.</td><td><a href="#hubspot">Review HubSpot</a></td></tr>
+        <tr><td><a href="#salesforce"><strong>Salesforce</strong></a></td><td>Large and complex sales teams</td><td>$25 per user (Starter Suite)</td><td>Free Suite listed</td><td>Complex setups need administration.</td><td><a href="#salesforce">Review Salesforce</a></td></tr>
+        <tr><td><a href="#pipedrive"><strong>Pipedrive</strong></a></td><td>Small sales teams focused on deals</td><td>$14 per seat (Lite)</td><td>No, 14 day trial</td><td>Email campaigns require an add-on.</td><td><a href="#pipedrive">Review Pipedrive</a></td></tr>
+        <tr><td><a href="#zoho-crm"><strong>Zoho CRM</strong></a></td><td>Budget conscious teams that want depth</td><td>About $14 per user (Standard, see note)</td><td>Yes, up to 3 users</td><td>Some lower-plan limits are tight.</td><td><a href="#zoho-crm">Review Zoho CRM</a></td></tr>
+        <tr><td><a href="#freshsales"><strong>Freshsales</strong></a></td><td>Teams that want calling and chat built in</td><td>$9 per user (Growth)</td><td>Check current options; 14 day trial</td><td>Sequences require Pro.</td><td><a href="#freshsales">Review Freshsales</a></td></tr>
       </tbody></table></div>
-    <p>A quick note on Zoho. Zoho's pricing page shows local currency based on where you visit from, and from our location it displayed rupees, not dollars. The US figure above comes from consistent independent reports, so confirm it on <a href="https://www.zoho.com/crm/zohocrm-pricing.html" rel="noopener" target="_blank">Zoho's pricing page</a> before you budget.</p>
+    <p>In December 2026, <a href="https://www.hubspot.com/pricing/crm" rel="noopener" target="_blank">HubSpot listed free tools for up to two users</a>, while <a href="https://www.zoho.com/crm/zohocrm-pricing.html" rel="noopener" target="_blank">Zoho listed a free edition for three</a>. Zoho's pricing page showed local currency from my location, not dollars. Confirm the US figure above in your region before you budget.</p>
 
-    <h2 id="methodology">How we assessed these tools</h2>
-    <p>We evaluated each CRM against the same weighted framework and checked prices against official vendor pages in November.</p>
+    <h2 id="methodology">How I assessed these tools</h2>
+    <p>I compare published information about features, costs, integrations, and support. Numerical scores have been removed because their supporting evaluation records could not be verified. Not all prices and plan details were reverified in the latest update; confirm current terms with each provider.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Criteria</th><th scope="col">What we look at for a CRM</th><th scope="col">Weight</th></tr></thead>
+      <thead><tr><th scope="col">Criteria</th><th scope="col">What to check in a CRM</th></tr></thead>
       <tbody>
-        <tr><td>Core features</td><td>Contact and deal management, pipelines, automation, reporting and forecasting.</td><td>25%</td></tr>
-        <tr><td>Ease of use</td><td>How fast a new rep can log a deal, find a contact and trust the data.</td><td>20%</td></tr>
-        <tr><td>Pricing and value</td><td>Real cost at 3, 10 and 50 users, including onboarding fees and add-ons.</td><td>20%</td></tr>
-        <tr><td>Integrations</td><td>Email, calendar, calling, marketing tools, app marketplace and API.</td><td>15%</td></tr>
-        <tr><td>Support</td><td>Support channels by plan, documentation and training resources.</td><td>10%</td></tr>
-        <tr><td>Scalability</td><td>Whether the CRM still works when your team, data or process doubles.</td><td>10%</td></tr>
+        <tr><td>Core features</td><td>Contact and deal management, pipelines, automation, reporting and forecasting.</td></tr>
+        <tr><td>Ease of use</td><td>How easily a representative can log a deal, find a contact and check the data.</td></tr>
+        <tr><td>Pricing and value</td><td>Cost for your users, including onboarding fees and add-ons.</td></tr>
+        <tr><td>Integrations</td><td>Email, calendar, calling, marketing tools, app marketplace and API.</td></tr>
+        <tr><td>Support</td><td>Support channels by plan, documentation and training resources.</td></tr>
+        <tr><td>Scalability</td><td>Whether the CRM can support changes in your team, data or process.</td></tr>
       </tbody></table></div>
-    <p>Our <a href="/about/#research-process">research process</a> explains how we evaluate products. Use each CRM's "Best for" section to assess fit; the overall score is only one part of the decision.</p>
+    <p>My <a href="/about/#research-process">research process</a> explains my approach. Use each CRM's fit and limitations to build a shortlist, then test your own workflows.</p>
 
-    <h2 id="hubspot">1. HubSpot: best CRM for most businesses</h2>
-    <p><strong>Our score: 8.6 / 10.</strong> Salesforce and Pipedrive score higher, partly because HubSpot loses points for Professional plan pricing. HubSpot ranks first here because its free plan, ease of use, and combined marketing, sales, and service tools suit a wider range of businesses.</p>
+    <h2 id="hubspot">1. HubSpot: CRM for shared sales and marketing records</h2>
+    <p>HubSpot is a starting point for teams that want free tools and shared marketing, sales, and service records. Compare the Professional plan's price with the actual features your team needs.</p>
     <h3>Overview</h3>
     <p>HubSpot's Smart CRM is the foundation for Sales Hub, which includes tools for deal pipelines, meetings, calling, and forecasting. You can start with free tools and add marketing or service products later.</p>
     <p>Shared records can make handoffs easier within HubSpot. You'll still need to plan how any outside systems connect and which team owns the customer data.</p>
@@ -234,7 +259,7 @@ const structuredData = {
       <li><strong>Pipelines and deals.</strong> Up to 15 pipelines on Starter, 100 on Professional and 350 on Enterprise, counted across object types.</li>
       <li><strong>Sales automation.</strong> Starter allows up to 50 workflows with restricted triggers. Professional raises that to 300 fully customizable workflows.</li>
       <li><strong>Sequences.</strong> Available on Professional and Enterprise, with up to 500 and 1,000 email sends per user per day respectively.</li>
-      <li><strong>Calling.</strong> Included minutes rise by plan, from 500 to 3,000 to 12,000 minutes.</li>
+      <li><strong>Calling.</strong> Included minutes vary by plan. Check the current allowance and any additional charges in <a href="https://www.hubspot.com/pricing/sales" rel="noopener" target="_blank">HubSpot's Sales Hub pricing</a>.</li>
       <li><strong>Reporting.</strong> Dashboards scale from 10 on the free tools up to 100 on Enterprise, with custom reports and forecasting on Professional and up.</li>
       <li><strong>Lead scoring.</strong> Up to 5 scores on Professional and 10 on Enterprise.</li>
     </ul>
@@ -242,8 +267,8 @@ const structuredData = {
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Sales Hub plan</th><th scope="col">Listed price</th><th scope="col">Worth knowing</th></tr></thead>
       <tbody>
-        <tr><td>Free tools</td><td>$0</td><td>Free for up to 2 users, no credit card required.</td></tr>
-        <tr><td>Starter</td><td>$7 per seat per month promo, $20 regular listed rate</td><td>500 HubSpot Credits. HubSpot was advertising savings on Starter when we checked.</td></tr>
+        <tr><td>Free tools</td><td>$0</td><td>Free for up to 2 users, no credit card required, according to <a href="https://www.hubspot.com/pricing/crm" rel="noopener" target="_blank">HubSpot's free tools page</a> (accessed 2026).</td></tr>
+        <tr><td>Starter</td><td>$7 per seat per month promo, $20 regular listed rate</td><td>500 HubSpot Credits. HubSpot was advertising savings on Starter when I checked.</td></tr>
         <tr><td>Professional</td><td>$90 per seat per month (the page also lists $100)</td><td>Required one time Professional Onboarding fee of $1,500. 3,000 credits.</td></tr>
         <tr><td>Enterprise</td><td>$150 per seat per month</td><td>Sold through sales. 5,000 credits.</td></tr>
       </tbody></table></div>
@@ -262,10 +287,10 @@ const structuredData = {
       <li>Phone support only starts on Professional. Starter gets email support.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Small and midsize businesses that want one platform for marketing and sales, especially inbound led companies that will add Marketing Hub. Read our full <a href="/reviews/hubspot/">HubSpot review</a>, or see how it stacks up in <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>.</p>
+    <p>Small and midsize businesses that want one platform for marketing and sales, especially inbound led companies that will add Marketing Hub. Read my full <a href="/reviews/hubspot/">HubSpot review</a>, or see how it stacks up in <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>.</p>
 
-    <h2 id="salesforce">2. Salesforce: best CRM for complex and enterprise sales</h2>
-    <p><strong>Our score: 8.9 / 10.</strong> Salesforce offers extensive customization for complex sales processes. The trade-off is the cost and administration needed to configure and maintain it.</p>
+    <h2 id="salesforce">2. Salesforce: CRM for complex and enterprise sales</h2>
+    <p>Salesforce offers extensive customization for complex sales processes. The trade-off is the cost and administration needed to configure and maintain it.</p>
     <h3>Overview</h3>
     <p>Salesforce sells its CRM as suites for smaller teams and Sales Cloud editions for larger ones. In 2026 it renamed its main editions. Salesforce says Core replaces Enterprise Edition, Advanced replaces Unlimited, and Max replaces Agentforce 1. These editions bundle AI through Agentforce, Slack, Tableau Next and Premier Success support, with Flex Credits included for AI usage.</p>
     <p>For a small business, Starter Suite is the realistic entry point. It covers lead, account, contact and opportunity management, built in sales flows and lead routing, plus email marketing. Pro Suite adds more automation and customization, along with quoting and forecasting.</p>
@@ -274,7 +299,7 @@ const structuredData = {
       <li><strong>Deep customization.</strong> Custom objects, page layouts, record types, roles and permissions, plus the Lightning App Builder.</li>
       <li><strong>Forecasting and pipeline inspection.</strong> Advanced forecasting, pipeline inspection and opportunity scoring on Core and above.</li>
       <li><strong>Automation.</strong> Flow Builder, approval processes and flow orchestration options.</li>
-      <li><strong>AppExchange.</strong> The largest third party app marketplace in the CRM category.</li>
+      <li><strong>AppExchange.</strong> A marketplace for third party apps and integrations.</li>
       <li><strong>AI.</strong> Agentforce features for prospecting, lead nurture and pipeline management, included or available depending on edition.</li>
       <li><strong>Sandboxes.</strong> Partial and full sandboxes on higher editions, which matters for teams that test changes safely.</li>
     </ul>
@@ -301,15 +326,15 @@ const structuredData = {
     <ul>
       <li>Expensive once you move past the suites, and add-ons stack up fast.</li>
       <li>Steeper learning curve. Most teams need an admin or a partner.</li>
-      <li>Edition names and bundles changed in, so older guides and quotes may not match.</li>
+      <li>Edition names and bundles changed in 2026, so older guides and quotes may not match.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Midsize and enterprise sales teams with complex processes, and growing companies that know they will need deep customization later. Read our full <a href="/reviews/salesforce/">Salesforce review</a> and our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
+    <p>Midsize and enterprise sales teams with complex processes, and growing companies that know they will need deep customization later. Read my full <a href="/reviews/salesforce/">Salesforce review</a> and my <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
 
-    <h2 id="pipedrive">3. Pipedrive: best CRM for small sales teams</h2>
-    <p><strong>Our score: 8.7 / 10.</strong> Pipedrive centers on a visual deal pipeline and prompts sales teams to plan their next actions. It is worth considering if a straightforward pipeline is more important to you than a broad set of marketing tools.</p>
+    <h2 id="pipedrive">3. Pipedrive: CRM for sales pipelines</h2>
+    <p>Pipedrive centers on a visual deal pipeline and prompts sales teams to plan their next actions. It is worth considering if a straightforward pipeline is more important to you than a broad set of marketing tools.</p>
     <h3>Overview</h3>
-    <p>Pipedrive keeps things focused. You see your deals as cards moving across stages, you get reminded about the next step, and you don't wade through marketing menus you will never use. Pipedrive says more than 100,000 sales teams use it, and it connects to 500+ apps including Zapier, Zoom and Lemlist.</p>
+    <p>Pipedrive keeps things focused. You see your deals as cards moving across stages and can plan the next step. On its <a href="https://www.pipedrive.com/en/sales/sales-enablement/sales-enablement-software" rel="noopener" target="_blank">sales enablement page</a>, checked December 21, 2026, Pipedrive says more than 100,000 companies use it and lists over 500 integrations. Confirm the specific connections and plan you need before buying.</p>
     <p>Higher plans add email sequences, lead routing, custom scoring, contracts with e-signatures and account security controls. Its built in meeting intelligence, Pipedrive Nova, preps reps before meetings and suggests CRM updates afterward.</p>
     <h3>Key features</h3>
     <ul>
@@ -325,11 +350,11 @@ const structuredData = {
       <thead><tr><th scope="col">Plan</th><th scope="col">Billed annually</th><th scope="col">Per seat per month equivalent</th></tr></thead>
       <tbody>
         <tr><td>Lite</td><td>US$168 per seat per year</td><td>$14</td></tr>
-        <tr><td>Growth</td><td>US$468 per seat per year</td><td>$39</td></tr>
-        <tr><td>Premium (most popular)</td><td>US$708 per seat per year</td><td>$59</td></tr>
-        <tr><td>Ultimate</td><td>US$948 per seat per year</td><td>$79</td></tr>
+        <tr><td>Growth</td><td>US$288 per seat per year</td><td>$24</td></tr>
+        <tr><td>Premium (Pipedrive's most popular label)</td><td>US$588 per seat per year</td><td>$49</td></tr>
+        <tr><td>Ultimate</td><td>US$828 per seat per year</td><td>$69</td></tr>
       </tbody></table></div>
-    <p>Pipedrive says annual billing saves up to 42% compared with monthly, and it offers a free 14 day trial with no credit card. Prices exclude VAT. Watch the add-ons: LeadBooster starts at $32.50, Campaigns at $13.33, Projects at $16, Web Visitors at $41 and Smart Docs at $32.50. Pipedrive also says implementation is free on plans costing over $400 a year.</p>
+    <p>These Pipedrive annual plan prices were checked December 20, 2026. Confirm current trial terms, add-ons, taxes, implementation fees, and a final quote on the <a href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Pipedrive pricing page</a> before buying.</p>
     <h3>Pros</h3>
     <ul>
       <li>A visual deal board keeps pipeline stages and follow-up activities together.</li>
@@ -344,16 +369,16 @@ const structuredData = {
       <li>Useful features like lead capture and web visitor tracking cost extra, so the real price climbs.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Small to midsize sales led teams, agencies and service businesses that want a clean pipeline without a big setup project. Read our full <a href="/reviews/pipedrive/">Pipedrive review</a>.</p>
+    <p>Small to midsize sales led teams, agencies and service businesses that want a clean pipeline without a big setup project. Read my full <a href="/reviews/pipedrive/">Pipedrive review</a>.</p>
 
-    <h2 id="zoho-crm">4. Zoho CRM: best value for feature depth</h2>
-    <p><strong>Our score: 8.5 / 10.</strong> Zoho CRM offers a broad feature set at a lower price, with more configuration than some alternatives. It is worth considering when your team needs customization on a tight budget.</p>
+    <h2 id="zoho-crm">4. Zoho CRM: customization on a budget</h2>
+    <p>Zoho CRM offers customization options worth considering when your team needs to adapt its CRM. Compare configuration effort and your actual quote with alternatives.</p>
     <h3>Overview</h3>
     <p>Zoho CRM is part of a much bigger family of business apps. You can run it on its own, or bundle it into Zoho One, which Zoho lists from $30 per user per month for 50+ apps. For first timers moving off spreadsheets, Zoho also sells Bigin, a simpler pipeline CRM.</p>
     <p>Even the Standard edition includes multiple pipelines, sales forecasting, custom modules, built in calling and data enrichment. Professional adds process management, inventory, CPQ, customer portals and predictive intelligence. Enterprise brings multi team management, approval processes, a developer sandbox and extended AI through Zoho's assistant, Zia.</p>
     <h3>Key features</h3>
     <ul>
-      <li><strong>Free edition for 3 users</strong> with contact management, workflow automation, 10 email templates and 5,000 API calls per day.</li>
+      <li><strong>Free edition for 3 users.</strong> <a href="https://www.zoho.com/crm/zohocrm-pricing.html" rel="noopener" target="_blank">Zoho's pricing comparison</a> lists its free edition; check current automation, template and API limits before relying on them (accessed 2026).</li>
       <li><strong>Custom modules and fields</strong> from the Standard edition up.</li>
       <li><strong>Forecasting.</strong> 5 forecasts on Standard, 10 on Professional, 15 on Enterprise and 20 on Ultimate.</li>
       <li><strong>Reports.</strong> 100 custom reports on Standard, unlimited from Professional.</li>
@@ -361,7 +386,7 @@ const structuredData = {
       <li><strong>Zia AI.</strong> Predictions, email and call summaries, and AI agents on higher editions.</li>
     </ul>
     <h3>Pricing</h3>
-    <p>Zoho shows prices in local currency. From our location, the official comparison page listed Standard at ₹800, Professional at ₹1,400, Enterprise at ₹2,400 and Ultimate at ₹2,600 per user per month billed annually, with a free edition for up to 3 users. Several independent trackers report US pricing of about $14, $23, $40 and $52 per user per month billed annually. We could not confirm the US figures directly, so check <a href="https://www.zoho.com/crm/zohocrm-pricing.html" rel="noopener" target="_blank">Zoho's pricing page</a> from your own region.</p>
+    <p>Zoho shows prices in local currency. From my location, the official comparison page listed Standard at ₹800, Professional at ₹1,400, Enterprise at ₹2,400 and Ultimate at ₹2,600 per user per month billed annually, with a free edition for up to 3 users. Several independent trackers report US pricing of about $14, $23, $40 and $52 per user per month billed annually. I could not confirm the US figures directly, so check <a href="https://www.zoho.com/crm/zohocrm-pricing.html" rel="noopener" target="_blank">Zoho's pricing page</a> from your own region.</p>
     <p>Zoho says there are no long contracts. You pay monthly or yearly and can change plans anytime. Paid editions include Classic support, with paid support plans available for faster response.</p>
     <h3>Pros</h3>
     <ul>
@@ -377,10 +402,10 @@ const structuredData = {
       <li>Regional pricing makes it harder to compare at a glance.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Small and midsize businesses that want serious customization and automation on a budget, and companies already using other Zoho apps. We don't have a standalone Zoho review yet, so see our <a href="/reviews/">reviews hub</a> for the latest coverage.</p>
+    <p>Small and midsize businesses considering customization and automation, and companies already using other Zoho apps. See my <a href="/reviews/zoho-crm/">Zoho CRM review</a> for user permissions and implementation considerations.</p>
 
-    <h2 id="freshsales">5. Freshsales: best for built in calling and chat</h2>
-    <p><strong>Our score: 8.2 / 10.</strong> We picked Freshsales over monday CRM for the fifth spot for one practical reason. Its pricing is published clearly on the official page, and it offers a true sales CRM with chat, email and phone built in from the cheapest plan.</p>
+    <h2 id="freshsales">5. Freshsales: CRM with calling and chat</h2>
+    <p>Freshsales is worth considering for teams that want communication tools in their CRM. <a href="https://www.freshworks.com/crm/pricing/" rel="noopener" target="_blank">Freshworks lists chat, email and phone on Growth</a> (accessed December 2026); check calling charges and availability before deciding.</p>
     <h3>Overview</h3>
     <p>Freshsales is the CRM from Freshworks. It is designed for teams that want to talk to prospects across channels without bolting on separate tools. You get Kanban deal views, contact lifecycle stages, email templates and basic workflows on the entry plan. Pro adds deal insights, territory management and sales sequences. Enterprise adds forecasting insights, custom modules, a sandbox and audit logs.</p>
     <p>Freshworks also sells a Freddy AI Agent add-on for customer facing chatbots, priced per block of sessions. Freshworks says paid plans include 500 bot sessions once, to try it out.</p>
@@ -400,7 +425,7 @@ const structuredData = {
         <tr><td>Pro</td><td>$39 per user per month</td><td>Growing and midsize businesses</td></tr>
         <tr><td>Enterprise</td><td>$59 per user per month</td><td>Mid to large businesses</td></tr>
       </tbody></table></div>
-    <p>Add-ons include branded documents at $19 per user per month and the Freddy AI Agent at $49 per 100 sessions. Freshworks offers a 21 day free trial with full access. We didn't see a free plan on the pricing page when we checked, although some older articles still mention one.</p>
+    <p>Add-ons include branded documents at $19 per user per month and the Freddy AI Agent at $49 per 100 sessions. <a href="https://www.freshworks.com/crm/pricing/" rel="noopener" target="_blank">Freshworks' pricing page</a> described a 14 day trial when accessed in December 2026. Ask Freshworks which free options and trial terms apply to your account.</p>
     <h3>Pros</h3>
     <ul>
       <li>One of the lowest entry prices for a real sales CRM.</li>
@@ -411,22 +436,24 @@ const structuredData = {
     <ul>
       <li>Sales sequences and territory tools require the Pro plan.</li>
       <li>Smaller app ecosystem than HubSpot, Salesforce or Pipedrive.</li>
-      <li>No free plan listed, so you have 21 days to decide.</li>
+      <li>Trial time is limited; confirm current terms and free options with Freshworks.</li>
     </ul>
     <h3>Best for</h3>
-    <p>Small and midsize sales teams that do a lot of phone and chat outreach and want a low starting price. We don't have a standalone Freshsales review yet. Browse our <a href="/comparisons/">comparisons hub</a> for related head to heads.</p>
+    <p>Small and midsize sales teams that do a lot of phone and chat outreach and want a low starting price. I don't have a standalone Freshsales review yet. Browse my <a href="/comparisons/">comparisons hub</a> for related head to heads.</p>
 
     <h2 id="also-consider">Also worth a look</h2>
     <h3>ActiveCampaign</h3>
     <p>ActiveCampaign is a marketing automation platform first and a CRM second. Every plan includes contact profiles, custom fields and tags. Its Enhanced CRM, with pipelines, deal records, lead scoring and win probability, is an add-on available on the Plus, Pro and Enterprise plans, not Starter. Plans are priced by contact count, starting from 1,000 contacts, with 1 user on Starter and Plus, 3 on Pro and 5 on Enterprise. The pricing page loads prices dynamically, so check <a href="https://www.activecampaign.com/pricing" rel="noopener" target="_blank">ActiveCampaign's pricing</a> for your list size.</p>
-    <p>Choose it if email marketing and automation drive most of your revenue and your sales process is light. Read our <a href="/reviews/activecampaign/">ActiveCampaign review</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>.</p>
+    <p>Choose it if email marketing and automation drive most of your revenue and your sales process is light. Read my <a href="/reviews/activecampaign/">ActiveCampaign review</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>.</p>
     <h3>monday CRM</h3>
-    <p>monday CRM is a flexible, visual option for teams already using monday.com for projects. It is easy to customize with boards and automations. We couldn't verify current plan prices on the official page, which loads dynamically, so check <a href="https://monday.com/crm/pricing" rel="noopener" target="_blank">monday CRM pricing</a> directly. Pay attention to seat minimums and how seats are bundled before you compare it with per user tools.</p>
+    <p>monday CRM is a flexible, visual option for teams already using monday.com for projects. It is easy to customize with boards and automations. I couldn't verify current plan prices on the official page, which loads dynamically, so check <a href="https://monday.com/crm/pricing" rel="noopener" target="_blank">monday CRM pricing</a> directly. Pay attention to seat minimums and how seats are bundled before you compare it with per user tools.</p>
 
     <h2 id="buying-guide">How to choose CRM software</h2>
+    <p>New to CRM? Start with <a href="/blog/what-is-crm/">what CRM means</a> and <a href="/blog/crm-benefits/">CRM benefits</a>. For implementation, see the <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a> and <a href="/blog/crm-database-guide/">CRM database management guide</a>.</p>
+    <p>For the data and teams around the system, read my guides to <a href="/blog/customer-data-management/">customer data management</a>, <a href="/blog/crm-marketing-automation-integration/">CRM vs marketing automation</a>, and <a href="/blog/customer-retention-software/">customer retention software</a>.</p>
     <p>Start with a follow-up that currently gets lost. Who needs to see it, update it, and act on it? Use that workflow to test each CRM instead of comparing feature lists alone.</p>
     <p>Then calculate a full-year cost, including onboarding, and ask the people who will use the system to try it. You'll have a better view of both the bill and the work involved.</p>
-    <p>Once you have chosen a platform, use our <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a> to plan the data, pilot, training, and rollout. For the systems and handoffs around it, see our <a href="/blog/revops-tech-stack-guide/">RevOps tech stack guide</a> and <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment guide</a>.</p>
+    <p>Once you have chosen a platform, use my <a href="/blog/crm-implementation-checklist/">CRM implementation checklist</a> to plan the data, pilot, training, and rollout. For the systems and handoffs around it, see my <a href="/blog/revops-tech-stack-guide/">RevOps tech stack guide</a> and <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment guide</a>.</p>
     <h3>How to choose a CRM</h3>
     <ol class="steps">
       <li><strong>Write down your sales process.</strong> List your stages from first contact to closed deal. If a CRM can't model that simply, cross it off.</li>
@@ -449,7 +476,7 @@ const structuredData = {
     </ul>
     <h3>Pricing traps to watch for</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Trap</th><th scope="col">What it looks like</th><th scope="col">Where we saw it</th></tr></thead>
+      <thead><tr><th scope="col">Trap</th><th scope="col">What it looks like</th><th scope="col">Where I saw it</th></tr></thead>
       <tbody>
         <tr><td>Onboarding fees</td><td>A required one time setup fee on mid tier plans.</td><td>HubSpot Sales Hub Professional lists a $1,500 onboarding fee.</td></tr>
         <tr><td>Promo pricing</td><td>A low introductory price that rises later.</td><td>HubSpot Starter promotion at $7 per seat.</td></tr>
@@ -458,19 +485,24 @@ const structuredData = {
         <tr><td>Usage based AI</td><td>Credits or sessions that get consumed and billed.</td><td>HubSpot Credits, Salesforce Flex Credits, Freshworks Freddy sessions.</td></tr>
         <tr><td>Regional pricing</td><td>Different prices by country or currency.</td><td>Zoho CRM shows local currency by region.</td></tr>
       </tbody></table></div>
-    <p>Our rule of thumb is simple. Take the headline price, multiply by your user count, add every add-on you need, add any onboarding fee spread across 12 months, and only then compare tools.</p>
+    <p>My rule of thumb is simple. Take the headline price, multiply by your user count, add every add-on you need, add any onboarding fee spread across 12 months, and only then compare tools.</p>
     <h3>Team size scenarios</h3>
     <p><strong>Solo founder or 1 to 3 people.</strong> Start free. HubSpot's free tools cover 2 users and Zoho's free edition covers 3. If you only care about deals and follow ups, Pipedrive Lite at $14 per seat billed annually is a tidy upgrade.</p>
     <p><strong>Small team of 4 to 15.</strong> This is where the choice matters most. Pick HubSpot Starter if marketing and sales need to share data. Pick Pipedrive Growth if you are purely sales led and want sequences. Pick Freshsales Growth or Zoho Standard if budget is the main constraint.</p>
     <p><strong>Growing team of 15 to 50.</strong> You will want real automation, permissions and forecasting. HubSpot Professional, Pipedrive Premium, Zoho Professional or Enterprise, and Salesforce Pro Suite are the realistic options. Price each one at your year two headcount.</p>
-    <p><strong>Large team of 50 or more.</strong> If you manage complex territories or business units, compare Salesforce with HubSpot Enterprise against your reporting, permissions, and administration needs. Our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a> comparison explains the trade-offs.</p>
+    <p><strong>Large team of 50 or more.</strong> If you manage complex territories or business units, compare Salesforce with HubSpot Enterprise against your reporting, permissions, and administration needs. My <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a> comparison explains the trade-offs.</p>
+
+    <h2 id="cloud-crm">What should you check in a cloud CRM?</h2>
+    <p>A cloud CRM is hosted by a provider and accessed over a network. Compare the service agreement, access controls, data export options, and support arrangements as well as the sales features.</p>
+    <p>Ask what happens when the service or an integration is unavailable. Find out how administrators can restrict access, review changes, and recover records, then test the export with a representative sample before committing. A cloud service does not remove your team's responsibility for permissions or data quality.</p>
+    <p>Check how the provider handles your location and contract requirements. Involve your security and privacy owners when assessing storage, subprocessors, backups, and deletion. The answers may differ by product and plan.</p>
 
     <h2 id="faq">Frequently asked questions</h2>
     <div class="faq">
       <details><summary>Which CRM software is best?</summary><p>HubSpot's free plan and combined marketing, sales, and service tools make it a practical starting point for many small and midsize businesses. Salesforce suits complex sales operations, while Pipedrive focuses on pipeline management.</p></details>
       <details><summary>What is the best free CRM?</summary><p>HubSpot and Zoho offer free CRM options with different user and feature limits. Compare the records, automation, templates, and branding your team needs, then confirm current terms before signing up.</p></details>
       <details><summary>How much does CRM software cost?</summary><p>Entry level paid CRM plans usually cost between about $9 and $25 per user per month on annual billing. Mid tier plans with real automation tend to sit between roughly $39 and $100 per user per month, and enterprise editions can run from about $150 to $550 per user per month. Always check the vendor page, because promotions and regional pricing change often.</p></details>
-      <details><summary>Is HubSpot or Salesforce better?</summary><p>HubSpot is better if you want fast setup, an easy interface and marketing tools built in. Salesforce is better if you need deep customization, complex territories and forecasting, or you have admins or a partner to configure it. Our <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a> covers this in detail.</p></details>
+      <details><summary>Is HubSpot or Salesforce better?</summary><p>HubSpot is better if you want fast setup, an easy interface and marketing tools built in. Salesforce is better if you need deep customization, complex territories and forecasting, or you have admins or a partner to configure it. My <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a> covers this in detail.</p></details>
       <details><summary>What is the easiest CRM to use?</summary><p>Pipedrive's visual deal board is worth trying if your main task is managing a sales pipeline. HubSpot may suit you if sales also needs to share records with marketing and service. Ask the people who will use either system to test their daily tasks.</p></details>
       <details><summary>Do small businesses need a CRM?</summary><p>A CRM can help when people share customer conversations or follow-ups are getting lost across inboxes and spreadsheets. A small team with a simple, reliable process may not need one yet. Compare the cost and setup work with the problem you want to solve.</p></details>
       <details><summary>Can I switch CRM later?</summary><p>Yes. Every CRM on this list supports CSV import and export, and several offer migration help. Switching is still work, so choose a CRM that can handle where your team will be in two to three years, not just today.</p></details>
@@ -483,15 +515,15 @@ const structuredData = {
       <tbody>
         <tr><td>A small business that wants one platform for marketing and sales</td><td><a href="/reviews/hubspot/">HubSpot</a></td><td>Free start, easy to learn, shared customer record.</td></tr>
         <tr><td>A large or complex sales organization</td><td><a href="/reviews/salesforce/">Salesforce</a></td><td>Deepest customization, forecasting and ecosystem.</td></tr>
-        <tr><td>A sales led team that wants a clean pipeline</td><td><a href="/reviews/pipedrive/">Pipedrive</a></td><td>Fastest daily workflow and transparent pricing.</td></tr>
-        <tr><td>On a tight budget but need customization</td><td>Zoho CRM</td><td>Most features per dollar, free edition for 3 users.</td></tr>
+        <tr><td>A sales led team that wants a clean pipeline</td><td><a href="/reviews/pipedrive/">Pipedrive</a></td><td>Visual pipeline and published pricing.</td></tr>
+        <tr><td>On a tight budget but need customization</td><td>Zoho CRM</td><td>Customization options and a free edition for 3 users.</td></tr>
         <tr><td>A phone and chat heavy sales team</td><td>Freshsales</td><td>Built in calling and chat from $9 per user.</td></tr>
         <tr><td>A marketing led business with a light sales process</td><td><a href="/reviews/activecampaign/">ActiveCampaign</a></td><td>Strong automation with CRM add-ons when needed.</td></tr>
       </tbody></table></div>
-    <p>Still deciding? Try the same pipeline and report in two shortlisted tools using an appropriately protected sample. Ask the people who will maintain the records what worked, then compare the full cost. For other categories, browse our <a href="/best-tools/">buying guides</a>.</p>
+    <p>Still deciding? Try the same pipeline and report in two shortlisted tools using an appropriately protected sample. Ask the people who will maintain the records what worked, then compare the full cost. For other categories, browse my <a href="/best-tools/">buying guides</a>.</p>
 
     <h2 id="sources">Sources</h2>
-    <p>Pricing checked November 2026 on the official vendor pages below. Prices can change at any time, so confirm on the vendor site before you buy.</p>
+    <p>Some prices and plan details still need verification. Check the official vendor pages below and request current quotes before buying.</p>
     <ul>
       <li><a href="https://www.hubspot.com/pricing/sales" rel="noopener" target="_blank">HubSpot Sales Hub pricing</a></li>
       <li><a href="https://www.hubspot.com/pricing/crm" rel="noopener" target="_blank">HubSpot free tools and CRM pricing</a></li>
@@ -502,15 +534,16 @@ const structuredData = {
       <li><a href="https://www.activecampaign.com/pricing" rel="noopener" target="_blank">ActiveCampaign pricing</a></li>
     </ul>
 
+    <AuthorBio />
     <h2 id="related">Related</h2>
-    <p>If overlapping platforms are creating extra work, use our <a href="/blog/martech-consolidation-strategy/">MarTech consolidation guide</a> to evaluate migration risks and costs.</p>
+    <p>If overlapping platforms are creating extra work, use my <a href="/blog/martech-consolidation-strategy/">MarTech consolidation guide</a> to evaluate migration risks and costs.</p>
     <p>For customer data and sales workflows, read about <a href="/blog/customer-lifetime-value-prediction/">customer lifetime value prediction</a>, <a href="/blog/sales-enablement-martech-alignment/">sales enablement handoffs</a>, and <a href="/blog/digital-experience-platforms/">digital experience platforms</a>.</p>
-    <p>For connecting customer records and marketing workflows, read our <a href="/blog/crm-marketing-automation-integration/">CRM and marketing automation integration guide</a>.</p>
-    <p>For sales teams weighing outbound communication tools, see our <a href="/reviews/close-crm/">Close CRM review</a>, <a href="/comparisons/close-vs-pipedrive/">Close vs Pipedrive comparison</a>, and <a href="/comparisons/pipedrive-vs-hubspot/">Pipedrive vs HubSpot comparison</a>.</p>
+    <p>For connecting customer records and marketing workflows, read my <a href="/blog/crm-marketing-automation-integration/">CRM and marketing automation integration guide</a>.</p>
+    <p>For sales teams weighing outbound communication tools, see my <a href="/reviews/close-crm/">Close CRM review</a>, <a href="/comparisons/close-vs-pipedrive/">Close vs Pipedrive comparison</a>, and <a href="/comparisons/pipedrive-vs-hubspot/">Pipedrive vs HubSpot comparison</a>.</p>
     <div class="grid grid--3">
       <div class="card"><span class="tag tag--compare">Comparison</span><h3><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3><p>Which CRM fits your team, budget and sales process.</p></div>
-      <div class="card"><span class="tag tag--review">Review</span><h3><a href="/reviews/pipedrive/">Pipedrive review</a></h3><p>Our full verdict on the pipeline first CRM for small teams.</p></div>
-      <div class="card"><span class="tag tag--review">Review</span><h3><a href="/reviews/hubspot/">HubSpot review</a></h3><p>Plans, pricing, pros and cons of our top CRM pick.</p></div>
+      <div class="card"><span class="tag tag--review">Review</span><h3><a href="/reviews/pipedrive/">Pipedrive review</a></h3><p>My full verdict on the pipeline first CRM for small teams.</p></div>
+      <div class="card"><span class="tag tag--review">Review</span><h3><a href="/reviews/hubspot/">HubSpot review</a></h3><p>Plans, pricing, pros and cons of my top CRM pick.</p></div>
     </div>
   </article>
 </div>

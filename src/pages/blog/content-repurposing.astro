@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Repurposing: A Practical Guide for Marketers";
 const description = "Learn how to repurpose content across channels without losing context, repeating outdated claims, or creating more work than your team can maintain.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content repurposing</span></nav>
  <span class="eyebrow">Content operations</span>
  <h1>Content repurposing: turn useful work into useful formats</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Content repurposing means adapting an existing idea or asset for a different reader, format, or task. It can extend the usefulness of work you have already researched, but only if each new version keeps the evidence, context, permissions, and practical answer that made the original worth sharing.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -44,7 +47,7 @@ const structuredData = {
   <h2 id="definition">What is content repurposing, and when is it worth doing?</h2>
  <p>Repurposing takes a useful piece of material and changes it to help someone in a different context. A recorded product discussion might become an implementation checklist; a research report might become an article explaining one finding; an answer from a support team might become a short tutorial.</p>
  <p>The change should serve the reader, not just fill another publishing slot. Someone reading a checklist may need to assign owners and spot missing inputs. Someone watching a short demonstration needs to see the action and understand what happens if a step fails. Neither needs a transcript pasted into a new container.</p>
- <p>Republishing is different: you share the same asset again. Refreshing updates the original. Syndication distributes an existing piece through another publication, usually under agreed terms. A project may use more than one of these approaches, but each raises different questions about editing, ownership, and measurement. Our <a href="/blog/content-syndication/">content syndication guide</a> covers the distribution agreement; this guide focuses on adapting the material.</p>
+ <p>Republishing is different: you share the same asset again. Refreshing updates the original. Syndication distributes an existing piece through another publication, usually under agreed terms. A project may use more than one of these approaches, but each raises different questions about editing, ownership, and measurement. My <a href="/blog/content-syndication/">content syndication guide</a> covers the distribution agreement; this guide focuses on adapting the material.</p>
  <p>Repurposing is useful when the original has reliable substance and a second format answers a real need. It is less useful when the source is inaccurate, the audience cannot act on the extracted idea, or the team has no capacity to update the new versions. In those cases, repair the original or choose a more useful project.</p>
 
  <h2 id="selection">How do you choose an asset to repurpose?</h2>
@@ -71,7 +74,7 @@ const structuredData = {
  <tr><td>Customer story</td><td>Evaluate relevance</td><td>Approved quotation and a concise case summary</td><td>Customer approval, timeframe, and limits on the result</td></tr>
  </tbody></table></div>
  <p>A format also creates obligations. A video needs sound, visuals, captions, and a way to correct outdated frames. A downloadable worksheet needs a clear owner and version. An article needs maintenance and links that continue to work. Factor these obligations into the choice instead of comparing only the initial production effort.</p>
- <p>If the goal is to help more people discover an existing guide, start with a short, useful introduction in the channel they already use. If the goal is to help an operations team complete a task, a checklist may be more helpful than a teaser. Our <a href="/blog/content-distribution-strategy/">content distribution guide</a> helps you decide where the finished asset belongs.</p>
+ <p>If the goal is to help more people discover an existing guide, start with a short, useful introduction in the channel they already use. If the goal is to help an operations team complete a task, a checklist may be more helpful than a teaser. My <a href="/blog/content-distribution-strategy/">content distribution guide</a> helps you decide where the finished asset belongs.</p>
 
  <h2 id="example">What does a repurposing project look like in practice?</h2>
  <p>Imagine a fictional CRM integration vendor that hosted a discussion about contact synchronization. Attendees asked how to avoid overwriting fields, who should resolve duplicates, and how to identify a failed sync. The original recording answers those questions, but the answers are scattered across the conversation.</p>
@@ -103,7 +106,7 @@ const structuredData = {
  <h2 id="measurement">How do you know whether repurposing was worthwhile?</h2>
  <p>Agree on a purpose before publishing. A support-oriented checklist might aim to reduce repeated clarification or help a customer complete setup; a social post might help readers find a detailed guide. Choose a signal that fits that purpose, and record its limits.</p>
  <p>Possible signals include relevant visits, completion of a next step, feedback from support or sales, questions that remain unanswered, and the time needed to maintain the adaptation. For an internal resource, ask whether colleagues can find and use the current version. A popular post that creates the wrong expectation can be a poor result despite receiving attention.</p>
- <p>Track links consistently when your analytics setup and privacy rules allow it. Our <a href="/blog/utm-campaign-tracking-guide/">UTM tracking guide</a> explains a naming approach. Remember that not every interaction is observable: people share links privately, switch devices, or decline tracking. A visit or conversion associated with content does not prove that the content caused the outcome.</p>
+ <p>Track links consistently when your analytics setup and privacy rules allow it. My <a href="/blog/utm-campaign-tracking-guide/">UTM tracking guide</a> explains a naming approach. Remember that not every interaction is observable: people share links privately, switch devices, or decline tracking. A visit or conversion associated with content does not prove that the content caused the outcome.</p>
  <p>Review the total cost as well as the visible activity. Include review, captioning, approvals, corrections, and future updates. If an adaptation took substantial effort but did not solve a meaningful reader problem, revise the approach or retire it instead of automatically producing another version.</p>
  <p>Use the <a href="/blog/content-marketing-measurement/">content measurement guide</a> for a broader measurement plan and the <a href="/blog/content-marketing-roi/">content ROI guide</a> for estimating financial return with stated assumptions.</p>
 
@@ -127,6 +130,7 @@ const structuredData = {
  <li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li>
  <li><a href="https://www.w3.org/WAI/media/av/">W3C WAI: making audio and video media accessible</a>.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

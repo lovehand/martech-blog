@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Writing Tips for Marketers: Write Clearer Copy";
 const description = "Improve marketing content with practical writing and editing techniques for clearer answers, stronger evidence, useful examples, and accessible pages.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-04", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: "2026-12-04", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
  ]
 };
@@ -25,8 +27,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Content writing tips for marketers</span></nav>
  <span class="eyebrow">Content writing</span>
  <h1>Content writing tips for marketers: make the answer clear</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Good marketing writing helps a reader understand a problem and decide what to do next. Start with their question, answer it directly, and support the answer with evidence and useful examples. Then edit for clarity, accuracy, and the conditions that could change the advice.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -46,7 +49,7 @@ const structuredData = {
  <p>Identify the reader's starting point. A marketing operations specialist may already know what a field mapping is, while a business owner may need a short explanation. Do not remove necessary detail to make a page sound simple; define the term and then show why it matters.</p>
  <p>Decide what the page can support with evidence. If you cannot verify a vendor's price or feature, do not build the argument around it. If you have an approved customer story, explain its actual context rather than treating one result as a guarantee for everyone.</p>
  <p>Finally, identify a useful next step. It might be a related guide, a checklist, a conversation with a technical owner, or a request to compare options. The next step should follow from the answer, not appear as an unrelated sales message.</p>
- <p>If you are planning an entire program rather than editing one piece, use our <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. For a first asset, the <a href="/blog/content-creation-for-beginners/">beginner's content creation guide</a> covers the wider process.</p>
+ <p>If you are planning an entire program rather than editing one piece, use my <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a>. For a first asset, the <a href="/blog/content-creation-for-beginners/">beginner's content creation guide</a> covers the wider process.</p>
 
  <h2 id="answer">How do you answer a question without making readers wait?</h2>
  <p>Put the answer near the question. If the heading asks how to choose a format, begin with the decision criteria: the reader's task, evidence, accessibility needs, and maintenance effort. The following paragraphs can explain each criterion and show a practical example.</p>
@@ -115,12 +118,13 @@ const structuredData = {
  <p>Spelling and grammar tools can catch errors; a writing assistant can suggest a structure or a shorter sentence. Treat those suggestions as proposals. They may change a qualification, remove an important distinction, invent a source, or produce copy that sounds fluent while saying very little.</p>
  <p>Use only tools and inputs permitted by your organization's data policies. Customer conversations, internal roadmaps, and unpublished research may require special handling. When permission to enter the material is unclear, do not upload it until the responsible owner resolves the question.</p>
  <p>Check generated statements against the actual source, not against another generated summary. Confirm quotations word for word and verify permission. If the tool adds a result or a product capability that the source does not support, remove it.</p>
- <p>Finish by reading the piece as the person who needs the answer. Can they identify the decision, understand the limits, and take a sensible next step? If not, revise the substance before polishing the tone. Our <a href="/blog/content-marketing-measurement/">content measurement guide</a> can help you learn whether the published answer serves its intended task.</p>
+ <p>Finish by reading the piece as the person who needs the answer. Can they identify the decision, understand the limits, and take a sensible next step? If not, revise the substance before polishing the tone. My <a href="/blog/content-marketing-measurement/">content measurement guide</a> can help you learn whether the published answer serves its intended task.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: creating helpful, reliable, people-first content</a>.</li><li><a href="https://www.w3.org/WAI/fundamentals/accessibility-principles/">W3C WAI: accessibility principles</a>.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

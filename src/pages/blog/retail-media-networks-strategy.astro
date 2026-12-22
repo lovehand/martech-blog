@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Retail Media Networks: Planning and Measuring Campaigns";
 const description = "Plan retail media campaigns with clear objectives, placement checks, attribution windows, incrementality, data access, and a realistic operating budget.";
@@ -7,7 +9,7 @@ const canonical = "https://martech.blog/blog/retail-media-networks-strategy/";
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article",
  headline: "Retail media networks: how to plan and measure a campaign", description,
- mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-01",
+ mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -17,8 +19,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Retail media networks</span></nav>
  <span class="eyebrow">Paid media</span>
  <h1>Retail media networks: how to plan and measure a campaign</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A retailer reports strong advertising sales, but your team can't tell how many purchases would have happened anyway. Retail media networks offer advertising around shopping experiences. To evaluate them, separate reported attribution from incremental impact and check the cost, placement, and data behind each result.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -38,7 +41,7 @@ const structuredData = {
  <p>An advertiser might promote a product in search results, sponsor a display placement, or use a retailer's audience to reach shoppers elsewhere. The network may report ad exposure and sales associated with the campaign under its own attribution rules.</p>
  <p>Access to shopping data can help a brand understand a campaign, but it does not automatically show why someone purchased. A person who saw an ad may already have intended to buy the product.</p>
  <p>Retail media also involves merchandising. If the advertised item is unavailable, the product page is inaccurate, or delivery is not offered in a region, an ad cannot fix the underlying customer experience.</p>
- <p>This guide provides a planning framework, not a ranking of networks or a claim that we tested them. Our <a href="/best-tools/analytics-attribution/">analytics guide</a> covers broader measurement tools, and the <a href="/reviews/semrush/">Semrush review</a> provides context on a different marketing research product.</p>
+ <p>This guide provides a planning framework, not a ranking of networks or a claim that I tested them. My <a href="/best-tools/analytics-attribution/">analytics guide</a> covers broader measurement tools, and the <a href="/reviews/semrush/">Semrush review</a> provides context on a different marketing research product.</p>
  <p>Before investing, ask the retailer to explain where ads appear, how sales are attributed, what data is available, and whether a credible comparison is possible. Record the answers in writing so the team can compare proposals on the same basis.</p>
 
  <h2 id="objective">Which objective should you choose?</h2>
@@ -71,7 +74,7 @@ const structuredData = {
  <p>Check the unit of analysis. A retailer may report at household, account, device, or transaction level. Those units are not interchangeable, and an account may be used by more than one person.</p>
  <p>Review permitted uses, access, retention, and any restrictions on combining retailer information with other data. Work with privacy and legal specialists because rules and contractual obligations vary by market and purpose.</p>
  <p>Ask what happens when an audience member changes a relevant preference. The network and advertiser should be able to explain which systems receive the update and how it affects future activity.</p>
- <p>Don't assume that a data clean room makes every use permissible or eliminates all re-identification risk. Our <a href="/blog/reverse-etl-and-data-clean-rooms/">clean rooms guide</a> explains why purpose, access, and permitted outputs still matter.</p>
+ <p>Don't assume that a data clean room makes every use permissible or eliminates all re-identification risk. My <a href="/blog/reverse-etl-and-data-clean-rooms/">clean rooms guide</a> explains why purpose, access, and permitted outputs still matter.</p>
  <p>For aggregate reports, ask about thresholds, missing data, and suppression. A small audience may not produce a usable breakdown, and a report with limited visibility should not be treated as a complete picture of every shopper.</p>
 
  <h2 id="budget">How do you plan a realistic budget?</h2>
@@ -97,7 +100,7 @@ const structuredData = {
  <p>Compare reports on a common basis where the data permits it. Record the reporting period, spend, product scope, attribution window, interaction type, and whether returns or cancellations are included.</p>
  <p>The <a href="https://www.iab.com/wp-content/uploads/2024/01/IAB_Retail_Media_Measurement_Guidelines_January2024.pdf">IAB and MRC retail media measurement guidelines</a> discuss disclosure and comparability of measurement. They are industry guidance, not a guarantee that every network uses the same method.</p>
  <p>Ask for enough detail to reconcile the report with your internal data, subject to privacy and contract limits. If the network cannot provide a requested breakdown, document the gap rather than filling it with an unsupported assumption.</p>
- <p>Our <a href="/blog/marketing-attribution-models/">attribution models guide</a> explains why assigning credit differs from measuring the effect of an intervention.</p>
+ <p>My <a href="/blog/marketing-attribution-models/">attribution models guide</a> explains why assigning credit differs from measuring the effect of an intervention.</p>
 
  <h2 id="incrementality">How can you test incremental impact?</h2>
  <p>Incrementality asks what changed because of the campaign compared with what would have happened without it. A credible answer needs a comparison that accounts for differences between the exposed and unexposed conditions.</p>
@@ -105,7 +108,7 @@ const structuredData = {
  <p>Agree on the outcome and analysis plan before the campaign. Define the product scope, period, minimum useful effect, and treatment of returns. A test chosen only after seeing the report can produce a misleading story.</p>
  <p>Ask whether the retailer can provide the data needed to evaluate the design and whether independent review is possible. A label such as “incremental” is not enough without the method and assumptions.</p>
  <p>Report uncertainty and practical significance. A test may be inconclusive if the audience or number of purchases is too small. The team should not convert an uncertain result into a precise promise for the next campaign.</p>
- <p>Include margin and operating costs in the business decision. Even a positive incremental sales estimate may not justify the spend if the contribution after relevant costs is insufficient. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> covers experiment planning in more detail.</p>
+ <p>Include margin and operating costs in the business decision. Even a positive incremental sales estimate may not justify the spend if the contribution after relevant costs is insufficient. My <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> covers experiment planning in more detail.</p>
 
  <h2 id="operations">Who should operate and review the campaign?</h2>
  <p>Name an owner for budget, creative, product information, inventory, data, and measurement. One person should coordinate the decision when these responsibilities sit in different teams or agencies.</p>
@@ -138,6 +141,7 @@ const structuredData = {
  <li><a href="https://www.mediaratingcouncil.org/standards-and-guidelines">Media Rating Council: standards and guidelines</a>, for media measurement resources.</li>
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO: data minimisation</a>, for limiting data use to an appropriate purpose.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

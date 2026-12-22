@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Global Content Strategy: Plan and Localize for Each Market";
 const description = "Build a global content strategy that selects markets, adapts useful content, coordinates local reviews, and measures results without losing context.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Global content strategy</span></nav>
  <span class="eyebrow">Content strategy</span>
  <h1>Global content strategy: make each market's version useful</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A global content strategy balances a shared message with the information people need in each market. Choose the audiences you can support, adapt the answer rather than just translating words, and give local reviewers authority to correct the details before readers encounter an offer that doesn't fit.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -83,7 +86,7 @@ const structuredData = {
 
  <h2 id="distribution">How should distribution differ by market?</h2>
  <p>Use channels the intended audience can access and that your team can support. A local partner might share an explanatory guide, a customer team might include it in onboarding, or a newsletter might introduce it to subscribers who have chosen to receive relevant messages. Verify permissions and the destination before adapting a global campaign.</p>
- <p>Give each channel an appropriate next step. A social post may need one clear question and a link, while an email can explain why the resource is relevant to that subscriber. If a local landing page or support route does not exist, do not send readers to a form that cannot handle their request. Our <a href="/blog/content-distribution-strategy/">content distribution guide</a> covers channel planning and ownership.</p>
+ <p>Give each channel an appropriate next step. A social post may need one clear question and a link, while an email can explain why the resource is relevant to that subscriber. If a local landing page or support route does not exist, do not send readers to a form that cannot handle their request. My <a href="/blog/content-distribution-strategy/">content distribution guide</a> covers channel planning and ownership.</p>
  <p>Coordinate timing with local reviewers and service teams. An announcement about a new feature should not go out before the local team has confirmed availability and can answer follow-up questions. Keep approved copies and expiry dates visible so old messages do not continue circulating after the offer changes.</p>
 
  <h2 id="example">What might a small global launch look like?</h2>
@@ -102,6 +105,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://contentmarketinginstitute.com/strategy-planning/write-one-page-content-marketing-strategy">Content Marketing Institute: One-page content marketing strategy</a>, January 16, 2025; accessed December 5.</li><li><a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites">Google Search Central: Managing multi-regional and multilingual sites</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google Search Central: Localized versions of your pages</a>, accessed December 5.</li><li><a href="https://www.w3.org/International/questions/qa-html-language-declarations">W3C: Language declarations in HTML</a>, accessed December 5.</li><li><a href="https://www.w3.org/WAI/tips/writing/">W3C: Writing for web accessibility</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

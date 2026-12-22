@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Generative Engine Optimization (GEO): A Practical Guide";
-const description = "Understand generative engine optimization, what Google says about AI search, and how to improve content and measure visibility without chasing shortcuts.";
+const description = "Learn what generative engine optimization means and how to improve content and measure AI search visibility.";
 const canonical = "https://martech.blog/blog/generative-engine-optimization-geo/";
 const structuredData = {
  "@context": "https://schema.org",
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-11-30",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -23,8 +25,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">Generative engine optimization</span></nav>
  <span class="eyebrow">Search and content</span>
  <h1>Generative engine optimization: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">Generative engine optimization, or GEO, describes work intended to make content useful and discoverable in AI-generated search experiences. It is not a guaranteed way to earn a citation. For Google, the foundations are familiar: accessible pages, helpful content, and accurate information.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div>
  </section>
  <div class="container article-layout">
@@ -51,6 +54,7 @@ const structuredData = {
  <p>That change gives publishers a reasonable question: can a person discover our work when an answer is assembled from multiple sources? It does not give anyone outside a platform a reliable formula for inclusion. Systems differ in how they retrieve information, which sources they use, and how they display links. An answer can also vary by wording, location, time, or product settings.</p>
  <p>For Google Search, the company says its normal search fundamentals remain relevant to AI Overviews and AI Mode. Pages need to meet Search's technical requirements and be eligible for a snippet; Google's newer guidance also points site owners to the generative AI features setting in Search Console. Eligibility is not a promise that a page will be indexed, cited, or shown for a particular query. See <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google's guide for generative AI search</a>.</p>
  <p>That is Google-specific guidance. A separate assistant or search provider may have different access controls and documentation. Do not assume a recommendation for one service applies to every model, crawler, or answer format.</p>
+ <p>Merchants can also review <a href="/blog/ai-shopping-agents-marketing/">product feeds and AI shopping experiences</a> for product-specific considerations.</p>
  <div class="callout"><p><strong>Reviewing page titles and descriptions?</strong> Try the <a href="/tools/serp-title-meta-pixel-checker/">SERP title and meta pixel checker</a> for an illustrative search snippet preview. It does not predict AI citations or guarantee search appearance.</p></div>
 
  <h2 id="differences">How do GEO, AEO, and SEO differ?</h2>
@@ -69,7 +73,7 @@ const structuredData = {
 
  <h2 id="access">Start with access, indexing, and controls</h2>
  <p>Before rewriting an article for AI search, check whether the intended page can be discovered. Follow a link to it from a relevant page on your site, inspect its canonical URL, and verify that the important content is available in the rendered page. A sitemap can help search engines discover URLs, but including a URL in one does not force indexing.</p>
- <p>In Google Search Console, inspect an individual URL when you need to understand its indexing status. Look at the reported canonical, crawl information, and any relevant indexing or preview restrictions. If the page is not indexed, investigate the reason before assuming that a change to the writing will solve the issue. Our <a href="/blog/google-search-console-monthly-review/">monthly Search Console review</a> explains how to turn those reports into an investigation.</p>
+ <p>In Google Search Console, inspect an individual URL when you need to understand its indexing status. Look at the reported canonical, crawl information, and any relevant indexing or preview restrictions. If the page is not indexed, investigate the reason before assuming that a change to the writing will solve the issue. My <a href="/blog/google-search-console-monthly-review/">monthly Search Console review</a> explains how to turn those reports into an investigation.</p>
  <p>Check controls deliberately rather than removing them all. A <code>noindex</code> directive can be appropriate for a page you do not want in search results. Snippet controls can limit what Google displays, and restrictions on crawling affect what a crawler can retrieve. Those choices can affect visibility, but they may also reflect a legitimate privacy, contractual, or editorial decision.</p>
  <p>Google distinguishes Search controls from Google-Extended, which relates to some of its other AI uses. Read the current <a href="https://developers.google.com/search/docs/appearance/ai-features">AI features documentation</a> and the linked crawler guidance before changing a rule. Different providers have their own crawlers and policies; check each provider's documentation and test the result after a change.</p>
  <p>Also consider what happens at the hosting layer. An aggressive firewall rule might challenge legitimate crawlers while protecting the site from abusive traffic. Ask the person responsible for the CDN or server to investigate a specific access problem; do not disable security controls broadly just because a visibility tool reports a possible issue.</p>
@@ -104,13 +108,13 @@ const structuredData = {
  <p>Decide what you are trying to learn before choosing a dashboard. A publisher might track whether high-priority pages receive relevant search visits, whether important claims are represented accurately in sampled answers, and whether visitors reach a useful next step. Those are different measures and should not be combined into a single “AI score” without explaining what it means.</p>
  <p>Google says traffic from links in its AI features is included in Search Console's overall Web search reporting. That means the report is useful for overall search trends, but it should not automatically be interpreted as a complete, separate count of AI Overview or AI Mode citations. Use the current reporting documentation to understand how impressions, positions, and clicks are counted.</p>
  <p>A manual review can add context. Choose a small set of real customer questions, record the date, product, location, and wording, and inspect whether the answer links to your page or describes your business accurately. Repeat with the same conditions where possible. One result is a snapshot, not a representative market share, and repeated prompting can produce different answers.</p>
- <p>For site outcomes, use an analytics system to examine landing pages and actions that matter to your organization. Referral labels may be incomplete or change over time, and some visits may not identify their source reliably. Do not present a referral report as the total number of people influenced by an AI answer. For the limits of assigning credit, see our <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a>.</p>
+ <p>For site outcomes, use an analytics system to examine landing pages and actions that matter to your organization. Referral labels may be incomplete or change over time, and some visits may not identify their source reliably. Do not present a referral report as the total number of people influenced by an AI answer. For the limits of assigning credit, see my <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a>.</p>
  <p>Record the changes you make and compare a sensible period before and after, while noting other campaigns, site changes, and reporting gaps. If a page improves and traffic rises, that is a reason to investigate; it is not proof that one paragraph caused the increase. For a meaningful causal claim, the team needs a suitable comparison or experiment.</p>
 
  <h2 id="tools">How should you evaluate GEO tools or agencies?</h2>
  <p>Begin with the job you need done. A crawler can identify broken links; a content workflow tool may help manage reviews; a monitoring product may sample generated answers. These are different capabilities. Ask what is observed directly, what is estimated, which platforms and locations are covered, and how frequently the product collects results.</p>
  <p>Request a sample report using questions your customers actually ask. Can you inspect the underlying response and date? Does the tool distinguish a link from an unlinked mention? Does it show uncertainty or merely turn a small sample into a precise-looking percentage? Ask how it handles personalized results, inconsistent answers, and changes in the services being monitored.</p>
- <p>Compare the cost with the work your team can act on. A visibility alert is less useful if nobody can investigate the source of a wrong claim or update the relevant page. Include usage limits, seats, exports, data terms, and the time needed to review results. Our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> and <a href="/reviews/semrush/">Semrush review</a> provide broader context; verify a product's current AI-monitoring capabilities and pricing before buying.</p>
+ <p>Compare the cost with the work your team can act on. A visibility alert is less useful if nobody can investigate the source of a wrong claim or update the relevant page. Include usage limits, seats, exports, data terms, and the time needed to review results. My <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> and <a href="/reviews/semrush/">Semrush review</a> provide broader context; verify a product's current AI-monitoring capabilities and pricing before buying.</p>
  <p>Be wary of guarantees. An agency can promise a defined deliverable, such as a technical audit or a set of reviewed pages. It cannot honestly guarantee that an independent search system will cite a page, rank it first, or generate a specific answer. Ask for the proposed work, evidence, and reporting method in writing.</p>
 
  <h2 id="mistakes">Common mistakes</h2>
@@ -136,6 +140,7 @@ const structuredData = {
  <li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: helpful, reliable, people-first content</a></li>
  <li><a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies">Google Search Central: structured data guidelines</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

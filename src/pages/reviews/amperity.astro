@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/reviews/amperity/";
@@ -23,27 +27,33 @@ const structuredData = {
   description,
   mainEntityOfPage: canonical,
   datePublished: "2026-12-03",
-  dateModified: "2026-12-03",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   about: { "@type": "Thing", name: "Amperity Stitch" }
 };
 ---
 <BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
-  <section class="page-hero"><div class="container">
+  <section class="page-hero article-hero">
+  <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Amperity</span></nav>
     <span class="eyebrow">Product review</span>
     <h1>Amperity review: Stitch identity resolution and fit</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">Amperity is worth evaluating when a customer-data team needs identity resolution plus a way to inspect how profiles change. Its Stitch documentation describes deterministic, probabilistic, and transitive matching, but buyers should validate rules and correction workflows against their own records.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
-    <p>Vendor docs; no hands-on testing; checked Dec. 3.</p>
-  </div></section>
+
+
+
+    <p><a href="#methodology">How this review was researched</a></p>
+  </div>
+  <ReviewHeroAside title={title} checked="Vendor docs; no hands-on testing; checked Dec. 3." pricingUrl="https://amperity.com/pricing" />
+  </div>
+</section>
   <section class="section"><div class="container article-layout">
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <h2 id="verdict">Verdict: who should consider Amperity?</h2>
-      <p>Consider Amperity if your organization is building a customer-data operation and needs to connect records into profiles while monitoring changes to the identity graph. Amperity describes Stitch as the component that compares customer records, forms identity groups, and assigns an Amperity ID to each profile. Its documentation surfaces match strategies and graph changes instead of presenting resolution as a one-time clean-up.</p>
-      <p>Skip or defer it if your need is only occasional deduplication, your data is too small to justify a dedicated platform, or nobody can own rule governance and identity corrections. Stitch’s configurability is valuable only when a team can decide what should match, review exceptions, and keep source data and downstream systems aligned.</p>
+      <div class="verdict-box"><dl><div class="verdict-box__item"><dt>Best suited for</dt><dd><p>Consider Amperity if your team needs to connect customer records and monitor changes to the identity graph. Amperity says Stitch compares records, forms identity groups, and assigns an ID to each profile. Its documentation treats matching and graph review as ongoing work.</p></dd></div><div class="verdict-box__item"><dt>Watch out for</dt><dd><p>Skip or defer it for occasional deduplication or data too small to justify a dedicated platform. Also consider whether someone can own the rules and corrections. Your team must decide what matches, review exceptions, and keep systems aligned.</p></dd></div></dl></div>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Decision point</th><th scope="col">What Amperity documents</th><th scope="col">What to verify</th></tr></thead>
         <tbody>
@@ -53,22 +63,24 @@ const structuredData = {
           <tr><th scope="row">Price</th><td>Usage measured in Amps; sales provides an estimate based on planned use and service needs.</td><td>Written definition of usage, services, storage, integrations, and overages.</td></tr>
         </tbody>
       </table></div>
-      <p>Compare alternatives in our <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, or browse the broader <a href="/best-tools/identity-resolution-services/">identity resolution services guide</a>.</p>
+      <p>Compare alternatives in my <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, or browse the broader <a href="/best-tools/identity-resolution-services/">identity resolution services guide</a>.</p>
+      <p>See <a href="/comparisons/amperity-vs-segment/">Amperity vs Segment</a> for a side-by-side look at identity, architecture, and pricing questions.</p>
 
       <h2 id="stitch">What does Amperity Stitch do?</h2>
-      <p>Amperity’s user documentation calls Stitch the component that performs identity resolution. It compares customer data from multiple sources, identifies groups of records that belong together, and creates unique customer profiles. Each profile is assigned an Amperity ID that represents records within the identity graph.</p>
+      <p>Amperity says Stitch performs identity resolution. It compares records from multiple sources and groups those that belong together. Stitch creates profiles and assigns each an Amperity ID within the identity graph.</p>
       <p>The distinction between a source record and a profile matters. A profile is a resolved view built from source information; it should not erase the original record or its provenance. Ask how source fields are retained, which values are selected when systems disagree, and how the profile can be traced to the data that contributed to it.</p>
       <p>Amperity documents adaptive identity and real-time recognition alongside full Stitch runs. Confirm the cadence, architecture, and availability of those workflows in your proposed package.</p>
       <p>A resolved profile can support campaign segmentation, customer analysis, or connecting records across operational systems. It does not by itself establish the right to use each source for every purpose. Keep consent, suppression, access, and retention decisions in the systems and processes responsible for them.</p>
 
       <h2 id="matching">How does Stitch combine matching strategies?</h2>
-      <p>Amperity documents deterministic, probabilistic, and transitive matching. Its Rules Editor defines a hierarchy of matching strategies: the product attempts rules in order and scores pairs when a rule matches. Exact matches may receive minimum or maximum scores, while fuzzy matches receive similarity scores. Transitive connections may also contribute to an identity graph.</p>
+      <p>Amperity documents deterministic, probabilistic, and transitive matching. Its Rules Editor sets the order of matching strategies and scores pairs when a rule matches. Exact matches may receive minimum or maximum scores; fuzzy matches receive similarity scores.</p>
+      <p>Transitive connections may also contribute to the identity graph. Test how each strategy affects your records.</p>
       <p>Hybrid rules may help when identifiers vary, but results depend on data and configuration. Similar names or shared phones can still connect different people.</p>
       <p>Ask how scores are calculated and validated on comparable data. Do not treat them as probability percentages without calibration evidence.</p>
       <p>Rules should include conditions for separating records as well as joining them. A shared email, reused phone, or household address might indicate several people, not a single customer. Check whether a steward can identify and correct such cases and whether the system learns from or preserves that correction.</p>
 
       <h2 id="stewardship">Can teams inspect identity graph changes?</h2>
-      <p>The Amperity results documentation describes a Summary tab with profile counts, the last full Stitch completion, identity changes over time, matching-strategy percentages, and profile complexity based on record counts. It documents changes including added, deleted, merged, recognized, split, and unchanged identities. Its graph view tracks these changes over a 90-day period.</p>
+      <p>Amperity documents a Summary tab for profile counts, the last full Stitch run, and identity changes over time. It also shows matching-strategy percentages and profile complexity based on record counts. The graph tracks added, deleted, merged, recognized, split, and unchanged identities over 90 days.</p>
       <p>These details can help a team understand that a profile is not static. A new source import may add records; additional evidence may merge profiles; a shared identifier may lead to a split. The reporting surface matters because a mistaken merge can affect campaign eligibility, customer analysis, or a downstream support workflow.</p>
       <p>Still, a dashboard is not an operating process. Define who reviews unusual changes, what volume triggers investigation, and how to halt activation if the graph shifts unexpectedly. Ask whether change history can be exported for audits and whether corrections can be followed to every destination where profile data was sent.</p>
 
@@ -79,12 +91,14 @@ const structuredData = {
 
       <h2 id="limitations">Limitations, pricing, and questions for Amperity</h2>
       <p>Public Stitch documentation does not settle whether your sources, use cases, service levels, or activation path are included in a contract. Confirm ingestion, graph cadence, rule-maintenance work, and exact scope with Amperity.</p>
-      <p>Amperity’s pricing page says usage is measured in Amps and asks buyers to contact sales for a pricing estimate based on planned use cases and service needs. No fixed public rate is used in this review. A quote should specify included services, usage assumptions, storage, data sources, integrations, support, implementation, and how additional Amps or storage are charged.</p>
+      <p>Amperity measures usage in Amps and directs buyers to sales for an estimate based on their needs. This review uses no fixed public rate.</p>
+      <p>Ask for a quote that details services, usage, storage, sources, integrations, support, and implementation. It should also explain charges for additional Amps or storage.</p>
       <p>Compare quotes using the same volume, refresh schedule, and integrations. A cloud matcher may need separate engineering; a platform may include unused features.</p>
       <p>Assess privacy and security terms independently of product marketing. Confirm hosting region, access controls, retention, deletion, subprocessor list, audit support, and data-processing obligations with your internal reviewers. No match engine should be treated as a substitute for policy, consent management, or authentication.</p>
 
       <h2 id="evaluation">How should you evaluate Amperity Stitch?</h2>
-      <p>Start with a workflow and a target population. State whether the identity represents an individual, household, or customer account, and name the decision the profile enables. Document which sources are in scope, what identifiers they contain, how fresh they are, and which records must remain separate even when a value overlaps.</p>
+      <p>Start with a workflow and target population. State whether the identity represents a person, household, or account, and name the decision it supports. Document your sources, identifiers, and data freshness.</p>
+      <p>Also identify records that must remain separate, even when they share a value.</p>
       <p>Prepare an approved sample containing both known matches and known non-matches. Include incomplete records, shared identifiers, changed details, and records from each important source. Have trained reviewers create reference labels before seeing the vendor’s output; retain uncertain cases as uncertain rather than forcing a label.</p>
       <p>Measure precision and recall on the reviewed sample, then inspect each false join and missed match. Ask the vendor to explain the rules and score behind each result. Track how much time a steward needs to resolve exceptions and whether a correction updates the profile graph and destinations.</p>
       <p>Map Amps to your processing plan. Request low, expected, and high estimates for sources, refreshes, storage, services, and activation; confirm limits in writing.</p>
@@ -104,6 +118,8 @@ const structuredData = {
       <h2 id="sources">Sources and review date</h2>
       <p>Reviewed December 3, 2026: <a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity documentation: Review identity resolution results</a> and <a href="https://amperity.com/pricing" rel="noopener noreferrer">Amperity pricing</a>. Feature descriptions and commercial terms may change; confirm scope and costs with the vendor. Review by March 3, 2027.</p>
       <p>Related pages: <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a>, <a href="/best-tools/identity-resolution-services/">identity resolution services</a>, and <a href="/blog/identity-resolution-algorithms/">identity resolution algorithms</a>.</p>
+    <section aria-labelledby="methodology"><h2 id="methodology">How this review was researched</h2><EvaluationCallout /></section>
+  <AuthorBio />
     </article>
   </div></section>
 </BaseLayout>

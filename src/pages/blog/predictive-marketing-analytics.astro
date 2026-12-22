@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Predictive Marketing Analytics: From Model to Decision";
 const description = "Learn how predictive marketing analytics works, how to validate a model, and how to use forecasts without confusing prediction with causation in practice.";
@@ -15,7 +17,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: "Predictive marketing analytics: from model to decision", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-08", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: "Predictive marketing analytics: from model to decision", description: summary, mainEntityOfPage: canonical, datePublished: "2026-12-01", dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Predictive marketing analytics</span></nav>
  <span class="eyebrow">Marketing measurement</span>
  <h1>Predictive marketing analytics: from model to decision</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -63,7 +66,7 @@ const structuredData = {
  <p>Check whether every feature is available at the time the prediction will be made. A field created after the purchase cannot be used to predict the purchase without leaking the answer into the inputs. A data set can show excellent historical performance and fail in production because it included information that was not available at decision time.</p>
  <p>Look at coverage and quality before training. Measure missing values, duplicates, stale records, inconsistent timestamps, and differences between segments. Identify whether the training data represents the customers who will be scored. A system that excludes low-volume regions or newer products may give unreliable predictions there.</p>
  <p>Document data provenance and permission. Record where personal information came from, what it may be used for, how long it is retained, and which systems receive the score. A data warehouse connection does not automatically make every field appropriate for marketing use. Review those questions with the privacy owner before loading data into a modeling service.</p>
- <p>Our <a href="/blog/customer-lifetime-value-prediction/">customer lifetime value guide</a> discusses horizon and assumptions. For decisions that use sales records, review our <a href="/blog/b2b-lead-scoring-models/">B2B lead scoring guide</a> and CRM implementation guidance.</p>
+ <p>My <a href="/blog/customer-lifetime-value-prediction/">customer lifetime value guide</a> discusses horizon and assumptions. For decisions that use sales records, review my <a href="/blog/b2b-lead-scoring-models/">B2B lead scoring guide</a> and CRM implementation guidance.</p>
 
  <h2 id="validation">How do you validate a predictive model?</h2>
  <p>Separate the examples used to fit the model from those used to test it. For data that changes over time, a random split can let future patterns leak into the training set. A time-based holdout is often a more realistic test: train on an earlier period and evaluate on a later period that resembles the production task.</p>
@@ -81,7 +84,7 @@ const structuredData = {
  <p>Map the score to a specific workflow. Define who receives it, how often it updates, where the action is recorded, and which existing controls remain in force. A predicted churn risk might create a task for a customer success owner to review the account, not trigger an automatic discount to every account above a threshold.</p>
  <p>Separate prediction from treatment. The model estimates an outcome under current conditions; the action changes those conditions. A customer predicted to leave might stay because the team intervenes, which makes the observed outcome different from the original prediction. Use a randomized or otherwise credible comparison to learn whether the intervention made a difference.</p>
  <p>Protect communication preferences and suppression rules. A model should not bypass opt-outs, eligibility rules, or product safety controls. Test what happens when records are missing, the model is unavailable, the score is stale, or the integration sends a duplicate event. Define a safe fallback, such as returning to the existing manual process.</p>
- <p>For more on measuring impact, use our <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>. Our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> can help distinguish predictive scores from retrospective measurement.</p>
+ <p>For more on measuring impact, use my <a href="/blog/incrementality-testing-in-marketing/">incrementality testing guide</a>. My <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> can help distinguish predictive scores from retrospective measurement.</p>
 
  <h2 id="monitoring">What should you monitor after deployment?</h2>
  <p>Track data quality, score distribution, outcome rates, and the decisions made from the score. Monitor missing fields, new category values, delays, and changes to CRM processes. A model can become unreliable when customer behavior, product mix, seasonality, or data collection changes.</p>
@@ -121,6 +124,7 @@ const structuredData = {
  <li><a href="/blog/incrementality-testing-in-marketing/">Incrementality testing guide</a></li>
  <li><a href="/best-tools/analytics-attribution/">Analytics and attribution buying guide</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

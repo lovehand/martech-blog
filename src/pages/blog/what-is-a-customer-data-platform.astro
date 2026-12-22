@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+// TODO-EXPERIENCE: Add an authorized, verified first-hand CDP implementation observation.
+
+const title = "What Is a Customer Data Platform (CDP)?";
+const description = "Learn how a customer data platform connects profiles and audiences, and what to check before choosing a CDP.";
+const canonical = "https://martech.blog/blog/what-is-a-customer-data-platform/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Customer data platforms</span></nav>
+    <span class="eyebrow">Customer data</span>
+    <h1>What is a customer data platform?</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">A customer data platform, or CDP, helps an organization bring customer information together and make it available to other systems. Its usefulness depends on the data connected, the identity rules, permissions, and the work the team needs to support.</p>
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#definition">What a CDP does</a></li><li><a href="#workflow">How data moves</a></li>
+    <li><a href="#identity">Identity matching</a></li><li><a href="#example">Worked example</a></li>
+    <li><a href="#systems">Other data systems</a></li><li><a href="#privacy">Privacy and governance</a></li>
+    <li><a href="#evaluate">Choosing a CDP</a></li><li><a href="#implementation">Implementation and costs</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <div class="callout"><p><strong>Start with a decision:</strong> Identify one customer interaction you want to support, the information it requires, and the system that will use it. A CDP is not a guarantee of complete profiles, correct matches, or permission to contact someone.</p></div>
+    <p>A retailer may have purchase records in one system, support conversations in another, and email preferences somewhere else. A team planning a customer message needs to understand which information it can use, whether it refers to the same person, and whether the destination has received a current preference.</p>
+    <p>A CDP can help coordinate that work, but connecting systems does not settle those questions automatically. The organization still needs owners for data quality, access, matching, and the actions taken from the resulting profiles.</p>
+
+    <h2 id="definition">What does a customer data platform do?</h2>
+    <p>A CDP is a category of software used to organize customer data from connected sources into records that other systems can use. Those records can support activities such as audience creation, analysis, or customer communications, depending on the product and implementation.</p>
+    <p>The <a href="https://www.cdpinstitute.org/what-is-a-cdp/">CDP Institute's 2026 definition</a> emphasizes persistent customer records, identity management, and access for other systems. It also describes arrangements in which underlying services are provided by the CDP or composed with external tools.</p>
+    <p>“Unified” describes the intended organization of the available data, not a promise that every interaction has been collected or every match is correct. A profile may contain old values, unknown fields, or records that should not have been joined. Show those limits to the people using the data.</p>
+    <p>For a broader discussion of collecting and maintaining information, see <a href="/blog/customer-data-management/">customer data management</a>. My <a href="/blog/cdp-vs-crm-vs-dmp/">CDP vs CRM vs DMP comparison</a> covers the differences between categories.</p>
+
+    <h2 id="workflow">How does data move through a CDP?</h2>
+    <p>A useful way to examine a CDP is to follow information from its source to a decision. Collection, matching, audience definition, and delivery are common steps, but the exact capabilities and order vary by product.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Example question</th><th scope="col">Risk to check</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Collect or access</th><td>Can the system receive the purchase event needed for this use?</td><td>Missing events, delayed updates, or unnecessary fields.</td></tr>
+        <tr><th scope="row">Organize and match</th><td>Which records should be associated with the same customer?</td><td>Incorrect matches, duplicate profiles, or stale identifiers.</td></tr>
+        <tr><th scope="row">Define an audience</th><td>Which customers meet the agreed criteria?</td><td>Unknown values or outdated preferences treated as current.</td></tr>
+        <tr><th scope="row">Deliver or expose</th><td>Can the destination use the permitted information?</td><td>Failed updates, inconsistent exclusions, or unexpected delays.</td></tr>
+        <tr><th scope="row">Review</th><td>Did the intended action occur and were errors handled?</td><td>A successful transfer mistaken for a successful customer outcome.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Start by listing sources and the fields needed for one use. A purchase record might include an order identifier and status; a separate system may hold a communication preference. Confirm the meaning and owner of each field before using it in a combined audience.</p>
+    <p>At the destination, confirm what actually arrived. A connector may report that a batch was sent while individual records were rejected. Define the expected update interval, a monitored error route, and who can pause an activation when data is missing.</p>
+    <h3>Why do event definitions matter?</h3>
+    <p>An event name needs a shared meaning. “Order completed” could mean a payment was authorized, an order was dispatched, or a return period ended. If one source changes its definition while a destination keeps the old assumption, the audience can change without anyone deliberately editing it.</p>
+    <p>Record the event owner, required fields, time zone, identifier, and conditions under which the event is corrected or reversed. Ask what happens if the same event arrives twice. A test should inspect the profile and destination as well as the source log, because a valid event can still be interpreted differently downstream.</p>
+    <p>Architectures differ. Some products manage more of the profile and audience process directly; others work with a data warehouse and external services. Ask where the data and rules live, who maintains each component, and what happens if a dependency is unavailable.</p>
+
+    <h2 id="identity">How does a CDP match customer records?</h2>
+    <p>Identity matching associates records that may refer to the same person or entity using configured evidence and rules. Some methods use exact identifiers; others estimate a match from multiple signals. The methods available, and the consequences of changing rules, depend on the product.</p>
+    <p>An exact value is not proof of a person in every context. A household may share an email address, a device may be used by multiple people, and an identifier may change hands. Conversely, a person can have several addresses or accounts that do not clearly connect.</p>
+    <p>Twilio's <a href="https://www.twilio.com/docs/segment/unify/identity-resolution/identity-resolution-settings">Segment identity settings documentation</a>, updated in 2026, gives a shared-device example where inappropriate matching can combine different people. That page applies to specified older spaces and directs newer spaces to different onboarding documentation; check the current instructions for your own configuration.</p>
+    <p>For a product-specific comparison, see <a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack</a> on profiles, warehouse workflows, and pricing.</p>
+    <p>My <a href="/comparisons/segment-vs-mparticle/">Segment vs mParticle comparison</a> covers collection, matching, and audience evaluation.</p>
+    <p>Before enabling a rule, define what evidence is sufficient, what happens when two records disagree, and who reviews an uncertain case. Ask whether a mistaken merge can be corrected and what happens to audience membership and downstream copies after a correction.</p>
+    <p>Test the rule with representative, authorized examples: a shared device, a changed email address, a duplicate source record, and two people at the same organization. Compare expected and actual profiles. My <a href="/blog/customer-identity-resolution/">customer identity resolution guide</a> goes deeper into matching and its risks.</p>
+    <p>Do not assume that a website visit can be attributed to an earlier purchaser simply because both events exist in the platform. A valid link requires available evidence, an appropriate rule, and a permitted use of the information.</p>
+
+    <h2 id="example">What might a CDP workflow look like?</h2>
+    <p>Imagine a fictional retailer that wants to send setup instructions after a customer buys a particular product. The retailer already has an order system, an email system, and an approved process for deciding which messages a customer may receive. The team wants to test whether a CDP can help coordinate the handoff.</p>
+    <ol>
+      <li><strong>Define the purpose.</strong> The team identifies the purchased product, the information needed for setup, and the appropriate message type. Privacy and messaging owners review the proposed use.</li>
+      <li><strong>Identify the source.</strong> The order system supplies the order status and product identifier. The team documents what happens if an order is cancelled or refunded.</li>
+      <li><strong>Match cautiously.</strong> The implementation uses an approved customer identifier where available. Ambiguous or missing matches are held for review rather than automatically attached to another customer.</li>
+      <li><strong>Apply current rules.</strong> The team checks the relevant communication status and any exclusions in the designated source. If that information is unavailable, the workflow follows an agreed safe handling rule.</li>
+      <li><strong>Send to the destination.</strong> The CDP provides the necessary audience or event to the email system. The team checks rejected records, update timing, and how to stop a message after a cancellation.</li>
+      <li><strong>Review the outcome.</strong> The owner checks a sample against source records and the destination. The team records errors, corrections, and customer feedback before expanding the workflow.</li>
+    </ol>
+    <p>This is a hypothetical design, not a claim that a particular product has been tested or that a message will be delivered. A retailer may be able to accomplish the same task with its existing order and email tools. Compare that option before adding another system.</p>
+
+    <h2 id="systems">How does a CDP differ from a CRM or data warehouse?</h2>
+    <p>A CRM often supports relationship records, sales processes, and related customer work. A CDP commonly focuses on bringing data together for other systems to use. Capabilities overlap, and a CRM may also support marketing or service; evaluate the actual products rather than treating their labels as strict boundaries.</p>
+    <p>A data warehouse generally stores data for analysis and other uses. Some CDP approaches work with data held in a warehouse rather than relying solely on a separate profile store. <a href="https://cloud.google.com/solutions/customer-data-platform">Google Cloud's CDP overview</a> describes a cloud-based approach using its data services and partner products. The architecture and responsibilities still depend on the chosen implementation.</p>
+    <p>A data management platform has historically supported advertising audiences using available identifiers and data sources. A pseudonymous identifier is not necessarily anonymous. Neither category tells you by itself what data may be collected or sent to an advertising destination.</p>
+    <p>Before purchasing, ask which existing system already performs the required task. A CRM, email platform, warehouse, or integration may be sufficient for a narrow workflow. A CDP may be worth evaluating when a specific need remains unmet and the organization can maintain it.</p>
+    <p>For example, an email platform that already receives a reliable order status and communication preference might handle a simple setup message without a CDP. On the other hand, a team comparing several sources may need to investigate inconsistent identifiers and ownership before deciding whether a new platform will help. The number of tools alone is not the decision.</p>
+    <p>The <a href="/blog/reverse-etl-and-data-clean-rooms/">reverse ETL and data clean rooms guide</a> explains related data movement and collaboration approaches. They are not interchangeable with every CDP implementation.</p>
+
+    <h2 id="privacy">What privacy and governance questions matter?</h2>
+    <p>Identify the purpose and the minimum information needed before connecting a source. The UK ICO's <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">data minimisation guidance</a> describes limiting personal data to what is needed for a stated purpose; it notes that the guidance is under review. Rules and obligations vary by location and use.</p>
+    <p>Involve qualified privacy and legal advisers in deciding the appropriate basis, communication rules, retention, and handling of individual requests. This guide is not legal advice. A product's “consent” field or a vendor's compliance claim is not a substitute for assessing your process.</p>
+    <p>Map how a preference or correction reaches each destination. Identify the authoritative source, the meaning of each value, and how quickly updates need to arrive under your rules. Test failures and conflicting values; an old affirmative value should not silently overwrite a newer restriction.</p>
+    <p>Include a pause mechanism in that test. If the destination cannot receive a preference update, identify who is alerted, which audiences or messages are affected, and how the team confirms that the correction was applied before resuming. Keep the evidence of the decision in the appropriate access-controlled location.</p>
+    <p>Review access for employees, service accounts, and vendors. A team building an aggregate report may not need the same detail as a support agent handling a specific case. Record where copies are stored, who can export them, and how long they are needed.</p>
+    <p>Plan for corrections and deletion requests across the actual systems involved, including downstream copies where applicable. Ask the vendor what its product does and does not automate, then assign owners for the remaining work. An API response alone is not evidence that every destination was updated.</p>
+
+    <h2 id="evaluate">How should you evaluate a CDP?</h2>
+    <p>Bring a specific workflow and sample cases to each demonstration. Ask the provider to show how the quoted configuration handles the data, exceptions, permissions, and destination you actually need. A long connector list does not prove that a particular field or update direction is supported.</p>
+    <h3>Sources and freshness</h3>
+    <p>List each source, owner, required field, and expected update timing. Ask whether the connector supports corrections and deletions as well as new events. Check what happens when the source is late, unavailable, or changes its schema.</p>
+    <h3>Matching and corrections</h3>
+    <p>Request a demonstration using a shared device and an ambiguous identifier. Ask how the product decides to merge, what evidence is visible, and whether a mistaken merge can be corrected. Confirm the procedure for existing records after a rule changes.</p>
+    <h3>Audiences and destinations</h3>
+    <p>Define one audience with an exclusion and an unknown value. Check how membership changes after a purchase or preference update. Confirm how the receiving platform reports accepted and rejected records, and who is notified when a transfer fails.</p>
+    <h3>Ownership and support</h3>
+    <p>Ask who configures the system, maintains source mappings, and responds to incidents. A demonstration operated by a vendor's specialist may not reflect the work your own team must perform. Include security, data, and customer-facing colleagues in the evaluation.</p>
+    <p>Compare the result with your existing setup and with a no-purchase option. Include the effort to implement, monitor, and retire the tool, not just the capability shown in a sales presentation.</p>
+
+    <h2 id="implementation">What does implementation involve?</h2>
+    <p>Begin with a limited use case and a named owner. Document the source, identifiers, destination, purpose, permitted fields, expected timing, and failure path. Agree on a test plan and a way to pause the workflow before using customer data in production.</p>
+    <p>Test new, existing, corrected, and deleted records where appropriate to your process. Include duplicate events, an ambiguous match, an unavailable destination, and a preference change. Check the source, profile, audience, destination, and actual action rather than stopping at the first successful transfer.</p>
+    <p>Review a sample after launch and reconcile counts between systems. Differences may be legitimate, such as an exclusion or a record outside the selected period, but they need an explanation. Assign someone to investigate persistent discrepancies.</p>
+    <p>Keep a record of unresolved mismatches and the date they were reviewed. That makes recurring errors visible and gives the next owner a starting point for investigation.</p>
+    <p>Budget for more than a subscription. Depending on the quote, costs can include data volume, connectors, implementation, engineering, storage, training, support, and destination usage. Obtain current written terms for your expected usage and ask about overages and exit costs; this guide does not provide verified vendor prices.</p>
+    <p>When changing a source or identity rule, assess the effect on existing profiles and downstream audiences. Keep a change record, test with authorized data, and tell affected teams what to expect. Revisit the workflow when its purpose or the relevant rules change.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>What is a customer data platform in simple terms?</h3>
+    <p>A CDP helps organize customer information from connected sources so that other systems can use it. The data available and the tasks supported depend on the implementation.</p>
+    <h3>Does a CDP guarantee one correct profile per customer?</h3>
+    <p>No. Sources can be incomplete, identifiers can be shared, and matching rules can make mistakes. Test rules and provide a way to review and correct errors.</p>
+    <h3>Does a CDP replace a CRM?</h3>
+    <p>Not necessarily. The products may overlap, but a CRM can serve relationship and sales workflows that a particular CDP does not. Compare the specific jobs and products.</p>
+    <h3>Can a CDP use data from a warehouse?</h3>
+    <p>Some approaches work with a data warehouse. Check where profiles, identity rules, audience logic, and destination connections are managed in the proposed architecture.</p>
+    <h3>Can a small business use a CDP?</h3>
+    <p>It can evaluate one, but size alone does not determine whether it needs one. Compare a clear use case against the cost and maintenance of existing alternatives.</p>
+    <h3>Does a CDP automatically make data use compliant?</h3>
+    <p>No. Compliance depends on the data, purpose, applicable rules, and the organization's practices. Involve qualified advisers and test the end-to-end process.</p>
+    <h3>Who should own a CDP?</h3>
+    <p>Name an accountable business owner and identify technical, data, security, and privacy responsibilities. The division varies, but failures and changes need a clear route to resolution.</p>
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.cdpinstitute.org/what-is-a-cdp/">CDP Institute: What is a customer data platform?</a> Current definition dated 2026; accessed December 13, 2026.</li>
+      <li><a href="https://www.twilio.com/docs/segment/unify/identity-resolution/identity-resolution-settings">Twilio: Identity resolution settings</a>. Updated June 26, 2026; accessed December 13, 2026.</li>
+      <li><a href="https://cloud.google.com/solutions/customer-data-platform">Google Cloud: Customer data platform on Google Cloud</a>. Accessed December 13, 2026.</li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: Data minimisation</a>. Accessed December 13, 2026; guidance under review.</li>
+    </ul>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

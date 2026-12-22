@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "B2C Content Marketing Strategy: Help Customers Decide";
 const description = "Build a B2C content marketing strategy around customer questions, useful buying and ownership content, practical distribution, and honest measurement.";
 const canonical = "https://martech.blog/blog/b2c-content-marketing-strategy/";
 const published = "2026-12-05";
-const updated = "2026-12-08";
+const updated = "2026-12-20";
 const summary = "A B2C content marketing strategy helps customers answer questions before and after a purchase. Start with a specific audience and a real decision, then create useful information that fits the product, channel, and moment. Measure whether the experience helps, not just whether a post attracted attention or a page received visits.";
 const faqs = [
  ["What is B2C content marketing?", "B2C content marketing is the creation and distribution of useful information for people considering, buying, using, or maintaining a product or service for personal use. It should serve a defined customer need and a clear business purpose."],
@@ -27,8 +29,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">B2C content marketing strategy</span></nav>
  <span class="eyebrow">Consumer marketing</span><h1>B2C content marketing strategy: help customers choose and use what they buy</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#meaning">What does B2C content do?</a></li><li><a href="#audience">How do you learn customer needs?</a></li><li><a href="#journey">What questions matter at each stage?</a></li><li><a href="#formats">Which formats should you use?</a></li><li><a href="#product">How should content support products?</a></li><li><a href="#channels">Where should you distribute it?</a></li><li><a href="#trust">How do you earn trust?</a></li><li><a href="#measurement">What should you measure?</a></li><li><a href="#example">A worked example</a></li>  <li><a href="#start">What should a small team do first?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -40,7 +43,7 @@ const structuredData = {
  <p>B2C content marketing creates useful information for people considering, buying, using, or maintaining a product or service for personal use. The content should help with a real task while supporting a business objective the team can explain.</p>
  <p>A shopper may need to know whether a product fits their space, how to compare options, what a return involves, or how to maintain an item after purchase. A short answer at the right moment can be more useful than a broad article that never addresses the decision.</p>
  <p>Do not assume consumer decisions are always quick or made by one person. A household may discuss a significant purchase, while an inexpensive item may need little explanation. Research the actual decision and its consequences rather than applying a generic funnel to every customer.</p>
- <p>This guide focuses on building a consumer-facing program. Our <a href="/blog/b2b-vs-b2c-content-marketing/">B2B vs B2C comparison</a> explains differences between organizational and personal buying; the <a href="/blog/ecommerce-content-marketing-strategy/">ecommerce content guide</a> covers an online-store workflow in more detail.</p>
+ <p>This guide focuses on building a consumer-facing program. My <a href="/blog/b2b-vs-b2c-content-marketing/">B2B vs B2C comparison</a> explains differences between organizational and personal buying; the <a href="/blog/ecommerce-content-marketing-strategy/">ecommerce content guide</a> covers an online-store workflow in more detail.</p>
 
  <h2 id="audience">How do you learn what customers need?</h2>
  <p>Start with the questions customers actually ask. Review permitted support conversations, return reasons, reviews, site search, and questions handled by retail or service staff. Record the question in the customer's language and the decision it relates to, without including identifying details in a shared brief.</p>
@@ -108,5 +111,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://www.w3.org/WAI/media/av/">W3C: Making audio and video media accessible</a>, accessed December 5.</li><li><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking">FTC: Endorsement Guides: What People Are Asking</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

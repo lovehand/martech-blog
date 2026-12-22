@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
+
+// TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
+const title = "Mobile CRM for Field Sales: Compare Apps";
+const description = "Compare mobile CRM apps for field sales by offline access, record updates, visit workflows, and total costs. See what to test on your team's devices.";
+const canonical = "https://martech.blog/best-tools/mobile-field-sales-crm/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Mobile CRM</span></nav>
+    <span class="eyebrow">Software buying guide</span>
+    <h1>Mobile CRM for field sales: Compare apps and offline work</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">A mobile CRM lets sales teams work with customer records away from a desk, but offline capabilities differ. Compare HubSpot, Pipedrive, Freshsales, and SPOTIO using the devices, connectivity, record types, and field tasks your team actually relies on.</p>
+    <EvaluationCallout />
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#comparison">Compare apps</a></li><li><a href="#hubspot">HubSpot</a></li><li><a href="#pipedrive">Pipedrive</a></li><li><a href="#freshsales">Freshsales</a></li><li><a href="#spotio">SPOTIO</a></li><li><a href="#offline">Offline checklist</a></li><li><a href="#test">Device pilot</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>A rep may need to find a contact before entering a building, record a visit afterward, and arrange the next action before driving away. If the connection drops, the app must handle the tasks and records that matter, not merely display an offline badge.</p>
+    <p>I reviewed vendor documentation on December 13, 2026. I did not independently test these apps or compare their performance. Plan eligibility, device support, and features can change. Confirm the current terms and test on your own devices; my next review is due by March 2027.</p>
+
+    <h2 id="comparison">Which mobile CRM apps should you compare?</h2>
+    <p>This shortlist describes vendor-documented workflows, not a ranking. Offline access can mean reading cached records, creating new work, editing existing records, or a combination. Ask each vendor which actions and data are available in your configuration.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Product</th><th scope="col">Documented offline approach</th><th scope="col">Plan or price to check</th><th scope="col">Key question</th></tr></thead><tbody>
+      <tr><th scope="row">HubSpot</th><td>Cached recent records plus creation of selected records and activities; existing records cannot be edited offline.</td><td>Its documentation lists specific paid Hub and CRM subscriptions; request current pricing.</td><td>Will the cached records and available offline actions cover the day's visits?</td></tr>
+      <tr><th scope="row">Pipedrive</th><td>Its mobile documentation describes moving deals, adding notes and activities, and syncing after reconnection.</td><td>Its pricing page was unavailable during review; confirm current eligibility and price.</td><td>Which objects and fields can your team access and change offline?</td></tr>
+      <tr><th scope="row">Freshsales</th><td>Older documentation describes cached or downloaded records and creating records and activities offline.</td><td>Growth is listed at $9 per user per month billed annually; confirm current mobile eligibility.</td><td>Does the current app and plan still support the required offline workflow?</td></tr>
+      <tr><th scope="row">SPOTIO</th><td>Its B2C plan describes downloading a daily view for work without signal.</td><td>The reviewed plan page did not display a subscription price.</td><td>Which actions, maps, and records are available offline in the proposed plan?</td></tr>
+    </tbody></table></div>
+    <p>Sources reviewed December 13, 2026: <a href="https://knowledge.hubspot.com/records/access-records-offline-in-the-hubspot-mobile-app">HubSpot offline documentation</a>, <a href="https://support.pipedrive.com/en/article/do-the-mobile-apps-work-offline">Pipedrive offline documentation</a>, <a href="https://support.freshsales.io/support/solutions/articles/50000002644-how-to-use-the-freshsales-mobile-app-offline-">Freshsales offline documentation</a>, <a href="https://www.freshworks.com/crm/pricing/">Freshsales pricing</a>, and <a href="https://spotio.com/plans/">SPOTIO plans</a>.</p>
+    <p>Freshsales' offline article is dated January 2023 and names older plans. Treat it as a lead for your test, not proof of current plan eligibility. HubSpot's pricing page did not render clearly, and Pipedrive's pricing page returned an access error, so neither price is quoted here.</p>
+
+    <h2>What should a field sales CRM do on a phone?</h2>
+    <p>Start with the tasks a rep performs before, during, and after a visit. These may include finding an account, checking the last conversation, recording an outcome, and creating a follow-up. The required work varies by sales process and device.</p>
+    <p>Then separate online and offline requirements. A team working in areas with reliable signal may prioritize a fast contact search. A rep visiting sites with poor reception may need selected records downloaded before leaving and a clear way to check pending changes afterward.</p>
+    <p>Consider the manager's workflow too. A manager may need to know whether a visit was recorded or an opportunity assigned, but that does not automatically require continuous location tracking. Agree on the purpose and access rules for any location data before enabling it.</p>
+    <p>A mobile app supports a broader CRM process; it does not replace clear record ownership or customer handoffs. See my <a href="/blog/crm-process/">CRM process guide</a> for a way to define those responsibilities.</p>
+
+    <h2 id="hubspot">When should you consider HubSpot's mobile app?</h2>
+    <p>HubSpot is worth evaluating when a team wants its mobile work connected to HubSpot records. Its <a href="https://knowledge.hubspot.com/records/access-records-offline-in-the-hubspot-mobile-app">offline guide</a>, updated November 24, 2026, describes the limits and preparation required.</p>
+    <p>HubSpot says offline mode must be turned on while connected. The app caches the 50 most recently viewed records for each of contacts, companies, deals, and tickets, up to 200 records in total. Custom objects and attachments are unavailable offline.</p>
+    <p>According to that guide, users can create selected records, log activities, and create tasks while offline, but cannot edit or delete existing records, properties, or activities. Changes can sync automatically when configured or manually after connectivity returns. Accounts storing sensitive data are excluded from offline mode support.</p>
+    <p>That distinction matters if a rep must change the stage of an existing deal at a site without signal. Test the actual workflow and determine whether it can wait until reconnection. Confirm current subscriptions and permissions rather than assuming every account has the feature.</p>
+    <p><strong>Next step:</strong> Enable offline mode in an authorized test account, review the cached records, and try a new task and an existing-record edit before considering rollout. See my <a href="/reviews/hubspot/">HubSpot review</a> for broader buying questions.</p>
+
+    <h2 id="pipedrive">When should you consider Pipedrive's mobile app?</h2>
+    <p>Pipedrive is worth evaluating when updating deals and recording activity on the move are central to the job. Its <a href="https://support.pipedrive.com/en/article/do-the-mobile-apps-work-offline">mobile documentation</a> describes moving deals through a pipeline, adding notes and activities offline, and automatically syncing changes after the phone reconnects.</p>
+    <p>The reviewed article lists minimum operating-system versions of Android 11 and iOS 18. Device requirements can change; confirm current support and compatibility with the organization's device-management policy before selecting an app.</p>
+    <p>Ask Pipedrive to demonstrate the specific objects, fields, attachments, and conflict-handling behavior your team needs. The documentation's general description should not be read as proof that every desktop function or every record is available offline.</p>
+    <p>I could not access its pricing page during this review. Request the current edition, user price, billing period, and mobile feature eligibility. Test the app with your pipeline configuration rather than relying on an old price from the draft.</p>
+    <p><strong>Next step:</strong> Have a rep change a sample deal and add a visit note without a connection, then verify both after reconnection. My <a href="/reviews/pipedrive/">Pipedrive review</a> discusses the wider CRM decision.</p>
+
+    <h2 id="freshsales">When should you consider Freshsales?</h2>
+    <p>Freshsales is worth evaluating when its mobile records and sales communication tools match the team's process. The <a href="https://www.freshworks.com/crm/pricing/">current pricing page</a> lists Growth at $9 per user per month billed annually and describes chat, email, phone, and basic workflows for that edition.</p>
+    <p>A <a href="https://support.freshsales.io/support/solutions/articles/50000002644-how-to-use-the-freshsales-mobile-app-offline-">Freshsales support article</a> from January 2023 describes downloading or caching records, creating records and activities offline, and syncing later. It also describes limitations on downloaded views and names plans that differ from the current pricing page.</p>
+    <p>Because that documentation is older, ask Freshworks to confirm the current app version, edition, record limits, attachments, and actions available offline. Do not assume the listed Growth communications features are identical on mobile or available without a connection.</p>
+    <p>During a pilot, download a sample view while online, disconnect, and check which records remain available. Create a test activity and confirm it appears in the CRM after reconnection. Ask what happens if another user changes the same record in the meantime.</p>
+    <p><strong>Next step:</strong> Request a written confirmation of the offline workflow and complete plan costs, including communication usage where relevant.</p>
+
+    <h2 id="spotio">When should you consider SPOTIO?</h2>
+    <p>SPOTIO is worth evaluating for field-specific account visits or residential canvassing. Its <a href="https://spotio.com/plans/">plan page</a> describes mobile CRM, visit logging, routes, and CRM or ERP connections in its B2B option.</p>
+    <p>For B2C, the page describes downloading “My Day” to keep working without a signal. It does not establish that every B2B or B2C feature is available offline. Ask the vendor to show exactly which records, actions, and maps work in the package you intend to buy.</p>
+    <p>The reviewed page did not display a subscription price. Request a quote covering users, the selected B2B or B2C plan, integration, onboarding, support, and any extras. Confirm how visit information is exported and whether changes flow back to the existing CRM.</p>
+    <p>Its plan descriptions also mention location-verified visits or live team location. Review the purpose, access, retention, and applicable requirements with employees and relevant privacy owners before enabling those features.</p>
+    <p><strong>Next step:</strong> Test a fictional visit, an offline interruption, and the resulting record in the destination CRM. For territory-specific tools, see my <a href="/best-tools/sales-territory-mapping-software/">sales mapping software comparison</a>.</p>
+
+    <h2 id="offline">What should you check before a rep goes offline?</h2>
+    <p>Confirm that the right records are already on the device. Some apps cache recently viewed records; others describe downloaded views. An account that was never downloaded may not be available when a rep reaches a remote location.</p>
+    <p>Check the type and freshness of the cached information. A contact record may be available while an attachment, custom object, or recent change is not. Note when the data was last refreshed and provide an alternative for information that is essential to the visit.</p>
+    <p>Separate viewing, creating, editing, and deleting. An app may allow a new task but prohibit changing an existing deal. A vendor's statement that it “works offline” is not enough to determine whether your required activity will work.</p>
+    <p>Agree what happens when two people make changes before a device reconnects. Ask how conflicts are detected, which version is retained, and whether a rep can review a rejected update. A queued change should be visible until its outcome is known.</p>
+    <p>Finally, test reconnection on a controlled device. Confirm whether syncing is automatic or manual, whether the app must remain open, and how the user sees an error. Ask the vendor before relying on behavior not described in current documentation.</p>
+    <p>Plan for a visit that cannot be recorded immediately. A representative might need to contact an assigned colleague using an approved channel and record the follow-up later. Define how that temporary handoff is reconciled with the CRM so it does not create duplicate tasks or leave the customer without a response.</p>
+
+    <h2>How do you compare mobile and desktop workflows?</h2>
+    <p>List the minimum information a representative needs at each point in the day. A long desktop form may be difficult to complete between visits, while omitting required fields can leave the CRM incomplete. Choose fields deliberately rather than copying every desktop requirement.</p>
+    <p>Try a realistic handoff. A manager assigns a sample account; the representative checks the last interaction, records a meeting outcome, and creates a follow-up. The manager then opens the record on a desktop and verifies that the information is understandable.</p>
+    <p>Test both major device types if your organization uses them. Operating-system versions, permissions, keyboards, accessibility settings, and device-management controls can affect the experience. Confirm which devices and versions the vendor supports at the time of rollout.</p>
+    <p>If a task is available only in the desktop app, decide who will complete it and when. A workaround can be acceptable if it is documented and does not leave the customer waiting. It should not depend on a rep remembering an invisible pending change.</p>
+    <p>Use a sample record rather than a real customer's information unless your organization has approved the test. Capture what worked, what failed, and what the vendor still needs to demonstrate. A polished demonstration is not a substitute for a representative's daily workflow.</p>
+
+    <h2>What do mobile CRM costs include?</h2>
+    <p>Ask whether mobile access requires a particular CRM edition, paid seat, additional module, or minimum contract. Record the price and billing period for every user role, including managers or administrators who need to review field activity.</p>
+    <p>Check additional costs for calling, messaging, maps, data storage, integration, device management, and implementation where relevant. A CRM subscription can be only one part of the cost of operating the mobile workflow. Request a written quote rather than assuming all communications are included.</p>
+    <p>For a hypothetical team of five Freshsales Growth users, the reviewed annual rate gives 5 × $9 × 12 = $540 for the listed subscription year. This excludes taxes, communication usage, add-ons, and implementation. It does not establish whether the team's required mobile functions are available on that plan.</p>
+    <p>Use your actual assumptions in the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> where the inputs fit, then reconcile them against the quote. Include the work of maintaining devices, permissions, training, and integrations over time.</p>
+
+    <h2>How should you handle mobile security and location?</h2>
+    <p>Offline work can leave customer information stored on a phone. Ask your security team which devices are allowed, what protection is required, and how access is removed when a device is lost or an employee leaves. Confirm the vendor's current controls and your organization's responsibilities.</p>
+    <p>Give each role the access needed for its work. A rep may need a customer's address and recent note but not every account or internal report. Test whether permissions apply to cached records and exports as well as the online interface.</p>
+    <p>Location tracking is a separate decision from using a map or logging a visit. Explain the business purpose, visibility, retention, and employee expectations before enabling it. Legal and organizational requirements differ, so involve the appropriate reviewers rather than assuming a product setting establishes compliance.</p>
+    <p>Agree how users report a lost device or an incorrect location record. Document who can investigate and how a correction is made. Do not treat a map marker as a complete account of a customer's visit or a representative's work.</p>
+
+    <h2 id="test">How can you run a mobile CRM pilot?</h2>
+    <p>Ask a few representatives and a manager to test the same fictional workday on approved devices. Define acceptance criteria before the demonstration and record the edition, app version, and permissions used.</p>
+    <ol>
+      <li><strong>Prepare while online.</strong> Assign sample accounts, download or cache the necessary records, and note the refresh time.</li>
+      <li><strong>Disconnect.</strong> Use the device's offline setting and confirm the intended records remain visible.</li>
+      <li><strong>Record a visit.</strong> Create a note or activity and attempt any required edit to an existing record.</li>
+      <li><strong>Check unavailable data.</strong> Try an attachment and a record that was not cached; document what the app says.</li>
+      <li><strong>Reconnect.</strong> Observe the pending change and verify whether it reaches the desktop CRM.</li>
+      <li><strong>Test an exception.</strong> Introduce an authorized conflicting change or failed connection and ask how the user resolves it.</li>
+      <li><strong>Review as a manager.</strong> Check the visit context, next action, permissions, and any integration handoff.</li>
+    </ol>
+    <p>Mark each requirement as demonstrated, not demonstrated, or needing further evidence. Repeat the test after a meaningful app or configuration change. A short pilot can reveal workflow gaps, but it does not establish battery life or reliability across all devices and locations.</p>
+    <p>After rollout, set a support route for sync errors and missing records. Review feedback with representatives and the CRM owner. If a necessary task remains unavailable offline, document a safe alternative and its owner rather than assuming it will eventually sync.</p>
+    <p>For the wider choice of pipeline and reporting software, compare the <a href="/best-tools/sales-management-software/">sales management guide</a> and the <a href="/best-tools/crm-software/">CRM software guide</a>.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>Does every mobile CRM work offline?</h3><p>No. Capabilities and requirements vary. Verify access, creation, edits, and sync for your plan and app.</p>
+    <h3>Can HubSpot edit an existing record offline?</h3><p>Its reviewed offline guide says existing records, properties, and activities cannot be edited or deleted offline.</p>
+    <h3>Does HubSpot offline mode activate automatically?</h3><p>No. HubSpot says it must be enabled in the mobile app while connected.</p>
+    <h3>Can Pipedrive users update deals offline?</h3><p>Its reviewed mobile guide describes moving deals, adding notes and activities, and syncing after reconnection. Verify your exact fields and app version.</p>
+    <h3>Is the Freshsales offline guide current?</h3><p>The reviewed article is dated January 2023 and lists older plans. Confirm current support and limits with Freshworks.</p>
+    <h3>Does SPOTIO provide offline access?</h3><p>Its B2C plan describes a downloadable daily view. Confirm the available actions and other plan details with SPOTIO.</p>
+    <h3>Does using a mobile CRM require live location tracking?</h3><p>No. Location tracking is a separate feature and policy decision; determine whether it is needed before enabling it.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Reviewed December 13, 2026: <a href="https://knowledge.hubspot.com/records/access-records-offline-in-the-hubspot-mobile-app">HubSpot offline guide</a>, <a href="https://support.pipedrive.com/en/article/do-the-mobile-apps-work-offline">Pipedrive mobile offline guide</a>, <a href="https://support.freshsales.io/support/solutions/articles/50000002644-how-to-use-the-freshsales-mobile-app-offline-">Freshsales mobile offline guide</a>, <a href="https://www.freshworks.com/crm/pricing/">Freshsales pricing</a>, and <a href="https://spotio.com/plans/">SPOTIO plans</a>.</p>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

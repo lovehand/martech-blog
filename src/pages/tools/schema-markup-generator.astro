@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 
 const title = "Free Schema Markup Generator for JSON-LD (FAQ, Product)";
 const description = "Free schema markup generator: build JSON-LD for Article, Product, FAQ, LocalBusiness, Organization, and BreadcrumbList. Validate and add to your page.";
@@ -9,7 +10,7 @@ const faqs = [
   { question: "What is JSON-LD structured data?", answer: "JSON-LD is a script format for describing a page's content in a machine-readable way using schema.org vocabulary. Search engines read it to understand entities like articles, products, and FAQs. It does not change your page content or guarantee a rich result." },
   { question: "Where do I put the generated markup?", answer: "Paste the script tag into the head of the page it describes, or anywhere in the body. Keep it on the page whose visible content it represents, and update it when that content changes." },
   { question: "How do I validate schema markup?", answer: "Run the live page through a structured data testing tool or the Rich Results Test to confirm the JSON-LD is well formed and has the required fields. Validation checks the markup, not whether a rich result will display, and it should be done on the deployed page so you catch CMS output issues." },
-  { question: "Does structured data guarantee rich results?", answer: "No. Eligibility depends on the type, content quality, and search engine policies. The generator produces valid JSON-LD shapes, but whether a result is enhanced is decided by the search engine." },
+  { question: "Does structured data guarantee rich results?", answer: "No. Eligibility depends on the type, content quality, and search engine policies. The generator creates a draft; validate its fields and check current search engine requirements before using it." },
   { question: "Should the markup match the visible page?", answer: "Yes. Structured data should describe content that is actually visible to users. Marking up hidden or unrelated content violates search engine guidelines and can lead to manual action." },
   { question: "Is my input saved?", answer: "No. The generator builds and displays the markup in your browser and does not submit or store what you enter." }
 ];
@@ -66,13 +67,14 @@ const schemaTypes = [
       <span class="eyebrow">Free SEO tool</span>
       <h1>Schema Markup Generator (JSON-LD)</h1>
       <p class="lead">Generate JSON-LD structured data in seconds. Pick Article, Product, FAQ, Local Business, Organization, or BreadcrumbList, fill the fields, and copy clean schema markup you can validate and paste into your page.</p>
+      <ToolAttribution />
     </div>
   </section>
 
   <div class="container article-layout article-layout--single">
     <article class="article prose">
       <div class="callout">
-        <p><strong>Before you start:</strong> Structured data should describe content that is visible on the page. The generator produces valid JSON-LD, but it does not guarantee a rich result, and search engines decide whether to display enhanced results.</p>
+        <p><strong>Before you start:</strong> Structured data should describe content that is visible on the page. The generator creates a draft, not a validation or eligibility guarantee. Check its fields and current search engine requirements before using it.</p>
       </div>
 
       <div data-record-tool>
@@ -86,7 +88,7 @@ const schemaTypes = [
               </select>
             </div>
             <div id="schema-fields" class="tool-fields"></div>
-            <p class="tool-form__note">All generation runs in your browser. Nothing you enter is submitted or saved.</p>
+            <p class="tool-form__note">All generation runs in your browser. Nothing you enter is submitted or saved. For a Product offer, enter both the price and currency, or leave both blank.</p>
             <button class="btn btn--primary" type="submit">Generate markup</button>
           </form>
           <p id="schema-status" class="tool-status" role="status" aria-live="polite"></p>
@@ -106,7 +108,7 @@ const schemaTypes = [
       <p>The generator here produces the JSON-LD shape for common types. You fill the fields, copy the markup, and paste it into the head of the page it describes. Because the markup should mirror visible content, treat it as part of the page and update it whenever the page changes.</p>
 
       <h2>How do you use the generated markup?</h2>
-      <p>Select a type, complete the fields, and generate. The output is a script block you can drop into your page. For example, an Article block looks like a script tag with type application/ld+json containing an object with a headline, author, and dates.</p>
+      <p>Select a type, complete the fields, and generate. The output is a JSON-LD object without script tags. Place it inside a script tag of type application/ld+json on the page it describes. For example, an Article object can include a headline, author, and publication date.</p>
       <p>Keep one primary type per page where it makes sense, and add others only when the page genuinely contains that content. A product page can be a Product; a tutorial can be an Article with a BreadcrumbList; a support page can be an FAQPage. Do not mark up content that is not on the page.</p>
       <p>After adding the markup, validate it with a structured data testing tool and check the rendered page. A correct spreadsheet entry is not enough if the CMS outputs the wrong tag or the content it describes is missing.</p>
 
@@ -121,7 +123,7 @@ const schemaTypes = [
       </ul>
 
       <h2>How to add schema markup to your site</h2>
-      <p>Once you generate the markup, add it to the page it describes. Paste the script block into the head of that page, or anywhere in the body. In most content management systems you can drop it into a custom HTML or head-injection field. The key rule is that the markup must match content that is actually visible on the page.</p>
+      <p>Once you generate the markup, add it to the page it describes. Put the object inside a script tag of type application/ld+json in the head or body. In most content management systems you can use a custom HTML or head-injection field. The markup must match content that is actually visible on the page.</p>
       <p>Keep one primary type per page where it makes sense, then add supporting types only when the page genuinely contains them. A product page can be a Product, a tutorial can be an Article with a BreadcrumbList, and a help center page can be an FAQPage. Update the markup whenever the visible content changes so dates and prices do not drift.</p>
       <p>After adding it, validate the markup and check the rendered page. A correct paste is not enough if the content it describes is missing or the CMS strips the tag on output.</p>
 
@@ -132,7 +134,7 @@ const schemaTypes = [
       <h2>Which mistakes should you avoid?</h2>
       <ul>
         <li><strong>Marking up hidden content:</strong> the data must match what users can see.</li>
-        <li><strong>Guaranteeing rich results:</strong> the generator makes valid markup, not a promise of enhanced display.</li>
+        <li><strong>Assuming eligibility:</strong> the generator creates a draft, not a validated or guaranteed rich result.</li>
         <li><strong>Stale dates and prices:</strong> update the markup when the visible content changes.</li>
         <li><strong>One page, many unrelated types:</strong> only add types the page actually contains.</li>
         <li><strong>Skipping validation:</strong> test the markup before relying on it.</li>
@@ -197,7 +199,11 @@ const schemaTypes = [
       if (val("brand")) obj.brand = { "@type": "Brand", name: val("brand") };
       if (val("sku")) obj.sku = val("sku");
       if (val("price") || val("priceCurrency")) {
-        obj.offers = { "@type": "Offer", price: val("price") || "0", priceCurrency: val("priceCurrency") || "USD" };
+        if (!val("price") || !val("priceCurrency")) {
+          status.textContent = "Enter both a price and currency, or leave both blank.";
+          return null;
+        }
+        obj.offers = { "@type": "Offer", price: val("price"), priceCurrency: val("priceCurrency") };
       }
     } else if (type.value === "FAQPage") {
       const pairs = parsePairs(val("pairs"));
@@ -223,6 +229,10 @@ const schemaTypes = [
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const obj = build();
+    if (!obj) {
+      output.hidden = true;
+      return;
+    }
     code.value = JSON.stringify(obj, null, 2);
     output.hidden = false;
     status.textContent = "Markup generated. Validate it before relying on it.";

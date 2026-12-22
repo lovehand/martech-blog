@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "SEO Project Plan: Scope, Priorities, and Launch Checks";
 const description = "Build an SEO project plan with a clear scope, prioritized work, accountable owners, launch checks, and realistic measurement for your search goals.";
@@ -17,7 +19,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description: summary, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">SEO project plan</span></nav>
  <span class="eyebrow">Search operations</span><h1>SEO project plan: turn a search audit into work you can ship</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
  <li><a href="#scope">What is the project?</a></li><li><a href="#baseline">What should you check first?</a></li><li><a href="#priorities">How do you prioritize?</a></li><li><a href="#workstreams">What work belongs in the plan?</a></li><li><a href="#owners">Who owns the work?</a></li><li><a href="#schedule">How do you schedule it?</a></li><li><a href="#launch">What do you test before release?</a></li><li><a href="#measurement">How do you measure?</a></li><li><a href="#example">A worked project</a></li>  <li><a href="#handoff">How do you maintain the result?</a></li><li><a href="#risk">Identify risks and dependencies early</a></li><li><a href="#quality">Set quality checks and sign-off criteria</a></li><li><a href="#communication">Keep stakeholders informed</a></li><li><a href="#retire">Know when to stop or scope down</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
@@ -86,7 +89,7 @@ const structuredData = {
 
  <h2 id="measurement">How should you assess the results?</h2>
  <p>Start by verifying the intervention: was the page published, accessible, and linked as intended? If the change never reached production, a traffic chart cannot evaluate it. Keep a dated record of what changed and which pages were affected.</p>
- <p>Choose measures appropriate to the objective. For search discovery, inspect relevant impressions, clicks, and query or page groupings. For a customer task, consider whether the intended action is recorded and whether it is useful. Our <a href="/blog/seo-visibility/">SEO visibility guide</a> explains why those metrics are not a complete market share measure.</p>
+ <p>Choose measures appropriate to the objective. For search discovery, inspect relevant impressions, clicks, and query or page groupings. For a customer task, consider whether the intended action is recorded and whether it is useful. My <a href="/blog/seo-visibility/">SEO visibility guide</a> explains why those metrics are not a complete market share measure.</p>
  <p>Compare a suitable period and account for seasonality, reporting delay, demand, other releases, and changing query mix. Small counts can move sharply. A before-and-after increase is an observation worth investigating, not proof that your project alone caused it.</p>
  <p>Set a review date rather than a guaranteed result date. If data is thin, extend observation, check qualitative feedback, or focus on a confirmed usability problem. Report an inconclusive outcome honestly and decide whether further work is justified.</p>
 
@@ -125,5 +128,6 @@ const structuredData = {
  {faqs.map(([question, answer]) => <section><h3>{question}</h3><p>{answer}</p></section>)}
  <h2 id="sources">Sources and further reading</h2>
  <ul><li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google Search Central: SEO Starter Guide</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Google Search Central: Sitemaps overview</a>, accessed December 5.</li><li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google Search Central: Site moves with URL changes</a>, accessed December 5.</li></ul>
- </article></div>
+ <AuthorBio />
+    </article></div>
 </BaseLayout>

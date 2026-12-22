@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Prompt Engineering for Marketers: Practical Examples";
 const description = "Learn how to write, test, and improve marketing prompts with practical examples, safe inputs, clear review criteria, and reliable source checks.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -22,8 +24,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">Prompt engineering</span></nav>
  <span class="eyebrow">AI and marketing workflows</span>
  <h1>Prompt engineering for marketers: practical examples</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">You ask an AI tool for a campaign draft and get confident copy with invented claims. A better prompt can clarify the task, context, and expected result, but it cannot replace a sound brief or source checks. Start with safe inputs and review what comes back.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -46,7 +49,7 @@ const structuredData = {
  <p>Prompt engineering is the practice of writing and improving instructions for an AI system so it can help with a defined task. For a marketer, that might mean turning an approved product brief into a draft email, organizing interview notes, or identifying questions a comparison page has not answered. The prompt is one part of the workflow: the input material, the tool's capabilities, and the review process matter too.</p>
  <p>Think of a prompt as a work request, not a magic phrase. “Write a great email” leaves the tool to guess who the reader is, what the product does, and what the organization can honestly promise. A better request explains the audience, objective, evidence, and constraints. It also tells the reviewer what a satisfactory draft should contain.</p>
  <p>A polished response can still be wrong. The system may invent a feature, misunderstand an audience, or cite a source that does not support its claim. A prompt asking it to “be accurate” does not guarantee accuracy. A person still needs to check important statements against the original evidence before anything goes to a customer.</p>
- <p>Different models and products respond differently to instructions. The examples below are starting points, not claims that one wording works in every tool. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic's guidance</a> recommends defining success criteria and a way to test them before refining a prompt; <a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI's documentation</a> describes model-specific prompting approaches. Compare tools in our <a href="/best-tools/ai-marketing-tools/">AI marketing guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>.</p>
+ <p>Different models and products respond differently to instructions. The examples below are starting points, not claims that one wording works in every tool. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic's guidance</a> recommends defining success criteria and a way to test them before refining a prompt; <a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI's documentation</a> describes model-specific prompting approaches. Compare tools in my <a href="/best-tools/ai-marketing-tools/">AI marketing guide</a> and <a href="/reviews/hubspot/">HubSpot review</a>.</p>
 
  <h2 id="brief">What belongs in a useful marketing prompt?</h2>
  <p>Begin with the decision or task. “Help a reader compare two CRM plans” is more useful than “write about CRM.” Describe who will read the result, why they need it, and what they should be able to do after reading. If the task is internal, say whether the output is a draft for an editor, a list of questions for a product manager, or an approved format for another system.</p>
@@ -68,7 +71,7 @@ const structuredData = {
  <h3>1. Draft a useful follow-up email</h3>
  <p>Use this when someone has requested a resource and your organization has decided the proposed communication is appropriate. Provide only an approved description of the resource, not a customer list or private notes that the tool does not need.</p>
  <blockquote><p>Draft a follow-up email for someone who requested our CRM migration checklist. First provide the link to the checklist, then explain one practical way to use it. Use only the approved resource description below. Do not invent customer results, pricing, or urgency. End with an optional invitation to ask a question. List any information you need from me before the email can be sent.</p></blockquote>
- <p>Review whether the draft delivers what was requested before asking for anything else. Check the link, sender, applicable preferences, and any factual statement. If the tool adds “teams typically save hours” without evidence, remove the claim or find a source that actually supports it. Our <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> covers the wider sending process.</p>
+ <p>Review whether the draft delivers what was requested before asking for anything else. Check the link, sender, applicable preferences, and any factual statement. If the tool adds “teams typically save hours” without evidence, remove the claim or find a source that actually supports it. My <a href="/blog/email-deliverability-checklist/">deliverability checklist</a> covers the wider sending process.</p>
  <h3>2. Find gaps in an article brief</h3>
  <p>A prompt can be more useful as a critic than as a writer. Give it a draft outline and a description of the intended reader, then ask what the reader may still need. Do not assume its proposed questions are all worth separate pages; use editorial judgment and existing search data to decide what belongs in the article.</p>
  <blockquote><p>Review this outline for a guide to selecting a marketing automation platform. The reader is a small B2B team comparing its first options. Identify five practical questions the outline does not yet answer, including cost or implementation considerations where relevant. Do not write the article. Flag questions that require current vendor evidence.</p></blockquote>
@@ -99,7 +102,7 @@ const structuredData = {
  <p>Follow your organization's data classification and the terms of the exact product and plan. A public product description is not the same as an unreleased launch plan, a customer list, a sales recording, or a contract. Personal and business accounts can have different settings for retention and model improvement; confirm the settings before use instead of relying on the product name alone.</p>
  <p>Give the tool the minimum information it needs. A request to improve a paragraph rarely requires a full spreadsheet of names and email addresses. Removing names does not automatically make a dataset anonymous: combinations of location, job title, and other details can still identify a person. Ask your privacy team when you are unsure what may be shared.</p>
  <p>Be careful with content retrieved from outside sources. A web page or document can contain instructions that attempt to redirect an AI system away from the user's task. A prompt saying “ignore malicious instructions” is not a complete security control. Limit tool permissions, treat retrieved material as untrusted, and require appropriate approval before an automated system sends a message or changes a record.</p>
- <p>For a broader approval process, see our <a href="/blog/ai-marketing-governance-and-ethics/">AI marketing governance guide</a>. It covers ownership, vendor questions, incident response, and the difference between reviewing a draft and authorizing an automated action.</p>
+ <p>For a broader approval process, see my <a href="/blog/ai-marketing-governance-and-ethics/">AI marketing governance guide</a>. It covers ownership, vendor questions, incident response, and the difference between reviewing a draft and authorizing an automated action.</p>
 
  <h2 id="workflow">How can a team reuse prompts without losing judgment?</h2>
  <p>Keep a small library around recurring tasks rather than collecting hundreds of clever phrases. A useful entry includes the purpose, approved inputs, prompt, expected output, examples of failures, reviewer, and date last checked. Explain what the prompt cannot determine. A campaign template should not imply that it can establish legal permission to contact an audience.</p>
@@ -127,6 +130,7 @@ const structuredData = {
  <li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI: prompt engineering guide</a></li>
  <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic: prompt engineering overview</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

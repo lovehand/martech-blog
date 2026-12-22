@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "UTM Campaign Tracking: Naming Conventions and Examples";
 const description = "Build consistent UTM campaign URLs, choose source and medium values, and review campaign traffic in Google Analytics with a clear naming system.";
@@ -10,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/utm-campaign-tracking-guide/",
  datePublished: "2026-11-27",
- dateModified: "2026-12-08",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -28,8 +30,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">UTM campaign tracking</span></nav>
  <span class="eyebrow">Campaign measurement</span>
  <h1>UTM campaign tracking: a practical naming guide</h1>
- <p class="lead">The same campaign appears under three names in your analytics report. UTM tags help identify visits from tagged links, but inconsistent labels make results harder to compare. Set a naming standard, test the destination, and give someone responsibility for keeping the links consistent.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-27">November 27, 2026</time></strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
+    <ArticleByline structuredData={structuredData} />
+ <p class="lead">UTM campaign tracking helps you identify visits from tagged links. But inconsistent labels can split one campaign across your reports. Set a naming standard, test each link, and give someone ownership of the process.</p>
+
  </div>
  </section>
 
@@ -45,13 +48,13 @@ const structuredData = {
 
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Use lowercase, consistent <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> values for links you control; add <code>utm_content</code> when comparing creative or placement. Agree on a naming convention before launch and verify the resulting reports. GA4 treats values as case-sensitive, so ?Email? and ?email? can split reporting.</p>
+  <p><strong>Practical takeaway:</strong> Use consistent lowercase values for <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code>. Add <code>utm_content</code> to compare creative or placement. Agree on names before launch, then check your reports. GA4 treats <code>Email</code> and <code>email</code> as different values.</p>
   </div>
   <figure class="article-figure">
   <img src="/assets/images/editorial/utm-campaign-url-anatomy.svg" alt="Annotated campaign URL showing source, medium, campaign, and content parameters." width="1200" height="560" loading="lazy" decoding="async" />
   </figure>
 
- <h2 id="parameters">What each UTM parameter does</h2>
+ <h2 id="parameters">What does each UTM campaign tracking parameter do?</h2>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Parameter</th><th scope="col">Use it for</th><th scope="col">Example</th></tr></thead>
  <tbody>
@@ -69,9 +72,9 @@ const structuredData = {
  <ol>
  <li><strong>Use lowercase consistently.</strong> It avoids accidental splits between values that differ only by capitalization.</li>
  <li><strong>Choose one value per source and medium.</strong> Do not alternate between labels such as <code>email</code>, <code>newsletter</code>, and <code>e-mail</code> for the same channel without a reporting reason.</li>
- <li><strong>Use a predictable campaign format.</strong> A format such as <code>product_goal_yyyymm</code> can make campaigns easier to scan; choose wording that fits your team and document it.</li>
+ <li><strong>Use a predictable campaign format.</strong> For example, try <code>product_goal_yyyymm</code>. Pick wording that fits your team and write it down.</li>
  <li><strong>Use <code>utm_content</code> only when you need to distinguish items.</strong> For example, compare two links in one email or two creative variants in the same campaign.</li>
- <li><strong>Keep a shared record.</strong> A simple spreadsheet with parameter, approved values, campaign owner, and destination URL prevents multiple teams inventing new spellings.</li>
+ <li><strong>Keep a shared record.</strong> List each parameter, approved values, campaign owner, and destination URL in a spreadsheet. This helps teams avoid inventing new spellings.</li>
  </ol>
  <p>Here is a small example of a shared dictionary. The values are illustrative; choose names that match your own channels and reporting model.</p>
  <div class="table-wrap"><table>
@@ -97,7 +100,8 @@ const structuredData = {
  </table></div>
  <p>Replace <code>example.com</code> and the sample values with your real destination and approved campaign names. Do not include private or personal information in URLs.</p>
  <h3>Build the URL in the right order</h3>
- <p>If the destination has no query string, the first parameter starts with <code>?</code>; additional parameters use <code>&amp;</code>. If the destination already has a query string, add the first UTM field with <code>&amp;</code>. Keep any fragment such as <code>#pricing</code> at the end, after the query parameters.</p>
+ <p>If the destination has no query string, start the first parameter with <code>?</code>. Use <code>&amp;</code> before each additional parameter. If a query string already exists, use <code>&amp;</code> before the first UTM field too.</p>
+ <p>Keep any fragment, such as <code>#pricing</code>, at the end, after the query parameters.</p>
  <p>For example, a page already using <code>?plan=pro</code> can be tagged as <code>https://example.com/pricing?plan=pro&amp;utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=crm_guide_launch#pricing</code>. Test the final link in a browser before using it. A malformed URL can still open but fail to record the campaign the way you intended.</p>
 
  <h2 id="qa">Quality-check tagged links before sending</h2>
@@ -109,12 +113,13 @@ const structuredData = {
  <li>After launch, check the campaign data in Google Analytics. Google notes that UTM values appear in acquisition reporting and that not every report dimension includes the query string.</li>
  </ul>
  <h3>Use UTMs for external campaign links, not internal navigation</h3>
- <p>Use manual tags on campaign destinations you share outside your site, such as email links, partner placements, or ads when manual tagging is appropriate. Avoid adding campaign UTMs to links between pages on your own site. Those links are navigation, not a new marketing source, and can make acquisition reporting harder to interpret.</p>
+ <p>Use manual tags on links you share outside your site, such as email links or partner placements. Use them on ads when manual tagging is appropriate. Avoid adding campaign UTMs to links between your own pages; those links are navigation, not a new traffic source.</p>
  <h3>Check auto-tagging before manually tagging ads</h3>
  <p>If you have linked Google Ads and Analytics, Google recommends using auto-tagging for the integration. If you use both auto-tagging and UTMs, Analytics generally uses auto-tagged values for source, medium, and other traffic-classification dimensions.</p>
  <p>Google documents a fallback case where, if the ad click identifier cannot be used and any UTM is present, Analytics derives all cross-channel traffic-source values from UTMs.</p>
  <p>In that case, missing UTM fields can appear as “(not set).” Do not add a partial UTM tag to an auto-tagged campaign without checking how your property reports it.</p>
- <p>After a launch, review the Traffic acquisition report and look at the campaign, source, and medium dimensions. Confirm that the intended values appear, that they are grouped under the expected channel, and that test traffic is not being mistaken for campaign performance. For broader measurement context, read our <a href="/best-tools/analytics-attribution/">marketing analytics and attribution guide</a>.</p>
+ <p>After launch, review campaign, source, and medium in the Traffic acquisition report. Check that the right values appear under the expected channel. Don't mistake test traffic for campaign performance.</p>
+ <p>For broader measurement context, read my <a href="/best-tools/analytics-attribution/">marketing analytics and attribution guide</a>.</p>
  <h3>Common tagging problems</h3>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Problem</th><th scope="col">Why it causes trouble</th><th scope="col">Prevention</th></tr></thead>
@@ -146,6 +151,7 @@ const structuredData = {
  <li><a href="https://ga-dev-tools.web.app/ga4/campaign-url-builder/" rel="noopener" target="_blank">Google Analytics Campaign URL Builder</a></li>
  <li><a href="https://support.google.com/analytics/answer/6366371?hl=en" rel="noopener" target="_blank">Google Analytics: avoid sending personally identifiable information</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

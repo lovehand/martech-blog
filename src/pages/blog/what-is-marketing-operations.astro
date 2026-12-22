@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+// TODO-EXPERIENCE: Add an authorized, verified marketing operations observation.
+
+const title = "What Is Marketing Operations? Roles and Processes";
+const description = "Learn what marketing operations does, how responsibilities vary, and how to organize processes, data, tools, reporting, and effective team handoffs.";
+const canonical = "https://martech.blog/blog/what-is-marketing-operations/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${canonical}#article`,
+  url: canonical,
+  headline: title,
+  description,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog" },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Marketing operations</span></nav>
+    <span class="eyebrow">Marketing operations</span>
+    <h1>What is marketing operations?</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">Marketing operations is the work of organizing the people, processes, data, and technology that support marketing. Its responsibilities vary, but may include campaign operations, reporting, system administration, and coordination with other teams.</p>
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#role">What the function does</a></li><li><a href="#responsibilities">Responsibilities</a></li>
+    <li><a href="#example">Worked example</a></li><li><a href="#teams">Team structure</a></li>
+    <li><a href="#revops">Marketing operations and RevOps</a></li><li><a href="#start">Getting started</a></li>
+    <li><a href="#measurement">Measurement</a></li><li><a href="#skills">Skills and hiring</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <div class="callout"><p><strong>Start with a workflow:</strong> Choose one marketing activity that crosses teams, identify its owner and handoffs, and follow it from request to outcome. A tool list alone won't show where the work breaks down.</p></div>
+    <p>A campaign team is ready to promote a webinar. The registration page works, but nobody is sure which list should receive registrants, who will answer questions, or how the team will identify a failed submission. Marketing operations can help make those decisions visible before the campaign starts.</p>
+    <p>That doesn't mean one department must own every task. A marketer, administrator, analyst, salesperson, or outside partner may contribute. The useful question is who makes each decision and who can resolve a problem when the handoff fails.</p>
+    <p>HubSpot describes marketing operations as an umbrella for the people, processes, and technology supporting marketing strategy in its <a href="https://blog.hubspot.com/marketing/marketing-operations">2024 introduction</a>. <a href="https://martech.org/what-is-marketing-operations-and-who-are-mops-professionals/">MarTech's 2024 overview</a> similarly notes that responsibilities differ widely between organizations.</p>
+
+    <h2 id="role">What does marketing operations do?</h2>
+    <p>Marketing operations helps teams plan and carry out marketing work in a way they can manage and evaluate. Depending on the business, that may involve preparing campaigns, maintaining tools, defining data, documenting processes, or helping colleagues interpret reports.</p>
+    <p>Some teams run campaign execution directly; others advise channel owners or manage only specific systems. Marketing operations can also participate in budgeting, training, vendor evaluation, or project planning. Don't assume those duties belong to the function without checking the actual organization.</p>
+    <p>Good operational work connects an activity to a decision. A report, for example, needs an agreed question and a person who will use it. If the audience, measurement period, and source are unclear, a dashboard can look precise while answering the wrong question.</p>
+    <p>The role is not a substitute for strategy or creative judgment. It gives the people making those decisions a clearer process and information they can use. For the systems involved, see my <a href="/blog/martech-stack-guide/">MarTech stack guide</a>.</p>
+
+    <h2 id="responsibilities">What responsibilities can marketing operations own?</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Area</th><th scope="col">Possible work</th><th scope="col">Decision to clarify</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Campaign operations</th><td>Coordinate launch requirements, testing, and changes.</td><td>Who approves the audience, message, and launch?</td></tr>
+        <tr><th scope="row">Data</th><td>Define fields and support correction of incomplete or inconsistent records.</td><td>Who owns the definition and can change it?</td></tr>
+        <tr><th scope="row">Technology</th><td>Administer assigned systems and coordinate integration support.</td><td>Which changes need IT, security, or vendor approval?</td></tr>
+        <tr><th scope="row">Reporting</th><td>Agree definitions and help make campaign data usable.</td><td>What decision will the report support?</td></tr>
+        <tr><th scope="row">Handoffs</th><td>Coordinate how inquiries reach the appropriate team.</td><td>Who handles unassigned or duplicate requests?</td></tr>
+        <tr><th scope="row">Planning</th><td>Contribute to capacity, vendor, or budget decisions.</td><td>Who approves spending and priorities?</td></tr>
+      </tbody>
+    </table></div>
+    <p>One person may cover several rows, or several teams may share one. The table is a starting point for assigning work, not a standard organizational chart.</p>
+    <h3>Campaign preparation and quality checks</h3>
+    <p>Before a launch, confirm the audience, message, destination, tracking requirements, and approvals. Check the actual experience: submit a controlled test, follow the link, and confirm the request reaches the right place. Include people who will respond after launch.</p>
+    <p>Agree how to stop or correct the campaign if a problem appears. A broken form, an incorrect audience, or a stale destination can require different owners. Document where the team reports an issue and who can authorize a pause.</p>
+    <p>A launch checklist should specify evidence rather than only a tick box. For a form test, record the test record or reference, who checked the destination, and the expected owner. For an audience review, identify the approved criteria and the person who confirmed them. Keep sensitive information out of a checklist that is shared more widely than the source system.</p>
+    <p>When something goes wrong, separate immediate containment from the investigation. The campaign owner may need to pause a send while a system administrator identifies affected records. Agree who will contact recipients if a correction is necessary and how the team will verify that the fix reached the right systems.</p>
+    <h3>Data definitions and system ownership</h3>
+    <p>Describe what important fields mean and where they come from. If marketing and sales use “qualified” differently, a shared label will not make their reports comparable. Agree who can change the definition and how the change affects previous records.</p>
+    <p>Marketing operations might administer a platform without owning all customer data or permissions. Security, privacy, IT, and business owners can have separate responsibilities. The <a href="/blog/crm-integration/">CRM integration guide</a> covers field ownership and error handling across systems.</p>
+    <h3>Reporting and planning</h3>
+    <p>Start with the decision: perhaps a team wants to know whether registrants received the promised resource or which requests still need a response. Select the data and reporting window for that question, then explain missing or delayed information.</p>
+    <p>Campaign attribution can describe how a chosen model allocates credit among recorded interactions. It does not by itself prove what caused a sale. For measurement choices and limitations, see <a href="/blog/marketing-attribution-models/">marketing attribution models</a>.</p>
+
+    <h2 id="example">What does marketing operations look like in practice?</h2>
+    <p>Imagine a fictional company planning a webinar for existing customers and prospects. Marketing wants a dependable registration process; support wants to know how to answer technical questions; sales wants relevant follow-up without treating every registrant as a sales request.</p>
+    <ol>
+      <li><strong>Agree the purpose.</strong> The campaign owner defines what attendees will learn and what confirmation they should receive. Sales and support identify the questions they can handle.</li>
+      <li><strong>Map the request.</strong> The team identifies the registration form, confirmation message, event system, and the place where questions will be reviewed. It records the owner of each handoff.</li>
+      <li><strong>Check the audience.</strong> The relevant owner reviews the invitation list and communication preferences. The team distinguishes an event confirmation from any later promotional follow-up according to its policies.</li>
+      <li><strong>Test normal and exception cases.</strong> An authorized test checks a new registration, an existing contact, a duplicate submission, and an unavailable integration. Owners inspect the actual destination and notification.</li>
+      <li><strong>Respond and review.</strong> A named person monitors questions and failed registrations. Afterward, the team checks what happened against the agreed definitions and records corrections for the next event.</li>
+    </ol>
+    <p>A registration count is useful for event planning, but it does not establish how many people attended or whether the event caused a later purchase. If the team compares registrants with sales outcomes, it should explain how records were matched and what information was missing.</p>
+    <p>This scenario is illustrative, not a report of a real implementation or measured result. The important detail is that each step has a person who can act, not just a system that reports success.</p>
+
+    <h2 id="teams">Who works in a marketing operations team?</h2>
+    <p>A marketing operations function can be a dedicated team, part of another operations group, or a set of responsibilities shared by people with broader roles. The right structure depends on the work, available skills, and who has authority to make changes.</p>
+    <p>A manager might coordinate priorities and stakeholders, while a specialist administers a platform or supports campaign execution. An analyst may define and investigate reports. A marketing technologist may focus on technical workflows and integrations. The same person can perform several of these jobs.</p>
+    <p>Read the actual scope instead of assuming that a title implies management of staff or control of a budget. A role focused on email operations may need different experience from one responsible for integration architecture. My <a href="/blog/marketing-technologist-skills/">marketing technologist skills guide</a> looks more closely at developing those skills.</p>
+    <p>Teams outside marketing also matter. Sales may own lead acceptance, finance may approve spending, and IT or security may control access. A small responsibility map helps people distinguish who performs work, who approves it, and whom to consult.</p>
+    <h3>How should a team prioritize requests?</h3>
+    <p>Record the requested change, the problem behind it, the affected people, urgency, risk, and dependencies. A request to add a field might support a real decision, or it might duplicate a value captured elsewhere. Ask what action the answer enables before changing the form.</p>
+    <p>Agree how urgent incidents are handled alongside planned work. A failed customer request may need immediate attention; a dashboard enhancement may be scheduled after definitions are agreed. Keep the queue visible so requesters understand what is waiting and why.</p>
+    <p>A request queue should also record the outcome: completed, declined with a reason, or waiting on a named decision. Revisit recurring requests together. If several teams ask for the same manual export, the underlying need may be a shared report, a training gap, or a restriction that needs review rather than another scheduled export.</p>
+
+    <h2 id="revops">How is marketing operations different from RevOps?</h2>
+    <p>Marketing operations generally centers on enabling marketing work. Revenue operations, often called RevOps, commonly coordinates processes and data across revenue-facing teams such as marketing, sales, and customer success. The reporting lines and boundaries differ by organization.</p>
+    <p>Both groups may be involved in a lead handoff. Marketing operations might maintain a form and campaign process, while a sales operations or RevOps owner manages assignment rules. Another business may assign the full workflow to one team. Document the actual division instead of assuming a universal model.</p>
+    <p>For a broader view of connected revenue workflows, read the <a href="/blog/revops-tech-stack-guide/">RevOps tech stack guide</a>. For a detailed inquiry handoff, see <a href="/blog/lead-routing-and-enrichment/">lead routing and enrichment</a>.</p>
+    <h3>Is marketing operations the same as marketing automation?</h3>
+    <p>No. Marketing automation describes software and configured rules for actions such as messages or tasks. Marketing operations describes organizational work that may include choosing, configuring, or monitoring such software, along with nontechnical processes.</p>
+    <p>Automation follows the rules and data it receives. The team still needs to decide whether an action is appropriate, test exceptions, and identify an owner if it fails. See the <a href="/blog/marketing-automation-guide/">marketing automation guide</a> for a closer look.</p>
+
+    <h2 id="start">How do you start improving marketing operations?</h2>
+    <p>Start with a problem that people recognize, not a long list of tools to buy. Follow one campaign, customer request, or reporting question through the current process. Identify what participants expect and where their accounts differ.</p>
+    <ol>
+      <li><strong>Document the current path.</strong> List the trigger, owners, tools, manual steps, and places work waits. Include exceptions and existing workarounds.</li>
+      <li><strong>Choose a decision.</strong> Specify the result you want, such as a valid request reaching a monitored queue. Agree what evidence would show the process is working.</li>
+      <li><strong>Assign responsibilities.</strong> Name the business owner and the people who approve configuration, access, content, and reporting changes.</li>
+      <li><strong>Design a small change.</strong> Describe what will change, what will stay the same, and how the team can pause or reverse it safely.</li>
+      <li><strong>Test and observe.</strong> Use authorized test records, compare expected and actual results, and invite the people doing the work to review the outcome.</li>
+      <li><strong>Maintain the result.</strong> Record the decision, the owner, outstanding risks, and the trigger for reviewing it again.</li>
+    </ol>
+    <p>A simple process can be documented in an accessible shared document. More sophisticated tools may help, but adding a platform will not resolve an unclear owner or an unapproved definition. Use the <a href="/blog/martech-stack-audit-checklist/">MarTech stack audit checklist</a> if the problem involves several systems.</p>
+    <p>Keep changes proportionate to the risk. An internal report label may need a different review from a change to customer communication preferences. Ask the relevant specialists about access, privacy, and recovery before changing a live workflow.</p>
+
+    <h2 id="measurement">How can you measure marketing operations?</h2>
+    <p>Choose measures tied to the work and decisions you want to improve. A count of administered tools or produced reports says little by itself about whether a workflow helps its users. Agree definitions and ownership before comparing periods.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Question</th><th scope="col">Possible measure</th><th scope="col">Important qualification</th></tr></thead>
+      <tbody>
+        <tr><td>Are inquiries reaching an owner?</td><td>Share of valid test or sampled requests assigned</td><td>Define valid, sample period, and what counts as assigned.</td></tr>
+        <tr><td>Are launches checked?</td><td>Share with required approvals and tests recorded</td><td>A completed checklist does not prove every detail is correct.</td></tr>
+        <tr><td>Are reports usable?</td><td>Time to produce an agreed report and documented user feedback</td><td>Faster output does not establish accuracy or usefulness.</td></tr>
+        <tr><td>Are integration failures resolved?</td><td>Age of unresolved exceptions and resolution status</td><td>Compare with source volume; a quiet queue may reflect an outage.</td></tr>
+      </tbody>
+    </table></div>
+    <p>For a handoff measure, write down the numerator and denominator. For example, “assigned requests divided by valid requests received in the period” is different from “requests contacted by a salesperson.” Check whether duplicates, tests, and unresolved requests belong in each count.</p>
+    <p>Review measures with the people who use and maintain the process. A change in campaign volume, staffing, or recording practices can affect a comparison. An improvement after a process change may have several causes; avoid claiming the change alone produced the result without suitable evidence.</p>
+    <p>Qualitative feedback can reveal what a metric misses. Ask the receiving team whether the information was sufficient to respond, and ask campaign owners whether the review process helped them make a decision. Record concrete examples with appropriate permission and without unnecessary customer information.</p>
+
+    <h2 id="skills">What skills help in marketing operations?</h2>
+    <p>Useful skills combine process thinking, data literacy, communication, and the technical knowledge needed for the systems in scope. <a href="https://marketingops.com/the-background-11-skill-sets-of-amazing-marketing-operations-professionals/">MarketingOps.com's career overview</a>, published in 2021, discusses technical, analytical, and interpersonal skills. Specific requirements and product capabilities can change.</p>
+    <p>Someone entering the field can practice by mapping an approved fictional or internal workflow, defining a report, and explaining how to handle an exception. Use a training environment or obtain authorization before changing live records or configurations.</p>
+    <p>When hiring, state the actual systems, decisions, support expectations, and collaboration required. Separate essential skills from those the person can learn. A short fictional exercise can show how a candidate asks questions and handles uncertainty without requesting confidential customer information.</p>
+    <p>There is no guaranteed sequence of titles or promotion timetable. People enter from marketing, analytics, systems administration, sales operations, and other backgrounds. Salary depends on the specific role, location, and employment terms; consult current local sources rather than assuming a universal range.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>What is marketing operations in simple terms?</h3>
+    <p>It is the work of organizing the processes, information, people, and tools that support marketing. The exact responsibilities vary by organization.</p>
+    <h3>Does marketing operations create campaigns?</h3>
+    <p>Some teams build and run campaigns; others support campaign owners with systems, data, and coordination. Check how the work is divided in your organization.</p>
+    <h3>Is marketing operations part of RevOps?</h3>
+    <p>It can be, but reporting lines differ. Marketing operations focuses on marketing work, while RevOps commonly spans multiple revenue-facing teams.</p>
+    <h3>Do you need a dedicated marketing operations team?</h3>
+    <p>Not necessarily. A small organization may share the responsibilities across roles. What matters is that important decisions, handoffs, and issues have owners with enough time and authority.</p>
+    <h3>Which tools does marketing operations use?</h3>
+    <p>Depending on the workflow, a team may work with CRM, campaign, analytics, integration, or project management tools. The actual set should follow the work and the organization's requirements.</p>
+    <h3>How is marketing operations success measured?</h3>
+    <p>Choose measures tied to a defined decision or workflow, such as the handling of valid requests or unresolved integration errors. Explain the population, time period, and data limitations.</p>
+    <h3>Does a marketing operations role require coding?</h3>
+    <p>Some roles need coding or technical integration skills; others focus on platform configuration, process, or reporting. The job description should specify what is required.</p>
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://blog.hubspot.com/marketing/marketing-operations">HubSpot: Everything you need to know about marketing operations</a>. Updated December 16, 2024; accessed December 13, 2026.</li>
+      <li><a href="https://martech.org/what-is-marketing-operations-and-who-are-mops-professionals/">MarTech: What is marketing operations and what do MOps professionals do?</a> August 26, 2024; accessed December 13, 2026.</li>
+      <li><a href="https://marketingops.com/the-background-11-skill-sets-of-amazing-marketing-operations-professionals/">MarketingOps.com: The background and skill sets of marketing operations professionals</a>. November 30, 2021; accessed December 13, 2026.</li>
+    </ul>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

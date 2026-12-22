@@ -1,15 +1,39 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import HubCardIcon from "../../components/HubCardIcon.astro";
+import HubFilter from "../../components/HubFilter.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+import { hubCategory } from "../../lib/hub-categories";
+import HubTrustLine from "../../components/HubTrustLine.astro";
 
-const title = "Marketing Software Comparisons | Martech.blog";
+const title = "Marketing Software Comparisons | MarTech Blog";
 const description =
   "Compare HubSpot, Salesforce, Semrush, Ahrefs, and ActiveCampaign side by side. Review pricing, features, trade-offs, and team fit.";
+const updated = "2026-12-21";
+const startingComparisons = [
+  { name: "HubSpot vs Salesforce", path: "/comparisons/hubspot-vs-salesforce/", task: "Compare CRM workflows and administration" },
+  { name: "ActiveCampaign vs HubSpot", path: "/comparisons/activecampaign-vs-hubspot/", task: "Compare marketing automation and CRM needs" },
+  { name: "Semrush vs Ahrefs", path: "/comparisons/semrush-vs-ahrefs/", task: "Compare SEO research and reporting" },
+  { name: "Systeme.io vs ClickFunnels", path: "/comparisons/systeme-io-vs-clickfunnels/", task: "Compare funnels and publishing workflows" }
+];
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
+  "@id": "https://martech.blog/comparisons/#collection",
   name: "Marketing software, compared side by side",
   url: "https://martech.blog/comparisons/",
+  dateModified: updated,
+  mainEntity: {
+    "@type": "ItemList",
+    name: "Choose a comparison for the decision you need to make",
+    itemListElement: startingComparisons.map((comparison, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: comparison.name,
+      url: `https://martech.blog${comparison.path}`
+    }))
+  },
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -34,19 +58,31 @@ const structuredData = {
   title={title}
   description={description}
   canonical="https://martech.blog/comparisons/"
-  themeColor="#4f46e5"
+  themeColor="#0b1c34"
   structuredData={structuredData}
 >
-  <section class="page-hero">
+  <section class="page-hero hub-page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> / <span aria-current="page">Comparisons</span>
       </nav>
-      <span class="eyebrow">Head to head</span>
-      <h1>Marketing software, compared side by side</h1>
-      <p class="lead">
-        Narrowed your list to two? We compare features, pricing, setup, integrations, and support to show where each option fits.
-      </p>
+      <div class="hub-hero">
+        <div>
+          <span class="eyebrow">Head to head</span>
+          <h1>Marketing software, compared side by side</h1>
+          <p class="lead">
+            Looking for the right software? Compare prices, features, setup, support, and how each tool connects with the rest of your stack.
+          </p>
+          <HubTrustLine />
+          <p class="meta">Directory updated <time datetime={updated}>December 21, 2026</time>. Individual comparisons have their own update dates and source limitations.</p>
+          <nav class="hub-jump-nav" aria-label="On this page">
+            <a href="#matchups">Browse comparisons</a>
+            <a href="#evidence">Check the evidence</a>
+            <a href="#editorial">Research and corrections</a>
+          </nav>
+        </div>
+        <img class="hub-hero__image" src="/assets/images/editorial/comparisons-hub.svg" alt="Illustration of two software options compared side by side." width="720" height="480" decoding="async" />
+      </div>
     </div>
   </section>
 
@@ -54,70 +90,144 @@ const structuredData = {
     <div class="container">
       <div class="section__head">
         <span class="eyebrow">All comparisons</span>
-        <h2>Choose your matchup</h2>
-        <p>Compare software options and architectures, then explore related reviews where available.</p>
+        <h2 id="matchups">Choose your matchup</h2>
+        <p>Pick a guide to see how the options stack up. You can also read related reviews.</p>
+      </div>
+
+      <div class="prose">
+        <h3>Choose a comparison for the decision you need to make</h3>
+        <p>Start with two options you could realistically buy. If you do not yet know which kind of software you need, use the <a href="/best-tools/">category buying guides</a> first.</p>
+        <ul>{startingComparisons.map((comparison) => (
+          <li><strong>{comparison.task}:</strong> read <a href={comparison.path}>{comparison.name}</a>.</li>
+        ))}</ul>
       </div>
 
       <div class="prose">
         <div class="callout">
           <p>
-            <strong>How we compare tools:</strong> we use consistent criteria for features, pricing, and fit. When a comparison relies on vendor materials rather than hands-on testing, we disclose that. Vendors can't pay for placement.
-            <a href="/about/#research-process">See our research process</a>.
+            <strong>How I compare tools:</strong> I use the same criteria for features, pricing, and fit. I tell you when I rely on vendor information rather than hands-on tests. Vendors can't pay for placement.{" "}
+            <a href="/about/#research-process">See my research process</a>.
           </p>
         </div>
       </div>
 
-      <div class="grid grid--3">
-        <article class="card"><span class="tag tag--compare">Comparison</span><h3><a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs dedicated identity platform</a></h3><p>Compare built-in matching with specialized identity workflows.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/cdp-vs-identity-resolution-platforms/">Compare architectures</a></div></article>
-        <article class="card"><span class="tag tag--compare">Comparison</span><h3><a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">Deterministic vs hybrid identity matching</a></h3><p>Weigh matching evidence, coverage, risk, and review.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/deterministic-vs-hybrid-identity-resolution/">Compare approaches</a></div></article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
+      <HubFilter target="comparisons-directory-grid" />
+      <div class="grid grid--3" id="comparisons-directory-grid">
+        <article class="card" data-hub-category={hubCategory("Email Mailchimp alternatives")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Email Mailchimp alternatives")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/mailchimp-alternatives/">Mailchimp alternatives</a></h3><p>Compare email plans and contact limits. See what it takes to switch.</p><div class="card__foot"><span>Email</span><a class="link-arrow" href="/comparisons/mailchimp-alternatives/" aria-label="Explore Mailchimp alternatives">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data LiveRamp alternatives")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data LiveRamp alternatives")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/liveramp-alternatives/">LiveRamp alternatives</a></h3><p>Compare identity tools, where you can send data, data controls, and costs.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/liveramp-alternatives/" aria-label="Explore LiveRamp alternatives">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("CRM Pipedrive alternatives")}><div class="hub-card-head"><HubCardIcon category={hubCategory("CRM Pipedrive alternatives")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/pipedrive-alternatives/">Pipedrive alternatives</a></h3><p>Compare sales pipelines, call tools, and costs. See what it takes to switch.</p><div class="card__foot"><span>CRM</span><a class="link-arrow" href="/comparisons/pipedrive-alternatives/" aria-label="Explore Pipedrive alternatives">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Email ActiveCampaign alternatives")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Email ActiveCampaign alternatives")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/activecampaign-alternatives/">ActiveCampaign alternatives</a></h3><p>Compare automated email tools, contact limits, and costs. See what it takes to switch.</p><div class="card__foot"><span>Email</span><a class="link-arrow" href="/comparisons/activecampaign-alternatives/" aria-label="Explore ActiveCampaign alternatives">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("CRM HubSpot alternatives")}><div class="hub-card-head"><HubCardIcon category={hubCategory("CRM HubSpot alternatives")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/hubspot-alternatives/">HubSpot alternatives</a></h3><p>Compare CRM and marketing tools, costs, and the work of switching.</p><div class="card__foot"><span>CRM</span><a class="link-arrow" href="/comparisons/hubspot-alternatives/" aria-label="Explore HubSpot alternatives">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("SEO Semrush alternatives")}><div class="hub-card-head"><HubCardIcon category={hubCategory("SEO Semrush alternatives")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/semrush-alternatives/">Semrush alternatives</a></h3><p>Compare SEO research, site checks, rank tracking, and plan costs.</p><div class="card__foot"><span>SEO</span><a class="link-arrow" href="/comparisons/semrush-alternatives/" aria-label="Explore Semrush alternatives">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data Segment alternatives")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data Segment alternatives")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/segment-alternatives/">Segment alternatives</a></h3><p>Compare customer data tools, pricing, and identity features. See what it takes to switch.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/segment-alternatives/" aria-label="Explore Segment alternatives">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data Amperity vs Segment")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data Amperity vs Segment")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/amperity-vs-segment/">Amperity vs Segment</a></h3><p>See how each tool connects customer records and builds profiles. Compare setup and costs.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/amperity-vs-segment/" aria-label="Compare Amperity and Segment">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data Segment vs mParticle")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data Segment vs mParticle")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/segment-vs-mparticle/">Segment vs mParticle</a></h3><p>Compare how each tool collects data, matches records, and builds audiences, plus costs.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/segment-vs-mparticle/" aria-label="Compare Segment and mParticle">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data Segment vs RudderStack")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data Segment vs RudderStack")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack</a></h3><p>See how each tool moves data and matches records. Compare data warehouse use and pricing.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/segment-vs-rudderstack/" aria-label="Compare Segment and RudderStack">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("SEO Semrush vs Moz")}><div class="hub-card-head"><HubCardIcon category={hubCategory("SEO Semrush vs Moz")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/semrush-vs-moz/">Semrush vs Moz</a></h3><p>Compare keyword research, tracking, site audits, and plan limits.</p><div class="card__foot"><span>SEO</span><a class="link-arrow" href="/comparisons/semrush-vs-moz/" aria-label="Compare Semrush and Moz">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("CRM Zoho CRM vs HubSpot")}><div class="hub-card-head"><HubCardIcon category={hubCategory("CRM Zoho CRM vs HubSpot")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/zoho-crm-vs-hubspot/">Zoho CRM vs HubSpot</a></h3><p>Compare free plans, sales tools, user access, and costs.</p><div class="card__foot"><span>CRM</span><a class="link-arrow" href="/comparisons/zoho-crm-vs-hubspot/" aria-label="Compare Zoho CRM and HubSpot">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Email Mailchimp vs Klaviyo")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Email Mailchimp vs Klaviyo")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/mailchimp-vs-klaviyo/">Mailchimp vs Klaviyo</a></h3><p>Compare email plans, store data, automation, and SMS costs.</p><div class="card__foot"><span>Email</span><a class="link-arrow" href="/comparisons/mailchimp-vs-klaviyo/" aria-label="Compare Mailchimp and Klaviyo">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Email Mailchimp vs Brevo")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Email Mailchimp vs Brevo")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/mailchimp-vs-brevo/">Mailchimp vs Brevo</a></h3><p>Compare free plans, contact limits, email sends, and automated campaigns.</p><div class="card__foot"><span>Email</span><a class="link-arrow" href="/comparisons/mailchimp-vs-brevo/" aria-label="Compare Mailchimp and Brevo">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer operations Customer engagement platform vs CRM")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer operations Customer engagement platform vs CRM")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/customer-engagement-platform-vs-crm/">Customer engagement platform vs CRM</a></h3><p>See how each tool helps you reach customers and support sales. Compare data and connections.</p><div class="card__foot"><span>Customer operations</span><a class="link-arrow" href="/comparisons/customer-engagement-platform-vs-crm/" aria-label="Compare customer engagement platforms and CRM">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer operations CRM vs help desk")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer operations CRM vs help desk")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/crm-vs-help-desk/">CRM vs help desk</a></h3><p>Compare tools for sales and support, plus their costs and connections.</p><div class="card__foot"><span>Customer operations</span><a class="link-arrow" href="/comparisons/crm-vs-help-desk/" aria-label="Compare CRM and help desk software">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Email ActiveCampaign vs Mailchimp")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Email ActiveCampaign vs Mailchimp")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/activecampaign-vs-mailchimp/">ActiveCampaign vs Mailchimp</a></h3><p>Compare email automation, contact limits, CRM add-ons, and costs.</p><div class="card__foot"><span>Email</span><a class="link-arrow" href="/comparisons/activecampaign-vs-mailchimp/" aria-label="Compare ActiveCampaign vs Mailchimp">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Email Klaviyo vs Omnisend")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Email Klaviyo vs Omnisend")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/klaviyo-vs-omnisend/">Klaviyo vs Omnisend</a></h3><p>Compare email, SMS, push messages, and prices for online stores. See what it takes to switch.</p><div class="card__foot"><span>Email</span><a class="link-arrow" href="/comparisons/klaviyo-vs-omnisend/" aria-label="Compare Klaviyo vs Omnisend">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("SEO Ahrefs vs Moz")}><div class="hub-card-head"><HubCardIcon category={hubCategory("SEO Ahrefs vs Moz")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/ahrefs-vs-moz/">Ahrefs vs Moz</a></h3><p>Compare keyword research, backlinks, audits, and plan limits.</p><div class="card__foot"><span>SEO</span><a class="link-arrow" href="/comparisons/ahrefs-vs-moz/" aria-label="Compare Ahrefs vs Moz">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Analytics GA4 vs Adobe Analytics")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Analytics GA4 vs Adobe Analytics")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/ga4-vs-adobe-analytics/">GA4 vs Adobe Analytics</a></h3><p>Compare how each tool handles data, custom reports, attribution, and costs.</p><div class="card__foot"><span>Analytics</span><a class="link-arrow" href="/comparisons/ga4-vs-adobe-analytics/" aria-label="Compare GA4 vs Adobe Analytics">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Analytics GA4 vs Matomo")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Analytics GA4 vs Matomo")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/ga4-vs-matomo/">GA4 vs Matomo</a></h3><p>Compare where data is hosted, who can access it, reports, and running costs.</p><div class="card__foot"><span>Analytics</span><a class="link-arrow" href="/comparisons/ga4-vs-matomo/" aria-label="Compare GA4 vs Matomo">Compare options</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data CDP vs dedicated identity platform")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data CDP vs dedicated identity platform")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs dedicated identity platform</a></h3><p>Compare built-in customer record matching with a dedicated identity tool.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/cdp-vs-identity-resolution-platforms/">Compare architectures</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Customer data Deterministic vs hybrid identity matching")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Customer data Deterministic vs hybrid identity matching")} /><span class="tag tag--compare">Comparison</span></div><h3><a href="/comparisons/deterministic-vs-hybrid-identity-resolution/">Deterministic vs hybrid identity matching</a></h3><p>Weigh matching evidence, coverage, risk, and review.</p><div class="card__foot"><span>Customer data</span><a class="link-arrow" href="/comparisons/deterministic-vs-hybrid-identity-resolution/">Compare approaches</a></div></article>
+        <article class="card" data-hub-category={hubCategory("Funnels &amp; email Systeme.io vs ClickFunnels")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Funnels &amp; email Systeme.io vs ClickFunnels")} /><span class="tag tag--compare">Comparison</span></div>
           <h3><a href="/comparisons/systeme-io-vs-clickfunnels/">Systeme.io vs ClickFunnels</a></h3>
-          <p>Compare funnel tools, email allowances, prices, and team requirements.</p>
+          <p>Compare funnel tools, email limits, prices, and team needs.</p>
           <div class="card__foot"><span>Funnels &amp; email</span><a class="link-arrow" href="/comparisons/systeme-io-vs-clickfunnels/">Compare options</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/pipedrive-vs-hubspot/">Pipedrive vs HubSpot</a></h3>
+        <article class="card" data-hub-category={hubCategory("CRM Pipedrive vs HubSpot")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("CRM Pipedrive vs HubSpot")} /><span class="tag tag--compare">Comparison</span></div>
+          <h3><a href="/comparisons/pipedrive-vs-hubspot/">Pipedrive vs HubSpot</a></h3>
           <p>Compare a sales-led pipeline with a broader CRM and marketing platform.</p>
           <div class="card__foot"><span>CRM</span><a class="link-arrow" href="/comparisons/pipedrive-vs-hubspot/" aria-label="Compare options: Pipedrive vs HubSpot">Compare options</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/close-vs-pipedrive/">Close vs Pipedrive</a></h3>
-          <p>Compare calling workflows, pipeline management, add-ons, and costs.</p>
+        <article class="card" data-hub-category={hubCategory("CRM Close vs Pipedrive")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("CRM Close vs Pipedrive")} /><span class="tag tag--compare">Comparison</span></div>
+          <h3><a href="/comparisons/close-vs-pipedrive/">Close vs Pipedrive</a></h3>
+          <p>Compare call tools, sales pipelines, add-ons, and costs.</p>
           <div class="card__foot"><span>CRM</span><a class="link-arrow" href="/comparisons/close-vs-pipedrive/" aria-label="Compare options: Close vs Pipedrive">Compare options</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/hubspot-vs-marketo/">HubSpot vs Marketo</a></h3>
+        <article class="card" data-hub-category={hubCategory("Marketing automation HubSpot vs Marketo")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Marketing automation HubSpot vs Marketo")} /><span class="tag tag--compare">Comparison</span></div>
+          <h3><a href="/comparisons/hubspot-vs-marketo/">HubSpot vs Marketo</a></h3>
           <p>Compare connected CRM marketing with complex B2B automation.</p>
           <div class="card__foot"><span>Marketing automation</span><a class="link-arrow" href="/comparisons/hubspot-vs-marketo/" aria-label="Compare options: HubSpot vs Marketo">Compare options</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/salesforce-marketing-cloud-alternatives/">Salesforce Marketing Cloud alternatives</a></h3>
-          <p>Compare alternatives by campaign model, data, and team requirements.</p>
+        <article class="card" data-hub-category={hubCategory("Marketing automation Salesforce Marketing Cloud alternatives")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Marketing automation Salesforce Marketing Cloud alternatives")} /><span class="tag tag--compare">Comparison</span></div>
+          <h3><a href="/comparisons/salesforce-marketing-cloud-alternatives/">Salesforce Marketing Cloud alternatives</a></h3>
+          <p>Compare tools by campaign type, data needs, and team needs.</p>
           <div class="card__foot"><span>Marketing automation</span><a class="link-arrow" href="/comparisons/salesforce-marketing-cloud-alternatives/" aria-label="Explore alternatives: Salesforce Marketing Cloud alternatives">Explore alternatives</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3>
-          <p>Compare ease of use, customization, and cost for two CRMs built for different sales teams.</p>
+        <article class="card" data-hub-category={hubCategory("CRM HubSpot vs Salesforce")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("CRM HubSpot vs Salesforce")} /><span class="tag tag--compare">Comparison</span></div>
+          <h3><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3>
+          <p>See how easy each CRM is to use and tailor to your team. Compare costs, too.</p>
           <div class="card__foot"><span>CRM</span><a class="link-arrow" href="/comparisons/hubspot-vs-salesforce/" aria-label="Compare options: HubSpot vs Salesforce">Compare options</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs</a></h3>
+        <article class="card" data-hub-category={hubCategory("SEO Semrush vs Ahrefs")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("SEO Semrush vs Ahrefs")} /><span class="tag tag--compare">Comparison</span></div>
+          <h3><a href="/comparisons/semrush-vs-ahrefs/">Semrush vs Ahrefs</a></h3>
           <p>Compare keyword, backlink, and reporting tools, along with plan costs.</p>
           <div class="card__foot"><span>SEO</span><a class="link-arrow" href="/comparisons/semrush-vs-ahrefs/" aria-label="Compare options: Semrush vs Ahrefs">Compare options</a></div>
         </article>
-        <article class="card">
-          <span class="tag tag--compare">Comparison</span>
-          <h3 style="margin-top: 12px"><a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a></h3>
+        <article class="card" data-hub-category={hubCategory("Email &amp; CRM ActiveCampaign vs HubSpot")}>
+          <div class="hub-card-head"><HubCardIcon category={hubCategory("Email &amp; CRM ActiveCampaign vs HubSpot")} /><span class="tag tag--compare">Comparison</span></div>
+          <h3><a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a></h3>
           <p>Compare email automation with HubSpot's broader CRM suite.</p>
           <div class="card__foot"><span>Email &amp; CRM</span><a class="link-arrow" href="/comparisons/activecampaign-vs-hubspot/" aria-label="Compare options: ActiveCampaign vs HubSpot">Compare options</a></div>
         </article>
+      </div>
+    </div>
+  </section>
+  <section class="section section--soft" aria-labelledby="evidence">
+    <div class="container">
+      <div class="article-layout hub-article-layout">
+        <ArticleToc items={[{"id":"evidence","label":"What should a software comparison help you decide?"},{"id":"hub-which-evidence-deserves-the-most-weight","label":"Which evidence deserves the most weight?"},{"id":"hub-why-should-you-compare-billing-definitions-not-just-starting-prices","label":"Why should you compare billing definitions, not just starting prices?"},{"id":"hub-what-should-you-record-before-making-a-choice","label":"What should you record before making a choice?"},{"id":"hub-how-should-you-use-a-comparison-score","label":"How should you use a comparison score?"},{"id":"editorial","label":"Who writes the comparisons, and how can you report an error?"}]} />
+        <article class="article prose">
+        <h2 id="evidence">What should a software comparison help you decide?</h2>
+        <p>A useful comparison explains which option fits your work, which trade-offs matter, and what still needs verification. It should not turn a difference in feature counts into an automatic winner. Use the guide to prepare a shortlist and questions, then check the plan and workflow you would actually use.</p>
+        <p>Start with the same scenario for both products: the people involved, data needed, action to perform, and expected output. A platform that looks simpler in a demonstration may need an extra integration for your workflow. A more configurable product may be unnecessary if your team cannot maintain it.</p>
+        <h3 id="hub-which-evidence-deserves-the-most-weight">Which evidence deserves the most weight?</h3>
+        <ul>
+          <li><strong>Current vendor documentation:</strong> useful for published capabilities and limits, but not proof of ease of use or reliability in your account.</li>
+          <li><strong>A written quote:</strong> useful for the package, commitment, and charges offered to you; check which assumptions could change the price.</li>
+          <li><strong>A relevant trial:</strong> useful for observing your workflow under stated conditions; keep the inputs, steps, errors, and limitations.</li>
+          <li><strong>An editorial verdict:</strong> an interpretation of the available evidence, not an independent certification or guarantee of results.</li>
+        </ul>
+        <p>Read the sources and limitations next to the important claim. A guide's update date is not a promise that every vendor price or feature was freshly checked. A worked example is not a customer case study unless it is explicitly documented as one.</p>
+        <h3 id="hub-why-should-you-compare-billing-definitions-not-just-starting-prices">Why should you compare billing definitions, not just starting prices?</h3>
+        <p>According to <a href="https://knowledge.hubspot.com/records/marketing-contacts" target="_blank" rel="noopener noreferrer">HubSpot's marketing-contact documentation</a>, only marketing contacts count toward the contact tier in eligible Marketing Hub accounts. Non-marketing contacts do not. That rule applies to accounts with marketing contacts rather than every HubSpot subscription.</p>
+        <p>According to <a href="https://mailchimp.com/help/about-your-contacts/" target="_blank" rel="noopener noreferrer">Mailchimp's contact documentation</a>, subscribed, unsubscribed, and non-subscribed contacts count toward monthly marketing-plan contact limits; archived contacts do not. Legacy plans can differ. Equal record counts can therefore produce different billable usage.</p>
+        <p>These examples explain billing definitions, not current price quotes or a recommendation to delete records. Ask both vendors to price the same workload and identify any excluded integration, support, onboarding, or usage charge. Do not assume similarly named plans are equivalent.</p>
+        <h3 id="hub-what-should-you-record-before-making-a-choice">What should you record before making a choice?</h3>
+        <div class="table-wrap"><table>
+          <caption>A comparison record for your own software decision.</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">Evidence to keep</th><th scope="col">Reason to pause</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Does the required workflow work?</th><td>Trial steps and observed output.</td><td>A demonstration omits a critical handoff.</td></tr>
+            <tr><th scope="row">What will the workload cost?</th><td>Written quote, billing units, and included limits.</td><td>Seats, usage, or required add-ons are unclear.</td></tr>
+            <tr><th scope="row">Who can maintain it?</th><td>Named owner, permissions, and support scope.</td><td>No team can handle failures or changes.</td></tr>
+            <tr><th scope="row">Can the team leave later?</th><td>Export, cancellation, and migration terms.</td><td>A critical record or workflow cannot be moved.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Keep one decision record for both vendors rather than relying on separate sales presentations. Explain why a missing feature matters to your workflow, and keep the rows where the other product is stronger. A fair comparison can recommend different options to different teams.</p>
+        <h3 id="hub-how-should-you-use-a-comparison-score">How should you use a comparison score?</h3>
+        <p>Where a guide uses numerical scores, treat them as editorial judgments based on its stated criteria. A high total does not overcome a missing required integration, an unsuitable contract, or an unaffordable workload. Unscored research can still be useful when it makes the evidence and uncertainty clear.</p>
+        <p>Run an appropriate trial before a consequential commitment. Use permitted sample data, document the version and plan, and check failure handling as well as the successful path. The guide cannot observe your environment or determine which product your team can support.</p>
+        <h2 id="editorial">Who writes the comparisons, and how can you report an error?</h2>
+        <p><a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, founder of MarTech Blog and a Performance Marketing Specialist, writes and researches the comparisons. His professional profile describes more than 10 years of B2B marketing and marketing technology experience. These details are self-reported; general experience is not evidence that a particular product was tested.</p>
+        <p>Vendors cannot pay for placement, review drafts, or approve verdicts. Review the <a href="/editorial-policy/">editorial policy</a> and <a href="/about/#research-process">research process</a> for the distinction between documented research and firsthand testing.</p>
+        <p>According to <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews" target="_blank" rel="noopener noreferrer">Google's review guidance</a>, comparisons should explain decision-making factors, comparable options, benefits, drawbacks, and evidence of experience. This guidance is not a certification of the guides on this site.</p>
+        <p>Use the <a href="/contact/">contact page</a> to report an incorrect price, missing limitation, or unsupported claim. Include the guide URL, statement, product edition or region, and a reliable current source. The linked issue tracker is public, so keep private quotes, credentials, and customer data out of it.</p>
+      </article>
       </div>
     </div>
   </section>

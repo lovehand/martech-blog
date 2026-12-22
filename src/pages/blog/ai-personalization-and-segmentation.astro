@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "AI Personalization and Segmentation: A Practical Guide";
 const description = "Plan AI personalization and segmentation with useful customer goals, appropriate data, human review, controlled testing, and careful ongoing monitoring.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/ai-marketing-tools/">AI marketing tools</a> / <span aria-current="page">AI personalization and segmentation</span></nav>
  <span class="eyebrow">Customer experience</span>
  <h1>AI personalization and segmentation: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A recommendation can help a customer find what they need, or it can keep showing them products they've already bought. AI models can select experiences and group customers, but the result depends on the data, the rules, and how the team checks its work.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -43,7 +46,7 @@ const structuredData = {
  <p>Personalization changes an experience based on context or information. That could mean showing setup instructions for a product someone owns or selecting an approved recommendation. A model may assist the selection, but an explicit rule can be easier to understand and maintain for some tasks.</p>
  <p>Don't assume that an AI label means a product understands an individual. A prediction is an estimate based on available data and a model's design. It can be wrong, stale, or based on patterns that do not apply to a particular person.</p>
  <p>Start with the change you want to make for the customer. Then ask whether you need a model, whether the information is appropriate to use, and how the team will detect a poor outcome. A more complex system is not automatically a more useful experience.</p>
- <p>Our <a href="/blog/ai-marketing-governance-and-ethics/">AI governance guide</a> covers broader responsibilities and incident planning. This guide focuses on the decisions involved in segmentation and experience selection.</p>
+ <p>My <a href="/blog/ai-marketing-governance-and-ethics/">AI governance guide</a> covers broader responsibilities and incident planning. This guide focuses on the decisions involved in segmentation and experience selection.</p>
 
  <h2 id="purpose">Which customer problem should you solve first?</h2>
  <p>Choose a task that matters to a customer and can be evaluated. New users may struggle to find the right setup instructions; shoppers may need to know whether an item is compatible with a product they own. A clear task is easier to assess than a general goal of “more personalization.”</p>
@@ -68,7 +71,7 @@ const structuredData = {
  <p>Be cautious with sensitive information and proxies. A field that seems ordinary can correlate with a protected or sensitive characteristic in a particular context. Ask specialists to review whether the input is appropriate, what could be inferred, and whether the experience could disadvantage a group.</p>
  <p>Plan for missing and incorrect data. A person may change roles, share an account, or select the wrong product. Provide a clear way to correct a relevant choice and use a safe general experience when the data is unreliable or unavailable.</p>
  <p>Set access and retention rules. A model-building team, a campaign operator, and a vendor may need different levels of access. Document what each can receive, how long data is kept, and how changes or deletion requests are handled under your organization's process.</p>
- <p>Our <a href="/blog/first-party-and-zero-party-data/">customer data guide</a> covers collection and preference management. Use it to distinguish information a person deliberately provides from observations and inferences.</p>
+ <p>My <a href="/blog/first-party-and-zero-party-data/">customer data guide</a> covers collection and preference management. Use it to distinguish information a person deliberately provides from observations and inferences.</p>
 
  <h2 id="segments">How do you design a useful segment?</h2>
  <p>Define the action before creating the group. A segment of customers with incomplete setup is useful if the team has accurate completion data and a helpful guide. A segment called “high potential” is less useful if nobody can explain how it is created or what action follows.</p>
@@ -100,7 +103,7 @@ const structuredData = {
  <p>Use an appropriate comparison where feasible. Random assignment can help separate the effect of an experience from differences between people, but the design must account for the unit of assignment, exposure, timing, and possible interference. Ask an analyst to design and interpret the test.</p>
  <p>Define what the system will do for missing data, changed preferences, stale records, and new customers. Test these cases deliberately rather than only testing users with complete profiles. Inspect the actual rendered experience, not just the model's output.</p>
  <p>Review errors and potential unequal effects. A single overall average may conceal a poor experience for a group or a particular device. Choose lawful, meaningful checks with specialists and avoid making confident claims from samples too small to support them.</p>
- <p>Report uncertainty. A small observed difference may be due to chance or other limitations. Our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains the difference between an observed association and an estimate from a controlled comparison.</p>
+ <p>Report uncertainty. A small observed difference may be due to chance or other limitations. My <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains the difference between an observed association and an estimate from a controlled comparison.</p>
  <p>Have a stop rule and rollback. If a recommendation is misleading, a preference fails, or an essential page becomes inaccessible, pause the experience and return to an approved baseline. Confirm the rollback with a test before relying on it.</p>
 
  <h2 id="operations">How do you maintain the system?</h2>
@@ -116,7 +119,7 @@ const structuredData = {
  <p>Ask what data the product requires, how it is processed, who can access it, and how it can be removed or exported. Review contractual terms, sub-processors, retention, support, and incident notification with the appropriate specialists.</p>
  <p>Ask how the provider evaluates performance and uncertainty. Can it compare against your existing rule? Can it show relevant errors and explain when the model should not be used? A dashboard should support investigation rather than hiding every decision behind one score.</p>
  <p>Estimate the full cost: subscription, implementation, integrations, data preparation, review, monitoring, and staff time. A feature included in an existing platform may still require operational work. Conversely, a specialized tool may be justified if it addresses a specific need the team can verify.</p>
- <p>See our <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> and <a href="/reviews/hubspot/">HubSpot review</a> for broader product context. Test any proposed personalization workflow with your own approved data and requirements.</p>
+ <p>See my <a href="/best-tools/ai-marketing-tools/">AI marketing tools guide</a> and <a href="/reviews/hubspot/">HubSpot review</a> for broader product context. Test any proposed personalization workflow with your own approved data and requirements.</p>
  <p>Choose one customer task and compare the model's output with a simpler approach. If you can't explain why a person sees an experience or how to correct it, don't scale the model yet.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
@@ -133,6 +136,7 @@ const structuredData = {
  <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI Risk Management Framework</a></li>
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

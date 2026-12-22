@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "MarTech vs AdTech: What Each Does and How They Connect";
-const description = "Learn the difference between MarTech and AdTech, how customer data moves between them, and what to check before connecting platforms with clear owners.";
+const description = "Learn the difference between MarTech and AdTech, how data moves between them, and what to check before connecting tools.";
 const canonical = "https://martech.blog/blog/martech-vs-adtech/";
 const summary = "MarTech supports marketing work such as customer records, email, content, and lifecycle campaigns. AdTech supports paid media planning, buying, delivery, and measurement. The boundaries overlap, but the distinction helps teams assign owners, understand data flows, and avoid treating an ad platform as a complete customer system.";
 const faqs = [
@@ -21,7 +23,7 @@ const structuredData = {
  description: summary,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-01",
- dateModified: "2026-12-08",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -35,8 +37,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech vs AdTech</span></nav>
  <span class="eyebrow">Marketing technology</span>
  <h1>MarTech vs AdTech: what each does and how they connect</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">{summary}</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-08">December 8, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -67,7 +70,7 @@ const structuredData = {
  <h2 id="overlap">Why are the boundaries becoming harder to see?</h2>
  <p>Marketing teams want a connected view of campaigns and customer activity. An email engagement, a website visit, a paid ad, and a sales conversation can all be part of a customer's experience. Vendors respond by adding adjacent features, integrating with partners, or positioning themselves as a broader platform.</p>
  <p>That convergence can reduce manual exports and create more consistent workflows. It can also increase dependency on one provider, make it harder to understand which system created a metric, and expand the amount of data available to a campaign tool. An integration saves effort only if its data quality, controls, and ownership are sound.</p>
- <p>Retail media is one area where roles meet. A retailer may sell advertising inventory, operate its own media platform, and hold purchase information. A brand may use its CRM or analytics product to plan campaigns while buying inventory through the retailer. Our <a href="/blog/retail-media-networks-strategy/">retail media guide</a> explains why campaign reporting and incrementality need separate questions.</p>
+ <p>Retail media is one area where roles meet. A retailer may sell advertising inventory, operate its own media platform, and hold purchase information. A brand may use its CRM or analytics product to plan campaigns while buying inventory through the retailer. My <a href="/blog/retail-media-networks-strategy/">retail media guide</a> explains why campaign reporting and incrementality need separate questions.</p>
  <p>The IAB New Zealand has described the convergence of MarTech and AdTech as organizations connect first-party data and paid media workflows. That is an industry perspective, not a rule that every company needs a unified suite. The right setup depends on the channels, consent model, reporting needs, and internal ability to operate it.</p>
 
  <h2 id="journey">How does data move between MarTech and AdTech?</h2>
@@ -82,19 +85,19 @@ const structuredData = {
  <p>Marketing operations often owns CRM and campaign processes. Paid media teams own budgets, campaign settings, and placement quality. Data engineering or analytics may own event schemas, pipelines, and business definitions. Privacy, security, and legal teams review higher-risk uses. These roles may sit with one person in a small company, but the responsibilities still need named owners.</p>
  <p>Agree on a system of record for each fact. The CRM may be authoritative for sales stage; an ad platform may be authoritative for spend recorded within its own account; finance may be authoritative for recognized revenue. A dashboard can combine these values, but should preserve their origin and caveats.</p>
  <p>Write down who can create audiences, enable new destinations, change conversion definitions, and approve a change in data use. Add a review step for access changes and vendor integrations. If nobody can explain how to pause a feed or remove an audience, the connection is not ready for production.</p>
- <p>For a broader foundation, review our <a href="/blog/martech-stack-guide/">MarTech stack guide</a> and <a href="/blog/martech-vendor-evaluation/">vendor evaluation process</a>. These help teams map ownership before they add another platform.</p>
+ <p>For a broader foundation, review my <a href="/blog/martech-stack-guide/">MarTech stack guide</a> and <a href="/blog/martech-vendor-evaluation/">vendor evaluation process</a>. These help teams map ownership before they add another platform.</p>
 
  <h2 id="measurement">What can advertising and marketing measurement tell you?</h2>
  <p>Ad platforms report activity within their own measurement systems. A CRM may record leads or opportunities. Web analytics can show sessions and events. Finance records actual revenue according to company rules. These reports answer different questions and use different identifiers, attribution windows, and counting rules.</p>
  <p>Do not add platform conversions together and call the result unique customers. The same outcome may be credited by more than one platform. A view-through conversion can be reported even without a click. A modeled conversion may estimate activity not directly observed. Read each product's definitions before comparing it with another source.</p>
  <p>Use an outcome measure that matches the decision. For budget allocation, compare incremental lift where a credible holdout or geographic test is possible. For an operational dashboard, campaign-attributed leads may be useful if the attribution rules are explicit. One metric should not be asked to answer both causal and descriptive questions.</p>
- <p>Our <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> explains data boundaries, attribution, and testing. If you need a measure of incremental impact, see <a href="/blog/incrementality-testing-in-marketing/">incrementality testing</a> before treating a platform's attributed conversions as a causal result.</p>
+ <p>My <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> explains data boundaries, attribution, and testing. If you need a measure of incremental impact, see <a href="/blog/incrementality-testing-in-marketing/">incrementality testing</a> before treating a platform's attributed conversions as a causal result.</p>
 
  <h2 id="privacy">What privacy and consent checks belong in the plan?</h2>
  <p>Start from the data and the purpose, not from the platform's feature list. Identify whose information is involved, what notices and choices apply, which jurisdictions matter, and whether the use is compatible with the original collection. The answer can depend on the channel, data type, recipient, and local law.</p>
  <p>A cookie banner is not a universal permission record for every downstream use. A consent management platform can store or signal choices, but the business still needs to configure tags and integrations correctly. Review audience uploads, conversion APIs, pixels, and server-side tagging as part of the same data map.</p>
  <p>Check how a withdrawal, opt-out, deletion request, or suppression should travel through connected systems. Test the request end to end and record where a vendor may retain data under its own obligations. Consult qualified counsel for legal interpretation; a marketing operations checklist cannot replace that review.</p>
- <p>For related implementation work, see our guides to <a href="/blog/consent-management-platforms/">consent management platforms</a> and <a href="/blog/first-party-and-zero-party-data/">first-party and zero-party data</a>.</p>
+ <p>For related implementation work, see my guides to <a href="/blog/consent-management-platforms/">consent management platforms</a> and <a href="/blog/first-party-and-zero-party-data/">first-party and zero-party data</a>.</p>
 
  <h2 id="integration">How can you plan a safe connection?</h2>
  <p>Document one use case at a time. List the trigger, audience, fields, destination, expected volume, refresh schedule, failure behavior, retention, and deletion path. Include a business owner and a technical owner. If the only description is “sync the CRM to ads,” stop and write down what the team is actually trying to accomplish.</p>
@@ -114,7 +117,7 @@ const structuredData = {
   <h2 id="buying">How should you choose MarTech and AdTech tools?</h2>
 
   <h2 id="buying">How should you choose MarTech and AdTech tools?</h2>
-  
+
   <p>Use a test environment or a small pilot audience where possible. Validate known records, missing values, duplicates, excluded contacts, and how quickly updates take effect. Check whether a failed API call retries, drops, or creates duplicates. Keep a change log for field mappings and definitions, and re-test after schema changes, vendor updates, or changes to consent logic. Treat the integration as a maintained product, not a one-time project.</p>
 
   <h2 id="faq">Frequently asked questions</h2>
@@ -128,7 +131,8 @@ const structuredData = {
  <li><a href="/blog/consent-management-platforms/">Consent management platform guide</a></li>
  <li><a href="/blog/martech-vendor-evaluation/">MarTech vendor evaluation guide</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>
 

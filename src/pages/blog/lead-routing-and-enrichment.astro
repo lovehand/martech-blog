@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Lead Routing and Enrichment: Practical Guide";
 const description = "Build a reliable lead routing and enrichment process: match accounts, assign owners, handle missing data, monitor failures, and improve response times.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -23,8 +25,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/crm-software/">CRM software</a> / <span aria-current="page">Lead routing and enrichment</span></nav>
  <span class="eyebrow">CRM operations</span>
  <h1>Lead routing and enrichment: a practical guide for B2B teams</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A prospect asks for a demo, but the request sits in an unmonitored queue. Lead routing assigns an owner; enrichment can add useful context. Neither fixes the handoff on its own. Set clear rules, give unmatched requests a destination, and check that someone follows up.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div>
  </section>
  <div class="container article-layout">
@@ -123,7 +126,7 @@ const structuredData = {
  <p>Define each measure before comparing teams. Specify the start and end events, business-hours treatment, excluded records, and whether reassignments restart the clock. A median response time can hide a long tail, so also review the oldest unresolved requests and the proportion handled within the agreed window.</p>
  <p>Measure enrichment quality separately from routing speed. Sample records to check whether fields are correct and useful, record the proportion requiring correction, and investigate sources that create repeated mismatches. A high fill rate is not proof of accurate or relevant data.</p>
  <p>Review outcomes with marketing, sales, and operations on a regular schedule. A sudden change in rejection reasons may reflect a campaign change, a broken integration, or a new interpretation of qualification. It doesn't necessarily mean lead quality has changed. Keep a log of rule changes beside reports so comparisons remain meaningful.</p>
- <p>Lead scoring can complement routing, but it should not hide a direct request from an appropriate owner. See our <a href="/blog/b2b-lead-scoring-models/">B2B lead scoring guide</a> for ways to separate fit and engagement, and our <a href="/blog/revops-tech-stack-guide/">RevOps tech stack guide</a> for the broader data and reporting model.</p>
+ <p>Lead scoring can complement routing, but it should not hide a direct request from an appropriate owner. See my <a href="/blog/b2b-lead-scoring-models/">B2B lead scoring guide</a> for ways to separate fit and engagement, and my <a href="/blog/revops-tech-stack-guide/">RevOps tech stack guide</a> for the broader data and reporting model.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  <div class="faq">
@@ -134,6 +137,7 @@ const structuredData = {
  <details><summary>What if multiple representatives claim the same account?</summary><p>Define an ownership policy and an escalation owner before launch. Preserve the inquiry and route it to a responsible team while the dispute is resolved. Review recurring disputes for unclear territory rules or duplicate account records.</p></details>
  <details><summary>How often should routing rules be reviewed?</summary><p>Review exceptions and assignment outcomes regularly, and revisit rules when territories, staffing, products, or account ownership change. The right cadence depends on volume and risk; a small team can begin with a recurring review and adjust when the evidence warrants it.</p></details>
  </div>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

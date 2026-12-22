@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Goals and Objectives: Set Useful Measures";
 const description = "Set content marketing goals by separating business outcomes, program objectives, leading indicators, and outcome metrics, with clear evidence limits.";
@@ -14,7 +16,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: published,
- dateModified: published,
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
@@ -37,8 +39,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing goals and objectives</span></nav>
  <span class="eyebrow">Measurement and planning</span>
  <h1>Content marketing goals and objectives: set measures that matter</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A business goal names the result an organization wants; a content objective specifies what the content program will do to contribute; leading indicators show earlier signals, while outcome metrics show later results. Keeping those levels separate prevents a page view or download from being mistaken for business impact.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-04">December 4, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -81,7 +84,7 @@ const structuredData = {
  <p>This step follows strategic direction, not the other way around. The <a href="/blog/content-marketing-strategy/">content marketing strategy guide</a> covers audience, value, topic, and channel choices; the <a href="/blog/content-marketing-plan/">content marketing plan guide</a> explains how to assign work to owners.</p>
 
  <h2 id="objective">How do you write an objective people can evaluate?</h2>
- <p>A practical objective should answer: for whom, what will change or be delivered, what evidence will show it, and by when? The familiar SMART framework—specific, measurable, achievable, relevant, and time-bound—can prompt useful questions, but using the acronym does not guarantee a good objective.</p>
+ <p>A practical objective should answer: for whom, what will change or be delivered, what evidence will show it, and by when? The familiar SMART framework, specific, measurable, achievable, relevant, and time-bound, can prompt useful questions, but using the acronym does not guarantee a good objective.</p>
  <p>The <a href="https://www.cdc.gov/youth-advisory-councils/action-plans/smart-framework.html">CDC’s SMART framework</a> emphasizes clarifying what will happen, how progress will be measured, and the timeframe. It is guidance for action planning, not a marketing benchmark. Adapt the questions to the work rather than borrowing a numeric target from an unrelated example.</p>
  <p>Compare these two statements:</p>
  <ul>
@@ -109,10 +112,10 @@ const structuredData = {
 
  <h2 id="outcomes">How do you select outcome metrics that fit the contribution?</h2>
  <p>Outcome metrics describe a later result related to the business goal. Depending on the content’s purpose, a team might examine qualified evaluations, completed onboarding steps, customer adoption of a feature, or a reduction in a recurring support question. The relevant metric depends on the organization’s process and reliable data.</p>
- <p>Define the outcome precisely. What makes an evaluation “qualified”? What counts as “adoption”—a first use, repeated use, or a particular task completed? Which customers, products, or regions are included? If definitions change during reporting, comparisons may be misleading.</p>
+ <p>Define the outcome precisely. What makes an evaluation “qualified”? What counts as “adoption”, a first use, repeated use, or a particular task completed? Which customers, products, or regions are included? If definitions change during reporting, comparisons may be misleading.</p>
  <p>Choose a data owner and source before launch. The content platform may show visits; a registration system may show sign-ups; a CRM may record opportunities; a product system may record feature use. These systems may identify people differently or update at different times. Document how records are matched and where the gaps are.</p>
  <p>Google Analytics describes its reports as event-based and recommends using events that reflect the interactions you want to understand. The <a href="https://support.google.com/analytics/answer/10089681?hl=en">GA4 documentation on events</a> helps distinguish collected interactions from later business interpretations. Configure only events that are meaningful and appropriate to track, and verify that the data is working before relying on it.</p>
- <p>Be cautious about credit. A content asset may appear before an opportunity in a customer journey without being the sole cause. Attribution rules assign credit in particular ways; they do not recreate the counterfactual—what would have happened without that content. For a fuller explanation, see our guide to <a href="/blog/marketing-attribution-models/">marketing attribution models</a>.</p>
+ <p>Be cautious about credit. A content asset may appear before an opportunity in a customer journey without being the sole cause. Attribution rules assign credit in particular ways; they do not recreate the counterfactual, what would have happened without that content. For a fuller explanation, see my guide to <a href="/blog/marketing-attribution-models/">marketing attribution models</a>.</p>
  <p>Where possible, compare evidence from more than one angle. A team might pair outcome trends with audience feedback, a sales team’s account of content use, or a controlled test if it is feasible and ethically appropriate. Each approach has limitations; a small sample or a short observation period may not support a strong conclusion.</p>
  <p>Do not assign a numerical revenue value to a download unless the organization has a defensible method and labels the assumptions. A lead value may depend on qualification, conversion probability, time horizon, and other contributions. A precise-looking calculation can still be speculative.</p>
 
@@ -161,6 +164,7 @@ const structuredData = {
  <li><a href="/blog/content-marketing-measurement/">Martech.blog: Content marketing measurement</a>, for connecting objectives to defined metrics, data sources, and decisions.</li>
  <li><a href="/blog/content-marketing-lead-generation/">Martech.blog: Content marketing for lead generation</a>, for planning a useful next step and a responsible handoff.</li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

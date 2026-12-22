@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
+
+const canonical = "https://martech.blog/reviews/webflow/";
+const title = "Webflow Review: Pricing, CMS and Team Fit";
+const description = "Evaluate Webflow's website builder, CMS, site plans and collaboration costs, with practical questions to test before committing.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Webflow review: pricing, CMS and team fit",
+  url: canonical,
+  mainEntityOfPage: canonical,
+  datePublished: "2026-12-17",
+  dateModified: "2026-12-21",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  about: { "@type": "Thing", name: "Webflow" }
+};
+const reviewTocItems = [
+  {
+    "id": "who-should-consider-webflow",
+    "label": "Who should consider Webflow?"
+  },
+  {
+    "id": "how-was-this-review-researched",
+    "label": "How was this review researched?"
+  },
+  {
+    "id": "how-much-control-does-the-visual-builder-give-you",
+    "label": "How much control does the visual builder give you?"
+  },
+  {
+    "id": "what-do-webflow-s-site-plans-cost",
+    "label": "What do Webflow's site plans cost?"
+  },
+  {
+    "id": "how-do-the-cms-and-team-workflows-fit-together",
+    "label": "How do the CMS and team workflows fit together?"
+  },
+  {
+    "id": "how-does-webflow-fit-an-seo-migration",
+    "label": "How does Webflow fit an SEO migration?"
+  },
+  {
+    "id": "what-about-forms-analytics-and-accessibility",
+    "label": "What about forms, analytics and accessibility?"
+  },
+  {
+    "id": "when-might-another-approach-be-a-better-fit",
+    "label": "When might another approach be a better fit?"
+  },
+  {
+    "id": "how-should-you-plan-a-practical-handoff",
+    "label": "How should you plan a practical handoff?"
+  },
+  {
+    "id": "what-should-you-test-before-migrating",
+    "label": "What should you test before migrating?"
+  },
+  {
+    "id": "webflow-pros-and-trade-offs",
+    "label": "Webflow pros and trade-offs"
+  },
+  {
+    "id": "frequently-asked-questions",
+    "label": "Frequently asked questions"
+  },
+  {
+    "id": "next-step",
+    "label": "Next step"
+  },
+  {
+    "id": "methodology",
+    "label": "How this review was researched"
+  }
+];
+
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero article-hero">
+  <div class="container article-hero__grid"><div>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Webflow</span></nav>
+      <span class="eyebrow">Software review</span>
+      <h1>Webflow review: pricing, CMS and team fit</h1>
+    <ArticleByline structuredData={structuredData} />
+      <p class="lead">Webflow is worth evaluating when your marketing team wants visual control over a website and a structured CMS. Check the separate site and workspace costs, publishing permissions and migration requirements before choosing it.</p>
+
+
+
+    <p><a href="#methodology">How this review was researched</a></p>
+  </div>
+  <ReviewHeroAside title={title} checked="This review draws on vendor documentation checked December 17, 2026. Earlier firsthand-testing claims could not be verified and are not used in this assessment. Prices and features can change." pricingUrl="https://webflow.com/pricing" />
+  </div>
+</section>
+  <section class="section"><div class="container article-layout"><ArticleToc items={reviewTocItems} /><article class="article prose">
+    <h2 id="who-should-consider-webflow">Who should consider Webflow?</h2>
+    <div class="verdict-box" id="verdict"><dl><div class="verdict-box__item"><dt>Review summary</dt><dd><p>A team maintaining campaign pages, articles and product information may find a visual design tool and structured content useful. Webflow's paid Premium site plan includes its CMS, site search and code components. You still need people who can manage design standards, content, integrations and approvals.</p></dd></div></dl></div>
+    <p>Look carefully at alternatives if your priority is the least expensive simple website, a complex application, or a particular publishing workflow that you haven't demonstrated. A visual editor doesn't eliminate the need to test accessibility, mobile layouts or tracking.</p>
+    <h2 id="how-was-this-review-researched">How was this review researched?</h2>
+    <p>This review uses published vendor materials rather than a verified hands-on product test. A design demonstration and a working content operation are different: test your own content, permissions and approval process before deciding.</p>
+    <h2 id="how-much-control-does-the-visual-builder-give-you">How much control does the visual builder give you?</h2>
+    <p>Webflow presents a visual way to design pages, rather than asking every editor to write page code. That can help a team discuss spacing, responsive layouts and reusable elements in the context of the page. It doesn't mean the design decisions disappear: someone still needs to understand how components, layout and content behave together.</p>
+    <p>Start your evaluation with a page that is difficult enough to expose those decisions. Include a long heading, a short heading, an image with an unusual crop, a call to action and a form. Then resize the page and check the reading order. If a change to a shared element affects other pages, make sure the person making that change understands the consequences.</p>
+    <p>For a team that publishes a handful of pages, this design control may be more than it needs. For a brand with many landing pages and a designer responsible for consistency, it may be valuable. The relevant comparison is not just whether you can make a page: it is who can maintain it after the person who built it moves on.</p>
+    <h2 id="what-do-webflow-s-site-plans-cost">What do Webflow's site plans cost?</h2>
+    <p><a href="https://webflow.com/pricing">Webflow's pricing page</a>, checked December 21, 2026, lists prices in US dollars per site before applicable taxes. Annual prices below require annual billing; do not treat them as month-to-month prices.</p>
+
+    <MonthlyCostBars title="Monthly plan costs" description={"Site-plan prices billed yearly; plan allowances differ."} items={[{"label":"Starter","amount":0,"display":"Free"},{"label":"Basic","amount":15,"display":"$15/month"},{"label":"Premium","amount":25,"display":"From $25/month"}]} />
+    <div class="table-wrap"><table><thead><tr><th scope="col">Site plan</th><th scope="col">Published price</th><th scope="col">Decision point</th></tr></thead><tbody>
+      <tr><th scope="row">Starter</th><td>Free</td><td>Webflow.io domain, two static pages and limited CMS for evaluation.</td></tr>
+      <tr><th scope="row">Basic</th><td>$15/month, billed yearly</td><td>Custom domain and static pages; no CMS items in the plan comparison.</td></tr>
+      <tr><th scope="row">Premium</th><td>From $25/month, billed yearly</td><td>CMS and site search; check bandwidth and add-ons.</td></tr>
+    </tbody></table></div>
+    <p>Webflow lists Team separately as a platform plan, combining site and workspace capabilities. Its published starting price is $2,500 per month with an annual contract required. Webflow also sells workspace plans and add-ons. A site price alone may not cover the seats, staging, localization or other capabilities your team needs. The <a href="https://help.webflow.com/hc/en-us/articles/51059955082387-Updated-pricing-and-simplified-plans-for-May-2026">vendor's plan-change guide</a> describes different timing and effects for existing customers; check your account and renewal terms.</p>
+    <h3>How should you estimate the full cost?</h3>
+    <p>List each production site separately, then add the people and services needed to maintain it. A campaign team might need one site, a designer, two content editors and an external specialist; a larger organization might need several sites, localized content and formal approval controls. Those are examples, not claims about which seats or features a particular plan includes.</p>
+    <p>Ask for a quote that identifies the site plan, workspace plan, seat types, bandwidth, localization, integrations and expected renewal price. Include domain registration and any agency or developer work in your own budget. If an add-on has a usage limit, write down the assumption behind it and what happens if demand exceeds it.</p>
+    <p>Also distinguish a trial from a migration estimate. A free site can help you learn the interface, but a real launch may require a custom domain, a larger content library and permissions the free setup doesn't include. Check the vendor's current terms and your account rather than extrapolating from a plan name.</p>
+    <h2 id="how-do-the-cms-and-team-workflows-fit-together">How do the CMS and team workflows fit together?</h2>
+    <p>A CMS separates repeated content records from the templates used to display them. For example, a hypothetical marketing team could organize case studies as records with shared fields and use a consistent page design. Agree on fields, ownership and review before migrating an existing library.</p>
+    <p>The published plan table lists 20,000 CMS items and 40 collections on Premium. Count items as well as collections, and check whether your planned languages, drafts and integrations affect limits. Webflow lists site search and scheduled CMS publishing in its comparison; verify the exact workflow and plan in a trial.</p>
+    <p>People who design a template may not be the same people who edit copy or approve publication. Ask Webflow to demonstrate the permissions, staging and publishing controls included in your proposed workspace and site combination. Document who can change shared components and who can publish a correction.</p>
+    <h3>What does a useful CMS test look like?</h3>
+    <p>Imagine a team moving customer stories. Each story needs a company name, a summary, an approved quotation, an image, an industry and a link to a related product. Before importing anything, agree on which fields are required, who can approve a quotation and what the page should display when an optional field is missing.</p>
+    <p>Create a few representative records rather than testing only a polished example. Include a story without an image, one with an unusually long title and one that refers to a product not yet launched. Preview the resulting pages and check whether an editor can make a correction without breaking the template.</p>
+    <p>Then consider scale. Count not only the articles you intend to publish but also the other records your content model needs. Ask how drafts, localization and connected content are counted against your plan. An item allowance is useful only when you understand what your actual implementation consumes.</p>
+    <h3>How should designers and editors share work?</h3>
+    <p>Give each participant a realistic task. A designer changes the style of a shared callout; an editor updates a customer story; an approver reviews a sensitive claim; and a site owner publishes the correction. Record which account can do each task and whether anyone needs a permission that changes your quote.</p>
+    <p>Test an exception as well as the happy path. What happens when a campaign must be withdrawn, an approver is unavailable or a shared component contains an error? A workflow is easier to assess when the team can explain who will act, what they can change and how the published result will be checked.</p>
+    <h2 id="how-does-webflow-fit-an-seo-migration">How does Webflow fit an SEO migration?</h2>
+    <p>Webflow lists controls for page metadata, canonical URLs, sitemaps and redirects in its <a href="https://webflow.com/pricing">site-plan comparison</a>, with availability depending on the plan. Those controls are ingredients, not an automatic migration. You need a source-to-destination URL map, accurate content and a check of the actual published responses.</p>
+    <p>Before moving, export a list of existing URLs and identify the pages that should remain distinct. For each page being moved, record its intended destination, important internal links and any relevant images. Avoid redirecting an old product review to an unrelated homepage merely because it is convenient; a closer replacement is more useful to a visitor.</p>
+    <p>After launch, request the old URLs and confirm the expected redirect and destination. Inspect representative pages for the correct title, canonical URL, indexability and internal links. Check the sitemap against the pages you intend to expose, then monitor search reporting over time without attributing every movement to the migration.</p>
+    <p>Search performance also depends on the content itself. Product details, author context and links to primary sources need ongoing review. A polished template cannot make an outdated price accurate, and adding structured data does not guarantee a search result or AI citation.</p>
+    <h2 id="what-about-forms-analytics-and-accessibility">What about forms, analytics and accessibility?</h2>
+    <p>A landing page is not finished when the form looks right. Submit it using test information, check where the submission goes, verify the confirmation message and ask the receiving team whether it has the fields it needs. Test error messages, keyboard navigation and a narrow screen. Avoid entering real customer information in a demonstration.</p>
+    <p>For analytics, document the action you want to measure and the circumstances under which the tag is allowed to run. Check the published page, consent choices and downstream reporting together. A form submission event, an email notification and a qualified lead are different outcomes; do not treat them as interchangeable.</p>
+    <p>Accessibility deserves its own review. Use a keyboard to reach navigation, links and form controls; check visible focus and meaningful labels; and review text alternatives and contrast. Automated checks can identify issues, but they do not replace testing the actual task with people who use different assistive technologies.</p>
+    <h2 id="when-might-another-approach-be-a-better-fit">When might another approach be a better fit?</h2>
+    <p>If you need a small informational site with infrequent changes, compare the cost and maintenance demands of simpler hosted builders. The right option may be the one your staff can update safely, even if it offers fewer design controls. Confirm current prices and accessibility features rather than assuming a cheaper plan covers every requirement.</p>
+    <p>If an existing content system already supports your editorial workflow, compare the benefit of moving against the cost of rebuilding templates, redirects, integrations and staff training. Migrating because a new interface looks attractive can create work without solving the underlying publishing bottleneck.</p>
+    <p>For a complex application, separate the marketing-site requirement from application logic and data. Ask a developer to review authentication, integration, hosting and operational needs before deciding which parts belong in a website builder. My <a href="/blog/digital-experience-platforms/">digital experience platform guide</a> offers a broader framework for that decision.</p>
+    <h2 id="how-should-you-plan-a-practical-handoff">How should you plan a practical handoff?</h2>
+    <p>Write down the decisions an editor is allowed to make independently: updating an event date, correcting a typo or replacing an approved image. Separately list changes that need design, legal or technical review. This makes the permission discussion concrete and gives new team members a starting point.</p>
+    <p>Keep a small operating record for the site: the plan and renewal date, domain owner, integration owners, launch checklist and a route for reporting a broken page. Rehearse a simple rollback or correction before an urgent campaign. The value of a visual tool depends partly on how well the surrounding team can support it.</p>
+    <h2 id="what-should-you-test-before-migrating">What should you test before migrating?</h2>
+    <ol>
+      <li><strong>Inventory the site.</strong> List templates, URLs, redirects, forms, content types and third-party scripts. Match each to an owner.</li>
+      <li><strong>Build one representative page.</strong> Include the navigation, a CMS item, a form and the mobile layout your actual site needs.</li>
+      <li><strong>Check discovery.</strong> Inspect page titles, canonical URLs, sitemap entries and redirects. A feature being available does not ensure every page is configured correctly.</li>
+      <li><strong>Test handoffs.</strong> Have a designer, editor and approver complete their normal tasks. Record where access or review breaks down.</li>
+      <li><strong>Price the full setup.</strong> Include site plans, workspace seats, bandwidth, domains, integrations and implementation work.</li>
+    </ol>
+    <p>Use my <a href="/blog/seo-friendly-website-design/">SEO-friendly website design checklist</a> to plan the launch and <a href="/blog/b2b-content-marketing-examples/#webflow">my Webflow University example</a> for a separate look at product education.</p>
+    <h2 id="webflow-pros-and-trade-offs">Webflow pros and trade-offs</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Potential benefit</th><th scope="col">Question to resolve</th></tr></thead><tbody>
+      <tr><td>Visual website design and CMS in one platform.</td><td>Can your team maintain the actual components and content model?</td></tr>
+      <tr><td>Free Starter plan for initial evaluation.</td><td>Its Webflow.io domain and page limits may not fit production.</td></tr>
+      <tr><td>Published SEO controls and redirects.</td><td>Which controls are included on your plan, and have you tested each migration?</td></tr>
+      <tr><td>Workspace options for collaboration.</td><td>Which seats and publishing permissions are needed, and what do they add to cost?</td></tr>
+    </tbody></table></div>
+    <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+    <h3>Is Webflow free?</h3><p>Webflow lists a free Starter site plan with a Webflow.io domain and limited capacity. A custom domain and other features require an appropriate paid plan.</p>
+    <h3>Does Basic include a CMS?</h3><p>The vendor positions Basic for sites that don't need a CMS; its plan comparison lists no CMS items for Basic. Check Premium if structured CMS content is required.</p>
+    <h3>Can a team collaborate?</h3><p>Webflow offers workspace plans and collaboration features, but permissions and seat costs depend on the plan. Ask to test your exact approval process.</p>
+    <h3>Does Webflow handle SEO automatically?</h3><p>It lists controls for metadata, canonical URLs, sitemaps and other settings. Your team still needs to configure and verify the site.</p>
+    <h3>Is Webflow right for ecommerce?</h3><p>Webflow offers separate ecommerce plans. Compare their current product, payment, checkout and regional requirements before choosing; the site-plan prices above don't establish ecommerce costs.</p>
+    <h2 id="next-step">Next step</h2>
+    <p>Use the <a href="https://webflow.com/pricing">current Webflow pricing table</a> to price one representative site and its workspace. Then test a real page, CMS record and publishing handoff before migrating the rest.</p>
+  <section aria-labelledby="methodology"><h2 id="methodology">How this review was researched</h2><EvaluationCallout /></section>
+  <AuthorBio />
+    </article></div></section>
+</BaseLayout>

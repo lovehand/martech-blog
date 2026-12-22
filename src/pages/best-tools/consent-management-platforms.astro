@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
+
+// TODO-EXPERIENCE: Add verified observations after an authorized hands-on evaluation.
+const title = "Consent Management Platforms: Compare CMP Software";
+const description = "Compare consent management platforms by site and app coverage, consent controls, pricing, integrations, and the tests to run before buying.";
+const canonical = "https://martech.blog/best-tools/consent-management-platforms/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  dateModified: "2026-12-20",
+  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} openGraphType="article" structuredData={structuredData}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Consent management platforms</span></nav>
+    <span class="eyebrow">Software buying guide</span>
+    <h1>Consent management platforms: Compare CMP software</h1>
+    <ArticleByline structuredData={structuredData} />
+    <p class="lead">A consent management platform can present privacy choices and communicate them to connected tools. Compare how each platform covers your sites, apps, consent records, and integrations, then test whether the choices actually affect your implementation.</p>
+    <EvaluationCallout />
+
+  </div></section>
+  <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
+    <li><a href="#comparison">Compare platforms</a></li><li><a href="#cookiebot">Cookiebot</a></li><li><a href="#osano">Osano</a></li><li><a href="#onetrust">OneTrust</a></li><li><a href="#didomi">Didomi</a></li><li><a href="#tests">Trial tests</a></li><li><a href="#faq">FAQs</a></li><li><a href="#sources">Sources</a></li>
+  </ol></div></aside>
+  <article class="article prose">
+    <p>A banner can look finished while a tag continues to run after a visitor rejects its purpose. The purchase decision is therefore about more than the banner: your team needs to understand which systems receive a choice, what they do with it, and how the implementation is maintained.</p>
+    <p>Cookiebot is worth examining for a website-focused comparison with published free-plan limits. Osano offers self-service consent plans and broader privacy products. OneTrust and Didomi offer consent products for teams evaluating multiple properties or channels. The right fit depends on your actual scope and contract.</p>
+    <p>I reviewed vendor pages on December 13, 2026. I did not independently test these products or rank them. Features, prices, and terms can change; confirm them before buying. This guide is not legal advice. Your privacy and legal advisers should determine the requirements for your organization. My next review is due by March 2027.</p>
+
+    <h2 id="comparison">Which consent management platforms should you compare?</h2>
+    <p>Use this shortlist to select demonstrations, not to assume every product supports every configuration. Ask each vendor to show the same sites, tags, and consent scenarios.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">Consider for</th><th scope="col">Published pricing signal</th><th scope="col">Confirm in your trial</th></tr></thead><tbody>
+      <tr><th scope="row">Cookiebot by Usercentrics</th><td>A website consent comparison with published Free and Premium feature tables.</td><td>Free lists one domain and up to 50 subpages; Premium varies by domains and subpages.</td><td>Scan coverage, blocking configuration, languages, and exact quote.</td></tr>
+      <tr><th scope="row">Osano</th><td>Website consent with the option to explore broader privacy workflows.</td><td>Free lists one user, one domain, and 5,000 monthly visitors; Plus shows $199/month.</td><td>Eligibility, visitor counting, overages, and which modules are included.</td></tr>
+      <tr><th scope="row">OneTrust</th><td>Teams evaluating consent across websites and potentially additional channels.</td><td>Request a quote; the reviewed product page did not show a price.</td><td>Modules, domain coverage, integrations, implementation, and support.</td></tr>
+      <tr><th scope="row">Didomi</th><td>Teams evaluating consent for websites, mobile apps, and connected TV.</td><td>Request a quote; the reviewed product page did not show a price.</td><td>Channel coverage, records, integrations, and contract scope.</td></tr>
+    </tbody></table></div>
+    <p>Reviewed December 13, 2026: <a href="https://www.cookiebot.com/en/pricing/">Cookiebot</a>, <a href="https://www.osano.com/plans/cookie-consent">Osano</a>, <a href="https://www.onetrust.com/products/cookie-consent/">OneTrust</a>, and <a href="https://www.didomi.io/consent-management-platform">Didomi</a>. Osano's listed price is in US dollars; check billing terms, taxes, and applicable charges.</p>
+    <p>For a broader implementation walkthrough, see my <a href="/blog/consent-management-platforms/">consent management platform guide</a>. For downstream measurement choices, compare <a href="/best-tools/analytics-attribution/">analytics and attribution tools</a>.</p>
+
+    <h2>What should a CMP buyer check first?</h2>
+    <p>List where choices need to be presented, which systems need them, and who will own the implementation. A vendor cannot scope the right product from the number of banners alone.</p>
+    <p>Inventory your public sites, subdomains, authenticated areas, mobile apps, and any connected TV experience. Note the languages and markets you serve, but do not assume one notice or configuration is appropriate everywhere. Have your advisers determine the rules and choices that apply.</p>
+    <p>Next, list the technologies involved: tag managers, analytics, advertising pixels, embedded forms, video players, app SDKs, and server-side collection. For each, identify its owner, purpose, and how it should receive and respond to a choice.</p>
+    <p>Finally, decide who can approve the notice, change a vendor category, publish a configuration, and investigate a failure. A consent tool supports that process; buying it does not create the process or guarantee that downstream tools obey it.</p>
+
+    <h2 id="cookiebot">When should you consider Cookiebot?</h2>
+    <p>Cookiebot is worth evaluating when a website team wants to compare a free plan with paid website-consent features. Its <a href="https://www.cookiebot.com/en/pricing/">pricing table</a> lists one domain and up to 50 subpages on Free.</p>
+    <p>The table lists one language on Free, while Premium offers multiple languages and additional customization. It shows manual blocking on Free and both manual and automatic blocking on Premium. Confirm how blocking works with each of your own tags; a feature label is not a successful implementation test.</p>
+    <p>Cookiebot says Premium pricing depends on domains and subpages, with tiers assigned based on site size. Its page says a scanner can move a subscription to a higher tier when a site exceeds its allowance. Request a quote covering all domains, subdomains, likely growth, and billing terms.</p>
+    <p>The reviewed page describes a 14-day Premium trial for one domain. It also says the banner stops displaying at the end of the trial unless the account is upgraded; do not assume that a working trial automatically becomes a working ongoing setup. Confirm the current transition and available plan options directly.</p>
+    <p><strong>Consider another approach</strong> if your buying requirement extends beyond the website configuration the vendor demonstrates. Ask separately about app support, other privacy workflows, and whether moving between product lines involves a new setup.</p>
+
+    <h2 id="osano">When should you consider Osano?</h2>
+    <p>Osano is worth evaluating when you want to compare a self-service website consent plan and potentially broader privacy workflows. Its <a href="https://www.osano.com/plans/cookie-consent">cookie-consent plans page</a> lists a Free plan for individuals and solo founders.</p>
+    <p>That page lists Free at one user, one domain, and 5,000 monthly visitors. Plus is shown at $199 per month with two users, three domains, and 30,000 monthly visitors. The page also lists a custom-priced Basic Privacy plan with additional features.</p>
+    <p>Ask what counts as a monthly visitor, what happens when traffic exceeds the allowance, and whether your organization qualifies for the selected plan. Confirm the billing period, renewal, support, and any additional costs in writing rather than relying on a plan label alone.</p>
+    <p>For teams considering broader privacy work, Osano's reviewed page points to subject rights, data mapping, and assessments. Request a separate demonstration and quote for those functions; do not assume they are included in every cookie-consent plan.</p>
+    <p><strong>Consider another approach</strong> if your required domains, traffic, and users make the available plan unsuitable. Compare the total cost of the necessary tier against the alternatives using the same traffic and property assumptions.</p>
+
+    <h2 id="onetrust">When should you consider OneTrust?</h2>
+    <p>OneTrust is worth considering when your team needs to evaluate a configurable consent product across a substantial website estate. Its <a href="https://www.onetrust.com/products/cookie-consent/">cookie-consent product page</a> describes scanning, notice configuration, blocking options, and consent records.</p>
+    <p>The page also links to separate mobile app and connected TV consent products. If those channels matter, ask which modules and integrations are included in the proposed agreement. A website product page does not establish that every channel is part of the same purchase.</p>
+    <p>Request a demonstration that scans a representative set of pages, including an authenticated area if applicable, and maps the results to your approved categories. Ask how the team reviews newly discovered technologies and prevents an incorrect classification from being published.</p>
+    <p>The reviewed product page directed buyers to sales and did not display a price. Request the full commercial terms, including domains, modules, implementation, support, renewal, and any limitations on exports or records.</p>
+    <p><strong>Consider another approach</strong> if the quoted scope or implementation support exceeds what your organization needs. A smaller website team should still compare its actual controls and support needs rather than assuming any product is automatically too complex.</p>
+
+    <h2 id="didomi">When should you consider Didomi?</h2>
+    <p>Didomi is worth evaluating when website, mobile app, and connected TV experiences are part of the same buying decision. Its <a href="https://www.didomi.io/consent-management-platform">CMP page</a> describes consent management across those channels.</p>
+    <p>Ask the vendor to show how the chosen setup presents notices, records choices, and communicates them to the SDKs and destinations your team actually uses. Demonstrate a change in preference on each relevant channel rather than assuming a website test covers an app.</p>
+    <p>Have the implementation owner inspect how notice versions, purposes, and vendors appear in the record. Ask how exports work and whether the record can be reconciled with the configuration in effect at the time of a choice.</p>
+    <p>The reviewed page offered a demo and did not show a price. Request a written quote with the properties, channels, traffic assumptions, integrations, support, and contract term. Ask which capabilities require additional products or services.</p>
+    <p><strong>Consider another approach</strong> if you only need a small website setup and the proposed contract is not a fit. The relevant comparison is your actual requirement and quote, not an assumption about what size of business a vendor serves.</p>
+
+    <h2>What is the difference between a consent banner and a CMP?</h2>
+    <p>A banner is the visible interface; a CMP may also help configure, record, and communicate choices. The existence of a banner alone does not establish what happens to tags or data after a selection.</p>
+    <p>For a buying comparison, follow a choice from the screen to the systems that use it. Identify where the choice is stored, how a visitor can change it, and which tags or services receive an update. Ask the vendor which steps are built in and which require your own implementation.</p>
+    <p>Also distinguish a tool's advertised capabilities from your configured behavior. A scan may help find technologies, but your team still needs to classify and review them. An integration may transmit a signal, but the receiving tool and the surrounding configuration determine its effect.</p>
+    <p>For more detail on operations after purchase, use my <a href="/blog/consent-management-platforms/">CMP implementation guide</a> alongside the vendor-specific questions in this comparison.</p>
+
+    <h2>How should you compare scanning and classification?</h2>
+    <p>Compare what each scan can actually see, how often it runs, and how results are reviewed. A scan of public pages is not proof that every script on every authenticated or interactive screen has been found.</p>
+    <p>Give each vendor a representative test set: a landing page, an embedded form, a page with video, and an authenticated workflow if you have one. Ask whether the scan follows interactions, supports authentication, and identifies technologies loaded by embedded services.</p>
+    <p>Review an unknown result together. Who assigns its purpose? Can the team change the classification, and does the change require approval? Ask how the platform flags a newly detected script and whether it can be blocked while the owner investigates.</p>
+    <p>Document the limitations of the scan. Use it alongside an inventory from engineering and tag-management owners, not as the only evidence of what is deployed. Recheck after a campaign, plugin, app release, or vendor change.</p>
+
+    <h2>How do you compare consent signals and tag behavior?</h2>
+    <p>Test the complete path from a visitor's choice to each relevant destination. A signal in the CMP interface is not enough if a tag ignores it or a server-side process uses a different state.</p>
+    <p>For a fictional visitor, record the starting state, reject optional purposes, and inspect the resulting browser requests and storage. Repeat after accepting one purpose, then changing the choice. Have an engineer check the tag manager and any server-side processing included in the deployment.</p>
+    <p><a href="https://support.google.com/tagmanager/answer/10000067?hl=en">Google's consent mode documentation</a> says consent mode communicates choices to Google tags but does not itself provide a banner. It distinguishes a basic setup, where Google tags are blocked until interaction, from an advanced setup, where tags may send cookieless pings while consent is denied.</p>
+    <p>That difference matters when reviewing a proposal. Ask which mode is configured, what defaults are set, which data is transmitted, and how the configuration matches your organization's decisions. Do not equate “denied” with “no network requests” without checking the actual setup.</p>
+    <p>A CMP may also communicate with non-Google tools, but support varies by vendor and implementation. Obtain a destination-by-destination map and ask each owner to confirm how the relevant signal is interpreted.</p>
+
+    <h2>How should you evaluate records and preference changes?</h2>
+    <p>Ask to see an example record and the process for retrieving it. Decide with your privacy team what evidence the organization needs and how long it should retain it.</p>
+    <p>Check whether the record identifies the choice, time, notice or configuration version, and relevant purposes in a form your team can interpret. Determine whether identifiers are appropriate for the intended purpose and how access to the records is restricted.</p>
+    <p>Then change the fictional visitor's preference. Check when the new state takes effect, whether connected systems receive it, and what happens to previously collected data under your own processes. The CMP's update mechanism and your organization's other obligations are separate questions.</p>
+    <p>Ask about exports, access logs, retention limits, and what happens when a contract ends. Cookiebot's reviewed table lists consent record keeping up to 12 months on both Free and Premium; determine whether that fits your requirements instead of assuming it does.</p>
+
+    <h2>How do you compare website, app, and connected TV coverage?</h2>
+    <p>Evaluate each channel separately because its interface, integrations, and release process may differ. A browser banner demonstration does not prove that the same configuration works in a mobile app or television application.</p>
+    <p>For each channel, list the platform, SDKs or tags, notice language, and person who can deploy a change. Ask whether the vendor supports that combination on the proposed plan and how updates reach existing users.</p>
+    <p>Where a choice needs to be connected across channels, ask how identities are matched and what happens when a person is not signed in. Do not assume that a choice automatically transfers between devices or domains, or that such transfer is appropriate for every use.</p>
+    <p>For the downstream systems that use customer records, see my <a href="/best-tools/crm-software/">CRM software guide</a>. The CRM's access and data-handling settings remain relevant even when a CMP is in place.</p>
+
+    <h2>What should you include in a CMP quote?</h2>
+    <p>Provide the same scope to each vendor and request a written breakdown. Otherwise, a low initial price may omit a needed domain, traffic tier, channel, integration, or support service.</p>
+    <p>Include your number of domains and subdomains, estimated traffic, site size, languages, regions, and channels. Name the integrations, record-retention needs, and environments used for testing. Ask whether staging properties count toward the contract.</p>
+    <p>Request the setup charge, recurring fee, billing frequency, renewal term, and conditions for moving to a higher tier. Clarify who performs the initial configuration and whether scan reviews, custom integrations, training, or technical support cost extra.</p>
+    <p>Estimate internal work as well. Engineering may need to audit scripts and implement signals; legal and privacy teams may need to review notices and categories; marketing may need to check campaign tags. Use your own workload estimates rather than assuming the subscription includes that work.</p>
+    <p>Ask for an exit plan before signing. Determine how to export the configuration and records, how long access lasts after termination, and who is responsible for replacing the consent mechanism without leaving a gap.</p>
+
+    <h2 id="tests">What should you test before selecting a platform?</h2>
+    <p>Run the same documented scenarios for each shortlisted product in a safe test environment. Include someone from engineering, marketing, and the team responsible for privacy decisions.</p>
+    <ol>
+      <li><strong>Inventory.</strong> Identify known tags and compare them with the vendor's scan. Investigate missing or incorrectly categorized results.</li>
+      <li><strong>Initial state.</strong> Open a clean browser session and record the notice, defaults, storage, and network requests before making a selection.</li>
+      <li><strong>Reject and accept.</strong> Test rejection and a selective acceptance. Check the choice shown in the interface and what each connected destination actually does.</li>
+      <li><strong>Change a choice.</strong> Reopen preferences, change the selection, and verify the updated state and timing across the relevant pages or channels.</li>
+      <li><strong>Review evidence.</strong> Find the corresponding record, notice version, and configuration. Ask how an authorized user would export or inspect it later.</li>
+      <li><strong>Test failure.</strong> In a controlled environment, ask what happens if the CMP script or integration cannot load. Record who is alerted and how the team responds.</li>
+    </ol>
+    <p>Repeat the relevant tests after a tag manager change, new integration, consent configuration update, or site release. Keep screenshots and technical evidence according to your organization's security and retention rules.</p>
+    <p>The winner is the tool your team can configure, verify, and maintain for its own environment. If the vendor cannot demonstrate a requirement, record it as unverified and decide whether a contractual commitment or additional engineering work is necessary.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>Does buying a CMP guarantee privacy compliance?</h3>
+    <p>No. A CMP can support privacy choices and records, but your organization remains responsible for its configuration, connected systems, policies, and applicable obligations. Obtain advice for your situation.</p>
+    <h3>Is there a free consent management platform?</h3>
+    <p>Cookiebot and Osano list free plans with different eligibility and usage limits. Check domain, page, user, and visitor allowances and verify whether the features cover your implementation.</p>
+    <h3>Does Google consent mode provide a banner?</h3>
+    <p>No. Google's documentation says consent mode works with a banner or widget to receive a user's choices. A separate interface and a correct integration are still needed.</p>
+    <h3>Does rejecting consent always stop every network request?</h3>
+    <p>Not necessarily. Google's documentation describes advanced consent mode sending cookieless pings while consent is denied. Test the actual configuration and review it with your advisers.</p>
+    <h3>Can a CMP scan an entire site automatically?</h3>
+    <p>Scanning scope depends on the product, configuration, and accessible pages. Ask how it handles authenticated pages and interactions, and check its findings against your own inventory.</p>
+    <h3>Do website choices automatically cover mobile apps?</h3>
+    <p>Do not assume they do. Ask how the vendor implements each channel, how choices are connected, and which modules or integrations are included in the quote.</p>
+    <h3>How often should consent configuration be reviewed?</h3>
+    <p>Set a schedule with the teams responsible for privacy and implementation, and review it after material changes such as a new tag, vendor, website release, or updated policy.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.cookiebot.com/en/pricing/">Cookiebot pricing and feature comparison</a>, reviewed December 13, 2026.</li>
+      <li><a href="https://www.osano.com/plans/cookie-consent">Osano cookie-consent plans</a>, reviewed December 13, 2026.</li>
+      <li><a href="https://www.onetrust.com/products/cookie-consent/">OneTrust cookie consent product page</a>, reviewed December 13, 2026.</li>
+      <li><a href="https://www.didomi.io/consent-management-platform">Didomi consent management platform</a>, reviewed December 13, 2026.</li>
+      <li><a href="https://support.google.com/tagmanager/answer/10000067?hl=en">Google: About consent mode</a>, reviewed December 13, 2026.</li>
+    </ul>
+    <p>Choose one real implementation scenario, prepare safe sample data, and ask each vendor to demonstrate it. Have your privacy and engineering owners review the results before approving a contract.</p>
+  <AuthorBio />
+    </article></div>
+</BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Content Marketing Campaign: How to Plan and Measure One";
 const description = "Plan a content marketing campaign with a clear audience, useful assets, distribution, ownership, and measurement your whole team can actually use.";
@@ -16,7 +18,7 @@ const faqs = [
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
- { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: published, author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
+ { "@type": "Article", headline: title, description, mainEntityOfPage: canonical, datePublished: published, dateModified: "2026-12-20", author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }, publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" } },
  { "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
  ]
 };
@@ -26,8 +28,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing campaign</span></nav>
  <span class="eyebrow">Content campaigns</span>
  <h1>How to plan a content marketing campaign people can use</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A content marketing campaign brings useful answers to a particular audience around a shared goal. Start with the decision your readers need to make, then choose the content, channels, owners, and measures that support it. You do not need a large launch to make the plan coherent.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -57,7 +60,7 @@ const structuredData = {
 
  <h2 id="audience">How do you choose an audience and useful problem?</h2>
  <p>Choose an audience by the question or situation that brings people to the content, not only by job title. Two people with the same title may need different answers if one is replacing a system and the other is trying to improve an existing workflow. Describe the decision, the information available to them, and the obstacle that makes the decision difficult.</p>
- <p>Look at support conversations, sales questions, customer interviews, site search, and search performance when you have permission to use them. A question repeated in one channel is a lead to investigate, not proof that every buyer shares it. Note which audience supplied the question and where your evidence is thin. Our <a href="/blog/b2b-content-research/">B2B content research guide</a> explains how to work from those sources without treating them as a representative survey.</p>
+ <p>Look at support conversations, sales questions, customer interviews, site search, and search performance when you have permission to use them. A question repeated in one channel is a lead to investigate, not proof that every buyer shares it. Note which audience supplied the question and where your evidence is thin. My <a href="/blog/b2b-content-research/">B2B content research guide</a> explains how to work from those sources without treating them as a representative survey.</p>
  <p>Next, identify the reader's alternatives. Someone evaluating marketing automation might need a checklist, a plain-language comparison, and a way to ask a specific technical question. They might also decide that their current process needs repair before they buy anything. A helpful campaign leaves room for that conclusion instead of presenting a purchase as the only sensible outcome.</p>
  <p>Choose a narrow first audience if contributors disagree about scope. A page for “all marketers” can become a collection of generic statements. A guide for a small team reviewing its first CRM can explain a concrete choice: which users need access, what data must move, and which recurring costs to check. You can adapt the approach later if another audience has different needs.</p>
 
@@ -72,7 +75,7 @@ const structuredData = {
  <p>Choose channels based on where the audience can reasonably encounter the answer and what they are trying to do there. An existing customer may find an onboarding resource through an in-product message or support email; a buyer comparing tools may find a public guide through search or a partner recommendation. Confirm access and permissions for any list or partner channel you use.</p>
  <p>Give each channel a specific role rather than posting the same introduction everywhere. An email can explain why a resource matters to that list, while a social post can offer one useful point and link to the fuller explanation. A sales colleague may need a short note describing when to share a resource and what question it helps answer.</p>
  <p>Plan the destination before the promotion. Check the URL, page load, mobile rendering, form behavior if present, and what the reader sees after the action. If several channels lead to the same page, use consistent campaign naming so the team can compare observations without inventing separate destinations for reporting convenience.</p>
- <p>Tracking labels can help identify tagged traffic, but they do not capture every conversation or explain why a person acted. Google's <a href="https://support.google.com/analytics/answer/10917952?hl=en">campaign URL documentation</a> describes how UTM parameters identify referral campaigns in Analytics. Set a naming convention, test a real link, and avoid placing personal information in URLs. Our <a href="/blog/utm-campaign-tracking-guide/">UTM tracking guide</a> covers practical setup.</p>
+ <p>Tracking labels can help identify tagged traffic, but they do not capture every conversation or explain why a person acted. Google's <a href="https://support.google.com/analytics/answer/10917952?hl=en">campaign URL documentation</a> describes how UTM parameters identify referral campaigns in Analytics. Set a naming convention, test a real link, and avoid placing personal information in URLs. My <a href="/blog/utm-campaign-tracking-guide/">UTM tracking guide</a> covers practical setup.</p>
 
  <h2 id="operations">How do you organize the work and avoid a rushed launch?</h2>
  <p>Assign one campaign owner to coordinate decisions and handoffs, even if contributors report to different teams. The owner does not have to approve specialist claims; their job is to make the work visible, route questions to the right people, and flag when the plan needs to change.</p>
@@ -102,6 +105,7 @@ const structuredData = {
  {faqs.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}
  <h2 id="sources">Sources</h2>
  <ul><li><a href="https://contentmarketinginstitute.com/strategy-planning/content-strategy-pillars">Content Marketing Institute: Strategic pillars for campaigns</a>, October 16, 2025.</li><li><a href="https://support.google.com/analytics/answer/10917952?hl=en">Google Analytics: URL builders and campaign parameters</a>, accessed December 5.</li><li><a href="https://www.w3.org/WAI/tutorials/images/">W3C Web Accessibility Initiative: Images tutorial</a>, accessed December 5.</li></ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

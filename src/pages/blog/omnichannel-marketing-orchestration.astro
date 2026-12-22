@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
 
 const title = "Omnichannel Marketing Orchestration: A Practical Guide";
 const description = "Plan omnichannel marketing orchestration around customer journeys, channel preferences, reliable handoffs, manageable frequency, and measurement.";
@@ -11,7 +13,7 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-11-30",
- dateModified: "2026-12-01",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -21,8 +23,9 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/marketing-automation/">Marketing automation</a> / <span aria-current="page">Omnichannel orchestration</span></nav>
  <span class="eyebrow">Marketing operations</span>
  <h1>Omnichannel marketing orchestration: a practical guide</h1>
+    <ArticleByline structuredData={structuredData} />
  <p class="lead">A customer resolves a support issue, then receives an email asking them to report it again. Omnichannel orchestration coordinates actions across channels around a person's context and choices. It takes reliable information, clear rules, and a way to handle exceptions, not just the same campaign everywhere.</p>
- <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Published <strong><time datetime="2026-11-30">November 30, 2026</time></strong></span></div>
+
  </div></section>
  <div class="container article-layout">
  <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -73,7 +76,7 @@ const structuredData = {
  <p>Record the meaning of events. “Setup completed” should have a clear definition and a producer who can explain it. A click on a help article is not necessarily a completed setup. If an event changes definition, downstream workflows and reports may need to change too.</p>
  <p>Identity matching is another source of uncertainty. A shared business inbox, an employee who changes companies, or two profiles with similar names can make an automatic merge unsafe. Decide how uncertain matches are handled and give staff a way to correct a record without creating a new problem elsewhere.</p>
  <p>Review access and retention with the relevant specialists. The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK ICO's data minimisation guidance</a> discusses collecting information that is adequate, relevant, and limited to the purpose, and notes that its guidance is under review. Requirements vary by jurisdiction; this guide is not legal advice.</p>
- <p>Our <a href="/blog/first-party-and-zero-party-data/">first-party and zero-party data guide</a> covers collection and preference management. Use it to ask whether the journey needs a field before adding it to every connected platform.</p>
+ <p>My <a href="/blog/first-party-and-zero-party-data/">first-party and zero-party data guide</a> covers collection and preference management. Use it to ask whether the journey needs a field before adding it to every connected platform.</p>
 
  <h2 id="rules">How do you design orchestration rules?</h2>
  <p>Write rules in plain language before configuring a tool. For example: “If setup is incomplete two days after activation, the account is active, and the contact can receive this message, send the setup guide.” Then specify what happens when any of those conditions is unknown.</p>
@@ -109,7 +112,7 @@ const structuredData = {
  <h2 id="measurement">How should you measure a journey?</h2>
  <p>Choose one outcome tied to the customer's task, then add operational measures. For onboarding, the outcome might be completed setup; operational measures might include event delay, messages suppressed after completion, and unresolved exceptions. Define each measure before launch.</p>
  <p>Use counts and context alongside percentages. A completion rate based on ten accounts can move sharply when one account changes. Segment by relevant starting conditions, but avoid creating so many small groups that the results become impossible to interpret.</p>
- <p>Don't count every message as the cause of the next action. Customers may have used documentation, spoken to support, or completed the task without the reminder. If the business needs a causal estimate and an appropriate comparison is feasible, work with an analyst on a controlled test; our <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains the distinction.</p>
+ <p>Don't count every message as the cause of the next action. Customers may have used documentation, spoken to support, or completed the task without the reminder. If the business needs a causal estimate and an appropriate comparison is feasible, work with an analyst on a controlled test; my <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a> explains the distinction.</p>
  <p>Review negative signals as well as desired actions. Look for complaints, repeated support contacts, conflicting communications, and customers who receive reminders after completing a task. A higher click rate is not a good result if it accompanies a broken customer experience.</p>
  <p>Set a review date for the journey. Product changes, new channels, and altered data definitions can invalidate an old rule. Bring the business owner, technical owner, and customer-facing team together to decide what to keep, change, or retire.</p>
 
@@ -117,7 +120,7 @@ const structuredData = {
  <p>Start with the journey you mapped. Ask each vendor to show how it receives a completion event, checks a preference before sending, suppresses a queued message, and exposes a failed integration. A polished diagram isn't a substitute for demonstrating the exception path.</p>
  <p>Check how the product handles identity, data freshness, permissions, audit history, and exports. Ask what is included in the proposed plan and what adds cost as contacts, events, channels, or users grow. Get a written answer for the actual workload rather than relying on an entry-level price.</p>
  <p>Consider the people who will operate it. A feature that requires engineering work for every small change may be acceptable for some teams and a bottleneck for others. Test a representative change, such as updating the wait period or adding a support exclusion, with the people who would own it.</p>
- <p>Compare the cost and complexity of a new product with improving the tools you already have. Our <a href="/best-tools/marketing-automation/">marketing automation buying guide</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> can help frame that evaluation. Neither replaces a test of your own workflow.</p>
+ <p>Compare the cost and complexity of a new product with improving the tools you already have. My <a href="/best-tools/marketing-automation/">marketing automation buying guide</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot comparison</a> can help frame that evaluation. Neither replaces a test of your own workflow.</p>
  <p>Choose one customer task and trace it from beginning to end. If your team can't explain when a message stops or who handles a failed update, fix that before adding another channel.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
@@ -134,6 +137,7 @@ const structuredData = {
  <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">UK Information Commissioner's Office: data minimisation</a></li>
  <li><a href="https://support.google.com/mail/answer/81126">Google: email sender guidelines</a></li>
  </ul>
- </article>
+ <AuthorBio />
+    </article>
  </div>
 </BaseLayout>

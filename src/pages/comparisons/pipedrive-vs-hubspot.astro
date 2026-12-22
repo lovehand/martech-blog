@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleByline from "../../components/ArticleByline.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const title = "Pipedrive vs HubSpot 2026: CRM Features and Fit";
 const description = "Compare Pipedrive and HubSpot CRM for. See how sales pipelines, marketing tools, automation, pricing, and administration affect the choice today.";
@@ -13,7 +16,7 @@ const structuredData = {
       description,
       mainEntityOfPage: canonical,
       datePublished: "2026-12-01",
-      dateModified: "2026-12-01",
+      dateModified: "2026-12-20",
       author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
       publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
     },
@@ -36,8 +39,10 @@ const structuredData = {
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Pipedrive vs HubSpot</span></nav>
     <span class="eyebrow">CRM comparison</span>
     <h1>Pipedrive vs HubSpot in 2026: which CRM fits your team?</h1>
+    <ArticleByline structuredData={structuredData} />
     <p class="lead">A sales team can outgrow a simple pipeline when marketing needs the same customer history, but a broader platform can bring more setup and cost. Pipedrive and HubSpot solve different parts of that problem. Compare the actual handoffs, reporting, and plan requirements before migrating records.</p>
-    <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-01">December 1, 2026</time></strong></span></div>
+    <EvaluationCallout />
+
   </div></section>
   <div class="container article-layout">
     <aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -57,7 +62,7 @@ const structuredData = {
           <tr><td>HubSpot</td><td>Teams connecting sales with marketing and service records</td><td>Total cost can rise with hubs, contacts, seats, and onboarding</td><td>Free CRM tools; paid hubs are tiered</td><td><a href="/reviews/hubspot/">Read HubSpot review</a></td></tr>
         </tbody>
       </table></div>
-      <p>This is a comparison of public product information, not a claim that we tested either CRM in a live customer environment. Features and pricing change. Read our <a href="/reviews/pipedrive/">Pipedrive review</a>, <a href="/reviews/hubspot/">HubSpot review</a>, and <a href="/best-tools/crm-software/">CRM buying guide</a> before you shortlist.</p>
+      <p>This is a comparison of public product information, not a claim that I tested either CRM in a live customer environment. Features and pricing change. Read my <a href="/reviews/pipedrive/">Pipedrive review</a>, <a href="/reviews/hubspot/">HubSpot review</a>, and <a href="/best-tools/crm-software/">CRM buying guide</a> before you shortlist.</p>
 
       <h2 id="difference">What is the core difference between Pipedrive and HubSpot?</h2>
       <p>Pipedrive puts the sales pipeline at the center of the product. Representatives can focus on deals and the activities that move them forward. That approach can be easy to explain to a sales team: keep the next action visible, maintain the stage, and follow up on time.</p>
@@ -65,7 +70,7 @@ const structuredData = {
       <p>These are not absolute differences. Both vendors offer features that extend beyond the shortest description of their products. The useful question is where your workflow currently breaks: pipeline discipline, duplicate records, marketing context, or reporting across teams.</p>
       <p>For a sales-only workflow, a larger suite can be unnecessary. For a team that routes form submissions, tracks campaign engagement, and hands qualified leads to sales, a standalone sales pipeline can create an integration and ownership problem. The architecture should follow the handoff rather than a preference for a familiar brand.</p>
       <p>List the systems that currently own contact information, consent, campaign activity, and deal status. Decide which system should be authoritative for each field. Then ask both vendors to demonstrate how those values arrive, change, and recover after an error.</p>
-      <p>If you are considering a different sales-first tool, our <a href="/reviews/close-crm/">Close CRM review</a> and <a href="/comparisons/close-vs-pipedrive/">Close vs Pipedrive comparison</a> cover another common shortlist.</p>
+      <p>If you are considering a different sales-first tool, my <a href="/reviews/close-crm/">Close CRM review</a> and <a href="/comparisons/close-vs-pipedrive/">Close vs Pipedrive comparison</a> cover another common shortlist.</p>
 
       <h2 id="pipeline">How do Pipedrive and HubSpot compare for sales pipeline work?</h2>
       <p>Use the same deal scenario in each product. Create a new opportunity, assign an owner, add a next activity, move it through stages, and record a reason when it is lost. A good test reveals whether representatives understand the process and whether managers can trust the resulting report.</p>
@@ -81,7 +86,7 @@ const structuredData = {
       <p>Run a full handoff test. A prospect submits a form, receives the permitted follow-up, meets a qualification rule, and reaches the right salesperson with the original context. The sales representative updates the opportunity, and the marketing team can see the disposition without relying on a weekly spreadsheet.</p>
       <p>Test the reverse path too. If a contact opts out, changes role, or asks not to be contacted, verify that the preference reaches every relevant system. Do not infer that a synchronized email address also means preferences, campaign status, or deletion requests are synchronized.</p>
       <p>For both platforms, document when a lead is "ready for sales" and who can return it to marketing. A clear agreement prevents the CRM from becoming a disputed inbox where each team blames the other for stale records.</p>
-      <p>For more detail on integrations, see our <a href="/blog/crm-marketing-automation-integration/">CRM and marketing automation integration guide</a> and <a href="/blog/lead-routing-and-enrichment/">lead routing guide</a>.</p>
+      <p>For more detail on integrations, see my <a href="/blog/crm-marketing-automation-integration/">CRM and marketing automation integration guide</a> and <a href="/blog/lead-routing-and-enrichment/">lead routing guide</a>.</p>
 
       <h2 id="pricing">How should you compare Pipedrive and HubSpot pricing?</h2>
       <div class="callout"><p>Enter your own quotes in the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a> to compare three-year costs and assumptions.</p></div>
@@ -129,6 +134,7 @@ const structuredData = {
       <p>Pipedrive offers campaign-related capabilities, but the included features and pricing depend on its current plans and add-ons. Test consent, audience segmentation, automation, and reporting against your campaign requirements.</p>
 
       <h2 id="sources">Sources and further reading</h2>
+      <p>For more options, compare <a href="/comparisons/hubspot-alternatives/">HubSpot alternatives</a> by workflow or explore <a href="/comparisons/pipedrive-alternatives/">Pipedrive alternatives</a> for sales pipelines and calling.</p>
       <ul>
         <li><a href="https://www.pipedrive.com/en/pricing">Pipedrive pricing</a></li>
         <li><a href="https://www.hubspot.com/pricing/sales">HubSpot Sales Hub pricing</a></li>
@@ -137,6 +143,7 @@ const structuredData = {
         <li><a href="/affiliate-disclosure/">Affiliate disclosure and review standards</a></li>
       </ul>
       <p>Plan and product details were reviewed against vendor materials on December 1. Current availability, pricing, limits, and terms should be confirmed directly before a purchase. This comparison does not claim hands-on testing.</p>
+    <AuthorBio />
     </article>
   </div>
 </BaseLayout>

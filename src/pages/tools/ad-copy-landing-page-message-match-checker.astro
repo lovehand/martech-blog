@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolAttribution from "../../components/ToolAttribution.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const title = "Ad Copy & Landing Page Message-Match Checker | Free Tool";
-const description = "Check alignment between your ad headlines, offers, CTAs, and target keywords and your landing page hero copy in your browser before launching paid campaigns.";
+const description = "Check message match between your ad and landing page. Spot gaps in headlines, offers, calls to action, and keywords before launch.";
 const canonical = "https://martech.blog/tools/ad-copy-landing-page-message-match-checker/";
+const updated = "2026-12-21";
 
 const tocItems = [
   { id: "checker", label: "Check message match" },
@@ -36,7 +38,7 @@ const faqs = [
   },
   {
     question: "What counts as a CTA intent mismatch?",
-    answer: "A CTA mismatch occurs when the ad sets one expectation—such as trying a self-serve tool for free or downloading a checklist—while the landing page hero button asks for a different commitment, such as booking a sales call or requesting a custom quote."
+    answer: "A CTA mismatch occurs when the ad sets one expectation, such as trying a self-serve tool for free or downloading a checklist, while the landing page hero button asks for a different commitment, such as booking a sales call or requesting a custom quote."
   },
   {
     question: "Is the ad copy or landing page text I enter saved or sent anywhere?",
@@ -54,6 +56,7 @@ const structuredData = {
       operatingSystem: "Any",
       description,
       url: canonical,
+      dateModified: updated,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
     },
     {
@@ -75,7 +78,7 @@ const structuredData = {
       <span class="eyebrow">Free paid media &amp; CRO tool</span>
       <h1>Ad copy &amp; landing page message-match checker</h1>
       <p class="lead">Compare your ad headlines, body copy, offers, and calls to action against your landing page hero copy. Spot missing promises, conflicting CTAs, and keyword gaps before sending paid traffic to a page.</p>
-      <div class="meta"><span>By <strong>MarTech Blog</strong></span><span>Updated <strong><time datetime="2026-12-05">December 5, 2026</time></strong></span></div>
+      <ToolAttribution updated={updated} />
     </div>
   </section>
 
@@ -119,7 +122,7 @@ const structuredData = {
 
             <div class="tool-field tool-field--wide">
               <label for="mm-ad-headlines"><strong>Ad headline(s)</strong></label>
-              <textarea id="mm-ad-headlines" name="adHeadlines" rows="3" maxlength="2000" placeholder={"B2B CRM Built for Lean Sales Teams\n14-Day Free Trial — No Credit Card\nTrack Pipelines Without Admin Overhead"} required></textarea>
+              <textarea id="mm-ad-headlines" name="adHeadlines" rows="3" maxlength="2000" placeholder={"B2B CRM Built for Lean Sales Teams\n14-Day Free Trial - No Credit Card\nTrack Pipelines Without Admin Overhead"} required></textarea>
               <small>Enter one headline, or multiple responsive search ad (RSA) headlines one per line.</small>
             </div>
             <div class="tool-field tool-field--wide">
@@ -142,7 +145,7 @@ const structuredData = {
             </div>
             <div class="tool-field tool-field--wide">
               <label for="mm-lp-body"><strong>Hero subheadline &amp; above-the-fold copy (optional)</strong></label>
-              <textarea id="mm-lp-body" name="lpBody" rows="4" maxlength="5000" placeholder="Keep pipelines clean, automate follow-up, and forecast deals without heavy setup. Try every feature free for 14 days—plans start at $29/user/month with no credit card required."></textarea>
+              <textarea id="mm-lp-body" name="lpBody" rows="4" maxlength="5000" placeholder="Keep pipelines clean, automate follow-up, and forecast deals without heavy setup. Try every feature free for 14 days. Plans start at $29/user/month with no credit card required."></textarea>
             </div>
             <div class="tool-field">
               <label for="mm-lp-cta"><strong>Primary CTA button text (optional)</strong></label>
@@ -178,19 +181,19 @@ const structuredData = {
           <div class="mm-kpis" aria-live="polite">
             <div>
               <strong>Illustrative match index</strong>
-              <span id="mm-kpi-score">—</span>
+              <span id="mm-kpi-score">-</span>
             </div>
             <div>
               <strong>Headline-to-H1 overlap</strong>
-              <span id="mm-kpi-headline">—</span>
+              <span id="mm-kpi-headline">-</span>
             </div>
             <div>
               <strong>Numbers &amp; offer promises</strong>
-              <span id="mm-kpi-offers">—</span>
+              <span id="mm-kpi-offers">-</span>
             </div>
             <div>
               <strong>CTA &amp; next-step intent</strong>
-              <span id="mm-kpi-cta">—</span>
+              <span id="mm-kpi-cta">-</span>
             </div>
           </div>
 
@@ -252,6 +255,8 @@ const structuredData = {
         </section>
       </div>
       <h2 id="how-it-works">How does this message-match checker work?</h2>
+      <p>According to <a href="https://support.google.com/google-ads/answer/6167118" target="_blank" rel="noopener noreferrer">Google Ads' Quality Score documentation</a>, the diagnostic combines expected clickthrough rate, ad relevance, and landing page experience. It is not an input in the ad auction. This tool's text index is a different editorial measure and should not be reported as Google's score.</p>
+      <p>According to the same documentation, Quality Score reflects historical comparisons for keyword searches. Pasted text cannot reproduce those live observations. Use this checker to identify a promise that needs review, then evaluate page usability and actual campaign performance with the appropriate platform reports.</p>
       <p>The checker splits your ad copy and landing page hero copy into normalized words, numbers, and commercial offer signals, then evaluates four weighted dimensions on a 0–100 illustrative scale:</p>
       <ul>
         <li><strong>Headline-to-hero alignment (35%):</strong> Measures how well your ad headline(s) carry over into the landing page H1 and hero subheadline, using light word-stem normalization so minor plural or verb-form changes still count.</li>
@@ -259,11 +264,20 @@ const structuredData = {
         <li><strong>CTA &amp; next-step intent (20%):</strong> Compares your ad CTA against the landing page primary button across five action buckets: self-serve trial, sales demo/quote, content download, direct purchase, and interactive tool.</li>
         <li><strong>Keyword &amp; body copy coverage (20%):</strong> Verifies whether your target keyword appears in both the ad and landing page hero, and measures overall non-stopword topic overlap.</li>
       </ul>
-      <p>Because it uses deterministic text rules rather than an external API or ad-platform data feed, the score is a structured editing prompt—not an official Google Ads or Meta relevance rating.</p>
+      <p>Because it uses deterministic text rules rather than an external API or ad-platform data feed, the score is a structured editing prompt, not an official Google Ads or Meta relevance rating.</p>
 
       <h2 id="what-is-message-match">Why does ad-to-landing-page message match matter?</h2>
+      <h3>How should you review a flagged promise?</h3>
+      <p>Start with the specific claim, not the overall index. If an ad says “14-day trial,” look for the duration, eligibility, payment requirement, and next step on the page. Matching the number 14 is not enough if the page offers a different product or requires an unexpected sales conversation.</p>
+      <p>Treat a missing token as a prompt to read both pieces of copy. The page may express the same idea with different words, or the ad may promise something the product cannot deliver. Do not add an unsupported claim to the page just to improve overlap. Correct the ad, the page, or both using the current offer's terms.</p>
+      <p>For responsive ads, review the headline combinations that can actually serve. A pasted collection of every possible headline may include promises that never appear together. Keep a separate record of the intended audience, final URL, offer, and permitted combinations, then check representative variants against the same page.</p>
+      <h3>What should a pre-launch review record contain?</h3>
+      <p>Keep the ad variant, landing page version, date, channel, and offer source alongside each finding. Assign an owner and a decision: corrected, accepted with explanation, or awaiting evidence. This is a proposed QA process, not a claim that MarTech Blog has recorded a campaign result for your business.</p>
+      <p>Open the destination on the devices you intend to support. Check that the main promise is readable, the button leads to the expected action, important conditions are visible, and a form failure gives a useful message. This checker does not open the page or observe any of those interactions.</p>
+      <p>Finally, separate a copy fix from a performance claim. After changing an ad or page, track the relevant outcomes over an appropriate period and document other changes. A later increase in conversions does not by itself establish that a higher text-overlap score caused the increase.</p>
+      <p>When a mismatch cannot be resolved from current terms, stop the affected claim rather than guessing. Ask the product or commercial owner to confirm availability, price, region, and expiry. A transparent limitation protects the visitor better than a persuasive headline that the destination cannot support.</p>
       <p>Paid clicks carry very little patience. When someone clicks an ad promising a specific outcome, price, or trial, they immediately scan the landing page headline and primary button to confirm they are in the right place.</p>
-      <p>If the ad says <em>“SOC 2 Compliance Checklist for Startups”</em> and the landing page opens with a generic <em>“The Modern Security Cloud for Enterprise Teams,”</em> visitors have to work to figure out whether the checklist exists on that page. Even small discontinuities—like advertising a 14-day free trial while showing only a “Request a demo” form—create hesitation.</p>
+      <p>If the ad says <em>“SOC 2 Compliance Checklist for Startups”</em> and the landing page opens with a generic <em>“The Modern Security Cloud for Enterprise Teams,”</em> visitors have to work to figure out whether the checklist exists on that page. Even small discontinuities, like advertising a 14-day free trial while showing only a “Request a demo” form, create hesitation.</p>
       <p>Strong message match reduces cognitive friction, helps preserve “information scent” across the click, and makes A/B tests cleaner because you are not losing visitors to basic expectation mismatches before they read your offer. For experiment planning after fixing copy alignment, see our <a href="/blog/cro-and-ab-testing-software/">CRO and A/B testing guide</a>.</p>
 
       <h2 id="dimensions">What are the four parts of message match?</h2>
@@ -301,10 +315,10 @@ const structuredData = {
         </table>
       </div>
       <h2 id="examples">Worked example: generic homepage vs. aligned campaign page</h2>
-      <p>Suppose a B2B SaaS team runs a paid search campaign targeting <code>b2b crm software</code> with the headline <em>“B2B CRM for Lean Sales Teams — 14-Day Free Trial”</em> and description <em>“Track deals and automate follow-up from $29/user/month.”</em></p>
+      <p>Suppose a B2B SaaS team runs a paid search campaign targeting <code>b2b crm software</code> with the headline <em>“B2B CRM for Lean Sales Teams - 14-Day Free Trial”</em> and description <em>“Track deals and automate follow-up from $29/user/month.”</em></p>
       <ul>
         <li><strong>Weak message match:</strong> Sending clicks to a homepage whose H1 reads <em>“Accelerate Revenue Growth Across Your Enterprise”</em> with a <em>“Book a demo”</em> button and no mention of the 14-day trial or $29 starting price. Visitors looking for a self-serve CRM immediately question whether pricing is transparent or whether a free trial exists.</li>
-        <li><strong>Strong message match:</strong> Sending clicks to a dedicated landing page whose H1 reads <em>“Simple B2B CRM for Lean Sales Teams,”</em> whose subheadline confirms <em>“Try every feature free for 14 days — plans from $29/user/month,”</em> and whose primary button says <em>“Start 14-day free trial.”</em></li>
+        <li><strong>Strong message match:</strong> Sending clicks to a dedicated landing page whose H1 reads <em>“Simple B2B CRM for Lean Sales Teams,”</em> whose subheadline confirms <em>“Try every feature free for 14 days - plans from $29/user/month,”</em> and whose primary button says <em>“Start 14-day free trial.”</em></li>
       </ul>
       <p>You can test both scenarios directly in the tool above using the <strong>Load mismatch example</strong> and <strong>Load aligned example</strong> buttons.</p>
 
@@ -312,7 +326,7 @@ const structuredData = {
       <p>Copy alignment is necessary, but it is only one layer of landing page quality. A text-only checker cannot inspect:</p>
       <ul>
         <li><strong>Visual hierarchy &amp; fold placement:</strong> A phrase might exist in your CMS copy yet sit below a tall hero banner or navigation bar on mobile screens.</li>
-        <li><strong>Responsive Search Ad (RSA) combinations:</strong> If you test 10–15 unpinned headlines in Google Ads, check your strongest and most frequent combinations—not only one ideal pairing. See our <a href="/blog/paid-media-automation-tools/">paid media automation guide</a> for creative governance workflows.</li>
+        <li><strong>Responsive Search Ad (RSA) combinations:</strong> If you test 10–15 unpinned headlines in Google Ads, check your strongest and most frequent combinations, not only one ideal pairing. See our <a href="/blog/paid-media-automation-tools/">paid media automation guide</a> for creative governance workflows.</li>
         <li><strong>Page speed, layout shift &amp; accessibility:</strong> Slow scripts, unreadable contrast, or broken form validation will hurt performance even with a 100/100 text match.</li>
         <li><strong>Tracking &amp; UTM persistence:</strong> Confirm campaign tags survive redirects before launch using the <a href="/tools/bulk-utm-builder/">Bulk UTM builder</a> and our <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a>.</li>
       </ul>
@@ -839,7 +853,7 @@ const structuredData = {
       }
 
       matchedTermsEl.replaceChildren(...(r.matchedAdTokens.length ? r.matchedAdTokens.map((t) => createChip(t.raw, "match")) : [createChip("No overlapping key terms detected", "neutral")]));
-      missingTermsEl.replaceChildren(...(r.missingAdTokens.length ? r.missingAdTokens.map((t) => createChip(t.raw, "miss")) : [createChip("None — all ad key terms appear above the fold", "match")]));
+      missingTermsEl.replaceChildren(...(r.missingAdTokens.length ? r.missingAdTokens.map((t) => createChip(t.raw, "miss")) : [createChip("None - all ad key terms appear above the fold", "match")]));
 
       offerDetailEl.textContent = r.offerNote;
       offerChipsEl.replaceChildren();
@@ -900,7 +914,7 @@ const structuredData = {
     loadMismatchBtn.addEventListener("click", () => {
       channelInput.value = "search";
       keywordInput.value = "b2b crm software";
-      adHeadlinesInput.value = "B2B CRM Built for Lean Sales Teams\n14-Day Free Trial — No Credit Card\nPlans Starting at $29/User/Month";
+      adHeadlinesInput.value = "B2B CRM Built for Lean Sales Teams\n14-Day Free Trial - No Credit Card\nPlans Starting at $29/User/Month";
       adDescriptionInput.value = "Track deals, automate follow-ups, and forecast revenue without heavy admin overhead. Start your 14-day free trial today.";
       adCtaInput.value = "Start 14-day free trial";
       lpH1Input.value = "The All-in-One Revenue Growth Platform for Modern Enterprises";
@@ -913,11 +927,11 @@ const structuredData = {
     loadAlignedBtn.addEventListener("click", () => {
       channelInput.value = "search";
       keywordInput.value = "b2b crm software";
-      adHeadlinesInput.value = "B2B CRM Built for Lean Sales Teams\n14-Day Free Trial — No Credit Card\nPlans Starting at $29/User/Month";
+      adHeadlinesInput.value = "B2B CRM Built for Lean Sales Teams\n14-Day Free Trial - No Credit Card\nPlans Starting at $29/User/Month";
       adDescriptionInput.value = "Track deals, automate follow-ups, and forecast revenue without heavy admin overhead. Start your 14-day free trial from $29/user/month.";
       adCtaInput.value = "Start 14-day free trial";
       lpH1Input.value = "Simple B2B CRM Software for Lean Sales Teams";
-      lpBodyInput.value = "Track deals, automate follow-up sequences, and forecast revenue without admin overhead. Try every feature with a 14-day free trial—plans start at $29/user/month with no credit card required.";
+      lpBodyInput.value = "Track deals, automate follow-up sequences, and forecast revenue without admin overhead. Try every feature with a 14-day free trial. Plans start at $29/user/month with no credit card required.";
       lpCtaInput.value = "Start 14-day free trial";
       lpMetaInput.value = "B2B CRM Software | 14-Day Free Trial";
       runAnalysis(true);

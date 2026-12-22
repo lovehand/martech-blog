@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
@@ -223,6 +224,7 @@ const structuredData = {
 
     <h2 id="features">Key features</h2>
     <p>Below I cover each major part of the platform, what it does well and where the limits sit by plan. Plan limits come from ActiveCampaign's pricing page and Help Center, checked November.</p>
+    <ReviewVisual slug="activecampaign" variant="features" />
 
     <h3 id="email-marketing">Email marketing</h3>
     <p>Email is the heart of ActiveCampaign, and it shows. Every plan includes a drag and drop designer for HTML and plain text emails, more than 250 prebuilt templates, scheduled and RSS triggered campaigns, date based campaigns, autoresponders, dynamic content and A/B testing.</p>
@@ -323,6 +325,7 @@ const structuredData = {
     <h2 id="pricing">ActiveCampaign pricing</h2>
     <div class="callout"><p>Compare a contact-based quote with your other CRM options using the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a>.</p></div>
     <p>ActiveCampaign prices each plan by contact count. All plans start at 1,000 contacts, and the price goes up as you move into bigger contact bands. <strong>Pricing checked November.</strong> ActiveCampaign's pricing page loads its numbers dynamically, so the prices below come from ActiveCampaign's own plan selection pages and its Starter plan announcement. Always confirm your exact figure on the <a href="https://www.activecampaign.com/pricing" rel="noopener" target="_blank">ActiveCampaign pricing page</a>.</p>
+    <ReviewVisual slug="activecampaign" variant="decision" />
 
     <MonthlyCostBars title="Monthly plan costs" description={"Monthly price at 1,000 contacts, billed yearly."} items={[{"label":"Starter","amount":15,"display":"From $15/mo"},{"label":"Plus","amount":49,"display":"$49/mo"},{"label":"Pro","amount":79,"display":"$79/mo"},{"label":"Enterprise","amount":145,"display":"$145/mo"}]} />
     <div class="table-wrap"><table>

@@ -1,0 +1,19 @@
+---
+import visuals from "../data/review-visuals.json";
+import sections from "../data/review-image-sections.json";
+
+interface Props {
+  slug: keyof typeof visuals;
+  variant: "features" | "decision";
+}
+
+const { slug, variant } = Astro.props;
+const visual = visuals[slug];
+const section = sections[slug][variant];
+const directory = `/images/reviews/${slug}`;
+---
+
+<figure class="article-figure review-visual" data-review-visual={variant}>
+  <img src={`${directory}/${variant}.png`} alt={`${visual.name}: ${section.labels.join(variant === "features" ? " and " : " plus ")}`} width="1200" height="525" loading="lazy" decoding="async" />
+  <figcaption>{section.caption}</figcaption>
+</figure>

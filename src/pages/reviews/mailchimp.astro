@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
@@ -54,6 +55,7 @@ const structuredData = {
 
     <h2 id="pricing">How much does Mailchimp cost?</h2>
     <p>Mailchimp's pricing page lists a free plan with a limit of 250 contacts and a maximum of 500 email sends per month or 250 per day. Its paid prices depend on the selected plan, contact tier, and offer. The retrieved page did not expose a clear paid price and renewal amount for my region, so request a current quote.</p>
+    <ReviewVisual slug="mailchimp" variant="decision" />
     <p>The pricing page displayed a time-limited introductory offer and stated that overages apply when contact or email send limits are exceeded. Verify eligibility, the promotional period, renewal price, taxes, and overage terms for your account. Do not use the first promotional invoice as your annual budget.</p>
     <div class="table-wrap"><table><thead><tr><th scope="col">Plan</th><th scope="col">Published distinction</th><th scope="col">Question before buying</th></tr></thead><tbody>
       <tr><th scope="row">Free</th><td>Up to 250 contacts; maximum 500 sends/month or 250/day.</td><td>Will the contact and daily send limits cover the whole campaign?</td></tr>
@@ -81,6 +83,7 @@ const structuredData = {
 
     <h2 id="automation">How do Mailchimp automation flows work?</h2>
     <p>Mailchimp's <a href="https://mailchimp.com/help/about-customer-journeys/">automation flow guide</a> describes triggers, rules, actions, and exit conditions. It says triggers apply to events after the flow is activated, so past actions should not be assumed to start a new flow.</p>
+    <ReviewVisual slug="mailchimp" variant="features" />
     <p>The guide says Essentials or higher can add up to four steps to a flow, while Standard or higher can add up to 200 steps. It lists conditional splits as Standard or higher. Check the current plan and distinguish the number of flows from the number of steps within a flow.</p>
     <p>For a welcome sequence, decide what signup triggers entry, how long to wait, and what happens if someone opts out or purchases before the next message. Use authorized test contacts to check the entry event, delay, branch, and exit condition.</p>
     <p>A flow can also pause. Mailchimp says contacts are not added while a flow is paused and people already inside do not move forward until it becomes active again. Assign someone to review the queue and explain the consequences before restarting.</p>

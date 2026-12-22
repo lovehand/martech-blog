@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
@@ -55,6 +56,7 @@ const structuredData = {
 
     <h2 id="pricing">How much does Brevo cost?</h2>
     <p>Brevo's <a href="https://www.brevo.com/pricing/">pricing page</a> and <a href="https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans">plan guide</a>, reviewed December 13, 2026, list Starter from $9 per month, Standard from $18 per month, and Professional from $499 per month. Enterprise is custom-priced. Prices and allowances can vary, so get a quote for your account.</p>
+    <ReviewVisual slug="brevo" variant="decision" />
 
     <MonthlyCostBars title="Monthly plan costs" description={"Starting prices; plan allowances differ, as shown below."} items={[{"label":"Free","amount":0,"display":"$0"},{"label":"Starter","amount":9,"display":"From $9/month"},{"label":"Standard","amount":18,"display":"From $18/month"},{"label":"Professional","amount":499,"display":"From $499/month"}]} />
     <div class="table-wrap"><table><thead><tr><th scope="col">Plan</th><th scope="col">Published starting point</th><th scope="col">Key consideration</th></tr></thead><tbody>
@@ -85,6 +87,7 @@ const structuredData = {
 
     <h2 id="automation">How should you evaluate Brevo automation?</h2>
     <p>Brevo's plan guide lists multi-channel marketing automation with a 2,000-contact limit on Free and unlimited automation contacts on Standard, subject to the rest of the plan's terms. Its pricing page describes multi-step workflows on Standard. Confirm the triggers, actions, and allowances needed for your use case.</p>
+    <ReviewVisual slug="brevo" variant="features" />
     <p>A useful welcome sequence has a clear entry event, a message purpose, a timing rule, and an exit condition. Decide whether someone who subscribes twice should receive the sequence again. Also decide what happens if a person unsubscribes between messages.</p>
     <p>Use an authorized test contact to follow each branch. Check that the right event starts the flow, a wait behaves as expected, and a suppressed contact does not receive marketing. Record the expected result before running the test so that a successful send is not mistaken for a correct audience.</p>
     <p>Do not use a message open as the only evidence that someone wants a follow-up. If a sequence branches on engagement, discuss tracking limitations and offer an appropriate preference or unsubscribe route. The team should review the messages, not just the flow diagram.</p>

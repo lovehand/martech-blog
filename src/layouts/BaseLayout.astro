@@ -4,6 +4,7 @@ import Footer from "../components/Footer.astro";
 import Newsletter from "../components/Newsletter.astro";
 import ShareButtons from "../components/ShareButtons.astro";
 import { editorialGraph } from "../lib/editorial-schema";
+import reviewVisuals from "../data/review-visuals.json";
 
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/source-serif-4";
@@ -35,7 +36,10 @@ const {
 
 const showShareButtons = /^\/(?:reviews|blog|best-tools|tools|comparisons)(?:\/|$)/.test(Astro.url.pathname);
 const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https://martech.blog").href;
-const openGraphImage = new URL("/assets/images/og-default.png", Astro.site ?? "https://martech.blog").href;
+const reviewSlug = Astro.url.pathname.match(/^\/reviews\/([^/]+)\/?$/)?.[1];
+const hasReviewVisual = reviewSlug !== undefined && Object.hasOwn(reviewVisuals, reviewSlug);
+const imagePath = hasReviewVisual ? `/images/reviews/${reviewSlug}/hero.png` : "/assets/images/og-default.png";
+const openGraphImage = new URL(imagePath, Astro.site ?? "https://martech.blog").href;
 const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGraphImage);
 ---
 
@@ -121,6 +125,7 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 <meta property="og:url" content={shareUrl} />
 <meta property="og:image" content={openGraphImage} />
 <meta name="twitter:card" content="summary_large_image" />
+{hasReviewVisual && <meta name="twitter:image" content={openGraphImage} />}
 
 {themeColor && <meta name="theme-color" content={themeColor === "#4f46e5" ? "#0b1c34" : themeColor} />}
 

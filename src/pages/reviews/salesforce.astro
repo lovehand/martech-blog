@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
@@ -200,6 +201,7 @@ const structuredData = {
 
     <h2 id="features">Key features</h2>
     <p>Here’s what each part of the platform does and how its plan limits differ. I checked plan details against Salesforce’s official pricing and comparison pages in November.</p>
+    <ReviewVisual slug="salesforce" variant="features" />
 
     <h3 id="sales-cloud">Sales Cloud</h3>
     <p>Sales Cloud is Salesforce’s core CRM. Every plan includes lead, account, contact, and opportunity management, plus a customizable sales process, tasks, an activity feed, Gmail or Outlook integration, and the Salesforce mobile app.</p>
@@ -277,6 +279,7 @@ const structuredData = {
     <h2 id="pricing">Salesforce pricing</h2>
     <div class="callout"><p>Model your implementation and renewal assumptions with the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a>.</p></div>
     <p>Prices below are in US dollars per user per month unless noted. The plan list prices were rechecked on December 16, 2026. Prices can change, so confirm the current amount on the <a href="https://www.salesforce.com/sales/pricing/" rel="noopener" target="_blank">Sales Cloud pricing page</a> before buying.</p>
+    <ReviewVisual slug="salesforce" variant="decision" />
 
     <MonthlyCostBars title="Monthly plan costs" description={"US dollars per user per month; billing terms vary and Free Suite covers two users."} items={[{"label":"Free Suite","amount":0,"display":"$0"},{"label":"Starter Suite","amount":25,"display":"$25/user/mo"},{"label":"Pro Suite","amount":100,"display":"$100/user/mo"},{"label":"Core","amount":195,"display":"$195/user/mo"},{"label":"Advanced","amount":395,"display":"$395/user/mo"},{"label":"Max","amount":550,"display":"$550/user/mo"}]} />
     <div class="table-wrap"><table>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
@@ -54,6 +55,7 @@ const structuredData = {
 
     <h2 id="pricing">How much does Klaviyo cost?</h2>
     <p>Klaviyo's pricing page, reviewed December 21, 2026, lists a free plan for up to 250 active profiles and 500 emails per month. Its paid Email plan starts at $20 per month for 500 active profiles. Prices increase with the selected profile tier, and messaging charges beyond the included allowance depend on product, destination, and usage.</p>
+    <ReviewVisual slug="klaviyo" variant="decision" />
     <p>The page lists Marketing at a regular starting price of $25 per month for 500 active profiles and displays a limited first-month offer for eligible accounts. Promotions can expire or carry conditions, so compare the regular price and current terms rather than treating an introductory offer as your ongoing cost.</p>
 
     <MonthlyCostBars title="Monthly plan costs" description={"Starting prices for 500 active profiles, before any promotion."} items={[{"label":"Email","amount":20,"display":"From $20/month"},{"label":"Marketing","amount":25,"display":"From $25/month"}]} />
@@ -77,6 +79,7 @@ const structuredData = {
 
     <h2 id="flows">How should a store evaluate automated flows?</h2>
     <p>A useful flow responds to a specific event and has clear eligibility and exit rules. Examples include a welcome message, a checkout reminder, and a post-purchase follow-up. Whether a particular flow works depends on the data and permissions available to your account.</p>
+    <ReviewVisual slug="klaviyo" variant="features" />
     <p>For a hypothetical checkout reminder, define what counts as an abandoned checkout and how long the store waits. The flow should stop or skip the reminder if the person purchases before the send. Test a completed order, a canceled order, and a contact who has opted out.</p>
     <p>Also consider frequency. A person might qualify for a welcome series and a product promotion at the same time. Agree which message has priority and how the team will avoid sending an unwanted series of reminders. Confirm the controls available in your chosen plan.</p>
     <p>Keep the message useful without assuming every cart was accidentally abandoned. Check that the product link, price, and availability are current when the message is viewed. If an item is unavailable or the event lacks an identifier, define a safe alternative or skip the message.</p>

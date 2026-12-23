@@ -5,11 +5,13 @@ import HubFilter from "../../components/HubFilter.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { hubCategory } from "../../lib/hub-categories";
 import HubTrustLine from "../../components/HubTrustLine.astro";
+import { getDraftPreviews } from "../../lib/draft-previews";
 
 const title = "Marketing Software Buying Guides | MarTech Blog";
 const description =
   "Compare CRM, email marketing, automation, analytics, attribution, and AI tools. See who each category fits, what to compare, and how costs scale.";
-const updated = "2026-12-22";
+const updated = "2026-12-23";
+const publishableGuides = (await getDraftPreviews("best-tools")).filter((draft) => draft.publicationReady);
 const introduction = "Not sure which marketing software you need? Start with the work that's getting stuck. Compare tools by fit, limits, and cost.";
 const startingCategories = [
   { name: "CRM software", path: "/best-tools/crm-software/", task: "Manage customer records and follow-up" },
@@ -80,7 +82,7 @@ const structuredData = {
         {introduction}
       </p>
       <HubTrustLine />
-      <p class="meta">Directory updated <time datetime={updated}>December 22, 2026</time>. Check each guide for its own update date and pricing limitations.</p>
+      <p class="meta">Directory updated <time datetime={updated}>December 23, 2026</time>. Check each guide for its own update date and pricing limitations.</p>
       <nav class="hub-jump-nav" aria-label="On this page">
         <a href="#categories">Browse categories</a>
 <a href="#category-fit">Compare category fit</a>
@@ -182,6 +184,18 @@ const structuredData = {
           <p>Compare CMS, planning, SEO, collaboration, and content measurement workflows.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/content-marketing-software/" aria-label="Compare tools: Content Marketing Software">Compare tools</a></div>
         </article>
+        {publishableGuides.map((guide) => {
+          const category = hubCategory(`${guide.primaryKeyword} ${guide.h1}`);
+          const path = new URL(guide.canonical).pathname;
+          return (
+            <article class="card" data-hub-category={category}>
+              <div class="hub-card-head"><HubCardIcon category={category} /><span class="tag tag--guide">Buying guide</span></div>
+              <h3><a href={path}>{guide.h1}</a></h3>
+              <p>{guide.description}</p>
+              <div class="card__foot"><span>{category}</span><a class="link-arrow" href={path} aria-label={`Compare tools: ${guide.h1}`}>Compare tools</a></div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>

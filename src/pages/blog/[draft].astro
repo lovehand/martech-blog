@@ -1,0 +1,15 @@
+---
+import DraftArticlePage from "../../components/DraftArticlePage.astro";
+import { getDraftPreviews } from "../../lib/draft-previews";
+
+export async function getStaticPaths() {
+  const drafts = await getDraftPreviews("blog");
+  return drafts
+    .filter((draft) => import.meta.env.DEV || draft.publicationReady)
+    .map((draft) => ({ params: { draft: draft.slug }, props: { draft } }));
+}
+
+const { draft } = Astro.props;
+---
+
+<DraftArticlePage draft={draft} />

@@ -2,8 +2,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import { author } from "../../data/author";
+import { getDraftPreviews } from "../../lib/draft-previews";
 
-const updated = "2026-12-22";
+const updated = "2026-12-23";
 const structuredData = {
   "@type": "ProfilePage",
   "@id": "https://martech.blog/author/kurma-prasad/#profile",
@@ -12,16 +13,26 @@ const structuredData = {
   dateModified: updated
 };
 const sources = import.meta.glob("../{blog,reviews,comparisons,best-tools}/*.astro", { eager: true, query: "?raw", import: "default" }) as Record<string, string>;
-const articles = Object.entries(sources)
-  .filter(([path]) => !path.endsWith("/index.astro"))
+const staticArticles = Object.entries(sources)
+  .filter(([path]) => !path.endsWith("/index.astro") && !path.endsWith("/[draft].astro"))
   .map(([path, source]) => {
     const match = path.match(/\/(blog|reviews|comparisons|best-tools)\/([^/]+)\.astro$/);
     if (!match) throw new Error(`Unexpected article path: ${path}`);
     const heading = source.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
     if (!heading) throw new Error(`Missing article heading: ${path}`);
     return { url: `/${match[1]}/${match[2]}/`, title: heading.replace(/<[^>]*>/g, "").trim() };
-  })
-  .sort((a, b) => a.title.localeCompare(b.title));
+  });
+const publishableDrafts = (await Promise.all([
+  getDraftPreviews("blog"),
+  getDraftPreviews("best-tools")
+])).flat().filter((draft) => draft.publicationReady);
+const articles = [
+  ...staticArticles,
+  ...publishableDrafts.map((draft) => ({
+    url: new URL(draft.canonical).pathname,
+    title: draft.h1
+  }))
+].sort((a, b) => a.title.localeCompare(b.title));
 ---
 <BaseLayout
   title="Kurma Prasad: MarTech Blog Founder and Reviewer"
@@ -33,7 +44,7 @@ const articles = Object.entries(sources)
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Kurma Prasad</span></nav>
     <h1>Kurma Prasad</h1>
     <p class="lead">Founder &amp; Lead MarTech Reviewer | Performance Marketing Specialist at <a href={author.employer.url} target="_blank" rel="noopener noreferrer">{author.employer.name}</a></p>
-    <p class="meta">Profile updated <time datetime={updated}>December 22, 2026</time>.</p>
+    <p class="meta">Profile updated <time datetime={updated}>December 23, 2026</time>.</p>
   </div></section>
   <div class="container article-layout article-layout--single"><article class="article prose">
     <AuthorBio />

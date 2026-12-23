@@ -22,6 +22,7 @@ interface Props {
   themeColor?: string;
   structuredData?: Record<string, unknown>;
   noIndex?: boolean;
+  draftPreview?: boolean;
 }
 
 const {
@@ -31,10 +32,11 @@ const {
   openGraphType = "website",
   themeColor = "#0b1c34",
   structuredData,
-  noIndex = false
+  noIndex = false,
+  draftPreview = false
 }: Props = Astro.props;
 
-const showShareButtons = /^\/(?:reviews|blog|best-tools|tools|comparisons)(?:\/|$)/.test(Astro.url.pathname);
+const showShareButtons = !draftPreview && /^\/(?:reviews|blog|best-tools|tools|comparisons)(?:\/|$)/.test(Astro.url.pathname);
 const shareUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? "https://martech.blog").href;
 const reviewSlug = Astro.url.pathname.match(/^\/reviews\/([^/]+)\/?$/)?.[1];
 const hasReviewVisual = reviewSlug !== undefined && Object.hasOwn(reviewVisuals, reviewSlug);
@@ -45,7 +47,7 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 
 <!doctype html>
 
-<html lang="en">
+<html lang="en" data-draft-preview={draftPreview ? "true" : undefined}>
 
 <head>
 
@@ -57,7 +59,7 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 />
 
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KHV8975R"></script>
+<script is:inline async src={draftPreview ? undefined : "https://www.googletagmanager.com/gtm.js?id=GTM-KHV8975R"}></script>
 <script>
   const legacyToc = document.querySelector<HTMLElement>(".article-layout > aside.toc:not([data-article-toc])");
   const legacyArticle = document.querySelector<HTMLElement>("article.article");
@@ -94,9 +96,11 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
     }
   }
 
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  if (!document.documentElement.hasAttribute("data-draft-preview")) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  }
 </script>
 <!-- End Google Tag Manager -->
 
@@ -114,7 +118,7 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
   content={description}
 />
 
-{noIndex && <meta name="robots" content="noindex,follow" />}
+{(noIndex || draftPreview) && <meta name="robots" content="noindex,follow" />}
 
 {canonical && <link rel="canonical" href={canonical} />}
 
@@ -149,7 +153,7 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
   {showShareButtons && <ShareButtons title={title} description={description} url={shareUrl} />}
 </main>
 
-<Newsletter />
+{!draftPreview && <Newsletter />}
 
 <Footer />
 

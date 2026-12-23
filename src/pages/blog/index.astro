@@ -5,8 +5,10 @@ import HubFilter from "../../components/HubFilter.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { hubCategory } from "../../lib/hub-categories";
 import HubTrustLine from "../../components/HubTrustLine.astro";
+import { getDraftPreviews } from "../../lib/draft-previews";
 
-const updated = "2026-12-22";
+const updated = "2026-12-23";
+const publishableGuides = (await getDraftPreviews("blog")).filter((draft) => draft.publicationReady);
 const introduction = "Use these marketing software and operations guides to plan a CRM rollout, prepare an email campaign, write useful content, and check your reporting. Start with the task you need to finish, then use the full directory to explore related topics.";
 const startingGuides = [
  { name: "CRM implementation checklist", path: "/blog/crm-implementation-checklist/", task: "Rolling out a CRM", detail: "Agree on owners, prepare records, and test the workflow before launch." },
@@ -56,7 +58,7 @@ const structuredData = {
  {introduction}
  </p>
     <HubTrustLine />
- <p class="meta">Directory updated <time datetime={updated}>December 22, 2026</time>. Individual guides have their own update dates.</p>
+ <p class="meta">Directory updated <time datetime={updated}>December 23, 2026</time>. Individual guides have their own update dates.</p>
  <nav class="hub-jump-nav" aria-label="On this page">
  <a href="#start-here">Find a starting guide</a>
 <a href="#all-guides">Browse all guides</a>
@@ -329,6 +331,18 @@ const structuredData = {
  <p>See the criteria I use and how I disclose the limits of hands-on testing.</p>
  <div class="card__foot"><span>About</span><a class="link-arrow" href="/about/#research-process" aria-label="See research process: How I evaluate software">See research process</a></div>
  </article>
+ {publishableGuides.map((guide) => {
+   const category = hubCategory(`${guide.primaryKeyword} ${guide.h1}`);
+   const path = new URL(guide.canonical).pathname;
+   return (
+     <article class="card" data-hub-category={category}>
+       <div class="hub-card-head"><HubCardIcon category={category} /><span class="tag tag--guide">Guide</span></div>
+       <h3><a href={path}>{guide.h1}</a></h3>
+       <p>{guide.description}</p>
+       <div class="card__foot"><span>{category}</span><a class="link-arrow" href={path} aria-label={`Read guide: ${guide.h1}`}>Read guide</a></div>
+     </article>
+   );
+ })}
  </div>
  </div>
  </section>

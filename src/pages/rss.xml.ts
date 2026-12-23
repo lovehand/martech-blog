@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import sitemap from "../../public/sitemap.xml?raw";
+import { getDraftPreviews } from "../lib/draft-previews";
 
 const siteUrl = "https://martech.blog";
 
@@ -447,14 +448,26 @@ const escapeXml = (value: string) =>
     }
   });
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const publishableDrafts = (await Promise.all([
+    getDraftPreviews("blog"),
+    getDraftPreviews("best-tools")
+  ])).flat().filter((draft) => draft.publicationReady);
+  const draftPosts = publishableDrafts
+    .map((draft) => ({
+      title: draft.h1,
+      description: draft.description,
+      path: new URL(draft.canonical).pathname,
+      category: draft.section === "blog" ? "Guides" : "Buying guides"
+    }))
+    .filter((draft) => !posts.some((post) => post.path === draft.path));
   const sitemapDates = new Map(
     [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(([, url, entry]): [string, string | undefined] => [
       url,
       entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
     ]),
   );
-  const items = posts
+  const items = [...posts, ...draftPosts]
     .map((post) => {
       const url = `${siteUrl}${post.path}`;
       if (!sitemapDates.has(url)) throw new Error(`RSS URL missing from sitemap: ${url}`);

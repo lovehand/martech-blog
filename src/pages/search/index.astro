@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getDraftPreviews } from "../../lib/draft-previews";
 
 const title = "Search Martech.blog Reviews and Guides";
 const description = "Search Martech.blog's marketing software reviews, side-by-side comparisons, and practical guides.";
@@ -98,11 +99,11 @@ const searchItems = [
   { title: "Identity resolution services", description: "Evaluate managed identity, onboarding, and data services.", href: "/best-tools/identity-resolution-services/" },
   { title: "CDP vs dedicated identity resolution platform", description: "Compare built-in CDP matching and specialized identity systems.", href: "/comparisons/cdp-vs-identity-resolution-platforms/" },
   { title: "Deterministic vs hybrid identity resolution", description: "Compare matching approaches and operational trade-offs.", href: "/comparisons/deterministic-vs-hybrid-identity-resolution/" },
+  { title: "Webflow review", description: "Review website design, CMS, collaboration, and pricing.", href: "/reviews/webflow/" },
+  { title: "monday.com review", description: "Review work management plans, boards, automation limits, and team access.", href: "/reviews/monday-com/" },
+  { title: "Thinkific review", description: "Review course creation, assessments, pricing, and team fit.", href: "/reviews/thinkific/" },
+  { title: "ElevenLabs review", description: "Review voice tools, credit pricing, and licensing.", href: "/reviews/elevenlabs/" },
   { title: "Mailchimp review", description: "Review billable contacts, email automation, and marketing plans.", href: "/reviews/mailchimp/" },
-  { title: "ElevenLabs review", description: "Review voice tools, pricing, credits, and usage terms.", href: "/reviews/elevenlabs/" },
-  { title: "monday.com review", description: "Review work management plans, collaboration, and costs.", href: "/reviews/monday-com/" },
-  { title: "Thinkific review", description: "Review course creation, pricing, and learner workflows.", href: "/reviews/thinkific/" },
-  { title: "Webflow review", description: "Review website plans, CMS, collaboration, and costs.", href: "/reviews/webflow/" },
   { title: "Klaviyo review", description: "Review ecommerce email, active-profile pricing, and store integrations.", href: "/reviews/klaviyo/" },
   { title: "Kit review", description: "Review creator newsletter plans, automation, and subscriber pricing.", href: "/reviews/kit/" },
   { title: "Brevo review", description: "Review email plans, sending limits, automation, and costs.", href: "/reviews/brevo/" },
@@ -135,7 +136,7 @@ const searchItems = [
   { title: "GA4 vs Matomo", description: "Compare analytics hosting, data access, reporting, and operating costs.", href: "/comparisons/ga4-vs-matomo/" },
   { title: "GA4 vs Adobe Analytics", description: "Compare data models, reporting, attribution, exports, and costs.", href: "/comparisons/ga4-vs-adobe-analytics/" },
   { title: "Dark social and customer journey analytics", description: "Measure tagged and self-reported sources without overstating attribution.", href: "/blog/dark-social-and-journey-analytics/" },
-  { title: "MarTech trends in 2026", description: "Review practical stack decisions on AI, measurement, search, and data.", href: "/blog/martech-trends-2026/" },
+  { title: "MarTech trends", description: "Review practical stack decisions on AI, measurement, search, and data.", href: "/blog/martech-trends/" },
   { title: "Content marketing software", description: "Compare CMS, editorial planning, SEO, collaboration, and measurement workflows.", href: "/best-tools/content-marketing-software/" },
   { title: "MarTech vs AdTech", description: "Compare marketing and advertising technology workflows, data, and ownership.", href: "/blog/martech-vs-adtech/" },
   { title: "MarTech companies and platforms", description: "Shortlist software vendors by category, workflow, fit, and operating cost.", href: "/blog/top-martech-companies-platforms/" },
@@ -241,6 +242,16 @@ const searchItems = [
   { title: "Salesforce review", description: "Salesforce CRM editions, features, pricing, and alternatives.", href: "/reviews/salesforce/" },
   { title: "Semrush review", description: "Semrush tools, plans, pricing, strengths, and limitations.", href: "/reviews/semrush/" }
 ];
+
+const publishableDrafts = (await Promise.all([
+  getDraftPreviews("blog"),
+  getDraftPreviews("best-tools")
+])).flat().filter((draft) => draft.publicationReady);
+searchItems.push(...publishableDrafts.map((draft) => ({
+  title: draft.h1,
+  description: draft.description,
+  href: new URL(draft.canonical).pathname
+})));
 ---
 
 <BaseLayout title={title} description={description} noIndex={true}>

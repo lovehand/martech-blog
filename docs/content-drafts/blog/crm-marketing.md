@@ -1,10 +1,19 @@
 ---
-planned_url: https://www.martech.blog/blog/crm-marketing/
+planned_url: https://martech.blog/blog/crm-marketing/
+author: Kurma Prasad
+author_profile: /author/kurma-prasad/
+draft_updated: "2026-12-23"
+editorial_components:
+  byline: "Retain the existing ArticleByline.astro when material is merged; do not create a separate page"
+  author_bio: "Retain the existing AuthorBio.astro after Sources; do not duplicate it"
+schema_pattern: "If approved material is merged, update the existing Article data through editorialGraph(); Person author, MarTech Blog Organization publisher, and accurate live dates."
+editorial_status: hold
+publication_hold_reason: The existing /blog/crm-marketing-automation-integration/ page covers the draft's CRM and marketing automation integration intent. Do not publish this URL separately without a distinct approved scope.
 primary_keyword: crm marketing
 secondary_keywords: crm marketing automation, crm software marketing, crm campaign, crm for service industry, crm tracking, crm campaign management, crm marketing digital, crm advertising
-title: CRM Marketing: How CRM and Automation Work Together
-meta_description: Understand CRM marketing: how CRM and marketing automation connect, shared data models, lead-to-revenue attribution, and which platforms unify both.
-h1: CRM Marketing 2026: How CRM and Marketing Automation Work Together
+title: "CRM Marketing: How CRM and Automation Work Together"
+meta_description: "Understand CRM marketing: how CRM and marketing automation connect, shared data models, lead-to-revenue attribution, and which platforms unify both."
+h1: "CRM Marketing: How CRM and Automation Work Together"
 internal_links:
   - /blog/what-is-crm/ — "Read CRM fundamentals"
   - /best-tools/marketing-automation/ — "Compare marketing automation platforms"
@@ -14,7 +23,7 @@ internal_links:
   - /reviews/activecampaign/ — "Read our ActiveCampaign review"
   - /reviews/salesforce/ — "Read our Salesforce review"
   - /tools/crm-cost-calculator/ — "Model your CRM + marketing costs"
-overlap_risks: /best-tools/marketing-automation covers marketing automation platforms. /best-tools/crm-software covers CRM platforms. /blog/what-is-crm covers CRM basics. This page focuses specifically on the intersection: how CRM and marketing automation share data, the lead-to-revenue loop, and platforms that unify both. Link to the others for depth on each category.
+overlap_risks: /blog/crm-marketing-automation-integration/ already covers CRM and marketing automation roles, shared data, handoffs, field ownership, and integration testing. This draft repeats that intersection and adds an unverified vendor roundup. Merge only material that is verified and useful into the existing page; do not create a second URL. A separate CRM marketing strategy would need a new, approved intent and a substantially different outline.
 sources_checked:
   - https://www.hubspot.com/products/marketing — HubSpot Marketing Hub (accessed 2026-12-10)
   - https://www.activecampaign.com/pricing — ActiveCampaign pricing (accessed 2026-12-10)
@@ -338,7 +347,7 @@ Managed package (Braze for Salesforce): sync segments → Salesforce campaigns, 
 
 ## Editorial note
 
-**Publication hold:** This draft overlaps substantially with the existing CRM and marketing automation integration guide. It also presents unverified prices, plan entitlements, implementation times, architecture, and sync behavior as facts. A shared product does not guarantee immediate updates, eliminate duplicates, or resolve attribution. Do not publish this draft unchanged; verify current product details and establish a distinct reader need before creating another page.
+**Publication hold:** Do not create `/blog/crm-marketing/` as a separate page. The live `/blog/crm-marketing-automation-integration/` page already serves the connected-systems intent, and this draft repeats its subject while adding unverified prices, plan entitlements, implementation times, architecture, and sync behavior. If useful points are retained, verify them against current vendor documentation and add them to the existing page only where they improve its answer. Reconsider a separate URL only after keyword and intent review approves a distinct scope.
 
 TODO-VERIFY items:
 - Salesforce Pardot/Marketing Cloud pricing, editions, sync features | https://www.salesforce.com/products/marketing-cloud/

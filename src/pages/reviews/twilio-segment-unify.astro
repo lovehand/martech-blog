@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
@@ -7,8 +8,8 @@ import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/reviews/twilio-segment-unify/";
-const title = "Twilio Segment Unify Review: Features and Fit";
-const description = "Review Twilio Segment Unify’s identity graph, identifier rules, plan requirements, strengths, limitations, and evaluation questions.";
+const title = "Twilio Segment Unify Review (2027): Identity Rules & Limits";
+const description = "Honest look at Twilio Segment Unify: how deterministic vs. probabilistic identity resolution works, key profile limits, and pricing realities.";
 const tocItems = [
   { id: "verdict", label: "Verdict and fit" },
   { id: "what-it-does", label: "What Unify does" },
@@ -38,7 +39,7 @@ const structuredData = {
   <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Twilio Segment Unify</span></nav>
     <span class="eyebrow">Product review</span>
-    <h1>Twilio Segment Unify review: identity resolution for Segment data</h1>
+    <h1>Twilio Segment Unify Review (2027): Identity Rules &amp; Limits</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">Consider Twilio Segment Unify if Segment already collects the events and IDs you want to join into profiles. It documents an identity graph and configurable ID rules. Confirm plan eligibility, data governance, and match corrections before rollout.</p>
 
@@ -74,6 +75,7 @@ const structuredData = {
 
       <h2 id="identity-graph">How do identity rules and merge protection work?</h2>
       <p>Segment documents customizable ID rules for selected external IDs. The rules can enforce uniqueness and define which identifiers and sources create associations. Twilio also describes merge protection that uses a priority trust algorithm to detect issues, including shared anonymous identifiers.</p>
+    <ReviewVisual slug="twilio-segment-unify" variant="features" />
       <p>Twilio says resolution treats identifiers such as userId, anonymousId, and groupId as case-insensitive. Test how that affects your data.</p>
       <p>Document authoritative IDs, ownership, and whether values can be shared or recycled. Test duplicates, case variants, household emails, and users linked to multiple accounts.</p>
       <p>Before activation, test how a mistaken merge affects history, audiences, and suppression. Confirm that a steward can inspect, correct, and trace the link downstream.</p>
@@ -97,6 +99,7 @@ const structuredData = {
 
       <h2 id="pricing">Twilio Segment Unify pricing and plan requirements</h2>
       <p>As checked December 3, Twilio’s Identity Resolution documentation says Unify requires a Business-tier account and is included with Engage. The Customer Data Platform pricing page lists Connections, Unify, and Engage together in the CDP package and sends customers to sales for pricing. It does not publish a single fixed price for Unify that can be applied to every deployment.</p>
+    <ReviewVisual slug="twilio-segment-unify" variant="decision" />
       <p>Do not use Connections pricing as a proxy. Request a quote for Unify and Engage with volume, throughput, destinations, support, contract, and overage assumptions; compare renewal pricing too.</p>
       <p>Ask for platform, implementation, and data charges separately. Clarify how Twilio counts tracked users and whether destinations or support change the package. Also ask how the price changes if event volume or profile coverage grows.</p>
       <p>Budget for instrumentation, event QA, data cleanup, privacy review, and exception handling. Ask for an implementation plan based on your sources and team.</p>

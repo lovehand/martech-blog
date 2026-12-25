@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 
-const title = "MarTech Stack Guide: Build and Manage Yours";
-const description = "Build a practical MarTech stack: inventory tools, map customer workflows, plan integrations, assign owners, and measure costs and team performance.";
+const title = "How to Build a MarTech Stack: Workflows and Integration";
+const description = "Build a MarTech stack around team workflows, not a tool list. Inventory software, map data flows and budget for ongoing ownership.";
 const canonical = "https://martech.blog/blog/martech-stack-guide/";
 const structuredData = {
  "@context": "https://schema.org",
@@ -24,7 +24,7 @@ const structuredData = {
  <div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech stack guide</span></nav>
  <span class="eyebrow">Marketing operations</span>
- <h1>How to build a MarTech stack: a practical guide</h1>
+ <h1>How to Build a MarTech Stack: Workflows and Integration</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">Build a MarTech stack by mapping the work your team needs to do, checking the tools you already own, and connecting only the systems that need to share information. Give each workflow an owner, test common failures, and review costs and outcomes before adding another product.</p>
 
@@ -59,6 +59,7 @@ const structuredData = {
  <p>Ask users what they actually do in each product. A platform may have been purchased for marketing automation but now serve mainly as a form database. Conversely, an apparently unused integration might feed a finance report. Confirm dependencies before deciding that a tool can be removed.</p>
  <p>Capture recurring pain in concrete terms: “the owner field is overwritten after every import,” “a campaign takes three approvals because no one knows which copy is current,” or “unsubscribe updates reach the email platform but not the CRM.” Identify the frequency, effect, and person who currently corrects the issue.</p>
  <p>Where possible, identify overlapping capabilities without assuming overlap is waste. Two email tools might serve genuinely different audiences or permission requirements. Compare their workflows, data sources, contract commitments, and replacement costs before deciding whether consolidation would help. An inventory is a starting point for a decision, not a mandate to cancel products.</p>
+ <p>For a more detailed review of an existing setup, use the <a href="/blog/martech-stack-audit-checklist/">MarTech stack audit checklist</a> to follow contracts, workflows, and ownership.</p>
 
  <h2 id="journey">How do you map the customer journey?</h2>
  <p>Follow an example from the customer's action to the team's response. For a demo request, the path might include a page, a form, account matching, owner assignment, a notification, a conversation, and an opportunity update. For a newsletter, it may include signup, preference recording, confirmation where used, campaign delivery, and unsubscribe handling.</p>
@@ -83,13 +84,22 @@ const structuredData = {
 
  <h2 id="architecture">How should data and integrations be designed?</h2>
  <p>Draw the systems as boxes and the necessary data flows as arrows. Label each arrow with the data moving, direction, trigger or frequency, and responsible owner. A diagram that simply lists software logos cannot show whether a customer preference reaches the email tool or whether a failed form submission is retried.</p>
+ <h3>A text-based marketing technology stack diagram</h3>
+ <p>This hypothetical demo-request flow shows one possible path, not a required architecture. Read the steps in order; each describes what moves to the next system and who owns the handoff.</p>
+ <ol>
+ <li><strong>Website form to CRM:</strong> A visitor submits a request; the form sends contact details and the question to the CRM. The web administrator owns this connection.</li>
+ <li><strong>CRM to sales queue:</strong> The CRM checks for an existing account and routes the request or flags an uncertain match for review. The sales operations owner maintains the routing rules.</li>
+ <li><strong>Sales queue to representative:</strong> The assigned representative receives the question and records the response in the CRM. A sales manager monitors unassigned requests.</li>
+ <li><strong>CRM to reporting:</strong> A scheduled export sends request and response status to a report. The reporting owner checks that the counts reconcile.</li>
+ </ol>
+ <p>If the form-to-CRM transfer fails, the web administrator needs an alert and a way to recover the request. The team should document its actual retry and duplicate-handling rules. A newsletter preference is a separate flow: map where it is recorded and how it reaches each sending system rather than assuming this demo-request path handles it.</p>
  <p>Assign a source of truth for each important field. The CRM may own an opportunity stage, while billing owns payment status and a preference center owns the current communication choice. This does not mean every system must store every field. Share the minimum needed for the receiving task, subject to your policies and applicable requirements.</p>
  <p>Define how records match across tools. A stable identifier can help, but contact records and company relationships still need rules for duplicates, missing values, parent companies, and corrections. Avoid merging two accounts purely because their names look similar. Put uncertain cases into a review process with an owner.</p>
  <p>For each integration, document the expected behavior when data conflicts or a service is unavailable. A failed enrichment lookup should not silently discard an inbound request. If a retry can create duplicate tasks or messages, include an event identifier or another agreed deduplication approach. Test with safe representative data and confirm how the team will recover affected records.</p>
  <p>Security and privacy are part of the architecture. Review who can access each system, what permissions an integration account needs, how long data is retained, and how deletion or preference requests propagate. Involve qualified advisers for the laws and contracts relevant to your organization; a vendor feature or connector alone does not establish compliance.</p>
 
  <h2 id="examples">What might a practical stack look like?</h2>
- <p>A solo operator and a multinational company face different problems. These examples show how their setups might differ.</p>
+ <p>A solo operator and a multinational company face different problems. The following hypothetical examples show how their setups might differ; they do not describe named customers or measured results.</p>
  <h3>A small service business</h3>
  <p>A small team publishes a website, collects inquiries through a form, stores prospects in a CRM, and sends a permission-based newsletter through an email platform. Its first reporting need is to understand which inquiries were received and whether someone replied. One person owns the form-to-CRM connection, and unmatched inquiries appear in a shared queue.</p>
  <p>Before purchasing another tool, the team checks whether the existing CRM can assign requests and report on follow-up. If a manual daily review handles the volume reliably, the simplest solution may be a documented checklist. If requests rise or go unassigned, the team can test a routing rule against its actual exception cases.</p>
@@ -111,6 +121,7 @@ const structuredData = {
  <p>According to <a href="https://mailchimp.com/help/about-your-contacts/" target="_blank" rel="noopener noreferrer">Mailchimp's contact documentation</a>, subscribed, unsubscribed, and non-subscribed contacts count toward its monthly marketing-plan contact limits, while archived contacts do not. Legacy plans can differ. Do not transfer a pricing assumption from one vendor to another just because both call the unit a contact.</p>
  <p>For each quote, record the product, edition, region, commitment, usage definition, and what happens when usage crosses a tier. Keep the written quote beside your expected workload. These examples illustrate different billing definitions, not a recommendation to change contact status or a fresh verification of every price in this guide.</p>
  <p>List recurring subscription charges, implementation or onboarding fees, usage-based charges, integration costs, support, and expected internal administration. Include the effort to clean and migrate records, configure permissions, train users, and maintain reporting. A small subscription with a large manual workload can be more expensive than it appears.</p>
+ <p>Use the <a href="/tools/martech-stack-cost-calculator/">MarTech stack cost calculator</a> to estimate recurring base and paid-seat charges from your own figures. It does not automatically include implementation, taxes, or other excluded costs, so record those separately.</p>
  <p>Use ranges when usage is uncertain. For a contact-based plan, estimate a low and high number of stored contacts and ask how the vendor defines a billable contact. For an event-based integration, ask which events count and how retries or overages are billed. Review assumptions with the person who owns the workflow, not just procurement.</p>
  <p>Keep a contract and renewal calendar with cancellation notice periods and a named decision owner. Before renewal, compare the cost and actual use with the original objective. If adoption is low, determine whether the cause is missing training, a poor configuration, a changed business need, or an unsuitable product. Cancelling may be right, but it should follow a dependency and migration review.</p>
 

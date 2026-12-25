@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ToolAttribution from "../../components/ToolAttribution.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
-const title = "Incrementality & Holdout Test Planner | Free Tool";
-const description = "Plan a paid media holdout test with estimated sample size, test duration, minimum detectable lift, and projected contribution using your own assumptions.";
+const title = "Free Holdout Test Planner: Estimate Sample and Duration";
+const description = "Enter baseline conversion, lift, traffic and holdout assumptions to estimate test sample size and duration. No signup required.";
 const canonical = "https://martech.blog/tools/incrementality-holdout-planner/";
 
 const tocItems = [
@@ -40,10 +40,10 @@ const structuredData = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Incrementality &amp; Holdout Test Planner</span></nav>
       <span class="eyebrow">Free incrementality planner</span>
-      <h1>Incrementality &amp; Holdout Test Planner</h1>
+      <h1>Free Holdout Test Planner: Estimate Sample and Duration</h1>
       <p class="lead">Estimate the audience and time needed to test whether paid media causes more conversions. Enter your baseline conversion rate, expected lift, eligible monthly traffic, and holdout split to plan a test before changing your budget.</p>
       <ToolAttribution />
-      <div class="meta"><span>Updated <strong><time datetime="2026-12-21">December 21, 2026</time></strong></span></div>
+      <div class="meta"><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
     </div>
   </section>
 
@@ -56,7 +56,7 @@ const structuredData = {
 
       <h2 id="overview">Overview of incrementality testing</h2>
       <p>Incrementality testing asks whether an advertising treatment caused outcomes that would not otherwise have happened. The practical comparison is between a group eligible to receive a campaign and a comparable control group that is deliberately held out. The difference in conversion rates is an estimate of lift, subject to the quality of the assignment and the assumptions of the analysis.</p>
-      <p>Attribution systems assign credit to touchpoints according to a chosen rule. That can help describe a customer journey, but it does not by itself show what would have happened without an ad. A person may see an ad and later purchase for another reason. A randomized holdout can provide a comparison for estimating that counterfactual. Geographic tests can also use random assignment or other designs, each with its own assumptions.</p>
+      <p>Attribution systems assign credit to touchpoints according to a chosen rule. That can help describe a customer journey, but it does not by itself show what would have happened without an ad. A person may see an ad and later purchase for another reason. A randomized holdout creates a counterfactual comparison; a geographic test can provide one when random assignment is not feasible.</p>
       <p>Use an incrementality test when a budget decision depends on causal impact: whether to scale a channel, change a bid strategy, launch a promotion, or keep advertising in a region. Define the decision and the primary outcome before the test. This planner is a starting point for audience-size planning, not a substitute for an experiment design, implementation, or analysis.</p>
 
       <h2 id="how-it-works">How does a holdout or geo-lift test work?</h2>
@@ -65,7 +65,7 @@ const structuredData = {
         <li><strong>Geographic test:</strong> Select treatment and control regions that are similar enough to compare, then change media exposure in the treatment regions. Geo tests may use matched markets or a pre/post model; they need more care than a simple comparison because regions can differ and outside events can affect them.</li>
         <li><strong>Outcome definition:</strong> Use the same conversion event, attribution window, eligibility rules, and observation period for both groups. Keep the assignment stable and record exclusions before looking at results.</li>
       </ul>
-      <p>A holdout split is the share of the total eligible audience assigned to control. For example, a 10% holdout leaves about 90% in treatment. A smaller control group preserves more treatment reach but reduces the information available from the control arm. This planner accounts for the uneven split in its approximate sample estimate; it does not decide which split is operationally or commercially appropriate. Google's <a href="https://services.google.com/fh/files/blogs/geo_experiments_final_version.pdf" rel="noopener" target="_blank">geo-experiment methodology</a> describes randomized geographic assignment and its design assumptions.</p>
+      <p>A holdout split is the share of the total eligible audience assigned to control. For example, a 10% holdout leaves about 90% in treatment. A smaller control group preserves more treatment reach but reduces the information available from the control arm. This planner accounts for the uneven split in its approximate sample estimate; it does not decide which split is operationally or commercially appropriate.</p>
 
       <h2 id="inputs">Inputs needed</h2>
       <p>Use a consistent audience, conversion event, and time period. Monthly eligible traffic should be the number of unique people or units that can actually be assigned to the experiment, not page views or total site sessions unless those are your true randomization units. Ad spend should represent the treatment media spend for one month. An average contribution value is optional; leave it blank if you only want audience planning.</p>
@@ -100,7 +100,7 @@ const structuredData = {
                 <option value="0.9">90%</option>
                 <option value="0.95">95%</option>
               </select>
-              <small>Lower confidence levels generally need smaller samples but use a higher false-positive threshold.</small>
+              <small>Lower levels need smaller samples. Most test planners use 80% or 90%.</small>
             </div>
             <div class="tool-field">
               <label for="ipl-currency"><strong>Currency</strong></label>
@@ -345,7 +345,7 @@ const structuredData = {
       write(
         "mde",
         mdeRelative === null
-          ? "The approximation exceeds the possible lift range; use a different planning method"
+          ? "Not detectable within the possible conversion-rate range at this traffic level"
           : `${numberFormat.format(mdeRelative)}% relative lift`
       );
       write("conversions", numberFormat.format(incrementalConversions));

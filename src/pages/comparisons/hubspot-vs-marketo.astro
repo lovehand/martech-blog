@@ -4,15 +4,23 @@ import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
-const title = "HubSpot vs Marketo 2026: Marketing Automation Fit";
-const description = "Compare HubSpot and Adobe Marketo Engage on CRM alignment, lead programs, reporting, pricing, administration, and implementation for your marketing team.";
+const title = "HubSpot vs. Marketo (2027): CRM and Nurture Workflows";
+const description = "HubSpot suits teams connecting CRM and marketing; Marketo suits complex B2B nurture teams. Compare setup, governance and plan costs.";
 const canonical = "https://martech.blog/comparisons/hubspot-vs-marketo/";
+const faqs = [
+  { question: "Is HubSpot or Marketo better for B2B marketing?", answer: "HubSpot can suit teams seeking connected CRM and marketing workflows. Marketo Engage can suit mature organizations running complex B2B programs with dedicated marketing operations. Test the actual lead journey and reporting requirements in both." },
+  { question: "Is Marketo the same as Adobe Marketo Engage?", answer: "Marketo Engage is Adobe's marketing automation product. Use Adobe's current product and developer documentation for details because names, packaging, and integrations can change." },
+  { question: "Is HubSpot cheaper than Marketo?", answer: "Not without comparing the same scope. HubSpot costs depend on hubs, contacts, seats, and tiers, while Marketo is generally quoted for the use case. Add implementation and ongoing operations to both estimates." },
+  { question: "Can Marketo integrate with Salesforce CRM?", answer: "Adobe documents CRM integration options, including Salesforce. Verify the supported configuration, fields, sync timing, and error handling with the vendor for your specific package." },
+  { question: "Can HubSpot replace Marketo?", answer: "It may, but do not assume one product's feature names map directly to the other. Pilot the campaigns, data, scoring, sales handoff, and reports that matter before planning a migration." },
+  { question: "How long does a Marketo migration take?", answer: "There is no useful universal timeline. Complexity depends on active programs, templates, integrations, data quality, approvals, and available staff. Build an inventory and test a small workflow to estimate the work." },
+];
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      headline: "HubSpot vs Marketo in 2026: how to choose marketing automation",
+      headline: "HubSpot vs Marketo: how to choose marketing automation",
       description,
       mainEntityOfPage: canonical,
       datePublished: "2026-12-01",
@@ -22,14 +30,7 @@ const structuredData = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
-        { "@type": "Question", name: "Is HubSpot or Marketo better for B2B marketing?", acceptedAnswer: { "@type": "Answer", text: "HubSpot can suit teams looking for connected CRM and marketing workflows with a more unified operating model. Adobe Marketo Engage can suit organizations with mature, multi-step B2B programs and dedicated marketing operations. Validate your own requirements with a pilot." } },
-        { "@type": "Question", name: "Is Marketo the same product as Adobe Marketo Engage?", acceptedAnswer: { "@type": "Answer", text: "Marketo Engage is Adobe's marketing automation product. Product names and packaging can change, so use the current Adobe documentation and proposal when evaluating it." } },
-        { "@type": "Question", name: "Is HubSpot cheaper than Marketo?", acceptedAnswer: { "@type": "Answer", text: "There is no reliable answer without a matched scope. HubSpot pricing depends on hubs, seats, contacts, and plan; Marketo pricing is generally quoted based on requirements. Compare implementation, data, and operating costs as well as subscriptions." } },
-        { "@type": "Question", name: "Can Marketo work with Salesforce CRM?", acceptedAnswer: { "@type": "Answer", text: "Adobe documents CRM integrations, including Salesforce integration. Confirm the current supported configuration, field mappings, sync behavior, and ownership rules for your account." } },
-        { "@type": "Question", name: "Does HubSpot replace Marketo?", acceptedAnswer: { "@type": "Answer", text: "HubSpot may cover a team's marketing automation requirements, but a migration should be based on tested workflows, data, reporting, and governance. Do not assume feature names map one to one." } },
-        { "@type": "Question", name: "How long does a Marketo migration take?", acceptedAnswer: { "@type": "Answer", text: "It depends on the number of programs, data sources, integrations, templates, and approvals. Build a migration inventory and pilot rather than relying on a generic timeline." } }
-      ]
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }))
     }
   ]
 };
@@ -38,7 +39,7 @@ const structuredData = {
   <section class="page-hero"><div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">HubSpot vs Marketo</span></nav>
     <span class="eyebrow">Marketing automation comparison</span>
-    <h1>HubSpot vs Marketo in 2026: how to choose marketing automation</h1>
+    <h1>HubSpot vs. Marketo (2027): CRM and Nurture Workflows</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">A growing B2B team may need more than email blasts, but it does not always need an enterprise automation suite. HubSpot and Adobe Marketo Engage can both support lead programs, yet they ask for different operating models. Compare your CRM, data, campaign complexity, and staff before choosing.</p>
     <EvaluationCallout />
@@ -66,7 +67,7 @@ const structuredData = {
 
       <h2 id="operating-model">What operating model does each platform support?</h2>
       <p>HubSpot's value proposition centers on connecting marketing work with its CRM and related customer tools. That can reduce the number of separate systems a team must join, especially when forms, email, sales handoffs, and service context are part of the same journey. It still requires a clear data model and owners for properties, permissions, and lifecycle stages.</p>
-      <p>Marketo Engage is designed for marketing automation programs managed with detailed segmentation, triggers, and campaign logic. Adobe's documentation describes programs, lead records, tokens, smart lists, and APIs. Those capabilities can support sophisticated operations, but they also require people who understand how the parts fit together. See my <a href="/reviews/marketo/">Marketo Engage review</a> for implementation and CRM sync details.</p>
+      <p>Marketo Engage is designed for marketing automation programs managed with detailed segmentation, triggers, and campaign logic. Adobe's documentation describes programs, lead records, tokens, smart lists, and APIs. Those capabilities can support sophisticated operations, but they also require people who understand how the parts fit together.</p>
       <p>Do not read this as "easy" versus "powerful." HubSpot can become complex when teams add hubs, custom fields, automation, and reporting. Marketo can be manageable when the data and process are well designed. The relevant comparison is how much governance and specialist time your organization can provide.</p>
       <p>Map current campaign work before a demo. Include signup, segmentation, nurture, sales alert, suppression, re-engagement, and reporting. Ask each vendor to show the same use case using the customer record structure your team actually needs.</p>
       <p>Identify the people who will operate the platform after implementation. Marketing operations, CRM administration, sales operations, analytics, privacy, and IT may all have a role. A product that only one consultant understands creates a continuity risk when the contract ends.</p>
@@ -119,18 +120,7 @@ const structuredData = {
       <p>Before signing, ask for a written scope, plan, integration diagram, implementation responsibilities, data export terms, and renewal assumptions. Record the gaps and assign owners to resolve them. A clear implementation plan is a stronger signal than a polished feature presentation.</p>
 
       <h2 id="faq">Frequently asked questions</h2>
-      <h3>Is HubSpot or Marketo better for B2B marketing?</h3>
-      <p>HubSpot can suit teams seeking connected CRM and marketing workflows. Marketo Engage can suit mature organizations running complex B2B programs with dedicated marketing operations. Test the actual lead journey and reporting requirements in both.</p>
-      <h3>Is Marketo the same as Adobe Marketo Engage?</h3>
-      <p>Marketo Engage is Adobe's marketing automation product. Use Adobe's current product and developer documentation for details because names, packaging, and integrations can change.</p>
-      <h3>Is HubSpot cheaper than Marketo?</h3>
-      <p>Not without comparing the same scope. HubSpot costs depend on hubs, contacts, seats, and tiers, while Marketo is generally quoted for the use case. Add implementation and ongoing operations to both estimates.</p>
-      <h3>Can Marketo integrate with Salesforce CRM?</h3>
-      <p>Adobe documents CRM integration options, including Salesforce. Verify the supported configuration, fields, sync timing, and error handling with the vendor for your specific package.</p>
-      <h3>Can HubSpot replace Marketo?</h3>
-      <p>It may, but do not assume one product's feature names map directly to the other. Pilot the campaigns, data, scoring, sales handoff, and reports that matter before planning a migration.</p>
-      <h3>How long does a Marketo migration take?</h3>
-      <p>There is no useful universal timeline. Complexity depends on active programs, templates, integrations, data quality, approvals, and available staff. Build an inventory and test a small workflow to estimate the work.</p>
+      {faqs.map(({ question, answer }) => (<><h3>{question}</h3><p>{answer}</p></>))}
 
       <h2 id="sources">Sources and further reading</h2>
       <ul>

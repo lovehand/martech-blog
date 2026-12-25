@@ -1,13 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
-const title = "Adobe Marketo Engage Review: Features, Cost, and Fit";
-const description = "Explore Marketo Engage features, CRM integration, implementation, and pricing questions before choosing a platform.";
+const title = "Adobe Marketo Engage Review (2027): Nurture and Costs";
+const description = "Marketo suits mature B2B nurture teams; pricing requires a quote, and integrations and marketing operations add work. Check API limits.";
 const canonical = "https://martech.blog/reviews/marketo/";
 const structuredData = {
   "@context": "https://schema.org",
@@ -26,7 +27,7 @@ const structuredData = {
   <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Marketo Engage</span></nav>
     <span class="eyebrow">Marketing automation review</span>
-    <h1>Adobe Marketo Engage review: Features, cost, and fit</h1>
+    <h1>Adobe Marketo Engage Review (2027): Nurture and Costs</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">Adobe Marketo Engage is a marketing automation platform for considered-purchase journeys. It is worth evaluating when a team needs managed campaigns, CRM connections, and defined marketing operations. Compare the quoted entitlements and implementation work with a simpler alternative before committing.</p>
 
@@ -61,6 +62,7 @@ const structuredData = {
 
     <h2 id="crm">What should you know about CRM synchronization?</h2>
     <p>Adobe documents <a href="https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/crm-sync/salesforce-sync/understanding-the-salesforce-sync">Salesforce synchronization</a> and separately documents Microsoft Dynamics synchronization. Confirm the integration and entitlement applicable to your contract rather than assuming all editions include the same connector.</p>
+    <ReviewVisual slug="marketo" variant="features" />
     <p>The Salesforce guide says the sync is bidirectional for leads, contacts, and Salesforce campaigns; other listed syncs flow from Salesforce to Marketo. That distinction matters. Do not assume a change to every account, opportunity, or custom object will travel both ways.</p>
     <p>The same guide says each sync pauses for five minutes after it completes and that an initial sync can take hours or days. Treat the process as periodic, not instantaneous. Check the permissions of the sync credentials, because Adobe says only data those credentials can access is included.</p>
     <p>Before connecting production data, map the fields used for ownership, consent, lifecycle status, and reporting. Name the system of record for each field and specify what happens when values conflict. Test an update in each permitted direction using authorized sample records.</p>
@@ -76,6 +78,7 @@ const structuredData = {
 
     <h2 id="pricing">How is Marketo Engage priced?</h2>
     <p>Request a written quote for your organization and expected use. The Adobe business pricing page was unavailable during this review, so this article does not state a current subscription price or assume that a particular offer is available.</p>
+    <ReviewVisual slug="marketo" variant="decision" />
     <p>Adobe's July 2026 product description lists Select, Prime, and Ultimate among its packages and uses a per-1,000-contact license metric for those packages. It also lists other packages and separately licensed services. Confirm the current catalog and the exact definitions and allowances in your sales order.</p>
     <p>The same document states that each instance includes 50,000 daily API calls, two million custom-object records, and 25 marketing users, while package entitlements vary. Treat those published terms as a question for procurement, not a substitute for checking your agreement and any later updates.</p>
     <p>Ask for the cost and conditions of implementation, additional users, API calls, environments, support, and any required add-ons. Estimate current and future contact volumes using the vendor's definition. An entry quote is not a full budget if integrations and the staff to maintain them are missing.</p>

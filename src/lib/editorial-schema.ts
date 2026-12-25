@@ -1,4 +1,4 @@
-import { author, authorDescription } from "../data/author";
+import { author, authorDescription } from "../data/author.ts";
 
 const site = "https://martech.blog";
 export const organizationId = `${site}/#organization`;
@@ -27,7 +27,7 @@ export function articleNode(data?: Node): Node | undefined {
   );
 }
 
-export function editorialGraph(path: string, title: string, data: Node | undefined, image: string): Node {
+export function editorialGraph(path: string, title: string, data: Node | undefined, image: string, description?: string): Node {
   const organization: Node = {
     "@type": "Organization",
     "@id": organizationId,
@@ -83,6 +83,8 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
   if (section && isArticle) {
     const article = articleNode({ "@graph": nodes });
     if (article) {
+      article.headline = title;
+      if (description) article.description = description;
       article.author = { "@id": personId };
       article.publisher = { "@id": organizationId };
       const mentioned = Array.isArray(article.mentions) ? article.mentions[0] : undefined;
@@ -90,9 +92,10 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
       if (section === "reviews" && reviewed && typeof reviewed === "object" &&
           !nodes.some((node) => node["@type"] === "Review")) {
         const { review, aggregateRating: _aggregateRating, ...itemReviewed } = reviewed as Node;
-        const existingReview = review && typeof review === "object" ? review as Node : {};
-        article.about = itemReviewed;
-        nodes.push({ ...existingReview, "@type": "Review", author: { "@id": personId }, itemReviewed });
+        if (review && typeof review === "object") {
+          article.about = itemReviewed;
+          nodes.push({ ...review as Node, "@type": "Review", author: { "@id": personId }, itemReviewed });
+        }
       }
     }
     for (const node of nodes) {
@@ -104,6 +107,7 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
       collection = { "@type": "CollectionPage", name: title, url: `${site}/${section}/` };
       nodes.push(collection);
     }
+    collection.name = title;
     collection.publisher = { "@id": organizationId };
     collection.editor = { "@id": personId };
   } else if (path === "/author/kurma-prasad/") {
@@ -136,6 +140,7 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
       collection = { "@type": "CollectionPage", name: title, url: `${site}/tools/` };
       nodes.push(collection);
     }
+    collection.name = title;
     collection.author = { "@id": personId };
     collection.publisher = { "@id": organizationId };
   }

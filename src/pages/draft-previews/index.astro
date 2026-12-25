@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getDraftPreviews } from "../../lib/draft-previews";
+
+const isDevelopment = import.meta.env.DEV;
+const drafts = isDevelopment
+  ? (await Promise.all([
+      getDraftPreviews("blog"),
+      getDraftPreviews("best-tools")
+    ])).flat().sort((a, b) => a.title.localeCompare(b.title))
+  : [];
+---
+
+<BaseLayout
+  title={isDevelopment ? "Local draft previews | MarTech Blog" : "Not available | MarTech Blog"}
+  description={isDevelopment ? "Unpublished drafts prepared for local review. These pages are not approved or published." : "This local review page is unavailable."}
+  draftPreview
+>
+  <section class="page-hero">
+    <div class="container">
+      {isDevelopment ? (
+        <>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a> / <span aria-current="page">Local draft previews</span>
+          </nav>
+          <span class="eyebrow">Unpublished content</span>
+          <h1>Local draft previews</h1>
+          <p class="lead">Review the locally rendered pages. Editorial holds are marked below and remain excluded from publication.</p>
+          <p class="meta">{drafts.length} draft previews</p>
+        </>
+      ) : (
+        <>
+          <h1>Not available</h1>
+          <p class="lead">This review page is available only in the local development environment.</p>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {isDevelopment && (
+        <ul class="draft-preview-list">
+          {drafts.map((draft) => (
+            <li>
+              <h2><a href={draft.canonical.replace("https://martech.blog", "")}>{draft.title}</a></h2>
+              <p>{draft.description}</p>
+              <p class="meta">
+                <span>{draft.section === "blog" ? "Guide" : "Best tools"}</span>
+                <span>Primary keyword: {draft.primaryKeyword}</span>
+                {draft.holdReason && <strong>Editorial hold: {draft.holdReason}</strong>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</BaseLayout>

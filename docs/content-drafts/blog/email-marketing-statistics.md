@@ -1,81 +1,121 @@
 ---
-planned_url: https://www.martech.blog/blog/email-marketing-statistics/
+planned_url: https://martech.blog/blog/email-marketing-statistics/
+author: Kurma Prasad
+author_profile: /author/kurma-prasad/
+draft_updated: "2026-12-23"
+editorial_components:
+  byline: "Replace draft-only byline and date with src/components/ArticleByline.astro below H1"
+  author_bio: "src/components/AuthorBio.astro after Sources"
+schema_pattern: "Use editorialGraph(); Person author, MarTech Blog Organization publisher; set datePublished and live dateModified only at publication."
 primary_keyword: email marketing statistics
-secondary_keywords: email marketing statistics; email benchmarks; email delivery rate; email open rate; email marketing adoption; email statistics; email marketing report
-title: Email Marketing Statistics: Delivery, Open Rates, Adoption
-meta_description: Email marketing statistics with source, year, and context: delivery rates, open rates, engagement benchmarks, and adoption. See the numbers with sources.
-h1: Email Marketing Statistics: Delivery, Open Rates, Adoption
+secondary_keywords: email benchmarks; email acceptance rate; email open rate; email marketing adoption; email statistics; email marketing report
+title: "Email Marketing Statistics: Benchmarks, Samples and Limits"
+meta_description: "Email benchmarks need context to be useful. Review delivery and engagement figures alongside the source, sample, period and reporting limits."
+h1: "Email Marketing Statistics: Benchmarks, Samples and Limits"
 internal_links:
   - /best-tools/email-marketing/ — "Compare email marketing tools"
   - /blog/email-deliverability-checklist/ — "Read the email deliverability checklist"
+  - /blog/what-is-email-deliverability/ — "Understand email deliverability and inbox placement"
   - /blog/email-automation-workflows/ — "Read the email automation workflows guide"
   - /blog/b2b-email-marketing-guide/ — "Read the B2B email marketing guide"
-overlap_risks: /blog/email-deliverability-checklist/ covers deliverability tactics. /blog/email-automation-workflows/ covers automation strategy. This page collects statistics with their sources.
+overlap_risks: /blog/what-is-email-deliverability/ explains delivery, acceptance, and placement; /blog/email-deliverability-checklist/ covers sending tasks; /blog/email-automation-workflows/ covers automation strategy. This page reports dated statistics and their limits.
 sources_checked:
-  - https://www.dma.org.uk/resources/report/email-benchmarking-report-2025 — DMA: Email Benchmarking Report 2025 (opened via search)
-  - https://info.moengage.com/hubfs/Email%20Benchmarks%20Report%20for%202025%20and%20Beyond%20(EBR%20for%202025)/Email%20Benchmarks%20Report%202025_NA.pdf — MoEngage: Email Benchmarks Report 2025 North America (opened via search)
-  - https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html — Validity: State of Email 2025 (opened via search)
+  - "https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/ — GDMA: International Email Benchmark 2026 (checked 2026-12-23)"
+  - "https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html — Validity: State of Email 2025 (checked 2026-12-23)"
+  - "https://www.validity.com/resource-center/hubs/email-deliverability/ — Validity: Email Deliverability Benchmark Report (checked 2026-12-23)"
+  - "https://www.litmus.com/landing-page/state-of-email-2026 — Litmus: State of Email 2026 (checked 2026-12-23)"
 ---
 
-> **Editorial hold:** The text below is an unverified working draft, not publication-ready copy. Check every source, denominator, date, and interpretation before reusing a benchmark.
+> **Editorial note:** Figures below describe the cited studies and should not be treated as targets or forecasts for an individual sender.
 >
-> Verified source note, December 13, 2026: The [GDMA International Email Benchmark 2026](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) reports a 98.6% acceptance rate, 34.2% unique open rate, 7.7% click-to-open rate, and 3% click-through rate in its global benchmark. The edition uses anonymized campaign data from 2021–2025, including contributions from 15 email service providers across 61 countries. These are sample benchmarks, not targets or proof of inbox placement or human readership.
+> The [GDMA International Email Benchmark 2026](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) reports a 98.6% acceptance rate, 34.2% unique open rate, 7.7% click-to-open rate, and 3% click-through rate. Its anonymized campaign data covers 2021–2025 and comes from 15 email service providers across 61 countries. Acceptance is not inbox placement, and an open is not proof that a person read a message.
 
-# Email Marketing Statistics: Delivery, Open Rates, and Adoption
+# Email Marketing Statistics: Benchmarks, Samples and Limits
 
-Email marketing statistics show a channel that is widely used, with high delivery rates, moderate open rates, and clear engagement benchmarks by industry. The direct answer: delivery rates are high, open rates sit around the low to mid 30s, and the benchmarks differ by industry.
+By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance Marketing & MarTech Specialist (10+ Yrs Experience)
 
-These numbers come from published email reports. Each figure below has a source URL, a year, and the sample or geography the source describes. When you use these numbers, check the source for its sample before you treat the figure as your own planning input.
+Draft updated: December 23, 2026
+
+Email marketing statistics describe different parts of sending: server acceptance, opens, clicks, and what marketers say about their work. The [GDMA's 2026 global benchmark](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) reports 98.6% acceptance, a 34.2% unique open rate, a 7.7% click-to-open rate, and a 3% click-through rate.
+
+Those are results from anonymized campaign data contributed by [15 email service providers](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/), not a promise about your campaigns. Keep the metric definition, period, and sample beside each figure when you cite it.
 
 ## What do the email volume and delivery figures say?
 
-The DMA Email Benchmarking Report 2025, based on anonymised data from seven UK email service providers, says delivery rates rose to 98 percent in 2024. The report says the B2C sector reached 99.2 percent delivery. The DMA report describes the UK email service provider market.
+The [GDMA International Email Benchmark 2026](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) reports a 98.6% global acceptance rate. It analyzed 847 billion sent emails across 17.7 million campaigns, using anonymized data from 15 email service providers in 61 countries. The report covers campaign data from 2021 through 2025.
 
-The MoEngage Email Benchmarks Report 2025 North America analyzed 17.3 billion emails sent over the last 12 months, across Retail and E-commerce, Financial Services, and Media and Entertainment. The report does not publish a single global delivery rate in the checked summary; it publishes industry level benchmarks for open rates, click-to-open rates, conversion rates, and unsubscribe rates.
+Acceptance means a receiving server accepted a message. It does not show whether the message reached the inbox, the promotions tab, or spam. The benchmark therefore cannot establish an inbox placement rate for a particular sender.
 
-Email volume is not a fact about your own sending. A high industry delivery rate does not mean your campaigns will reach the inbox. Your own deliverability depends on your sending practices, your list hygiene, and your authentication setup. For tactics, see the email deliverability checklist.
+The benchmark is broad, but it is not every email campaign. Its contributing providers, countries, customers, and definitions shape the result. A team should not compare its own delivery dashboard with the GDMA acceptance figure unless the platforms measure the same event in the same way.
 
-A volume number also hides the list quality. Seventeen point three billion emails is the MoEngage sample size, not a count of emails sent by one brand. A brand with a small list can still reach a high share of its own subscribers with the right content. A brand with a large inactive list can send a high volume and still lose recipients at delivery.
+Email volume is not a result for one brand. A large number of messages in a benchmark does not tell you how many of your subscribers received or read a campaign. For practical checks on sending setup, authentication, and suppression, see the [email deliverability checklist](/blog/email-deliverability-checklist/).
 
 ## What do the open rates and engagement benchmarks say?
 
-The DMA report says open rates increased to 35.9 percent in 2024, continuing a trend from the "year-zero" benchmark set in 2022. The report also says unique click rates rose for the third year in a row, reaching 2.3 percent.
+The [GDMA report](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) gives a 34.2% unique open rate, a 7.7% click-to-open rate, and a 3% click-through rate. These labels describe separate metrics. Do not treat click-to-open as a share of all sent messages or compare it with a click-through figure without confirming each report's denominator.
 
-The MoEngage draft contains industry conversion figures that conflict with its source summary. They have been removed from this passage; check the original tables, definitions, and denominators before quoting any industry benchmark.
+An open rate is also a measurement signal, not a count of people who read the full email. Mail privacy features can load tracking content without a person opening the message. Use clicks, conversions, replies, and other outcomes that match the purpose of the campaign, while checking their own attribution limits.
 
-Benchmarks describe the reported sample, not what your campaigns will do. Open tracking can be affected by privacy features and does not prove that a person read a message. Compare definitions and populations before investigating a gap.
+| GDMA metric | Reported figure | What it describes |
+|-------------|-----------------|-------------------|
+| [Acceptance rate](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) | 98.6% | Messages accepted by receiving servers |
+| [Unique open rate](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) | 34.2% | Unique opens under the report's method |
+| [Click-to-open rate](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) | 7.7% | Clicks relative to opens, as defined by the report |
+| [Click-through rate](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) | 3% | Click-through rate under the report's definition |
 
-## What do the adoption reports say?
+The report summary gives the labels and rates, but readers should consult the full report before reproducing a formula or comparing a different platform's dashboard. The figures belong together as one source's benchmark; they do not let you calculate inbox placement or revenue.
 
-The Validity State of Email report, based on responses from hundreds of global email marketers, says 22 percent of respondents struggle to measure or prove ROI from email. It also says 70 percent of respondents predict that up to half of their email operations will be AI-driven by 2026. Another finding in the report says 29 percent of respondents believe advanced AI driven content generation and analytics will drive the most significant changes in email marketing in 2025.
+## What is the difference between acceptance, delivery, and inbox placement?
 
-The MoEngage and DMA reports describe benchmark data, not AI adoption. They are useful for measuring list and campaign performance. They do not say which tools send the email, which AI features are used, or how teams plan to change.
+Email reports use terms such as sent, delivered, accepted, and placed. They can describe different steps. A receiving server's acceptance response tells you it took the message. It does not tell you which folder later received it or whether a person saw it.
 
-The Validity findings about AI are a different kind of evidence. They come from self report in a survey, so they describe what respondents say they plan. They do not say which companies have already automated an email workflow, or which workflows are still manual. Use the Validity findings to start a conversation about AI in email operations, not as a count of automated workflows.
+Inbox placement is a separate measurement. A seed test sends messages to test mailboxes and records where they land, but its results represent those addresses and conditions. It cannot guarantee that every real subscriber sees the same placement.
+
+Open and click metrics come later in the chain. An open pixel can load because of privacy or image-proxy behavior. A click records an action on a tracked link, but it does not by itself prove a sale, qualified lead, or incremental result. Keep each metric tied to the event it actually records.
+
+| Event | What the number can support | What it cannot establish alone |
+|-------|-----------------------------|-------------------------------|
+| Server acceptance | The receiving server accepted the message | Inbox placement or readership |
+| Inbox placement test | Placement at the test mailboxes used | Placement for every subscriber |
+| Open tracking | A tracked open signal was recorded | A person read or understood the email |
+| Link click | A tracked link action occurred | A purchase or causal impact |
+| Conversion | A defined conversion was attributed | That email caused the conversion |
+
+When a report uses a different definition, keep its original label. Renaming acceptance as inbox delivery or treating opens as readers makes the statistic sound more certain than the evidence.
+
+Validity's [2026 deliverability benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) reports 87.2% global inbox placement, 6.1% spam placement, and 6.6% missing. Validity says its network covers more than 2.5 billion mailboxes, but the benchmark includes senders who opted into aggregated reporting and is a point-in-time snapshot. These placement figures measure a different event from GDMA's server-acceptance rate.
+
+For definitions and measurement limits, see our [email deliverability explainer](/blog/what-is-email-deliverability/).
+
+## What do email surveys report?
+
+Validity's [2025 State of Email release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) says 22% of respondents struggled to measure or prove email ROI. The release describes hundreds of global email marketers but does not state an exact respondent count. Treat the figure as a self-reported result from that survey, not an estimate for all marketers.
+
+Litmus's [2026 State of Email](https://www.litmus.com/landing-page/state-of-email-2026) surveyed 500 marketing professionals in the US, UK, Australia, and New Zealand. It reports that 78% of respondents took three days or less to produce and send an email. That is a self-reported workflow measure, not a result for campaign engagement or revenue.
 
 ## How should you use these numbers?
 
-These statistics support three planning questions. First, is delivery strong- Second, how do open rates and engagement benchmarks compare with industry averages- Third, how do teams plan to change their email operations-
+First identify whether you are checking server acceptance, inbox placement, campaign engagement, or production workflow. These sources measure different events and populations.
 
-For benchmarking, use the DMA and MoEngage figures for delivery, open rates, and engagement. For ROI measurement, use the Validity finding that 22 percent of respondents struggle to measure or prove ROI from email. For planning, use the Validity finding that 70 percent of respondents predict up to half of email operations will be AI-driven by 2026.
+Use GDMA for the campaign metrics it reports, Validity for its inbox-placement benchmark, and Litmus or Validity survey findings as reports of respondents' answers. Do not treat them as interchangeable measures.
 
 None of these numbers is a target for your organization. Your list quality, your campaign mix, and your email operations should follow your team's work, not the industry averages.
 
-A worked example: a team reads the DMA open rate of 35.9 percent and its own open rate of 22 percent. The team should not conclude that the DMA figure is wrong. The team should check its own list, its subject lines, and its send frequency, then decide which change moves the team's open rate toward its own goal.
+## How should you read the benchmarks?
 
-## How to read the benchmarks?
+A benchmark is a reference point, not a target. The GDMA's global figures aggregate data from participating providers and countries. They do not describe your particular list, provider, or campaign mix.
 
-A benchmark is a reference point, not a target. The DMA open rate of 35.9 percent and the MoEngage industry averages describe the email service provider market, not your campaigns. To use a benchmark, compare your own open rate and delivery rate with the figure, then decide whether the gap comes from your list, your subject lines, or your sending practices.
+A benchmark also has a sample. The [GDMA report](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) uses anonymized campaign records from 15 providers across 61 countries. [Validity's inbox-placement benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) uses opted-in senders and is a point-in-time snapshot. Its [2025 State of Email release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) describes hundreds of survey respondents without an exact count, while [Litmus](https://www.litmus.com/landing-page/state-of-email-2026) reports a 2026 survey of 500 professionals in four countries.
 
-A benchmark also has a sample. The DMA figure comes from seven UK email service providers. The MoEngage figures come from 17.3 billion emails across three industries. The Validity findings come from responses from hundreds of global email marketers. Do not compare your numbers with a figure from a different sample.
+Check the period as well as the publication year. The [GDMA 2026 edition](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) covers campaign data from 2021 through 2025. Validity's ROI finding comes from its [2025 report](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html); Litmus's production-time figure comes from its [2026 survey](https://www.litmus.com/landing-page/state-of-email-2026).
 
-Check the year of the figure before you use it. The DMA open rate of 35.9 percent is for 2024 data. The MoEngage averages cover the last 12 months of the report period. The Validity AI findings are from the 2025 report.
+The publication date is not the same as the measurement period. A benchmark can be new while containing several years of data, and a forecast remains a forecast after its target year passes. Check the report for the exact period and look for a later report before describing an older figure as current.
 
 ## A worked example: reading two benchmarks
 
-A team with an average open rate of 22 percent reads the MoEngage Retail and E-commerce average of 32.59 percent and concludes the team is underperforming. That conclusion is wrong until the team checks the sample. The MoEngage average covers 17.3 billion emails across three industries. The team's list may be small, and a small list can produce an open rate far below the industry average.
+A hypothetical team with a 22% unique open rate reads the [GDMA's 34.2% unique open rate](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) and notes the difference. It checks its reporting method, list, campaign type, and sending period before deciding whether the gap needs action.
 
-A team with a 99 percent delivery rate reads the DMA report figure of 98 percent and concludes the team exceeds the industry. That conclusion is also wrong until the team checks the sample. The DMA figure is for the UK email service provider market, and it describes the market, not one brand.
+A hypothetical team with a 99% server acceptance rate should not compare it with [Validity's 87.2% inbox-placement figure](https://www.validity.com/resource-center/hubs/email-deliverability/). They measure different events and use different data.
 
 A hypothetical team cannot establish that its list is healthy from an open-rate benchmark. It should also inspect bounces, complaints, clicks, consent, and relevant business outcomes, while accounting for tracking limitations.
 
@@ -83,63 +123,91 @@ The correct use of a benchmark is a comparison with your own numbers over time, 
 
 ## What is the sample behind each figure?
 
-The DMA report is based on anonymised data from seven UK email service providers. Its open rate and unique click rate figures describe that market. The MoEngage North America report analyzed 17.3 billion emails over the last 12 months, across three industries: Retail and E-commerce, Financial Services, and Media and Entertainment.
+[The GDMA report](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) uses anonymized campaign data from 15 email service providers. Its 2026 edition includes 17.7 million campaigns and 847 billion emails from 61 countries, covering 2021 through 2025.
 
-The Validity report is based on responses from hundreds of global email marketers. Its findings about ROI measurement difficulty and AI plans describe what respondents say, not measured campaign performance.
+[Validity's 2026 benchmark page](https://www.validity.com/resource-center/hubs/email-deliverability/) reports inbox placement from senders who opted into aggregated reporting and describes the result as a point-in-time snapshot. Its [2025 release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) describes hundreds of survey respondents without an exact count. [Litmus](https://www.litmus.com/landing-page/state-of-email-2026) reports a 2026 survey of 500 marketing professionals in four countries.
+
+Campaign benchmarks and opinion surveys answer different questions. Campaign data can describe tracked events in a dataset, subject to the participating senders and their measurement rules. A survey can describe what a group of respondents reports or expects. Neither type automatically represents every business, country, or email program.
+
+[Validity's 22% ROI finding](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) describes its respondents, not the share of all marketers who cannot measure email. Litmus's production-time figure describes reported workflow timing, not campaign quality or business results.
 
 ## What do these numbers leave out?
 
 The benchmarks describe industry averages. They do not describe your campaigns. Open rates depend on your subject lines, your list, and your sending patterns. Delivery depends on your authentication, your sending reputation, and your infrastructure. Engagement benchmarks depend on your industry, your product, and your customer behavior.
 
-The Validity findings about ROI measurement and AI plans describe the respondents' views. They do not say how many teams can measure ROI, or what those teams will do next.
+Validity's ROI finding and Litmus's workflow figure describe survey responses. Neither says whether a particular team's campaigns perform well or what caused its results.
 
-The sample also determines which figures are usable. The DMA report gives one delivery rate for the UK email service provider market. The MoEngage report gives separate averages for three industries. The Validity report gives adoption findings from a self report survey. Each figure answers a different question, so a reader should keep the source, the year, and the sample with each number.
+The sample also determines which figures are usable. The GDMA report describes campaign outcomes from contributing providers; Validity describes survey responses. Each answers a different question, so keep the source, period, and sample beside each number.
 
 ## Which three questions should you ask?
 
-Ask whether delivery is strong for your sending setup. Compare your own delivery and open rates with the benchmarks above, and treat a gap as a signal to check list hygiene, authentication, and sending practices.
+Ask which step you are measuring. Server acceptance, inbox placement, opens, clicks, and conversions describe different events. A weak result at one step does not identify the cause at another.
 
-Ask whether engagement benchmarks match your industry. The MoEngage benchmarks separate Retail and E-commerce, Financial Services, and Media and Entertainment. If your industry is not in the checked set, do not transfer the numbers.
+Ask whether the benchmark uses the same metric and a relevant population. A global campaign benchmark may not match your region, industry, sender, or audience.
 
-Ask what your team plans to change. The Validity findings say that 70 percent of respondents predict up to half of email operations will be AI-driven by 2026. Use that as a prompt to decide which email workflows you will automate, and which you will keep human reviewed.
+Ask whether the number comes from campaign records, a measurement network, or a respondent survey. Those sources do not describe the same population or outcome.
 
-A hypothetical team with low server acceptance can first investigate bounces, authentication, and sending practices. A 2025 prediction about future AI use does not establish what happened in 2026 or require the team to automate a workflow.
+A hypothetical team with lower server acceptance can investigate bounces, authentication, and sending practices. A seed test may help investigate placement, while a campaign report can show clicks and conversions under its attribution rules. Survey responses do not identify the right workflow for a particular team.
 
 ## How to act on these statistics
 
-Turn the email benchmarks into actions, not into a target list. The state of the email channel is usually the clearest signal: delivery, open rates, engagement, and the ROI measurement problem.
+First separate acceptance, placement, engagement, and workflow measures. Each needs its own definition and evidence.
 
-Start with your own numbers. Compare your delivery rate with the DMA figure, and your open rate with the MoEngage industry averages. A gap usually points to a fixable cause: a low open rate may come from list quality, subject lines, or send frequency. A low delivery rate may come from authentication, sending reputation, or infrastructure.
+Start with your own numbers. Separate server acceptance, inbox placement, clicks, and business outcomes. A change in one metric does not diagnose the cause of another.
 
-Then compare with the benchmark in the right sample. The DMA figure describes the UK email service provider market. The MoEngage figures describe 17.3 billion emails across three industries. Do not use a figure from a different sample to judge your campaigns.
+Then compare with the benchmark that uses a relevant definition and period. The GDMA figure is a multi-country aggregate; it is context, not a verdict on your own campaign.
 
-Then use the Validity findings to decide the next change. If 22 percent of respondents struggle to measure or prove ROI from email, the next step is to define one conversion event and one reporting path for your own campaigns.
+Use [Validity's 2025 ROI finding](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) as survey context and [Litmus's production-time figure](https://www.litmus.com/landing-page/state-of-email-2026) as a self-reported workflow measure, not as a diagnosis of your program. For your own ROI, define one conversion event, set an attribution window, and document which systems record the send, click, and conversion.
 
 Each action should have a decision criterion. For delivery, distinguish server acceptance from actual inbox placement. Open tracking can be affected by privacy features and is not proof that a person read a message. For ROI, define the business outcome and the measurement method before drawing a conclusion.
 
-A worked example: a team with a 30 percent open rate reads the MoEngage Retail and E-commerce average of 32.59 percent and sees the gap as small. The team then checks the list: if the team has been sending to a stale list, the open rate will not move on its own. The team cleans the list, reconfirms the welcome email, and rechecks the open rate. The benchmark was useful for the direction of the change, not as a target. The team should also record its own delivery rate, because delivery and open rate are separate signals that need separate fixes. A plan that fixes open rate without fixing delivery will still lose messages. That is the usual order of operations. Check delivery first, then open rate.
+A practical review records the baseline, the list segment, the message type, and the metric definition before a change. If the team changes list hygiene, subject lines, and send frequency at once, it cannot tell which change affected the result. Use the benchmark to ask a better question, then test one change against the team's own baseline.
+
+For a useful comparison, record these details beside the result:
+
+1. **Metric and denominator:** unique opens per delivered message, clicks per delivered message, or another explicit calculation.
+2. **Population:** country, industry, audience type, and the kind of message, such as a newsletter or transactional notice.
+3. **Period:** dates covered by your own report and by the benchmark.
+4. **Measurement source:** email service provider, seed-test provider, analytics platform, or survey.
+5. **Decision:** the question you will investigate if the results differ, rather than a target copied from an industry average.
+
+This short record prevents a global benchmark from becoming a performance target by accident. It also makes later comparisons more useful when your list mix or reporting platform changes.
 
 ## Common mistakes when using email statistics
 
-A common mistake is comparing your open rate with a benchmark from a different sample. The DMA open rate of 35.9 percent describes the UK email service provider market. The MoEngage industry averages describe 17.3 billion emails across three industries. A team with a small list cannot use either figure as a target.
+A common mistake is comparing an individual campaign with a benchmark that uses a different metric or sample. Check unique versus total opens, the campaign period, and the contributing population first.
 
 A second mistake is assuming a conversion-rate denominator. Check the original report's definition and population before comparing it with your own calculation.
 
-A third mistake is ignoring the year of the figure. The DMA open rate is for 2024 data. The MoEngage averages cover the last 12 months of the report period. A 2023 figure is not a current benchmark.
+A third mistake is ignoring the data period. The [GDMA 2026 edition](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) includes campaign records from 2021 through 2025; its publication year does not mean every record is from 2026.
 
-A fourth mistake is using the Validity AI findings as a count of automated workflows. The Validity findings are self report from a survey. They do not say how many teams have already automated an email workflow.
+A fourth mistake is treating production time as campaign performance. [Litmus's three-day measure](https://www.litmus.com/landing-page/state-of-email-2026) does not say whether an email met its engagement or revenue goal.
 
 A fifth mistake is forgetting that delivery and open rates are separate problems. A high open rate can hide a low delivery rate. A low delivery rate can hide an open rate that would be high if the list were healthy. Check delivery and engagement separately.
 
+When sharing a benchmark internally, keep the source link with the slide or report. That lets a reviewer check the definitions and data period without searching for a copied number. If you cannot find the original study, label the figure as unverified and leave it out of a decision memo until its source is confirmed.
+
+## How should you present an email benchmark?
+
+Name the source beside the figure, then include its publication date and data period. For example, the [GDMA 2026 edition](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) covers campaign records from 2021 through 2025. Calling its rates "2026 campaign results" would misstate the period.
+
+Use the source's metric label. The GDMA reports acceptance, unique opens, click-to-open, and click-through as separate figures. Avoid replacing acceptance with inbox placement or rewriting a reported rate as "people who read the email."
+
+Describe the sample in the same sentence or table row. [GDMA](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) uses anonymized campaign data from 15 providers across 61 countries. [Validity's inbox benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) uses opted-in senders and is a snapshot. Its [2025 survey release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) gives no exact respondent count; [Litmus's 2026 survey](https://www.litmus.com/landing-page/state-of-email-2026) includes 500 professionals from four countries.
+
+State whether a figure is measured or self-reported. Do not present a survey response as an observed campaign outcome or a forecast as a later result.
+
+Finally, separate the benchmark from your conclusion. A gap can prompt a check of definitions, audience, and campaign mix. It cannot by itself diagnose a technical issue or prove that a campaign succeeded.
+
 ## Frequently asked questions
 
-### What was the email delivery rate in the DMA report?
+### What was the GDMA email acceptance rate?
 
-The DMA Email Benchmarking Report 2025 says delivery rates rose to 98 percent in 2024. The report says the B2C sector reached 99.2 percent delivery.
+The [GDMA International Email Benchmark 2026](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) reports a global acceptance rate of 98.6% from anonymized campaign data contributed by 15 email service providers.
 
 ### What are the average open rates by industry?
 
-The MoEngage North America report gives average open rates of 32.59 percent for Retail and E-commerce, 27.42 percent for Financial Services, and 25.78 percent for Media and Entertainment. The DMA report gives an industry average open rate of 35.9 percent for 2024 data. The figures come from different samples, so they should not be averaged together.
+The [GDMA report](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) gives a 34.2% unique open rate, 7.7% click-to-open rate, and 3% click-through rate. These are different measures and should not be combined.
 
 ### Do these benchmarks apply to my campaigns?
 
@@ -147,44 +215,38 @@ No. Benchmarks describe their samples and may use different definitions. Open tr
 
 ### How many respondents answered the Validity survey?
 
-The Validity State of Email report is based on responses from hundreds of global email marketers.
+[Validity's release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) describes responses from hundreds of global email marketers, but does not state an exact sample size there.
 
-### What do 22 percent of respondents struggle with?
+### What ROI measurement problem did respondents report?
 
-The Validity report says 22 percent of respondents struggle to measure or prove ROI from email.
+Validity's [2025 report](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) says 22 percent of respondents struggled to measure or prove ROI from email.
 
-### What is the predicted AI shift in email operations?
+### What production-time figure did Litmus report in 2026?
 
-The Validity report says 70 percent of respondents predict that up to half of email operations will be AI-driven by 2026.
+[Litmus's 2026 State of Email](https://www.litmus.com/landing-page/state-of-email-2026) reports that 78 percent of surveyed marketers took three days or less to produce and send an email. The survey included 500 professionals from the US, UK, Australia, and New Zealand.
 
 ## Last updated
 
-2026-12-13
+2026-12-23
 
 ## Cite this page
 
-This page was last updated 2026-12-13. Cite it using: https://www.martech.blog/blog/email-marketing-statistics/
+This draft was updated 2026-12-23. Cite it using: https://martech.blog/blog/email-marketing-statistics/
 
 ## Sources
 
-- https://www.dma.org.uk/resources/report/email-benchmarking-report-2025 — DMA: Email Benchmarking Report 2025 (opened via search)
-- https://info.moengage.com/hubfs/Email%20Benchmarks%20Report%20for%202025%20and%20Beyond%20(EBR%20for%202025)/Email%20Benchmarks%20Report%202025_NA.pdf — MoEngage: Email Benchmarks Report 2025 North America (opened via search)
-- https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html — Validity: State of Email 2025 (opened via search)
+- https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/ — GDMA: International Email Benchmark 2026 (checked 2026-12-23)
+- https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html — Validity: State of Email 2025 (checked 2026-12-23)
+- https://www.validity.com/resource-center/hubs/email-deliverability/ — Validity: Email Deliverability Benchmark Report (checked 2026-12-23)
+- https://www.litmus.com/landing-page/state-of-email-2026 — Litmus: State of Email 2026 (checked 2026-12-23)
 
 ## Editorial note
 
-**Publication hold:** The conflicting conversion figures were removed from the main comparison, but other benchmark figures and denominators still need verification. The draft also contains overconfident interpretations of open tracking, repetition, and damaged punctuation.
+**Publication note:** The GDMA 2026 edition covers campaign data from 2021 through 2025. Validity's live benchmark page describes opted-in senders and a point-in-time snapshot. The Validity 2025 release does not state an exact survey count; Litmus reports 500 respondents in four countries.
 
-Source check, 2026-12-13: The [DMA 2025 report page](https://www.dma.org.uk/resources/report/email-benchmarking-report-2025) attributes its 98% delivery, 35.9% open, and 2.3% unique-click figures to 2024 data from seven UK email providers. A newer [DMA 2026 report](https://www.dma.org.uk/resources/report/email-benchmarking-report-2026) covers six providers, but its landing page does not provide comparable numerical rates. Do not present the 2024 figures as current or infer a comparable trend without checking the newer report's definitions and figures.
+The Validity 2025 release also reports that 70% of respondents expected up to half of email operations to be AI-driven by 2026, while 18% expected 50% to 75%. These were forecasts made in 2025, not observed adoption; they are not used as current results in the article.
 
-The [Litmus/Validity 2025 release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) reports that 22% of its respondents struggled to measure or prove email ROI; it describes the sample as hundreds of global email marketers, not a precise sample size. Its 2026 AI figures are respondents' 2025 predictions, not observed 2026 outcomes.
-
-TODO-VERIFY: The exact conversion rate figures for Financial Services and Media and Entertainment in the MoEngage report.
-TODO-VERIFY: Whether the DMA report publishes a global delivery rate or only sector level delivery.
-TODO-EXPERIENCE: Compare your own open rate and delivery rate with the benchmarks above.
-TODO-EXPERIENCE: Check the MoEngage report for the full benchmark tables before using any industry figure in a plan.
 Overlap risks:
 - /blog/email-deliverability-checklist/ covers deliverability tactics.
 - /blog/email-automation-workflows/ covers automation strategy.
 - /best-tools/email-marketing/ compares email marketing tools.
-

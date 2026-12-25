@@ -1,10 +1,17 @@
 ---
-planned_url: https://www.martech.blog/best-tools/cdp-software/
-primary_keyword: best cdp software
-secondary_keywords: best cdp software; customer data platform software; top cdp platforms; cdp software comparison; packaged cdp vs composable cdp; enterprise cdp software; cdp vendors; customer data platform vendors
-title: Best CDP Software: Compare Customer Data Platforms
-meta_description: Compare the best CDP software for unifying customer data. See packaged vs composable CDPs, key features, pricing, and which vendors fit different teams.
-h1: Best CDP Software: Compare Customer Data Platforms
+planned_url: https://martech.blog/best-tools/cdp-software/
+author: Kurma Prasad
+author_profile: /author/kurma-prasad/
+draft_updated: "2026-12-23"
+editorial_components:
+  byline: "Replace draft-only byline and date with src/components/ArticleByline.astro below H1"
+  author_bio: "src/components/AuthorBio.astro after Sources"
+schema_pattern: "Use editorialGraph(); Person author, MarTech Blog Organization publisher; set datePublished and live dateModified only at publication."
+primary_keyword: CDP software comparison
+secondary_keywords: best cdp software; customer data platform software; CDP platforms; packaged CDP vs composable CDP; enterprise CDP software; CDP vendors; customer data platform vendors
+title: "CDP Software Comparison: Segment, Amperity and Hightouch"
+meta_description: "Compare six CDP vendors, including Segment, Amperity and Hightouch. Check architecture, identity rules and what each price covers."
+h1: "CDP Software Comparison: Segment, Amperity and Hightouch"
 internal_links:
   - /reviews/twilio-segment-unify/ — "Read Twilio Segment Unify review"
   - /reviews/amperity/ — "Read Amperity review"
@@ -14,163 +21,193 @@ internal_links:
   - /best-tools/identity-resolution-tools/ — "Compare identity resolution tools"
 overlap_risks: /blog/what-is-a-customer-data-platform defines what a CDP is and how it works. This page compares specific CDP vendors and packaging models. /blog/cdp-vs-crm-vs-dmp compares CDP against CRM and DMP categories. /best-tools/identity-resolution-tools covers identity resolution tools specifically. /blog/composable-and-headless-martech covers composable architecture broadly. Link between them rather than duplicating.
 sources_checked:
-  - https://www.twilio.com/en-us/customer-data-platform — Twilio Segment CDP (opened)
-  - https://amperity.com/ — Amperity CDP (opened)
-  - https://www.mparticle.com/ — mParticle CDP (opened)
-  - https://tealium.com/ — Tealium CDP (opened)
-  - https://www.treasure.ai/ — Treasure Data CDP (opened)
-  - https://www.hightouch.com/ — Hightouch composable CDP (opened)
-  - https://www.getcensus.com/ — Census (could not open; domain redirects to unrelated content, excluded)
+  - "https://www.twilio.com/en-us/customer-data-platform — Twilio Segment product family (checked 2026-12-23)"
+  - "https://www.twilio.com/en-us/products/connections/pricing — Twilio Segment Connections pricing (checked 2026-12-23)"
+  - "https://amperity.com/ — Amperity platform (checked 2026-12-23)"
+  - "https://amperity.com/pricing — Amperity pricing and usage model (checked 2026-12-23)"
+  - "https://www.rokt.com/rokt-mparticle/platform — Rokt mParticle platform (checked 2026-12-23)"
+  - "https://tealium.com/ — Tealium platform (checked 2026-12-23)"
+  - "https://tealium.com/tealium-pricing/ — Tealium pricing (checked 2026-12-23)"
+  - "https://www.treasure.ai/ — Treasure AI platform (checked 2026-12-23)"
+  - "https://www.treasure.ai/product/pricing/ — Treasure AI pricing model (checked 2026-12-23)"
+  - "https://hightouch.com/ — Hightouch platform (checked 2026-12-23)"
+  - "https://hightouch.com/pricing — Hightouch pricing model (checked 2026-12-23)"
 ---
 
-# Best CDP Software: Compare Customer Data Platforms
+# CDP Software Comparison: Segment, Amperity and Hightouch
 
-The best CDP software for your team depends on whether you want a packaged platform that works out of the box or a composable setup built on your existing data warehouse. Packaged CDPs such as Twilio Segment, Amperity, mParticle, Tealium, and Treasure Data provide identity resolution, audience management, and activation in one product. Composable CDPs such as Hightouch let you build the same capabilities on top of your data warehouse using Reverse ETL and your own data modeling.
+By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance Marketing & MarTech Specialist (10+ Yrs Experience)
 
-This page compares six CDP vendors, explains packaged versus composable approaches, and helps you decide which type fits your team size, data maturity, and budget.
+Draft updated: December 23, 2026
+
+The right CDP software depends on where your customer data lives, who will maintain identity rules, and which systems need the resulting profiles or audiences. Packaged platforms bundle more CDP functions in a vendor product; composable approaches use a data warehouse and connected activation tools.
+
+This guide compares six vendors using their published product descriptions. It does not rank them from hands-on tests. Use the questions and table to shortlist options, then confirm current capabilities, service terms, and pricing directly with each vendor.
+
+Product descriptions and public pricing were checked on December 23, 2026. A listed price applies only to the named plan or product, not necessarily a complete CDP deployment.
 
 ## Which CDP tools are compared here?
 
-The table compares each vendor's category, best-fit use case, and where it falls short. Prices change often, so check the vendor page before you budget. Scores in this guide are provisional and need editorial verification.
+The table summarizes the vendors' stated product approaches and the questions a buyer should resolve. "Potential fit" describes a workflow to investigate, not an endorsement or a test result.
 
-| Tool | Type | Best for | Starting context | Where it falls short |
-|------|------|----------|------------------|----------------------|
-| Twilio Segment | Packaged CDP | Mid-market and enterprise teams needing broad activation | Collects data from websites and apps, sends to 550+ destinations | Pricing scales with volume; setup can be complex |
-| Amperity | Packaged CDP | Consumer brands in retail, travel, hospitality | AI-powered identity resolution across online and offline sources | Enterprise focus; may be overkill for small teams |
-| mParticle | Packaged CDP | Mobile-first and media brands | Hybrid real-time and warehouse architecture, 350+ integrations | Now part of Rokt; product direction may shift |
-| Tealium | Packaged CDP | Teams wanting data sovereignty and tag management | Collect, transform, activate, observe in one stack | Acquired by Zeta Global; integration roadmap unclear |
-| Treasure Data | Packaged CDP | Enterprise brands needing AI-led campaign execution | Agentic Experience Platform with CDP, CEP, personalization | New AI-led positioning; longer track record in CDP |
-| Hightouch | Composable CDP | Teams with a data warehouse and data engineering | Reverse ETL from Snowflake, BigQuery, Databricks, Redshift, Azure | Requires warehouse and engineering resources |
+| Tool | Best fit to investigate | Limitation to check | Published starting price and scope, checked December 23, 2026 | Next question |
+|------|------------------------|----------------------|-----------------------------------------------------------|--------------|
+| [Twilio Segment](https://www.twilio.com/en-us/products/connections/pricing) | Teams evaluating collection and routing alongside profile and activation products | Connections pricing does not cover the full Segment product family | Connections Free: $0. Team: from $120/month for 10,000 monthly visitors. Business: custom. | Which products, visitor limits, and event charges are in the quote? |
+| [Amperity](https://amperity.com/pricing) | Teams evaluating identity resolution, customer profiles, analytics, segments, and activation | Usage is measured in Amps; no public dollar rate per Amp is listed | Contact sales; the pricing page gives no dollar amounts | What usage assumptions and service levels determine the quote? |
+| [Rokt mParticle](https://www.rokt.com/rokt-mparticle/platform) | Teams investigating hybrid architecture, real-time identity, audiences, and governance | The product page does not show a dollar price; confirm the current CDP-related feature scope | Contact an expert; no public price on the platform page | Which features, integrations, support terms, and data paths apply? |
+| [Tealium](https://tealium.com/tealium-pricing/) | Teams comparing collection, transformation, activation, and data observability | Data Cloud Activation price is not the price of Tealium's CDP or Data Collection tiers | Data Cloud Activation: $1,000/month, billed annually. Data Collection and CDP: quote-based. | Which tier and products are required for your use case? |
+| [Treasure AI](https://www.treasure.ai/product/pricing/) | Teams evaluating customer data alongside AI or experience products | Pricing varies by profiles or behavioral events; AI products can add usage credits | No dollar amounts shown; request a quote | Which tier, volume measure, and AI credit assumptions are in the quote? |
+| [Hightouch](https://hightouch.com/pricing) | Teams considering warehouse-based modeling and activation | Ongoing models, identity logic, permissions, and syncs need an owner | Usage-based; Basic Reverse ETL includes up to two active syncs. No dollar price shown. | Who will own models, identity logic, syncs, and consumption? |
 
 ## How did we assess these tools?
 
-This guide evaluates each CDP against five criteria: core features (identity resolution, audience building, activation), ease of use, integrations and destination coverage, pricing transparency, and best-fit team type. Scores are stated as provisional because the underlying scoring records still need editorial verification. Prices and product details were checked against official vendor pages in December 2026. Treat the table as a starting point, not a final buying decision. Our research process explains how we evaluate products, and each vendor section links to its official page so you can confirm current terms.
+The comparison uses product pages and pricing pages checked on December 23, 2026. No hands-on tests, implementation trials, or independent feature scoring were completed for this guide. Vendor claims are attributed to the vendor, and they should be confirmed in a current proposal. Before buying, compare the same source data, audience task, destination, support needs, and expected volume in each vendor's demonstration.
 
-## 1. Twilio Segment: Packaged CDP for broad activation
+For a fair comparison, keep a record of the date each page was checked and the exact product name shown there. Vendor families can contain separate plans and add-ons; a feature listed on a corporate site may not be included in the product or tier offered to your team. Ask the sales representative to map each requirement to a named product and contract line.
+
+## What should a CDP proof of concept test?
+
+Choose one workflow the team needs to run repeatedly. For example, it might involve bringing together consented customer records from a commerce system and a service platform, building an audience, and sending that audience to one approved destination. The example is a test shape, not a claim that every vendor supports those exact systems.
+
+Write down the source fields, identity rules, consent requirements, audience definition, destination, and expected update schedule before a demonstration. Then ask each vendor to show how the workflow handles missing identifiers, duplicate records, changed consent, failed syncs, and corrections to source data.
+
+Include operating work in the test. Record who configures sources, reviews matches, investigates errors, manages permissions, and maintains destination connections. For a composable setup, include warehouse modeling and data-pipeline ownership. For a packaged setup, include the vendor's configuration and service dependencies.
+
+Agree on what counts as success before the trial. A useful evaluation may examine whether the workflow meets data requirements, whether operators can explain errors, how long the setup takes under the tested conditions, and what the vendor will charge at the expected usage level. Keep the results specific to the tested environment; a small proof of concept does not prove performance at production scale.
+
+## What does an integration count tell you?
+
+An integration total is a vendor-reported catalog count, not proof that every connection fits your data model. Check the exact source and destination, supported objects or events, synchronization direction, authentication method, update behavior, and error handling. Confirm whether the connection is included in the plan or requires services or a separate product.
+
+For warehouse-based designs, check whether data is copied, queried in place, or moved through an activation sync. "Composable" describes an architecture, not a guarantee that every operation remains inside the warehouse. Ask the vendor to diagram the data path and list each system that stores or processes personal data.
+
+The same questions apply to identity resolution. Ask what identifiers can be used, how deterministic and probabilistic matching are handled, whether rules are configurable, and how the team can inspect or correct a match. Avoid comparing vendors on a broad claim such as "unified profiles" without testing the identifiers and edge cases that matter to your organization.
+
+## 1. Twilio Segment: CDP products for collection and activation
 
 ### Who it suits
 
-Twilio Segment suits mid-market and enterprise teams that need to connect many data sources and activate customer profiles to dozens of downstream tools. It works well for marketing, product, and growth teams that want a single platform for collecting, cleaning, and activating first-party data.
+Evaluate Twilio Segment when your use case calls for collecting, routing, and activating first-party customer data through a vendor product family. Map the exact source, profile, and destination needs to the Segment products in the quote.
 
 ### Key strengths
 
-Segment collects first-party data from every touchpoint and activates it to a data warehouse or one of 550+ destinations. Its Customer Data Platform creates unified profiles, builds advanced audiences, and orchestrates real-time journeys. The product family includes Connections for data pipelines, Warehouses for storage, Protocols for data quality, Unify for identity resolution, and Engage for audience and journey management. Segment offers 750+ integrations and a free trial with no credit card required.
+[Twilio describes Segment](https://www.twilio.com/en-us/customer-data-platform) as a family of separate products. Connections collects and routes data; Unify resolves profiles; Engage supports audiences and journeys; Protocols addresses data quality. The [Connections pricing page](https://www.twilio.com/en-us/products/connections/pricing) lists 700+ integrations. Treat that count as vendor-reported and check whether your required source and destination are supported for the product and plan you would buy.
 
 ### Real limitations
 
-Segment pricing scales with data volume, which can become expensive as you collect more events. Setup can be complex, especially when connecting many sources and configuring identity resolution rules. The platform is now part of Twilio's broader customer engagement platform, so some Segment-specific pages have moved to Twilio.com. You should confirm current plan names and limits on the vendor page before budgeting.
+The product family has separate packages and usage limits. A Connections plan or price does not establish the cost of a broader setup with Unify or Engage. Ask for the projected bill using your expected visitors, events, sources, destinations, and product mix.
 
 ### How it is priced
 
-Segment lists pricing on its Customer Data Platform pricing page at Twilio.com. The site advertises transparent pricing with discounts as you scale and a free trial with no credit card required. Specific plan prices and seat requirements were not confirmed directly from the opened page, so check https://www.twilio.com/en-us/pricing/customer-data for current figures.
+The [Connections pricing page](https://www.twilio.com/en-us/products/connections/pricing) lists a Free tier at $0 per month and a Team plan starting at $120 per month for 10,000 monthly visitors. Business pricing is custom. These are Connections prices, not the total cost of adding Unify, Engage, or other products.
 
 [Read our Twilio Segment Unify review](/reviews/twilio-segment-unify/)
 
-## 2. Amperity: Packaged CDP for consumer brands
+## 2. Amperity: Packaged CDP for customer profiles
 
 ### Who it suits
 
-Amperity suits consumer brands in retail, travel and hospitality, financial services, and sports and entertainment. It works well for marketing and analytics teams that need to resolve fragmented customer records across online and offline sources into unified profiles.
+Amperity may be worth evaluating when a team needs to reconcile customer records from online and offline sources. Check the vendor's current industry and source-system coverage against the data your team needs to unify.
 
 ### Key strengths
 
-Amperity is an AI-powered Customer Data Platform that connects customer data from online and offline sources, resolves identity, and builds unified customer profiles. The platform describes itself as a Customer Context Platform, combining core CDP capabilities with customer history, current signals, and intelligence for customer decisions. Amperity uses machine learning to match customer records even when names, emails, or addresses contain errors. It works with Snowflake, Databricks, and Google BigQuery through Amperity Bridge without copying tables between platforms. More than 400 brands use Amperity, including Alaska Airlines, Wyndham Hotels & Resorts, DICK'S Sporting Goods, BECU, and Accent Group. An MCP Server connects compatible AI assistants and agents to Amperity data within signed-in user permissions.
+[Amperity describes](https://amperity.com/) its platform as a customer data and context platform that connects customer information, resolves identities, and builds unified profiles. Its published materials discuss online and offline data and warehouse connections. Confirm the supported source systems, matching controls, deployment model, and data movement for your own architecture.
 
 ### Real limitations
 
-Amperity is enterprise-focused and may be overkill for small teams with simpler data needs. The platform is positioned around consumer brands, so B2B companies should verify fit before engaging. Specific pricing and plan details were not published on the opened homepage, so you must request a demo or contact sales for current terms.
+The pricing page does not give a dollar rate per Amp, so buyers need a quote based on their workloads. Amperity also advises budgeting for implementation, data engineering, training, and any required warehouse or cloud infrastructure.
 
 ### How it is priced
 
-Amperity does not publish public pricing on its homepage. The site invites brands to request a demo to see how Amperity works with their data, stack, and team. Contact Amperity directly for current pricing and plan options.
+Amperity measures usage in Amps. Its [pricing page](https://amperity.com/pricing) lists Standard and Enterprise editions with different service and support levels, but no dollar amounts. Ask for a written estimate based on the data processing, segments, campaigns, and services your team expects to use.
 
 [Read our Amperity review](/reviews/amperity/)
 
-## 3. mParticle: Packaged CDP for mobile and media brands
+## 3. Rokt mParticle: Current customer data offer
 
 ### Who it suits
 
-mParticle suits mobile-first brands, media and entertainment companies, QSR, retail and ecommerce, travel and hospitality, and fintech businesses. It works well for teams that need real-time audience building and activation across paid media and lifecycle programs.
+[Rokt mParticle's current platform page](https://www.rokt.com/rokt-mparticle/platform) positions the offer as a hybrid customer-data platform with real-time identity and activation. Confirm that the product and contract meet your CDP requirements.
 
 ### Key strengths
 
-mParticle is a customer data platform with hybrid architecture supporting real-time, warehouse, or both deployment models. It offers advanced real-time identity resolution, 350+ integrations, audience building, predictions, and performance accelerators such as Match Boost, Audience Expansion, Household Reach, Predictive Audiences, and Probabilistic Reach. The platform is now part of Rokt. Customer results include Marks & Spencer driving £6.5 million in incremental yearly revenue, Joe & The Juice achieving 75.5 percent year-over-year revenue growth, and Tatcha driving 8.5 times higher revenue with Predictive Audiences.
+[Rokt mParticle's current page](https://www.rokt.com/rokt-mparticle/platform) lists hybrid architecture, real-time identity, audiences, predictions, governance, and more than 350 integrations. These are vendor descriptions; check the connectors and data paths your use case needs.
 
 ### Real limitations
 
-mParticle's acquisition by Rokt may shift product direction and packaging over time. Teams should confirm which mParticle capabilities continue under Rokt and whether pricing or support terms change. Specific plan prices were not published on the opened page.
+The current platform page does not show a dollar price. Ask Rokt which features are included, what support applies, and how the quote scales with your usage.
 
 ### How it is priced
 
-mParticle does not publish public plan pricing on its homepage. The site invites teams to contact an expert or explore a demo. Reach out to mParticle or Rokt for current pricing and plan options.
+The reviewed platform page directs buyers to talk to an expert and does not display a price. Request a current proposal that identifies the product, services, limits, support, and data volumes included.
 
-## 4. Tealium: Packaged CDP for data sovereignty
+## 4. Tealium: Customer data infrastructure
 
 ### Who it suits
 
-Tealium suits teams that want data sovereignty across collection, identity, governance, and activation within their own stack. It works for data, marketing, technology, and product teams in industries including automotive, banking, financial services, gaming, healthcare, insurance, pharma, retail, and hospitality.
+Tealium may merit evaluation when a team is comparing data collection, governance, identity, and activation as connected capabilities. Check which products and deployment options match the team's architecture.
 
 ### Key strengths
 
-Tealium is a customer data infrastructure platform organized into Collect (tag management, event streaming, mobile SDK, zero-party data), Transform (functions, identity resolution, real-time enrichment), Activate (reverse ETL, context API, profiles), and Observe (trace, analyze, store). The platform enables data sovereignty by keeping customer data usable wherever the business needs it. AI products include MCP, Edge AI, Skills, and Studio. Tealium connects with Snowflake, Salesforce, Google, Adobe, Databricks, OpenAI, AWS, Shopify, BigQuery, Claude, and Amplitude.
+[Tealium describes](https://tealium.com/) products for collecting, transforming, activating, and observing customer data. Its [pricing page](https://tealium.com/tealium-pricing/) lists separate Data Cloud Activation, Data Collection, and CDP offerings. Verify which components are licensed and how each integration works before treating a vendor list as coverage for your use case.
 
 ### Real limitations
 
-Tealium was acquired by Zeta Global, which may affect its product roadmap and integration priorities. Teams should verify how the acquisition changes Tealium's CDP positioning and whether existing integrations remain supported. Specific pricing was not published on the opened homepage.
+The [published $1,000 monthly price](https://tealium.com/tealium-pricing/) applies to Data Cloud Activation and is billed annually. The page sends buyers to request a quote for Data Collection and CDP offerings, so do not treat the Activation price as a complete CDP cost.
 
 ### How it is priced
 
-Tealium does not publish public pricing on its homepage. The site invites teams to get a demo to discuss infrastructure and build options. Contact Tealium directly for current pricing.
+Tealium lists Data Cloud Activation at $1,000 per month, billed annually. Its Data Collection and CDP tiers require a quote. Confirm the plan, contract term, and products needed for your use case on the [current pricing page](https://tealium.com/tealium-pricing/).
 
-## 5. Treasure Data: Packaged CDP for AI-led campaign execution
+## 5. Treasure AI: Intelligent CDP and AI suites
 
 ### Who it suits
 
-Treasure Data suits enterprise brands that want to run customer data, customer engagement, personalization, and AI in one agentic platform. It works for retail, CPG, entertainment and media, financial services, healthcare, technology, and travel and hospitality companies.
+Treasure AI may suit teams comparing a customer data platform with related engagement and AI products. Its current pricing page describes Intelligent CDP, AI Suites, and Treasure AI Studio, with packaged, composable, and hybrid deployment options.
 
 ### Key strengths
 
-Treasure Data, now branded as Treasure AI, offers an Agentic Experience Platform that combines CDP, CEP, personalization, and AI in one platform. Its Customer Data Platform manages customer context across sources. The platform also offers Complete CDP, Composable CDP, identity resolution, integrations, and AI signals. Treasure AI claims up to 50 percent lower costs, campaigns in minutes through digital workers, and 2.5 times conversion lift. The company reports 15 years of enterprise data foundations and serves customers including Sony, Yamaha, AB InBev, Mitsubishi, Canon, Yum!, Shiseido, Little Caesars, Six Flags, Subaru, Universal Music Group, and Nestle.
+[Treasure AI currently positions](https://www.treasure.ai/) its offer as an Agentic Experience Platform. Its pricing page describes an Intelligent CDP alongside AI Suites and Studio, and outlines managed and warehouse-based deployment options. Confirm which features are included in the specific product and contract being considered.
 
 ### Real limitations
 
-Treasure Data has rebranded to Treasure AI with an agentic-led positioning. Teams should verify whether traditional CDP capabilities remain central or have shifted toward AI agent execution. Specific plan pricing was not published on the opened homepage.
+The pricing page describes tiers based on customer profiles or behavioral events but does not show dollar amounts. It also lists separate AI Suite licenses and usage-based credits. Confirm which capabilities and consumption assumptions apply to the quote.
 
 ### How it is priced
 
-Treasure AI does not publish public plan pricing on its homepage. The site offers a custom demo, AI workshop, fast proof of concept, RFP template, trade-up program, and value calculator. Contact Treasure AI for current pricing.
+Treasure AI says its Intelligent CDP price is tiered by customer profiles and behaviors. AI Suites use annual licenses and consumption-based credits for some real-time features. The [pricing page](https://www.treasure.ai/product/pricing/) gives no dollar amounts, so request a quote based on your expected profiles, events, and AI usage.
 
 ## 6. Hightouch: Composable CDP built on your warehouse
 
 ### Who it suits
 
-Hightouch suits teams that already have a cloud data warehouse (Snowflake, Databricks, Google BigQuery, AWS Redshift, or Azure) and data engineering resources. It works for marketing, performance, and data teams that want to activate warehouse data without copying it to a separate CDP.
+Hightouch may fit a team that already uses a cloud data warehouse and has people to own data models and activation. Check the current warehouse, destination, and identity-resolution support against your requirements rather than assuming a listed integration covers every workflow.
 
 ### Key strengths
 
-Hightouch is a composable CDP that connects directly to your data warehouse, putting you in control of data governance and storage. Its platform includes Composable CDP, Customer Studio, Reverse ETL, Identity Resolution, Real-time Personalization, Events, Match Booster, and an Agentic Marketing Platform. Hightouch was named a Leader in the Gartner Magic Quadrant for Customer Data Platforms. Customer results include PetSmart achieving 150 percent more loyalty member activations, WeightWatchers seeing 52 percent new member growth, Spanx reducing paid acquisition costs by 20 to 30 percent, and Grammarly launching campaigns in three days instead of four weeks.
+[Hightouch describes](https://www.hightouch.com/) a composable CDP approach that uses a customer's warehouse and connected activation tools. Its product pages list capabilities such as Reverse ETL, identity resolution, customer audiences, and personalization. Check the supported warehouse, transformation workflow, destinations, and operational responsibilities against your own data setup.
 
 ### Real limitations
 
-Hightouch requires a data warehouse and engineering resources to model customer data, maintain identity resolution logic, and monitor pipelines. It is less suitable for small marketing teams that want to launch audiences quickly without engineering help. Specific pricing was not published on the opened homepage.
+This approach depends on the quality and availability of warehouse data and the team's ability to maintain models, identity rules, permissions, and syncs. Teams without that ownership should include the ongoing engineering work in their comparison.
 
 ### How it is priced
 
-Hightouch does not publish public plan pricing on its homepage. The site invites teams to book a demo to discuss use cases. Contact Hightouch directly for current pricing.
+Hightouch describes its Composable CDP pricing as usage-based. The [pricing page](https://hightouch.com/pricing) also lists a Basic Reverse ETL tier with up to two active syncs, unlimited destinations, and unlimited user seats; it gives no dollar amounts for the broader CDP plans. Confirm consumption assumptions and add-ons in a written quote.
 
 ## How do you choose CDP software?
 
-Start with your team and data setup. If your team is mostly marketers with limited engineering support, a packaged CDP such as Segment, Amperity, mParticle, Tealium, or Treasure Data is usually the safer choice. These platforms include identity resolution, audience building, and activation in one product, reducing the engineering work needed to get started.
+Start with your data architecture and the people who will operate it. A packaged platform may provide more of the collection and profile workflow in the vendor product, but the exact scope varies. A composable approach uses the warehouse and connected tools, which places more responsibility on data modeling and operations.
 
-If your team already has a data warehouse and data engineering capacity, a composable CDP such as Hightouch may cost less at high volume. You keep customer data in your own warehouse and pay only for the activation tools you add on top. The trade-off is engineering effort: you need someone to model customer data in SQL, maintain identity resolution logic, and fix pipeline issues when source systems change.
+If your team already has a data warehouse and engineering capacity, a composable approach may fit its existing operating model. It does not guarantee lower cost. Include warehouse use, transformation, activation, monitoring, and staff time in the total.
 
-Next, consider your data sources. Packaged CDPs work best when data lives in SaaS tools such as websites, mobile apps, email, CRM, and advertising platforms. Composable CDPs work best when data already flows into a warehouse from many sources.
+Next, consider your data sources. A packaged CDP may fit when data is spread across websites, mobile apps, email, CRM, and advertising platforms, provided its connectors cover your needs. A composable approach may fit when the required data already flows into a warehouse and the team can maintain the models and syncs.
 
-Then think about activation. Packaged CDPs send audiences to email, ads, and personalization tools through pre-built connectors. Composable CDPs require Reverse ETL pipelines to each destination.
+Then think about activation. Packaged products may send audiences through vendor connectors. Composable setups may use Reverse ETL or other destination syncs. Check the actual data path, update schedule, and operating owner.
 
-Finally, consider total cost. Packaged CDPs charge subscription fees that grow with data volume. Composable CDPs shift cost to your warehouse and Reverse ETL tool, which can be cheaper at high volume but requires engineering headcount. Get the full price in writing including onboarding, add-ons, and support before you compare.
+Finally, compare total cost using the same scope. Include subscriptions, usage, implementation, integrations, warehouse compute, support, and internal maintenance. Ask vendors to model your expected volume and list any assumptions or overage charges in writing.
 
-Run the same test in your shortlisted tools before you sign a contract. Pick one audience build that matters to your team, such as lapsed buyers or new subscribers, and activate it to one email tool and one advertising destination. Use a small, appropriately protected sample of records, then ask the marketers who will build audiences every week and the engineers who will maintain pipelines to score each option on setup time, match quality, and how clearly errors are explained. A tool that looks similar on a feature list can feel very different once your team has to maintain tracking plans, identity rules, and destination connections month after month.
+If vendors can support a proof of concept, use the same source data, audience definition, and activation destination for each. Agree on privacy controls and a protected sample first. Have the people who will operate the system check setup effort, match behavior, error reporting, and ongoing maintenance. Record what you observe; do not rely on a feature list as evidence of implementation quality.
 
 For background on what a CDP is and how it differs from CRM and DMP, see our [customer data platform explainer](/blog/what-is-a-customer-data-platform/) and our [CDP vs CRM vs DMP comparison](/blog/cdp-vs-crm-vs-dmp/). For composable architecture context, read our [composable and headless martech guide](/blog/composable-and-headless-martech/). For identity resolution tool options, see our [identity resolution tools comparison](/best-tools/identity-resolution-tools/).
 
@@ -178,58 +215,64 @@ For background on what a CDP is and how it differs from CRM and DMP, see our [cu
 
 ### What is the difference between packaged and composable CDP software?
 
-A packaged CDP is an all-in-one platform that includes data collection, identity resolution, audience building, and activation in a single product. A composable CDP is not one product but an architecture you build on top of your existing data warehouse using tools such as dbt and Reverse ETL.
+A packaged CDP groups more capabilities in a vendor product. A composable CDP describes an architecture built around a warehouse and separate components for modeling, identity, and activation. Vendors may sell products that support that architecture, and product boundaries vary.
 
-### Which CDP is best for small businesses?
+### How should small businesses compare CDP software?
 
-Small marketing teams with limited engineering support usually fit a packaged CDP better because it requires less technical setup. Vendors such as Segment, Amperity, mParticle, Tealium, and Treasure Data offer packaged platforms, while composable options such as Hightouch suit teams with data warehouses and engineering resources.
+Small businesses should compare the data collection, identity resolution, audience building, and activation they need, along with the people available to operate a warehouse-based setup. Ask vendors to demonstrate the same workflow and quote the expected use.
 
 ### Do CDPs replace data warehouses?
 
-No. Packaged CDPs store customer profiles themselves, while composable CDPs use your existing warehouse as the profile store. Both approaches can work alongside a warehouse rather than replacing it.
+Not necessarily. Packaged CDPs may maintain profiles in the vendor platform, while composable architectures typically use a warehouse. Some products connect both. Check where each profile and source record is stored before deciding whether a warehouse remains necessary.
 
 ### How does a CDP handle identity resolution?
 
-A CDP matches customer records across sources using identifiers such as email, phone, device ID, and login ID. Some vendors use deterministic matching (exact identifier matches), while others use probabilistic matching (machine learning that estimates whether records belong to the same person).
+A CDP can match customer records across sources using identifiers such as email, phone, device ID, and login ID. Deterministic matching uses defined identifiers or rules; probabilistic matching estimates whether records refer to the same person. Vendors differ in the identifiers, controls, and correction tools they support.
 
 ### What data sources do CDPs connect to?
 
-CDPs connect to websites, mobile apps, email platforms, CRMs, advertising platforms, support systems, and offline sources such as point-of-sale or call centers. They use APIs, SDKs, and event tracking to collect data.
+CDPs may connect to websites, mobile apps, email platforms, CRMs, advertising platforms, support systems, and offline sources such as point-of-sale or call centers. Collection may use APIs, SDKs, event tracking, or other connectors; confirm the method for each source.
 
 ### Can AI agents use CDP data?
 
-Some CDPs expose customer context to AI agents through protocols such as MCP or through native AI features. Amperity offers an MCP Server for AI assistants, Hightouch has an Agentic Marketing Platform, Treasure AI includes Digital Workers, and Tealium offers AI products including MCP and Edge AI.
+Some vendors describe AI-related features or ways to connect customer context to assistants. Availability and controls vary by product. Confirm the exact feature, permissions, data use, and contract scope before relying on it.
 
 ### How much does CDP software cost?
 
-Vendors on this page do not publish public plan pricing on their homepages. Packaged CDPs typically charge subscription fees that scale with data volume or user count, while composable CDPs shift cost to your warehouse and Reverse ETL tool. Contact each vendor or request a demo for current pricing.
+[Twilio lists Connections Free at $0 and Team from $120 per month](https://www.twilio.com/en-us/products/connections/pricing); [Tealium lists Data Cloud Activation at $1,000 per month, billed annually](https://tealium.com/tealium-pricing/). These prices cover different products and are not full-CDP equivalents. [Amperity prices usage in Amps](https://amperity.com/pricing), [Treasure AI uses profile or behavior volumes and AI credits](https://www.treasure.ai/product/pricing/), and [Hightouch describes usage-based pricing](https://hightouch.com/pricing); request comparable written quotes.
 
-### Should I choose Segment, Amperity, mParticle, Tealium, Treasure Data, or Hightouch?
+### Should I choose Segment, Amperity, Rokt mParticle, Tealium, Treasure AI, or Hightouch?
 
-Choose Segment if you need broad activation coverage and pre-built connectors. Choose Amperity if you are a consumer brand with complex identity needs across online and offline data. Choose mParticle if you are mobile-first or in media, QSR, or retail. Choose Tealium if you want data sovereignty and tag management within your own stack. Choose Treasure Data if you want AI-led campaign execution in one platform. Choose Hightouch if you already have a data warehouse and data engineering team.
+Shortlist tools by the workflow you need to run, the data architecture you have, and the people who will own it. Compare each vendor's current products, integrations, data controls, support, and full cost against the same requirements; this guide does not establish a single winner.
 
 ## Which CDP should you choose for your scenario?
 
-| If you are | Choose | Why |
-|------------|--------|-----|
-| Mid-market or enterprise team needing broad activation | Twilio Segment | 550+ destinations, unified profiles, real-time journeys |
-| Consumer brand in retail, travel, or hospitality | Amperity | AI-powered identity resolution across online and offline sources |
-| Mobile-first or media brand | mParticle | Hybrid real-time and warehouse architecture, 350+ integrations |
-| Team wanting data sovereignty and tag management | Tealium | Collect, transform, activate, observe in one stack |
-| Enterprise brand wanting AI-led campaign execution | Treasure Data | Agentic Experience Platform with CDP, CEP, personalization |
-| Team with a data warehouse and data engineers | Hightouch | Composable CDP, Reverse ETL, warehouse-native activation |
+| If your requirement is | Compare | Verify before choosing |
+|-----------------------|---------|------------------------|
+| Collecting and routing events to existing tools | Twilio Segment Connections and other relevant Segment products | Product limits, supported integrations, usage charges |
+| Resolving customer records across source systems | Amperity and other packaged options | Matching rules, source coverage, error handling |
+| Reviewing Rokt mParticle's current product offer | Rokt mParticle | Current feature scope, integrations, support, and terms |
+| Combining collection, governance, identity, and activation | Tealium | Products included, deployment, data processing, and integration details |
+| Evaluating customer data with experience or AI products | Treasure AI | Which capabilities are included and how they are governed |
+| Activating warehouse-modeled data | Hightouch and other composable options | Warehouse, model ownership, destinations, and ongoing maintenance |
 
 Still deciding? Try the same audience build and activation test in two shortlisted tools using an appropriately protected sample of customer data. Ask the people who will maintain the records what worked, then compare the full cost. For other categories, browse our [buying guides](/best-tools/).
 
+Keep the outcome tied to your own test conditions. If a vendor uses a prepared demo dataset, note that it may not expose missing identifiers, duplicate records, or permission issues in your actual source data. Ask what would need to change before the workflow could run in production, including security review, data mapping, consent handling, and operational ownership.
+
 ## Sources
 
-- https://www.twilio.com/en-us/customer-data-platform — Twilio Segment CDP (opened December 2026)
-- https://amperity.com/ — Amperity CDP (opened December 2026)
-- https://www.mparticle.com/ — mParticle CDP (opened December 2026)
-- https://tealium.com/ — Tealium CDP (opened December 2026)
-- https://www.treasure.ai/ — Treasure Data / Treasure AI CDP (opened December 2026)
-- https://www.hightouch.com/ — Hightouch composable CDP (opened December 2026)
-- https://www.getcensus.com/ — Census (attempted; domain redirects to unrelated content, excluded from this guide)
+- https://www.twilio.com/en-us/customer-data-platform — Twilio Segment product family (checked 2026-12-23)
+- https://www.twilio.com/en-us/products/connections/pricing — Connections pricing, including Free, Team, and Business tiers (checked 2026-12-23)
+- https://amperity.com/ — Amperity customer data platform (checked 2026-12-23)
+- https://amperity.com/pricing — Amperity editions, Amps, and usage-based pricing (checked 2026-12-23)
+- https://www.rokt.com/rokt-mparticle/platform — Rokt mParticle platform and product positioning (checked 2026-12-23)
+- https://tealium.com/ — Tealium customer data platform and infrastructure (checked 2026-12-23)
+- https://tealium.com/tealium-pricing/ — Data Cloud Activation price and quote-based CDP tiers (checked 2026-12-23)
+- https://www.treasure.ai/ — Treasure AI platform (checked 2026-12-23)
+- https://www.treasure.ai/product/pricing/ — Intelligent CDP and AI product pricing model (checked 2026-12-23)
+- https://hightouch.com/ — Hightouch platform (checked 2026-12-23)
+- https://hightouch.com/pricing — Composable CDP and Reverse ETL pricing model (checked 2026-12-23)
 - /reviews/twilio-segment-unify/ — Twilio Segment Unify review (existing)
 - /reviews/amperity/ — Amperity review (existing)
 - /blog/what-is-a-customer-data-platform/ — What a customer data platform is (existing)
@@ -239,27 +282,10 @@ Still deciding? Try the same audience build and activation test in two shortlist
 
 ## Editorial note
 
-TODO-VERIFY items:
-- Twilio Segment packaged CDP features, plan names, and pricing at https://www.twilio.com/en-us/pricing/customer-data
-- Amperity CDP AI-powered identity resolution, consumer brand focus, and pricing at https://amperity.com/
-- mParticle CDP mobile focus, Rokt acquisition impact, and pricing at https://www.mparticle.com/
-- Tealium CDP data sovereignty features, Zeta Global acquisition impact, and pricing at https://tealium.com/
-- Treasure Data / Treasure AI CDP agentic platform positioning and pricing at https://www.treasure.ai/
-- Hightouch composable CDP Reverse ETL capabilities, warehouse support, and pricing at https://www.hightouch.com/
-
-TODO-EXPERIENCE items:
-- Sign up for a Segment trial and connect a website data source
-- Build an audience segment in a packaged CDP and activate to email
-- Configure a Reverse ETL pipeline from a data warehouse to an email platform
-- Compare identity resolution results across two CDP vendors with the same sample data
+The descriptions and public pricing above summarize vendor pages checked on December 23, 2026. Product names, features, integrations, and prices can change; confirm them in current vendor documentation and a written proposal. No implementation results or comparative scores are claimed.
 
 Overlap risks:
 - /blog/what-is-a-customer-data-platform defines what a CDP is and how it works. This page compares specific CDP vendors and packaging models. Link between them rather than duplicating.
 - /blog/cdp-vs-crm-vs-dmp compares CDP against CRM and DMP categories. This page stays within the CDP category. Link between them.
 - /blog/composable-and-headless-martech covers composable architecture broadly. This page covers composable CDPs specifically. Link between them.
 - /best-tools/identity-resolution-tools covers identity resolution tools specifically. This page mentions identity resolution as one CDP function. Link between them.
-
-Open questions:
-- Should this page include pricing estimates for each CDP vendor?
-- Should a separate page cover CDP implementation for B2B versus B2C businesses?
-- Should we add a vendor scorecard with ratings for identity resolution, activation coverage, and ease of use?

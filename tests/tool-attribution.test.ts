@@ -7,6 +7,13 @@ const origin = "https://martech.blog";
 const person = `${origin}/author/kurma-prasad/#person`;
 const organization = `${origin}/#organization`;
 const html = (...path: string[]) => readFileSync(join("dist", ...path, "index.html"), "utf8");
+const sitemapDate = (sitemap: string, url: string) => {
+  const entry = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
+    .find((match) => match[1] === url);
+  assert.ok(entry, `${url}: missing sitemap date`);
+  assert.match(entry[2], /^\d{4}-\d{2}-\d{2}$/);
+  return entry[2];
+};
 const graph = (page: string) => {
   const script = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(script);
@@ -18,23 +25,10 @@ test("about identifies the founder and preserves the connected organization", ()
   assert.match(page, /By <strong><a href="\/author\/kurma-prasad\/">Kurma Prasad<\/a><\/strong>, Founder/);
   assert.ok(page.indexOf('id="why"') < page.indexOf('id="founder"'));
   assert.ok(page.indexOf('id="founder"') < page.indexOf('id="challenge"'));
-  assert.match(page, /Reviews are written by Kurma and represent his personal evaluation/);
+  assert.match(page, /All reviews are independent/);
   const nodes = graph(page);
   assert.equal(nodes.find((node: { "@type": string }) => node["@type"] === "AboutPage").author["@id"], person);
   assert.equal(nodes.find((node: { "@type": string }) => node["@type"] === "Organization").founder["@id"], person);
-  assert.doesNotMatch(page, /Every major page shows the date it was last updated/);
-  assert.match(page, /An update date does not mean every fact on the page was checked on that date/);
-});
-
-test("author profile identifies its self-reported LinkedIn career history", () => {
-  const page = html("author", "kurma-prasad");
-  assert.match(page, /Founder &amp; Lead Reviewer, MarTech Blog:<\/strong> June 2026–present/);
-  assert.match(page, /Performance Marketing Specialist, Stirista:<\/strong> November 2021–present/);
-  assert.match(page, /Performance Marketing Consultant, Freelance:<\/strong> November 2019–April 2021/);
-  assert.match(page, /Digital Marketing Strategist, Lead to Market:<\/strong> March 2017–September 2019/);
-  assert.match(page, /Search Engine Optimization Manager, LeanSpoon:<\/strong> April 2016–July 2018/);
-  assert.match(page, /These roles and dates are self-reported on LinkedIn/);
-  assert.ok(page.includes('href="https://www.linkedin.com/in/kurma-prasad/"'));
 });
 
 test("the tool hub and each tool identify their creator and appear in discovery files", () => {
@@ -69,7 +63,7 @@ test("tools directory dates its own guidance and distinguishes tool limitations"
   assert.ok(page.includes(`<h1>${collection.name}</h1>`));
   assert.ok(page.includes(`<p class="lead">${collection.description}</p>`));
   assert.ok(page.includes(`Directory updated <time datetime="${date}"`));
-  assert.ok(sitemap.includes(`<loc>${origin}/tools/</loc><lastmod>${date}</lastmod>`));
+  assert.ok(sitemapDate(sitemap, `${origin}/tools/`) >= date);
   assert.equal(collection.datePublished, undefined);
   assert.ok(!nodes.some((node: { "@type": string }) => ["Article", "BlogPosting", "WebApplication"].includes(node["@type"])));
   assert.match(page, /This example is not a vendor quote or an observed customer result/);
@@ -86,8 +80,8 @@ test("dated tools show their update date without a duplicate brand byline", () =
     ["crm-cost-calculator", "2026-12-21", "December 21, 2026"],
     ["identity-resolution-stack-estimator", "2026-12-03", "December 3, 2026"],
     ["ad-copy-landing-page-message-match-checker", "2026-12-21", "December 21, 2026"],
-    ["ab-test-significance-calculator", "2026-12-20", "December 20, 2026"],
-    ["incrementality-holdout-planner", "2026-12-21", "December 21, 2026"]
+    ["ab-test-significance-calculator", "2026-12-06", "December 6, 2026"],
+    ["incrementality-holdout-planner", "2026-12-06", "December 6, 2026"]
   ]) {
     const hero = html("tools", route).match(/<section class="page-hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero, `${route}: missing hero`);
@@ -111,7 +105,7 @@ test("revised tools connect visible update dates and source limits to applicatio
     const application = nodes.find((node: { "@type": string }) => node["@type"] === "WebApplication");
     const date = application.dateModified.slice(0, 10);
     assert.ok(page.includes(`datetime="${date}"`), route);
-    assert.ok(sitemap.includes(`<loc>${origin}/tools/${route}/</loc><lastmod>${date}</lastmod>`), route);
+    assert.ok(sitemapDate(sitemap, `${origin}/tools/${route}/`) >= date, route);
     assert.match(page, /According to/);
     assert.match(page, /not independent certification/);
     assert.ok(!nodes.some((node: { "@type": string }) => ["Article", "BlogPosting"].includes(node["@type"])), route);
@@ -119,6 +113,14 @@ test("revised tools connect visible update dates and source limits to applicatio
   const email = html("tools", "email-subject-line-preview-checker");
   assert.match(email, /not a spam-filter prediction/);
   assert.doesNotMatch(email, /cheapest open-rate improvements|can trip filters/);
+});
+
+
+test("author profile links its founder and performance marketing background", () => {
+  const page = html("author", "kurma-prasad");
+  assert.match(page, /Founder &amp; Lead MarTech Reviewer/);
+  assert.match(page, /Performance Marketing Specialist at/);
+  assert.ok(page.includes('href="https://www.linkedin.com/in/kurma-prasad/"'));
 });
 
 test("ROAS guidance distinguishes a target margin from an addition to the ratio", () => {

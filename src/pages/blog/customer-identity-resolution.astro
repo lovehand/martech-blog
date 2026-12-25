@@ -4,11 +4,11 @@ import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
-const title = 'What Is Customer Identity Resolution?';
-const description = 'Learn how customer identity resolution connects records, how to measure quality, and how to prevent and correct false links.';
+const title = "What Is Customer Identity Resolution? Matching and Data";
+const description = "Customer identity resolution links records that may refer to the same person. Explore identifiers, matching quality, privacy and pilot tests.";
 const canonical = 'https://martech.blog/blog/customer-identity-resolution/';
 const structuredData = {
- "@context": "https://schema.org", "@type": "Article", headline: title, description,
+ "@context": "https://schema.org", "@type": "Article", headline: "Customer identity resolution: link records without treating a match as proof", description,
  mainEntityOfPage: canonical, datePublished: "2026-12-03", dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
@@ -21,6 +21,10 @@ const toc = [
  { id: 'measure', label: 'How do you know the links are useful?' },
  { id: 'governance', label: 'What controls should protect customers?' },
  { id: 'start', label: 'How should you start a pilot?' },
+ { id: 'households', label: 'How do you handle households and shared accounts?' },
+ { id: 'graph', label: 'What does an identity graph store?' },
+ { id: 'accuracy', label: 'How do you maintain accuracy?' },
+ { id: 'mistakes', label: 'Common mistakes' },
  { id: 'faq', label: 'What else should you know?' }
 ];
 ---
@@ -28,7 +32,7 @@ const toc = [
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
  <span class="eyebrow">Customer data</span>
- <h1>What Is Customer Identity Resolution?</h1>
+ <h1>What Is Customer Identity Resolution? Matching and Data</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">Customer identity resolution connects records that may refer to the same customer so a team can use information in context. It is not proof of identity, and a shared email can link different people. Start with one permitted use, test the matches, and keep a way to undo them.</p>
 
@@ -42,6 +46,7 @@ const toc = [
   <h2 id="meaning">What does customer identity resolution actually do?</h2>
 <p>Customer information often arrives as separate records: a purchase, a support request and a contact in a CRM. Resolution compares approved identifiers and decides whether records should be linked to the same customer entity. It may create a mapping without erasing the original records; the resulting view should still show where each fact came from.</p>
 <p>The entity matters. A household, an individual and a business account are not interchangeable. Two employees can belong to one company without being the same person. A family can share an inbox without every purchase representing one individual's preferences.</p>
+<p>Matching can be one part of a broader <a href="/blog/what-is-a-customer-data-platform/">customer data platform</a>, but a CDP and a dedicated identity tool do not necessarily do the same work.</p>
 <p>This is not authentication. A link can help an agent find a candidate account, but access to account details should follow a separate verification process. Read the <a href="/blog/identity-resolution-platforms/">platform evaluation guide</a> for the broader buying decision.</p>
  <h2 id="workflow">How does a record become a customer view?</h2>
 <p>First identify the purpose and the systems involved. Then map each field to its meaning, source and update schedule. A contract number might identify an account; an email entered on a form might be unverified. Keep these distinctions instead of treating every value as equally trustworthy.</p>
@@ -59,7 +64,7 @@ const toc = [
  <p>When comparing products for this workflow, use the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a> to frame matching and stewardship requirements. The <a href="/reviews/amperity/">Amperity review</a> provides a product-specific starting point; verify its current capabilities against your own sample.</p>
  <h2 id="measure">How do you know the links are useful?</h2>
 <p>Build a reference set of reviewed matches and non-matches drawn from the actual workflow. Include shared identifiers, incomplete records and people with similar names. Assign reviewers enough context to make decisions, and document uncertain labels rather than forcing them into the test set as facts.</p>
-<p>Precision measures the fraction of proposed links that reviewers confirm; recall measures the fraction of known true links found. For a hypothetical set, 90 correct links among 100 proposed gives 90% precision. If the set contains 120 true links and those same 90 were found, recall is 75%. Both figures depend on accurate labels and that sample.</p>
+<p>Precision measures the fraction of proposed links that reviewers confirm; recall measures the fraction of known true links found. In a hypothetical labeled test set, 90 correct links among 100 proposed gives 90% precision. If that same test set contains 120 true links and the process finds 90, recall is 75%. Both figures depend on accurate labels and a representative sample; they do not prove accuracy outside it.</p>
 <p>Review missed as well as accepted candidates, and separate results by source or record type. Choose thresholds according to the consequences of a mistake and the team's review capacity. A support workflow involving private history generally needs a more cautious decision than an aggregate report.</p>
  <h2 id="governance">What controls should protect customers?</h2>
 <p>Write down the intended purpose, authorized inputs, retention period and people who can see the linked view. Decide how changes to preferences and corrections reach each destination. A support identifier should not automatically become permission to use a profile for marketing.</p>
@@ -75,27 +80,29 @@ const toc = [
  <h2 id="households">How do you handle households and shared accounts?</h2>
  <p>Households are where customer identity resolution gets genuinely hard, because the data looks like one entity and is often several. A family that shares an email, a couple on one account, or a business with a single billing contact can all produce records that a naive rule merges into one person. The result is a profile that mixes two people's purchases, preferences, and support history, which is both a privacy problem and a customer experience one. The fix is to decide up front whether the entity is a person, a household, or an account, and to treat those as distinct rather than interchangeable.</p>
  <p>A practical pattern is to keep the shared identifier as a household or account signal, not a person match. Two records with the same family email can be linked at the household level for a shared delivery or a joint offer, while the individual purchase histories stay separate. This requires the model or rule to distinguish "same household" from "same person," which is a design choice, not something that happens automatically. If your use case only needs a person-level view, shared identifiers should route to review rather than a confident merge.</p>
- <p>Test these cases explicitly. Build a small reference set of shared inboxes, family plans, and role accounts, and confirm the system does not collapse them into one individual. A model that scores 95% overall can still fail badly on exactly these records, and they are the ones most likely to generate a complaint when a customer sees someone else's history. Measure performance on the shared-identifier slice separately so a strong average cannot hide it.</p>
+ <p>Test these cases explicitly. Build a reference set of shared inboxes, family plans, and role accounts, and check whether the system incorrectly combines different people. A model with a strong overall score can still fail on these records. Measure performance on the shared-identifier slice separately so an average cannot hide it.</p>
 
  <h2 id="graph">What does a customer identity graph actually store?</h2>
- <p>A customer identity graph is a map of entities and the connections between them. The entities might be people, households, accounts, or devices, and the edges are the links the system has decided to draw, each with evidence behind it. The value of a graph is that it preserves the separate records while making relationships visible, so a downstream system can read a resolved view without losing the source data. The risk is that an edge drawn on weak evidence propagates, connecting records that should have stayed apart.</p>
- <p>Because of that risk, a good graph stores more than the connections. It stores the reason for each edge, the rule or model version that produced it, and who approved it. That provenance is what lets a steward investigate a wrong link and reverse it with confidence. A graph that only shows the final clusters, without the history, is hard to govern and harder to correct, because nobody can tell which decision caused the connection.</p>
+ <p>A customer identity graph is a representation of records, identifiers, entities, and the connections between them. The exact model varies: <a href="https://docs.amperity.com/user/stitch_results.html">Amperity describes</a> a graph that clusters source records into customer profiles, while <a href="https://www.twilio.com/docs/segment/unify/faqs">Twilio describes</a> using identifiers and a merge graph to resolve Segment profiles. These are product-specific examples, checked December 16, 2026, not guarantees about every graph.</p>
+ <p>For a hypothetical example, a retailer links a purchase record and a support record using an approved customer account ID. Both records point to the same person-level profile, while their source systems remain identifiable. A second person's record shares the household email but has a different account ID; the email alone does not establish that the people are the same. A reviewer leaves that person-level link unresolved until there is sufficient evidence.</p>
+ <p>Also test chains of links. If record A connects to B and B connects to C, a system may place all three in one cluster. Check whether each connection has enough evidence for the intended entity; a weak shared identifier can join records that should remain separate.</p>
+ <p>Ask what evidence, source, rule or model version, and approval history are available for each link, and how long they are retained. Those details can help a steward investigate an incorrect relationship. Do not assume every product preserves source records, exposes every decision, or can reverse a merge and update downstream copies; demonstrate the correction path before relying on it.</p>
  <p>Keep the graph separate from authentication. A connection in the graph says two records may describe the same entity; it does not verify that the person making a request is who they claim to be. Treating a graph edge as proof of identity is how account details get disclosed to the wrong person. The graph is a convenience for finding candidates, and the verification step stays separate and deliberate.</p>
 
  <h2 id="accuracy">How do you keep identity resolution accurate over time?</h2>
- <p>Accuracy is not a one-time achievement. Sources change, fields get added or retired, and customer populations shift, so a rule that was precise at launch can drift. The practical defense is monitoring: track the match rate, the review backlog, and the reversal rate over time, and investigate sudden changes rather than assuming more links mean better results. A jump in matches often means a rule got too aggressive, not that the data improved.</p>
+ <p>Accuracy is not a one-time achievement. Sources change, fields get added or retired, and customer populations shift, so a rule that was precise at launch can drift. Track the match rate, review backlog, and reversal rate over time. A jump in matches may reflect new data or an overly broad rule; investigate before treating it as an improvement.</p>
  <p>Revalidate after any material change. A new import that adds shared inboxes, a schema change that moves a field, or an acquisition that merges two customer bases can all make the old reference set less representative. Rerun the labeled sample and check precision and recall by source, because an overall number can hide a feed that has quietly degraded. Keep the original records and provenance so you can re-evaluate without begging the source for a fresh export.</p>
  <p>Assign clear ownership. Someone owns source quality, someone owns the matching policy, and a steward can investigate and correct individual links. Without owners, errors accumulate silently until a customer complains. With owners, the system stays explainable and correctable, which is the difference between a useful customer view and a liability.</p>
 
  <h2 id="mistakes">Common customer identity resolution mistakes</h2>
  <p>The first mistake is assuming every record is a person. A record can be a household, a business, or a shared account, and merging across those boundaries produces profiles that mix different people. Define the entity before matching, and if the use case is person-level, route shared identifiers to review instead of a confident link. The cleanest systems treat "same account" and "same person" as different questions with different answers.</p>
- <p>The second mistake is over-normalizing. Trimming spaces and standardizing phone formats helps comparison, but an aggressive transformation can erase a real distinction and create a false match. Two different addresses that normalize to the same string, or two names that collapse to the same key, will merge records that should stay apart. Keep the raw values alongside the normalized ones so a reviewer can see what the source actually said and decide whether the transformation was appropriate.</p>
+ <p>The second mistake is over-normalizing. Trimming spaces and standardizing phone formats helps comparison, but an aggressive transformation can erase a real distinction and create a false match. Two different addresses that normalize to the same string, or two names that collapse to the same key, can cause an incorrect link. Keep the raw values alongside the normalized ones where appropriate so a reviewer can assess the transformation.</p>
  <p>The third mistake is ignoring the correction path until a wrong link surfaces. Every system will be wrong sometimes, and the damage comes from links that cannot be reversed across every destination. Prove early that a wrong link can be split, that the split reaches the email platform and the ad audience, and that the same records are not immediately re-linked by the next run. A link you cannot undo is not a safe automatic decision.</p>
  <p>The fourth mistake is treating a resolved profile as permission. Identity evidence and permission to use data are separate questions. A support identifier that helps an agent find an account does not authorize marketing to combine histories or send new campaigns. Record the permitted use alongside the link and confirm each receiving system honors it, so a convenient match never becomes an overreach. When in doubt, keep the records separate and let a person verify; a missed link is recoverable, a wrong disclosure is not.</p>
 
  <h2 id="faq">What else should you know?</h2>
  <div class="faq">
- <details><summary>Does a customer record always represent one person?</summary><p>No. A record may represent a household, business, account or individual. Define the entity before matching and do not transfer one person?s preferences to another based on a shared account.</p></details>
+ <details><summary>Does a customer record always represent one person?</summary><p>No. A record may represent a household, business, account or individual. Define the entity before matching and do not transfer one person's preferences to another based on a shared account.</p></details>
  <details><summary>Can a shared email identify a customer?</summary><p>A shared email can help find candidates, but it does not prove which person sent a request. Use appropriate verification and leave the records separate when evidence is insufficient.</p></details>
  <details><summary>What is the difference between linking and merging?</summary><p>A link associates records while preserving their separate identities; a merge combines records or fields. Ask whether both actions can be traced and reversed, including downstream copies.</p></details>
  <details><summary>How do you fix a wrong match?</summary><p>Identify and split the incorrect relationship, correct its source if necessary, and check every audience, report or service system that consumed it. Record the correction and prevent the same rule from recreating it.</p></details>

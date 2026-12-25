@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
@@ -30,8 +31,8 @@ const tocItems = [
   { id: "next-step", label: "Next step" }
 ];
 const canonical = "https://martech.blog/reviews/systeme-io/";
-const title = "Systeme.io Review: Pricing, Features & Fit";
-const description = "See what Systeme.io includes, its free plan limits, pricing, trade-offs, and who should consider it before building a funnel.";
+const title = "Systeme.io Review (2027): Funnel and Free Plan Limits";
+const description = "Systeme.io suits creators starting a funnel for free; the plan includes 2,000 contacts but limits automation and lifetime sales. Compare tiers.";
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -51,7 +52,7 @@ const structuredData = {
   <div class="container article-hero__grid"><div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Systeme.io</span></nav>
       <span class="eyebrow">Software review</span>
-      <h1>Systeme.io review: build a funnel without buying a stack of tools</h1>
+      <h1>Systeme.io Review (2027): Funnel and Free Plan Limits</h1>
     <ArticleByline structuredData={structuredData} />
       <p class="lead">Systeme.io brings landing pages, email, sales funnels and courses into one platform. Its free plan is a useful starting point for a small offer, but limits on contacts, automation and lifetime sales matter before you commit.</p>
 
@@ -74,11 +75,13 @@ const structuredData = {
 
         <h2 id="features">What does Systeme.io actually do?</h2>
         <p>It combines a funnel builder, email marketing, automation, course delivery and other tools. Rather than sending a signup from a page builder into a separate email service, you can build those steps within the same account. The vendor describes its <a href="https://systeme.io/sales-funnels" rel="noopener noreferrer">funnel builder</a> and <a href="https://systeme.io/marketing-automation" rel="noopener noreferrer">automation features</a> in detail.</p>
+    <ReviewVisual slug="systeme-io" variant="features" />
         <p>Imagine a consultant offering a paid workshop. A visitor signs up for a useful checklist, receives a short email sequence and sees an invitation to the workshop. The consultant can then connect a checkout and a thank-you page. That is a hypothetical workflow, not a result I measured.</p>
         <p>The important distinction is between having these tools available and having a working business. You'll still need an offer, permission to email, useful follow-up and a way to bring relevant visitors to the page.</p>
 
         <h2 id="pricing">How much does Systeme.io cost?</h2>
         <p>As published on <a href="https://systeme.io/pricing" rel="noopener noreferrer">Systeme.io's pricing page</a> on December 2, the monthly plans are:</p>
+    <ReviewVisual slug="systeme-io" variant="decision" />
 
     <MonthlyCostBars title="Monthly plan costs" description={"US-dollar monthly billing; contacts and other limits vary by plan."} items={[{"label":"Free","amount":0,"display":"$0"},{"label":"Startup","amount":17,"display":"$17/month"},{"label":"Webinar","amount":47,"display":"$47/month"},{"label":"Unlimited","amount":97,"display":"$97/month"}]} />
     <div class="table-wrap"><table>

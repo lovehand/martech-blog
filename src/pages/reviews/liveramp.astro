@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
@@ -7,8 +8,8 @@ import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/reviews/liveramp/";
-const title = "LiveRamp Review: RampID Identity Resolution";
-const description = "Review LiveRamp RampID’s identity-resolution methods, use cases, trade-offs, pricing uncertainty, and practical evaluation checks.";
+const title = "LiveRamp Review (2027): RampID and Partner Coverage";
+const description = "LiveRamp suits cross-channel identity teams; RampID pricing needs a quote, and partner coverage varies. Check data rights and destinations.";
 const tocItems = [
   { id: "verdict", label: "Verdict and fit" },
   { id: "rampid", label: "What RampID does" },
@@ -38,7 +39,7 @@ const structuredData = {
   <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">LiveRamp</span></nav>
     <span class="eyebrow">Product review</span>
-    <h1>LiveRamp review: RampID identity resolution and fit</h1>
+    <h1>LiveRamp Review (2027): RampID and Partner Coverage</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">LiveRamp RampID helps organizations connect pseudonymous identities for activation, measurement, and partner workflows. Its documented options include APIs, cloud workflows, and mapping files. Before moving customer data, confirm coverage, permissions, and contract scope.</p>
 
@@ -73,6 +74,7 @@ const structuredData = {
 
       <h2 id="methods">How does LiveRamp provide identity resolution?</h2>
       <p>LiveRamp documents several ways to resolve or map IDs:</p>
+    <ReviewVisual slug="liveramp" variant="features" />
       <ul>
         <li><strong>API:</strong> Send consumer information and receive RampIDs.</li>
         <li><strong>Cloud resolution:</strong> Resolve eligible data within a supported customer cloud.</li>
@@ -94,6 +96,7 @@ const structuredData = {
 
       <h2 id="limits">Limitations, pricing, and buying questions</h2>
       <p>Public product docs give no universal RampID price. Request an itemized quote for modules, usage, data, destinations, activation, support, and services; do not infer identity costs from corporate pricing pages.</p>
+    <ReviewVisual slug="liveramp" variant="decision" />
       <p>RampID also depends on its partner network. Fit can vary by identifier, destination, country, and contract. Ask which partners support your channels and intended use. Find out what happens if a partner, destination, or identifier becomes unavailable.</p>
       <p>Identity graphs and third-party connections add operational work. Assign owners for data quality, consent signals, suppression, correction, and deletion. Check whether source corrections update RampID mappings and downstream destinations, or require separate work.</p>
       <p>Claims about precision, reach, and privacy need context. Do not treat vendor language as an independent audit or as a legal conclusion. Review contract, data processing, retention, access, and use restrictions with the appropriate internal specialists before sending records.</p>

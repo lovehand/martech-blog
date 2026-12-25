@@ -4,8 +4,8 @@ import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
-const title = 'Identity Resolution Platforms: How to Compare Vendors';
-const description = 'Compare identity resolution platforms by match quality, data ownership, privacy controls, costs, and operational requirements before you buy.';
+const title = "Identity Resolution Platforms: Match Rules and Costs";
+const description = "Identity resolution links records that may belong together. Compare matching methods, privacy controls, match quality and platform costs.";
 const canonical = 'https://martech.blog/blog/identity-resolution-platforms/';
 const structuredData = {
  "@context": "https://schema.org", "@type": "Article", headline: title, description,
@@ -23,6 +23,10 @@ const toc = [
  { id: 'privacy', label: 'What privacy and consent questions matter?' },
  { id: 'platform', label: 'How do you compare platforms?' },
  { id: 'operations', label: 'Who owns matching after launch?' },
+ { id: 'demo', label: 'What should you ask in a demo?' },
+ { id: 'claims', label: 'How do you assess match-quality claims?' },
+ { id: 'case', label: 'How do you build a business case?' },
+ { id: 'mistakes', label: 'Which mistakes should you avoid?' },
  { id: 'faq', label: 'What else should you know?' },
  { id: 'sources', label: 'Where can you verify the basics?' }
 ];
@@ -31,7 +35,7 @@ const toc = [
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Identity resolution</span></nav>
  <span class="eyebrow">Customer data</span>
- <h1>Identity Resolution Platforms: How to Evaluate Customer Matching</h1>
+ <h1>Identity Resolution Platforms: Match Rules and Costs</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">A shared email appears in two customer records, but the team cannot tell whether it belongs to one person, a household, or several employees. An identity resolution platform can surface that possible match, but linking the records creates a decision the team must be able to review and reverse.</p>
 
@@ -48,16 +52,20 @@ const toc = [
  <h2 id="purpose">Which problem should you solve first?</h2>
 <p>Define the entity, decision, and consequence before buying. Connecting a support request to an account for an agent to review differs from automatically merging activity across devices. A duplicate invitation is inconvenient; exposing private support history is more serious and demands stronger evidence and review.</p>
 <p>Finance may instead need to reconcile a contract with billing records. That account-level decision has a different purpose and risk from a person-level marketing match.</p>
-<p>Map sources, viewers and downstream actions. If an agent already checks an account number, better search may suffice without automatic merging. Baseline a reviewed sample of duplicates or failed handoffs and correction time; don't assume every vendor-demo duplicate exists in your data. A pilot could aim to reduce manual support searches while keeping confirmed wrong matches below an agreed threshold, including review and remediation costs.</p>
+<p>Map sources, viewers and downstream actions. If an agent already checks an account number, better search may suffice without automatic merging.</p>
+<p>Baseline a reviewed sample of duplicates or failed handoffs and correction time; don't assume every vendor-demo duplicate exists in your data. A pilot could aim to reduce manual support searches while keeping confirmed wrong matches below an agreed threshold. Include review and remediation costs in the assessment.</p>
  <h2 id="matching">How do matching methods differ?</h2>
-<p>Deterministic matching uses defined rules, such as an exact verified account identifier. Probabilistic or fuzzy matching weighs patterns, such as similar names and addresses, to infer possible links. A confidence score isn't necessarily a calibrated probability: ask how it was calculated and validated on labeled records resembling yours. A vendor's score of 95 doesn't establish 95% accuracy for your data.</p>
-<p>Use negative evidence: conflicting verified account identifiers may warrant review despite similar names. Missing information is not confirmation, and a shared address does not establish individual identity. Route strong evidence, uncertain candidates and rejected matches differently; pending candidates shouldn't inherit another person's data or preferences. <a href="https://docs.redpointglobal.com/bpd/identity-resolution">Redpoint's documentation</a> illustrates its own configurable matching and stewardship approach, not proof of fit for your data.</p>
+<p>Deterministic matching uses defined rules, such as an exact verified account identifier. Probabilistic or fuzzy matching weighs patterns, such as similar names and addresses, to infer possible links.</p>
+<p>A confidence score isn't necessarily a calibrated probability. Ask how it was calculated and validated on labeled records resembling yours. A vendor's score of 95 doesn't establish 95% accuracy for your data.</p>
+<p>Use negative evidence: conflicting verified account identifiers may warrant review despite similar names. Missing information is not confirmation, and a shared address does not establish individual identity.</p>
+<p>Route strong evidence, uncertain candidates and rejected matches differently; pending candidates shouldn't inherit another person's data or preferences. <a href="https://docs.redpointglobal.com/bpd/identity-resolution">Redpoint's documentation</a> illustrates its own configurable matching and stewardship approach, not proof of fit for your data.</p>
 <div class="table-wrap"><table><caption>Matching paths and their limitations</caption><thead><tr><th scope="col">Path</th><th scope="col">Example</th><th scope="col">Risk</th></tr></thead><tbody><tr><th scope="row">Exact rule</th><td>Verified account ID</td><td>May be shared, wrong or reused.</td></tr><tr><th scope="row">Fuzzy candidate</th><td>Similar names and addresses</td><td>Different people may look alike.</td></tr><tr><th scope="row">Review</th><td>Steward checks evidence</td><td>Requires context, training and recorded decisions.</td></tr><tr><th scope="row">No match</th><td>Insufficient evidence</td><td>The workflow must proceed safely without guessing.</td></tr></tbody></table></div>
 <p>See <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic versus probabilistic matching</a> for threshold and review choices.</p>
  <h2 id="data">How should you prepare and protect inputs?</h2>
 <p>Inventory identifiers and their meaning: a billing ID may identify a contract rather than a person, while a CRM contact ID may change during imports or merges. Record each attribute's source, collection date, update schedule and authority. Self-reported email, verified login and an inferred device relationship aren't equivalent evidence.</p>
 <p>Normalize spaces and phone formats carefully; aggressive transformations can erase distinctions. Test on representative records. Account for family-shared email, reassigned role inboxes and employer changes. Preserve original records and provenance where possible so a steward can correct the right source rather than reverse an overwritten field.</p>
-<p>Decide whether stale, missing or conflicting data pauses matching, triggers review or creates a limited view with a warning. A monthly address feed may not support an immediate service decision. Evaluate with an authorized sample containing known duplicates, similar but distinct people, shared identifiers and incomplete records; limit access and document disposal.</p>
+<p>Decide whether stale, missing or conflicting data pauses matching, triggers review or creates a limited view with a warning. A monthly address feed may not support an immediate service decision.</p>
+<p>Evaluate with an authorized sample containing known duplicates, similar but distinct people, shared identifiers and incomplete records. Limit access and document disposal.</p>
  <h2 id="example">What does a cautious workflow look like?</h2>
 <p>In this hypothetical example, a business connects a web support form to CRM contracts. A request has an email and optional account reference. The system checks the reference against the account under the organization's access and verification rules; without it, approved fields can return candidates.</p>
 <p>The match doesn't expose private history or automatically merge records. An agent separately verifies the requester before sharing account details. Several candidates using one shared inbox remain ambiguous until the agent selects an account or proceeds unlinked.</p>
@@ -68,36 +76,39 @@ const toc = [
 <p>Sample accepted and rejected candidates to find missed links, and examine performance across sources and record types. Track reported corrections, reversal time and affected actions; a low error count may mean staff lack a reporting channel. Reevaluate after an import, schema change, acquisition or a shift in identifier quality.</p>
  <h2 id="privacy">What privacy and consent questions matter?</h2>
 <p>Document purpose, sources, permitted uses, access, retention and customer choices before expanding a graph. A support identifier may be useful for service but inappropriate for a marketing audience. Requirements depend on the circumstances and jurisdiction; consult qualified advisers.</p>
-<p>The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a>, currently under review, discusses limiting data to what is needed. Hashing can reduce direct exposure but doesn't automatically anonymize data or authorize its use; assess technique, access and re-identification risk. For missing permission or uncertain identity, consider a general experience, an unlinked request or review.</p>
+<p>The <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/">ICO's data minimisation guidance</a>, currently under review, discusses limiting data to what is needed. Hashing can reduce direct exposure but doesn't automatically anonymize data or authorize its use. Assess the technique, access and re-identification risk.</p>
+<p>For missing permission or uncertain identity, consider a general experience, an unlinked request or review.</p>
 <p>Map all stores and destinations so someone owns confirmation that corrections and preference changes reached them. This is operational guidance, not legal advice.</p>
  <h2 id="platform">How do you compare platforms?</h2>
 <p>Give providers the same defined workflow and safe sample. Ask to see input, rule, evidence, candidate, resulting action and correction; a graph visualization alone doesn't demonstrate recovery from an error. Check whether rules and thresholds can differ for account-level reporting and person-level personalization.</p>
-<p>Inspect connectors, refresh schedules, provenance and conflict handling. Can a steward see original values, split a wrong merge, prevent recurrence and trace destinations? Request the actual audit trail. Compare record volume, events, processing, destinations and support costs alongside implementation, cleanup, privacy review and staff time; a cheaper subscription can still demand expensive engineering.</p>
+<p>Inspect connectors, refresh schedules, provenance and conflict handling. Can a steward see original values, split a wrong merge, prevent recurrence and trace destinations? Request the actual audit trail.</p>
+<p>Compare record volume, events, processing, destinations and support costs alongside implementation, cleanup, privacy review and staff time. A cheaper subscription can still demand expensive engineering.</p>
 <p>I haven't tested specific identity vendors for this article. Use the <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP comparison</a> and <a href="/tools/identity-resolution-stack-estimator/">stack estimator</a> to structure further evaluation. The <a href="/best-tools/analytics-attribution/">analytics guide</a> and <a href="/reviews/hubspot/">HubSpot review</a> cover broader tools, not proof that a particular matching workflow works.</p>
 <p>The <a href="/reviews/amperity/">Amperity review</a> covers its matching and stewardship approach. Verify current capabilities and test corrections.</p>
  <h2 id="operations">Who owns matching after launch?</h2>
 <p>Name owners for every source and for the end-to-end policy. Stewards need authority to resolve conflicts; engineering needs a route for failed feeds and downstream corrections. Monitor delays, match volumes, review queues, reversals and unexplained changes in unmatched records, with a named recipient and response for each alert.</p>
 <p>Version rules and investigate sudden changes in matches. Review samples regularly and after material changes, involving customer-facing staff who see complaints. Plan a pause and rollback: stop new actions, preserve investigation evidence and correct affected destinations. Begin with one reversible workflow and expand only after its value and correction process are clear.</p>
  <h2 id="demo">What should you ask in a platform demo?</h2>
- <p>Most demos show a graph and a match rate, because those are the easy things to put on a slide. The harder questions are about what happens when the graph is wrong. Ask the vendor to take a real, incorrect link and show you how it is identified, split, and corrected in every downstream destination, not just in the matching interface. Watch where the change propagates and where it stalls. A correction that updates the profile but not the email audience or the ad platform is incomplete, and you will feel that gap in production.</p>
- <p>Ask to see the audit trail. Can a reviewer tell which records were linked, which rule or model version did it, and who approved it? Can you export that history if you leave the vendor? A system that cannot explain its decisions is hard to govern and risky to depend on. The ability to retrieve the evidence behind your links is part of the exit plan, not a nice-to-have.</p>
- <p>Finally, test the reviewer experience with your own people, not the vendor's demo account. A queue that looks elegant in a slide deck can be confusing with real records and time pressure. Have a few reviewers work through actual cases and note where they hesitate. If the interface makes the common decision hard, the correction path will not be used, and errors will persist.</p>
+ <p>Ask the vendor to show how an incorrect link is identified, split, and corrected in downstream destinations. Watch where the change propagates and where it stalls. A correction that updates the profile but not the email audience or ad platform is incomplete.</p>
+ <p>Ask to see the audit trail. Can a reviewer tell which records were linked, which rule or model version did it, and who approved it? Can you export that history if you leave the vendor?</p>
+ <p>Test the reviewer experience with your own people using an authorized sample. Have reviewers work through cases and note where they hesitate. A confusing correction path can make errors harder to resolve.</p>
 
  <h2 id="claims">How do you read a vendor's match-quality claim?</h2>
- <p>A headline accuracy number is almost always measured on the vendor's own data, not yours. It tells you the system can separate the examples it was trained and tested on, which is not the same as working on your records. The useful question is not "what is the accuracy" but "accurate for which records, measured how." Ask what population the number covers and whether it resembles your customer base, your sources, and your shared-identifier patterns.</p>
- <p>Look for the breakdown, not just the average. A system can score 95% overall and fail badly on role inboxes, recently merged accounts, or one noisy feed. Ask for performance by source and record type, and insist on testing the slices that matter most to you. If the vendor cannot or will not provide that, run your own labeled sample and measure precision and recall yourself.</p>
- <p>Be skeptical of a score presented as a probability. A 0.9 does not mean a 90% chance of correctness unless it has been calibrated on data like yours. Ask how the score is produced and validated, and treat it as a ranking signal until your own test proves otherwise. A vendor who is vague about calibration is telling you something useful about how the system will behave when it matters.</p>
+ <p>Ask which records a vendor's accuracy figure covers and how it was measured. Results on one dataset may not carry over to yours. Check whether the test population resembles your customer base, sources, and shared-identifier patterns.</p>
+ <p>Look beyond the average. A system can score 95% overall and still perform poorly on role inboxes, recently merged accounts, or a noisy feed.</p>
+ <p>Ask for results by source and record type, and test the groups that matter to your workflow. If those results aren't available, use your own labeled sample to measure precision and recall.</p>
+ <p>A score of 0.9 does not necessarily mean a 90% chance of correctness. Ask how the score was produced and whether it was calibrated and validated on data like yours. Don't interpret it as a probability without that evidence.</p>
 
  <h2 id="case">How do you build the business case for identity resolution?</h2>
- <p>The business case is not "better data." It is a specific, measurable improvement with a cost attached. Maybe the goal is to reduce the manual support searches that currently take an agent ten minutes each, or to stop sending duplicate invitations that annoy customers. Baseline the current cost: how many searches, how long they take, how many duplicates slip through. Without a baseline, you cannot show the pilot worked.</p>
- <p>Put the cost of errors on the same page as the cost of the tool. A false link that merges two customers can cause a support complaint or a privacy incident, and that cost is usually higher than the subscription. A missed link leaves a gap in personalization, which is cheaper but still real. The threshold that minimizes total cost is rarely the one that maximizes matches alone, and showing both costs forces the trade-off into the open.</p>
- <p>Start with a narrow, reversible pilot and a named owner. Prove the value on one workflow, with a tested correction path, before expanding. A business case built on a real pilot is far more persuasive than a feature comparison, and it protects you from buying a platform that looks good in a demo and disappoints in production.</p>
+ <p>Choose a measurable goal, such as reducing manual support searches or duplicate invitations. Establish a baseline: how many searches occur, how long they take, and how many duplicates slip through. You can then compare the pilot with the existing process.</p>
+ <p>Include the cost of errors alongside the cost of the tool. A false link can lead to a support complaint or privacy incident; a missed link can leave a gap in personalization. The consequences depend on the workflow, so weigh both kinds of error when setting a threshold.</p>
+ <p>Start with a narrow, reversible pilot and a named owner. Evaluate the result and test the correction path before expanding.</p>
 
  <h2 id="mistakes">Common platform evaluation mistakes</h2>
- <p>The first mistake is comparing on features instead of on your data. Every vendor can check the boxes for connectors, segmentation, and dashboards. The differences that matter show up only when you run the same authorized sample through each system and inspect the errors. A feature matrix tells you what a product claims; a sample test tells you how it behaves.</p>
- <p>The second mistake is ignoring the correction path until after signing. Matching accuracy is the easy part to demo; reversing a wrong link across every destination is the hard part to live with. Insist on seeing a real correction, end to end, before you commit. A system that cannot undo its mistakes will eventually create one you cannot fix quietly.</p>
- <p>The third mistake is underestimating the operating cost. The subscription is one line item; data cleanup, integration, privacy review, and reviewer time are the rest, and they usually exceed the license in the first year. Budget for the full workflow, not just the software, and a cheaper subscription that demands expensive engineering is not actually cheaper.</p>
- <p>The fourth mistake is expanding scope before the first use case is stable. Adding sources and destinations quickly feels like progress, but it multiplies the ways a bad link can spread. Prove one reversible workflow, then grow deliberately. The slowest phase is usually the one that prevents the expensive incident later. If a rollout feels rushed, treat that as a reason to slow down, not to push harder.</p>
+ <p><strong>Comparing features without testing your data.</strong> A feature matrix describes product capabilities. Run the same authorized sample through each system and inspect its errors.</p>
+ <p><strong>Ignoring corrections until after signing.</strong> Ask to see a wrong link corrected end to end, including the destinations that received it.</p>
+ <p><strong>Underestimating operating costs.</strong> Budget for data cleanup, integration, privacy review and reviewer time as well as the subscription. Their cost will depend on your implementation.</p>
+ <p><strong>Expanding before the first use case is stable.</strong> More sources and destinations give a bad link more places to spread. Test one reversible workflow before adding scope.</p>
 
  <h2 id="faq">What else should you know?</h2>
  <div class="faq">

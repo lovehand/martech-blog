@@ -5,11 +5,13 @@ import HubFilter from "../../components/HubFilter.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { hubCategory } from "../../lib/hub-categories";
 import HubTrustLine from "../../components/HubTrustLine.astro";
+import { getDraftPreviews } from "../../lib/draft-previews";
 
-const title = "Marketing Software Buying Guides | MarTech Blog";
+const title = "Marketing Software Buying Guides: Compare Tools and Costs";
 const description =
-  "Compare CRM, email marketing, automation, analytics, attribution, and AI tools. See who each category fits, what to compare, and how costs scale.";
-const updated = "2026-12-21";
+  "Compare CRM, email, automation, analytics and AI tools with independent buying guides. Review costs and trade-offs before choosing.";
+const updated = "2026-12-23";
+const publishableGuides = (await getDraftPreviews("best-tools")).filter((draft) => draft.publicationReady);
 const introduction = "Not sure which marketing software you need? Start with the work that's getting stuck. Compare tools by fit, limits, and cost.";
 const startingCategories = [
   { name: "CRM software", path: "/best-tools/crm-software/", task: "Manage customer records and follow-up" },
@@ -73,26 +75,25 @@ const structuredData = {
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> / <span aria-current="page">Best Tools</span>
       </nav>
-      <div class="hub-hero">
-        <div>
-          <span class="eyebrow">Buying guides</span>
-          <h1>Find the right marketing software for the job</h1>
-          <p class="lead">
-            {introduction}
-          </p>
-          <HubTrustLine />
-          <p class="meta">Directory updated <time datetime={updated}>December 21, 2026</time>. Check each guide for its own update date and pricing limitations.</p>
-          <nav class="hub-jump-nav" aria-label="On this page">
-            <a href="#categories">Browse categories</a>
-            <a href="#category-fit">Compare category fit</a>
-            <a href="#buying-checks">Check costs and evidence</a>
-            <a href="#trial-plan">Plan a trial</a>
-            <a href="#editorial">Research and corrections</a>
-            <a href="#buying-faq">Buying FAQs</a>
-          </nav>
-        </div>
-        <img class="hub-hero__image" src="/assets/images/editorial/buying-guides-hub.svg" alt="Illustration of a software buying checklist and an option card." width="720" height="480" decoding="async" />
-      </div>
+<div class="hub-hero"><div>
+      <span class="eyebrow">Buying guides</span>
+      <h1>Marketing Software Buying Guides: Compare Tools and Costs</h1>
+      <p class="lead">
+        {introduction}
+      </p>
+      <HubTrustLine />
+      <p class="meta">Directory updated <time datetime={updated}>December 23, 2026</time>. Check each guide for its own update date and pricing limitations.</p>
+      <nav class="hub-jump-nav" aria-label="On this page">
+        <a href="#categories">Browse categories</a>
+<a href="#category-fit">Compare category fit</a>
+<a href="#buying-checks">Check costs and evidence</a>
+<a href="#trial-plan">Plan a trial</a>
+<a href="#editorial">Research and corrections</a>
+<a href="#buying-faq">Buying FAQs</a>
+      </nav>
+</div>
+<img class="hub-hero__image" src="/assets/images/editorial/buying-guides-hub.svg" alt="Illustration of a software buying checklist and an option card." width="720" height="480" decoding="async" />
+</div>
     </div>
   </section>
 
@@ -183,6 +184,18 @@ const structuredData = {
           <p>Compare CMS, planning, SEO, collaboration, and content measurement workflows.</p>
           <div class="card__foot"><span>Buying guide</span><a class="link-arrow" href="/best-tools/content-marketing-software/" aria-label="Compare tools: Content Marketing Software">Compare tools</a></div>
         </article>
+        {publishableGuides.map((guide) => {
+          const category = hubCategory(`${guide.primaryKeyword} ${guide.h1}`);
+          const path = new URL(guide.canonical).pathname;
+          return (
+            <article class="card" data-hub-category={category}>
+              <div class="hub-card-head"><HubCardIcon category={category} /><span class="tag tag--guide">Buying guide</span></div>
+              <h3><a href={path}>{guide.h1}</a></h3>
+              <p>{guide.description}</p>
+              <div class="card__foot"><span>{category}</span><a class="link-arrow" href={path} aria-label={`Compare tools: ${guide.h1}`}>Compare tools</a></div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -292,7 +305,7 @@ const structuredData = {
         <h3>Why can the same contact list produce different bills?</h3>
         <p>According to <a href="https://knowledge.hubspot.com/records/marketing-contacts" target="_blank" rel="noopener noreferrer">HubSpot's marketing-contact documentation</a>, only marketing contacts count toward the contact tier in eligible Marketing Hub accounts. Non-marketing contacts do not. This rule applies to accounts with marketing contacts, not to every HubSpot subscription.</p>
         <p>By contrast, according to <a href="https://mailchimp.com/help/about-your-contacts/" target="_blank" rel="noopener noreferrer">Mailchimp's contact documentation</a>, subscribed, unsubscribed, and non-subscribed contacts count toward monthly marketing-plan contact limits. Archived contacts do not. Legacy plans can follow different rules.</p>
-        <p>These sources were checked on <time datetime={updated}>December 21, 2026</time>. This is a billing-rule comparison, not a price quote or a recommendation to delete records. Check your account and current contract before changing contact status.</p>
+        <p>These sources were checked on <time datetime="2026-12-21">December 21, 2026</time>. This is a billing-rule comparison, not a price quote or a recommendation to delete records. Check your account and current contract before changing contact status.</p>
         <h3>How can you compare vendors without relying on a score?</h3>
         <ol>
           <li><strong>Write down one real workflow.</strong> Name its owner, inputs, handoffs, and required output. Use the same workflow in each vendor demonstration.</li>
@@ -357,7 +370,7 @@ const structuredData = {
     <div class="container">
       <div class="article prose">
         <h2 id="editorial">Who writes these buying guides, and what is the evidence?</h2>
-        <p><a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, founder of MarTech Blog and a Performance Marketing Specialist at Stirista, writes and researches the guides. He brings more than 10 years of B2B marketing experience; his <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a> has more on his background. The guides distinguish campaign experience from vendor documentation.</p>
+        <p><a href="/author/kurma-prasad/" rel="author">Kurma Prasad</a>, founder of MarTech Blog and a Performance Marketing Specialist at Stirista, writes and researches the guides. He brings more than 10 years of B2B marketing experience; see his <a href="https://www.linkedin.com/in/kurma-prasad/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>. He distinguishes that experience from documented product testing.</p>
         <p>Marketing experience informs the evaluation criteria. Published vendor sources support feature and pricing claims; they do not prove ease of use, integration reliability, or results in your account. General experience is not evidence that a particular product was tested. Standalone lab test logs are not on file; read each guide's method and limitations.</p>
         <p>According to <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews" target="_blank" rel="noopener noreferrer">Google's review guidance</a>, useful reviews should explain decision-making factors, comparable options, benefits, drawbacks, and evidence of experience. Linking that guidance is not a certification that every guide meets it.</p>
         <h3>Can vendors influence a recommendation?</h3>

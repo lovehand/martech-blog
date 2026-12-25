@@ -2,8 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ToolAttribution from "../../components/ToolAttribution.astro";
 
-const title = "Redirect Mapper & 301 Redirect Generator | Free Tool";
-const description = "Generate exact-path Apache or Nginx 301 redirect rules from simple mappings, and check duplicate sources before testing your migration.";
+const title = "Free Redirect Mapper: Generate Apache and Nginx Rules";
+const description = "Enter source and destination paths to generate Apache or Nginx 301 rules and check for duplicate sources. No signup required.";
 const canonical = "https://martech.blog/tools/redirect-mapper-generator/";
 
 const faqs = [
@@ -12,7 +12,7 @@ const faqs = [
   { question: "How do I redirect a URL?", answer: "Map the old path to a relevant new destination with a 301. This tool generates Apache RedirectMatch or Nginx rewrite rules for its supported inputs. Test the output in staging before deploying." },
   { question: "What is a 301 redirect?", answer: "A 301 is a permanent redirect. It tells browsers and search engines that a page has moved for good and that signals like links should transfer to the new URL. Use 302 for temporary moves instead." },
   { question: "Why does the order of rules matter?", answer: "Redirect rules are evaluated top to bottom. A broad rule placed above a specific one can capture requests meant for the specific rule, so put exact matches before patterns and test the final order." },
-  { question: "Does the generator check for redirect loops?", answer: "It flags pairs where the old and new URL are identical and warns about duplicate sources, but it cannot fully validate a live site. Test the generated rules in a staging environment before deploying." },
+  { question: "Does the generator check for redirect loops?", answer: "It flags pairs where the old and new URL are identical and warns about duplicate sources, but it does not detect chains or multi-rule loops or validate a live site. Test the generated rules in a staging environment before deploying." },
   { question: "Are my URLs saved?", answer: "The generator runs in your browser and does not submit or store mappings as part of generating rules. Site analytics may record form interaction metadata." }
 ];
 
@@ -30,7 +30,7 @@ const structuredData = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">Redirect mapper generator</span></nav>
       <span class="eyebrow">Free SEO tool</span>
-      <h1>Redirect Mapper &amp; 301 Redirect Generator</h1>
+      <h1>Free Redirect Mapper: Generate Apache and Nginx Rules</h1>
       <p class="lead">Enter supported old paths and destinations, choose Apache or Nginx, and generate exact-path 301 rules. The tool flags duplicate sources and identical pairs; it does not detect all chains or loops.</p>
       <ToolAttribution />
       <div class="meta"><span>Updated <strong><time datetime="2026-12-21">December 21, 2026</time></strong></span></div>
@@ -48,9 +48,9 @@ const structuredData = {
           <h2>Generate redirect rules</h2>
           <form id="redir-form" class="tool-form" novalidate>
             <div class="tool-field tool-field--wide">
-              <label for="redir-map"><strong>URL mapping</strong></label>
+              <label for="redir-map"><strong>Path mapping</strong></label>
               <textarea id="redir-map" name="map" rows="8" maxlength="20000" placeholder="/old-page -> /new-page&#10;/old-post => /new-post&#10;/contact.html, /contact" aria-describedby="redir-map-help"></textarea>
-              <small id="redir-map-help">One pair per line, separated by -&gt;, =&gt;, or a comma. Sources must be simple paths such as /old-page. Destinations may be simple paths or HTTP(S) URLs. Encoded paths, query strings, fragments, and special characters are not supported.</small>
+              <small id="redir-map-help">Use simple paths without query strings or fragments. Separate old and new with -&gt;, =&gt;, or a comma.</small>
             </div>
             <div class="tool-field">
               <label for="redir-server"><strong>Server type</strong></label>
@@ -59,7 +59,7 @@ const structuredData = {
                 <option value="nginx">Nginx</option>
               </select>
             </div>
-            <p class="tool-form__note">Generation runs in your browser. Site analytics may record form interaction metadata.</p>
+            <p class="tool-form__note">Rule generation runs in your browser. The tool does not submit or save your mappings; site analytics may record form interaction metadata.</p>
             <button class="btn btn--primary" type="submit">Generate rules</button>
             <button type="button" class="btn btn--ghost" id="redir-example">Load example</button>
           </form>
@@ -78,13 +78,13 @@ const structuredData = {
       </div>
 
       <h2>What is a redirect and when do you need one?</h2>
-      <p>A redirect forwards a visitor and search engines from one URL to another. You need them when you move or delete a page, change a URL structure, migrate a site, or consolidate duplicates. A permanent redirect, a 301, tells everyone the move is for good and that ranking signals should follow to the new address.</p>
+      <p>A redirect forwards a visitor and search engines from one URL to another. You may need one when moving or deleting a page, changing a URL structure, migrating a site, or consolidating duplicates. A permanent redirect, a 301, indicates that the move is intended to last; it does not guarantee that traffic or rankings will remain unchanged.</p>
       <p>Plan redirects as part of a migration. Without an appropriate destination, old links can lead visitors to missing pages. Mapping old URLs to relevant replacements helps visitors and search engines find moved content, but does not guarantee that traffic or rankings remain unchanged.</p>
       <p>Map to the most relevant new page, not always the homepage. Sending every old URL to the homepage is a common shortcut that frustrates visitors and gives search engines a weak signal about where the content actually moved.</p>
 
       <h2>How does the generator work?</h2>
       <p>Paste one mapping per line. Sources must be simple paths, not full URLs. Destinations may be simple paths or HTTP(S) URLs. The tool rejects encoded paths, query strings, fragments, and unsupported characters rather than generating a potentially misleading rule.</p>
-      <p>For Apache, it emits exact-match RedirectMatch rules with the 301 status. For Nginx, it emits anchored rewrite directives with the permanent flag. Rules retain the order you entered them. Existing server rules and configuration context can affect the outcome; consult the <a href="https://httpd.apache.org/docs/2.4/mod/mod_alias.html#redirectmatch">Apache documentation</a> and <a href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html#rewrite">Nginx documentation</a>.</p>
+      <p>For Apache, it emits exact-match RedirectMatch rules with the 301 status. For Nginx, it emits anchored rewrite directives with the permanent flag. Rules retain the order you entered them. Existing server rules and configuration context can affect the outcome; consult the <a href="https://httpd.apache.org/docs/2.4/mod/mod_alias.html#redirectmatch" rel="noopener noreferrer" target="_blank">Apache documentation</a> and <a href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html#rewrite" rel="noopener noreferrer" target="_blank">Nginx documentation</a>.</p>
       <p>The generator flags identical pairs and duplicate sources, but does not detect chains or multi-rule loops. It does not check the live site or verify destinations. Validate the complete configuration and query-string behavior in staging.</p>
 
       <h2>How should you order and test redirect rules?</h2>
@@ -94,7 +94,7 @@ const structuredData = {
 
       <h2>What are redirect chains and redirect loops?</h2>
       <p>A redirect chain happens when one URL redirects to a second URL that redirects again before reaching the final destination. Extra hops add requests and can slow navigation. Where practical, point each old URL straight at its final destination.</p>
-      <p>A redirect loop is worse: two or more URLs redirect to each other and the request never resolves, so the browser returns an error. Loops often appear after a migration when an old rule was not removed. This generator flags pairs where the source and destination are identical and warns about duplicate sources, but you should still test the full rule set in staging, because loops can form across rules that look fine on their own.</p>
+      <p>A redirect loop is when two or more URLs redirect to each other and the request never resolves. This generator flags identical source and destination pairs, but it does not detect loops across multiple rules. Test the full rule set in staging.</p>
       <p>Check for chains and loops with a redirect checker after deploying. Crawl your old URLs, confirm each lands on the correct page in one hop, and fix any rule that points to another redirect instead of the final URL.</p>
 
       <h2>How to redirect a URL</h2>
@@ -119,16 +119,16 @@ const structuredData = {
 <script>
   import { generateRedirects } from "../../lib/redirect-mapper";
 
-  const form = document.querySelector<HTMLFormElement>("#redir-form");
-  const mapInput = document.querySelector<HTMLTextAreaElement>("#redir-map");
-  const server = document.querySelector<HTMLSelectElement>("#redir-server");
-  const output = document.querySelector<HTMLElement>("#redir-output");
-  const code = document.querySelector<HTMLTextAreaElement>("#redir-code");
-  const warnings = document.querySelector<HTMLElement>("#redir-warnings");
-  const status = document.querySelector<HTMLElement>("#redir-status");
-  const copyBtn = document.querySelector<HTMLButtonElement>("#redir-copy");
+  const form = document.querySelector("#redir-form");
+  const mapInput = document.querySelector("#redir-map");
+  const server = document.querySelector("#redir-server");
+  const output = document.querySelector("#redir-output");
+  const code = document.querySelector("#redir-code");
+  const warnings = document.querySelector("#redir-warnings");
+  const status = document.querySelector("#redir-status");
+  const copyBtn = document.querySelector("#redir-copy");
 
-  if (form && mapInput && server && output && code && warnings && status && copyBtn) {
+  if (form && mapInput && server && output && code && warnings && status) {
     form.addEventListener("input", () => {
       output.hidden = true;
       status.textContent = "";

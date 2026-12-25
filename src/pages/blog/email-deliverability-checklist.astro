@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 
-const title = "Email Deliverability Checklist: SPF, DKIM & DMARC";
-const description = "Use this email deliverability checklist to review SPF, DKIM, DMARC, consent, list quality, unsubscribe handling, and ongoing sender monitoring.";
+const title = "Email Deliverability Checklist: SPF, DKIM, DMARC and Lists";
+const description = "Email deliverability depends on authentication, list quality and sender practices. Check SPF, DKIM, DMARC, unsubscribes and monitoring.";
 const structuredData = {
  "@context": "https://schema.org",
  "@type": "Article",
@@ -12,7 +12,7 @@ const structuredData = {
  description: description,
  mainEntityOfPage: "https://martech.blog/blog/email-deliverability-checklist/",
  datePublished: "2026-11-27",
- dateModified: "2026-12-21",
+ dateModified: "2026-12-20",
  author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
 };
@@ -29,7 +29,7 @@ const structuredData = {
  <div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">Email deliverability</span></nav>
  <span class="eyebrow">Email operations</span>
- <h1>Email deliverability checklist: authenticate, send, and monitor</h1>
+ <h1>Email Deliverability Checklist: SPF, DKIM, DMARC and Lists</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">You send a useful email, but some subscribers never see it. Deliverability depends on more than the platform you use. Check your sending-domain authentication, contact people who expect your messages, make unsubscribing easy, and monitor what happens after each send.</p>
 
@@ -42,6 +42,10 @@ const structuredData = {
  <li><a href="#audience">Protect list quality</a></li>
  <li><a href="#send">Send and monitor responsibly</a></li>
  <li><a href="#checklist">Pre-send checklist</a></li>
+ <li><a href="#warmup">Warm up sending</a></li>
+ <li><a href="#underperform">Investigate an underperforming campaign</a></li>
+ <li><a href="#separate">Separate sending streams</a></li>
+ <li><a href="#mistakes">Common mistakes</a></li>
  <li><a href="#faq">FAQ</a></li>
  <li><a href="#sources">Sources</a></li>
  </ol></div></aside>
@@ -76,11 +80,12 @@ const structuredData = {
  <li><strong>Verify authentication in the sending platform.</strong> Wait for DNS changes to be visible, then use the provider's verification tools or send a test message and inspect its authentication results.</li>
  </ol>
  <p>When checking alignment, compare the domain recipients see in the From address with the domains that pass SPF or DKIM. A message can have a passing authentication result yet fail DMARC alignment if the authenticated domain does not match the visible sender domain closely enough under the configured policy.</p>
- <p>Configure the sending domain and authentication with your email provider before sending. A signup form collecting an address does not itself authenticate the domain used for outgoing mail. See my <a href="/best-tools/email-marketing/">email marketing software guide</a> for platform selection, and follow the current instructions from your chosen provider.</p>
+ <p>For this site's Brevo newsletter, configure the sending domain and authentication in Brevo before sending. The signup form collecting an address does not itself authenticate the domain used for outgoing mail. See my <a href="/best-tools/email-marketing/">email marketing software guide</a> for platform selection, and follow the current instructions from your chosen provider.</p>
 
  <h3>Know which sender rules apply to your volume</h3>
- <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on December 21, 2026, Google requires all senders to personal Gmail accounts to authenticate with SPF or DKIM.</p>
- <p>Google requires bulk senders to use SPF, DKIM, and DMARC; direct mail must also meet DMARC alignment, and marketing or subscribed messages need one-click unsubscribe plus a visible unsubscribe link. Its <a href="https://support.google.com/a/answer/14229414?hl=en" rel="noopener" target="_blank">sender FAQ</a> defines a bulk sender as one sending close to 5,000 or more messages to personal Gmail accounts within 24 hours, counts messages across the same primary domain, and says bulk-sender status does not expire once assigned.</p>
+ <p>Mailbox-provider requirements are not identical, and a provider can update them. As checked on December 16, Google's sender guidelines require all senders to personal Gmail accounts to authenticate with SPF or DKIM.</p>
+ <p>Google's <a href="https://support.google.com/mail/answer/14229414?hl=en">sender FAQ</a> defines a bulk sender as one sending close to 5,000 or more messages to personal Gmail accounts within 24 hours, counting messages from the same primary domain together. It says this status does not expire once assigned. The guidelines also use “more than 5,000” in some places, so check the current rules rather than relying on a strict cutoff.</p>
+ <p>Google requires bulk senders to use SPF, DKIM, and DMARC; direct mail must also meet DMARC alignment, and marketing or subscribed messages need one-click unsubscribe plus a visible unsubscribe link.</p>
  <p>Yahoo sets requirements for all senders and additional requirements for its bulk-sender category; do not assume Google's volume threshold applies to Yahoo.</p>
  <p>Google says DMARC can use a policy of <code>p=none</code> for the bulk-sender requirement, but that does not mean you should publish a record without understanding it. Start with a verified inventory of your sending services and a plan to review reports with whoever manages your domain.</p>
 
@@ -97,7 +102,7 @@ const structuredData = {
 
  <h2 id="send">Send and monitor responsibly</h2>
  <p>Use the email platform's deliverability and suppression reports, and review them after each campaign. Watch for unusual increases in hard bounces, spam complaints, or unsubscribes. Investigate the source and segment before sending again; do not try to solve a problem by repeatedly mailing the same audience.</p>
- <p>Google's sender FAQ recommends keeping the user-reported spam rate in Postmaster Tools below 0.1% and preventing it from reaching 0.3% or higher. Google and Yahoo also specify one-click unsubscribe requirements for their bulk-sender categories. Even when a specific rule does not apply to your volume, a clear visible unsubscribe link is a sound expectation for marketing email.</p>
+ <p>Google's sender FAQ recommends keeping the user-reported spam rate below 0.1% and preventing it from reaching 0.3% or higher. These are Gmail Postmaster Tools measures, not interchangeable with every platform's complaint rate. Google and Yahoo specify unsubscribe requirements for their bulk-sender categories, but their accepted methods differ; check each provider's current rules.</p>
  <p>For a small or irregular newsletter, a shared sending IP managed by the email service is often simpler than taking responsibility for a dedicated IP's reputation. A dedicated IP is not an automatic deliverability upgrade: ask the provider whether your sending pattern and volume justify one. Larger programs may also separate marketing and transactional sending streams, but make that decision with the provider and whoever manages domain authentication.</p>
  <h3>Use symptoms to choose the next check</h3>
  <div class="table-wrap"><table>
@@ -123,42 +128,42 @@ const structuredData = {
  </table></div>
 
  <h2 id="warmup">How to warm up a new sending domain</h2>
- <p>A new sending domain may have little established sending history. Sending to a large list immediately can expose list-quality or expectation problems before you have checked them. Warm-up means starting with a smaller, relevant audience and increasing volume gradually while monitoring delivery and complaints; it is not a guarantee of inbox placement.</p>
- <p>Use recent, appropriately collected signals and the relationship with subscribers to choose an initial segment. Recorded opens alone are unreliable: <a href="https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/" rel="noopener" target="_blank">Apple says Mail Privacy Protection</a> can download remote content even when a recipient does not engage. Agree on a ramp with your provider and adjust it to your sending patterns and observed results rather than assuming a universal schedule.</p>
- <p>Watch the signals during warm-up. A spike in spam complaints or hard bounces warrants investigation of the audience, addresses, configuration, and sending pattern. Pause the affected sends and resolve the cause before resuming. A dedicated IP also needs appropriate reputation management; ask the provider what applies to your setup.</p>
+ <p>Warm-up means starting with a manageable volume and increasing it gradually while monitoring delivery and complaints. Google recommends increasing volume slowly and watching responses; ask your provider for a plan suited to your domain, IP, audience, and sending history. There is no universal schedule or guaranteed recovery time.</p>
+ <p>Start with people who recently requested or interacted with your messages, using the evidence available to you. Do not rely on opens alone: <a href="https://support.apple.com/en-euro/guide/mail/mlhlp1205/mac">Apple says Mail Privacy Protection</a> can download remote content in the background rather than when a message is viewed. Consider clicks and direct interactions too, while recognizing that no single signal proves interest.</p>
+ <p>Watch bounces, complaints, and provider feedback during warm-up. If they rise, pause or slow the affected sends and investigate list source, authentication, and volume with your provider. A dedicated IP also needs appropriate monitoring and does not guarantee inbox placement.</p>
 
  <h2 id="underperform">What to do when a campaign underperforms</h2>
- <p>First, identify which measurement changed and what it can actually show. Recorded opens can be affected by privacy features and do not establish inbox placement or reading. Low clicks can have several causes, including the message, offer, audience, and tracking. Review bounces, complaints, authentication, and provider reports alongside the campaign context before drawing a conclusion.</p>
+ <p>First, identify which signal changed. Opens and clicks can suggest questions to investigate, but neither proves inbox placement or the cause of low engagement. Review bounces, complaints, authentication results, recent sending behavior, and the segment alongside the message and offer.</p>
  <p>Check the recent sends, not just the current one. A list that was imported without confirmation, a segment that has not been mailed in a year, or a frequency spike can all suppress a campaign. Pause the problematic segment, remove invalid addresses, and review the collection process before resending. Mailing the same audience again to fix a complaint problem usually makes it worse.</p>
- <p>Make one change at a time and measure. If you rewrite the subject, clean the list, and change the send time all at once, you will not know what helped. Use the symptoms table above to pick the most likely cause, address it, and watch the next send. The goal is a repeatable diagnosis, not a lucky fix.</p>
+ <p>Use the symptoms table to choose what to investigate, document any change, and watch the next send. Changing several things at once makes interpretation harder, but even a single change does not prove what caused a different result. Audience and delivery conditions can change too.</p>
 
  <h2 id="separate">Keep transactional and marketing email separate</h2>
- <p>Transactional mail, such as receipts and password resets, serves a different purpose from marketing. When the streams share sending infrastructure, a problem affecting one can also affect the other. Separating them may help manage reputation, but it does not guarantee delivery of important messages.</p>
+ <p>Transactional mail, such as receipts and password resets, serves a different purpose from marketing campaigns. Yahoo recommends separating mail types by IP or DKIM domain because sender reputation can affect delivery. Separation can reduce shared risk, but it does not guarantee that critical messages arrive.</p>
  <p>Many email platforms support separate sending domains or subdomains for transactional and marketing mail, which lets each build its own reputation. The setup depends on your provider and your volume, so make the decision with the platform and whoever manages your domain authentication. A small program may not need the complexity yet, but the separation becomes more valuable as marketing volume grows.</p>
  <p>Whichever way you split it, keep the authentication and unsubscribe handling correct for each stream. Marketing mail needs the unsubscribe behavior your providers require; transactional mail should still be authenticated and monitored. The split is about protecting reputation, not about avoiding the rules that apply to each kind of message.</p>
 
  <h2 id="mistakes">Common deliverability mistakes</h2>
- <p>The first mistake is buying or scraping a list. People who did not expect your messages may complain, and old or inaccurate addresses may bounce. Build the list from people who chose to hear from you and review the applicable rules with your privacy team.</p>
- <p>The second mistake is ignoring authentication until something breaks. SPF, DKIM, and DMARC help receiving providers assess mail, but requirements differ by provider and volume. Set them up with your sending platform and domain owner, verify messages, and revisit the configuration whenever you add a new sending service.</p>
- <p>The third mistake is mailing the whole database without considering whether recipients still expect the messages. Review relevant activity and signup context, then consider a re-engagement or suppression process. Do not treat recorded opens as a complete measure of interest.</p>
- <p>The fourth mistake is making unsubscribe hard. A hidden or broken opt-out link can frustrate recipients and lead to complaints. Make the link visible, honor requests promptly, and carry suppression data across platforms to reduce the risk of contacting someone who opted out.</p>
- <p>The last mistake is not monitoring after a send. Bounces, complaints, and unsubscribes are the feedback that tells you whether the list and the message are healthy. Review them after each campaign and investigate a spike before the next send. Deliverability is maintained by attention, not by a one-time setup. A few minutes of review after each send is the cheapest insurance your program has.</p>
+ <p>The first mistake is buying or scraping a list. People who did not request your messages may report them as spam; Yahoo advises against purchased lists. Build the list from people who chose to hear from you.</p>
+ <p>The second mistake is ignoring authentication until something breaks. Check which SPF, DKIM, and DMARC requirements apply, verify the configuration with your provider, and revisit it when you add a sender. Missing or incorrect authentication can affect delivery.</p>
+ <p>The third mistake is mailing every contact without reviewing the audience. Segment by reliable signs of interest and review persistently inactive contacts, while recognizing the limitations of open tracking. Choose a suppression or reconfirmation process appropriate to your program.</p>
+ <p>The fourth mistake is making unsubscribe hard. A hidden or broken opt-out can frustrate recipients and lead to complaints. Make the link visible, honor requests promptly, and carry suppression data across platforms.</p>
+ <p>The last mistake is not monitoring after a send. Bounces, complaints, and unsubscribes can reveal problems with the list or message. Review them after each campaign and investigate a spike before the next send. Deliverability needs ongoing attention, not just a one-time setup.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  <div class="faq">
- <details><summary>Do small email senders need SPF, DKIM, and DMARC?</summary><p>Requirements vary by mailbox provider and volume. Gmail requires all senders to use SPF or DKIM and recommends all three methods. Its FAQ defines bulk senders using close to 5,000 or more messages to personal Gmail accounts within 24 hours and says the classification is permanent once assigned. Check current provider rules for your audience.</p></details>
+ <details><summary>Do small email senders need SPF, DKIM, and DMARC?</summary><p>Requirements vary by mailbox provider and volume. Gmail requires all senders to use SPF or DKIM and recommends all three methods. Its FAQ defines bulk senders as those sending close to 5,000 or more messages to personal Gmail accounts within 24 hours; bulk status persists once assigned. Check current provider rules for your audience.</p></details>
  <details><summary>Does using Brevo or another email platform guarantee inbox placement?</summary><p>No. A platform can provide sending infrastructure and tools, but inbox placement also depends on authentication, audience expectations, list quality, complaint rates, and other factors. I have not run inbox-placement tests for this guide.</p></details>
  <details><summary>Should I use a dedicated IP address?</summary><p>Not automatically. A dedicated IP adds reputation management responsibilities and may not suit a low or inconsistent sending volume. Ask your email provider whether your volume and sending pattern justify one.</p></details>
  <details><summary>Does a visible unsubscribe link meet the one-click requirement?</summary><p>Not by itself for senders subject to Google's one-click requirement. Google specifies list-unsubscribe headers that support a one-click POST, as well as a clearly visible unsubscribe link in the message body. Ask your email platform whether it enables both for your sending configuration.</p></details>
  </div>
 
  <h2 id="sources">Official sources</h2>
- <p>Google's sender guidelines, FAQ, and Apple's Mail Privacy Protection information checked December 21, 2026. Yahoo guidance was checked November 27. Requirements can change; confirm them before large campaigns.</p>
+ <p>Google and Yahoo sender requirements and Apple's Mail Privacy Protection guidance checked December 16, 2026. Requirements can change; confirm them before campaigns.</p>
  <ul>
  <li><a href="https://support.google.com/mail/answer/81126?hl=en" rel="noopener" target="_blank">Google: Email sender guidelines</a></li>
- <li><a href="https://support.google.com/a/answer/14229414?hl=en" rel="noopener" target="_blank">Google: Email sender guidelines FAQ</a></li>
- <li><a href="https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/" rel="noopener" target="_blank">Apple: Mail Privacy Protection and privacy</a></li>
+ <li><a href="https://support.google.com/mail/answer/14229414?hl=en" rel="noopener" target="_blank">Google: Email sender guidelines FAQ</a></li>
  <li><a href="https://senders.yahooinc.com/best-practices/" rel="noopener" target="_blank">Yahoo: Sender requirements and best practices</a></li>
+ <li><a href="https://support.apple.com/en-euro/guide/mail/mlhlp1205/mac" rel="noopener" target="_blank">Apple: Protect email privacy in Mail on Mac</a></li>
  </ul>
  <AuthorBio />
     </article>

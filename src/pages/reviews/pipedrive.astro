@@ -1,20 +1,20 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
-import VerdictBox from "../../components/VerdictBox.astro";
 
-const title = "Pipedrive Review: Features & Pricing";
-const description = "See how Pipedrive handles sales pipelines, automations, AI features, and add-ons. Review current seat pricing, limitations, and alternatives.";
+const title = "Pipedrive Review (2027): Pipeline Tools and Add-On Costs";
+const description = "Pipedrive suits sales-led teams; annual plans start at $14 per seat monthly, but campaigns and visitor tracking cost extra. Compare plans.";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
       "headline": "Pipedrive Review: Features, Pricing, Pros and Cons",
-      "description": "My Pipedrive review for 2026: the visual pipeline, automations, Nova and AI Sales Assistant, add-ons, real pricing from $14 per seat, pros, cons and alternatives.",
+      "description": "My Pipedrive review: the visual pipeline, automations, Nova and AI Sales Assistant, add-ons, real pricing from $14 per seat, pros, cons and alternatives.",
       "url": "https://martech.blog/reviews/pipedrive/",
       "mainEntityOfPage": "https://martech.blog/reviews/pipedrive/",
       "datePublished": "2026-11-18",
@@ -153,14 +153,14 @@ const structuredData = {
   <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Pipedrive Review</span></nav>
     <span class="eyebrow">CRM review</span>
-    <h1>Pipedrive Review: Features, Pricing, Pros and Cons</h1>
-    <ArticleByline structuredData={structuredData}><span>Pipedrive plan prices checked: December 20, 2026</span></ArticleByline>
+    <h1>Pipedrive Review (2027): Pipeline Tools and Add-On Costs</h1>
+    <ArticleByline structuredData={structuredData}><span>Pricing last verified: November 2026</span></ArticleByline>
     <p class="lead">Pipedrive is a sales CRM built around a visual deal pipeline. It suits small sales teams that want to track opportunities and follow-ups without paying for a broader marketing suite. Compare add-ons and higher-tier limits before choosing a plan.</p>
 
 
     <p><a href="#methodology">How this review was researched</a></p>
   </div>
-  <ReviewHeroAside title={title} score="8.7" checked="Pipedrive plan prices checked: December 20, 2026" pricingUrl="https://www.pipedrive.com/en/pricing" />
+  <ReviewHeroAside title={title} score="8.7" checked="Pricing last verified: November 2026" pricingUrl="https://www.pipedrive.com/en/pricing" />
   </div>
 </section>
 
@@ -179,23 +179,15 @@ const structuredData = {
   <article class="article prose">
     <p><strong>Is Pipedrive worth it?</strong> It can fit sales-led teams that want a visual pipeline and straightforward follow-up management. Annual plans start at $14 per seat per month. There is no free plan; email campaigns and website visitor tracking require paid add-ons. I score Pipedrive <strong>8.7 out of 10</strong>.</p>
 
-    <VerdictBox items={[
-      { term: "Best suited for", description: "Sales teams looking for a visual pipeline and follow-up tools." },
-      { term: "Watch out for", description: "No free plan; email campaigns and visitor tracking cost extra." },
-      { term: "Strong alternatives", description: "HubSpot, ActiveCampaign, Salesforce and Zoho CRM." },
-      { term: "Starting price", description: "$14 per seat per month equivalent, billed annually; checked December 20, 2026." }
-    ]} />
-
     <h2 id="verdict">Quick verdict</h2>
-    <div class="callout">
-      <p><strong>My score: 8.7 / 10</strong></p>
-      <p><strong>Best for:</strong> small and midsize sales teams, agencies and service businesses that sell through a clear pipeline and want less admin, not more features.</p>
-      <p><strong>Skip it if:</strong> you need a free CRM, your growth depends on email marketing and automation, or you run a large sales organization with complex territories and approvals.</p>
-      <p><strong>Price:</strong> four plans from US$168 to US$828 per seat per year on annual billing ($14 to $69 per seat per month). 14 day free trial, no credit card. Plan prices checked December 20, 2026.</p>
-      <p><a class="btn btn--primary" href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Check Pipedrive plans and trial terms</a> <a class="btn btn--ghost" href="#pricing">Jump to my pricing breakdown</a></p>
-    </div>
+    <div class="verdict-box"><dl>
+<div class="verdict-box__item"><dt>My score:</dt><dd>8.7 / 10</dd></div>
+<div class="verdict-box__item"><dt>Best for:</dt><dd>small and midsize sales teams, agencies and service businesses that sell through a clear pipeline and want less admin, not more features.</dd></div>
+<div class="verdict-box__item"><dt>Skip it if:</dt><dd>you need a free CRM, your growth depends on email marketing and automation, or you run a large sales organization with complex territories and approvals.</dd></div>
+<div class="verdict-box__item"><dt>Price:</dt><dd>four plans from US$168 to US$828 per seat per year on annual billing ($14 to $69 per seat per month). 14 day free trial, no credit card. Plan prices checked December 20, 2026.</dd></div>
+</dl><p><a class="btn btn--primary" href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Check Pipedrive plans and trial terms</a> <a class="btn btn--ghost" href="#pricing">Jump to my pricing breakdown</a></p></div>
 
-    <p>Pipedrive's score uses the same weighted criteria as my other CRM reviews. The <a href="/best-tools/crm-software/">CRM guide</a> compares options without numerical scores.</p>
+    <p>Pipedrive's score uses the same weighted criteria as my other CRM reviews and <a href="/best-tools/crm-software/">CRM guide</a>.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Criteria</th><th scope="col">Weight</th><th scope="col">Score</th><th scope="col">Why</th></tr></thead>
       <tbody>
@@ -216,7 +208,8 @@ const structuredData = {
     <p>Pipedrive centers on the sales pipeline, with add-ons for teams that need other functions. Check whether the plan and add-ons cover your work before deciding that a focused CRM will cost less.</p>
 
     <h2 id="features">Key features</h2>
-    <p>Plan details come from Pipedrive's official pricing page and help center, checked November 2026.</p>
+    <p>Plan details come from Pipedrive's official pricing page and help center, checked November.</p>
+    <ReviewVisual slug="pipedrive" variant="features" />
 
     <h3 id="pipeline">Pipeline view</h3>
     <p>The pipeline view is why people choose Pipedrive. It is a visual board of your deals, grouped by stage, with the value of each stage added up at the top. You can see at a glance where money is stuck and which deals need attention.</p>
@@ -289,25 +282,9 @@ const structuredData = {
 
     <h2 id="pricing">Pipedrive pricing</h2>
     <div class="callout"><p>Compare your seat and add-on quotes over three years with the <a href="/tools/crm-cost-calculator/">CRM cost calculator</a>.</p></div>
-    <p>Pipedrive publishes its plan prices. The US-dollar, per-seat annual prices below were checked on its official pricing page on <strong>December 20, 2026</strong>. Your location sets the billing currency; confirm taxes, terms, and your quote on the <a href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Pipedrive pricing page</a> before you buy.</p>
+    <p>Pipedrive is one of the few CRMs that publishes every plan price, and that deserves credit. All prices below are in US dollars, per seat and from Pipedrive's official pricing page. <strong>Plan prices checked December 20, 2026.</strong> Prices exclude VAT, and your location sets the billing currency, so confirm on the <a href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Pipedrive pricing page</a> before you buy.</p>
+    <ReviewVisual slug="pipedrive" variant="decision" />
 
-    <section class="monthly-costs" aria-labelledby="pipedrive-plan-costs">
-      <h3 id="pipedrive-plan-costs">Monthly equivalent per seat</h3>
-      <p>Annual billing; prices checked December 20, 2026. Taxes and add-ons are not included.</p>
-      <ul>
-        {[
-          { label: "Lite", amount: 14 },
-          { label: "Growth", amount: 24 },
-          { label: "Premium", amount: 49 },
-          { label: "Ultimate", amount: 69 }
-        ].map(({ label, amount }) => (
-          <li>
-            <div class="monthly-costs__label"><span>{label}</span><strong>${amount} / month</strong></div>
-            <div class="monthly-costs__track" aria-hidden="true"><span style={`width: ${amount / 69 * 100}%`}></span></div>
-          </li>
-        ))}
-      </ul>
-    </section>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Plan</th><th scope="col">Billed annually</th><th scope="col">Per seat per month equivalent</th><th scope="col">Best for</th></tr></thead>
       <tbody>
@@ -322,7 +299,7 @@ const structuredData = {
     <p>Lite gives you the visual pipeline, leads, deals, contacts, calendar, AI report creation, data import and the 500+ integrations. Nova meeting intelligence is included too. What you don't get is automation, sequences or full email sync. Lite is fine for one person keeping deals organized. For a team, it feels limited fast.</p>
 
     <h3 id="plan-growth">Growth</h3>
-    <p>Growth is the plan I recommend for many small sales teams. It adds full Gmail, Outlook or company email sync, bulk email with open and click tracking, automations, sequences, subscriptions, forecast reports, a meeting scheduler and the contacts timeline. At the checked annual rate of $24 per seat per month, assess whether those features are worth the cost for your team.</p>
+    <p>Growth is the plan I recommend for most small sales teams. It adds full Gmail, Outlook or company email sync, bulk email with open and click tracking, automations, sequences, subscriptions, forecast reports, a meeting scheduler and the contacts timeline. At $24 per seat per month on annual billing when checked, compare its cost with the workflows your team needs.</p>
 
     <h3 id="plan-premium">Premium</h3>
     <p>Premium is Pipedrive's most popular plan, and for teams with inbound leads it is often the best value. It includes LeadBooster, Projects and Smart Docs, which would otherwise be add-ons. It also adds custom scoring, company data enrichment, AI email writing and summaries, shared team inboxes, contracts with eSignatures, formula fields, flexible permissions and phone support for admins. If you would buy LeadBooster and Smart Docs on Growth anyway, do the math. Premium may cost less.</p>
@@ -352,9 +329,7 @@ const structuredData = {
       </tbody></table></div>
     <p>Compare that with an all in one platform where Professional plans carry onboarding fees and contact based pricing, and Pipedrive looks very reasonable. Add Campaigns or Web Visitors and the gap narrows, so price your full stack before you decide.</p>
 
-    <div class="pros-cons">
-    <section class="pros-cons__pros">
-    <h2 id="pros"><span aria-hidden="true">+</span> Pros</h2>
+    <div class="pros-cons"><section class="pros-cons__pros"><h2 id="pros">Pros</h2>
     <ul>
       <li><strong>Visual pipeline.</strong> Reps can see deals by stage and record the next activity.</li>
       <li><strong>Transparent pricing.</strong> Every plan price is published, with no mandatory onboarding fee.</li>
@@ -364,11 +339,7 @@ const structuredData = {
       <li><strong>Premium is a good bundle.</strong> LeadBooster, Projects and Smart Docs are included, which covers lead capture to delivery.</li>
       <li><strong>Big ecosystem for a focused tool.</strong> 500+ integrations and a solid API.</li>
       <li><strong>Around the clock chat support</strong> for every customer.</li>
-    </ul>
-
-    </section>
-    <section class="pros-cons__cons">
-    <h2 id="cons"><span aria-hidden="true">−</span> Cons and trade-offs</h2>
+    </ul></section><section class="pros-cons__cons"><h2 id="cons">Cons</h2>
     <ul>
       <li><strong>No free plan.</strong> You get 14 days to decide, while HubSpot, Salesforce and Zoho all list free options.</li>
       <li><strong>Lite has limits.</strong> Teams needing automation, sequences or full email sync should check a higher plan.</li>
@@ -378,9 +349,7 @@ const structuredData = {
       <li><strong>Some AI is still beta.</strong> Sales Assistant, AI email summaries and suggested replies carry beta labels.</li>
       <li><strong>Phone support only on Premium and Ultimate.</strong> Lite and Growth customers rely on chat and email.</li>
       <li><strong>Not built for complex enterprises.</strong> Deep customization, territories and approval chains are Salesforce territory.</li>
-    </ul>
-    </section>
-    </div>
+    </ul></section></div>
 
     <h2 id="best-for">Who Pipedrive is best for</h2>
     <h3>Pipedrive is a great fit if you are</h3>
@@ -407,7 +376,7 @@ const structuredData = {
     </ul>
 
     <h2 id="alternatives">Pipedrive alternatives</h2>
-    <p>Pipedrive buyers often compare these alternatives. Starting prices come from each vendor's official pricing page and match my <a href="/best-tools/crm-software/">CRM buying guide</a>. Checked November 2026.</p>
+    <p>Pipedrive buyers often compare these alternatives. Starting prices come from each vendor's official pricing page and match my <a href="/best-tools/crm-software/">CRM buying guide</a>. Checked November; Freshsales' listed price and trial were rechecked December 16.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Free plan</th><th scope="col">Starting price</th></tr></thead>
       <tbody>
@@ -416,32 +385,32 @@ const structuredData = {
         <tr><td>Salesforce</td><td>Large or complex sales teams</td><td>Yes, Free Suite</td><td>Starter Suite $25/user/mo</td></tr>
         <tr><td>ActiveCampaign</td><td>Email marketing and automation</td><td>No</td><td>Starter from $15/mo for 1,000 contacts</td></tr>
         <tr><td>Zoho CRM</td><td>Low cost CRM with deep customization</td><td>Yes, up to 3 users</td><td><a href="https://www.zoho.com/crm/zohocrm-pricing.html" rel="noopener" target="_blank">See Zoho pricing</a></td></tr>
-        <tr><td>Freshsales</td><td>Built in calling and chat</td><td>No, 21 day trial</td><td>Growth $9/user/mo</td></tr>
+        <tr><td>Freshsales</td><td>Built in calling and chat</td><td>No free plan listed; 14-day trial</td><td>Growth $9/user/mo</td></tr>
       </tbody></table></div>
 
     <h3 id="alt-hubspot">HubSpot</h3>
     <p>HubSpot is the alternative most Pipedrive buyers consider first. It has a genuinely useful free CRM for up to 2 users and a low cost Starter plan that covers marketing, sales and service. Sales Hub Professional costs $90 per seat per month billed annually, plus a one time $1,500 onboarding fee.</p>
-    <p>Choose HubSpot if marketing and sales need to share one record and you want room to grow into automation. Choose Pipedrive if you only need a sales pipeline and want lower per seat costs. Read my full <a href="/reviews/hubspot/">HubSpot review</a>.</p>
+    <p>Choose HubSpot if marketing and sales need to share one record and you want room to grow into automation. Choose Pipedrive if you only need a sales pipeline and want lower per seat costs. Read my <a href="/reviews/hubspot/">HubSpot review</a> and <a href="/comparisons/pipedrive-vs-hubspot/">Pipedrive vs HubSpot comparison</a>.</p>
 
     <h3 id="alt-salesforce">Salesforce</h3>
-    <p>Salesforce scores <strong>8.9 out of 10</strong> in my Salesforce review, just ahead of Pipedrive, because of its extensive customization options. Its pricing page lists a Free Suite, Starter Suite at $25 per user per month and Pro Suite at $100 per user per month billed annually, with Sales Cloud editions called Core ($195), Advanced ($395) and Max ($550) per user per month billed annually.</p>
+    <p>Salesforce scores <strong>8.9 out of 10</strong> in my CRM guide, just ahead of Pipedrive, because nothing else can be shaped as deeply around your process. Its pricing page lists a Free Suite, Starter Suite at $25 per user per month and Pro Suite at $100 per user per month billed annually, with Sales Cloud editions called Core ($195), Advanced ($395) and Max ($550) per user per month billed annually.</p>
     <p>Pick Salesforce if you have complex territories, custom objects and an admin to run it. Pick Pipedrive if you want reps selling on day one. Read my <a href="/reviews/salesforce/">Salesforce review</a> and my <a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce comparison</a>.</p>
 
     <h3 id="alt-activecampaign">ActiveCampaign</h3>
     <p>ActiveCampaign is a marketing automation platform first and a CRM second, and I score it <strong>8.5 out of 10</strong>. Its Starter plan starts at $15 a month</p>
-    <p>Pick ActiveCampaign if email automation drives your revenue and your sales process is light. Pick Pipedrive if selling is the main job and email is secondary. Some teams run both and connect them. Read my <a href="/reviews/activecampaign/">ActiveCampaign review</a>, <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>, or <a href="/comparisons/pipedrive-vs-hubspot/">Pipedrive vs HubSpot</a>.</p>
+    <p>Pick ActiveCampaign if email automation drives your revenue and your sales process is light. Pick Pipedrive if selling is the main job and email is secondary. Some teams run both and connect them. Read my <a href="/reviews/activecampaign/">ActiveCampaign review</a> and <a href="/comparisons/activecampaign-vs-hubspot/">ActiveCampaign vs HubSpot</a>.</p>
 
     <h3 id="alt-zoho">Zoho CRM and Freshsales</h3>
-    <p>Zoho CRM gives you more customization per dollar than almost anything else, and it is free for up to 3 users. The interface is busier than Pipedrive's, so expect a longer learning curve. Freshsales starts at $9 per user per month on its Growth plan and includes calling and chat from the cheapest plan, with a 21 day trial.</p>
+    <p>Zoho CRM gives you more customization per dollar than almost anything else, and it is free for up to 3 users. The interface is busier than Pipedrive's, so expect a longer learning curve. Freshsales starts at $9 per user per month billed annually on its Growth plan and includes calling and chat from the cheapest plan, with a 14-day trial.</p>
     <p>Both are worth a look if budget is your main constraint. You can compare them all in my <a href="/best-tools/crm-software/">best CRM software</a> guide, browse the <a href="/best-tools/">best tools hub</a> or see my <a href="/comparisons/">comparisons hub</a> for head to heads.</p>
 
     <h2 id="methodology">Why trust this review</h2>
     <EvaluationCallout />
-    <p>I used the scoring framework described on my <a href="/about/#research-process">research process page</a> for this review. I:</p>
+    <p>I review every CRM with the same process and the same scoring framework, described on my <a href="/about/#research-process">research process page</a>. For this review I:</p>
     <ol class="steps">
       <li><strong>Defined the buyer.</strong> Small and midsize sales led teams choosing a CRM their reps will adopt.</li>
       <li><strong>Considered core workflows</strong> for buyers to assess: importing contacts, building a pipeline, creating an automation and a sequence, capturing a lead and building a report.</li>
-      <li><strong>Verified pricing, limits and plan features</strong> against Pipedrive's official pricing page and help center articles, in November 2026.</li>
+      <li><strong>Verified pricing, limits and plan features</strong> against Pipedrive's official pricing page and help center articles, in November.</li>
       <li><strong>Compared Pipedrive with realistic alternatives</strong> using each vendor's official pricing pages.</li>
       <li><strong>Scored it on my framework:</strong> features 25%, ease of use 20%, pricing and value 20%, integrations 15%, support 10% and scalability 10%.</li>
     </ol>
@@ -466,7 +435,7 @@ const structuredData = {
     <p><a class="btn btn--primary" href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Check Pipedrive plans</a> <a class="btn btn--ghost" href="/best-tools/crm-software/">Compare the best CRMs</a></p>
 
     <h2 id="sources">Sources</h2>
-    <p>Pipedrive plan prices were checked December 20, 2026; other pricing and plan details were checked in November 2026. Prices and limits change, so confirm on the vendor pages below.</p>
+    <p>Pricing checked November. Prices and limits change, so confirm on the vendor pages below.</p>
     <ul>
       <li><a href="https://www.pipedrive.com/en/pricing" rel="noopener" target="_blank">Pipedrive pricing</a>, <a href="https://support.pipedrive.com/en/article/how-does-pricing-work-in-pipedrive" rel="noopener" target="_blank">how pricing works</a>, and <a href="https://support.pipedrive.com/en/article/usage-limits-in-pipedrive" rel="noopener" target="_blank">plan limits</a></li>
       <li><a href="https://support.pipedrive.com/en/article/workflow-automation" rel="noopener" target="_blank">Automations: first steps</a></li>
@@ -482,7 +451,7 @@ const structuredData = {
     <AuthorBio />
     <h2 id="related">Related</h2>
     <div class="grid grid--3">
-      <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/crm-software/">CRM Software</a></h3><p>Compare CRM platforms by workflow, cost, and team needs.</p></article>
+      <article class="card"><span class="tag tag--guide">Buying guide</span><h3><a href="/best-tools/crm-software/">Best CRM Software</a></h3><p>My ranked shortlist of the top CRMs for every team size.</p></article>
       <article class="card"><span class="tag tag--review">Review</span><h3><a href="/reviews/hubspot/">HubSpot review</a></h3><p>Plans, pricing, pros and cons of the all in one CRM.</p></article>
       <article class="card"><span class="tag tag--compare">Comparison</span><h3><a href="/comparisons/hubspot-vs-salesforce/">HubSpot vs Salesforce</a></h3><p>Ease of use against deep customization. Which CRM fits your team?</p></article>
     </div>

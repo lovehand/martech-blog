@@ -6,8 +6,8 @@ import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/best-tools/identity-resolution-tools/";
-const title = "Identity Resolution Tools: How to Choose";
-const description = "Compare identity resolution tools by matching model, data flow, deployment, review controls, and published pricing, not by match-rate claims alone.";
+const title = "Identity Resolution Tools: Segment, Amperity & AWS";
+const description = "Compare Segment, Amperity and AWS on matching rules, data flows and pricing. Check how your team can review and correct bad matches.";
 const tocItems = [
   { id: "verdict", label: "Quick verdict" },
   { id: "comparison", label: "Compare identity resolution tools" },
@@ -36,12 +36,12 @@ const structuredData = {
   <section class="page-hero"><div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/">Best tools</a> / <span aria-current="page">Identity resolution tools</span></nav>
     <span class="eyebrow">Buyer’s guide</span>
-    <h1>Identity resolution tools: how to choose a platform</h1>
+    <h1>Identity Resolution Tools: Segment, Amperity &amp; AWS</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">Identity resolution tools connect records that may describe the same person, household, or account. Choose a tool that fits your workflow and the risks of a wrong match. A warehouse team may need configurable jobs; a CDP team may need live profiles and activation.</p>
     <EvaluationCallout />
 
-    <p>Vendor sources checked against primary docs, Dec. 3.</p>
+    <p>Documentation-based comparison, not a hands-on test. Selected vendor sources were rechecked December 16.</p>
   </div></section>
   <section class="section"><div class="container article-layout">
     <ArticleToc items={tocItems} />
@@ -61,7 +61,7 @@ const structuredData = {
           <tr><th scope="row">Twilio Segment Unify</th><td>Segment users connecting event and profile data for activation</td><td>Plan eligibility, identifier rules, merge protection, profile access</td><td>Customer Data Platform pricing is sales-led; request a quote.</td></tr>
           <tr><th scope="row">Amperity Stitch</th><td>Customer-data teams that want configurable matching and graph stewardship</td><td>Inputs, rule behavior, identity change review, warehouse and activation fit</td><td>Usage measured in Amps; quote depends on use case and services.</td></tr>
           <tr><th scope="row">LiveRamp RampID</th><td>Teams resolving known and pseudonymous IDs for collaboration, activation, or measurement</td><td>Use case eligibility, identifiers, destination coverage, permitted uses</td><td>No comparable public identity-resolution price verified; ask LiveRamp.</td></tr>
-          <tr><th scope="row">AWS Entity Resolution</th><td>AWS teams matching records held in S3/Glue workflows</td><td>Data preparation, match technique, AWS region, provider-license costs</td><td>Usage pricing per processed records; see the dated note below.</td></tr>
+          <tr><th scope="row">AWS Entity Resolution</th><td>AWS teams matching records held in S3/Glue workflows</td><td>Data preparation, match technique, processing cadence, AWS region, provider-license costs</td><td>Usage pricing per processed record; see the dated note below.</td></tr>
         </tbody>
       </table></div>
       <p>For a broader category overview, read my <a href="/blog/identity-resolution-platforms/">identity resolution platform evaluation guide</a>. If the choice is between a customer-data platform and a standalone match service, see <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs. identity resolution platforms</a>.</p>
@@ -77,18 +77,19 @@ const structuredData = {
       <p><strong>Best for:</strong> Teams using Segment who need a unified profile to support specified customer-data and activation workflows. <strong>Skip if:</strong> You need a standalone batch matching service, have not confirmed Unify’s commercial eligibility, or cannot operate the required event instrumentation and governance.</p>
 
       <h2 id="amperity">Amperity Stitch: customer-data identity graphs and review</h2>
-      <p>Amperity says Stitch compares customer data, groups related records, and assigns an Amperity ID to each profile. It supports deterministic, probabilistic, and transitive matching with configurable rules. A graph summary shows changes such as merges, splits, and new records.</p>
+      <p>Amperity says Stitch compares customer data, groups related records, and assigns an Amperity ID to each profile. It supports deterministic, probabilistic, and transitive matching with configurable rules. Its graph summary tracks changes such as merges, splits, and new profiles over 90 days.</p>
       <p>Graph-change visibility may suit teams needing ongoing stewardship. Test shared and stale identifiers and trace corrections to activation. Amperity measures usage in Amps and quotes by use case; verify sources, processing, storage, integrations, and services.</p>
       <p><strong>Best for:</strong> Customer-data teams that need configurable identity rules and visibility into graph changes. <strong>Skip if:</strong> You only need a small, occasional deduplication job or lack an owner for data quality and match stewardship. See the <a href="/reviews/amperity/">Amperity review</a>.</p>
 
       <h2 id="liveramp">LiveRamp RampID: pseudonymous resolution for activation and measurement</h2>
       <p>LiveRamp describes RampID as a pseudonymous, person-based identifier that connects known and pseudonymous IDs. It supports digital, mobile, and connected-TV uses. Its documented methods include an API, cloud resolution, mapping files, local encoding, and identity-envelope decryption for eligible customers.</p>
       <p>Confirm identifiers, partners, destinations, and permitted uses. LiveRamp says it prioritizes precision over reach; that is vendor positioning, not a measured result on your data. No standard RampID price was verified; request an itemized quote and correction details.</p>
-      <p><strong>Best for:</strong> Organizations with a defined cross-channel activation or measurement need that fits LiveRamp’s identity products and partner ecosystem. <strong>Skip if:</strong> You need only first-party record deduplication or cannot establish permitted use and destination controls. Read the <a href="/reviews/liveramp/">LiveRamp RampID review</a> or compare <a href="/comparisons/liveramp-alternatives/">LiveRamp alternatives</a>.</p>
+      <p><strong>Best for:</strong> Organizations with a defined cross-channel activation or measurement need that fits LiveRamp’s identity products and partner ecosystem. <strong>Skip if:</strong> You need only first-party record deduplication or cannot establish permitted use and destination controls. Read the <a href="/reviews/liveramp/">LiveRamp RampID review</a>.</p>
 
       <h2 id="aws">AWS Entity Resolution: matching workflows in an AWS data stack</h2>
       <p>AWS Entity Resolution supports rule-based, machine-learning, and provider matching. Prepare inputs with Glue tables and schema mappings. Workflows can write results to S3. Rule groups include a rule number; machine-learning groups include confidence scores.</p>
       <p>Shortlist it if your data team already uses AWS. It is not a complete CDP, so your team still manages schemas, access, downstream connections, and review. AWS lists prices of $0.25 per 1,000 records for rule-based or machine-learning matching, and $0.10 for provider matching. Provider licenses and other AWS services cost extra. See the <a href="/reviews/aws-entity-resolution/">AWS Entity Resolution review</a>.</p>
+      <p>AWS says its ML model cannot compare hashed input data. Its <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html">ML workflow guide</a> describes automatic incremental processing, but its <a href="https://aws.amazon.com/entity-resolution/pricing/">pricing page</a> says it is unavailable for ML. Confirm input requirements, processing cadence, availability, and billing with AWS before designing the workflow.</p>
       <p><strong>Best for:</strong> Data teams that can build and govern matching pipelines on AWS. <strong>Skip if:</strong> Marketers expect a ready-to-use profile interface, turnkey campaign activation, or vendor-managed data stewardship.</p>
 
       <h2 id="selection">Choose a tool by the workflow you must support</h2>
@@ -122,12 +123,12 @@ const structuredData = {
       <p>Compare vendor outputs with independently reviewed matches and non-matches from your own representative data. Track false joins, missed links, review effort, and the time and impact of correcting errors.</p>
 
       <h2 id="sources">Sources and review date</h2>
-      <p>I checked vendor documentation and pricing on December 3. Recheck terms before buying. Review this guide by March 3, 2027.</p>
+      <p>I checked vendor documentation and pricing on December 3. On December 16, I rechecked selected product documentation for all four providers and pricing sources for Twilio, Amperity, and AWS. Individual contracts, coverage, integrations, and product behavior were not tested. Recheck terms before buying. Review this guide by March 16, 2027.</p>
       <ul>
         <li><a href="https://www.twilio.com/docs/segment/unify/identity-resolution.md" rel="noopener noreferrer">Twilio Segment Identity Resolution</a> and <a href="https://www.twilio.com/en-us/pricing/customer-data" rel="noopener noreferrer">customer data pricing</a></li>
         <li><a href="https://docs.amperity.com/user/stitch_results.html" rel="noopener noreferrer">Amperity Stitch results</a> and <a href="https://amperity.com/pricing" rel="noopener noreferrer">pricing</a></li>
         <li><a href="https://docs.liveramp.com/identity/en/rampid-identity-resolution.html" rel="noopener noreferrer">LiveRamp RampID resolution</a> and <a href="https://docs.liveramp.com/identity/en/rampid-methodology.html" rel="noopener noreferrer">methodology</a></li>
-        <li><a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a> and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">pricing</a></li>
+        <li><a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html" rel="noopener noreferrer">AWS Entity Resolution service guide</a>, <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/create-matching-workflow-ml.html" rel="noopener noreferrer">ML workflow guide</a>, and <a href="https://aws.amazon.com/entity-resolution/pricing/" rel="noopener noreferrer">pricing</a></li>
       </ul>
       <p>Related reading: <a href="/best-tools/identity-resolution-services/">identity resolution services</a>, my <a href="/tools/identity-resolution-stack-estimator/">stack estimator</a>, and <a href="/blog/identity-resolution-platforms/">platform evaluation</a>.</p>
     <AuthorBio />

@@ -6,8 +6,8 @@ import test from "node:test";
 const page = (...parts: string[]) => readFileSync(join("dist", ...parts, "index.html"), "utf8");
 
 test("software evaluations disclose the evidence and scoring limits", () => {
-  assert.match(page("reviews"), /Some reviews use a scoring framework; others are unscored/);
-  assert.match(page("best-tools"), /Not every guide assigns scores or ranks products/);
+  assert.match(page("reviews"), /Some research pages remain unscored/);
+  assert.match(page("best-tools"), /Not every guide ranks products or assigns a score/);
   for (const section of ["reviews", "comparisons", "best-tools"]) {
     for (const entry of readdirSync(join("dist", section), { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
@@ -20,13 +20,13 @@ test("software evaluations disclose the evidence and scoring limits", () => {
   for (const slug of ["activecampaign", "hubspot", "pipedrive", "salesforce", "semrush"]) {
     const html = page("reviews", slug);
     assert.doesNotMatch(html, /Walked through the core workflows/);
-    assert.match(html, /Considered core (?:setup )?workflows/);
+    assert.match(html, /Considered core (?:setup )?(?:workflows|needs)/);
   }
 });
 
 test("ActiveCampaign AI credit details match the visible FAQ and structured data", () => {
   const html = page("reviews", "activecampaign");
-  assert.match(html, /10 credits per month on Starter, 50 on Plus, and 500 on Pro and Enterprise/);
+  assert.match(html, /10 a month on Starter, 50 on Plus and 500 each on Pro and Enterprise/);
   assert.match(html, /contacts skip AI Action Library steps/);
   assert.doesNotMatch(html, /500 credits\/mo on every plan|Every plan includes 500 AI credits/);
 
@@ -34,15 +34,15 @@ test("ActiveCampaign AI credit details match the visible FAQ and structured data
   const nodes = scripts.flatMap((script) => JSON.parse(script[1])["@graph"]);
   const faq = nodes.find((node: { "@type"?: string }) => node["@type"] === "FAQPage");
   const answer = faq.mainEntity.find((entry: { name?: string }) => entry.name === "What is Active Intelligence?").acceptedAnswer.text;
-  assert.match(answer, /Starter includes 10 AI credits per month, Plus 50, and Pro and Enterprise 500 each/);
+  assert.match(answer, /Starter includes 10 AI credits a month, Plus 50, and Pro and Enterprise 500 each/);
   assert.ok(html.includes(answer));
 });
 
 test("Pipedrive annual plan prices match the visible FAQ, schema, and examples", () => {
   const html = page("reviews", "pipedrive");
   assert.match(html, /US\$288 \(Growth\), US\$588 \(Premium\) and US\$828 \(Ultimate\)/);
-  assert.match(html, /5 sellers on Growth, annual billing<\/td><td>\$120<\/td><td>\$1,440/);
-  assert.match(html, /10 sellers on Premium[^<]*<\/td><td>\$490<\/td><td>\$5,880/);
+  assert.match(html, /5 sellers on Growth, annual billing<\/td><td[^>]*>\$120<\/td><td[^>]*>\$1,440/);
+  assert.match(html, /10 sellers on Premium[^<]*<\/td><td[^>]*>\$490<\/td><td[^>]*>\$5,880/);
   const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap((script) => JSON.parse(script[1])["@graph"]);
   const faq = nodes.find((node: { "@type"?: string }) => node["@type"] === "FAQPage");
@@ -90,11 +90,11 @@ test("email buying guides distinguish Mailchimp workflow steps and link to the K
 
 test("Klaviyo buying guides include the Email plan's mobile and Composer allowances", () => {
   const email = page("best-tools", "email-marketing");
-  assert.match(email, /lists \$5 of mobile messages per month on both Free and Email/);
-  assert.match(email, /lists \$10 of Composer usage per month on Free and Email/);
+  assert.match(email, /lists \$5 of mobile messages per month on every plan/);
+  assert.match(email, /Free and Email plans include \$10 of Composer usage a month/);
   assert.doesNotMatch(email, /It is an add-on on paid plans/);
   const automation = page("best-tools", "marketing-automation");
-  assert.match(automation, /Includes \$5 of mobile messages per month/);
+  assert.match(automation, /Includes \$5 of mobile messages a month/);
   assert.doesNotMatch(automation, /SMS and MMS are an add-on on paid plans/);
   const review = page("reviews", "klaviyo");
   assert.match(review, /lists \$5 in monthly mobile messages on every plan/);
@@ -148,8 +148,8 @@ test("restored reviews retain discovery links and do not claim unconfirmed produ
   }
   for (const slug of ["webflow", "thinkific"]) {
     const html = page("reviews", slug);
-    assert.match(html, /Earlier firsthand-testing claims could not be verified/);
-    assert.match(html, /rather than a verified hands-on product test/);
+    assert.match(html, /no records of a hands-on test for this article/);
+    assert.match(html, /not (?:test results|observations from an independent product test)/);
     assert.doesNotMatch(html, /What did the original test involve\?|three weeks building a marketing site|built two courses|course-building experience/);
   }
 });

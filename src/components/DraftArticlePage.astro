@@ -1,0 +1,77 @@
+---
+import ArticleByline from "./ArticleByline.astro";
+import ArticleToc from "./ArticleToc.astro";
+import AuthorBio from "./AuthorBio.astro";
+import EvaluationCallout from "./EvaluationCallout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { DraftPreview } from "../lib/draft-previews";
+
+interface Props {
+  draft: DraftPreview;
+}
+
+const { draft } = Astro.props;
+const sectionLabel = draft.section === "blog" ? "Guides" : "Best tools";
+const sectionPath = `/${draft.section}/`;
+const isLocalPreview = import.meta.env.DEV || !draft.publicationReady;
+const isHeldPreview = !draft.publicationReady;
+const formattedDraftDate = new Date(`${draft.draftUpdated}T00:00:00Z`).toLocaleDateString("en-US", {
+  timeZone: "UTC",
+  year: "numeric",
+  month: "long",
+  day: "numeric"
+});
+---
+
+<BaseLayout
+  title={draft.title}
+  description={draft.description}
+  canonical={!isLocalPreview ? draft.canonical : undefined}
+  openGraphType={isLocalPreview ? "website" : "article"}
+  structuredData={draft.structuredData}
+  draftPreview={isLocalPreview}
+>
+  {isHeldPreview && draft.holdReason && (
+    <aside class="container callout" aria-label="Editorial hold">
+      <strong>Editorial hold:</strong> {draft.holdReason}
+    </aside>
+  )}
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href={sectionPath}>{sectionLabel}</a> / <span aria-current="page">{draft.h1}</span>
+      </nav>
+      <span class="eyebrow">{isLocalPreview ? "Local draft preview" : sectionLabel === "Guides" ? "Guide" : "Buying guide"}</span>
+      <h1>{draft.h1}</h1>
+      <ArticleByline structuredData={draft.structuredData}>
+        {isLocalPreview && (
+          <>
+            <span>Draft updated: <time datetime={draft.draftUpdated}>{formattedDraftDate}</time></span>
+            <span>This page is an unpublished draft preview.</span>
+          </>
+        )}
+      </ArticleByline>
+      {draft.leadHtml && <p class="lead" set:html={draft.leadHtml} />}
+      {draft.section === "best-tools" && <EvaluationCallout />}
+    </div>
+  </section>
+
+  <div class="container article-layout article-layout--with-toc">
+    <ArticleToc />
+    <div class="article-content-column">
+      <article class="article prose" set:html={draft.contentHtml}></article>
+      <AuthorBio />
+    </div>
+  </div>
+
+  {import.meta.env.DEV && isHeldPreview && draft.reviewNotes.length > 0 && (
+    <div class="container article-layout article-layout--single">
+      <details class="callout">
+        <summary>Editorial notes for local review</summary>
+        {draft.reviewNotes.map((note) => <pre>{note}</pre>)}
+      </details>
+    </div>
+  )}
+
+</BaseLayout>

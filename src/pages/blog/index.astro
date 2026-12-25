@@ -5,8 +5,10 @@ import HubFilter from "../../components/HubFilter.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import { hubCategory } from "../../lib/hub-categories";
 import HubTrustLine from "../../components/HubTrustLine.astro";
+import { getDraftPreviews } from "../../lib/draft-previews";
 
-const updated = "2026-12-21";
+const updated = "2026-12-23";
+const publishableGuides = (await getDraftPreviews("blog")).filter((draft) => draft.publicationReady);
 const introduction = "Use these marketing software and operations guides to plan a CRM rollout, prepare an email campaign, write useful content, and check your reporting. Start with the task you need to finish, then use the full directory to explore related topics.";
 const startingGuides = [
  { name: "CRM implementation checklist", path: "/blog/crm-implementation-checklist/", task: "Rolling out a CRM", detail: "Agree on owners, prepare records, and test the workflow before launch." },
@@ -39,8 +41,8 @@ const structuredData = {
 ---
 
 <BaseLayout
- title="Marketing Software & Operations Guides | MarTech Blog"
- description="Find practical marketing software and operations guides for CRM, email, content, search, and measurement. Explore checklists and clear research limits."
+ title="Marketing Software and Operations Guides for Your Team"
+ description="Explore practical marketing guides covering CRM, content, analytics and automation. Learn how to plan workflows and evaluate software."
  canonical="https://martech.blog/blog/"
  structuredData={structuredData}
 >
@@ -49,23 +51,22 @@ const structuredData = {
  <nav class="breadcrumbs" aria-label="Breadcrumb">
  <a href="/">Home</a> / <span aria-current="page">Guides</span>
  </nav>
- <div class="hub-hero">
- <div>
+<div class="hub-hero"><div>
  <span class="eyebrow">Guides &amp; insights</span>
- <h1>Marketing software and operations guides</h1>
+ <h1>Marketing Software and Operations Guides for Your Team</h1>
  <p class="lead">
  {introduction}
  </p>
- <HubTrustLine />
- <p class="meta">Directory updated <time datetime={updated}>December 21, 2026</time>. Individual guides have their own update dates.</p>
+    <HubTrustLine />
+ <p class="meta">Directory updated <time datetime={updated}>December 23, 2026</time>. Individual guides have their own update dates.</p>
  <nav class="hub-jump-nav" aria-label="On this page">
  <a href="#start-here">Find a starting guide</a>
- <a href="#all-guides">Browse all guides</a>
- <a href="#research">Research and corrections</a>
+<a href="#all-guides">Browse all guides</a>
+<a href="#research">Research and corrections</a>
  </nav>
- </div>
- <img class="hub-hero__image" src="/assets/images/editorial/guides-hub.svg" alt="Illustration of a bookmarked guide and checklist." width="720" height="480" decoding="async" />
- </div>
+</div>
+<img class="hub-hero__image" src="/assets/images/editorial/guides-hub.svg" alt="Illustration of a bookmarked guide and checklist." width="720" height="480" decoding="async" />
+</div>
  </div>
  </section>
 
@@ -97,7 +98,7 @@ const structuredData = {
  <p>Browse the full directory below. If you need a product shortlist, use the <a href="/best-tools/">buying guides</a>; for two named options, use the <a href="/comparisons/">software comparisons</a>.</p>
  </div>
  <HubFilter target="blog-directory" />
- <div class="grid grid--3">
+      <div class="grid grid--3">
  <article class="card" data-hub-category={hubCategory("Ecommerce marketing AI shopping agents and ecommerce")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Ecommerce marketing AI shopping agents and ecommerce")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/ai-shopping-agents-marketing/">AI shopping agents and ecommerce</a></h3><p>Prepare product data and feeds, check access, and measure observable outcomes.</p><div class="card__foot"><span>Ecommerce marketing</span><a class="link-arrow" href="/blog/ai-shopping-agents-marketing/" aria-label="Read guide: AI shopping agents and ecommerce">Read guide</a></div></article>
  <article class="card" data-hub-category={hubCategory("Paid media ChatGPT Ads vs Google Ads")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Paid media ChatGPT Ads vs Google Ads")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/chatgpt-ads-vs-google-ads/">ChatGPT Ads vs Google Ads</a></h3><p>Compare campaign access, targeting, budgets, and measurement before a paid media test.</p><div class="card__foot"><span>Paid media</span><a class="link-arrow" href="/blog/chatgpt-ads-vs-google-ads/" aria-label="Read guide: ChatGPT Ads vs Google Ads">Read guide</a></div></article>
  <article class="card" data-hub-category={hubCategory("2027 planning MarTech budget for 2027")}><div class="hub-card-head"><HubCardIcon category={hubCategory("2027 planning MarTech budget for 2027")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/martech-budget-2027/">MarTech budget for 2027</a></h3><p>Plan contracts, usage costs, staffing, and financial trade-offs.</p><div class="card__foot"><span>2027 planning</span><a class="link-arrow" href="/blog/martech-budget-2027/" aria-label="Read guide: MarTech budget for 2027">Read guide</a></div></article>
@@ -152,7 +153,7 @@ const structuredData = {
  <article class="card" data-hub-category={hubCategory("Lifecycle marketing Customer retention software")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Lifecycle marketing Customer retention software")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/customer-retention-software/">Customer retention software</a></h3><p>Choose software around the customer problem and action.</p><div class="card__foot"><span>Lifecycle marketing</span><a class="link-arrow" href="/blog/customer-retention-software/" aria-label="Read guide: Customer retention software">Read guide</a></div></article>
  <article class="card" data-hub-category={hubCategory("Marketing measurement GA4 alternatives for enterprise")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Marketing measurement GA4 alternatives for enterprise")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/ga4-alternatives-for-enterprise/">GA4 alternatives for enterprise</a></h3><p>Compare analytics tools by data control, reporting, and workload.</p><div class="card__foot"><span>Marketing measurement</span><a class="link-arrow" href="/blog/ga4-alternatives-for-enterprise/" aria-label="Read guide: GA4 alternatives for enterprise">Read guide</a></div></article>
  <article class="card" data-hub-category={hubCategory("Marketing measurement Dark social and journey analytics")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Marketing measurement Dark social and journey analytics")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/dark-social-and-journey-analytics/">Dark social and journey analytics</a></h3><p>Separate tagged, observed, and self-reported attribution.</p><div class="card__foot"><span>Marketing measurement</span><a class="link-arrow" href="/blog/dark-social-and-journey-analytics/" aria-label="Read guide: Dark social and journey analytics">Read guide</a></div></article>
- <article class="card" data-hub-category={hubCategory("MarTech strategy MarTech trends in 2026")}><div class="hub-card-head"><HubCardIcon category={hubCategory("MarTech strategy MarTech trends in 2026")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/martech-trends-2026/">MarTech trends in 2026</a></h3><p>Review practical stack decisions on AI, data, and measurement.</p><div class="card__foot"><span>MarTech strategy</span><a class="link-arrow" href="/blog/martech-trends-2026/" aria-label="Read guide: MarTech trends in 2026">Read guide</a></div></article>
+ <article class="card" data-hub-category={hubCategory("MarTech strategy MarTech trends")}><div class="hub-card-head"><HubCardIcon category={hubCategory("MarTech strategy MarTech trends")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/martech-trends/">MarTech trends</a></h3><p>Review practical stack decisions on AI, data, and measurement.</p><div class="card__foot"><span>MarTech strategy</span><a class="link-arrow" href="/blog/martech-trends/" aria-label="Read guide: MarTech trends">Read guide</a></div></article>
  <article class="card" data-hub-category={hubCategory("Marketing technology MarTech vs AdTech")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Marketing technology MarTech vs AdTech")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/martech-vs-adtech/">MarTech vs AdTech</a></h3><p>Understand the different jobs, shared data, and integration risks.</p><div class="card__foot"><span>Marketing technology</span><a class="link-arrow" href="/blog/martech-vs-adtech/" aria-label="Read guide: MarTech vs AdTech">Read guide</a></div></article>
  <article class="card" data-hub-category={hubCategory("Software buying MarTech companies and platforms")}><div class="hub-card-head"><HubCardIcon category={hubCategory("Software buying MarTech companies and platforms")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/top-martech-companies-platforms/">MarTech companies and platforms</a></h3><p>Build a vendor shortlist around the work your team needs to do.</p><div class="card__foot"><span>Software buying</span><a class="link-arrow" href="/blog/top-martech-companies-platforms/" aria-label="Read guide: MarTech companies and platforms">Read guide</a></div></article>
  <article class="card" data-hub-category={hubCategory("AI search How to rank in AI search results")}><div class="hub-card-head"><HubCardIcon category={hubCategory("AI search How to rank in AI search results")} /><span class="tag tag--guide">Guide</span></div><h3><a href="/blog/how-to-rank-in-ai-search-results/">How to rank in AI search results</a></h3><p>Apply current search fundamentals without chasing citation guarantees.</p><div class="card__foot"><span>AI search</span><a class="link-arrow" href="/blog/how-to-rank-in-ai-search-results/" aria-label="Read guide: How to rank in AI search results">Read guide</a></div></article>
@@ -330,11 +331,23 @@ const structuredData = {
  <p>See the criteria I use and how I disclose the limits of hands-on testing.</p>
  <div class="card__foot"><span>About</span><a class="link-arrow" href="/about/#research-process" aria-label="See research process: How I evaluate software">See research process</a></div>
  </article>
+ {publishableGuides.map((guide) => {
+   const category = hubCategory(`${guide.primaryKeyword} ${guide.h1}`);
+   const path = new URL(guide.canonical).pathname;
+   return (
+     <article class="card" data-hub-category={category}>
+       <div class="hub-card-head"><HubCardIcon category={category} /><span class="tag tag--guide">Guide</span></div>
+       <h3><a href={path}>{guide.h1}</a></h3>
+       <p>{guide.description}</p>
+       <div class="card__foot"><span>{category}</span><a class="link-arrow" href={path} aria-label={`Read guide: ${guide.h1}`}>Read guide</a></div>
+     </article>
+   );
+ })}
  </div>
  </div>
  </section>
 
- <section class="section hub-section--flush-top">
+ <section class="section" style="padding-top: 0">
  <div class="container">
  <div class="section__head">
  <span class="eyebrow">Marketing operations</span>
@@ -393,7 +406,6 @@ const structuredData = {
  </div>
  </div>
  </section>
-
  </div>
  <section class="section section--soft" aria-labelledby="research">
  <div class="container">

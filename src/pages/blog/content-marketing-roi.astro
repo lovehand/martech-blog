@@ -3,10 +3,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 
-const title = "Content Marketing ROI: A Practical Formula and Example";
-const description = "Estimate content marketing ROI by defining costs, separating attributable from incremental benefits, documenting assumptions, and testing timing limits.";
+const title = "Content Marketing ROI: Formula, Costs and Worked Example";
+const description = "Content ROI compares estimated benefits with program costs. Use a hypothetical calculation and examine attribution and time windows.";
 const canonical = "https://martech.blog/blog/content-marketing-roi/";
 const published = "2026-12-04";
+const modified = "2026-12-16";
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
@@ -38,7 +39,7 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / <span aria-current="page">Content marketing ROI</span></nav>
  <span class="eyebrow">Content measurement</span>
- <h1>Content marketing ROI: a practical formula and example</h1>
+ <h1>Content Marketing ROI: Formula, Costs and Worked Example</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">Content marketing ROI compares the cost of a defined content program with the financial benefit you decide to include. The arithmetic is simple; the hard part is deciding which costs and benefits belong, how to handle shared credit, and what the evidence can support. Make those assumptions visible before you calculate.</p>
 
@@ -64,6 +65,7 @@ const structuredData = {
 
  <h2 id="formula">Which ROI formula should you use?</h2>
  <p>One simple model is <strong>ROI = (estimated benefit − program cost) ÷ program cost × 100</strong>. This article treats that as a chosen accounting model, not a universal rule. State how benefit and cost are defined, which period is covered, and what alternative or baseline the calculation uses. Finance teams may have a required method for investment decisions.</p>
+ <p>The formula requires a nonzero program cost. If the cost is unknown, estimate and disclose it before calculating; if the defined cost is zero, the percentage is undefined. Report the benefit and the reason separately instead.</p>
  <p>If a program's selected benefits are $48,000 and its costs are $30,000, the net benefit under that model is $18,000. Divide $18,000 by $30,000 and multiply by 100 to get a 60% ROI. The result means only that the defined benefit exceeds the defined cost by that amount under those assumptions; it does not mean profit rose by 60% because of content.</p>
  <p>Use a consistent basis. Do not compare gross revenue on one side with fully loaded costs on the other unless that is intentional and clearly stated. Many teams instead use contribution margin or another finance-approved value that reflects relevant variable costs. A dollar of recognized revenue is not the same as a dollar of contribution or cash saved.</p>
  <p>For a multi-period program, total costs and benefits over the chosen window, and ask whether timing or discounting matters. A simple ROI percentage treats the values in its period according to the model you selected. It may not capture the time value of money, delayed benefits, renewal risk, or costs that extend beyond the measurement window. Consult finance about the organization's normal treatment.</p>
@@ -98,6 +100,13 @@ const structuredData = {
  <p>Using the simple model, the calculated amount is ($40,000 − $24,000) ÷ $24,000 × 100, or about 66.7%. Under this example's accounting choice, associated contribution exceeds the selected program costs. That is not evidence of a 66.7% causal return. The output's label should say “associated contribution model,” and the assumptions should be shown beside it.</p>
  <p>Now change one uncertain input. Suppose the organization decides that only half the associated contribution should be included as a planning estimate, not as a causal adjustment. The selected benefit becomes $20,000; net benefit is negative $4,000, and the same formula yields roughly negative 16.7%. Neither scenario is a discovered truth. The difference shows how much the conclusion depends on the benefit assumption.</p>
  <p>A useful next step is not to choose the more attractive percentage. The team should review whether its cost estimate is complete, whether the opportunity records are deduplicated, why the content was used, and whether a comparison could strengthen the incremental claim. If it cannot establish that claim, it can still use the result as an explicitly attributed or associated view while keeping other evidence visible.</p>
+ <h3>What evidence would the example need?</h3>
+ <ol>
+ <li><strong>Program cost:</strong> Keep the invoices, allocated hours, rate assumptions, and period behind the $24,000 estimate. Identify any missing costs.</li>
+ <li><strong>Opportunity records:</strong> Define what counts as content use, deduplicate the closed opportunities, and ask finance to check the contribution calculation. The $40,000 is associated value, not proven incremental value.</li>
+ <li><strong>Activity and reach:</strong> Use the <a href="https://support.google.com/webmasters/answer/7576553?hl=en">Search Console Performance report</a> for Google Search clicks and impressions, and Analytics for relevant activity if it is configured. Neither source by itself proves the content caused a sale.</li>
+ </ol>
+ <p>Record the owner, source, date range, and limitations for each input. The <a href="/blog/content-marketing-measurement/#plan">measurement plan</a> helps define those inputs before comparing results.</p>
 
  <h2 id="attribution">How do you distinguish attribution from causation?</h2>
  <p>Attribution is a rule for assigning credit across observed touchpoints. A first-touch model, last-touch model, or multi-touch model can describe a journey differently because each uses different rules. The <a href="/blog/marketing-attribution-models/">marketing attribution models guide</a> covers those choices and their limitations.</p>
@@ -133,7 +142,7 @@ const structuredData = {
  <ul>
  <li><a href="https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console">Google Search Central: Search Console and Analytics</a></li>
  <li><a href="https://support.google.com/webmasters/answer/7576553?hl=en">Google Search Console Help: Performance report</a></li>
- <li><a href="https://support.google.com/analytics/answer/9212670?hl=en">Google Analytics Help: About events</a></li>
+ <li><a href="https://support.google.com/analytics/answer/9212670?hl=en">Google Analytics Help: Overview of reports</a></li>
  </ul>
  <AuthorBio />
     </article>

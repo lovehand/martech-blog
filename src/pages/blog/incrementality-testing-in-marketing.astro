@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 
-const title = "Incrementality Testing in Marketing: A Practical Guide";
-const description = "Learn how marketing incrementality tests work, compare holdouts and geographic tests, calculate lift, and interpret uncertainty before changing budgets.";
+const title = "Incrementality Testing in Marketing: Holdouts and Lift";
+const description = "Incrementality testing estimates results beyond what would happen without marketing. Compare holdouts, calculate lift and assess uncertainty.";
 const canonical = "https://martech.blog/blog/incrementality-testing-in-marketing/";
 const structuredData = {
  "@context": "https://schema.org",
@@ -23,7 +23,7 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Incrementality testing</span></nav>
  <span class="eyebrow">Marketing measurement</span>
- <h1>Incrementality testing in marketing: a practical guide</h1>
+ <h1>Incrementality Testing in Marketing: Holdouts and Lift</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">Your campaign reports sales, but some customers may have bought anyway. An incrementality test compares an outcome with a credible estimate of what would have happened without the marketing action. Define the outcome in advance, protect the comparison, and report the uncertainty alongside the result.</p>
 
@@ -51,13 +51,11 @@ const structuredData = {
  <p>A common approach assigns eligible people randomly to a treatment group and a control group. The treatment group is eligible for the campaign; the control group is held out from it. Both groups are measured against the same outcome over the same period. If assignment and measurement are sound, the difference can estimate the effect of being assigned to the campaign under those conditions.</p>
  <p>“Eligible for a campaign” is not always the same as “saw an ad.” Some people assigned to treatment may never receive an impression. Comparing only the people who happened to see an ad with those who did not can introduce selection bias, because the two groups may differ for reasons unrelated to the campaign. Agree on the population and analysis with a qualified analyst before launch.</p>
  <p>Not every business has enough volume or control to run a useful test on every channel. A small audience, long sales cycle, shared campaign exposure, or missing outcome data can make the estimate too uncertain to support a decision. A well-designed experiment is still an estimate, not a way to see the alternate history of each individual customer.</p>
- <p>For website and product experiments, my <a href="/best-tools/cro-ab-testing-tools/">A/B testing software comparison</a> covers implementation, usage limits, and evaluation questions.</p>
 
  <h2 id="attribution">How is incrementality different from attribution?</h2>
  <p>Attribution allocates credit for recorded conversions according to a rule or model. A last-touch report, for example, gives credit to the last eligible recorded interaction. An incrementality test instead compares outcomes under different campaign conditions. The two answer different questions and can be useful together.</p>
  <p>Suppose a customer searches for a brand after hearing about it from a colleague, clicks a paid search ad, and buys. An attribution report may assign the purchase to the ad click. That record does not tell you whether the customer would have purchased through another route without the ad. A controlled test can provide evidence about the effect of offering the campaign to a population, provided the comparison is credible.</p>
  <p>Neither approach sees every influence perfectly. Attribution depends on what the system can record and match. An experiment depends on the assignment, measurement, and conditions during the test. My <a href="/blog/marketing-attribution-models/">attribution models guide</a> explains why allocated credit should not be mistaken for a causal result.</p>
- <p>Before comparing paid platforms, see the measurement and budget considerations in <a href="/blog/chatgpt-ads-vs-google-ads/">ChatGPT Ads vs Google Ads</a>.</p>
 
  <h2 id="designs">Which type of incrementality test should you use?</h2>
  <div class="table-wrap"><table>

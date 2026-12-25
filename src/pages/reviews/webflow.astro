@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
@@ -8,8 +9,8 @@ import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 const canonical = "https://martech.blog/reviews/webflow/";
-const title = "Webflow Review: Pricing, CMS and Team Fit";
-const description = "Evaluate Webflow's website builder, CMS, site plans and collaboration costs, with practical questions to test before committing.";
+const title = "Webflow Review (2027): CMS Plans and Workspace Costs";
+const description = "Webflow suits teams building CMS sites; Basic is $15/month annually but excludes CMS items. Check workspace seats and site-plan limits.";
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -28,8 +29,8 @@ const reviewTocItems = [
     "label": "Who should consider Webflow?"
   },
   {
-    "id": "how-was-this-review-researched",
-    "label": "How was this review researched?"
+    "id": "what-should-you-verify-in-a-trial",
+    "label": "What should you verify in a trial?"
   },
   {
     "id": "how-much-control-does-the-visual-builder-give-you",
@@ -88,7 +89,7 @@ const reviewTocItems = [
   <div class="container article-hero__grid"><div>
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Webflow</span></nav>
       <span class="eyebrow">Software review</span>
-      <h1>Webflow review: pricing, CMS and team fit</h1>
+      <h1>Webflow Review (2027): CMS Plans and Workspace Costs</h1>
     <ArticleByline structuredData={structuredData} />
       <p class="lead">Webflow is worth evaluating when your marketing team wants visual control over a website and a structured CMS. Check the separate site and workspace costs, publishing permissions and migration requirements before choosing it.</p>
 
@@ -96,21 +97,24 @@ const reviewTocItems = [
 
     <p><a href="#methodology">How this review was researched</a></p>
   </div>
-  <ReviewHeroAside title={title} checked="This review draws on vendor documentation checked December 17, 2026. Earlier firsthand-testing claims could not be verified and are not used in this assessment. Prices and features can change." pricingUrl="https://webflow.com/pricing" />
+  <ReviewHeroAside title={title} checked="This review draws on Webflow's published documentation and pricing checked December 21, 2026. The author has no records of a hands-on test for this article; the exercises below are recommendations for your own trial, not test results." pricingUrl="https://webflow.com/pricing" />
   </div>
 </section>
   <section class="section"><div class="container article-layout"><ArticleToc items={reviewTocItems} /><article class="article prose">
     <h2 id="who-should-consider-webflow">Who should consider Webflow?</h2>
     <div class="verdict-box" id="verdict"><dl><div class="verdict-box__item"><dt>Review summary</dt><dd><p>A team maintaining campaign pages, articles and product information may find a visual design tool and structured content useful. Webflow's paid Premium site plan includes its CMS, site search and code components. You still need people who can manage design standards, content, integrations and approvals.</p></dd></div></dl></div>
     <p>Look carefully at alternatives if your priority is the least expensive simple website, a complex application, or a particular publishing workflow that you haven't demonstrated. A visual editor doesn't eliminate the need to test accessibility, mobile layouts or tracking.</p>
-    <h2 id="how-was-this-review-researched">How was this review researched?</h2>
-    <p>This review uses published vendor materials rather than a verified hands-on product test. A design demonstration and a working content operation are different: test your own content, permissions and approval process before deciding.</p>
+    <h2 id="what-should-you-verify-in-a-trial">What should you verify in a trial?</h2>
+    <p>The vendor's documentation describes Webflow's visual builder and CMS, but the author has no records of building a site in the product for this review. Check current features and test the workflows that matter to your team before deciding.</p>
+    <p>Use a representative page with a long heading, an unfamiliar image size, a call to action and a form. Then resize it and check the reading order. These are suggested evaluation steps, not results from an independent trial.</p>
+    <p>A design demonstration and a working content operation are different things. A page may look convincing with sample copy yet struggle with a longer headline, an unfamiliar image size or the approval steps your team actually uses. Evaluate the cost and maintenance demands of your own implementation rather than generalizing from a demonstration.</p>
     <h2 id="how-much-control-does-the-visual-builder-give-you">How much control does the visual builder give you?</h2>
     <p>Webflow presents a visual way to design pages, rather than asking every editor to write page code. That can help a team discuss spacing, responsive layouts and reusable elements in the context of the page. It doesn't mean the design decisions disappear: someone still needs to understand how components, layout and content behave together.</p>
     <p>Start your evaluation with a page that is difficult enough to expose those decisions. Include a long heading, a short heading, an image with an unusual crop, a call to action and a form. Then resize the page and check the reading order. If a change to a shared element affects other pages, make sure the person making that change understands the consequences.</p>
     <p>For a team that publishes a handful of pages, this design control may be more than it needs. For a brand with many landing pages and a designer responsible for consistency, it may be valuable. The relevant comparison is not just whether you can make a page: it is who can maintain it after the person who built it moves on.</p>
     <h2 id="what-do-webflow-s-site-plans-cost">What do Webflow's site plans cost?</h2>
     <p><a href="https://webflow.com/pricing">Webflow's pricing page</a>, checked December 21, 2026, lists prices in US dollars per site before applicable taxes. Annual prices below require annual billing; do not treat them as month-to-month prices.</p>
+    <ReviewVisual slug="webflow" variant="decision" />
 
     <MonthlyCostBars title="Monthly plan costs" description={"Site-plan prices billed yearly; plan allowances differ."} items={[{"label":"Starter","amount":0,"display":"Free"},{"label":"Basic","amount":15,"display":"$15/month"},{"label":"Premium","amount":25,"display":"From $25/month"}]} />
     <div class="table-wrap"><table><thead><tr><th scope="col">Site plan</th><th scope="col">Published price</th><th scope="col">Decision point</th></tr></thead><tbody>
@@ -125,6 +129,7 @@ const reviewTocItems = [
     <p>Also distinguish a trial from a migration estimate. A free site can help you learn the interface, but a real launch may require a custom domain, a larger content library and permissions the free setup doesn't include. Check the vendor's current terms and your account rather than extrapolating from a plan name.</p>
     <h2 id="how-do-the-cms-and-team-workflows-fit-together">How do the CMS and team workflows fit together?</h2>
     <p>A CMS separates repeated content records from the templates used to display them. For example, a hypothetical marketing team could organize case studies as records with shared fields and use a consistent page design. Agree on fields, ownership and review before migrating an existing library.</p>
+    <ReviewVisual slug="webflow" variant="features" />
     <p>The published plan table lists 20,000 CMS items and 40 collections on Premium. Count items as well as collections, and check whether your planned languages, drafts and integrations affect limits. Webflow lists site search and scheduled CMS publishing in its comparison; verify the exact workflow and plan in a trial.</p>
     <p>People who design a template may not be the same people who edit copy or approve publication. Ask Webflow to demonstrate the permissions, staging and publishing controls included in your proposed workspace and site combination. Document who can change shared components and who can publish a correction.</p>
     <h3>What does a useful CMS test look like?</h3>

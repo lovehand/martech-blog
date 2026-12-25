@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
@@ -7,8 +8,8 @@ import EvaluationCallout from "../../components/EvaluationCallout.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/reviews/amperity/";
-const title = "Amperity Review: Stitch Identity Resolution and Fit";
-const description = "Review Amperity Stitch’s identity graph, matching strategies, graph-change tools, quote-based pricing, limitations, and evaluation steps.";
+const title = "Amperity Review (2027): Stitch Matching and Quote Costs";
+const description = "Amperity suits teams connecting customer records; pricing is usage-based and quote-led, while identity rules need ongoing oversight.";
 const tocItems = [
   { id: "verdict", label: "Verdict and fit" },
   { id: "stitch", label: "What Stitch does" },
@@ -38,7 +39,7 @@ const structuredData = {
   <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Amperity</span></nav>
     <span class="eyebrow">Product review</span>
-    <h1>Amperity review: Stitch identity resolution and fit</h1>
+    <h1>Amperity Review (2027): Stitch Matching and Quote Costs</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">Amperity is worth evaluating when a customer-data team needs identity resolution plus a way to inspect how profiles change. Its Stitch documentation describes deterministic, probabilistic, and transitive matching, but buyers should validate rules and correction workflows against their own records.</p>
 
@@ -64,7 +65,6 @@ const structuredData = {
         </tbody>
       </table></div>
       <p>Compare alternatives in my <a href="/best-tools/identity-resolution-tools/">identity resolution tools guide</a>, or browse the broader <a href="/best-tools/identity-resolution-services/">identity resolution services guide</a>.</p>
-      <p>See <a href="/comparisons/amperity-vs-segment/">Amperity vs Segment</a> for a side-by-side look at identity, architecture, and pricing questions.</p>
 
       <h2 id="stitch">What does Amperity Stitch do?</h2>
       <p>Amperity says Stitch performs identity resolution. It compares records from multiple sources and groups those that belong together. Stitch creates profiles and assigns each an Amperity ID within the identity graph.</p>
@@ -74,6 +74,7 @@ const structuredData = {
 
       <h2 id="matching">How does Stitch combine matching strategies?</h2>
       <p>Amperity documents deterministic, probabilistic, and transitive matching. Its Rules Editor sets the order of matching strategies and scores pairs when a rule matches. Exact matches may receive minimum or maximum scores; fuzzy matches receive similarity scores.</p>
+    <ReviewVisual slug="amperity" variant="features" />
       <p>Transitive connections may also contribute to the identity graph. Test how each strategy affects your records.</p>
       <p>Hybrid rules may help when identifiers vary, but results depend on data and configuration. Similar names or shared phones can still connect different people.</p>
       <p>Ask how scores are calculated and validated on comparable data. Do not treat them as probability percentages without calibration evidence.</p>
@@ -91,6 +92,7 @@ const structuredData = {
 
       <h2 id="limitations">Limitations, pricing, and questions for Amperity</h2>
       <p>Public Stitch documentation does not settle whether your sources, use cases, service levels, or activation path are included in a contract. Confirm ingestion, graph cadence, rule-maintenance work, and exact scope with Amperity.</p>
+    <ReviewVisual slug="amperity" variant="decision" />
       <p>Amperity measures usage in Amps and directs buyers to sales for an estimate based on their needs. This review uses no fixed public rate.</p>
       <p>Ask for a quote that details services, usage, storage, sources, integrations, support, and implementation. It should also explain charges for additional Amps or storage.</p>
       <p>Compare quotes using the same volume, refresh schedule, and integrations. A cloud matcher may need separate engineering; a platform may include unused features.</p>

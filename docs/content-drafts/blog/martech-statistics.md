@@ -1,151 +1,211 @@
 ---
-planned_url: https://www.martech.blog/blog/martech-statistics/
+planned_url: https://martech.blog/blog/martech-statistics/
+author: Kurma Prasad
+author_profile: /author/kurma-prasad/
+draft_updated: "2026-12-23"
+editorial_components:
+  byline: "Replace draft-only byline and date with src/components/ArticleByline.astro below H1"
+  author_bio: "src/components/AuthorBio.astro after Sources"
+schema_pattern: "Use editorialGraph(); Person author, MarTech Blog Organization publisher; set datePublished and live dateModified only at publication."
 primary_keyword: martech statistics
-secondary_keywords: martech statistics; martech market size; martech spending; marketing technology statistics; martech adoption; martech stack size
-title: Martech Statistics: Market Size, Spending, and Adoption
-meta_description: Martech statistics with source, year, and context: market size, spending forecasts, stack counts, and adoption. See the numbers with their research.
-h1: Martech Statistics: Market Size, Spending, and Adoption
+secondary_keywords: martech market size; martech spending; marketing technology statistics; martech product count; martech stack size
+title: "MarTech Statistics: Spending, Product Counts and Sources"
+meta_description: "MarTech statistics describe different markets and samples. Compare spending forecasts and product counts with their sources, dates and limits."
+h1: "MarTech Statistics: Spending, Product Counts and Sources"
 internal_links:
-  - /blog/martech-budget-2027/ — "Read the martech budget 2027 draft"
-  - /blog/martech-stack-audit-checklist/ — "Read the martech stack audit checklist"
-  - /blog/martech-roi-calculation/ — "Read the martech ROI calculation guide"
-  - /best-tools/marketing-mix-modeling-tools/ — "Read the marketing mix modeling tools draft"
-overlap_risks: /blog/martech-trends-2027/ covers trend forecasts. /blog/martech-budget-2027/ covers budget planning. This page collects statistics with their sources. Link between them rather than duplicating.
+  - /blog/martech-trends/ — "Read the martech trends guide"
+  - /blog/marketing-mix-modeling-tools/ — "Explore marketing mix modeling tools"
+overlap_risks: /blog/martech-trends/ discusses trends and forecasts; /blog/martech-budget-2027/ focuses on budget decisions. This page reports dated statistics with their sources and scope, without prescribing a budget or forecasting strategy.
 sources_checked:
-  - https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025 — EMARKETER: US B2B martech spending forecast 2025 (opened via search)
-  - https://www.lxahub.com/hubfs/eBooks/State%20of%20Martech%202025/State%20of%20Martech%20%26%20Marketing%20Operations.pdf — State of Martech 2025 report (opened via search)
-  - https://www.gartner.com/en/marketing/topics/marketing-technology — Gartner Marketing Technology topic page (opened via search)
+  - "https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025 — EMARKETER: US B2B martech spending forecast 2025 (search result checked 2026-12-23; direct page returned 403)"
+  - "https://www.lxahub.com/hubfs/eBooks/State%20of%20Martech%202025/State%20of%20Martech%20%26%20Marketing%20Operations.pdf — LXA and Intent HQ: State of Martech 2025 report (checked 2026-12-23; PDF text unavailable)"
+  - "https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025 — Intent HQ: State of Martech 2025 report summary (checked 2026-12-23)"
+  - "https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report — Intent HQ: State of Martech 2025 report release (checked 2026-12-23)"
+  - "https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/ — Chiefmartec: 2026 Marketing Technology Landscape (checked 2026-12-23)"
 ---
 
-> **Editorial hold:** The text below is an unverified working draft, not publication-ready copy. Several figures use different populations or definitions, and the source-specific checks in the editorial note are incomplete.
+> **Scope note:** Market estimates, spending forecasts, respondent surveys, and product landscapes count different things. Do not combine them into one measure of company spending or stack size.
 >
-> Verified source note, December 13, 2026: [Chiefmartec's 2026 landscape](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) counted 15,505 products, up from 15,384 in its 2025 landscape. It reported 1,488 additions and 1,367 removals. This is the compiler's product landscape, not the number of tools used by a typical company.
+> Chiefmartec's [2026 marketing technology landscape](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) lists 15,505 products, up from 15,384 in 2025. It records 1,488 additions and 1,367 removals. This is a compiler's landscape, not the number of tools used by a typical company.
 
-# Martech Statistics: Market Size, Spending, and Adoption
+# MarTech Statistics: Spending, Product Counts and Sources
 
-MarTech statistics describe different things, including product counts, spending forecasts, and survey responses. They do not establish that every organization's spending or stack is growing.
+By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance Marketing & MarTech Specialist (10+ Yrs Experience)
 
-These numbers come from published reports, not from vendor marketing pages. Each figure below has a source URL, a year, and the sample or geography the source describes. When you use these numbers, check the source for its sample before you treat the figure as your own planning input.
+Draft updated: December 23, 2026
+
+Martech statistics count different things: market estimates, spending forecasts, survey answers, and product listings. None of those measures tells you how many tools your company needs or what it should spend.
+
+The figures below name their source and scope. Use them to understand the market, then compare them with your own contracts, tool inventory, and planned work.
+
+For forward-looking stack decisions, see our [MarTech trends guide](/blog/martech-trends/). This page stays focused on dated estimates, surveys, and product counts.
 
 ## How large is the martech market?
 
-Two sources estimate the martech market. The State of Martech report values the global martech and salestech market at 859 billion dollars, up from 669 billion dollars in 2023. The same report says the market grew by 27 percent over that period. The estimate combines WARC ad spend data with survey response data on marketing budget splits.
+[LXA and Intent HQ's State of Martech 2025 release](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) estimated the combined global martech and salestech market at $859 billion. The release describes a combined category, not software-only revenue or the amount companies spend on tools.
 
-EMARKETER's US B2B martech spending forecast projects US B2B martech spending to reach 13.97 billion dollars in 2027, up from a lower base in 2025. The forecast describes spending by US B2B marketers, not a global total.
+[EMARKETER's 2025 forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) projected US B2B martech spending would reach $13.97 billion in 2027. That is a forecast for one market and buyer segment, not a measured 2027 result or a global market estimate.
 
-Market size estimates are not customer counts. They are estimates of the value of the market, and they should be read as directional. Different sources use different definitions, so two market size figures should not be added together.
+These estimates answer different questions. One combines martech and salestech around the world; the other forecasts US B2B spending. Their totals cannot be added or compared as if they shared the same definition.
 
-## How much of the marketing budget is martech?
+## What does the martech product count measure?
 
-The State of Martech report says martech now represents 31.4 percent of the total marketing budget, up from 23 percent in 2021. The report also says the martech and salestech market grew at a compound annual rate of 6 percent over the past five years. The report's survey covered 201 respondents, all chief marketing officers or equivalent, from organizations with revenues of 150 million pounds or more, across North America, the UK, Europe, the Middle East and Africa, and Asia Pacific.
+[Chiefmartec's 2026 landscape](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) counted 15,505 products, compared with 15,384 in its 2025 edition. The net increase was 121 products, or 0.79%. The compiler also reported 1,488 additions and 1,367 removals during the year.
 
-The Gartner budget and utilization figures in this draft require a check against the original survey. Do not mix the spend survey's population with a separate technology survey or describe a capability-utilization measure as a share of tools.
+The small net change hides turnover. Additions and removals nearly offset each other, so a nearly flat total does not mean vendors stopped launching or leaving the market. The landscape tracks products identified by its compiler; it is not a census of every available product, a count of customers, or a measure of how many products a company uses.
 
-## How many martech tools do organizations run?
+The [same report](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) says surveyed enterprises ran an average of 62 martech tools. Its coauthor, Intent HQ, describes a global survey of 201 CMOs and senior marketing leaders. That average describes the respondent organizations, not the typical small business or the right number for your stack.
 
-The State of Martech report says the number of martech solutions has grown from about 11,000 in 2023 to over 15,000 in 2025. It also says organizations now manage an average of 62 martech tools, up from 56 in 2023. The report says 54 percent of CMOs cite integration as a top challenge. The report's sample was 201 CMO or equivalent respondents from organizations with revenues of 150 million pounds or more.
+## How much should a company spend on martech?
 
-The draft's 49 percent utilization figure must not be described as the percentage of tools actively used. Check the original Gartner survey, its measure of purchased capabilities, and its sample before quoting it.
+No market statistic can set a useful budget for an individual company. [EMARKETER's $13.97 billion forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes aggregate US B2B spending in 2027; it does not prescribe a budget share or per-company amount.
 
-## How widespread is AI adoption in marketing?
+For a planning decision, list the cost and purpose of each product: subscription, implementation, integrations, data usage, support, and internal maintenance. Compare that cost with the work the tool supports. A broad market total may show that the category is large, but it does not show whether a particular contract earns its place.
 
-SAS reports that 85 percent were actively deploying generative AI in its 2025 survey of marketers at 300 organizations worldwide. Its release does not establish the draft's separate full-integration figure; verify that claim in the original report before using it.
+## What do martech adoption surveys tell you?
 
-HubSpot's AI Trends for Marketers report surveyed 1,508 marketers across North America, Europe, Asia, and Australia, fielded February 26 to March 14, 2025. It reports that two-thirds of marketers globally, 66 percent, use AI in their role, and 74 percent of American marketers do. It also reports that 89 percent of AI users said built-in AI features increased their overall AI usage.
+An adoption survey records what its respondents say they use or plan to use. It does not show how often a tool is used, how well the workflow works, or whether the reported use produced a business result. The sample, question wording, field dates, and definition of "adoption" all affect the result.
 
-These adoption figures describe what marketers say they do, not what works. They are useful for planning because they show where teams are already spending their attention.
+This page does not use a general AI adoption percentage as a proxy for martech performance. A team evaluating an AI feature should define a task, baseline, reviewer, and success measure, then report its own pilot results. That is more useful for a buying decision than a broad survey figure.
 
 ## How should you use these numbers?
 
-The martech statistics above support three planning questions. First, is the martech budget growing, and is martech taking a larger share of it- Second, how large is the average stack, and how many tools are actually used- Third, is AI adoption broad, and is it fully integrated-
+The statistics help frame three questions: what does a market estimate include, what does a forecast project, and what population does a product or survey count represent?
 
 For budget planning, start with your own commitments and expected work. A market forecast or survey average is context, not a required budget. Review existing workflows before deciding whether a pilot is appropriate.
 
-A hypothetical team with a $20 million marketing budget should not set its MarTech budget by multiplying it by an external survey average. It should first document contracts, implementation, team capacity, and the work the tools support.
+A hypothetical team should not set its martech budget by multiplying it by an external survey average. It should first document contracts, implementation, team capacity, and the work the tools support.
 
-None of these numbers is a target for your organization. Your martech budget, stack size, and adoption should follow your team's work, not the industry average.
+None of these numbers is a target for your organization. Your martech budget and stack should follow your team's work, not the industry average.
 
 ## How the sources compare
 
-The three sources do not measure the same thing, so they cannot be compared row by row. The State of Martech report gives a global market estimate, a share of the marketing budget, and tool counts from a survey of 201 chief marketing officers or equivalent. EMARKETER's forecast gives a US B2B spending projection for 2027. Gartner's figures give utilization and high performer rates from a survey of US marketing leaders at large companies.
+The sources do not measure the same thing, so they cannot be compared row by row. The [State of Martech 2025 release](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) gives a combined-market estimate, while its coauthor [summarizes a separate survey](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) of marketing leaders. [EMARKETER's 2025 forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) projects US B2B spending for 2027. [Chiefmartec's 2026 landscape](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) counts listed products and additions or removals.
 
-When you read two martech statistics, first check the scope. Global market size is not US spending. A budget share is not a company budget. A utilization rate is not a tool count. If two numbers do not share a scope, they answer different questions.
+When you read two martech statistics, first check the scope. A global estimate is not US spending. A product listing is not a company stack. A respondent average is not an industry census. If two numbers do not share a scope, they answer different questions.
 
 A useful table to keep beside your planning work:
 
 | Source | Scope | Sample | Main figure |
 |--------|-------|--------|-------------|
-| State of Martech 2025 | Global martech and salestech market, budget share, tool counts | 201 CMO or equivalent respondents, organizations with revenues of 150 million pounds or more | Market value 859 billion dollars; martech 31.4 percent of the marketing budget; average 62 tools |
-| EMARKETER US B2B forecast 2025 | US B2B martech spending | Forecast, not a sample | 13.97 billion dollars by 2027 |
-| Gartner marketing technology | Utilization and high performer rates | Survey population and definitions require verification | Do not use the draft figures until the original report is checked |
+| [LXA and Intent HQ market estimate, 2025](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) | Combined global martech and salestech | Report estimate | $859 billion |
+| [Intent HQ and LXA survey, 2025](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) | Respondent-reported tools | Global survey of 201 CMOs and senior marketing leaders | 62 tools on average among surveyed enterprises |
+| [EMARKETER forecast 2025](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) | US B2B martech spending | Forecast, not a sample | $13.97 billion projected for 2027 |
+| [Chiefmartec landscape 2026](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) | Products listed in the compiler's landscape | Product landscape, not a company survey | 15,505 products; 1,488 additions and 1,367 removals |
 
-## What the adoption figures do not prove
+## What should you check before quoting a martech statistic?
 
-The adoption figures describe what respondents say they use, not what they measure. A respondent can report using a tool while using it only once a month. A respondent can report a workflow as automated while still doing most of the work by hand. The adoption figures are signals about intent and self report, not proof of capability.
+Check four details before repeating a figure:
 
-The utilization figures are about what organizations actually use, which is closer to a behavior measure. Still, the utilization gap does not say which tools are used, which are duplicated, or which unused tools could be removed.
+1. **Measure:** Is it a market value, a forecast, a survey response, or a product count?
+2. **Scope:** Which countries, industries, company sizes, or products does it include?
+3. **Period:** When was the data collected, and when was the report published?
+4. **Method:** Is the figure estimated from other data, reported by respondents, or compiled from product listings?
 
-When you use an adoption figure, treat it as a starting point for a conversation, not as a target. When you use a utilization figure, treat it as a reason to audit the tools that are installed but unused. For example, the martech budget share figure is an industry average. It does not tell you what share your own budget should have. The martech tool count figure is also an average. It does not tell you how many tools your team needs. The martech utilization figure is the most actionable, because it points at unused tools, but it still needs a check of whether each unused tool duplicates another tool.
+For example, keep the [$859 billion figure](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) labeled as a combined martech and salestech estimate. The separate [62-tool average](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) comes from a survey of marketing leaders. [EMARKETER's $13.97 billion figure](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) is a 2025 forecast for US B2B martech spending in 2027. [Chiefmartec's 15,505 figure](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) counts products in a landscape. Each answers a different question.
+
+Do not silently remove words such as "forecast," "survey respondents," or "combined martech and salestech." Those qualifications tell a reader what the number covers. If a secondary article repeats a figure without the original period or population, return to the original report before citing it.
+
+## How can a team compare its own martech stack?
+
+External figures cannot tell you whether your own stack is oversized. Build an inventory before drawing that conclusion:
+
+1. List each product, contract owner, renewal date, and business purpose.
+2. Map each product to a recurring workflow and the people who use it.
+3. Record the data sources, destinations, and other products the workflow depends on.
+4. Ask the owner what work would stop or become harder if the product were removed.
+5. Compare the full cost with the work supported, including implementation and internal maintenance.
+6. Document the decision and review it at the next renewal or planning cycle.
+
+Suppose a hypothetical company finds 40 tools in its contract register and 25 with recent activity in an admin report. The difference is a prompt for investigation, not proof that 15 tools are waste. Some may support seasonal work, compliance, data transfer, or an integration that runs without frequent logins. The team should confirm the activity definition, identify owners, and trace dependencies before cancelling anything.
+
+Keep the company's inventory separate from a survey average. The [State of Martech report's 62-tool average](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) comes from a defined group of larger organizations. Your company may have different regions, brands, systems, and operating needs. A good comparison asks why your inventory differs; it does not assume the average is the correct target.
+
+## How should you use a martech spending forecast?
+
+Treat a forecast as a scenario built from assumptions, not as a promise. [EMARKETER's 2025 estimate of $13.97 billion for 2027](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes aggregate US B2B spending. It can provide market context for a planning discussion, but it does not reveal the budget of a particular company or establish what a company should spend.
+
+When using any forecast, capture the publication date and forecast period. Then check whether the source has updated its projection or published an observed result for the target year. Do not silently convert a forecast into a historical fact after the period passes.
+
+For your own plan, start with known contracts, renewal dates, required work, and expected implementation costs. Add proposed purchases only when they address a defined need. Keep planned and committed spending separate, and record the assumptions behind estimates such as usage growth or new integrations. That lets your team revisit the assumptions without confusing them with actual invoices.
+
+If a new report shows market spending rising, ask what the increase includes and which buyer segment it measures. If your own budget changes, explain the local reasons: new regions, product launches, compliance requirements, consolidation, or a change in strategy. A market forecast can frame that explanation; it cannot substitute for it.
+
+## What does the 2026 product landscape suggest?
+
+[Chiefmartec's landscape](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) changed by only 121 net products between its 2025 and 2026 editions. That small net movement sits alongside 1,488 additions and 1,367 removals. A near-flat total can therefore coexist with substantial movement among the products included.
+
+For buyers, that count is a reason to check continuity and ownership, not a shortcut to judging product quality. If a vendor is acquired, renamed, or removed from a later landscape, review the vendor's current service terms, support path, roadmap statements, and data-export options. The landscape alone does not establish that a specific product is discontinued or unsafe to use.
+
+The count also should not be read as a shopping list. The landscape includes products a company may never need. Start from the workflow and data requirements, then look for products that fit those requirements. A rising or falling global product count does not determine the right category or vendor for a particular team.
+
+## What product counts and survey averages do not prove
+
+The product landscape describes listings, not what respondents use. A company can buy a product that never becomes part of a routine workflow. A respondent can also describe a tool as adopted without saying how often it is used or what result it produced.
+
+The [average of 62 tools in the State of Martech survey](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) is self-reported by a defined group of larger organizations. It is not a utilization measure and does not identify which tools are active, duplicated, or safe to remove.
+
+When you use a survey figure, treat it as a description of its respondents, not a target. When you use a product count, remember that it describes vendor supply, not buyer demand. For an internal audit, check owners, active workflows, dependencies, contract dates, and the consequences of retiring a product.
 
 ## What is the sample behind each figure?
 
-The State of Martech report's martech budget share figure comes from a survey of 201 chief marketing officers or equivalent at organizations with revenues of 150 million pounds or more. Its market size estimate combines WARC ad spend data with survey response data on marketing budget splits. Its tool count figures come from the same survey's answers about the number of martech solutions and the average number of tools an organization manages.
+Intent HQ, the report's coauthor, says the [2025 survey included 201 CMOs and senior marketing leaders](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025). Its summary reports an average of 62 tools among enterprises in the sample. The separate [$859 billion figure](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) is described in the report release as a combined global martech and salestech estimate.
 
-EMARKETER's forecast describes US B2B martech spending. The forecast does not describe a sample of individual companies.
+[EMARKETER's 2025 forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes aggregate US B2B martech spending. It is a forecast, not an observed result or a survey of individual company budgets.
 
-The Gartner utilization survey's population and methodology still need verification. Do not substitute the sample from a different survey.
+Chiefmartec's landscape counts products included in its annual compilation. Its total depends on the compiler's product definitions and inclusion decisions. It does not measure product revenue, adoption, or business value.
 
-The adoption figures come from named surveys with named samples. The SAS report surveyed 300 marketers from organizations across SMBs to enterprises with 10,000 or more employees. The HubSpot report surveyed 1,508 marketers across North America, Europe, Asia, and Australia.
+These differences explain why one statistic cannot validate another. A forecast can move while the product landscape stays nearly flat, because spending and listed product counts have different inputs. A large product landscape can coexist with consolidation inside a company's own stack.
 
 ## What do these numbers not tell you?
 
-Market size estimates are not revenue figures for individual companies. Adoption percentages describe what respondents say they do, not what they measure. Utilization figures describe what organizations actually use, not what they pay for. None of these numbers tells you what to buy.
+Market estimates are not revenue figures for individual vendors. Spending forecasts are not company budgets. Product counts do not measure adoption or use. None of these numbers tells you what to buy.
 
-A useful next step is to put the martech statistics next to your own numbers. Compare your budget, your stack size, and your utilization against the industry figures, then decide which gap matters for your next planning cycle.
+A useful next step is to put the martech statistics beside your own inventory and budget. Compare definitions first, then decide which operational question matters for your next planning cycle.
 
-A hypothetical team counts 40 installed tools and 25 with recorded activity. That count does not measure the share of purchased capabilities used, or establish which tools should be retired. The team should check owners, dependencies, contract terms, and the definition of activity before deciding.
+A hypothetical team counts 40 installed tools and 25 with recorded activity. That count does not measure the share of purchased capabilities used or establish which tools should be retired. The team should check owners, dependencies, contract terms, and the definition of activity before deciding.
 
-When the team records the comparison, it should note the source, the year, and the sample behind each figure. Market size estimates change when new reports are published. Budget share figures change when the marketing budget split changes. Utilization figures change when the tools in use change. A martech statistics page should carry the source and the sample, so a reader can tell which number to use.
+When the team records a comparison, it should note the source, date, and scope behind each figure. Market estimates change when their inputs or definitions change. Forecasts change when assumptions change. Product landscapes change when the compiler adds or removes listings. A statistic without that context is difficult to use responsibly.
 
 ## Which three questions should you ask?
 
-Ask whether your own MarTech allocation supports the work your team needs to do. An external survey average is not a target or a reason to increase spending.
+Ask whether your own martech allocation supports the work your team needs to do. An external estimate is not a target or a reason to increase spending.
 
-Ask whether each tool has an owner and supports a necessary workflow. A count of products and a measure of capability utilization have different denominators and cannot establish how much waste exists.
+Ask whether each tool has an owner and supports a necessary workflow. A count of products and an average from a respondent survey cannot establish how much waste exists in your stack.
 
 Ask what a particular survey means by adoption and who responded. Those answers do not establish whether an individual team's workflows are integrated.
 
 ## How to act on martech statistics
 
-Turn the martech statistics into actions, not into a target list. The state of the martech stack is usually the clearest signal: average stack size, utilization, and integration difficulty.
+Use the statistics to frame questions, then inspect your own stack. The market estimate and forecast describe external context; the product landscape shows supply-side turnover; your contracts and workflows show what your organization actually runs.
 
 Start with an audit. List tools, owners, purposes, dependencies, and contract dates. Define what activity means before comparing usage across tools.
 
-Next, compare your martech share of the marketing budget with the industry share. If your share is below the State of Martech figure, look for tools that duplicate another tool instead of adding a new one. If your share is above it, check whether the extra spend produces active use or just more installed tools.
+Next, review each proposed purchase against the work it would support. Ask whether an existing product already handles that workflow, what implementation and maintenance will cost, and how you will decide whether the purchase worked.
 
 For a proposed AI workflow, define the inputs, output, reviewer, risks, and evidence needed before deciding whether to test it.
 
-Each action should have a decision criterion. For the audit, the criterion is whether a tool is used in at least one real workflow. For the budget, the criterion is whether the martech spend produces active use. For AI, the criterion is whether a pilot moves a workflow from manual to assisted.
+Set a decision criterion before changing the stack. For an audit, record who owns each product and which recurring workflow depends on it. For a proposed purchase, record the expected user, required integrations, total cost, and review date.
 
-The martech statistics point to three decisions: audit the stack, compare the budget share, and pilot AI integration. Most teams will find that the audit creates the most value first, because removing a duplicate tool is cheaper than adding an AI pilot. The budget and AI actions come after the stack is clean.
+The market statistics can help explain why vendors and budgets attract attention. They cannot decide whether to renew a contract. That decision needs evidence from the team's own use, requirements, and costs.
 
 ## Frequently asked questions
 
 ### What is the size of the martech market?
 
-The State of Martech report values the global martech and salestech market at 859 billion dollars, up from 669 billion dollars in 2023. EMARKETER's US B2B forecast projects 13.97 billion dollars in US B2B martech spending by 2027. The two figures describe different scopes, so they should not be added together.
+The [State of Martech 2025 report](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) estimated the combined global martech and salestech market at $859 billion. [EMARKETER's 2025 forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) projected $13.97 billion in US B2B martech spending for 2027. They describe different scopes and methods, so do not add them together.
 
-### How much of the marketing budget does martech represent?
+### Does an industry average set a martech budget target?
 
-Budget-share estimates from different surveys cannot establish a trend without comparable populations, definitions, and time periods. Check the original studies and use your own budget as the basis for a decision.
+No. The sources cited here do not establish a universal martech budget share. Use your own contracts, implementation costs, and planned work to set a budget.
 
 ### How many martech tools does an average organization run?
 
-The State of Martech report says organizations manage an average of 62 martech tools, up from 56 in 2023. It also says the number of martech solutions has grown from about 11,000 in 2023 to over 15,000 in 2025.
+The [State of Martech 2025 report](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) said surveyed enterprises ran an average of 62 tools. Its coauthor describes the respondent group as 201 CMOs and senior marketing leaders worldwide. This is not a target for every organization.
 
 ### Is AI adoption in marketing widespread?
 
-The SAS release reports 85 percent active deployment among respondents at 300 organizations in 2025. This describes the survey sample, not all marketers or proven business results. The draft's other adoption and integration figures require original-source checks.
+This page does not include a general AI adoption rate. Survey results need a named source, respondent group, field dates, and a clear definition of adoption before they can support a comparison.
 
 ### Do these martech statistics apply to my organization?
 
@@ -153,35 +213,29 @@ No. The figures come from published surveys with named samples. Use them as dire
 
 ### Why do market size estimates differ between sources?
 
-Sources use different definitions and different data. The State of Martech estimate combines WARC ad spend data with survey response data on budget splits. EMARKETER's forecast describes US B2B spending only. They measure different things, so they should not be added together.
+Sources use different definitions and different data. The [State of Martech release](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) describes a combined martech and salestech estimate; its coauthor's [summary](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) reports separate survey findings. [EMARKETER's forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes US B2B spending only. They measure different things, so they should not be added together.
 
 ## Last updated
 
-2026-12-13
+2026-12-23
 
 ## Cite this page
 
-This page was last updated 2026-12-13. Cite it using: https://www.martech.blog/blog/martech-statistics/
+This draft was updated 2026-12-23. Cite it using: https://martech.blog/blog/martech-statistics/
 
 ## Sources
 
 - https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025 — EMARKETER: US B2B martech spending forecast 2025 (opened via search)
-- https://www.lxahub.com/hubfs/eBooks/State%20of%20Martech%202025/State%20of%20Martech%20%26%20Marketing%20Operations.pdf — State of Martech 2025 report (opened via search)
-- https://www.gartner.com/en/marketing/topics/marketing-technology — Gartner Marketing Technology topic page (opened via search)
+- https://www.lxahub.com/hubfs/eBooks/State%20of%20Martech%202025/State%20of%20Martech%20%26%20Marketing%20Operations.pdf — LXA and Intent HQ: State of Martech 2025 report (checked 2026-12-23; PDF text unavailable)
+- https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025 — Intent HQ: State of Martech 2025 report summary (checked 2026-12-23)
+- https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report — Intent HQ: State of Martech 2025 report release (checked 2026-12-23)
+- https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/ — Chiefmartec: 2026 Marketing Technology Landscape (checked 2026-12-23)
 
 ## Editorial note
 
-**Publication hold:** The draft combines figures from different years and populations, repeats unsupported interpretations, and contains damaged question punctuation. Verify each figure and its original survey definition before use. The earlier opening's unsupported generalization about a rising budget share has been removed.
+The LXA report PDF returned raw PDF data in the available reader. Intent HQ's coauthor summary supports the 201-person survey and 62-tool average; its June 2025 release supports the $859 billion combined-market estimate. The report's detailed market-estimation method was not verified here. EMARKETER's page returned 403, so only its headline forecast was available in search; do not describe assumptions beyond the source's stated $13.97 billion projection. Its separate forecast that the market would exceed $1 trillion in 2026 is now past and is not presented as an observed result.
 
-TODO-VERIFY: Current martech market size estimates from other research firms.
-TODO-VERIFY: Exact current US B2B martech spending forecast numbers.
-TODO-VERIFY: Whether the State of Martech sample description is complete in the report.
-TODO-EXPERIENCE: Compare your own martech budget share, stack size, and utilization against the figures on this page.
-TODO-EXPERIENCE: Test how a team uses the martech statistics to prioritize a planning cycle.
 Overlap risks:
-- /blog/martech-trends-2027/ covers trend forecasts for 2027.
-- /blog/martech-budget-2027/ covers budget planning for 2027.
-- /best-tools/marketing-mix-modeling-tools/ lists tools for marketing mix modeling.
-Open questions:
-? Should this page include martech cost statistics in addition to market size-
-
+- /blog/martech-trends/ covers trend forecasts.
+- /blog/martech-budget-2027/ covers budget decisions and planned allocations.
+- /blog/marketing-mix-modeling-tools/ compares a specific marketing analytics tool category.

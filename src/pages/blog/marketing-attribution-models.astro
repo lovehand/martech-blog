@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 
-const title = "Marketing Attribution Models: Practical Guide";
-const description = "Compare marketing attribution models, understand their limits, and learn how to choose a model, validate tracking, and report results responsibly.";
+const title = "Marketing Attribution Models: Credit Rules and Their Limits";
+const description = "Attribution models assign conversion credit to tracked interactions, not proven causes. Compare model rules, tracking gaps and tests.";
 const canonical = "https://martech.blog/blog/marketing-attribution-models/";
 const structuredData = {
  "@context": "https://schema.org",
@@ -24,7 +24,7 @@ const structuredData = {
  <div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/best-tools/analytics-attribution/">Analytics and attribution</a> / <span aria-current="page">Attribution models</span></nav>
  <span class="eyebrow">Marketing measurement</span>
- <h1>Marketing attribution models: a practical guide</h1>
+ <h1>Marketing Attribution Models: Credit Rules and Their Limits</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">Marketing attribution models assign credit for a conversion to tracked interactions, such as an ad click or email visit. Each model answers a different reporting question. None sees every influence or proves that a channel caused a sale.</p>
 
@@ -69,6 +69,7 @@ const structuredData = {
  </tbody>
  </table></div>
  <p>Some products exclude certain traffic or apply special rules for direct visits. Others use different identity methods or do not make all models available. Never assume that two reports labeled “last touch” are equivalent without checking those details.</p>
+ <p>For example, <a href="https://support.google.com/analytics/answer/10596866?hl=en">Google's attribution documentation</a>, checked December 16, 2026, lists data-driven, paid and organic last click, and Google paid channels last click for Google Analytics attribution reports. It says first click, linear, time decay, and position-based models are no longer available there. Those models remain useful concepts for comparison; their inclusion above does not mean they are available in every product.</p>
  <p>Model choice also depends on the decision. First-touch reporting can help inspect observed discovery paths; last-touch reporting can help inspect visits immediately before conversion. Neither alone is a complete answer to whether a channel deserves more budget.</p>
 
  <h2 id="example">What does attribution look like in a worked example?</h2>
@@ -97,6 +98,7 @@ const structuredData = {
  <p>Use consistent campaign names. Agree on source, medium, and campaign values, along with an approver and rules for missing values. My <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> explains these choices.</p>
  <p>Test a journey with safe data. Follow a tagged link, complete the action where permitted, and check its source and conversion in each system. Test redirects, payment steps, and forms too. A tag in a spreadsheet does not guarantee it reaches the report.</p>
  <p>Compare counts using each system's definitions. An ad platform may count clicks differently from an analytics tool. A CRM may remove duplicates or wait for a review. Investigate unexplained changes and name an owner for corrections.</p>
+ <p>For a practical reconciliation, select a small approved sample of conversions and compare the outcome ID, date, value, eligible interactions, and refund status in each report. Record which differences come from missing records and which come from model or window settings. Use a secure review process; do not copy personal data into a broadly shared report.</p>
  <p>Respect consent choices and access rules. Preferences, browsers, and configuration can all limit tracking. Work with qualified privacy advisers; do not ignore user choices to fill gaps.</p>
 
  <h2 id="b2b">How does attribution work for B2B sales?</h2>

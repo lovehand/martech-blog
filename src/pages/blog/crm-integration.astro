@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 
-const title = "CRM Integration: Patterns, Field Mapping, and Testing";
-const description = "Plan a CRM integration with clear field ownership, safer record matching, tested syncs, and practical plans for errors, monitoring, and recovery.";
+const title = "CRM Integration: Field Mapping, Sync Testing and Recovery";
+const description = "CRM integration moves data or triggers actions between systems. Map field ownership, test sync failures and plan monitoring and recovery.";
 const canonical = "https://martech.blog/blog/crm-integration/";
 const structuredData = {
   "@context": "https://schema.org",
@@ -23,7 +23,7 @@ const structuredData = {
   <section class="page-hero"><div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">CRM integration</span></nav>
     <span class="eyebrow">CRM operations</span>
-    <h1>CRM integration: How to connect systems reliably</h1>
+    <h1>CRM Integration: Field Mapping, Sync Testing and Recovery</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">CRM integration moves information or triggers actions between your CRM and another system. Start with one workflow, agree which system owns each field, and test failures as carefully as successful updates.</p>
 
@@ -87,6 +87,9 @@ const structuredData = {
     <p>These are examples, not universal assignments. A source of truth is a decision about a specific fact and workflow, not a promise that one application is authoritative for every field. Different teams may own billing, sales, support, and marketing information.</p>
     <p>Pay particular attention to missing and blank values. A blank may mean unknown, not supplied in this update, or intentionally cleared. Decide which interpretation applies and test it. Blindly copying blanks can remove useful data; ignoring all blanks can prevent a legitimate correction.</p>
     <p>For two-way updates, define what happens when both systems change a value before the next sync. A simple “latest timestamp wins” rule may not express which system is authorized to make that change, and clocks or delayed messages can complicate ordering. Use a rule the business owner understands and can audit.</p>
+    <h3>A hypothetical field-mapping decision</h3>
+    <p>A service team wants an order status in its CRM. It agrees that the order system owns the status, the CRM receives updates but cannot overwrite the source, and an unmapped status goes to a monitored error queue. The integration owner investigates a failed update; the service team checks whether the account record shows the correct result.</p>
+    <p>The team also tests an absent status separately from an intentional clear. It documents the expected behavior with the system owners before enabling the sync. These are example decisions, not default behavior promised by a connector.</p>
     <p>Communication preferences need special care because systems may use different meanings for similar labels. Involve the relevant privacy and legal specialists, map the choice and its scope, and test whether a change reaches every affected sender. This guide does not determine your legal obligations.</p>
 
     <h2 id="matching">How should records be matched?</h2>

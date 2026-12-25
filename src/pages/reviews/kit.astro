@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReviewVisual from "../../components/ReviewVisual.astro";
 import MonthlyCostBars from "../../components/MonthlyCostBars.astro";
 import ReviewHeroAside from "../../components/ReviewHeroAside.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
@@ -7,8 +8,8 @@ import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
 // TODO-EXPERIENCE: Add verified observations if an authorized hands-on evaluation is completed.
-const title = "Kit Review: Email Marketing for Creators";
-const description = "Review Kit email marketing plans, subscriber pricing, automation, and creator commerce. Find useful questions to ask before moving your newsletter.";
+const title = "Kit Review (2027): Creator Email and Free Plan Limits";
+const description = "Kit suits creators building newsletters; its free plan supports 10,000 subscribers, but sending limits need confirmation. Compare plans.";
 const canonical = "https://martech.blog/reviews/kit/";
 const structuredData = {
   "@context": "https://schema.org",
@@ -16,7 +17,7 @@ const structuredData = {
   headline: title,
   description,
   mainEntityOfPage: canonical,
-  dateModified: "2026-12-21",
+  dateModified: "2026-12-20",
   author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
   mentions: [{ "@type": "SoftwareApplication", name: "Kit" }]
@@ -27,7 +28,7 @@ const structuredData = {
   <div class="container article-hero__grid"><div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / <span aria-current="page">Kit</span></nav>
     <span class="eyebrow">Email marketing review</span>
-    <h1>Kit review: Email marketing for creators</h1>
+    <h1>Kit Review (2027): Creator Email and Free Plan Limits</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">Kit, formerly ConvertKit, is an email marketing platform for creators. Its free plan supports up to 10,000 subscribers, while paid plans add features and change price with audience size. Check your automation, commerce, and migration needs before choosing.</p>
 
@@ -55,6 +56,7 @@ const structuredData = {
 
     <h2 id="pricing">How much does Kit cost?</h2>
     <p>On its <a href="https://kit.com/pricing">pricing page</a> reviewed December 13, 2026, Kit lists a free plan for up to 10,000 subscribers. For 1,000 email subscribers, the displayed monthly prices are $33 for Creator and $66 for Pro. Check the subscriber tier and final checkout terms for your account.</p>
+    <ReviewVisual slug="kit" variant="decision" />
     <p>Kit's <a href="https://help.kit.com/en/articles/16627071-the-kit-free-plan">free-plan guide</a> lists unlimited email broadcasts, while its <a href="https://help.kit.com/en/articles/2502679-billing-at-kit">billing help</a> refers to a lower sending limit on the free plan. Confirm applicable limits with Kit, along with permission requirements and account rules. Features also differ by plan.</p>
 
     <MonthlyCostBars title="Monthly plan costs" description={"Paid examples use 1,000 subscribers; the free allowance differs."} items={[{"label":"Free","amount":0,"display":"$0"},{"label":"Creator","amount":33,"display":"$33/month"},{"label":"Pro","amount":66,"display":"$66/month"}]} />
@@ -77,6 +79,7 @@ const structuredData = {
 
     <h2 id="automation">How do Kit visual automations work?</h2>
     <p>Kit describes <a href="https://kit.com/features/automations">visual automations</a> as workflows that can use subscriber activity, actions, and branches. Its page distinguishes a sequence of scheduled emails from the surrounding automation logic. Confirm the number of workflows and sequences permitted on your plan.</p>
+    <ReviewVisual slug="kit" variant="features" />
     <p>For a hypothetical welcome series, the entry event could be a signup for a specific guide. The sequence might deliver the guide, wait, and send a follow-up. The owner should decide what happens if someone subscribes again, buys a product, or unsubscribes before the next message.</p>
     <p>Test each path with authorized records. Verify the entry event, delay, branch, and exit condition. If a purchase should stop a sales sequence, check both the purchase event and the message that would otherwise be sent. A visual map does not replace an end-to-end test.</p>
     <p>If another application supplies events, ask what identifier connects the purchase to the subscriber and how a failed sync is surfaced. Test a duplicate event and a missing email address. Record who can pause the automation and who reviews failures.</p>

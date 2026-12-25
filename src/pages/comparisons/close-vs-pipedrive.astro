@@ -4,15 +4,23 @@ import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
 import EvaluationCallout from "../../components/EvaluationCallout.astro";
 
-const title = "Close vs Pipedrive 2026: Sales CRM Comparison";
-const description = "Compare Close and Pipedrive CRM for. See how calling, pipelines, automation, add-ons, pricing, and team workflows shape the choice before you buy.";
+const title = "Close vs. Pipedrive (2027): Calling and Pipeline Costs";
+const description = "Close suits outbound teams making frequent calls; Pipedrive suits pipeline-led sales teams. Compare calling fees, seats and automation.";
 const canonical = "https://martech.blog/comparisons/close-vs-pipedrive/";
+const faqs = [
+  { question: "Is Close or Pipedrive better for outbound sales?", answer: "Close is a strong option to evaluate when calling and communication history are core parts of the sales process. Pipedrive may fit a team that primarily needs pipeline visibility and activity management. Compare dialing costs and actual user workflows." },
+  { question: "Is Pipedrive cheaper than Close?", answer: "It can be at some tiers, but a fair comparison includes the required plan, add-ons, seats, and communication usage. Check current vendor pricing and request written quotes using your team's expected activity." },
+  { question: "Does Pipedrive include a built-in dialer?", answer: "Calling features and integrations can vary by plan and region. Confirm the current product configuration, call logging, number availability, and costs directly with Pipedrive." },
+  { question: "Can I move from Pipedrive to Close?", answer: "Plan a sample export and import first. Test deals, people, organizations, notes, activities, custom fields, and histories, then reconcile record counts before scheduling a full migration." },
+  { question: "Which CRM is easier to set up?", answer: "It depends on your sales process and integrations. Give the same workflow to a representative and an administrator in both trials, then compare configuration effort, user clarity, and ongoing ownership." },
+  { question: "Do Close and Pipedrive replace marketing automation?", answer: "Not necessarily. If you need consent management, broad email programs, audience segmentation, and lifecycle reporting, evaluate a marketing automation product and define how it will exchange data with the CRM." }
+];
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      headline: "Close vs Pipedrive in 2026: compare the sales workflows",
+      headline: "Close vs Pipedrive: compare the sales workflows",
       description,
       mainEntityOfPage: canonical,
       datePublished: "2026-12-01",
@@ -22,14 +30,7 @@ const structuredData = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
-        { "@type": "Question", name: "Is Close or Pipedrive better for outbound sales?", acceptedAnswer: { "@type": "Answer", text: "Close is a strong candidate when outbound calling and communication history are central to the sales workflow. Pipedrive may be a better fit when the team prioritizes a visual pipeline and sales activity management." } },
-        { "@type": "Question", name: "Is Pipedrive cheaper than Close?", acceptedAnswer: { "@type": "Answer", text: "Pipedrive may have a lower per-seat price at some tiers, but add-ons and plan requirements change the comparison. Close also has separate usage charges for some calling and messaging. Compare current written quotes for your workflow." } },
-        { "@type": "Question", name: "Does Pipedrive include a built-in dialer?", acceptedAnswer: { "@type": "Answer", text: "Calling availability and integrations depend on Pipedrive's current product configuration and region. Verify the exact dialer, logging, and calling costs your team needs rather than assuming it matches Close's included communication features." } },
-        { "@type": "Question", name: "Can I move from Pipedrive to Close?", acceptedAnswer: { "@type": "Answer", text: "A migration may be possible, but test contacts, organizations, deals, notes, activities, custom fields, and email history in a sample export before planning a cutover." } },
-        { "@type": "Question", name: "Which CRM is easier to set up?", acceptedAnswer: { "@type": "Answer", text: "The answer depends on the team's process and integrations. Have representative users configure and run the same sample sales workflow in both products before deciding." } },
-        { "@type": "Question", name: "Do Close and Pipedrive replace marketing automation?", acceptedAnswer: { "@type": "Answer", text: "Neither should be assumed to replace a full marketing automation platform. Check whether your campaigns, consent, audience, and cross-channel reporting requirements need a separate system." } }
-      ]
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }))
     }
   ]
 };
@@ -38,7 +39,7 @@ const structuredData = {
   <section class="page-hero"><div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/comparisons/">Comparisons</a> / <span aria-current="page">Close vs Pipedrive</span></nav>
     <span class="eyebrow">CRM comparison</span>
-    <h1>Close vs Pipedrive in 2026: compare the sales workflows</h1>
+    <h1>Close vs. Pipedrive (2027): Calling and Pipeline Costs</h1>
     <ArticleByline structuredData={structuredData} />
     <p class="lead">If calling is part of every rep's day, a pipeline-only CRM can leave activity scattered across a dialer and inbox. If calls are occasional, a communication-heavy CRM may cost more than the team uses. Close and Pipedrive differ most in how they organize daily sales work, not in a simple feature-count contest.</p>
     <EvaluationCallout />
@@ -128,18 +129,7 @@ const structuredData = {
       <p>When the vendors are close, select the product that users can maintain with the staff you have. A CRM requires a named owner, reviewed access, accurate data, and a plan for integration errors. Those operational commitments are part of the purchase.</p>
 
       <h2 id="faq">Frequently asked questions</h2>
-      <h3>Is Close or Pipedrive better for outbound sales?</h3>
-      <p>Close is a strong option to evaluate when calling and communication history are core parts of the sales process. Pipedrive may fit a team that primarily needs pipeline visibility and activity management. Compare dialing costs and actual user workflows.</p>
-      <h3>Is Pipedrive cheaper than Close?</h3>
-      <p>It can be at some tiers, but a fair comparison includes the required plan, add-ons, seats, and communication usage. Check current vendor pricing and request written quotes using your team's expected activity.</p>
-      <h3>Does Pipedrive include a built-in dialer?</h3>
-      <p>Calling features and integrations can vary by plan and region. Confirm the current product configuration, call logging, number availability, and costs directly with Pipedrive.</p>
-      <h3>Can I move from Pipedrive to Close?</h3>
-      <p>Plan a sample export and import first. Test deals, people, organizations, notes, activities, custom fields, and histories, then reconcile record counts before scheduling a full migration.</p>
-      <h3>Which CRM is easier to set up?</h3>
-      <p>It depends on your sales process and integrations. Give the same workflow to a representative and an administrator in both trials, then compare configuration effort, user clarity, and ongoing ownership.</p>
-      <h3>Do Close and Pipedrive replace marketing automation?</h3>
-      <p>Not necessarily. If you need consent management, broad email programs, audience segmentation, and lifecycle reporting, evaluate a marketing automation product and define how it will exchange data with the CRM.</p>
+      {faqs.map(({ question, answer }) => (<><h3>{question}</h3><p>{answer}</p></>))}
 
       <h2 id="sources">Sources and further reading</h2>
       <ul>

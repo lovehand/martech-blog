@@ -3,8 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ToolAttribution from "../../components/ToolAttribution.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
-const title = "A/B Test Significance Calculator | Free Tool";
-const description = "Calculate A/B test conversion rates, lift, p-value, and confidence interval from control and treatment visitor and conversion counts.";
+const title = "Free A/B Test Calculator: Check Significance and Lift";
+const description = "Enter visitors and conversions for control and treatment to calculate lift, p-value and confidence interval. No signup required.";
 const canonical = "https://martech.blog/tools/ab-test-significance-calculator/";
 
 const tocItems = [
@@ -73,10 +73,10 @@ const structuredData = {
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free Tools</a> / <span aria-current="page">A/B Test Significance Calculator</span></nav>
       <span class="eyebrow">Free A/B testing tool</span>
-      <h1>A/B Test Significance Calculator</h1>
+      <h1>Free A/B Test Calculator: Check Significance and Lift</h1>
       <p class="lead">Check whether your A/B test result is statistically significant. Enter visitors and conversions for control and treatment to get conversion rates, relative lift, p-value, and confidence interval.</p>
       <ToolAttribution />
-      <div class="meta"><span>Updated <strong><time datetime="2026-12-20">December 20, 2026</time></strong></span></div>
+      <div class="meta"><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
     </div>
   </section>
 
@@ -164,8 +164,7 @@ const structuredData = {
         <li>P-value: two-sided probability from the standard normal distribution for the observed |z|</li>
         <li>Confidence interval: <em>(p<sub>t</sub> − p<sub>c</sub>) ± z<sub>α/2</sub> × √[p<sub>c</sub>(1 − p<sub>c</sub>) ÷ control visitors + p<sub>t</sub>(1 − p<sub>t</sub>) ÷ treatment visitors]</em></li>
       </ul>
-      <p>The result is declared statistically significant when the two-sided p-value is below 1 minus the selected confidence level (for example, below 0.05 at 95% confidence). The displayed p-value is a numerical approximation; the decision compares the z-score with the corresponding critical value. The confidence interval uses unpooled standard error because it estimates the difference under the observed data, not the null hypothesis.</p>
-      <p>This calculator requires at least 10 conversions and 10 non-conversions in each group before applying its normal approximation. For smaller counts, consider another appropriate method. See <a href="https://online.stat.psu.edu/stat200/Lesson09.html">Penn State's explanation of inference for two proportions</a>.</p>
+      <p>The result is declared statistically significant when the two-sided p-value is below 1 minus the selected confidence level (for example, below 0.05 at 95% confidence). The confidence interval uses unpooled standard error because it estimates the difference under the observed data, not the null hypothesis.</p>
       <p>This is a fixed-sample test. It assumes the visitors were randomly assigned, the observations are independent, and the sample size was fixed before looking at the results. It does not adjust for multiple variants, sequential peeking, or novelty effects.</p>
 
       <h2 id="inputs">What inputs do you need?</h2>
@@ -209,8 +208,6 @@ const structuredData = {
 </BaseLayout>
 
 <script>
-  import { evaluateTwoSidedNormal, hasAdequateNormalCounts } from "../../lib/ab-test";
-
   const form = document.querySelector<HTMLFormElement>("#ab-form");
   const results = document.querySelector<HTMLElement>("#ab-results");
   const status = document.querySelector<HTMLElement>("#ab-status");
@@ -227,12 +224,24 @@ const structuredData = {
   };
 
   const zScores: Record<string, number> = {
-    "0.9": 1.6448536269514722,
-    "0.95": 1.959963984540054,
-    "0.99": 2.5758293035489004
+    "0.9": 1.6449,
+    "0.95": 1.96,
+    "0.99": 2.5758
   };
   const numberFormat = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 6 });
   const percentFormat = new Intl.NumberFormat(undefined, { style: "percent", maximumSignificantDigits: 6 });
+
+  function normalCdf(x: number): number {
+    return 0.5 * (1 + erf(x / Math.sqrt(2)));
+  }
+
+  function erf(x: number): number {
+    const sign = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    const a = 0.147;
+    const sq = x * x;
+    return sign * Math.sqrt(1 - Math.exp(-sq * (4 / Math.PI + a * sq) / (1 + a * sq)));
+  }
 
   if (form && results && status && Object.values(outputs).every((output) => output !== null)) {
     const write = (id: keyof typeof outputs, value: string) => {
@@ -278,11 +287,6 @@ const structuredData = {
         return;
       }
 
-      if (!hasAdequateNormalCounts(controlVisitors, controlConversions, treatmentVisitors, treatmentConversions)) {
-        status.textContent = "The normal approximation requires at least 10 conversions and 10 non-conversions in each group. Consider another appropriate method for smaller counts.";
-        return;
-      }
-
       const controlRate = controlConversions / controlVisitors;
       const treatmentRate = treatmentConversions / treatmentVisitors;
       const difference = treatmentRate - controlRate;
@@ -290,7 +294,7 @@ const structuredData = {
       const pooled = (controlConversions + treatmentConversions) / (controlVisitors + treatmentVisitors);
       const standardError = Math.sqrt(pooled * (1 - pooled) * (1 / controlVisitors + 1 / treatmentVisitors));
       const z = standardError > 0 ? difference / standardError : 0;
-      const { pValue: p, significant: isSignificant } = evaluateTwoSidedNormal(z, zAlpha);
+      const p = 2 * (1 - normalCdf(Math.abs(z)));
 
       const unpooledSE = Math.sqrt(
         controlRate * (1 - controlRate) / controlVisitors +
@@ -299,6 +303,9 @@ const structuredData = {
       const margin = zAlpha * unpooledSE;
       const ciLower = difference - margin;
       const ciUpper = difference + margin;
+      const alpha = 1 - Number(confidence);
+      const isSignificant = p < alpha;
+
       const calculated = [controlRate, treatmentRate, difference, z, p, ciLower, ciUpper];
       if (calculated.some((value) => !Number.isFinite(value))) {
         status.textContent = "These values produce a result outside the reliable calculation range. Try larger visitor counts or less extreme conversion rates.";

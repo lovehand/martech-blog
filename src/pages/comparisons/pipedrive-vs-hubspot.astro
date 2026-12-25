@@ -7,6 +7,14 @@ import EvaluationCallout from "../../components/EvaluationCallout.astro";
 const title = "Pipedrive vs HubSpot: CRM Features and Fit";
 const description = "Compare Pipedrive and HubSpot CRM for. See how sales pipelines, marketing tools, automation, pricing, and administration affect the choice today.";
 const canonical = "https://martech.blog/comparisons/pipedrive-vs-hubspot/";
+const faqs = [
+  { question: "Is Pipedrive or HubSpot better for a small business?", answer: "Pipedrive can suit a small sales team centered on deal stages and follow-up. HubSpot may suit a small business that wants marketing and sales to share customer records. Compare the paid plans you will actually need, not brand reputation alone." },
+  { question: "Is HubSpot more expensive than Pipedrive?", answer: "It depends on the required products, seats, contacts, onboarding, and add-ons. A fair comparison uses the same workflow and team size, then includes migration and operating costs over at least one year." },
+  { question: "Does Pipedrive offer a free CRM?", answer: "Pipedrive's public pricing page does not list a permanent free plan. It offers a trial according to current terms. HubSpot has free CRM tools, with feature and usage limits that differ from paid Sales Hub plans." },
+  { question: "Can HubSpot replace Pipedrive?", answer: "Often, but verify the team's stages, custom fields, integrations, reporting, and activity history in a pilot. Keep a rollback path until the migrated records and sales process have been tested." },
+  { question: "Which CRM is better for marketing and sales alignment?", answer: "HubSpot is a natural option to evaluate when marketing and sales need shared customer records and connected tools. A Pipedrive setup can also work with a separate marketing platform if field ownership, preferences, and error handling are clearly managed." },
+  { question: "Can Pipedrive run marketing campaigns?", answer: "Pipedrive offers campaign-related capabilities, but the included features and pricing depend on its current plans and add-ons. Test consent, audience segmentation, automation, and reporting against your campaign requirements." },
+];
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -22,14 +30,7 @@ const structuredData = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
-        { "@type": "Question", name: "Is Pipedrive or HubSpot better for a small business?", acceptedAnswer: { "@type": "Answer", text: "Pipedrive can suit a small sales team that wants a visual pipeline and straightforward activity management. HubSpot can suit a business that wants sales records connected to marketing and service tools. Compare paid plan needs rather than only the free entry point." } },
-        { "@type": "Question", name: "Is HubSpot more expensive than Pipedrive?", acceptedAnswer: { "@type": "Answer", text: "The answer depends on seats, contacts, required plans, onboarding, and add-ons. Compare a written annual quote for the same workflow and team size, including any needed marketing or reporting capabilities." } },
-        { "@type": "Question", name: "Does Pipedrive have a free CRM plan?", acceptedAnswer: { "@type": "Answer", text: "Pipedrive does not list a permanent free plan on its pricing page. It offers a trial under current terms. HubSpot offers free CRM tools, but features and limits differ from paid Sales Hub plans." } },
-        { "@type": "Question", name: "Can HubSpot replace Pipedrive?", acceptedAnswer: { "@type": "Answer", text: "HubSpot can replace Pipedrive for many sales workflows, but the team should test pipeline stages, activity logging, reporting, integrations, and data migration before switching." } },
-        { "@type": "Question", name: "Which CRM is better for marketing and sales alignment?", acceptedAnswer: { "@type": "Answer", text: "HubSpot is often a stronger shortlist choice when the same customer record must support marketing and sales workflows. Validate contact rules, permissions, marketing features, and total cost for your plan." } },
-        { "@type": "Question", name: "Can Pipedrive run marketing campaigns?", acceptedAnswer: { "@type": "Answer", text: "Pipedrive offers campaign-related capabilities through its product and add-on structure, but teams should verify plan availability and whether it covers their audience, consent, automation, and reporting needs." } }
-      ]
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }))
     }
   ]
 };
@@ -120,18 +121,7 @@ const structuredData = {
       <p>Run one final, comparable test with actual users and a written quote. Let the people who will own the data, administer the system, and handle customer preferences review the result. The winning CRM is the one your organization can operate consistently, not the one with the longest feature list.</p>
 
       <h2 id="faq">Frequently asked questions</h2>
-      <h3>Is Pipedrive or HubSpot better for a small business?</h3>
-      <p>Pipedrive can suit a small sales team centered on deal stages and follow-up. HubSpot may suit a small business that wants marketing and sales to share customer records. Compare the paid plans you will actually need, not brand reputation alone.</p>
-      <h3>Is HubSpot more expensive than Pipedrive?</h3>
-      <p>It depends on the required products, seats, contacts, onboarding, and add-ons. A fair comparison uses the same workflow and team size, then includes migration and operating costs over at least one year.</p>
-      <h3>Does Pipedrive offer a free CRM?</h3>
-      <p>Pipedrive's public pricing page does not list a permanent free plan. It offers a trial according to current terms. HubSpot has free CRM tools, with feature and usage limits that differ from paid Sales Hub plans.</p>
-      <h3>Can HubSpot replace Pipedrive?</h3>
-      <p>Often, but verify the team's stages, custom fields, integrations, reporting, and activity history in a pilot. Keep a rollback path until the migrated records and sales process have been tested.</p>
-      <h3>Which CRM is better for marketing and sales alignment?</h3>
-      <p>HubSpot is a natural option to evaluate when marketing and sales need shared customer records and connected tools. A Pipedrive setup can also work with a separate marketing platform if field ownership, preferences, and error handling are clearly managed.</p>
-      <h3>Can Pipedrive run marketing campaigns?</h3>
-      <p>Pipedrive offers campaign-related capabilities, but the included features and pricing depend on its current plans and add-ons. Test consent, audience segmentation, automation, and reporting against your campaign requirements.</p>
+      {faqs.map(({ question, answer }) => (<><h3>{question}</h3><p>{answer}</p></>))}
 
       <h2 id="sources">Sources and further reading</h2>
       <ul>

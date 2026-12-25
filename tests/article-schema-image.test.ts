@@ -28,6 +28,30 @@ test("article schema uses the page image and retains explicit images and dates",
   assert.equal(graph.find((node) => node["@type"] === "BlogPosting").image, featured);
 });
 
+test("review schema is generated only when a review is supplied", () => {
+  const image = "https://martech.blog/assets/images/og-default.png";
+  const unrated = editorialGraph("/reviews/example/", "Example", {
+    "@type": "Article",
+    about: { "@type": "SoftwareApplication", name: "Example" }
+  }, image)["@graph"];
+  assert.ok(Array.isArray(unrated));
+  assert.equal(unrated.filter((node) => node["@type"] === "Review").length, 0);
+  assert.equal(unrated.find((node) => node["@type"] === "Article").about.name, "Example");
+
+  const rated = editorialGraph("/reviews/example/", "Example", {
+    "@type": "Article",
+    about: {
+      "@type": "SoftwareApplication",
+      name: "Example",
+      review: { "@type": "Review", reviewRating: { "@type": "Rating", ratingValue: "8" } }
+    }
+  }, image)["@graph"];
+  assert.ok(Array.isArray(rated));
+  const review = rated.find((node) => node["@type"] === "Review");
+  assert.equal(review.reviewRating.ratingValue, "8");
+  assert.equal(review.itemReviewed.name, "Example");
+});
+
 function checkDates(value: unknown, file: string): void {
   if (Array.isArray(value)) {
     value.forEach((item) => checkDates(item, file));

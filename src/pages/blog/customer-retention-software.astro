@@ -6,6 +6,14 @@ import AuthorBio from "../../components/AuthorBio.astro";
 const title = "Customer Retention Software: How to Choose";
 const description = "Choose customer retention software by the customer problem, data, channels, and team. Compare lifecycle, engagement, loyalty, and service tools today.";
 const canonical = "https://martech.blog/blog/customer-retention-software/";
+const faqs = [
+  { question: "What is customer retention software?", answer: "It is a broad term for tools that help teams understand customer activity and coordinate repeat-use, renewal, service, or loyalty work. The product category depends on the workflow involved." },
+  { question: "Which customer retention software is best?", answer: "The right product depends on the problem. Compare lifecycle email, engagement, loyalty, CRM, and customer success tools by their data, action, integrations, and team ownership." },
+  { question: "Is retention software the same as marketing automation?", answer: "No. Marketing automation can support retention campaigns, but the outcome can also depend on product quality, service, loyalty, billing, and customer success operations." },
+  { question: "How do retention platforms identify customers at risk?", answer: "They may use purchases, renewals, product activity, or engagement signals. Validate the definitions against your business and treat risk scores as estimates that need review." },
+  { question: "How should I measure retention software?", answer: "Define a cohort, time window, and retention event before launch. Use a suitable comparison or holdout if you need to estimate whether a campaign changed behavior." },
+  { question: "Can software automatically reduce churn?", answer: "No platform can guarantee that customers stay. It can help identify a signal and coordinate an action, but the business must address the reason for dissatisfaction or non-renewal." },
+];
 const structuredData = {
  "@context": "https://schema.org",
  "@graph": [
@@ -21,14 +29,7 @@ const structuredData = {
  },
  {
  "@type": "FAQPage",
- mainEntity: [
- { "@type": "Question", name: "What is customer retention software?", acceptedAnswer: { "@type": "Answer", text: "It is software that helps teams understand customer activity and support repeat use, renewal, or purchase. The category can include lifecycle messaging, customer engagement, loyalty, CRM, and customer success tools." } },
- { "@type": "Question", name: "Which customer retention software is best?", acceptedAnswer: { "@type": "Answer", text: "The best fit depends on the retention problem. Compare lifecycle marketing, customer engagement, loyalty, and customer success platforms by the work your team needs to perform." } },
- { "@type": "Question", name: "Is customer retention software the same as marketing automation?", acceptedAnswer: { "@type": "Answer", text: "No. Marketing automation can support retention campaigns, but retention is a business outcome that may require product, service, loyalty, and customer success processes too." } },
- { "@type": "Question", name: "How do retention platforms identify customers at risk?", acceptedAnswer: { "@type": "Answer", text: "Tools may use purchase, usage, engagement, or service data to define risk. Validate the signal against your business context and avoid treating a score as certainty about an individual." } },
- { "@type": "Question", name: "How should I measure customer retention software?", acceptedAnswer: { "@type": "Answer", text: "Define a cohort, time period, and retention outcome before launch. Use holdouts or another appropriate comparison when you need to estimate whether a campaign changed behavior." } },
- { "@type": "Question", name: "Can retention software reduce churn automatically?", acceptedAnswer: { "@type": "Answer", text: "Software can surface signals and coordinate actions, but it cannot guarantee a customer will stay. The team still needs relevant offers, reliable service, accurate data, and a way to measure results." } }
- ]
+ mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }))
  }
  ]
 };
@@ -132,20 +133,9 @@ const structuredData = {
  <p>Start with a bounded pilot. Agree on the cohort, period, customer safeguards, and success measure in advance. Review operational outcomes and customer response before expanding the program.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
- <h3>What is customer retention software?</h3>
- <p>It is a broad term for tools that help teams understand customer activity and coordinate repeat-use, renewal, service, or loyalty work. The product category depends on the workflow involved.</p>
- <h3>Which customer retention software is best?</h3>
- <p>The right product depends on the problem. Compare lifecycle email, engagement, loyalty, CRM, and customer success tools by their data, action, integrations, and team ownership.</p>
- <h3>Is retention software the same as marketing automation?</h3>
- <p>No. Marketing automation can support retention campaigns, but the outcome can also depend on product quality, service, loyalty, billing, and customer success operations.</p>
- <h3>How do retention platforms identify customers at risk?</h3>
- <p>They may use purchases, renewals, product activity, or engagement signals. Validate the definitions against your business and treat risk scores as estimates that need review.</p>
- <h3>How should I measure retention software?</h3>
- <p>Define a cohort, time window, and retention event before launch. Use a suitable comparison or holdout if you need to estimate whether a campaign changed behavior.</p>
- <h3>Can software automatically reduce churn?</h3>
- <p>No platform can guarantee that customers stay. It can help identify a signal and coordinate an action, but the business must address the reason for dissatisfaction or non-renewal.</p>
+      {faqs.map(({ question, answer }) => (<><h3>{question}</h3><p>{answer}</p></>))}
 
- <h2 id="sources">Sources and further reading</h2>
+      <h2 id="sources">Sources and further reading</h2>
  <ul>
  <li><a href="https://help.klaviyo.com/hc/en-us/articles/360035312491">Klaviyo advanced segmentation reference</a></li>
  <li><a href="https://www.braze.com/product">Braze platform overview</a></li>

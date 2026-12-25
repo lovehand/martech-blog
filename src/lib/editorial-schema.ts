@@ -90,9 +90,10 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
       if (section === "reviews" && reviewed && typeof reviewed === "object" &&
           !nodes.some((node) => node["@type"] === "Review")) {
         const { review, aggregateRating: _aggregateRating, ...itemReviewed } = reviewed as Node;
-        const existingReview = review && typeof review === "object" ? review as Node : {};
-        article.about = itemReviewed;
-        nodes.push({ ...existingReview, "@type": "Review", author: { "@id": personId }, itemReviewed });
+        if (review && typeof review === "object") {
+          article.about = itemReviewed;
+          nodes.push({ ...review as Node, "@type": "Review", author: { "@id": personId }, itemReviewed });
+        }
       }
     }
     for (const node of nodes) {

@@ -10,6 +10,14 @@ import EvaluationCallout from "../../components/EvaluationCallout.astro";
 const title = "Close CRM Review: Features, Pricing, and Fit";
 const description = "Review Close CRM for outbound sales teams. Compare its calling, email, workflows, pricing, setup needs, limits, and alternatives before a trial in.";
 const canonical = "https://martech.blog/reviews/close-crm/";
+const faqs = [
+  { question: "Is Close CRM worth it for a small sales team?", answer: "It can be, if calling and follow-up are frequent enough that built-in communication saves real work. A team that only needs a contact list and simple pipeline should compare a less specialized CRM and calculate annual costs first." },
+  { question: "How much does Close cost for five users?", answer: "At the published annual rates checked for this guide, five Essentials seats would be $175 per month before usage charges, while five Growth seats would be $495 per month. Confirm the current quote, plan inclusions, and phone or SMS costs with Close." },
+  { question: "Does Close CRM include a free trial?", answer: "Close's official pricing page advertises a 14-day trial without a credit card. Trial details can change, so check the current vendor page before relying on a particular feature or access period." },
+  { question: "Can Close replace Pipedrive?", answer: "It may replace Pipedrive for a sales team that values integrated calling and communication history. Compare the same pipeline and call workflow in both products, including add-ons, seat pricing, and data migration requirements." },
+  { question: "Is Close a marketing automation platform?", answer: "No. It supports sales communication and follow-up, but teams needing broad campaign management, audience consent, content operations, or cross-channel marketing journeys should evaluate a marketing automation product as well." },
+  { question: "Does Close charge separately for calls and texts?", answer: "Close lists usage-based telephony and messaging charges in addition to subscriptions. Rates depend on destination and service. Estimate your team's actual monthly activity and ask Close to confirm the charges in writing." },
+];
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -22,18 +30,22 @@ const structuredData = {
       dateModified: "2026-12-20",
       author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
       publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
-      about: { "@type": "SoftwareApplication", name: "Close CRM" }
+      about: {
+        "@type": "SoftwareApplication",
+        name: "Close CRM",
+        applicationCategory: "BusinessApplication",
+        offers: {
+          "@type": "Offer",
+          price: "9",
+          priceCurrency: "USD",
+          description: "Solo plan for one user, $9 per month with annual billing.",
+          url: "https://www.close.com/pricing"
+        }
+      }
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
-        { "@type": "Question", name: "Is Close CRM worth it?", acceptedAnswer: { "@type": "Answer", text: "Close is worth evaluating when a sales team makes frequent calls and wants calling, email, SMS, and pipeline activity together. It is less compelling if the team mainly needs a low-cost contact database or broad marketing automation." } },
-        { "@type": "Question", name: "How much does Close CRM cost?", acceptedAnswer: { "@type": "Answer", text: "Close lists Solo at $9 per month, Essentials at $35 per user per month, Growth at $99 per user per month, and Scale at $139 per user per month with annual billing. Monthly billing is higher. Calling and SMS usage can add charges, so verify the current quote and usage assumptions." } },
-        { "@type": "Question", name: "Does Close CRM have a free plan?", acceptedAnswer: { "@type": "Answer", text: "Close does not list a permanent free plan. Its pricing page advertises a 14-day trial without a credit card. Check the current trial terms directly before signing up." } },
-        { "@type": "Question", name: "Is Close better than Pipedrive?", acceptedAnswer: { "@type": "Answer", text: "Close is the stronger shortlist candidate when outbound calling is central to the sales process. Pipedrive may suit teams that prefer a visual deal pipeline and want to add sales features as needed. Run the same workflow in both before choosing." } },
-        { "@type": "Question", name: "Does Close include a power dialer?", acceptedAnswer: { "@type": "Answer", text: "Close lists power dialing and workflow capabilities on higher plans. Confirm which plan includes the exact dialing mode, regional availability, and usage charges your team needs." } },
-        { "@type": "Question", name: "Can Close replace marketing automation software?", acceptedAnswer: { "@type": "Answer", text: "Close can support sales communication and follow-up, but it is not a full substitute for a marketing automation platform that manages broad campaign programs, consent, content, and lifecycle reporting." } }
-      ]
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }))
     }
   ]
 };
@@ -141,18 +153,7 @@ const structuredData = {
       <p>After launch, monitor data quality, overdue tasks, call logging, and failed syncs. Review the process with representatives after the first few weeks and make a short list of corrections. A CRM migration is successful when the team can use it consistently and recover from routine mistakes.</p>
 
       <h2 id="faq">Frequently asked questions about Close CRM</h2>
-      <h3>Is Close CRM worth it for a small sales team?</h3>
-      <p>It can be, if calling and follow-up are frequent enough that built-in communication saves real work. A team that only needs a contact list and simple pipeline should compare a less specialized CRM and calculate annual costs first.</p>
-      <h3>How much does Close cost for five users?</h3>
-      <p>At the published annual rates checked for this guide, five Essentials seats would be $175 per month before usage charges, while five Growth seats would be $495 per month. Confirm the current quote, plan inclusions, and phone or SMS costs with Close.</p>
-      <h3>Does Close CRM include a free trial?</h3>
-      <p>Close's official pricing page advertises a 14-day trial without a credit card. Trial details can change, so check the current vendor page before relying on a particular feature or access period.</p>
-      <h3>Can Close replace Pipedrive?</h3>
-      <p>It may replace Pipedrive for a sales team that values integrated calling and communication history. Compare the same pipeline and call workflow in both products, including add-ons, seat pricing, and data migration requirements.</p>
-      <h3>Is Close a marketing automation platform?</h3>
-      <p>No. It supports sales communication and follow-up, but teams needing broad campaign management, audience consent, content operations, or cross-channel marketing journeys should evaluate a marketing automation product as well.</p>
-      <h3>Does Close charge separately for calls and texts?</h3>
-      <p>Close lists usage-based telephony and messaging charges in addition to subscriptions. Rates depend on destination and service. Estimate your team's actual monthly activity and ask Close to confirm the charges in writing.</p>
+      {faqs.map(({ question, answer }) => (<><h3>{question}</h3><p>{answer}</p></>))}
 
       <h2 id="sources">Sources and further reading</h2>
       <ul>

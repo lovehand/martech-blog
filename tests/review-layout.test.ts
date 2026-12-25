@@ -17,7 +17,6 @@ test("review pages retain canonical schema and a usable static table of contents
     assert.ok(schema, `${name}: missing schema`);
     const graph = JSON.parse(schema[1])["@graph"];
     assert.ok(graph.some((node: { "@type"?: string }) => node["@type"] === "Article"), name);
-    assert.ok(graph.some((node: { "@type"?: string }) => node["@type"] === "Review"), name);
     const toc = html.match(/<details class="toc-mobile"[^>]*>([\s\S]*?)<\/details>/);
     assert.ok(toc, `${name}: missing static mobile TOC`);
     const anchors = [...toc[1].matchAll(/href="#([^"]+)"/g)];

@@ -61,8 +61,10 @@ test("individual articles have visible author metadata and connected schema", ()
       }
       if (section === "reviews") {
         const review = graph.find((node) => node["@type"] === "Review");
-        assert.ok(review?.itemReviewed, `${section}/${name}: missing reviewed item`);
-        assert.equal(review.author?.["@id"], person);
+        if (review) {
+          assert.ok(review.itemReviewed, `${section}/${name}: missing reviewed item`);
+          assert.equal(review.author?.["@id"], person);
+        }
       }
     }
   }
@@ -179,9 +181,32 @@ test("ratings match visible review scores and unscored research is not assigned 
     assert.equal(review?.reviewRating?.ratingValue, score);
     assert.equal(review?.itemReviewed?.aggregateRating, undefined);
   }
-  const research = html("reviews", "liveramp");
-  assert.match(research, /no hands-on testing/);
-  assert.equal(nodes(research).find((node) => node["@type"] === "Review")?.reviewRating, undefined);
+  for (const slug of ["close-crm", "amperity", "liveramp"]) {
+    const research = html("reviews", slug);
+    assert.ok(!nodes(research).some((node) => node["@type"] === "Review"), slug);
+  }
+  assert.match(html("reviews", "liveramp"), /no hands-on testing/);
+});
+
+test("FAQ structured data matches the visible questions and answers", () => {
+  for (const [section, slug] of [
+    ["reviews", "close-crm"],
+    ["comparisons", "close-vs-pipedrive"],
+    ["comparisons", "hubspot-vs-marketo"],
+    ["blog", "customer-retention-software"],
+    ["comparisons", "pipedrive-vs-hubspot"],
+    ["comparisons", "salesforce-marketing-cloud-alternatives"]
+  ]) {
+    const page = html(section, slug);
+    const json = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(json, slug);
+    const faq = JSON.parse(json)["@graph"].find((node: { "@type"?: string }) => node["@type"] === "FAQPage");
+    assert.equal(faq?.mainEntity?.length, 6, slug);
+    const visible = page.replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#39;/g, "'");
+    for (const question of faq.mainEntity) {
+      assert.ok(visible.includes(`<h3>${question.name}</h3><p>${question.acceptedAnswer.text}</p>`), `${slug}: ${question.name}`);
+    }
+  }
 });
 
 test("editorial voice changes preserve reader examples and the footer disclosure", () => {

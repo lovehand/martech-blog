@@ -7,6 +7,14 @@ import EvaluationCallout from "../../components/EvaluationCallout.astro";
 const title = "Salesforce Marketing Cloud Alternatives";
 const description = "Compare Salesforce Marketing Cloud alternatives, including Adobe Marketo, Braze, HubSpot, and Oracle Responsys.";
 const canonical = "https://martech.blog/comparisons/salesforce-marketing-cloud-alternatives/";
+const faqs = [
+  { question: "What is the best alternative to Salesforce Marketing Cloud?", answer: "There is no universal best option. Compare Marketo Engage for B2B lead programs, Braze for digital customer engagement, HubSpot for connected CRM and marketing, and Oracle Responsys for multichannel campaign operations." },
+  { question: "Can HubSpot replace Salesforce Marketing Cloud?", answer: "Possibly, if HubSpot supports the channels, data model, audience, governance, and reporting the business needs. Pilot active journeys and obtain a current quote before committing to a migration." },
+  { question: "Is Braze a Salesforce Marketing Cloud alternative?", answer: "Braze can be evaluated for customer engagement and event-driven journeys. Confirm required channels, integrations, data flows, measurement, and commercial terms because the products are not identical." },
+  { question: "Is Marketing Cloud the same as Marketing Cloud Engagement?", answer: "Salesforce markets multiple marketing products, including Marketing Cloud Engagement and newer Marketing Cloud capabilities. Confirm the exact product name, edition, and contract scope you use." },
+  { question: "How do I compare Marketing Cloud alternatives?", answer: "Map workflows, customer data, consent, channels, integrations, reporting, and owners. Use the same test scenario and quote assumptions for each vendor, and record unresolved requirements." },
+  { question: "Should I switch platforms to reduce costs?", answer: "Only after calculating migration, overlap, training, support, and new integration costs. Verify that the alternative can run the current work and that the old contract can actually be ended." },
+];
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -22,14 +30,7 @@ const structuredData = {
     },
     {
       "@type": "FAQPage",
-      mainEntity: [
-        { "@type": "Question", name: "What is the best alternative to Salesforce Marketing Cloud?", acceptedAnswer: { "@type": "Answer", text: "There is no universal replacement. Adobe Marketo Engage may fit B2B lead programs, Braze may fit digital customer engagement, HubSpot may suit teams seeking connected CRM and marketing workflows, and Oracle Responsys may fit governed multichannel campaigns." } },
-        { "@type": "Question", name: "Can HubSpot replace Salesforce Marketing Cloud?", acceptedAnswer: { "@type": "Answer", text: "HubSpot may replace some marketing workflows, but the team must test channels, data model, volume, consent, reporting, and integrations. A product migration is not a one-to-one feature swap." } },
-        { "@type": "Question", name: "Is Braze a Salesforce Marketing Cloud alternative?", acceptedAnswer: { "@type": "Answer", text: "Braze can be evaluated for real-time customer engagement and cross-channel journeys. Confirm the channels, data flows, integrations, and commercial scope your program needs." } },
-        { "@type": "Question", name: "Is Marketing Cloud the same as Marketing Cloud Engagement?", acceptedAnswer: { "@type": "Answer", text: "Salesforce's marketing product portfolio includes Marketing Cloud Engagement and newer Marketing Cloud capabilities. Product packaging and names are changing, so confirm the exact product and contract being evaluated." } },
-        { "@type": "Question", name: "How do I compare Marketing Cloud alternatives?", acceptedAnswer: { "@type": "Answer", text: "Map active programs, channels, data, integrations, consent, reporting, and operating owners. Ask each vendor to demonstrate the same high-priority workflow and provide a quote based on matched scope." } },
-        { "@type": "Question", name: "Should I leave Salesforce Marketing Cloud to reduce costs?", acceptedAnswer: { "@type": "Answer", text: "Compare recurring subscription cost with migration, overlap, training, data cleanup, support, and new integration costs. Change only after the alternative passes workflow and data checks." } }
-      ]
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } }))
     }
   ]
 };
@@ -131,18 +132,7 @@ const structuredData = {
       <p>Choose a platform only after the people responsible for customer data, campaigns, systems, and budget have reviewed the evidence. The best replacement is the one that resolves the original problem without creating an unowned system or a harder customer experience.</p>
 
       <h2 id="faq">Frequently asked questions</h2>
-      <h3>What is the best alternative to Salesforce Marketing Cloud?</h3>
-      <p>There is no universal best option. Compare Marketo Engage for B2B lead programs, Braze for digital customer engagement, HubSpot for connected CRM and marketing, and Oracle Responsys for multichannel campaign operations.</p>
-      <h3>Can HubSpot replace Salesforce Marketing Cloud?</h3>
-      <p>Possibly, if HubSpot supports the channels, data model, audience, governance, and reporting the business needs. Pilot active journeys and obtain a current quote before committing to a migration.</p>
-      <h3>Is Braze a Salesforce Marketing Cloud alternative?</h3>
-      <p>Braze can be evaluated for customer engagement and event-driven journeys. Confirm required channels, integrations, data flows, measurement, and commercial terms because the products are not identical.</p>
-      <h3>Is Marketing Cloud the same as Marketing Cloud Engagement?</h3>
-      <p>Salesforce markets multiple marketing products, including Marketing Cloud Engagement and newer Marketing Cloud capabilities. Confirm the exact product name, edition, and contract scope you use.</p>
-      <h3>How do I compare Marketing Cloud alternatives?</h3>
-      <p>Map workflows, customer data, consent, channels, integrations, reporting, and owners. Use the same test scenario and quote assumptions for each vendor, and record unresolved requirements.</p>
-      <h3>Should I switch platforms to reduce costs?</h3>
-      <p>Only after calculating migration, overlap, training, support, and new integration costs. Verify that the alternative can run the current work and that the old contract can actually be ended.</p>
+      {faqs.map(({ question, answer }) => (<><h3>{question}</h3><p>{answer}</p></>))}
 
       <h2 id="sources">Sources and further reading</h2>
       <ul>

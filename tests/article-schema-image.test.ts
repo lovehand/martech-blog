@@ -20,7 +20,7 @@ test("article schema uses the page image and retains explicit images and dates",
   ] };
   const graph = editorialGraph("/blog/example/", "Example", data, fallback)["@graph"];
   assert.ok(Array.isArray(graph));
-  assert.equal(graph.find((node) => node["@type"] === "Article").image, fallback);
+  assert.deepEqual(graph.find((node) => node["@type"] === "Article").image, [fallback]);
   assert.equal(graph.find((node) => node["@type"] === "Article").datePublished, "2026-11-18T00:00:00Z");
   assert.equal(graph.find((node) => node["@type"] === "Article").dateModified, "2026-12-20T14:30:00Z");
   assert.equal(graph.find((node) => node["@type"] === "Article").about.dateModified, "2026-12-19T00:00:00Z");
@@ -105,11 +105,14 @@ test("built article schemas have valid images and footer links to the author", (
         if (node["@type"] !== "Article" && node["@type"] !== "BlogPosting") continue;
         articles++;
         assert.ok(node.image, `${file}: missing article image`);
-        const image = typeof node.image === "string" ? node.image : undefined;
-        assert.ok(image, `${file}: expected an image URL`);
-        const url = new URL(image);
-        assert.equal(url.protocol, "https:", file);
-        if (url.origin === "https://martech.blog") assert.ok(readFileSync(join("dist", url.pathname)).length > 0, file);
+        const images = Array.isArray(node.image) ? node.image : [node.image];
+        assert.ok(images.length > 0, `${file}: expected an image URL`);
+        for (const image of images) {
+          assert.ok(typeof image === "string" && image, `${file}: expected an image URL`);
+          const url = new URL(image);
+          assert.equal(url.protocol, "https:", file);
+          if (url.origin === "https://martech.blog") assert.ok(readFileSync(join("dist", url.pathname)).length > 0, file);
+        }
       }
     }
     assert.ok(foundOrganization, file);

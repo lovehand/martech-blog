@@ -48,7 +48,7 @@ test("review diagrams appear in their relevant sections after the verdict", () =
     assert.ok(html.includes(`<meta property="og:image" content="https://martech.blog${hero}">`), slug);
     assert.ok(html.includes(`<meta name="twitter:image" content="https://martech.blog${hero}">`), slug);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}")["@graph"];
-    assert.equal(graph.find((node: { "@type"?: string }) => node["@type"] === "Article")?.image, `https://martech.blog${hero}`, slug);
+    assert.deepEqual(graph.find((node: { "@type"?: string }) => node["@type"] === "Article")?.image, [`https://martech.blog${hero}`], slug);
 
     for (const variant of ["features", "decision"] as const) {
       const image = `/images/reviews/${slug}/${variant}.png`;

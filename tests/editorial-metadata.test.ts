@@ -139,8 +139,8 @@ test("trust pages identify their page type and current modification date", () =>
   const sitemap = readFileSync(join("dist", "sitemap.xml"), "utf8");
   for (const [path, type] of [
     ["author/kurma-prasad", "ProfilePage"],
-    ["editorial-policy", "WebPage"],
-    ["affiliate-disclosure", "WebPage"],
+    ["editorial-policy", "AboutPage"],
+    ["affiliate-disclosure", "AboutPage"],
     ["privacy-policy", "WebPage"],
     ["terms-of-service", "WebPage"],
     ["contact", "ContactPage"]

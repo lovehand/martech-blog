@@ -52,9 +52,10 @@ const structuredData = {
 
  <article class="article prose">
  <div class="callout">
- <p><strong>Practical takeaway:</strong> Before a campaign, verify domain authentication, permission and unsubscribe handling, and bounce and complaint monitoring. Requirements vary by provider and message volume; confirm current rules with mailbox providers and your email service before sending. Keep consent and suppression records available to the people operating the program.</p>
+ <p><strong>Practical takeaway:</strong> <strong>Email deliverability depends on more than a successful send. Check domain authentication, the source and status of your list, unsubscribe handling, and bounce and complaint monitoring before a campaign. Assign someone to investigate failures and confirm current mailbox-provider requirements for the type and volume of messages you send;</strong> <em>authentication alone does not guarantee inbox placement.</em></p>
  </div>
- <p>Requirements differ by mailbox provider and can change. Check the current official sender guidance before a high-volume campaign. This guide covers operational deliverability, not jurisdiction-specific legal advice.</p>
+ <p><strong>Requirements differ by mailbox provider and can change.</strong> Check the current official sender guidance before a high-volume campaign. This guide covers operational deliverability, not jurisdiction-specific legal advice.</p>
+ <p><strong>Worked example:</strong> Suppose you attempt to send <strong>20,000 messages</strong> and <strong>400 bounce</strong>. That is a <strong>2% bounce rate</strong> for this hypothetical send. I would investigate the bounce reasons and list source before drawing conclusions; <em>a delivered message is not necessarily placed in the inbox.</em></p>
  <div class="callout"><p><strong>Ready to check your setup?</strong> <a href="/tools/spf-dkim-dmarc-generator/">Look up your SPF, DKIM, and DMARC records</a> or draft SPF and DMARC text. The tool doesn't publish DNS changes; confirm every value with your sending provider and DNS administrator.</p></div>
  <figure class="article-figure">
  <img src="/assets/images/editorial/email-authentication-overview.svg" alt="Diagram of SPF, DKIM, and DMARC checks used to authenticate email and align sender domains." width="1200" height="560" loading="lazy" decoding="async" />
@@ -98,10 +99,10 @@ const structuredData = {
  <li>Pause or reduce sends to persistently inactive segments rather than repeatedly mailing the entire database.</li>
  </ul>
  <p>A larger list is not automatically a healthier list. Growth tactics that create unexpected or unwanted email can increase complaints and undermine the reputation of the sending domain.</p>
- <p>Keep a record of where each contact came from and what they agreed to receive. A short confirmation step can catch mistyped addresses and make the signup expectation clear. When you change providers, migrate suppression lists as well as active contacts; otherwise an earlier opt-out can accidentally become an active subscriber again.</p>
+ <p><strong>Keep a record of where each contact came from and what they agreed to receive.</strong> A short confirmation step can catch mistyped addresses and make the signup expectation clear. When you change providers, migrate suppression lists as well as active contacts; otherwise an earlier opt-out can accidentally become an active subscriber again.</p>
 
  <h2 id="send">Send and monitor responsibly</h2>
- <p>Use the email platform's deliverability and suppression reports, and review them after each campaign. Watch for unusual increases in hard bounces, spam complaints, or unsubscribes. Investigate the source and segment before sending again; do not try to solve a problem by repeatedly mailing the same audience.</p>
+ <p><strong>Use the email platform's deliverability and suppression reports, and review them after each campaign.</strong> Watch for unusual increases in hard bounces, spam complaints, or unsubscribes. Investigate the source and segment before sending again; do not try to solve a problem by repeatedly mailing the same audience.</p>
  <p>Google's sender FAQ recommends keeping the user-reported spam rate below 0.1% and preventing it from reaching 0.3% or higher. These are Gmail Postmaster Tools measures, not interchangeable with every platform's complaint rate. Google and Yahoo specify unsubscribe requirements for their bulk-sender categories, but their accepted methods differ; check each provider's current rules.</p>
  <p>For a small or irregular newsletter, a shared sending IP managed by the email service is often simpler than taking responsibility for a dedicated IP's reputation. A dedicated IP is not an automatic deliverability upgrade: ask the provider whether your sending pattern and volume justify one. Larger programs may also separate marketing and transactional sending streams, but make that decision with the provider and whoever manages domain authentication.</p>
  <h3>Use symptoms to choose the next check</h3>
@@ -130,11 +131,12 @@ const structuredData = {
  <h2 id="warmup">How to warm up a new sending domain</h2>
  <p>Warm-up means starting with a manageable volume and increasing it gradually while monitoring delivery and complaints. Google recommends increasing volume slowly and watching responses; ask your provider for a plan suited to your domain, IP, audience, and sending history. There is no universal schedule or guaranteed recovery time.</p>
  <p>Start with people who recently requested or interacted with your messages, using the evidence available to you. Do not rely on opens alone: <a href="https://support.apple.com/en-euro/guide/mail/mlhlp1205/mac">Apple says Mail Privacy Protection</a> can download remote content in the background rather than when a message is viewed. Consider clicks and direct interactions too, while recognizing that no single signal proves interest.</p>
- <p>Watch bounces, complaints, and provider feedback during warm-up. If they rise, pause or slow the affected sends and investigate list source, authentication, and volume with your provider. A dedicated IP also needs appropriate monitoring and does not guarantee inbox placement.</p>
+ <p><strong>Watch bounces, complaints, and provider feedback during warm-up.</strong> If they rise, pause or slow the affected sends and investigate list source, authentication, and volume with your provider. A dedicated IP also needs appropriate monitoring and does not guarantee inbox placement.</p>
 
  <h2 id="underperform">What to do when a campaign underperforms</h2>
- <p>First, identify which signal changed. Opens and clicks can suggest questions to investigate, but neither proves inbox placement or the cause of low engagement. Review bounces, complaints, authentication results, recent sending behavior, and the segment alongside the message and offer.</p>
- <p>Check the recent sends, not just the current one. A list that was imported without confirmation, a segment that has not been mailed in a year, or a frequency spike can all suppress a campaign. Pause the problematic segment, remove invalid addresses, and review the collection process before resending. Mailing the same audience again to fix a complaint problem usually makes it worse.</p>
+ <p><strong>First, identify which signal changed.</strong> Opens and clicks can suggest questions to investigate, but neither proves inbox placement or the cause of low engagement. Review bounces, complaints, authentication results, recent sending behavior, and the segment alongside the message and offer.</p>
+ <p><strong>Check the recent sends, not just the current one.</strong> A list that was imported without confirmation, a segment that has not been mailed in a year, or a frequency spike can all suppress a campaign.</p>
+ <p><strong>Pause the problematic segment, remove invalid addresses, and review the collection process before resending.</strong> Mailing the same audience again to fix a complaint problem usually makes it worse.</p>
  <p>Use the symptoms table to choose what to investigate, document any change, and watch the next send. Changing several things at once makes interpretation harder, but even a single change does not prove what caused a different result. Audience and delivery conditions can change too.</p>
 
  <h2 id="separate">Keep transactional and marketing email separate</h2>

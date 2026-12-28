@@ -47,7 +47,7 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Choose a model to answer a specific reporting question, not to prove what caused a sale. Compare models using the same conversion window and note what tracking misses. Use experiments or other evidence to test a channel's impact.</p>
+  <p><strong>Practical takeaway:</strong> <strong>Marketing attribution assigns credit for an observed outcome according to a chosen rule or model. Compare models using the same conversion definition and reporting window, then document missing interactions and identity gaps. Use the resulting views to investigate recorded journeys and combine them with experiments when you need evidence of incremental impact;</strong> <em>allocated credit is not proof of causation.</em></p>
   </div>
   <h2 id="basics">What is marketing attribution?</h2>
  <p>Marketing attribution assigns credit for an outcome across recorded marketing interactions. A report might credit the last eligible visit before a purchase, or divide credit among several visits. The model sets the rule; the available data limits what it can see.</p>
@@ -73,11 +73,11 @@ const structuredData = {
  <p>Model choice also depends on the decision. First-touch reporting can help inspect observed discovery paths; last-touch reporting can help inspect visits immediately before conversion. Neither alone is a complete answer to whether a channel deserves more budget.</p>
 
  <h2 id="example">What does attribution look like in a worked example?</h2>
- <p>Imagine a customer visits through paid search, returns through email, and then arrives through organic search before buying. The order is worth $900. All three visits are eligible and fall within the reporting window.</p>
+ <p><strong>Worked example:</strong> Imagine a customer visits through paid search, returns through email, and then arrives through organic search before buying. The hypothetical order is worth <strong>$900</strong>, and all three visits are eligible within the reporting window.</p>
  <ul>
- <li><strong>First touch:</strong> paid search receives $900 of attributed value; email and organic search receive none.</li>
- <li><strong>Last touch:</strong> organic search receives $900; paid search and email receive none.</li>
- <li><strong>Linear:</strong> each of the three interactions receives $300.</li>
+ <li><strong>First touch:</strong> paid search receives <strong>$900</strong> of attributed value; email and organic search receive none.</li>
+ <li><strong>Last touch:</strong> organic search receives <strong>$900</strong>; paid search and email receive none.</li>
+ <li><strong>Linear:</strong> each of the three interactions receives <strong>$300</strong>, or one-third of the order value.</li>
  </ul>
  <p>It is the same $900 purchase in every report; only the crediting rule changes. And if a colleague recommended the product before any of those visits, that influence is missing from all three views. None of the allocations tells you how much extra revenue a channel caused.</p>
  <p>Even the linear model requires choices. Document these rules before comparing reports:</p>
@@ -91,48 +91,50 @@ const structuredData = {
  <p>I choose the reporting question before the credit rule. If you compare models, hold the conversion definition, time window, and eligible records constant so a definition change is not mistaken for a performance change.</p>
  <p>Start with the question. First touch can help you study how people arrive; last touch can help you inspect the path near checkout. Several touches can reveal handoffs during a longer buying process.</p>
  <p>Next, check your data. A complex model cannot fix inconsistent IDs or campaign tags. A simpler report with clear definitions may be more useful while you improve tracking. Do not pick a model just because it favors your preferred channel.</p>
- <p>Compare a few views instead of treating one as the truth. For example, show first-touch and last-touch shares beside total conversions. Explain which interactions qualify. If the shares differ a lot, investigate before changing spend; the model's rule may explain the difference.</p>
+ <p><strong>Compare a few views instead of treating one as the truth.</strong> For example, show first-touch and last-touch shares beside total conversions. Explain which interactions qualify. If the shares differ a lot, investigate before changing spend; the model's rule may explain the difference.</p>
  <p>Record the model, outcome, reporting period, attribution window, identity method, exclusions, and known gaps. Note the date of any settings change. Otherwise, a comparison over time can be misleading.</p>
 
  <h2 id="tracking">How do you prepare tracking before attribution?</h2>
  <p>I check campaign parameters, consent-dependent gaps, and the handoff between web and CRM records before interpreting a chart. Document what your setup cannot observe; missing touchpoints are not evidence that no interaction occurred.</p>
  <p>List the actions you need to measure and the system that records each one. An order may come from a commerce platform, an opportunity from a CRM, and clicks from analytics. Decide which system owns the outcome and how records may be linked.</p>
  <p>Use consistent campaign names. Agree on source, medium, and campaign values, along with an approver and rules for missing values. My <a href="/blog/utm-campaign-tracking-guide/">UTM campaign tracking guide</a> explains these choices.</p>
- <p>Test a journey with safe data. Follow a tagged link, complete the action where permitted, and check its source and conversion in each system. Test redirects, payment steps, and forms too. A tag in a spreadsheet does not guarantee it reaches the report.</p>
- <p>Compare counts using each system's definitions. An ad platform may count clicks differently from an analytics tool. A CRM may remove duplicates or wait for a review. Investigate unexplained changes and name an owner for corrections.</p>
+ <p><strong>Test a journey with safe data.</strong> Follow a tagged link, complete the action where permitted, and check its source and conversion in each system. Test redirects, payment steps, and forms too. A tag in a spreadsheet does not guarantee it reaches the report.</p>
+ <p><strong>Compare counts using each system's definitions.</strong> An ad platform may count clicks differently from an analytics tool. A CRM may remove duplicates or wait for a review. Investigate unexplained changes and name an owner for corrections.</p>
  <p>For a practical reconciliation, select a small approved sample of conversions and compare the outcome ID, date, value, eligible interactions, and refund status in each report. Record which differences come from missing records and which come from model or window settings. Use a secure review process; do not copy personal data into a broadly shared report.</p>
  <p>Respect consent choices and access rules. Preferences, browsers, and configuration can all limit tracking. Work with qualified privacy advisers; do not ignore user choices to fill gaps.</p>
 
  <h2 id="b2b">How does attribution work for B2B sales?</h2>
  <p>For B2B reporting, I distinguish people, accounts, and opportunities rather than assuming every contact belongs to one deal. Agree which associations and dates are eligible, and inspect exceptions before distributing credit.</p>
  <p>B2B purchases often involve several people and a long decision process. One contact may attend a webinar while another requests a demo. Person-level and account-level paths can tell different stories, and either may be incomplete.</p>
- <p>Agree on what an opportunity represents and when it starts. Document how marketing leads connect to sales opportunities. Also decide how to handle account merges, existing customers, and deals with several contacts.</p>
- <p>Give each campaign group enough time to progress. Inquiries from last week may not have reached sales, much less closed. Show the group date, current stage, and time allowed. Avoid naming a winner from a few early records.</p>
+ <p><strong>Agree on what an opportunity represents and when it starts.</strong> Document how marketing leads connect to sales opportunities. Also decide how to handle account merges, existing customers, and deals with several contacts.</p>
+ <p><strong>Give each campaign group enough time to progress.</strong> Inquiries from last week may not have reached sales, much less closed. Show the group date, current stage, and time allowed. Avoid naming a winner from a few early records.</p>
  <p>Sales and customer teams can add context that tracking misses. A prospect might mention a peer or event as their first introduction. Record that context consistently, but label it as self-reported rather than a tracked interaction.</p>
- <p>When marketing and sales disagree about a report, look at a few opportunities together. Was a contact associated with the right account? Did an offline conversation go unrecorded? Those questions are more productive than arguing over who “owns” the revenue. The <a href="/blog/revops-tech-stack-guide/">RevOps guide</a> covers the shared records behind those discussions.</p>
+ <p>When marketing and sales disagree about a report, look at a few opportunities together. Was a contact associated with the right account?</p>
+ <p>Did an offline conversation go unrecorded? Those questions are more productive than arguing over who “owns” the revenue. The <a href="/blog/revops-tech-stack-guide/">RevOps guide</a> covers the shared records behind those discussions.</p>
 
  <h2 id="limitations">What can attribution not tell you?</h2>
- <p>Attribution allocates credit among the interactions available to the model. It does not automatically establish what would have happened without a campaign. A customer might have purchased anyway, or a channel may have created demand that later appeared as a branded search. The report alone cannot reliably separate those possibilities.</p>
+ <p>Attribution allocates credit among the interactions available to the model. It does not automatically establish what would have happened without a campaign.</p>
+ <p>A customer might have purchased anyway, or a channel may have created demand that later appeared as a branded search. The report alone cannot reliably separate those possibilities.</p>
  <p>Coverage is incomplete. Offline conversations, some app or browser activity, cross-device journeys, consent choices, blocked or failed tags, and platform-specific reporting boundaries can all leave gaps. An apparent decline in a channel's credit may reflect a tracking change rather than a real decline in demand.</p>
  <p>Identity matching adds uncertainty. A wrong match combines unrelated journeys; a missed match splits one journey apart. Document your method and review errors. A longer recorded path is not always more complete.</p>
  <p>Different systems can report different totals for valid reasons. Check timestamps, currencies, windows, channel definitions, and refund rules against the raw counts. Do not add credit from separate platforms as if it represented separate sales. The same conversion may appear in each report.</p>
 
  <h2 id="testing">How can experiments complement attribution?</h2>
  <p>An experiment asks what changes when you apply an intervention versus a suitable comparison. For example, a team might compare a campaign with a carefully designed holdout. The design must fit the decision, sample size, consent requirements, and business limits.</p>
- <p>Agree on the outcome, comparison, duration, and decision rule before launch. Check that groups are comparable and that other changes will not undermine the test. Avoid unacceptable customer or operational risks. A poorly designed holdout can produce a misleading answer.</p>
+ <p><strong>Agree on the outcome, comparison, duration, and decision rule before launch.</strong> Check that groups are comparable and that other changes will not undermine the test. Avoid unacceptable customer or operational risks. A poorly designed holdout can produce a misleading answer.</p>
  <p>When a randomized experiment is not practical, use multiple sources of evidence: platform reports, customer research, time trends, sales feedback, and documented changes in spending or tracking. These sources do not eliminate uncertainty, but they make it harder to mistake one model's allocation for a causal result.</p>
  <p>Marketing mix modeling uses grouped data to estimate links between marketing activity and outcomes. It has its own assumptions and data needs. It does not automatically replace experiments or reporting. Choose methods based on your question and evidence.</p>
 
  <h2 id="reporting">What should an attribution report include?</h2>
- <p>Start with the business outcome and total count or value. Then show the credit assigned to each channel. Keep the model's limits near the chart, and label estimates clearly.</p>
+ <p><strong>Start with the business outcome and total count or value.</strong> Then show the credit assigned to each channel. Keep the model's limits near the chart, and label estimates clearly.</p>
  <p>Include the reporting period, conversion definition, eligible interactions, attribution window, and data sources. These details help readers compare reports fairly.</p>
  <p>Show data quality alongside the result. Useful checks include the share of conversions without campaign information, missing CRM associations, sync failures, and changes to tagging or consent configuration. A rising “unknown” category may be a reason to fix instrumentation before drawing budget conclusions.</p>
- <p>Use comparisons to decide what to do next. If first-touch and last-touch views differ, inspect the paths and run a test before moving spend. If many form records fail to match the CRM, fix the matching process before buying another tool.</p>
+ <p><strong>Use comparisons to decide what to do next.</strong> If first-touch and last-touch views differ, inspect the paths and run a test before moving spend. If many form records fail to match the CRM, fix the matching process before buying another tool.</p>
  <p>Assign an owner and review cadence. Marketing operations can check tags, sales operations can check opportunity associations, and an analytics owner can maintain definitions. Use the <a href="/blog/google-search-console-monthly-review/">monthly search reporting workflow</a> for a related example of turning measurement into a focused review.</p>
 
  <h2 id="evaluation">How should you evaluate attribution software?</h2>
- <p>Ask vendors to demonstrate your actual sources, conversions, and reporting questions. Use safe sample data with duplicates, missing IDs, refunds, and accounts with multiple contacts. Check how the tool handles each case and whether users can trace a result to its inputs.</p>
- <p>Ask how the tool sets up models, records changes, and recalculates history. Check what it reveals about data-driven methods. Also confirm exports, access, retention, support, and costs in the proposed contract.</p>
+ <p><strong>Ask vendors to demonstrate your actual sources, conversions, and reporting questions.</strong> Use safe sample data with duplicates, missing IDs, refunds, and accounts with multiple contacts. Check how the tool handles each case and whether users can trace a result to its inputs.</p>
+ <p><strong>Ask how the tool sets up models, records changes, and recalculates history.</strong> Check what it reveals about data-driven methods. Also confirm exports, access, retention, support, and costs in the proposed contract.</p>
  <p>Finally, decide who will maintain the system. An attribution tool can make analysis easier, but teams still need to manage tags, definitions, data quality, privacy decisions, and stakeholder expectations. If those responsibilities are not covered, purchasing another dashboard is unlikely to resolve the underlying measurement problem.</p>
 
  <h2 id="sources">Sources</h2>

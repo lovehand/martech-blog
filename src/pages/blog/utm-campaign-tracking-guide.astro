@@ -48,7 +48,8 @@ const structuredData = {
 
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Use consistent lowercase values for <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code>. Add <code>utm_content</code> to compare creative or placement. Agree on names before launch, then check your reports. GA4 treats <code>Email</code> and <code>email</code> as different values.</p>
+  <p><strong>Practical takeaway:</strong> <strong>UTM parameters identify the source, medium, and campaign associated with a tagged link. Agree on a shared naming convention before launch, record who owns each value, and test the final destination and report. Use additional parameters only when they answer a specific question about a placement or creative;</strong> <em>tags describe recorded traffic, not the cause of a sale.</em></p>
+  <p>Use consistent lowercase values for <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code>; add <code>utm_content</code> when needed. GA4 treats <code>Email</code> and <code>email</code> as different values.</p>
   </div>
   <figure class="article-figure">
   <img src="/assets/images/editorial/utm-campaign-url-anatomy.svg" alt="Annotated campaign URL showing source, medium, campaign, and content parameters." width="1200" height="560" loading="lazy" decoding="async" />
@@ -69,6 +70,7 @@ const structuredData = {
  <p>Google recommends always using <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> for custom campaign URLs. Add other parameters only when they answer a reporting question.</p>
 
  <h2 id="naming">Create a naming convention your team can follow</h2>
+ <p><strong>Worked example:</strong> Suppose one campaign records <strong>200 visits</strong>: <strong>180</strong> use the medium <code>email</code> and <strong>20</strong> use <code>Email</code>. A report filtered to the lowercase value would omit <strong>10%</strong> of those visits. I check the approved dictionary and reporting filters together before comparing results.</p>
  <ol>
  <li><strong>Use lowercase consistently.</strong> It avoids accidental splits between values that differ only by capitalization.</li>
  <li><strong>Choose one value per source and medium.</strong> Do not alternate between labels such as <code>email</code>, <code>newsletter</code>, and <code>e-mail</code> for the same channel without a reporting reason.</li>

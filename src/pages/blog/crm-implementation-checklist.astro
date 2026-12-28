@@ -49,7 +49,8 @@ const structuredData = {
 
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Begin with the team's process and users: agree on records and stages, clean and map data, test representative records, then pilot daily workflows. Expand only when users can complete the work and trust the reports. This vendor-neutral checklist can guide selection too; see my <a href="/best-tools/crm-software/">CRM software buying guide</a> if you have not chosen a product.</p>
+  <p><strong>Practical takeaway:</strong> <strong>A CRM implementation starts with the work people need to complete, not the fields a platform offers. Agree on ownership, records, stages, and success measures; map and test the data; then pilot real handoffs before expanding. Give users a way to report problems and verify the reports they rely on;</strong> <em>a successful import is not a successful rollout.</em></p>
+  <p>This vendor-neutral checklist can guide selection too; see my <a href="/best-tools/crm-software/">CRM software buying guide</a> if you have not chosen a product.</p>
   </div>
   <figure class="article-figure">
   <img src="/assets/images/editorial/crm-implementation-workflow.svg" alt="Diagram of a CRM rollout from goal setting and data preparation to pilot, launch, and adoption." width="1200" height="560" loading="lazy" decoding="async" />
@@ -63,7 +64,7 @@ const structuredData = {
  <h3>3. Decide what the first release must include</h3>
  <p>List the minimum records, stages, reports, and integrations needed for one team to complete its work. Separate must-haves from ideas for a later phase. Keep the initial setup small enough to test and change; recreating every spreadsheet column as a CRM field usually makes adoption harder.</p>
  <h3>Turn the goal into something you can check</h3>
- <p>Record the current state before changing the process. A target such as “improve follow-up” is hard to evaluate unless you know what follow-up looks like now. Pick a measure the team can collect consistently and assign someone to review it.</p>
+ <p><strong>Record the current state before changing the process.</strong> A target such as “improve follow-up” is hard to evaluate unless you know what follow-up looks like now. Pick a measure the team can collect consistently and assign someone to review it.</p>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Desired improvement</th><th scope="col">Possible baseline or signal</th><th scope="col">Decision to make</th></tr></thead>
  <tbody>
@@ -73,6 +74,7 @@ const structuredData = {
  </tbody>
  </table></div>
  <p>These are examples, not universal targets. Avoid selecting a metric just because the CRM can report it; it should help someone make a decision.</p>
+ <p><strong>Worked example:</strong> Suppose a pilot imports <strong>200 contacts</strong> and rejects <strong>10</strong>: the rejection rate is <strong>5%</strong>. I would investigate those exceptions and check a sample of accepted records before asking you to approve the migration. <em>Accepted rows can still have incorrect owners or missing relationships.</em></p>
 
  <h2 id="data">Prepare and migrate data</h2>
  <h3>4. Agree on the data model</h3>
@@ -95,11 +97,12 @@ const structuredData = {
  <li>Keep a source-to-destination field map and record any transformations.</li>
  <li>Agree on a duplicate rule and an exception process; do not merge records on a name match alone.</li>
  </ul>
- <p>Do not assume that importing successfully means the data is correct. Test a small sample first, including records with missing values, multiple associated contacts, unusual field values, and records owned by inactive users. Compare record counts and key fields before and after the test import. Then validate relationships as well as individual records: a contact can import correctly but still be linked to the wrong company or opportunity.</p>
+ <p>Do not assume that importing successfully means the data is correct. Test a small sample first, including records with missing values, multiple associated contacts, unusual field values, and records owned by inactive users.</p>
+ <p><strong>Compare record counts and key fields before and after the test import.</strong> Then validate relationships as well as individual records: a contact can import correctly but still be linked to the wrong company or opportunity.</p>
  <p>Keep an original export and a copy of the mapping decisions until the migration is accepted. If you need a rollback, confirm in advance whether the new system can remove a test import cleanly or whether the vendor recommends a different recovery process.</p>
  <h3>6. Check integrations and permissions</h3>
  <p>List the connections the first release needs, such as email, calendar, web forms, billing, and marketing automation. Decide which system owns each shared field, what should sync in each direction, and how sync errors will be noticed. Give users only the access they need and test the setup with representative roles.</p>
- <p>Write down the integration contract before connecting systems. A compact table can expose conflicting ownership early:</p>
+ <p><strong>Write down the integration contract before connecting systems.</strong> A compact table can expose conflicting ownership early:</p>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Connection</th><th scope="col">Data in scope</th><th scope="col">Source of truth</th><th scope="col">Failure owner</th></tr></thead>
  <tbody>
@@ -111,12 +114,12 @@ const structuredData = {
 
  <h2 id="pilot">Pilot, train, and launch</h2>
  <h3>7. Test real workflows with a pilot group</h3>
- <p>Choose a small group that reflects different roles and experience levels. Ask them to complete real tasks: create a record, qualify it, assign an owner, update a stage, log an interaction, and produce a report. Note where they get stuck and revise the process or configuration before scaling up.</p>
+ <p><strong>Choose a small group that reflects different roles and experience levels.</strong> Ask them to complete real tasks: create a record, qualify it, assign an owner, update a stage, log an interaction, and produce a report. Note where they get stuck and revise the process or configuration before scaling up.</p>
  <h3>8. Train people on their work, not just the interface</h3>
- <p>Use short role-specific examples based on the agreed workflow. Explain which fields matter, what “done” means at each stage, and where to get help. Provide a one-page reference for the tasks people perform most often, then schedule follow-up time after launch for questions.</p>
+ <p><strong>Use short role-specific examples based on the agreed workflow.</strong> Explain which fields matter, what “done” means at each stage, and where to get help. Provide a one-page reference for the tasks people perform most often, then schedule follow-up time after launch for questions.</p>
  <h3>9. Set a launch and rollback plan</h3>
  <p>Choose a cutover date, communicate what changes, and decide how long users can refer to the old system. Confirm backups and export access before migration. Assign someone to monitor import errors, sync failures, access issues, and urgent workflow problems during the initial launch.</p>
- <p>Use readiness gates rather than a calendar date alone. A launch can be delayed if the pilot exposes a broken handoff or unreliable report; that is cheaper than asking every user to work around it.</p>
+ <p><strong>Use readiness gates rather than a calendar date alone.</strong> A launch can be delayed if the pilot exposes a broken handoff or unreliable report; that is cheaper than asking every user to work around it.</p>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Phase</th><th scope="col">Exit check before moving on</th></tr></thead>
  <tbody>
@@ -158,7 +161,8 @@ const structuredData = {
   <h3>Importing every legacy field</h3>
   <p>Imagine a team inherits a spreadsheet with 140 columns and recreates every one as a CRM field, but later finds that representatives use only six. Unneeded fields can make data entry and reporting harder. Before importing, ask whether a field supports a decision someone actually makes.</p>
   <h3>Migrating dirty data</h3>
-  <p>"Garbage in, garbage out" is a cliché because it is true. If the source CRM or spreadsheet has duplicate accounts, missing owners, and inconsistent stage names, copying it into the new system just gives the garbage a new home. Teams that migrate large lead lists without deduplication often end up with multiple records for the same prospect, each owned by a different rep. Clean first, migrate second.</p>
+  <p>"Garbage in, garbage out" is a cliché because it is true. If the source CRM or spreadsheet has duplicate accounts, missing owners, and inconsistent stage names, copying it into the new system just gives the garbage a new home.</p>
+  <p>Teams that migrate large lead lists without deduplication often end up with multiple records for the same prospect, each owned by a different rep. Clean first, migrate second.</p>
   <h3>Configuring before agreeing on the process</h3>
   <p>When marketing and sales build fields and stages independently, they create duplicate concepts: marketing calls it "MQL," sales calls it "Qualified," and neither trusts the other's report. Agree on stages, definitions, and handoffs before a single field is created. The CRM should reflect the process, not invent it.</p>
   <h3>Launching without workflow training</h3>
@@ -169,7 +173,8 @@ const structuredData = {
   <h2 id="adoption">Driving user adoption after launch</h2>
   <p>Adoption is the metric that determines whether the CRM pays for itself. A perfectly configured system that nobody uses is just an expensive address book.</p>
   <h3>Lead with what is in it for the rep</h3>
-  <p>Show sales and service teams how shared notes, accurate stages, and follow-up reminders can support their work. Review the process with users and remove unnecessary effort. Adoption is one signal to review alongside data quality, costs, and whether the CRM supports the intended workflow. Usage alone does not establish a financial return.</p>
+  <p>Show sales and service teams how shared notes, accurate stages, and follow-up reminders can support their work. Review the process with users and remove unnecessary effort.</p>
+  <p>Adoption is one signal to review alongside data quality, costs, and whether the CRM supports the intended workflow. Usage alone does not establish a financial return.</p>
   <h3>Make the CRM the only place deals live</h3>
   <p>If deals are tracked in email, spreadsheets, and the CRM at the same time, the CRM loses. Declare the CRM the system of record for opportunities, and stop updating the shadow spreadsheets. Managers should run pipeline reviews directly from CRM reports, which signals that the data in the system is what matters.</p>
   <h3>Reinforce through management, not mandates</h3>

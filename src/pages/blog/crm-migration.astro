@@ -36,7 +36,7 @@ const structuredData = {
     <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
-    <div class="callout"><p><strong>Before moving data:</strong> Identify the records and relationships people need, assign owners to the mapping, and agree on evidence required for go-live. A successful import message does not establish that customer history, permissions, and reports are usable.</p></div>
+    <div class="callout"><p><strong>Before moving data:</strong> <strong>A CRM migration moves selected records and processes into a new system while preserving the relationships and access people need. Inventory dependencies, assign mapping owners, test representative workflows, and agree on cutover and rollback criteria. Reconcile exceptions before switching teams to the new system and keep a plan for late changes;</strong> <em>row counts alone cannot establish that the migration works.</em></p></div>
     <p>An account appears in the new CRM, but the open opportunity has no owner and its meeting notes are missing. The import succeeded as a file operation; the sales team still cannot continue its work. A migration plan should test that a person can complete the task, not just that rows arrived.</p>
     <p>Migration is the transition of selected data and processes from one environment to another. Ongoing connections may also be needed before or after the move, but they are separate decisions. The <a href="/blog/crm-integration/">CRM integration guide</a> covers field ownership and monitoring for continuing syncs.</p>
 
@@ -53,11 +53,13 @@ const structuredData = {
       </tbody>
     </table></div>
     <p>Ask sales, service, marketing, finance, and administrators to identify the tasks they cannot safely lose. A report that appears unused to the project team may support a monthly finance process. Conversely, an old field may exist only because a discontinued workflow once required it.</p>
-    <p>Document exclusions as deliberately as inclusions. If older attachments will stay in an archive, record who can access them, how users find them, how long they are kept, and what happens when the archive is retired. Involve the appropriate privacy, security, and legal owners in retention and deletion decisions.</p>
-    <p>Set acceptance criteria before implementation. For example, the owner of the sales process might require that every open opportunity in the agreed scope has an assigned owner and a linked account, or an approved exception. The right thresholds depend on your data and risk; unexplained discrepancies should not be hidden behind a generic percentage.</p>
+    <p><strong>Document exclusions as deliberately as inclusions.</strong> If older attachments will stay in an archive, record who can access them, how users find them, how long they are kept, and what happens when the archive is retired. Involve the appropriate privacy, security, and legal owners in retention and deletion decisions.</p>
+    <p>The voluntary <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a> can help teams organize privacy-risk discussions around that inventory; it does not determine your legal obligations.</p>
+    <p><strong>Set acceptance criteria before implementation.</strong> For example, the owner of the sales process might require that every open opportunity in the agreed scope has an assigned owner and a linked account, or an approved exception. The right thresholds depend on your data and risk; unexplained discrepancies should not be hidden behind a generic percentage.</p>
 
     <h2 id="approach">Should you migrate all at once, in phases, or in parallel?</h2>
-    <p>Each approach trades a different set of coordination and recovery risks. A single cutover changes the system of work at one agreed point. A phased move changes groups or workflows over time. A parallel period keeps both environments available for a defined purpose, which requires explicit rules about who can write where.</p>
+    <p>Each approach trades a different set of coordination and recovery risks. A single cutover changes the system of work at one agreed point.</p>
+    <p>A phased move changes groups or workflows over time. A parallel period keeps both environments available for a defined purpose, which requires explicit rules about who can write where.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Approach</th><th scope="col">Potential benefit</th><th scope="col">Risk to plan for</th></tr></thead>
       <tbody>
@@ -86,13 +88,13 @@ const structuredData = {
     <p>Check actual importer requirements close to the project date. For example, <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot's file-format guide</a>, updated December 1, 2026, describes supported file structures and notes that some limits depend on subscription. Those details are specific to HubSpot and should not be assumed for another CRM.</p>
 
     <h2 id="duplicates">How should you handle duplicates safely?</h2>
-    <p>Agree on a matching and review process before merging. An exact email address may be a useful clue, but shared inboxes, address changes, and historical records mean it does not prove that two records represent the same person. Similar company names are also not sufficient evidence by themselves.</p>
-    <p>Separate clear matches, uncertain cases, and records that should remain distinct. Give a trained owner the context needed to review ambiguous cases and record the reason for the decision. Define which values, associations, and communication choices survive a merge, and test the outcome before processing a large batch.</p>
-    <p>Review merges in the source and destination during the project. If a record is merged after an initial extract, a later change may refer to a different identifier. Your final reconciliation needs to account for those changes rather than simply copying records that have a recent modification date.</p>
+    <p><strong>Agree on a matching and review process before merging.</strong> An exact email address may be a useful clue, but shared inboxes, address changes, and historical records mean it does not prove that two records represent the same person. Similar company names are also not sufficient evidence by themselves.</p>
+    <p><strong>Separate clear matches, uncertain cases, and records that should remain distinct.</strong> Give a trained owner the context needed to review ambiguous cases and record the reason for the decision. Define which values, associations, and communication choices survive a merge, and test the outcome before processing a large batch.</p>
+    <p><strong>Review merges in the source and destination during the project.</strong> If a record is merged after an initial extract, a later change may refer to a different identifier. Your final reconciliation needs to account for those changes rather than simply copying records that have a recent modification date.</p>
     <p>Some cleanup can happen before the move; other issues may be better handled afterward or left in an archive with a documented exception. Prioritize data that affects active customer work, access, and required reporting. Do not let a cosmetic cleanup delay conceal a missing owner or a lost preference.</p>
 
     <h2 id="pilot">What should a migration pilot validate?</h2>
-    <p>Use an approved, representative sample rather than only the easiest records. Include an active account with several contacts, an open deal, a closed deal, recent activities, a record with missing information, and any unusual relationship that matters to the business. Use test data or an authorized environment as appropriate.</p>
+    <p><strong>Use an approved, representative sample rather than only the easiest records.</strong> Include an active account with several contacts, an open deal, a closed deal, recent activities, a record with missing information, and any unusual relationship that matters to the business. Use test data or an authorized environment as appropriate.</p>
     <ol>
       <li><strong>Extract and map:</strong> Verify the selected records and relationships can be exported and transformed according to the agreed mapping.</li>
       <li><strong>Load and reconcile:</strong> Compare expected and actual counts by record type, investigate rejected rows, and review each approved exclusion.</li>
@@ -102,7 +104,8 @@ const structuredData = {
       <li><strong>Record defects:</strong> Assign each issue an owner, severity, expected fix, and retest. Agree which unresolved issues block cutover.</li>
     </ol>
     <p>I do not sign off on row counts alone. A total can reconcile while contacts are duplicated, owners are missing, or currency values are wrong. Before you approve a pilot, compare aggregates, key relationships, and a purposeful sample of real workflows, then record which discrepancies block cutover.</p>
-    <p>Test permissions with realistic roles. A system administrator may be able to see a record that an account manager cannot, or a user may receive access to information they should not see. Verify both necessary access and inappropriate access with the security owner.</p>
+    <p><strong>Worked example:</strong> Suppose a pilot sends <strong>1,000 contacts</strong> to the new CRM; <strong>980</strong> load and <strong>20</strong> are rejected. The rejection rate is <strong>2%</strong>. Reconcile the rejected records and inspect relationships on the accepted ones before treating the pilot as complete.</p>
+    <p><strong>Test permissions with realistic roles.</strong> A system administrator may be able to see a record that an account manager cannot, or a user may receive access to information they should not see. Verify both necessary access and inappropriate access with the security owner.</p>
     <p>Rehearse the final load and record how long each step actually takes in the available environment. Include extraction, transformation, loading, validation, and decision time. A rehearsal is evidence for your own plan, not a universal timeline for another migration.</p>
 
     <h2 id="cutover">What belongs in a cutover and rollback plan?</h2>
@@ -116,13 +119,13 @@ const structuredData = {
       <li><strong>Monitor:</strong> Check critical integrations, error queues, user access, and customer-facing actions. Keep an issue owner available during the agreed support period.</li>
     </ol>
     <p>A delta based only on a modification timestamp may miss cases if the source does not expose deletions, if timestamps have different precision, or if the extraction boundary is not handled correctly. Test the chosen method against the source documentation and reconcile its results. Do not assume that a single timestamp filter covers every change.</p>
-    <p>Plan for work that arrives during the pause, too. Decide where form submissions, support requests, and sales updates will wait, who reviews the backlog, and how the team will avoid processing an item twice after the switch.</p>
+    <p><strong>Plan for work that arrives during the pause, too.</strong> Decide where form submissions, support requests, and sales updates will wait, who reviews the backlog, and how the team will avoid processing an item twice after the switch.</p>
     <p>I require a recovery decision before cutover, not after the first defect. Rollback is not simply reopening the old CRM: identify changes made in the new system, prevent further writes during recovery, and decide how those changes are transferred or resolved. Before you switch, name who can call a stop and who communicates the decision to staff and affected customers.</p>
     <p>Also define the point at which a rollback is no longer the preferred option. After significant new activity, forward repair may be safer than reverting. The right decision depends on the issue, data written since cutover, and the recovery options your team has actually tested.</p>
 
     <h2 id="after">What happens after the new CRM goes live?</h2>
     <p>Provide a clear support route and triage process. Record whether each issue concerns missing data, access, a workflow, a connected system, training, or a product limitation. Assign ownership and tell users when they can expect an update, using service targets your team can meet.</p>
-    <p>Review critical records and reports again after live activity begins. Investigate discrepancies rather than assuming all differences are migration errors: reporting definitions, time zones, and business changes may also differ. Document the reason before accepting a variance.</p>
+    <p><strong>Review critical records and reports again after live activity begins.</strong> Investigate discrepancies rather than assuming all differences are migration errors: reporting definitions, time zones, and business changes may also differ. Document the reason before accepting a variance.</p>
     <p>Train people on the tasks they actually perform. A sales representative may need to find an account and record a next step; a manager may need to understand a new pipeline report. Give users a way to flag incorrect mappings or permissions and show who owns the correction.</p>
     <p>Do not cancel the old system merely because the new login works. Confirm contractual, retention, archive, export, and access requirements with the responsible teams. Verify that required history is available, retire unused integrations and credentials, and document the final disposition of old data.</p>
 

@@ -26,13 +26,20 @@ sources_checked:
 
 # What Is Account-Based Marketing? Strategy, Data, and Measurement
 
-Account-based marketing (ABM) is a B2B approach that coordinates marketing and sales around a selected set of companies. Teams choose accounts, agree on fit and priorities, and plan relevant actions for the people involved in each buying process. ABM is not simply a list upload or an advertising audience.
+**Account-based marketing (ABM) is a B2B approach that coordinates marketing and sales around selected companies, with teams agreeing on account fit and priorities and planning relevant actions for the people involved in each company's buying process across appropriate communication channels.** ABM is not simply a list upload or an advertising audience.
 
 In my B2B performance marketing work, I treat account matching as a quality gate. If a campaign reports activity against the wrong company, scaling the audience only scales the error. Start with account definitions and evidence before adding more channels.
 
 ## How does account-based marketing work?
 
 An ABM program defines target accounts, maps contacts and buying roles, aligns sales and marketing actions, and reviews account-level progress. The workflow can include advertising, email, sales outreach, events, and content. The sequence depends on the sales motion and available data; it is not a fixed funnel.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/account-based-marketing-workflow.svg" alt="Sales and marketing select accounts, map buying roles, coordinate outreach, and review account progress together." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Agree on account selection and ownership before coordinating outreach and reviewing progress. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** A team selects **200 target accounts**, and **150** have both an assigned owner and at least one relevant contact. Coverage is **75%** (150 ÷ 200), leaving **50 accounts** to review before outreach. Coverage indicates readiness, not buying intent or campaign impact.
 
 HubSpot’s [ABM setup guide](https://knowledge.hubspot.com/branding/get-started-with-account-based-marketing-in-hubspot) describes using target accounts, lists, and coordinated activity in its own product. That demonstrates one implementation, not a universal requirement. Teams can run an ABM process with existing CRM and marketing tools if they can manage the account model and follow-up.
 
@@ -73,9 +80,13 @@ Agree on who can change an account’s status and how quickly sales receives a q
 
 Account-level activation can expose inaccurate or sensitive information to additional systems. Review purpose, data permissions, retention, and suppression. The [customer data management guide](/blog/customer-data-management/) covers ownership and quality issues; the [lead routing and enrichment guide](/blog/lead-routing-and-enrichment/) covers how records reach the right team.
 
+[NIST's PII confidentiality guide](https://csrc.nist.gov/pubs/sp/800/122/final) can inform safeguards for contact data shared across systems. Review the applicable permissions and access controls before exporting a target list.
+
 ## How do you measure ABM without overstating results?
 
-Choose measures that reflect the program’s objective and the sales cycle. Coverage can show whether target accounts have relevant contacts and owners. Engagement can show recorded activity under a defined window. Progression can show changes in pipeline stages or agreed milestones. Commercial outcomes include opportunities and revenue, but do not assume every change was caused by the ABM activity.
+Choose measures that reflect the program’s objective and the sales cycle. **Coverage** can show whether target accounts have relevant contacts and owners. **Engagement** can show recorded activity under a defined window.
+
+**Progression** can show changes in pipeline stages or agreed milestones. Commercial outcomes include opportunities and revenue, but do not assume every change was caused by the ABM activity.
 
 Separate account-level indicators from person-level interactions. A few active contacts do not necessarily represent a full buying group. Report the account set, time period, exclusions, and data gaps so readers know what the numbers mean.
 
@@ -90,7 +101,7 @@ I would review a sample of matched accounts with sales before using the full lis
 ## What ABM mistakes should you prevent?
 
 - **Selecting accounts without sales agreement.** Review fit and ownership with the people expected to act on the list.
-- **Treating intent as certainty.** Use signals as evidence to investigate, not as proof of a purchase decision.
+- **Treating intent as certainty.** *An intent signal is not a purchase decision.* Use it as evidence to investigate.
 - **Counting contacts as accounts.** Deduplicate and define how activities roll up to a company.
 - **Launching without a follow-up path.** Assign an owner and response step for each kind of signal.
 - **Using incompatible definitions.** Align account status, opportunity stage, and engagement windows across reporting.

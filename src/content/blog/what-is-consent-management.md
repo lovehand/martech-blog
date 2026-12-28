@@ -27,13 +27,15 @@ sources_checked:
 
 # What Is Consent Management? Choices, Records, and Systems
 
-Consent management is the process of collecting, recording, honoring, and updating a person’s choices where consent is the applicable basis for a data use. It connects notice language and preference controls to tags, vendors, and downstream systems. The legal basis and requirements depend on jurisdiction, purpose, and context; a banner alone does not establish compliance.
+**Consent management is the process of collecting, recording, honoring, and updating a person's choices where consent is the applicable basis for a data use, connecting understandable notices and preference controls to tags, vendors, and other systems that receive the choice.** Requirements depend on jurisdiction, purpose, and context; a banner alone does not establish compliance.
 
 My operational starting point is to trace one choice through the systems that use it. If a person changes a preference but a tag, export, or activation keeps running, the consent interface and the data workflow are not aligned.
 
 ## What does consent management include?
 
 A consent process needs a clear purpose, a choice the person can understand, a record of what they selected, a way to change that choice, and systems that respond accordingly. Where required, the organization may also need to show when and how a choice was collected and which purposes or vendors it covered.
+
+**Worked example (hypothetical):** A team tests **100 preference changes** and finds that **5** do not reach one downstream destination. That is a **5% propagation failure rate** in this test (5 ÷ 100). Pause the affected workflow as appropriate, investigate the missing updates, and retest withdrawal as well as acceptance.
 
 The exact legal requirements differ. The UK Information Commissioner’s Office explains how organizations should [obtain, record, and manage consent](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/how-should-we-obtain-record-and-manage-consent/). That guidance is specific to the UK GDPR context and should not be treated as a universal legal checklist.
 
@@ -93,6 +95,8 @@ For a practical audit, use separate test cases for first visit, accepted choices
 Revisit consent flows when purposes, vendors, tags, or data routes change. Track notice versions, preference changes, integration failures, and owner approvals. Include the process in campaign and product launch checklists so new data destinations are reviewed before activation.
 
 Review the experience on mobile, with keyboard navigation, and with assistive technology. Choices should be understandable and usable without dark patterns or unnecessary friction. Ensure that preference controls remain accessible after the first visit.
+
+Use the [W3C WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/) when reviewing keyboard access, labels, and other accessibility requirements for the interface. *A usable control does not by itself establish legal compliance.*
 
 I would also rehearse the incident path with the teams that own tags and integrations. If a preference update stops reaching a destination, decide who can pause the affected processing, how the affected records are identified, and what test proves the repair works. Keep the response proportional to the data use and applicable policy.
 

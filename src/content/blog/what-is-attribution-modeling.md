@@ -28,7 +28,7 @@ sources_checked:
 
 # What Is Attribution Modeling? Models, Limits, and Use
 
-Attribution modeling is a method for assigning credit for a recorded outcome across the marketing interactions included in a defined measurement path. First-touch, last-touch, rule-based, and data-driven approaches distribute credit differently. The model describes an accounting choice; it does not prove that an interaction caused the outcome.
+**Attribution modeling is a method for assigning credit for a recorded outcome across the marketing interactions included in a defined measurement path, using rules or a model that determines which eligible touchpoints receive credit and how that credit is distributed.** The model describes an accounting choice; it does not prove that an interaction caused the outcome.
 
 In performance reporting, I treat the model as a lens, not a verdict. Before comparing channels, you should check which events, identifiers, windows, and conversions the model actually includes.
 
@@ -36,11 +36,22 @@ In performance reporting, I treat the model as a lens, not a verdict. Before com
 
 An attribution model applies rules to eligible interactions and assigns some or all of a measured outcome’s credit to them. A model may give full credit to one touchpoint or split credit across several. The result depends on tracking coverage, the reporting window, identity stitching, and the model’s own assumptions.
 
-Google Analytics documents its available [attribution models](https://support.google.com/analytics/answer/10596866?hl=en), including data-driven attribution and paid-channel last click. Its [attribution settings guide](https://support.google.com/analytics/answer/10597962) explains settings that affect reporting. Adobe Analytics documents different [attribution models and lookback settings](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models). Product behavior and available choices can change; verify the current analytics property and documentation.
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/attribution-modeling-path.svg" alt="Three recorded touchpoints lead to a conversion; first-touch assigns credit to the first, last-touch to the last, and linear attribution divides it across all three." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>The same recorded path produces different credit allocations under different models; none alone establishes causation. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** One conversion follows **three eligible touches**: paid search, email, and an event. A first-touch model assigns **100%** of its credit to paid search; a linear model assigns **one-third** to each touch. *Allocated credit is not incremental impact*; an experiment asks a different question.
+
+Google Analytics documents its available [attribution models](https://support.google.com/analytics/answer/10596866?hl=en), including data-driven attribution and paid-channel last click. Its [attribution settings guide](https://support.google.com/analytics/answer/10597962) explains settings that affect reporting.
+
+Adobe Analytics documents different [attribution models and lookback settings](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models). Product behavior and available choices can change; verify the current analytics property and documentation.
 
 ## How do common attribution models differ?
 
-Models answer different credit-allocation questions. Last touch assigns credit to the final eligible interaction; first touch assigns it to the earliest; linear splits credit evenly across included touches. Position-based models weight selected positions. Data-driven models use a product’s method and available data to estimate contributions.
+Models answer different credit-allocation questions. Last touch assigns credit to the final eligible interaction; first touch assigns it to the earliest; linear splits credit evenly across included touches.
+
+Position-based models weight selected positions. Data-driven models use a product’s method and available data to estimate contributions.
 
 | Model | How credit is commonly assigned | Useful question |
 |---|---|---|
@@ -55,6 +66,8 @@ The names do not guarantee identical implementations across tools. Review window
 ## Why do attribution reports disagree?
 
 Reports can disagree because platforms observe different touchpoints, use different identity rules, define conversions differently, or apply different windows and scopes. A CRM may record opportunity creation, while a web analytics system records a key event. A platform’s own ad interactions may not be visible in another system.
+
+For example, Google's [traffic acquisition report](https://support.google.com/analytics/answer/12923437?hl=en) describes where sessions come from, a different reporting question from allocating a conversion across a path. Check scope before comparing the two.
 
 I start reconciliation by writing down the conversion event and denominator. Then I compare date and timezone, campaign tagging, consent and tracking coverage, lookback settings, deduplication, and whether the report uses event-, session-, or user-scoped dimensions. The [GA4 versus Adobe Analytics comparison](/comparisons/ga4-vs-adobe-analytics/) can help frame product differences.
 
@@ -78,7 +91,9 @@ When the decision requires causal evidence, consider a randomized holdout or oth
 
 ## How should you choose a model for a decision?
 
-Start with the decision, not the model menu. If you need a consistent operational report, a simple rule may be easier to explain. If you need to compare a platform’s modeled estimate, inspect its inputs and settings. If the question is budget incrementality, choose a method designed to estimate causal effect rather than a credit-allocation rule.
+Start with the decision, not the model menu. If you need a consistent operational report, a simple rule may be easier to explain.
+
+If you need to compare a platform’s modeled estimate, inspect its inputs and settings. If the question is budget incrementality, choose a method designed to estimate causal effect rather than a credit-allocation rule.
 
 Document:
 

@@ -28,13 +28,20 @@ sources_checked:
 
 # What Is a Data Lake? Storage, Architecture, and Governance
 
-A data lake is a storage architecture that keeps varied data available for processing and analysis, often before every use is known. It may hold structured records, event files, and other formats. Flexibility does not remove the need for ownership, validation, access rules, lineage, and retention.
+**A data lake is a storage architecture that retains varied data for processing and analysis, often before every use is known, so teams can work with structured records, event files, and other formats through appropriate processing tools and documented access controls.** Flexibility does not remove the need for ownership, validation, lineage, or retention.
 
 I separate “data arrived” from “data is ready to use.” A copied file can be complete as a transfer and still contain duplicates, stale fields, or data the intended analyst should not access.
 
 ## How does a data lake work?
 
 Sources send or expose data to a landing area. A pipeline records where it came from and when it arrived, checks format and required fields, and writes a validated or transformed version for a defined use. Analysts or applications then query approved data through a processing engine or service.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/data-lake-zones.svg" alt="Source files enter a restricted raw area, pass validation, and become curated data for approved consumers; governance applies across the flow." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Keep raw inputs separate from validated, curated datasets and govern access across the flow. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** A source delivers **20,000 event records**; validation quarantines **400** missing a required key and releases **19,600** for further review. The quarantined share is **2%** (400 ÷ 20,000). The remaining records still need checks for duplicates, permissions, and correct meaning.
 
 The phrase *schema on read* means a consuming job can apply structure when it reads data. It does not mean that teams can skip documentation or quality checks. A JSON event still needs an agreed meaning, and a CSV still needs a record of what its columns represent.
 
@@ -60,13 +67,17 @@ For each dataset, document source, owner, format, refresh expectation, sensitivi
 
 Access controls must apply to the actual data service, not only the catalog. AWS documents [Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html) as one way to manage access to data and catalog resources in its ecosystem. Test with an ordinary user identity; an administrator’s view says little about what analysts can access.
 
-Plan file layout around the jobs that consume the data. Partitioning can help queries that filter on the partition key, but high-cardinality or poorly chosen partitions can add overhead. Columnar formats can reduce work for some analytical queries, but conversion, compatibility, and downstream requirements matter. Measure scan volume and execution cost with representative queries before standardizing a layout.
+Plan file layout around the jobs that consume the data. Partitioning can help queries that filter on the partition key, but high-cardinality or poorly chosen partitions can add overhead.
+
+Columnar formats can reduce work for some analytical queries, but conversion, compatibility, and downstream requirements matter. Measure scan volume and execution cost with representative queries before standardizing a layout.
 
 Keep a recovery path for failed transforms. Store enough lineage to identify the source files and transformation version, then decide whether the team can replay inputs or needs a corrected backfill. A pipeline that overwrites data without recording its inputs makes it harder to explain a changed report or recover after a bad deployment.
 
 I check whether the people using a campaign audience can see the data's refresh time and any failed validation. Before you activate a stale audience, agree who can pause the export and who will confirm that the corrected records reach the destination.
 
 Decide how the lake handles personal, confidential, or contract-restricted data before ingestion. Define which identities can read raw files, how copies and derived tables inherit restrictions, and how deletion requests or retention limits are applied. Encryption is one control, but it does not replace access review, purpose limitation, or a clear owner.
+
+[NIST's guide to protecting PII](https://csrc.nist.gov/pubs/sp/800/122/final) discusses safeguards for personally identifiable information. Use it to inform a risk review, not as a substitute for assessing your own obligations.
 
 ## When is a data lake a sensible choice?
 

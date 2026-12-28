@@ -26,13 +26,20 @@ sources_checked:
 
 # What Is a Data Pipeline? ETL, ELT, and Reliability
 
-A data pipeline is a repeatable process that moves data between systems and may validate, transform, or deliver it for a defined use. It can run on a schedule, respond to events, or combine both patterns. A successful job means the process ran; it does not prove the resulting data is correct.
+**A data pipeline is a repeatable process that moves data between systems and may validate, transform, or deliver it for a defined use, running on a schedule, responding to events, or combining both approaches according to the needs of its consumers.** A successful job means the process ran; it does not prove the resulting data is correct.
 
 In campaign and reporting work, I separate “the pipeline is green” from “the audience or metric is ready.” You should define both operational success and data-quality expectations before a downstream team depends on the output.
 
 ## How does a data pipeline work?
 
 A pipeline has a source, one or more processing steps, a destination, and a way to detect and handle failures. It may extract records from an application, validate keys, normalize timestamps, join reference data, and publish a table for reporting. Each step needs enough logging and metadata to trace an unexpected result.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/data-pipeline-flow.svg" alt="Source data moves through validation and transformation into a destination; rejected records and failed steps trigger an owner review." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Trace inputs through validation and transformation, including the failure path, before publishing an output. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** A daily source sends **50,000 records** and validation quarantines **1,000** with missing keys. That is a **2% exception rate** (1,000 ÷ 50,000), leaving **49,000** records for further checks. I would have the owner review the exceptions before calling the downstream audience complete.
 
 Apache Airflow describes a workflow as a [DAG](https://airflow.apache.org/docs/apache-airflow/3.0.0/core-concepts/dags.html), a directed acyclic graph of tasks and dependencies. AWS Glue documents [ETL jobs](https://docs.aws.amazon.com/glue/latest/dg/etl-jobs.html) as a service-specific example. These tools use different execution models; the shared design questions are dependencies, retries, inputs, outputs, and observability.
 
@@ -58,7 +65,7 @@ Document lineage from source through transformations. If a CRM field is renamed 
 
 ## Which reliability checks matter?
 
-Use checks at boundaries, not only at the end of a long workflow. Depending on the data, validate schema, required fields, uniqueness, row counts, freshness, referential integrity, and expected value ranges. Compare important totals against the source or an independent reconciliation where possible.
+Use **checks at boundaries**, not only at the end of a long workflow. Depending on the data, validate schema, required fields, uniqueness, row counts, freshness, referential integrity, and expected value ranges. Compare important totals against the source or an independent reconciliation where possible.
 
 | Risk | Check | Response to define |
 |---|---|---|
@@ -68,11 +75,15 @@ Use checks at boundaries, not only at the end of a long workflow. Depending on t
 | Stale data | Measure source and destination timestamps | Alert the owner and label or suppress stale outputs |
 | Bad transformation | Test rules and compare key aggregates | Roll back or publish a corrected version |
 
-Retries are useful for temporary failures but can duplicate side effects. Design writes to be safe to repeat, or record which inputs have been processed. Also set an escalation path: an alert that no one owns is not monitoring.
+Retries are useful for temporary failures but can duplicate side effects. Design writes to be safe to repeat, or record which inputs have been processed. Also set an escalation path: *an alert that no one owns is not monitoring*.
 
-Plan reprocessing deliberately. A corrected transformation may require recomputing a day, a month, or a complete history. Define the supported backfill range, how downstream consumers are notified, and whether a rerun replaces or appends records. Test a small replay before relying on it during an incident.
+Plan reprocessing deliberately. A corrected transformation may require recomputing a day, a month, or a complete history.
+
+Define the supported backfill range, how downstream consumers are notified, and whether a rerun replaces or appends records. Test a small replay before relying on it during an incident.
 
 Keep sensitive values out of logs unless there is a documented need and suitable control. Prefer operational identifiers that let an engineer trace a record without exposing unnecessary personal data. A pipeline’s observability should make failures diagnosable while following the same access and retention rules as the data it handles.
+
+[NIST's PII confidentiality guide](https://csrc.nist.gov/pubs/sp/800/122/final) provides a starting point for reviewing safeguards where pipeline records or logs contain personal information.
 
 ## What mistakes cause pipeline incidents?
 

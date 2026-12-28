@@ -28,7 +28,7 @@ sources_checked:
 
 # What Is an Ad Server? Ad Selection, Delivery, and Measurement
 
-An ad server is software that stores or references ad campaigns and creatives, evaluates an ad request against targeting and delivery rules, and returns an ad. Publishers use ad servers to manage inventory and competing demand; advertisers may use separate systems to manage creatives and measure delivery. Product roles overlap, so confirm which side of the transaction a tool supports.
+**An ad server is software that stores or references campaigns and creatives, evaluates an ad request against targeting and delivery rules, and returns an ad; publishers can use it to manage inventory while advertisers may use separate systems to manage campaigns.** Product roles overlap, so confirm which side of the transaction a tool supports.
 
 The operational question I use is: for a specific request, what was eligible, what won, and what evidence explains the outcome? If the team cannot trace that path, delivery and billing disputes become difficult to resolve.
 
@@ -40,9 +40,13 @@ Google’s [Ad Manager ad selection white paper](https://support.google.com/adma
 
 Eligibility and selection are different. A campaign may match targeting but not win because of delivery goals, priority, price, or another rule. Keep enough logs and configuration history to explain both.
 
+**Worked example (hypothetical):** Of **10,000 ad requests**, suppose **6,000** meet a campaign's targeting rules and **2,000** are selected for it. The campaign wins **one-third** of its eligible requests (2,000 ÷ 6,000); the other **4,000** require investigation, not an assumption that targeting failed. Selection is separate from rendering and viewability.
+
 ## What is the difference between an ad server, DSP, and SSP?
 
-An ad server manages or delivers ads against inventory and campaign rules. A demand-side platform (DSP) helps buyers evaluate and bid on inventory. A supply-side platform (SSP) helps publishers offer inventory to demand sources. In programmatic transactions, these systems may exchange bid requests and responses through standards and integrations.
+An ad server manages or delivers ads against inventory and campaign rules. A demand-side platform (DSP) helps buyers evaluate and bid on inventory.
+
+A supply-side platform (SSP) helps publishers offer inventory to demand sources. In programmatic transactions, these systems may exchange bid requests and responses through standards and integrations.
 
 | System | Typical participant | Main task |
 |---|---|---|
@@ -51,7 +55,9 @@ An ad server manages or delivers ads against inventory and campaign rules. A dem
 | SSP | Publisher or supply partner | Make inventory available to demand sources |
 | Ad verification or measurement tool | Buyer, seller, or auditor | Assess delivery, viewability, fraud, or campaign reporting |
 
-The lines between products vary. IAB Tech Lab’s [OpenRTB overview](https://iabtechlab.com/standards/openrtb/) describes a standard for automated trading communications; it does not define every ad server’s behavior. Prebid’s [documentation](https://docs.prebid.org/) describes an open-source header bidding framework. Check the specific integration and responsibilities rather than relying on vendor category labels.
+The lines between products vary. IAB Tech Lab’s [OpenRTB overview](https://iabtechlab.com/standards/openrtb/) describes a standard for automated trading communications; it does not define every ad server’s behavior.
+
+Prebid’s [documentation](https://docs.prebid.org/) describes an open-source header bidding framework. Check the specific integration and responsibilities rather than relying on vendor category labels.
 
 ## What should publishers configure before trafficking campaigns?
 
@@ -74,6 +80,8 @@ Keep test and production inventory distinguishable. Use a controlled test placem
 Confirm campaign objectives, audience definitions, creative versions, exclusions, conversion events, and the reporting source of truth. Make sure impression, click, and conversion tracking are configured for the intended channels and that time zones and attribution windows are understood.
 
 Ad server delivery does not ensure a person saw or attended to an ad. Impression counting, viewability, invalid traffic, and conversion measurement are related but different questions. Include the method and limitations in the report.
+
+Google's [Active View overview](https://support.google.com/admanager/answer/4524488?hl=en) explains the distinction between counted and viewable impressions in its reporting. *A viewable impression is an opportunity to see an ad*, not proof of attention.
 
 For campaign analysis, align the outcome definitions with the [marketing attribution models guide](/blog/marketing-attribution-models/), and keep campaign identifiers consistent with the [UTM tracking guide](/blog/utm-campaign-tracking-guide/). Use the [marketing KPI guide](/blog/marketing-kpis/) to define measures before comparing results.
 
@@ -119,7 +127,9 @@ It evaluates an ad request against campaign and inventory rules, selects an elig
 
 ### Is an ad server the same as a DSP?
 
-No. A DSP generally helps buyers evaluate and bid on inventory. An ad server manages or delivers campaigns and ads. Some platforms combine functions.
+No. A DSP generally helps buyers evaluate and bid on inventory.
+
+An ad server manages or delivers campaigns and ads. Some platforms combine functions.
 
 ### Do publishers and advertisers use the same ad server?
 

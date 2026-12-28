@@ -26,13 +26,20 @@ sources_checked:
 
 # What Is a Customer Engagement Platform? Channels and Journeys
 
-A customer engagement platform (CEP) coordinates messages across channels such as email, push, SMS, and in-app. It uses events, audience rules, and channel permissions to decide what interaction should happen next. The category overlaps with marketing automation and customer data platforms, so evaluate the workflow you need rather than the label.
+**A customer engagement platform (CEP) coordinates communications across channels such as email, push, SMS, and in-app by using customer events, audience rules, and channel permissions to decide which message should happen next, when it should be sent, and when it should stop.** The category overlaps with marketing automation and customer data platforms, so evaluate the workflow you need rather than the label.
 
 My starting point is a single customer moment: what happened, what should happen next, and what would stop the message? If the team cannot answer those questions, buying another journey builder will not fix the underlying process.
 
 ## How does a customer engagement platform work?
 
 A CEP receives events or audience updates, evaluates rules, and sends or schedules communications through connected channels. A hypothetical onboarding flow might start after a new account is created, wait for a setup event, and send a reminder only if setup remains incomplete. The system needs accurate events, an agreed identity rule, and an exit condition.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/customer-engagement-journey.svg" alt="An onboarding event enters journey rules, passes permission and suppression checks, and reaches an allowed messaging channel; a setup event can stop the journey." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Map the trigger, rules, permission checks, and stop condition before choosing a channel. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** Suppose **1,000 accounts** enter an onboarding journey, **250** complete setup, and another **100** lack permission for the chosen channel. If those groups do not overlap and all remaining accounts meet the other rules, **650 accounts** are eligible for a reminder: 1,000 − 250 − 100. *Eligibility is not delivery.*
 
 That flow also needs a decision for exceptions. If the setup event arrives late, arrives twice, or conflicts with an account status change, decide whether the journey waits, exits, or routes the record for review. A message can be technically delivered and still be wrong for the person receiving it.
 
@@ -49,7 +56,9 @@ The steps are usually connected but distinct:
 
 ## How is a CEP different from a CRM, CDP, or marketing automation?
 
-The boundaries vary by vendor. A CRM commonly organizes contacts, accounts, opportunities, and sales work. A customer data platform focuses on collecting and using customer data. Marketing automation often manages campaign and nurture workflows. A CEP emphasizes coordinated customer communications across channels and events.
+The boundaries vary by vendor. A CRM commonly organizes contacts, accounts, opportunities, and sales work. A customer data platform focuses on collecting and using customer data.
+
+Marketing automation often manages campaign and nurture workflows. A CEP emphasizes coordinated customer communications across channels and events.
 
 | System | Typical center of gravity | Question to ask |
 |---|---|---|
@@ -66,7 +75,9 @@ Map one journey from trigger through outcome. Name the source event, the person 
 
 I treat the event definition as part of the campaign brief. “Customer activated” is too vague until product, sales, and marketing agree which action counts, where it is recorded, and how late or duplicate events are handled. You should also decide how anonymous activity is joined to a known profile; do not assume every CEP resolves identity in the same way.
 
-List channel permissions separately. An email address does not prove permission to send marketing email, and an app token does not mean push notifications are enabled. Connect consent and suppression states to the sending decision, then test what happens when a person opts out during an active journey.
+List **channel permissions** separately. An email address does not prove permission to send marketing email, and an app token does not mean push notifications are enabled. Connect consent and suppression states to the sending decision, then test what happens when a person opts out during an active journey.
+
+For the personal information involved, [NIST's guide to protecting PII](https://csrc.nist.gov/pubs/sp/800/122/final) provides a starting point for confidentiality safeguards. Match access and retention decisions to the data and your organization's obligations.
 
 If profiles must be unified across systems, compare the CEP’s data role with a dedicated [customer data platform](/blog/what-is-a-customer-data-platform/). If a simpler campaign system already supports the required trigger, channel, and suppression logic, a separate CEP may add cost and another data dependency without solving a real gap.
 
@@ -97,9 +108,13 @@ Before launch, test a new user, an existing user, a missing identifier, a denied
 
 ## How should you measure whether the CEP is useful?
 
-Use measures that match the journey. Operational measures can include event freshness, failed sends, duplicate sends, and time to resolve an integration issue. Experience measures can include opt-outs, complaints, or task completion. Commercial measures should use an explicitly defined conversion and a reporting window.
+Use **measures that match the journey**. Operational measures can include event freshness, failed sends, duplicate sends, and time to resolve an integration issue.
 
-I do not treat a platform’s attributed revenue as proof that the messages caused those orders. A recipient may have purchased without the message. Where the decision depends on incremental impact, use a suitable holdout or experiment and document its limits. Otherwise, describe the result as attributed performance, not causal lift.
+Experience measures can include opt-outs, complaints, or task completion. Commercial measures should use an explicitly defined conversion and a reporting window.
+
+I do not treat a platform’s attributed revenue as proof that the messages caused those orders. A recipient may have purchased without the message.
+
+Where the decision depends on incremental impact, use a suitable holdout or experiment and document its limits. Otherwise, describe the result as attributed performance, not causal lift.
 
 Review performance with marketing, product, data, and operations owners. If a metric changes, first check event volume, eligibility rules, delivery, and the underlying conversion definition. This avoids rewriting a journey to compensate for a tracking break.
 

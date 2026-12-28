@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is a Data Mesh? Domains, Data Products, and Governance
 
-A data mesh is an organizational and technical approach that assigns data ownership to the business domains closest to its meaning. Those domains publish data products for others to use, while shared governance and platform capabilities help the products work together. A mesh is not a storage product or a reason to distribute every dataset.
+**A data mesh is an organizational and technical approach in which business domains own and publish data products for other teams to use, while shared platform capabilities and governance rules support access, consistency, and cooperation across those independently managed domains.** A mesh is not a storage product or a reason to distribute every dataset.
 
 My first question is not “Which mesh platform should the organization buy?” It is whether central teams are blocked by ownership and context, and whether domain teams can take on a real service obligation for data they publish.
 
@@ -52,6 +52,8 @@ For related architecture decisions, see the [composable MarTech guide](/blog/com
 
 A data product has a defined consumer, purpose, owner, interface, and service expectations. Its documentation explains the fields and meaning, the source and update pattern, permitted use, quality checks, and how consumers can report a problem. The product may be a table, API, event stream, or another data interface.
 
+**Worked example (hypothetical):** Suppose **12 data products** are published across three domains, but **3** lack an identified support owner. Owner coverage is **75%** (9 ÷ 12), and consumers have no clear escalation path for the remaining products. Assign the missing owners and test the support process before expanding.
+
 I would not call a table a product just because a domain team created it. A product needs a consumer who can use it without repeatedly asking its author to explain undocumented columns. It also needs a support path when a schema changes or a refresh fails.
 
 For example, a marketing domain might publish a campaign-response dataset with a documented grain, event-time definition, identity limitations, refresh schedule, and owner. A sales operations team could then assess whether it meets a pipeline reporting need before joining it to account data. This is a hypothetical example, not a claim about a particular implementation.
@@ -66,11 +68,15 @@ Domain teams need time and capability to build, document, and maintain products.
 
 Federated governance is not “everyone decides everything.” It means domains keep relevant ownership while shared rules address issues that cross boundaries, such as identity, security classification, retention, interoperability, and naming. Decide which rules are mandatory, who can approve exceptions, and how compliance is checked.
 
+[NIST's security and privacy control catalog](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) is a reference for choosing controls appropriate to an organization's systems and risks. A control still needs an owner and an implementation in each relevant domain.
+
 Some definitions may need a shared steward even when source data remains domain-owned. Account identifiers, campaign dates, and customer suppression states are examples where consumers can be harmed by incompatible interpretations. Record the minimum common semantics, then let domains add context without silently changing the shared meaning.
 
 Make the support boundary explicit. A platform team can keep shared infrastructure available, but the producing domain usually remains responsible for the meaning and quality of its data product. When an incident crosses those boundaries, define who coordinates the response and who communicates with consumers.
 
-Customer data illustrates the coordination cost. Identity resolution, consent, and account definitions can cross marketing, sales, and privacy responsibilities. The [customer data management guide](/blog/customer-data-management/) covers ownership and quality considerations, while the [customer data platform explainer](/blog/what-is-a-customer-data-platform/) discusses profile and activation roles. A mesh will still need explicit owners for shared definitions.
+Customer data illustrates the coordination cost. Identity resolution, consent, and account definitions can cross marketing, sales, and privacy responsibilities.
+
+The [customer data management guide](/blog/customer-data-management/) covers ownership and quality considerations, while the [customer data platform explainer](/blog/what-is-a-customer-data-platform/) discusses profile and activation roles. A mesh will still need explicit owners for shared definitions.
 
 ## When is a data mesh a good fit?
 
@@ -91,7 +97,7 @@ I weigh operating capacity as heavily as architecture. If the teams cannot budge
 - **Treating platform self-service as automatic.** Make common access, testing, and deployment paths documented and supported.
 - **Creating products without consumers.** Validate the use case and contract before multiplying datasets.
 - **Allowing incompatible meanings.** Set shared definitions for identifiers, time zones, and core measures where consumers depend on them.
-- **Calling policy documentation enforcement.** Use controls that can be checked and produce evidence; identify manual exceptions.
+- **Calling policy documentation enforcement.** *A written policy is not an implemented control.* Use checks that produce evidence and identify manual exceptions.
 - **Ignoring total cost.** Count platform work, domain maintenance, support, governance, and duplicate storage.
 
 Start with a bounded domain and a consumer who can give feedback. Agree on a small contract, test access, record lineage and quality checks, then review how the product is maintained before expanding the pattern.

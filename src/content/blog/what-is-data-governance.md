@@ -27,7 +27,7 @@ sources_checked:
 
 # What Is Data Governance? Ownership, Rules, and Controls
 
-Data governance is the set of decision rights, responsibilities, policies, and controls that guide how an organization defines, accesses, uses, protects, and maintains data. It connects business meaning to technical implementation. Governance is not a committee alone; it needs named owners, working processes, and evidence that important rules are followed.
+**Data governance is the set of decision rights, responsibilities, policies, and controls that guide how an organization defines, accesses, uses, protects, and maintains data, connecting business decisions about meaning and acceptable use to the people and systems that implement them.** Governance needs named owners, working processes, and evidence that important rules are followed.
 
 In marketing operations, I start by asking who can approve a definition, correct a record, or stop an activation when the data is wrong. If those decisions have no owner, a written policy will not resolve the incident.
 
@@ -53,7 +53,9 @@ The two functions must work together. A policy that is impossible to implement w
 
 ## Who should own data governance decisions?
 
-Assign roles according to the decision. A data owner can be accountable for a domain or asset. A steward can maintain definitions and coordinate quality. Engineering or platform teams implement systems and controls. Security and privacy specialists advise on risk and obligations. Business users explain the decision context and validate the meaning.
+Assign roles according to the decision. A data owner can be accountable for a domain or asset. A steward can maintain definitions and coordinate quality.
+
+Engineering or platform teams implement systems and controls. Security and privacy specialists advise on risk and obligations. Business users explain the decision context and validate the meaning.
 
 Names and job titles differ across organizations. The important point is to identify who can approve a definition, who maintains it, who enforces it, and where a conflict is escalated. Avoid assigning one central team responsibility for every source if it cannot understand or maintain the business context.
 
@@ -64,6 +66,8 @@ For customer records, ownership crosses marketing, sales, and customer operation
 Choose a meaningful risk or operational problem, such as mismatched account identifiers or data with no clear retention owner. Define the rule, accountable owner, implementation control, evidence, exception path, and review schedule. Then test the process with the people who operate the systems.
 
 Begin with a short inventory of critical data assets and uses. For each, record purpose, source, owner, sensitivity, consumers, retention, and quality expectations. Prioritize the assets that affect customer decisions, regulated or sensitive data, financial reporting, or many downstream systems.
+
+**Worked example (hypothetical):** A review identifies **40 critical datasets**, of which **30** have both an owner and a documented access rule. That is **75% coverage** (30 ÷ 40), leaving **10 datasets** for follow-up. Verify that each access rule is actually enforced; documentation alone is not evidence of enforcement.
 
 You can use a simple decision record:
 
@@ -78,9 +82,11 @@ Keep the initial framework small enough for the people who own the work to maint
 
 Choose evidence that can be checked. For access, that may be an approval record and periodic review; for quality, a test result and issue owner; for retention, a deletion job and exception log. If a control is manual, define who completes it, how often, and where the evidence is stored.
 
+For a broader control reference, see [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final), which catalogs security and privacy controls. Select and implement controls to suit the systems and risks rather than treating the catalog as a one-size-fits-all checklist.
+
 ## What mistakes make governance ineffective?
 
-- **Writing policies without a control.** Link each important rule to a system check, approval, or recurring review.
+- **Writing policies without a control.** *A policy is not proof of enforcement.* Link each important rule to a system check, approval, or recurring review.
 - **Creating committees with no decision authority.** Give the group a defined scope and escalation path.
 - **Treating data quality as one universal score.** Set expectations based on the decision and data use.
 - **Centralizing every detail.** Let domain owners maintain context while sharing rules that need consistency.
@@ -90,7 +96,9 @@ Choose evidence that can be checked. For access, that may be an approval record 
 
 I would test governance by following a real request from source to use. Can an employee find the owner, understand the permitted purpose, receive approval, and see what happens when data quality fails? That exercise often reveals more than another policy review.
 
-Governance also needs a route for conflict. Two domains may use the same term for different measures or disagree about which system owns a status. Identify who resolves the issue, what evidence they consider, and how the final definition reaches downstream consumers. A recorded decision prevents the same dispute from restarting in each dashboard.
+Governance also needs a route for conflict. Two domains may use the same term for different measures or disagree about which system owns a status.
+
+Identify who resolves the issue, what evidence they consider, and how the final definition reaches downstream consumers. A recorded decision prevents the same dispute from restarting in each dashboard.
 
 Prioritize controls by consequence and reach. A field used in a large number of customer-facing activations may deserve tighter validation and change approval than an internal note with one owner. Consider sensitivity, decision impact, number of consumers, and recovery cost, then explain why the chosen control is proportionate.
 

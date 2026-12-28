@@ -27,7 +27,7 @@ sources_checked:
 
 # What Is a Data Catalog? Metadata, Discovery, and Ownership
 
-A data catalog is a searchable inventory of data assets and the metadata that helps people understand them. Entries can describe a dataset’s location, structure, owner, meaning, freshness, and permitted use. A catalog supports discovery; it does not, by itself, make data accurate, safe, or accessible.
+**A data catalog is a searchable inventory of data assets and the metadata people need to understand them, such as a dataset's location, owner, business meaning, structure, freshness, and permitted use, so a potential consumer can find and assess the right data.** A catalog supports discovery; it does not, by itself, make data accurate, safe, or accessible.
 
 The practical test is whether a person can find a dataset, judge whether it fits a question, and reach the right owner before using it. If the entry is stale or lacks context, search alone will not create trust.
 
@@ -36,6 +36,8 @@ The practical test is whether a person can find a dataset, judge whether it fits
 Catalogs commonly collect technical metadata such as schemas, columns, formats, and source locations. They may also hold business descriptions, owners, classifications, lineage, usage notes, quality signals, and links to policies. The scope differs by product and deployment.
 
 I start with the fields a consumer needs to make a safe decision: what the dataset represents, when it was refreshed, who owns it, how sensitive it is, and which limitations matter. A long glossary is less useful than a concise entry that answers those questions consistently.
+
+**Worked example (hypothetical):** Suppose a team catalogs **80 datasets**, but only **60** entries have a current named owner. Owner coverage is **75%** (60 ÷ 80), leaving **20 datasets** without an accountable contact. Check whether each owner can answer access and definition questions; a populated name alone does not establish that.
 
 | Metadata | Example question it answers | Owner to identify |
 |---|---|---|
@@ -51,7 +53,9 @@ AWS describes its [Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg
 
 A data dictionary usually describes fields, definitions, and types. A catalog can include a dictionary while also helping users find assets, inspect ownership, and follow relationships. A warehouse stores data for analysis; a catalog describes assets and may point to them, but does not replace storage or modeling.
 
-The boundaries vary. Some platforms combine cataloging with lineage, quality checks, access workflows, or governance. Other teams assemble these functions from separate systems. Before choosing a product, list which capabilities it provides and which remain the responsibility of your data platform.
+The boundaries vary. Some platforms combine cataloging with lineage, quality checks, access workflows, or governance. Other teams assemble these functions from separate systems.
+
+Before choosing a product, list which capabilities it provides and which remain the responsibility of your data platform.
 
 For a customer-record use case, a catalog entry should distinguish a raw source field from a reviewed metric or audience. The [customer data management guide](/blog/customer-data-management/) covers ownership and quality work; the [customer data platform explainer](/blog/what-is-a-customer-data-platform/) discusses profile and activation roles.
 
@@ -61,7 +65,9 @@ A catalog connects to data sources or receives metadata from other tools. It can
 
 The process needs maintenance. A crawler can detect a schema change, but it cannot reliably decide what that field means to finance or marketing. A pipeline can emit a freshness timestamp, but a team still has to agree what “current enough” means for a report.
 
-Some catalogs integrate with permissions. For example, AWS documents how [Lake Formation works with the Glue Data Catalog](https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html) to govern access in AWS. Do not infer that a catalog enforces permissions across every connected source. Test the actual identity and destination that your users rely on.
+Some catalogs integrate with permissions. For example, AWS documents how [Lake Formation works with the Glue Data Catalog](https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html) to govern access in AWS.
+
+Do not infer that a catalog enforces permissions across every connected source. Test the actual identity and destination that your users rely on.
 
 ## How do you choose what to catalog first?
 
@@ -75,6 +81,8 @@ It also helps to define a small set of catalog states, such as draft, reviewed, 
 
 Access requests should point to the system that actually grants access. If the catalog records an approval but the warehouse uses a different role or identity provider, show users where the request goes and how to check its status. Do not display restricted sample values or sensitive column descriptions to users who are not allowed to see them.
 
+[NIST's PII confidentiality guide](https://csrc.nist.gov/pubs/sp/800/122/final) is a useful reference when deciding how to protect personal information in samples and metadata. Apply safeguards to the underlying data and to any catalog previews that expose it.
+
 I use a practical test for an entry: could a new analyst decide whether the dataset is fit for a report without asking its author to decode the field names? If not, add a definition, grain, date basis, or limitation. This is a better maintenance priority than filling optional fields simply to make a catalog record look complete.
 
 If teams exchange modeled datasets with business tools, connect the catalog to the [reverse ETL and data clean rooms guide](/blog/reverse-etl-and-data-clean-rooms/). If the main need is consistent reporting, document the measures next to the [marketing KPI guide](/blog/marketing-kpis/) rather than assuming a catalog will settle metric definitions automatically.
@@ -82,7 +90,7 @@ If teams exchange modeled datasets with business tools, connect the catalog to t
 ## What mistakes make a catalog hard to trust?
 
 - **Loading metadata without an owner.** Automation can populate structure, but a person needs to resolve business questions and stale descriptions.
-- **Treating search as governance.** Discoverability does not authorize access. Check whether permission decisions are enforced by the source system.
+- **Treating search as governance.** *Discoverability does not authorize access.* Check whether permission decisions are enforced by the source system.
 - **Promising complete lineage.** Some transformations, spreadsheets, exports, or vendor tools may not emit lineage. Label gaps instead of implying end-to-end visibility.
 - **Publishing unclear definitions.** Similar field names can represent different concepts. Include scope, date basis, and exclusions for metrics.
 - **Launching too broadly.** A large inventory with blank descriptions is harder to maintain than a focused catalog with useful ownership.

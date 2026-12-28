@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is a Data Warehouse? Models, Queries, and Trade-Offs
 
-A data warehouse is a system for storing and querying data prepared for analysis and reporting. It combines data from sources into models with defined fields, relationships, and levels of detail. The warehouse can make recurring analysis more consistent, but only when teams agree on meaning, ownership, freshness, and quality.
+**A data warehouse is a system for storing and querying data prepared for analysis and reporting, combining information from source systems into models with defined fields, relationships, and levels of detail that analysts and applications can use for recurring questions.** Consistent reporting still depends on agreed meaning, ownership, freshness, and quality.
 
 If two dashboards report different pipeline totals, I first compare their definitions and data grain—not their chart colors. A warehouse helps centralize logic, but it cannot settle a business definition that teams have not agreed on.
 
@@ -34,13 +34,22 @@ If two dashboards report different pipeline totals, I first compare their defini
 
 Data moves from source systems through pipelines into staging and modeled tables. Transformations normalize and combine records; analysts or applications query the resulting models. The exact architecture varies: some teams use a managed cloud warehouse, others combine storage and query services, and some platforms offer both warehouse and lake patterns.
 
-The model should explain the level of detail each row represents. For example, a campaign-touch table might have one row per tracked interaction, while a campaign summary might have one row per campaign and reporting period. Combining those tables without understanding their grain can multiply counts.
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/data-warehouse-model.svg" alt="CRM and campaign data flow through staging and modeled fact and dimension tables into a reporting dashboard." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Source systems feed staging and analytical models; reports inherit the definitions and grain of those models. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** A campaign table contains **100 campaigns**, each joined to **4 interaction rows**. The result has **400 rows**, so counting rows as campaigns would overstate the campaign count by **300**. Count distinct campaign IDs or aggregate at the intended grain before reporting.
+
+The model should explain the **grain**, or level of detail each row represents. For example, a campaign-touch table might have one row per tracked interaction, while a campaign summary might have one row per campaign and reporting period. Combining those tables without understanding their grain can multiply counts.
 
 Pipelines handle the movement and transformations. The [customer data management guide](/blog/customer-data-management/) covers data ownership and quality decisions, but documentation does not replace warehouse tests and change controls.
 
 ## How is a warehouse different from a database or data lake?
 
-An operational database is designed to support an application’s transactions and current state. A warehouse is designed for analytical queries across data and time. A data lake commonly retains varied inputs for later processing. These patterns can coexist and may be combined in one vendor platform.
+An operational database is designed to support an application’s transactions and current state. A warehouse is designed for analytical queries across data and time.
+
+A data lake commonly retains varied inputs for later processing. These patterns can coexist and may be combined in one vendor platform.
 
 | System | Typical workload | Design concern |
 |---|---|---|
@@ -58,13 +67,17 @@ Microsoft’s [dimensional modeling overview](https://learn.microsoft.com/en-us/
 
 I write the grain in plain language before reviewing a model. “One row per account per month” is testable; “account performance” is not. You should also decide how late-arriving events, account merges, campaign renames, and historical corrections appear in reporting.
 
-Decide whether a dimension represents current state or history. If an account changes industry or owner, a report may need the latest value or the value that applied when the event happened. Those choices affect joins and trend interpretation. Document the rule close to the model and make historical changes visible to analysts.
+Decide whether a dimension represents current state or history. If an account changes industry or owner, a report may need the latest value or the value that applied when the event happened.
+
+Those choices affect joins and trend interpretation. Document the rule close to the model and make historical changes visible to analysts.
 
 For each important measure, record a plain-language definition, source fields, filters, date basis, and exclusions. If two teams use “pipeline” to mean different stages or amounts, a shared warehouse table will not reconcile them until the owners agree on the definition.
 
 Plan for corrections as well as routine refreshes. A source may update an old record, a late event may arrive after a reporting period closes, or an identity merge may change historical counts. Document whether the model restates history, preserves the earlier snapshot, or exposes both versions; consumers need to know which behavior applies.
 
-Access should follow the use case. Analysts may need a curated aggregate without needing every raw identifier. Test permissions with the roles used by reporting teams, and review extracts that leave the warehouse for spreadsheets, vendors, or activation tools. A central store does not ensure every downstream copy has the same controls.
+Access should follow the use case. Analysts may need a curated aggregate without needing every raw identifier. Test permissions with the roles used by reporting teams, and review extracts that leave the warehouse for spreadsheets, vendors, or activation tools. *A central store does not control every downstream copy.*
+
+[NIST's guide to PII confidentiality](https://csrc.nist.gov/pubs/sp/800/122/final) is a useful reference for reviewing safeguards around personal information in warehouse tables and extracts.
 
 I also check that a report can be traced back to a named model and its refresh time. If a dashboard hides the source table, calculation, or last successful load, a user may act on stale data without realizing it. Add a visible data-status note for reports where freshness affects a launch or operational decision.
 
@@ -78,7 +91,9 @@ Choose a model that supports the repeated questions, then document exceptions an
 
 ## What trade-offs should you check?
 
-Warehouse decisions include freshness, query performance, data retention, security, and total cost. Faster refresh can require more compute and more operational monitoring. Fine-grained detail can support later analysis but increase storage and access risk. Aggregation reduces complexity for common reports but may remove detail needed for investigation.
+Warehouse decisions include freshness, query performance, data retention, security, and total cost. Faster refresh can require more compute and more operational monitoring.
+
+Fine-grained detail can support later analysis but increase storage and access risk. Aggregation reduces complexity for common reports but may remove detail needed for investigation.
 
 | Choice | Benefit | Cost or risk |
 |---|---|---|

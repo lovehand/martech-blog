@@ -102,3 +102,22 @@ test("published Markdown guides appear in discovery and have visible schema date
     assert.doesNotMatch(page, /This draft has substantial topic overlap|this draft focuses|before publishing another definition page/i);
   }
 });
+
+test("foundational guide diagrams render with accessible descriptions and scroll cues", () => {
+  const diagrams = {
+    "what-is-a-data-pipeline": "data-pipeline-flow",
+    "what-is-a-data-warehouse": "data-warehouse-model",
+    "what-is-a-data-lake": "data-lake-zones",
+    "what-is-attribution-modeling": "attribution-modeling-path",
+    "what-is-account-based-marketing": "account-based-marketing-workflow",
+    "what-is-a-customer-engagement-platform": "customer-engagement-journey",
+  };
+  for (const [slug, image] of Object.entries(diagrams)) {
+    const page = readFileSync(join(dist, "blog", slug, "index.html"), "utf8");
+    const figure = page.match(/<figure class="article-figure article-figure--detail" tabindex="0">([\s\S]*?)<\/figure>/)?.[1];
+    assert.ok(figure, `${slug}: missing focusable figure`);
+    assert.match(figure, new RegExp(`<img src="/assets/images/editorial/${image}\\.svg" alt="[^"]+" width="1200" height="560"`), slug);
+    assert.match(figure, /<figcaption>[\s\S]*scroll horizontally[\s\S]*<\/figcaption>/, slug);
+    assert.ok(readFileSync(join(dist, "assets", "images", "editorial", `${image}.svg`)).length > 0, image);
+  }
+});

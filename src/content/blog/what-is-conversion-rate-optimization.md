@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is Conversion Rate Optimization? Research, Tests, and Limits
 
-Conversion rate optimization (CRO) is the practice of improving a defined user journey by finding friction, forming a testable hypothesis, and evaluating changes against a meaningful outcome. It can include research, accessibility fixes, content changes, and experiments. CRO is not simply changing button colors or maximizing a percentage without checking quality.
+**Conversion rate optimization (CRO) is the practice of improving a defined user journey by finding friction, forming a testable hypothesis, and evaluating changes against a meaningful outcome, using research, accessibility improvements, content changes, or controlled experiments as the problem requires.** It is not simply maximizing a percentage without checking quality.
 
 I treat an experiment as a way to make a decision, not a promise of uplift. Before you launch a test, define the user, outcome, guardrails, and failure conditions so a result can change what you do next.
 
@@ -35,6 +35,8 @@ I treat an experiment as a way to make a decision, not a promise of uplift. Befo
 A useful process begins with a business or user problem, then gathers evidence about the journey. Teams identify where people stop or encounter friction, form a hypothesis about why, select a change, and evaluate its effect. Evidence may come from analytics, support questions, usability sessions, qualitative feedback, or controlled experiments.
 
 An example hypothesis might be: “If the form explains which fields are required and why, more eligible visitors will complete it without increasing low-quality submissions.” This is a hypothesis to test, not a claim about what will happen.
+
+**Worked example (hypothetical):** A form receives **1,000 eligible visits** and **100 completed requests**, for a **10% completion rate** (100 ÷ 1,000). If **60** requests meet an agreed qualification rule, the qualified rate is **6%** of visits. These counts describe one scenario; they do not establish that a page change caused the result.
 
 Define the primary outcome and guardrails before changing the page. Depending on the journey, the outcome could be a completed request, a qualified registration, or task completion. A form-completion rate by itself can reward more submissions even if the records are unusable.
 
@@ -47,6 +49,8 @@ Keep an optimization backlog with the evidence, affected journey, proposed chang
 ## When should you run an A/B test?
 
 Use an A/B test when you have a clearly defined alternative, enough traffic or observations for the decision, and a way to assign users consistently. If the change corrects a clear accessibility or factual problem, you may not need to randomize users to a known-bad experience; fix it and monitor for regressions.
+
+For an accessibility review, consult the [W3C WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/). *Accessibility fixes do not need a promised conversion lift* to be worth evaluating.
 
 | Approach | Good fit when | Limitation to note |
 |---|---|---|
@@ -75,7 +79,9 @@ I separate seeing a difference from deciding whether a change is worth shipping.
 
 Select an outcome that represents user value or business intent, and pair it with checks that prevent a narrow metric from hiding harm. For a lead form, you might track completion alongside eligibility or downstream qualification, with appropriate time lag. For a checkout flow, you might monitor payment failures, cancellations, and support contacts.
 
-Specify the denominator. “Conversion rate” could mean conversions divided by sessions, unique users, qualified accounts, or eligible exposures. Those are different measures. State the date range, attribution, and data exclusions.
+Specify the **denominator**. “Conversion rate” could mean conversions divided by sessions, unique users, qualified accounts, or eligible exposures.
+
+Those are different measures. State the date range, attribution, and data exclusions.
 
 Align the experiment outcome with the [marketing KPI guide](/blog/marketing-kpis/) and the team that acts on the result. If operations cannot follow up on a higher volume of submissions, a page-level increase may not improve the broader process.
 

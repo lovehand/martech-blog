@@ -33,9 +33,9 @@ Draft updated: December 23, 2026
 
 A demand-side platform (DSP) is software advertisers use to evaluate and bid on digital ad impressions across connected supply sources. It brings campaign settings, audience criteria, budgets, and reporting into a buyer-side interface.
 
-DSPs operate on the buying side of programmatic advertising. Supply-side platforms (SSPs) help publishers offer inventory, while exchanges and other transaction systems connect buyers and sellers. The exact path depends on the publisher's and buyer's setup. For the publisher side, see our [supply-side platform explainer](/blog/what-is-a-supply-side-platform/).
+DSPs operate on the buying side of programmatic advertising. Supply-side platforms (SSPs) help publishers offer inventory, while exchanges and other transaction systems connect buyers and sellers. The exact path depends on the publisher's and buyer's setup. For the publisher side, see my [supply-side platform explainer](/blog/what-is-a-supply-side-platform/).
 
-The [IAB Tech Lab OpenRTB standard](https://iabtechlab.com/standards/openrtb/) describes real-time bidding as an auction for an individual ad impression. A DSP can take part in that process, but DSPs may also support other buying arrangements. For a broader view of the categories, see our [MarTech vs AdTech guide](/blog/martech-vs-adtech/). This page focuses on the DSP's buyer-side role and what to check before selecting one.
+The [IAB Tech Lab OpenRTB standard](https://iabtechlab.com/standards/openrtb/) describes real-time bidding as an auction for an individual ad impression. A DSP can take part in that process, but DSPs may also support other buying arrangements. For a broader view of the categories, see my [MarTech vs AdTech guide](/blog/martech-vs-adtech/). This page focuses on the DSP's buyer-side role and what to check before selecting one.
 
 The auction description follows the linked IAB standard and Google documentation; this explainer does not report a hands-on DSP trial or campaign results.
 
@@ -152,7 +152,7 @@ Running a DSP campaign starts with a clear objective: awareness, traffic, leads,
 
 Set up the campaign in the DSP. Choose the inventory sources and formats, set the budget and flight dates, apply targeting, and upload creatives. Most DSPs require creatives to meet size and format specifications for each channel, so prepare display banners, video files, or native assets accordingly.
 
-For a pilot, agree on a bounded budget, the dates, exclusions, and stop conditions before launch. Monitor spend pacing, delivery, and placement reports. Do not move budget based only on platform-reported conversions; those reports describe the platform's attribution rules, not necessarily incremental impact. Our [paid media automation guide](/blog/paid-media-automation-tools/) covers campaign controls and measurement choices.
+For a pilot, agree on a bounded budget, the dates, exclusions, and stop conditions before launch. Monitor spend pacing, delivery, and placement reports. Do not move budget based only on platform-reported conversions; those reports describe the platform's attribution rules, not necessarily incremental impact. My [paid media automation guide](/blog/paid-media-automation-tools/) covers campaign controls and measurement choices.
 
 Monitor pacing against the campaign's dates and approved budget. Ask how the platform forecasts delivery and what controls the team has if spend runs ahead of schedule or inventory is limited.
 
@@ -178,7 +178,7 @@ Before signing, ask for a sample invoice or fee schedule. Separate the amount sp
 
 ## What are the limits and risks?
 
-Brand suitability and placement control require attention. Ask how the platform applies exclusions, what inventory reporting it provides, and whether third-party verification is available. These controls can reduce some risks but do not guarantee that every placement will meet your standards. Our [guide to investigating ad fraud and invalid traffic](/blog/ad-fraud-invalid-traffic-detection/) explains how to examine a suspicious discrepancy without treating one metric as proof.
+Brand suitability and placement control require attention. Ask how the platform applies exclusions, what inventory reporting it provides, and whether third-party verification is available. These controls can reduce some risks but do not guarantee that every placement will meet your standards. My [guide to investigating ad fraud and invalid traffic](/blog/ad-fraud-invalid-traffic-detection/) explains how to examine a suspicious discrepancy without treating one metric as proof.
 
 Invalid traffic can distort impression and click reports. Ask how the vendor identifies suspicious activity, what reports or credits are available, and which measurement partner is used. Do not assume a platform's fraud claim replaces independent review.
 

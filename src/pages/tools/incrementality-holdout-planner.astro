@@ -6,6 +6,7 @@ import ArticleToc from "../../components/ArticleToc.astro";
 const title = "Free Holdout Test Planner: Estimate Sample and Duration";
 const description = "Enter baseline conversion, lift, traffic and holdout assumptions to estimate test sample size and duration. No signup required.";
 const canonical = "https://martech.blog/tools/incrementality-holdout-planner/";
+const updated = "2026-12-06";
 
 const tocItems = [
   { id: "overview", label: "Overview of incrementality testing" },
@@ -26,10 +27,11 @@ const faqs = [
   { question: "Does this tool replace experiment results?", answer: "No. The tool estimates a plan from your assumptions; it does not measure lift. Analyze the completed experiment and its uncertainty, including inconclusive or negative results, against the decision you planned." }
 ];
 
+const published = "2026-12-06";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "Incrementality & Holdout Test Planner", applicationCategory: "BusinessApplication", operatingSystem: "Any", description: "Estimate audience and duration for a simple independent-unit paid media holdout test.", url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "Incrementality & Holdout Test Planner", applicationCategory: "BusinessApplication", operatingSystem: "Any", description: "Estimate audience and duration for a simple independent-unit paid media holdout test.", url: canonical, datePublished: published, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -42,8 +44,7 @@ const structuredData = {
       <span class="eyebrow">Free incrementality planner</span>
       <h1>Free Holdout Test Planner: Estimate Sample and Duration</h1>
       <p class="lead">Estimate the audience and time needed to test whether paid media causes more conversions. Enter your baseline conversion rate, expected lift, eligible monthly traffic, and holdout split to plan a test before changing your budget.</p>
-      <ToolAttribution />
-      <div class="meta"><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 

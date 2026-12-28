@@ -6,6 +6,7 @@ import ArticleToc from "../../components/ArticleToc.astro";
 const title = "Free A/B Test Calculator: Check Significance and Lift";
 const description = "Enter visitors and conversions for control and treatment to calculate lift, p-value and confidence interval. No signup required.";
 const canonical = "https://martech.blog/tools/ab-test-significance-calculator/";
+const updated = "2026-12-06";
 
 const tocItems = [
   { id: "calculator", label: "Check A/B test significance" },
@@ -43,6 +44,7 @@ const faqs = [
   }
 ];
 
+const published = "2026-12-06";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -53,6 +55,8 @@ const structuredData = {
       operatingSystem: "Any",
       description: "Check whether an A/B test result is statistically significant using a two-proportion z-test.",
       url: canonical,
+      datePublished: published,
+      dateModified: updated,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
     },
     {
@@ -75,8 +79,7 @@ const structuredData = {
       <span class="eyebrow">Free A/B testing tool</span>
       <h1>Free A/B Test Calculator: Check Significance and Lift</h1>
       <p class="lead">Check whether your A/B test result is statistically significant. Enter visitors and conversions for control and treatment to get conversion rates, relative lift, p-value, and confidence interval.</p>
-      <ToolAttribution />
-      <div class="meta"><span>Updated <strong><time datetime="2026-12-06">December 6, 2026</time></strong></span></div>
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 

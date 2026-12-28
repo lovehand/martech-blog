@@ -14,10 +14,11 @@ const faqs = [
   { question: "Can this checker predict AI Overview citations?", answer: "No. It measures text in sample fonts and provides an illustrative search preview. It cannot predict AI-generated answers or citations." },
   { question: "Are the texts I enter saved?", answer: "The checker measures and displays the text in your browser. The checker itself does not save or submit the entered text." }
 ];
+const published = "2026-12-01";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "SERP title and meta pixel checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "SERP title and meta pixel checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, datePublished: published, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -30,7 +31,7 @@ const structuredData = {
       <span class="eyebrow">Free SEO tool</span>
       <h1>Free SERP Pixel Checker: Measure Titles and Descriptions</h1>
       <p class="lead">Measure your title and description in sample fonts, then compare them with illustrative desktop or mobile budgets. Use the preview to edit your copy, not to predict exactly what Google will display.</p>
-      <ToolAttribution updated={updated} />
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 
@@ -167,7 +168,7 @@ const structuredData = {
       <p>Clear metadata helps explain a page, but a pixel score cannot predict whether an AI product will cite it. AI search systems have different retrieval and display methods, and a generated answer may use information from page content rather than the description you supplied.</p>
       <p>For Google, focus on the same accessible, useful pages and accurate information that support ordinary search. Its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guidance for AI search features</a> explains eligibility and controls; it does not promise a citation for a title length or metadata formula.</p>
       <p>Check that the page answers its question, explains important limitations, and links to appropriate evidence. Make sure readers and relevant crawlers can access the information. Structured data should describe visible content accurately rather than promising a rich result.</p>
-      <p>Our <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> covers these fundamentals and their limits. Use this pixel checker for copy review, not as a test of whether a page is “AI ready.”</p>
+      <p>My <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> covers these fundamentals and their limits. Use this pixel checker for copy review, not as a test of whether a page is “AI ready.”</p>
 
       <h2>Which mistakes should you avoid?</h2>
       <ul>

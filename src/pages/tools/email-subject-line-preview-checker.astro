@@ -17,10 +17,11 @@ const faqs = [
   { question: "Are the subject and preview text saved?", answer: "No. The checker runs in your browser and does not save or submit what you enter." }
 ];
 
+const published = "2026-12-06";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "Email subject line and preview text checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "Email subject line and preview text checker", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, datePublished: published, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -33,7 +34,7 @@ const structuredData = {
       <span class="eyebrow">Free email tool</span>
       <h1>Free Email Subject Line Tester: Preview Text and Width</h1>
       <p class="lead">Review your subject line and preview text before you send. Measure length and sample pixel width, flag repeated punctuation and promotional phrases, and check whether the two lines set an accurate expectation. The flags are editing prompts, not a spam-filter prediction.</p>
-      <ToolAttribution updated={updated} />
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 

@@ -47,7 +47,7 @@ It is useful when, for example, a support agent needs a customer's recent orders
 
 CDI is not a promise of one perfect customer profile. Source systems can be incomplete, identifiers can be shared or change, and matching rules can mistake two people for one, or one person for two. Treat the combined view as a working hypothesis that teams verify, not as an automatic truth.
 
-If you are deciding whether to manage profiles in a vendor platform or build around a warehouse, see our [composable vs packaged CDP comparison](/blog/composable-vs-packaged-cdp/). This guide focuses on the integration work either design may require.
+If you are deciding whether to manage profiles in a vendor platform or build around a warehouse, see my [composable vs packaged CDP comparison](/blog/composable-vs-packaged-cdp/). This guide focuses on the integration work either design may require.
 
 ## How should you plan a source-to-destination flow?
 

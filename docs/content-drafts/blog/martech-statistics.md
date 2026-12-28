@@ -38,7 +38,7 @@ Martech statistics count different things: market estimates, spending forecasts,
 
 The figures below name their source and scope. Use them to understand the market, then compare them with your own contracts, tool inventory, and planned work.
 
-For forward-looking stack decisions, see our [MarTech trends guide](/blog/martech-trends/). This page stays focused on dated estimates, surveys, and product counts.
+For forward-looking stack decisions, see my [MarTech trends guide](/blog/martech-trends/). This page stays focused on dated estimates, surveys, and product counts.
 
 ## How large is the martech market?
 

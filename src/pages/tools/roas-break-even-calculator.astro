@@ -5,6 +5,7 @@ import ToolAttribution from "../../components/ToolAttribution.astro";
 const title = "Free ROAS Calculator: Calculate Return and Break-Even";
 const description = "Enter your ad spend, attributed revenue and gross margin to calculate ROAS, gross profit and break-even ROAS. No signup required.";
 const canonical = "https://martech.blog/tools/roas-break-even-calculator/";
+const updated = "2026-12-26";
 
 const faqs = [
   { question: "How do you calculate ROAS?", answer: "ROAS is attributed revenue divided by ad spend. If a campaign spent $1,000 and received $4,000 in attributed revenue, the ROAS is 4.0. Multiply by 100 if you prefer a percentage. This calculator compares it with break-even ROAS for the supplied margin, but attribution and omitted costs limit what it can tell you about profit." },
@@ -18,10 +19,11 @@ const faqs = [
   { question: "Are my inputs saved?", answer: "No. Every calculation runs in your browser and nothing you enter is submitted or stored by this tool." }
 ];
 
+const published = "2026-12-06";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "ROAS and break-even ad calculator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "ROAS and break-even ad calculator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, datePublished: published, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -34,7 +36,7 @@ const structuredData = {
       <span class="eyebrow">Free paid media tool</span>
       <h1>Free ROAS Calculator: Calculate Return and Break-Even</h1>
       <p class="lead">Enter your ad spend, attributed revenue, and gross margin to calculate return on ad spend (ROAS), gross profit, and the break-even ROAS your campaign has to clear before it makes money. Free, instant, and private to your browser.</p>
-      <ToolAttribution />
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 
@@ -109,7 +111,7 @@ const structuredData = {
       <p>There is no universal good ROAS. At a 25% gross margin, a ROAS of 4.0 covers product costs and ad spend but leaves nothing for other costs or profit. At a 40% margin, break-even is 2.5; at a 10% margin, it is 10.0. Account for other costs and your profit goal when setting a target.</p>
       <p>Instead of chasing a generic benchmark, set a target from your own economics. For example, with a 40% gross margin and a goal of retaining 20% of revenue after ad spend, the target ROAS is 5.0: 1 divided by the remaining 20% available for ads. Account for other costs separately.</p>
       <p>Averages vary by channel and attribution model. A blended ROAS across brand and prospecting can look different from a single prospecting campaign, and click-through and view-through attribution can credit different conversions. Compare like with like before deciding whether a result is good.</p>
-      <p>If you need a wider view than paid media alone, this calculator focuses on ROAS. For full-funnel return that includes organic, lifecycle, and offline contribution, see our <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
+      <p>If you need a wider view than paid media alone, this calculator focuses on ROAS. For full-funnel return that includes organic, lifecycle, and offline contribution, see my <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
 
       <h2>How should you use the result?</h2>
       <p>Start by checking which side of break-even you are on. If you are below it, do not scale. Fix the offer, tighten targeting, or improve conversion rate before adding budget, because more spend multiplies a loss.</p>

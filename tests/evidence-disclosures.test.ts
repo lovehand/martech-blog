@@ -12,7 +12,7 @@ test("software evaluations disclose the evidence and scoring limits", () => {
     for (const entry of readdirSync(join("dist", section), { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
       const html = page(section, entry.name);
-      assert.match(html, /where cited, vendor documentation and pricing/);
+      assert.match(html, /cited vendor documentation and published pricing, where available/);
       assert.match(html, /scores are my editorial judgments, not independent test results/);
       assert.match(html, /Standalone lab test logs for individual articles are not on file/);
     }

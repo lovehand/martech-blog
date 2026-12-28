@@ -4,6 +4,7 @@ import ToolAttribution from "../../components/ToolAttribution.astro";
 import ArticleToc from "../../components/ArticleToc.astro";
 
 const canonical = "https://martech.blog/tools/identity-resolution-stack-estimator/";
+const updated = "2026-12-03";
 const title = "Free Identity Resolution Planner: Matching Guidance";
 const description = "Select identifier types, data environment and privacy constraints to get matching and architecture guidance. No signup required.";
 const tocItems = [
@@ -17,11 +18,14 @@ const tocItems = [
   { id: "pilot", label: "Plan a pilot" },
   { id: "faq", label: "Frequently asked questions" }
 ];
+const published = "2026-12-03";
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "Identity resolution stack and match-risk estimator",
   url: canonical,
+  datePublished: published,
+  dateModified: updated,
   description,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
@@ -34,8 +38,7 @@ const structuredData = {
     <span class="eyebrow">Free customer data tool</span>
     <h1>Free Identity Resolution Planner: Matching Guidance</h1>
     <p class="lead">Use this identity resolution stack estimator to compare matching approaches. It gives planning guidance, not an accuracy score or legal advice. Select categories only. Never enter names, email addresses, phone numbers or other personal data.</p>
-    <ToolAttribution />
-    <div class="meta"><span>Updated <strong><time datetime="2026-12-03">December 3, 2026</time></strong></span></div>
+    <ToolAttribution published={published} updated={updated} />
   </div></section>
   <div class="container article-layout">
     <ArticleToc items={tocItems} />
@@ -105,7 +108,7 @@ const structuredData = {
       <h2 id="approaches">Should you use deterministic or probabilistic matching?</h2>
       <p>Deterministic matching applies a defined condition, such as an approved exact account ID plus a source-system check. Its logic can be easier to inspect, but the result is only as reliable as the rule and evidence. Add conflict checks and a way to undo a link.</p>
       <p>Probabilistic or fuzzy matching uses evidence across fields to suggest links when exact values differ. It can find candidates for review, but a score isn't automatically a calibrated probability. Test each threshold against a representative reviewed sample before making decisions.</p>
-      <p>A hybrid process can use high-quality rules for suitable links while sending ambiguous candidates to a separate review queue. Never promote a candidate to an automatic merge merely because the software displays a confidence number. Our <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic and probabilistic guide</a> shows the trade-offs.</p>
+      <p>A hybrid process can use high-quality rules for suitable links while sending ambiguous candidates to a separate review queue. Never promote a candidate to an automatic merge merely because the software displays a confidence number. My <a href="/blog/deterministic-vs-probabilistic-identity-resolution/">deterministic and probabilistic guide</a> shows the trade-offs.</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Approach</th><th scope="col">Useful when</th><th scope="col">Check before acting</th></tr></thead>
         <tbody>

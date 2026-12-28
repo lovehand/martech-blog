@@ -5,6 +5,7 @@ import ToolAttribution from "../../components/ToolAttribution.astro";
 const title = "Free Schema Markup Generator: Create JSON-LD Drafts";
 const description = "Choose a schema type and enter page details to generate a JSON-LD draft you can copy and validate before publishing. No signup required.";
 const canonical = "https://martech.blog/tools/schema-markup-generator/";
+const updated = "2026-12-26";
 
 const faqs = [
   { question: "What is JSON-LD structured data?", answer: "JSON-LD is a script format for describing a page's content in a machine-readable way using schema.org vocabulary. Search engines read it to understand entities like articles, products, and FAQs. It does not change your page content or guarantee a rich result." },
@@ -15,10 +16,11 @@ const faqs = [
   { question: "Is my input saved?", answer: "No. The generator builds and displays the markup in your browser and does not submit or store what you enter." }
 ];
 
+const published = "2026-12-06";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "Schema markup JSON-LD generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "Schema markup JSON-LD generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, datePublished: published, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -67,7 +69,7 @@ const schemaTypes = [
       <span class="eyebrow">Free SEO tool</span>
       <h1>Free Schema Markup Generator: Create JSON-LD Drafts</h1>
       <p class="lead">Generate JSON-LD structured data in seconds. Pick Article, Product, FAQ, Local Business, Organization, or BreadcrumbList, fill the fields, and copy clean schema markup you can validate and paste into your page.</p>
-      <ToolAttribution />
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 

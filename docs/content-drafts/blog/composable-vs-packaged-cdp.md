@@ -41,7 +41,7 @@ Neither architecture is universally cheaper, faster, safer, or better. The right
 
 This comparison synthesizes the cited category primer and vendor documentation; it does not report hands-on implementation tests.
 
-For field mapping, sync schedules, and integration failure handling across systems, see our [customer data integration guide](/blog/customer-data-integration/).
+For field mapping, sync schedules, and integration failure handling across systems, see my [customer data integration guide](/blog/customer-data-integration/).
 
 ## What does each CDP architecture mean?
 

@@ -27,7 +27,9 @@ test("about identifies the founder and preserves the connected organization", ()
   assert.ok(page.indexOf('id="founder"') < page.indexOf('id="challenge"'));
   assert.match(page, /All reviews are independent/);
   const nodes = graph(page);
-  assert.equal(nodes.find((node: { "@type": string }) => node["@type"] === "AboutPage").author["@id"], person);
+  const about = nodes.find((node: { "@type": string }) => node["@type"] === "AboutPage");
+  assert.equal(about.author["@id"], person);
+  assert.ok(page.includes(`datetime="${about.dateModified.slice(0, 10)}"`));
   assert.equal(nodes.find((node: { "@type": string }) => node["@type"] === "Organization").founder["@id"], person);
 });
 
@@ -48,6 +50,8 @@ test("the tool hub and each tool identify their creator and appear in discovery 
     assert.equal(matches[0].author["@id"], person, url);
     assert.equal(matches[0].publisher["@id"], organization, url);
     assert.match(page, /Built by <a href="\/author\/kurma-prasad\/"[^>]*>Kurma Prasad<\/a> for MarTech Blog/);
+    assert.match(page, /I explain the inputs and limitations/);
+    assert.ok(page.includes('href="/about/"') && page.includes('href="/editorial-policy/"'), url);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${url}: missing from sitemap`);
     assert.ok(guide.includes(`](${url})`), `${url}: missing from llms.txt`);
   }
@@ -81,7 +85,10 @@ test("dated tools show their update date without a duplicate brand byline", () =
     ["identity-resolution-stack-estimator", "2026-12-03", "December 3, 2026"],
     ["ad-copy-landing-page-message-match-checker", "2026-12-21", "December 21, 2026"],
     ["ab-test-significance-calculator", "2026-12-06", "December 6, 2026"],
-    ["incrementality-holdout-planner", "2026-12-06", "December 6, 2026"]
+    ["incrementality-holdout-planner", "2026-12-06", "December 6, 2026"],
+    ...["bulk-utm-builder", "crm-roi-calculator", "email-marketing-roi-calculator", "marketing-budget-planner",
+      "martech-stack-cost-calculator", "roas-break-even-calculator", "schema-markup-generator"]
+      .map((route) => [route, "2026-12-26", "December 26, 2026"])
   ]) {
     const hero = html("tools", route).match(/<section class="page-hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(hero, `${route}: missing hero`);
@@ -90,7 +97,19 @@ test("dated tools show their update date without a duplicate brand byline", () =
     assert.ok(hero.includes(`datetime="${date}"`), route);
     assert.ok(hero.includes(label), route);
     assert.match(hero, /Updated\s*<strong/);
+    const application = graph(html("tools", route)).find((node: { "@type": string }) => node["@type"] === "WebApplication");
+    assert.equal(application.dateModified.slice(0, 10), date, route);
+    if (["crm-roi-calculator", "email-marketing-roi-calculator", "marketing-budget-planner", "martech-stack-cost-calculator"].includes(route)) {
+      assert.equal(application.datePublished, undefined, route);
+      assert.doesNotMatch(hero, /Published\s*<strong/, route);
+    } else {
+      assert.ok(application.datePublished, `${route}: missing publication date`);
+      assert.match(hero, new RegExp(`Published\\s*<strong[^>]*><time datetime="${application.datePublished.slice(0, 10)}"`), route);
+      assert.ok(application.datePublished <= application.dateModified, route);
+    }
   }
+  const crm = graph(html("tools", "crm-cost-calculator")).find((node: { "@type": string }) => node["@type"] === "WebApplication");
+  assert.equal(crm.datePublished.slice(0, 10), "2026-12-03");
 });
 
 test("revised tools connect visible update dates and source limits to application markup", () => {

@@ -56,10 +56,18 @@ test("individual articles have visible author metadata and connected schema", ()
       assert.equal(article.publisher?.["@id"], organization);
       assert.ok(article.dateModified);
       assert.match(page, /<\/h1>\s*<div class="meta article-byline">/);
+      const byline = page.match(/<div class="meta article-byline">[\s\S]*?<\/div>/)?.[0];
+      assert.ok(byline?.includes('href="/about/"'), `${section}/${name}: missing About link`);
+      assert.ok(byline.includes('href="/editorial-policy/"'), `${section}/${name}: missing policy link`);
       assert.match(page, /Last Updated:.*?<time datetime=/);
       assert.ok(page.includes(`datetime="${article.dateModified.slice(0, 10)}"`));
-      if (article.datePublished) assert.ok(page.includes(`datetime="${article.datePublished.slice(0, 10)}"`));
+      if (article.datePublished) {
+        assert.ok(byline.includes(`datetime="${article.datePublished.slice(0, 10)}"`), `${section}/${name}: missing publication date`);
+      } else {
+        assert.doesNotMatch(byline, /Published:/, `${section}/${name}: unexpected publication date`);
+      }
       assert.match(page, /class="callout author-bio"/);
+      assert.match(page, /I distinguish research from direct testing\./);
       assert.ok(graph.some((node) => node["@type"] === "BreadcrumbList" || node.breadcrumb));
       if (section === "blog") {
         assert.doesNotMatch(page, /aria-label="How I evaluate software"/);
@@ -75,6 +83,11 @@ test("individual articles have visible author metadata and connected schema", ()
       }
     }
   }
+  const undatedPage = html("blog", "martech-trends-2027");
+  assert.equal(nodes(undatedPage).find((node) => node["@type"] === "Article")?.datePublished, undefined);
+  assert.doesNotMatch(undatedPage.match(/<div class="meta article-byline">[\s\S]*?<\/div>/)?.[0] ?? "", /Published:/);
+  assert.equal(nodes(html("blog", "crm-analytics")).find((node) => node["@type"] === "Article")?.datePublished, undefined);
+  assert.equal(nodes(html("reviews", "monday-com")).find((node) => node["@type"] === "Article")?.datePublished?.slice(0, 10), "2026-12-19");
 });
 
 test("hub pages identify their editor without article-only components", () => {

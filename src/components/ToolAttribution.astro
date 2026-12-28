@@ -1,18 +1,22 @@
 ---
 interface Props {
   purpose?: string;
+  published?: string;
   updated?: string;
 }
 
-const { purpose, updated } = Astro.props;
-const updateLabel = updated
-  ? new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(updated))
-  : undefined;
+const { purpose, published, updated } = Astro.props;
+const formatDate = (date: string) =>
+  new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
 ---
 
 <p class="tool-attribution">Built by <a href="/author/kurma-prasad/">Kurma Prasad</a> for MarTech Blog{purpose ? ` ${purpose}` : ""}.</p>
+<p class="tool-attribution">I explain the inputs and limitations so you can check the output before using it. Read <a href="/about/">about the author</a> and my <a href="/editorial-policy/">editorial policy</a>.</p>
+{(published || updated) && <div class="meta">
+  {published && <span>Published <strong><time datetime={published}>{formatDate(published)}</time></strong></span>}
+  {updated && <span>Updated <strong><time datetime={updated}>{formatDate(updated)}</time></strong></span>}
+</div>}
 {updated && <>
-  <div class="meta"><span>Updated <strong><time datetime={updated}>{updateLabel}</time></strong></span></div>
   <p class="tool-attribution">Kurma is a Performance Marketing Specialist with more than 10 years of B2B marketing experience, <a href="/author/kurma-prasad/">self-reported on his professional profile</a>. This background informs the tool's design; it is not independent certification of its results. Report a reproducible issue through the <a href="/contact/">contact page</a>.</p>
 </>}
 

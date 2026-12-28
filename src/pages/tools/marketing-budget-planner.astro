@@ -5,6 +5,7 @@ import ToolAttribution from "../../components/ToolAttribution.astro";
 const title = "Free Marketing Budget Planner: Allocate Your Budget";
 const description = "Enter your total budget and five category shares to calculate an allocation for each category in your plan. No signup required.";
 const canonical = "https://martech.blog/tools/marketing-budget-planner/";
+const updated = "2026-12-26";
 const categories = [
   { name: "Email", share: "40" },
   { name: "Paid social", share: "20" },
@@ -20,6 +21,7 @@ const structuredData = {
   operatingSystem: "Web",
   description,
   url: canonical,
+  dateModified: updated,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
 };
 ---
@@ -30,7 +32,7 @@ const structuredData = {
     <span class="eyebrow">Free budget planning tool</span>
     <h1>Free Marketing Budget Planner: Allocate Your Budget</h1>
     <p class="lead">Divide a marketing budget across five categories using shares you choose. The planner checks that the shares add up to 100% and shows the amount for each category. It doesn't recommend a mix or predict results.</p>
-    <ToolAttribution />
+    <ToolAttribution updated={updated} />
   </div></section>
 
   <div class="container article-layout article-layout--single"><article class="article prose">

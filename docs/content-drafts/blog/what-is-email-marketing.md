@@ -39,7 +39,7 @@ Email gives an organization a direct way to communicate with people whose addres
 
 Email marketing is a channel and a set of communication practices. Marketing automation adds rules and workflows that may send email alongside other actions. The terms overlap, but a team can run an email program without building complex automation.
 
-This guide explains what email marketing includes, how to plan a useful message, and what to measure. When you are ready to evaluate software, use the [email marketing platform comparison](/best-tools/email-marketing/). For B2B campaigns, see our [guide to building a useful B2B email program](/blog/b2b-email-marketing-guide/).
+This guide explains what email marketing includes, how to plan a useful message, and what to measure. When you are ready to evaluate software, use the [email marketing platform comparison](/best-tools/email-marketing/). For B2B campaigns, see my [guide to building a useful B2B email program](/blog/b2b-email-marketing-guide/).
 
 Legal examples rely on published official guidance and vary by jurisdiction; this is an educational overview, not legal advice or a tested campaign report.
 
@@ -112,7 +112,7 @@ Campaign performance depends on the audience, message, timing, and delivery cond
 
 Email marketing and marketing automation overlap, but they are not the same. Email marketing focuses on sending messages to an audience: newsletters, promotions, and announcements. A marketer builds the audience, writes the email, chooses the send time, and reviews the results after each send.
 
-Marketing automation includes email but adds logic, data, and multi-step journeys. Instead of one send to one list, automation runs workflows that respond to behavior: a form submission triggers a welcome series, a price-page visit adds score points, and a high score routes a contact to sales. Email marketing is a channel; marketing automation is a system that uses email among other channels. Our [marketing automation guide](/blog/marketing-automation-guide/) covers those workflows in more detail.
+Marketing automation includes email but adds logic, data, and multi-step journeys. Instead of one send to one list, automation runs workflows that respond to behavior: a form submission triggers a welcome series, a price-page visit adds score points, and a high score routes a contact to sales. Email marketing is a channel; marketing automation is a system that uses email among other channels. My [marketing automation guide](/blog/marketing-automation-guide/) covers those workflows in more detail.
 
 A team with a monthly newsletter and a few promotional sends may only need email marketing. A team that nurtures leads over months, scores them, and hands them to sales needs marketing automation. Many email platforms now include automation features, so the line is blurry, but the difference remains: email marketing sends messages, while marketing automation manages the full contact journey.
 
@@ -142,7 +142,7 @@ Templates and automation can reduce repeated production work. They still need re
 
 Buying or scraping lists. A purchased or scraped list may include people who did not agree to hear from your organization. Verify the source, permissions, and applicable rules before sending; otherwise, complaints and delivery problems can follow. Build your audience through clear, documented collection.
 
-Ignoring deliverability. Authentication problems, stale addresses, and unwanted messages can lead to filtering or rejection. Follow the current [Google sender guidelines](https://support.google.com/mail/answer/81126?hl=en) for Gmail recipients, and check requirements from other mailbox providers. Our [email deliverability checklist](/blog/email-deliverability-checklist/) covers the operational checks.
+Ignoring deliverability. Authentication problems, stale addresses, and unwanted messages can lead to filtering or rejection. Follow the current [Google sender guidelines](https://support.google.com/mail/answer/81126?hl=en) for Gmail recipients, and check requirements from other mailbox providers. My [email deliverability checklist](/blog/email-deliverability-checklist/) covers the operational checks.
 
 Sending without segmentation. One message to the whole list ignores differences in interest and stage. Segment by behavior, lifecycle, and preference to keep messages relevant.
 
@@ -244,7 +244,7 @@ Collect only the information the program needs, limit access, and define how lon
 
 Open tracking often relies on remote content such as a tracking pixel. [Apple explains that Mail Privacy Protection can fetch remote content in the background](https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/), so an open record may not show that a person read the message. Use clicks and downstream actions with their own limitations, and avoid using opens alone to make decisions.
 
-For dated email acceptance, inbox-placement, and engagement figures, see our [email marketing statistics guide](/blog/email-marketing-statistics/).
+For dated email acceptance, inbox-placement, and engagement figures, see my [email marketing statistics guide](/blog/email-marketing-statistics/).
 
 ## Frequently asked questions
 

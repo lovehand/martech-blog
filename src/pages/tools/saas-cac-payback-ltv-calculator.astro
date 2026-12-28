@@ -40,6 +40,7 @@ const faqs = [
     answer: "No. It is a simplified planning estimate. A cohort or cash-flow forecast can show changing retention, expansion, payment timing, acquisition spending, and costs over a defined period."
   }
 ];
+const published = "2026-12-01";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -50,6 +51,7 @@ const structuredData = {
       operatingSystem: "Any",
       description: "Estimate customer acquisition cost, gross-margin payback, and lifetime value from your monthly SaaS assumptions.",
       url: canonical,
+      datePublished: published,
       dateModified: updated,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
     },
@@ -72,7 +74,7 @@ const structuredData = {
       <span class="eyebrow">Free SaaS metrics tool</span>
       <h1>Free SaaS CAC Calculator: Estimate Payback and LTV</h1>
       <p class="lead">Estimate customer acquisition cost, gross-margin payback, and lifetime value from your monthly SaaS assumptions. See how retention and acquisition spending change the picture before you commit more budget. This is a simple planning model, not a forecast of actual cash recovery.</p>
-      <ToolAttribution updated={updated} />
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 
@@ -224,7 +226,7 @@ const structuredData = {
       <p>Use a more detailed model when the decision depends on changing retention, expansion, or the timing of cash flows. A constant-churn shortcut can be a helpful first conversation, but it cannot show a drop in retention after onboarding or an upgrade in a customer's second year.</p>
       <p>A period-by-period forecast can estimate the number of active accounts, revenue, and relevant costs for each month of a defined horizon. Finance can apply a discount rate if appropriate. Compare the forecast with actual later cohorts and document where the assumptions came from.</p>
       <p>For a newer product, a 12-month contribution estimate may be more defensible than a lifetime projection based on little history. Label the horizon honestly and revisit it as cohorts age. The right method is the one that supports the decision and can be checked, not necessarily the most complicated model.</p>
-      <p>Our <a href="/blog/customer-lifetime-value-prediction/">customer lifetime value prediction guide</a> explains cohort averages, fixed-horizon forecasts, data preparation, and validation. For the separate question of whether a software investment is worthwhile, use the <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
+      <p>My <a href="/blog/customer-lifetime-value-prediction/">customer lifetime value prediction guide</a> explains cohort averages, fixed-horizon forecasts, data preparation, and validation. For the separate question of whether a software investment is worthwhile, use the <a href="/blog/martech-roi-calculation/">MarTech ROI calculation guide</a>.</p>
 
       <h2>What should you check before changing the budget?</h2>
       <ul>

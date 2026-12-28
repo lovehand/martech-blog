@@ -85,7 +85,7 @@ When a report uses a different definition, keep its original label. Renaming acc
 
 Validity's [2026 deliverability benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) reports 87.2% global inbox placement, 6.1% spam placement, and 6.6% missing. Validity says its network covers more than 2.5 billion mailboxes, but the benchmark includes senders who opted into aggregated reporting and is a point-in-time snapshot. These placement figures measure a different event from GDMA's server-acceptance rate.
 
-For definitions and measurement limits, see our [email deliverability explainer](/blog/what-is-email-deliverability/).
+For definitions and measurement limits, see my [email deliverability explainer](/blog/what-is-email-deliverability/).
 
 ## What do email surveys report?
 

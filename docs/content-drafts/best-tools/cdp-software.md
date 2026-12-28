@@ -59,7 +59,7 @@ The table summarizes the vendors' stated product approaches and the questions a 
 | [Treasure AI](https://www.treasure.ai/product/pricing/) | Teams evaluating customer data alongside AI or experience products | Pricing varies by profiles or behavioral events; AI products can add usage credits | No dollar amounts shown; request a quote | Which tier, volume measure, and AI credit assumptions are in the quote? |
 | [Hightouch](https://hightouch.com/pricing) | Teams considering warehouse-based modeling and activation | Ongoing models, identity logic, permissions, and syncs need an owner | Usage-based; Basic Reverse ETL includes up to two active syncs. No dollar price shown. | Who will own models, identity logic, syncs, and consumption? |
 
-## How did we assess these tools?
+<h2 id="how-did-we-assess-these-tools">How did I assess these tools?</h2>
 
 The comparison uses product pages and pricing pages checked on December 23, 2026. No hands-on tests, implementation trials, or independent feature scoring were completed for this guide. Vendor claims are attributed to the vendor, and they should be confirmed in a current proposal. Before buying, compare the same source data, audience task, destination, support needs, and expected volume in each vendor's demonstration.
 
@@ -101,7 +101,7 @@ The product family has separate packages and usage limits. A Connections plan or
 
 The [Connections pricing page](https://www.twilio.com/en-us/products/connections/pricing) lists a Free tier at $0 per month and a Team plan starting at $120 per month for 10,000 monthly visitors. Business pricing is custom. These are Connections prices, not the total cost of adding Unify, Engage, or other products.
 
-[Read our Twilio Segment Unify review](/reviews/twilio-segment-unify/)
+[Read my Twilio Segment Unify review](/reviews/twilio-segment-unify/)
 
 ## 2. Amperity: Packaged CDP for customer profiles
 
@@ -121,7 +121,7 @@ The pricing page does not give a dollar rate per Amp, so buyers need a quote bas
 
 Amperity measures usage in Amps. Its [pricing page](https://amperity.com/pricing) lists Standard and Enterprise editions with different service and support levels, but no dollar amounts. Ask for a written estimate based on the data processing, segments, campaigns, and services your team expects to use.
 
-[Read our Amperity review](/reviews/amperity/)
+[Read my Amperity review](/reviews/amperity/)
 
 ## 3. Rokt mParticle: Current customer data offer
 
@@ -209,7 +209,7 @@ Finally, compare total cost using the same scope. Include subscriptions, usage, 
 
 If vendors can support a proof of concept, use the same source data, audience definition, and activation destination for each. Agree on privacy controls and a protected sample first. Have the people who will operate the system check setup effort, match behavior, error reporting, and ongoing maintenance. Record what you observe; do not rely on a feature list as evidence of implementation quality.
 
-For background on what a CDP is and how it differs from CRM and DMP, see our [customer data platform explainer](/blog/what-is-a-customer-data-platform/) and our [CDP vs CRM vs DMP comparison](/blog/cdp-vs-crm-vs-dmp/). For composable architecture context, read our [composable and headless martech guide](/blog/composable-and-headless-martech/). For identity resolution tool options, see our [identity resolution tools comparison](/best-tools/identity-resolution-tools/).
+For background on what a CDP is and how it differs from CRM and DMP, see my [customer data platform explainer](/blog/what-is-a-customer-data-platform/) and my [CDP vs CRM vs DMP comparison](/blog/cdp-vs-crm-vs-dmp/). For composable architecture context, read my [composable and headless martech guide](/blog/composable-and-headless-martech/). For identity resolution tool options, see my [identity resolution tools comparison](/best-tools/identity-resolution-tools/).
 
 ## Frequently asked questions
 
@@ -256,7 +256,7 @@ Shortlist tools by the workflow you need to run, the data architecture you have,
 | Evaluating customer data with experience or AI products | Treasure AI | Which capabilities are included and how they are governed |
 | Activating warehouse-modeled data | Hightouch and other composable options | Warehouse, model ownership, destinations, and ongoing maintenance |
 
-Still deciding? Try the same audience build and activation test in two shortlisted tools using an appropriately protected sample of customer data. Ask the people who will maintain the records what worked, then compare the full cost. For other categories, browse our [buying guides](/best-tools/).
+Still deciding? Try the same audience build and activation test in two shortlisted tools using an appropriately protected sample of customer data. Ask the people who will maintain the records what worked, then compare the full cost. For other categories, browse my [buying guides](/best-tools/).
 
 Keep the outcome tied to your own test conditions. If a vendor uses a prepared demo dataset, note that it may not expose missing identifiers, duplicate records, or permission issues in your actual source data. Ask what would need to change before the workflow could run in production, including security review, data mapping, consent handling, and operational ownership.
 

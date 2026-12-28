@@ -5,6 +5,7 @@ import ToolAttribution from "../../components/ToolAttribution.astro";
 const title = "Free Redirect Mapper: Generate Apache and Nginx Rules";
 const description = "Enter source and destination paths to generate Apache or Nginx 301 rules and check for duplicate sources. No signup required.";
 const canonical = "https://martech.blog/tools/redirect-mapper-generator/";
+const updated = "2026-12-21";
 
 const faqs = [
   { question: "What does this generator produce?", answer: "It converts supported simple path mappings into exact-path 301 rules for Apache .htaccess or Nginx. It rejects unsupported or malformed lines; test the rules in your server configuration before deployment." },
@@ -16,10 +17,11 @@ const faqs = [
   { question: "Are my URLs saved?", answer: "The generator runs in your browser and does not submit or store mappings as part of generating rules. Site analytics may record form interaction metadata." }
 ];
 
+const published = "2026-12-06";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "SoftwareApplication", name: "Redirect mapper and.htaccess generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "SoftwareApplication", name: "Redirect mapper and.htaccess generator", applicationCategory: "BusinessApplication", operatingSystem: "Any", description, url: canonical, datePublished: published, dateModified: updated, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -32,8 +34,7 @@ const structuredData = {
       <span class="eyebrow">Free SEO tool</span>
       <h1>Free Redirect Mapper: Generate Apache and Nginx Rules</h1>
       <p class="lead">Enter supported old paths and destinations, choose Apache or Nginx, and generate exact-path 301 rules. The tool flags duplicate sources and identical pairs; it does not detect all chains or loops.</p>
-      <ToolAttribution />
-      <div class="meta"><span>Updated <strong><time datetime="2026-12-21">December 21, 2026</time></strong></span></div>
+      <ToolAttribution published={published} updated={updated} />
     </div>
   </section>
 

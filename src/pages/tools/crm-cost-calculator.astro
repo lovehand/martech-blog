@@ -38,10 +38,11 @@ const toc = [
   { id: "compare", label: "Compare offers fairly" },
   { id: "faq", label: "Frequently asked questions" }
 ];
+const published = "2026-12-03";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebApplication", name: "CRM cost calculator", url: canonical, dateModified: updated, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "Compare CRM cost scenarios using your own quotes and assumptions.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "WebApplication", name: "CRM cost calculator", url: canonical, datePublished: published, dateModified: updated, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: "Compare CRM cost scenarios using your own quotes and assumptions.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "FAQPage", mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
   ]
 };
@@ -52,7 +53,8 @@ const structuredData = {
     <span class="eyebrow">Free CRM planning tool</span>
     <h1>Free CRM Cost Calculator: Compare Three-Year Costs</h1>
     <p class="lead">A CRM's advertised seat price is only part of its cost. Your total may also include marketing contacts, required onboarding, optional modules, support, and renewal changes. Compare the quotes and assumptions you have, then check what each plan actually includes before choosing a system.</p>
-    <ToolAttribution updated={updated} purpose="to help B2B teams compare SaaS pricing, contact tiers, and renewal costs" />
+    <ToolAttribution published={published} updated={updated} purpose="to help B2B teams compare SaaS pricing, contact tiers, and renewal costs" />
+    <p>I designed the comparison around the seat, contact, onboarding, and renewal assumptions you enter. It does not pull live vendor prices.</p>
   </div></section>
   <div class="container article-layout">
     <ArticleToc items={toc} />

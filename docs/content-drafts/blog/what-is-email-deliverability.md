@@ -39,7 +39,7 @@ Mailbox providers use their own filtering systems. Authentication, recipient com
 
 Deliverability is an ongoing result of how you collect addresses, send messages, and meet the requirements of each receiving provider. It is not a setting that guarantees placement.
 
-This explainer focuses on what the term means, how it differs from acceptance and engagement, and how to interpret the available signals. For practical sending and authentication steps, see the [email deliverability checklist](/blog/email-deliverability-checklist/). For dated rates and benchmark samples, see our [email marketing statistics guide](/blog/email-marketing-statistics/).
+This explainer focuses on what the term means, how it differs from acceptance and engagement, and how to interpret the available signals. For practical sending and authentication steps, see the [email deliverability checklist](/blog/email-deliverability-checklist/). For dated rates and benchmark samples, see my [email marketing statistics guide](/blog/email-marketing-statistics/).
 
 Provider-specific statements below come from the cited guidance; this draft does not claim an inbox-placement test or sender-reputation measurement.
 

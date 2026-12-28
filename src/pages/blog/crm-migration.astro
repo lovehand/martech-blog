@@ -25,7 +25,7 @@ const structuredData = {
     <span class="eyebrow">CRM operations</span>
     <h1>CRM Migration Checklist: Data Mapping and Cutover Plan</h1>
     <ArticleByline structuredData={structuredData} />
-    <p class="lead">A CRM migration moves selected customer records and workflows to a new system. Define what must move, test the mapping and relationships, and reconcile final changes before asking your team to rely on the new CRM.</p>
+    <p class="lead">A migration can import every row and still strand an open opportunity without its owner, history, or next step. In my CRM implementation work, I treat task-level validation and rollback as part of the migration, not post-launch cleanup. Before you cut over, define what must move, how you will reconcile it, and who can stop the switch.</p>
 
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -41,7 +41,7 @@ const structuredData = {
     <p>Migration is the transition of selected data and processes from one environment to another. Ongoing connections may also be needed before or after the move, but they are separate decisions. The <a href="/blog/crm-integration/">CRM integration guide</a> covers field ownership and monitoring for continuing syncs.</p>
 
     <h2 id="scope">What should be included in a CRM migration?</h2>
-    <p>Inventory the records, workflows, users, and connected systems that support actual work. Then decide what to migrate, archive, rebuild, or leave behind. Do not assume that every historic field or automation deserves a place in the new system.</p>
+    <p>I inventory the records, workflows, users, and connected systems people depend on, then decide what to migrate, archive, rebuild, or leave behind. Do not assume every historic field or automation deserves a place in the new system. Before you set scope, ask frontline teams to walk through work they cannot safely lose and check the owner of each dependency.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Area</th><th scope="col">Questions for the owner</th><th scope="col">Evidence to collect</th></tr></thead>
       <tbody>
@@ -80,7 +80,7 @@ const structuredData = {
         <tr><th scope="row">Communication choice</th><td>What does each value mean and which system is authoritative?</td><td>Test the value and downstream behavior with the relevant owner.</td></tr>
       </tbody>
     </table></div>
-    <p>Retain an approved source-to-target identifier map where feasible. It helps connect related records, investigate failed imports, and reconcile later changes. Protect the mapping and agree how long it is retained; identifiers can themselves be sensitive in context.</p>
+    <p>I retain an approved source-to-target identifier map where feasible so the team can reconnect related records, investigate rejected imports, and reconcile late changes. Before you create it, restrict access and agree how long it is retained; identifiers can themselves be sensitive in context.</p>
     <p>Loading related records may require a particular order or a separate association step. Check the target tool's requirements rather than assuming every parent-child relationship works the same way. Test people linked to multiple organizations, deals with several contacts, and activities related to more than one record if those cases matter to your team.</p>
     <p>Dates, time zones, currencies, and picklist values deserve explicit rules. A close date interpreted in the wrong time zone or an amount imported in the wrong currency can change a report even though every row is present. Avoid replacing an unknown value with a confident-looking default merely to satisfy an import.</p>
     <p>Check actual importer requirements close to the project date. For example, <a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file">HubSpot's file-format guide</a>, updated December 1, 2026, describes supported file structures and notes that some limits depend on subscription. Those details are specific to HubSpot and should not be assumed for another CRM.</p>
@@ -101,7 +101,7 @@ const structuredData = {
       <li><strong>Test connected systems:</strong> Confirm forms, routing, reporting, and other integrations point to the intended environment and behave as designed.</li>
       <li><strong>Record defects:</strong> Assign each issue an owner, severity, expected fix, and retest. Agree which unresolved issues block cutover.</li>
     </ol>
-    <p>Counts are necessary but insufficient. Ten imported contacts can include a duplicate and a missing person; a total deal amount can match while individual currencies or owners are wrong. Combine aggregate reconciliation with relationship checks and meaningful record-level samples.</p>
+    <p>I do not sign off on row counts alone. A total can reconcile while contacts are duplicated, owners are missing, or currency values are wrong. Before you approve a pilot, compare aggregates, key relationships, and a purposeful sample of real workflows, then record which discrepancies block cutover.</p>
     <p>Test permissions with realistic roles. A system administrator may be able to see a record that an account manager cannot, or a user may receive access to information they should not see. Verify both necessary access and inappropriate access with the security owner.</p>
     <p>Rehearse the final load and record how long each step actually takes in the available environment. Include extraction, transformation, loading, validation, and decision time. A rehearsal is evidence for your own plan, not a universal timeline for another migration.</p>
 
@@ -117,7 +117,7 @@ const structuredData = {
     </ol>
     <p>A delta based only on a modification timestamp may miss cases if the source does not expose deletions, if timestamps have different precision, or if the extraction boundary is not handled correctly. Test the chosen method against the source documentation and reconcile its results. Do not assume that a single timestamp filter covers every change.</p>
     <p>Plan for work that arrives during the pause, too. Decide where form submissions, support requests, and sales updates will wait, who reviews the backlog, and how the team will avoid processing an item twice after the switch.</p>
-    <p>Rollback is not simply reopening the old CRM. If users or integrations have written to the new system, those changes need to be identified and safely transferred, retained, or otherwise resolved before switching back. Decide who can stop the move, how to prevent further writes during recovery, and how customers and staff will be informed.</p>
+    <p>I require a recovery decision before cutover, not after the first defect. Rollback is not simply reopening the old CRM: identify changes made in the new system, prevent further writes during recovery, and decide how those changes are transferred or resolved. Before you switch, name who can call a stop and who communicates the decision to staff and affected customers.</p>
     <p>Also define the point at which a rollback is no longer the preferred option. After significant new activity, forward repair may be safer than reverting. The right decision depends on the issue, data written since cutover, and the recovery options your team has actually tested.</p>
 
     <h2 id="after">What happens after the new CRM goes live?</h2>

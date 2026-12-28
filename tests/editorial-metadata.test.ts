@@ -233,7 +233,7 @@ test("editorial voice changes preserve reader examples and the footer disclosure
   const comparison = html("comparisons", "activecampaign-vs-hubspot");
   assert.match(comparison, /My pick for/);
   assert.match(comparison, /Read my full <a href="\/reviews\/activecampaign\/">ActiveCampaign review<\/a>/);
-  assert.match(comparison, /If we use affiliate links, we may earn a commission at no extra cost to you\. It never changes our verdicts\./);
+  assert.match(comparison, /If I use affiliate links, I may earn a commission at no extra cost to you\. It never changes my verdicts\./);
 
   const workflows = html("blog", "email-automation-workflows");
   assert.match(workflows, /Questions\? Reply to this email and we will help\./);

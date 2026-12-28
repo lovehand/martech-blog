@@ -26,7 +26,7 @@ const structuredData = {
     <span class="eyebrow">Customer data</span>
     <h1>What Is a Customer Data Platform? Profiles and Uses</h1>
     <ArticleByline structuredData={structuredData} />
-    <p class="lead">A customer data platform, or CDP, helps an organization bring customer information together and make it available to other systems. Its usefulness depends on the data connected, the identity rules, permissions, and the work the team needs to support.</p>
+    <p class="lead">A CDP can connect customer data, but it cannot decide by itself which record is authoritative or whether the destination should act on it. In my B2B campaign and CRM work, I start with one handoff or audience decision and trace the data needed to support it. Before you compare platforms, name the field owners, identity rules, and correction path.</p>
 
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -42,7 +42,7 @@ const structuredData = {
     <p>A CDP can help coordinate that work, but connecting systems does not settle those questions automatically. The organization still needs owners for data quality, access, matching, and the actions taken from the resulting profiles.</p>
 
     <h2 id="definition">What does a customer data platform do?</h2>
-    <p>A CDP is a category of software used to organize customer data from connected sources into records that other systems can use. Those records can support activities such as audience creation, analysis, or customer communications, depending on the product and implementation.</p>
+    <p>A CDP is a category of software used to organize customer data from connected sources into records that other systems can use. Those records can support activities such as audience creation, analysis, or customer communications, depending on the product and implementation. I treat “unified profile” as an architecture description, not a quality guarantee; before you rely on one, check which sources and fields are actually present and current.</p>
     <p>The <a href="https://www.cdpinstitute.org/what-is-a-cdp/">CDP Institute's 2026 definition</a> emphasizes persistent customer records, identity management, and access for other systems. It also describes arrangements in which underlying services are provided by the CDP or composed with external tools.</p>
     <p>“Unified” describes the intended organization of the available data, not a promise that every interaction has been collected or every match is correct. A profile may contain old values, unknown fields, or records that should not have been joined. Show those limits to the people using the data.</p>
     <p>For a broader discussion of collecting and maintaining information, see <a href="/blog/customer-data-management/">customer data management</a>. My <a href="/blog/cdp-vs-crm-vs-dmp/">CDP vs CRM vs DMP comparison</a> covers the differences between categories.</p>
@@ -59,7 +59,7 @@ const structuredData = {
         <tr><th scope="row">Review</th><td>Did the intended action occur and were errors handled?</td><td>A successful transfer mistaken for a successful customer outcome.</td></tr>
       </tbody>
     </table></div>
-    <p>Start by listing sources and the fields needed for one use. A purchase record might include an order identifier and status; a separate system may hold a communication preference. Confirm the meaning and owner of each field before using it in a combined audience.</p>
+    <p>Start by listing sources and the fields needed for one use. A purchase record might include an order identifier and status; a separate system may hold a communication preference. In my campaign workflow reviews, I trace a qualified contact from the source event through the audience rule to the send platform, checking who owns each field and how quickly corrections arrive. Before you build a broad audience, test this path with one narrow, permitted use.</p>
     <p>At the destination, confirm what actually arrived. A connector may report that a batch was sent while individual records were rejected. Define the expected update interval, a monitored error route, and who can pause an activation when data is missing.</p>
     <p>For a CRM-specific handoff, the <a href="/blog/crm-integration/">CRM integration guide</a> covers field ownership, mapping, and failed syncs.</p>
     <h3>Why do event definitions matter?</h3>
@@ -73,7 +73,7 @@ const structuredData = {
     <p>Twilio's <a href="https://www.twilio.com/docs/segment/unify/identity-resolution/identity-resolution-settings">Segment identity settings documentation</a>, updated in 2026, gives a shared-device example where inappropriate matching can combine different people. That page applies to specified older spaces and directs newer spaces to different onboarding documentation; check the current instructions for your own configuration.</p>
     <p>For a product-specific comparison, see <a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack</a> on profiles, warehouse workflows, and pricing.</p>
     <p>My <a href="/comparisons/segment-vs-mparticle/">Segment vs mParticle comparison</a> covers collection, matching, and audience evaluation.</p>
-    <p>Before enabling a rule, define what evidence is sufficient, what happens when two records disagree, and who reviews an uncertain case. Ask whether a mistaken merge can be corrected and what happens to audience membership and downstream copies after a correction.</p>
+    <p>Before enabling a rule, define what evidence is sufficient, what happens when two records disagree, and who reviews an uncertain case. I ask how a mistaken merge changes audience membership and whether the correction reaches downstream copies; before you activate a rule, verify the reversal path rather than relying on a successful profile preview.</p>
     <p>Test the rule with representative, authorized examples: a shared device, a changed email address, a duplicate source record, and two people at the same organization. Compare expected and actual profiles. My <a href="/blog/customer-identity-resolution/#graph">customer identity graph guide</a> goes deeper into links, evidence, and matching risks.</p>
     <p>Do not assume that a website visit can be attributed to an earlier purchaser simply because both events exist in the platform. A valid link requires available evidence, an appropriate rule, and a permitted use of the information.</p>
 
@@ -93,7 +93,7 @@ const structuredData = {
     <p>A CRM often supports relationship records, sales processes, and related customer work. A CDP commonly focuses on bringing data together for other systems to use. Capabilities overlap, and a CRM may also support marketing or service; evaluate the actual products rather than treating their labels as strict boundaries.</p>
     <p>A data warehouse generally stores data for analysis and other uses. Some CDP approaches work with data held in a warehouse rather than relying solely on a separate profile store. <a href="https://cloud.google.com/solutions/customer-data-platform">Google Cloud's CDP overview</a> describes a cloud-based approach using its data services and partner products. The architecture and responsibilities still depend on the chosen implementation.</p>
     <p>A data management platform has historically supported advertising audiences using available identifiers and data sources. A pseudonymous identifier is not necessarily anonymous. Neither category tells you by itself what data may be collected or sent to an advertising destination.</p>
-    <p>Before purchasing, ask which existing system already performs the required task. A CRM, email platform, warehouse, or integration may be sufficient for a narrow workflow. A CDP may be worth evaluating when a specific need remains unmet and the organization can maintain it.</p>
+    <p>Before purchasing, ask which existing system already performs the required task. I compare the smallest workable design first: a CRM, email platform, warehouse, or integration may already serve a narrow workflow. Evaluate a CDP when a defined gap remains and you have an owner for identity rules, data quality, and ongoing operations.</p>
     <p>For example, an email platform that already receives a reliable order status and communication preference might handle a simple setup message without a CDP. On the other hand, a team comparing several sources may need to investigate inconsistent identifiers and ownership before deciding whether a new platform will help. The number of tools alone is not the decision.</p>
     <p>The <a href="/blog/reverse-etl-and-data-clean-rooms/">reverse ETL and data clean rooms guide</a> explains related data movement and collaboration approaches. They are not interchangeable with every CDP implementation.</p>
 

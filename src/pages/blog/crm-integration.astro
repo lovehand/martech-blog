@@ -25,7 +25,7 @@ const structuredData = {
     <span class="eyebrow">CRM operations</span>
     <h1>CRM Integration: Field Mapping, Sync Testing and Recovery</h1>
     <ArticleByline structuredData={structuredData} />
-    <p class="lead">CRM integration moves information or triggers actions between your CRM and another system. Start with one workflow, agree which system owns each field, and test failures as carefully as successful updates.</p>
+    <p class="lead">A sync can run successfully and still put a stale owner, blank field, or duplicate task in front of the team. In my CRM and lead-routing work, I define the business decision before mapping the connection. Start with one workflow, assign ownership for every field, and test failure and recovery before launch.</p>
 
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -42,7 +42,7 @@ const structuredData = {
     <p>This guide covers ongoing connections across a broader stack. For the specific relationship between campaigns and sales records, read <a href="/blog/crm-marketing-automation-integration/">CRM vs marketing automation</a>. For the stages and people involved in the customer journey, see the <a href="/blog/crm-process/">CRM process guide</a>.</p>
 
     <h2 id="purpose">What should a CRM integration actually do?</h2>
-    <p>Describe the job before selecting a tool. Name the event, the information needed, the destination, the person who acts, and what a successful outcome looks like. A request appearing in a log is not enough if nobody receives or owns it.</p>
+    <p>I write the integration job in operational terms before selecting a tool: triggering event, minimum fields, destination, receiving owner, and evidence that the handoff worked. A request appearing in a log is not enough if nobody receives or owns it. Before you map a payload, ask the receiving team what action changes when each field arrives.</p>
     <p>For example, an order system could send an updated delivery status to the CRM so an account manager can answer a customer's question. The team must agree whether all statuses should appear, how old an update can be, and what to show when the source has not sent a recent value.</p>
     <p>Write down the smallest set of fields the workflow needs. Sending every available field increases the work needed to map, protect, test, and maintain the connection. Ask the receiving team which information changes its action and leave the rest out until there is a reason to include it.</p>
     <p>Distinguish a one-time migration from an ongoing sync. A migration transfers a selected set of records for a transition; an integration continues exchanging updates or triggering actions. A project may need both, but a successful initial import does not prove that future changes will reach the right destination. See the <a href="/blog/crm-migration/">CRM migration checklist</a> for mapping, cutover, and rollback.</p>
@@ -74,7 +74,7 @@ const structuredData = {
     <p><a href="https://docs.hightouch.com/getting-started/concepts">Hightouch's data activation documentation</a> describes sources, models, syncs, and destinations in its reverse-ETL approach. Capabilities and schedules vary by product and destination. Do not assume that a warehouse sync replaces an order-processing integration, or that every reverse-ETL product has the same limitations.</p>
 
     <h2 id="mapping">How do you map fields and decide ownership?</h2>
-    <p>For each field, document what it means, its authoritative source for the workflow, allowed values, update direction, and conflict rule. “Account status” is not a sufficient definition if one team means a sales stage and another means a billing state.</p>
+    <p>For each field, document what it means, its authoritative source for the workflow, allowed values, update direction, and conflict rule. I keep “account status” split into its actual meanings when one team means a sales stage and another means a billing state; before you sync it, define which value the receiving process needs.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Example field</th><th scope="col">Possible source</th><th scope="col">Rule to agree</th></tr></thead>
       <tbody>
@@ -107,7 +107,7 @@ const structuredData = {
     <p>A consolidated view can help authorized staff find context, but it is not automatically a complete or accurate customer record. Display when each source last updated the information and let users report an error to an owner.</p>
 
     <h2 id="testing">What should you test before launch?</h2>
-    <p>Use approved test data and a safe environment where possible. A successful demonstration with one clean record is only the starting point. Test the actual configuration, permissions, and downstream action with the people who will operate the workflow.</p>
+    <p>I start with approved test data and a safe environment where possible; a clean-record demo is only a smoke test. Before launch, I also test duplicate delivery, missing required values, a conflict, and a destination outage with the people who will operate the workflow. Verify the resulting CRM task or owner assignment—not just the API response.</p>
     <ol>
       <li><strong>New and existing records:</strong> Verify creation, matching, and updates. Confirm that an existing customer is not duplicated and that the correct associations remain intact.</li>
       <li><strong>Missing and unexpected values:</strong> Try blank fields, an unmapped status, and a value that does not meet the destination's validation rules. Confirm that a person can find and resolve the error.</li>
@@ -116,7 +116,7 @@ const structuredData = {
       <li><strong>Permissions and preferences:</strong> Check that only authorized users and services can access the data and that an updated preference reaches the relevant systems.</li>
       <li><strong>Failure and recovery:</strong> Simulate an unavailable destination or expired credential where safe. Confirm the alert, the owner, the retry procedure, and how to verify the final result.</li>
     </ol>
-    <p>Include the business outcome in the test. If the goal is to alert an account manager about a delivery issue, inspect the alert and confirm the right person can find the order. A successful API response is not proof that the customer-facing handoff worked.</p>
+    <p>My go-live check follows the business outcome. If the goal is to alert an account manager about a delivery issue, inspect the alert and confirm the right person can find the current order status. A successful API response does not prove that the customer-facing handoff worked; name who reconciles a failed update and how the team confirms recovery.</p>
     <p>For an initial backfill, agree on the date range, excluded records, sequence, and reconciliation method. Compare counts and selected records between source and destination, but remember that equal counts alone do not prove the mappings are correct. Stop and investigate discrepancies before enabling live updates.</p>
 
     <h2 id="monitoring">How do you monitor and recover a failed sync?</h2>

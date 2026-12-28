@@ -33,7 +33,9 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-Email deliverability describes whether email reaches the intended mailbox and where the provider places it. A receiving server can accept a message and still route it to spam, so acceptance alone does not establish inbox placement.
+**Email deliverability describes whether a message reaches the intended mailbox and where the provider places it. Review server responses, authentication, complaints, and available placement tests together, while accounting for each provider's reporting limits. Investigate changes by provider and campaign before deciding what to adjust;** *server acceptance does not prove inbox placement.*
+
+**Worked example:** Suppose a fictional sender observes **50 rejections** out of **1,000 attempted messages**. The recorded rejection share is **5%** of attempts; it does not measure inbox placement for the accepted messages. I would examine the response codes and affected providers before changing the sending setup.
 
 Mailbox providers use their own filtering systems. Authentication, recipient complaints, sending patterns, and other signals can affect outcomes, but providers do not publish one universal reputation score or a complete ranking formula.
 
@@ -66,7 +68,7 @@ Provider-specific statements below come from the cited guidance; this draft does
 
 ## How does email deliverability work?
 
-Email passes through several receiving-system checks. A provider may accept, defer, or reject a message, then apply its own filtering to accepted mail. The order and weight of those checks vary, and providers do not publish a complete decision process.
+**Email passes through several receiving-system checks.** A provider may accept, defer, or reject a message, then apply its own filtering to accepted mail. The order and weight of those checks vary, and providers do not publish a complete decision process.
 
 At connection, authentication, content, and filtering steps, a provider may use different technical or recipient signals. The sender can observe some outcomes, such as a rejection response or authentication result, but cannot infer every placement rule from one campaign.
 
@@ -82,7 +84,7 @@ Invalid addresses and recipient complaints can indicate problems with list sourc
 
 Providers may assess domains and IP addresses separately. A shared IP is used by multiple senders, while a dedicated IP is assigned to one sender or organization. A dedicated IP can isolate some sending factors, but it does not guarantee placement or remove the need to monitor provider feedback.
 
-A new sending IP or domain has little sending history. Teams using dedicated infrastructure should coordinate ramp-up with their email service provider and monitor results. The appropriate schedule depends on the system, volume, and recipient provider; avoid treating a generic warm-up timeline as a guarantee.
+**A new sending IP or domain has little sending history.** Teams using dedicated infrastructure should coordinate ramp-up with their email service provider and monitor results. The appropriate schedule depends on the system, volume, and recipient provider; avoid treating a generic warm-up timeline as a guarantee.
 
 Some providers offer postmaster tools or complaint feedback. Those tools expose only the data they choose to provide and may aggregate or delay it. They can support an investigation, but they do not reveal every placement decision.
 
@@ -102,15 +104,23 @@ The final placement is provider-specific. Monitor outcomes and error messages in
 
 ## What are SPF, DKIM, and DMARC?
 
-Email authentication lets receiving systems check whether a domain authorized a message and, for DKIM, whether signed content changed. SPF, DKIM, and DMARC work together in different ways; they do not guarantee inbox placement.
+**Email authentication lets receiving systems check whether a domain authorized a message and, for DKIM, whether signed content changed.** SPF, DKIM, and DMARC work together in different ways; they do not guarantee inbox placement.
 
-SPF (Sender Policy Framework) is a DNS record that lists the mail servers and platforms allowed to send mail for your domain. When a receiving server gets a message, it checks the SPF record to confirm the sending server is authorized. If the server is not listed, the message may fail authentication. SPF checks the envelope from address, which is the return-path used for bounces, not always the visible from address.
+SPF (Sender Policy Framework) is a DNS record that lists the mail servers and platforms allowed to send mail for your domain. When a receiving server gets a message, it checks the SPF record to confirm the sending server is authorized.
+
+If the server is not listed, the message may fail authentication. SPF checks the envelope from address, which is the return-path used for bounces, not always the visible from address.
 
 DKIM (DomainKeys Identified Mail) adds a digital signature to a message. The signing domain publishes a public key in DNS, and a receiving server can use it to check the signature. The signature travels with the message, though changes to signed content can invalidate it.
 
 DMARC (Domain-based Message Authentication, Reporting and Conformance) builds on SPF and DKIM. It lets a domain owner publish a policy for messages that fail DMARC and can provide reports about authentication results. DMARC checks whether an SPF or DKIM authenticated domain aligns with the visible From domain under the domain's alignment mode.
 
-Requirements depend on the receiving provider and sender volume. For personal Gmail accounts, Google's guidelines require all senders to use SPF or DKIM. The guidelines describe bulk senders as those sending more than 5,000 messages a day to Gmail accounts; Google's FAQ phrases the threshold as "close to 5,000 or more" in 24 hours. Messages from subdomains count toward the same primary domain. Bulk senders must use SPF, DKIM, and DMARC, align the sender domain for direct mail, and support one-click unsubscribe for marketing and subscribed messages. Google's guidance permits a DMARC policy of `p=none` for this requirement. Check the [current sender guidelines](https://support.google.com/mail/answer/81126?hl=en) and [FAQ](https://support.google.com/a/answer/14229414?hl=en) for the exact wording and applicable details.
+Requirements depend on the receiving provider and sender volume. For personal Gmail accounts, [Google's sender guidelines](https://support.google.com/mail/answer/81126?hl=en) require all senders to use SPF or DKIM.
+
+The guidelines describe bulk senders as those sending more than 5,000 messages a day to Gmail accounts; [Google's FAQ](https://support.google.com/a/answer/14229414?hl=en) phrases the threshold as "close to 5,000 or more" in 24 hours. Messages from subdomains count toward the same primary domain.
+
+Bulk senders must use SPF, DKIM, and DMARC, align the sender domain for direct mail, and support one-click unsubscribe for marketing and subscribed messages. Google's guidance permits a DMARC policy of `p=none` for this requirement.
+
+Check the current guidance for the exact wording and applicable details.
 
 Google also says senders should keep spam rates reported in Postmaster Tools below 0.3%. These are Gmail-specific requirements and guidance, not a universal threshold for every mailbox provider. Check the [Gmail sender guidelines](https://support.google.com/mail/answer/81126) and [sender guidelines FAQ](https://support.google.com/a/answer/14229414) before applying them to a particular sending program.
 
@@ -159,7 +169,7 @@ Track metrics with enough detail to compare like with like: the sending domain, 
 
 ## What can an inbox placement test tell you?
 
-A seed test sends a message to test mailboxes and records whether those accounts place it in the inbox, spam, or another folder. It can help compare results across the test providers and addresses used. It cannot observe every subscriber's mailbox or guarantee that a real recipient sees the same placement.
+**A seed test sends a message to test mailboxes and records whether those accounts place it in the inbox, spam, or another folder.** It can help compare results across the test providers and addresses used. It cannot observe every subscriber's mailbox or guarantee that a real recipient sees the same placement.
 
 Read the test conditions before acting on the result. Check which providers and account types are represented, whether the test used the same sending domain and authentication as the real campaign, and whether the message used the same content and links. A test from a different domain or sending platform may not diagnose the live campaign.
 
@@ -167,7 +177,7 @@ Use the result with provider feedback and campaign data. If a seed test suggests
 
 ## How can you tell whether a problem is provider-specific?
 
-Compare similar messages across receiving providers, but keep the conditions consistent. Use the same campaign, sending domain, audience segment, and time period where possible. Then review each provider's rejection or deferral messages, authentication results, postmaster data, and seed-test results.
+**Compare similar messages across receiving providers, but keep the conditions consistent.** Use the same campaign, sending domain, audience segment, and time period where possible. Then review each provider's rejection or deferral messages, authentication results, postmaster data, and seed-test results.
 
 If one provider shows a change and others do not, check that provider's current requirements and available feedback first. If several providers change at once, look for a shared cause such as a DNS change, a sending-volume shift, or an audience-source change. These patterns help narrow an investigation; they do not prove the cause.
 
@@ -187,7 +197,7 @@ Record the date, message type, audience, provider, and metric definition for eac
 
 ## What information should a deliverability report include?
 
-A useful report states the reporting system, date range, message type, audience, sending domain, and metric definitions. It separates accepted messages from placement tests and recipient actions. If a number comes from a provider's postmaster service, say which provider supplied it.
+**A useful report states the reporting system, date range, message type, audience, sending domain, and metric definitions.** It separates accepted messages from placement tests and recipient actions. If a number comes from a provider's postmaster service, say which provider supplied it.
 
 Keep the raw provider error or response code when available. A summary such as "deliverability declined" hides whether the sender saw a rejection, a temporary deferral, a bounce, or a placement change. The specific event gives the email and infrastructure teams a clearer starting point.
 

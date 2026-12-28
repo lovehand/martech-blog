@@ -36,6 +36,10 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
+**Email marketing statistics describe different events, including server acceptance, recorded opens, and link clicks. Compare a benchmark only after checking its source, sample, reporting period, and denominator against your own measure. Use the figures to frame a question for your team, not as a promised result;** *acceptance does not establish inbox placement.*
+
+**Worked example:** Suppose a fictional campaign records **40 clicks** from **2,000 delivered messages**. Using delivered messages as the denominator, its recorded click rate is **2%**. I would confirm the platform's event definitions before comparing it with any external benchmark.
+
 Email marketing statistics describe different parts of sending: server acceptance, opens, clicks, and what marketers say about their work. The [GDMA's 2026 global benchmark](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) reports 98.6% acceptance, a 34.2% unique open rate, a 7.7% click-to-open rate, and a 3% click-through rate.
 
 Those are results from anonymized campaign data contributed by [15 email service providers](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/), not a promise about your campaigns. Keep the metric definition, period, and sample beside each figure when you cite it.
@@ -46,7 +50,7 @@ The [GDMA International Email Benchmark 2026](https://globaldma.com/association/
 
 Acceptance means a receiving server accepted a message. It does not show whether the message reached the inbox, the promotions tab, or spam. The benchmark therefore cannot establish an inbox placement rate for a particular sender.
 
-The benchmark is broad, but it is not every email campaign. Its contributing providers, countries, customers, and definitions shape the result. A team should not compare its own delivery dashboard with the GDMA acceptance figure unless the platforms measure the same event in the same way.
+**The benchmark is broad, but it is not every email campaign.** Its contributing providers, countries, customers, and definitions shape the result. A team should not compare its own delivery dashboard with the GDMA acceptance figure unless the platforms measure the same event in the same way.
 
 Email volume is not a result for one brand. A large number of messages in a benchmark does not tell you how many of your subscribers received or read a campaign. For practical checks on sending setup, authentication, and suppression, see the [email deliverability checklist](/blog/email-deliverability-checklist/).
 
@@ -54,7 +58,7 @@ Email volume is not a result for one brand. A large number of messages in a benc
 
 The [GDMA report](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) gives a 34.2% unique open rate, a 7.7% click-to-open rate, and a 3% click-through rate. These labels describe separate metrics. Do not treat click-to-open as a share of all sent messages or compare it with a click-through figure without confirming each report's denominator.
 
-An open rate is also a measurement signal, not a count of people who read the full email. Mail privacy features can load tracking content without a person opening the message. Use clicks, conversions, replies, and other outcomes that match the purpose of the campaign, while checking their own attribution limits.
+**An open rate is also a measurement signal, not a count of people who read the full email.** Mail privacy features can load tracking content without a person opening the message. Use clicks, conversions, replies, and other outcomes that match the purpose of the campaign, while checking their own attribution limits.
 
 | GDMA metric | Reported figure | What it describes |
 |-------------|-----------------|-------------------|
@@ -67,7 +71,7 @@ The report summary gives the labels and rates, but readers should consult the fu
 
 ## What is the difference between acceptance, delivery, and inbox placement?
 
-Email reports use terms such as sent, delivered, accepted, and placed. They can describe different steps. A receiving server's acceptance response tells you it took the message. It does not tell you which folder later received it or whether a person saw it.
+**Email reports use terms such as sent, delivered, accepted, and placed.** They can describe different steps. A receiving server's acceptance response tells you it took the message. It does not tell you which folder later received it or whether a person saw it.
 
 Inbox placement is a separate measurement. A seed test sends messages to test mailboxes and records where they land, but its results represent those addresses and conditions. It cannot guarantee that every real subscriber sees the same placement.
 
@@ -95,7 +99,7 @@ Litmus's [2026 State of Email](https://www.litmus.com/landing-page/state-of-emai
 
 ## How should you use these numbers?
 
-First identify whether you are checking server acceptance, inbox placement, campaign engagement, or production workflow. These sources measure different events and populations.
+**First identify whether you are checking server acceptance, inbox placement, campaign engagement, or production workflow.** These sources measure different events and populations.
 
 Use GDMA for the campaign metrics it reports, Validity for its inbox-placement benchmark, and Litmus or Validity survey findings as reports of respondents' answers. Do not treat them as interchangeable measures.
 
@@ -103,9 +107,11 @@ None of these numbers is a target for your organization. Your list quality, your
 
 ## How should you read the benchmarks?
 
-A benchmark is a reference point, not a target. The GDMA's global figures aggregate data from participating providers and countries. They do not describe your particular list, provider, or campaign mix.
+**A benchmark is a reference point, not a target.** The GDMA's global figures aggregate data from participating providers and countries. They do not describe your particular list, provider, or campaign mix.
 
-A benchmark also has a sample. The [GDMA report](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) uses anonymized campaign records from 15 providers across 61 countries. [Validity's inbox-placement benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) uses opted-in senders and is a point-in-time snapshot. Its [2025 State of Email release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) describes hundreds of survey respondents without an exact count, while [Litmus](https://www.litmus.com/landing-page/state-of-email-2026) reports a 2026 survey of 500 professionals in four countries.
+A benchmark also has a sample. The [GDMA report](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) uses anonymized campaign records from 15 providers across 61 countries.
+
+[Validity's inbox-placement benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) uses opted-in senders and is a point-in-time snapshot. Its [2025 State of Email release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) describes hundreds of survey respondents without an exact count, while [Litmus](https://www.litmus.com/landing-page/state-of-email-2026) reports a 2026 survey of 500 professionals in four countries.
 
 Check the period as well as the publication year. The [GDMA 2026 edition](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) covers campaign data from 2021 through 2025. Validity's ROI finding comes from its [2025 report](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html); Litmus's production-time figure comes from its [2026 survey](https://www.litmus.com/landing-page/state-of-email-2026).
 
@@ -117,7 +123,7 @@ A hypothetical team with a 22% unique open rate reads the [GDMA's 34.2% unique o
 
 A hypothetical team with a 99% server acceptance rate should not compare it with [Validity's 87.2% inbox-placement figure](https://www.validity.com/resource-center/hubs/email-deliverability/). They measure different events and use different data.
 
-A hypothetical team cannot establish that its list is healthy from an open-rate benchmark. It should also inspect bounces, complaints, clicks, consent, and relevant business outcomes, while accounting for tracking limitations.
+**A hypothetical team cannot establish that its list is healthy from an open-rate benchmark.** It should also inspect bounces, complaints, clicks, consent, and relevant business outcomes, while accounting for tracking limitations.
 
 The correct use of a benchmark is a comparison with your own numbers over time, not a judgment against the industry average.
 
@@ -137,11 +143,11 @@ The benchmarks describe industry averages. They do not describe your campaigns. 
 
 Validity's ROI finding and Litmus's workflow figure describe survey responses. Neither says whether a particular team's campaigns perform well or what caused its results.
 
-The sample also determines which figures are usable. The GDMA report describes campaign outcomes from contributing providers; Validity describes survey responses. Each answers a different question, so keep the source, period, and sample beside each number.
+**The sample also determines which figures are usable.** The GDMA report describes campaign outcomes from contributing providers; Validity describes survey responses. Each answers a different question, so keep the source, period, and sample beside each number.
 
 ## Which three questions should you ask?
 
-Ask which step you are measuring. Server acceptance, inbox placement, opens, clicks, and conversions describe different events. A weak result at one step does not identify the cause at another.
+**Ask which step you are measuring.** Server acceptance, inbox placement, opens, clicks, and conversions describe different events. A weak result at one step does not identify the cause at another.
 
 Ask whether the benchmark uses the same metric and a relevant population. A global campaign benchmark may not match your region, industry, sender, or audience.
 
@@ -151,7 +157,7 @@ A hypothetical team with lower server acceptance can investigate bounces, authen
 
 ## How to act on these statistics
 
-First separate acceptance, placement, engagement, and workflow measures. Each needs its own definition and evidence.
+**First separate acceptance, placement, engagement, and workflow measures.** Each needs its own definition and evidence.
 
 Start with your own numbers. Separate server acceptance, inbox placement, clicks, and business outcomes. A change in one metric does not diagnose the cause of another.
 
@@ -193,7 +199,9 @@ Name the source beside the figure, then include its publication date and data pe
 
 Use the source's metric label. The GDMA reports acceptance, unique opens, click-to-open, and click-through as separate figures. Avoid replacing acceptance with inbox placement or rewriting a reported rate as "people who read the email."
 
-Describe the sample in the same sentence or table row. [GDMA](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) uses anonymized campaign data from 15 providers across 61 countries. [Validity's inbox benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) uses opted-in senders and is a snapshot. Its [2025 survey release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) gives no exact respondent count; [Litmus's 2026 survey](https://www.litmus.com/landing-page/state-of-email-2026) includes 500 professionals from four countries.
+Describe the sample in the same sentence or table row. [GDMA](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) uses anonymized campaign data from 15 providers across 61 countries.
+
+[Validity's inbox benchmark](https://www.validity.com/resource-center/hubs/email-deliverability/) uses opted-in senders and is a snapshot. Its [2025 survey release](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html) gives no exact respondent count; [Litmus's 2026 survey](https://www.litmus.com/landing-page/state-of-email-2026) includes 500 professionals from four countries.
 
 State whether a figure is measured or self-reported. Do not present a survey response as an observed campaign outcome or a forecast as a later result.
 

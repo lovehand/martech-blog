@@ -52,10 +52,11 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Enterprise readiness means more than a large contact limit. Map your brands, users, sending volume, and customer journeys first. Then test whether the platform can support them with the controls your team needs.</p>
+  <p><strong>Practical takeaway:</strong> <strong>Evaluate enterprise email platforms against the brands, users, regions, sending volumes, and journeys your team operates. Test permissions, approvals, preference updates, reporting, and migration with the people who will maintain them. Compare contact and send limits, implementation, support, and data access in a complete proposal;</strong> <em>a large contact allowance does not prove operational fit.</em></p>
   </div>
+  <p><strong>Worked example:</strong> Suppose a fictional team reviews <strong>200 user-access checks</strong> and finds <strong>10</strong> broader than its approved policy. That is <strong>5%</strong> needing investigation. I would review those permissions with the security owner before expanding the pilot.</p>
   <h2 id="definition">What makes an email platform enterprise-ready?</h2>
- <p>An enterprise-ready platform supports your email program with suitable controls, delivery, and data handling. It also needs to fit the people who run it. A retailer and a global B2B company may have very different needs.</p>
+ <p><strong>An enterprise-ready platform supports your email program with suitable controls, delivery, and data handling.</strong> It also needs to fit the people who run it. A retailer and a global B2B company may have very different needs.</p>
  <p>Start by counting brands, domains, regions, users, contacts, and peak sends. Include review, translation, test sends, and who will fix mistakes.</p>
  <p>Write down the customer journeys the platform must support. A newsletter, a product onboarding series, an invoice reminder, and a sales nurture are different jobs. Some should not share the same sender, data access, or approval path.</p>
  <p>Identify the boundary between marketing email and operational messages. A promotional send and a service notice may have different rules, expectations, and failure consequences. Get qualified legal guidance on classification and requirements for your markets rather than relying on a vendor's broad compliance claim.</p>
@@ -63,7 +64,7 @@ const structuredData = {
  <p>Enterprise software is not automatically safer or more reliable. Ask to inspect access, audit history, data retention, support response, and incident procedures in the proposed package. Verify the terms that apply to your account.</p>
 
  <h2 id="shortlist">Which enterprise email platforms belong on your shortlist?</h2>
- <p>Choose candidates by architecture and workflow, not by a generic "best platform" list. The table below describes different starting points; each vendor's current package and implementation need to be verified for your environment.</p>
+ <p><strong>Choose candidates by architecture and workflow, not by a generic "best platform" list.</strong> The table below describes different starting points; each vendor's current package and implementation need to be verified for your environment.</p>
  <div class="table-wrap"><table>
  <thead><tr><th scope="col">Platform</th><th scope="col">Best fit</th><th scope="col">Pricing model</th><th scope="col">Key strength to test</th></tr></thead>
  <tbody>
@@ -78,7 +79,7 @@ const structuredData = {
 
  <h2 id="deliverability">How should you assess email deliverability?</h2>
  <p>Deliverability depends on your sending practices, list quality, authentication, and mailbox providers. No vendor can promise every message will reach an inbox. Check whether your team can monitor problems and respond to changes.</p>
- <p>Inventory every domain and system that sends mail on your behalf. Include campaign tools, sales software, customer support, billing, and transactional services. A new marketing platform can expose an existing SPF, DKIM, or DMARC gap if the sender inventory is incomplete.</p>
+ <p><strong>Inventory every domain and system that sends mail on your behalf.</strong> Include campaign tools, sales software, customer support, billing, and transactional services. A new marketing platform can expose an existing SPF, DKIM, or DMARC gap if the sender inventory is incomplete.</p>
  <p>Google's current sender guidance sets requirements for senders, with additional requirements for bulk senders. Confirm authentication, alignment, unsubscribe handling, and complaint monitoring against the official requirements for your sending pattern. Do not copy DNS records from a vendor's generic tutorial without checking your own domain configuration.</p>
  <p>Ask the vendor whether your program uses shared or dedicated IP infrastructure and how it recommends managing reputation. Neither model is automatically superior. A dedicated IP brings more direct responsibility for volume and reputation; shared infrastructure depends on the provider's operational controls and the behavior of other senders.</p>
  <p>Check list hygiene and consent workflows. The platform should make it possible to suppress opted-out, bounced, or otherwise ineligible records according to your policies. Test that suppression applies across brands and business units where required, not just in one campaign.</p>
@@ -86,7 +87,7 @@ const structuredData = {
  <p>Send a controlled pilot before moving a large audience. Validate templates, links, sender identity, preference center, rendering, authentication, and delivery signals. A successful test to internal inboxes does not prove that the full list will perform the same way.</p>
 
  <h2 id="governance">What governance should a large email team require?</h2>
- <p>Define user roles before importing the organization. A campaign builder may need to edit content but not create global audiences or change consent rules. A business unit may need access to its own contacts without seeing another region's data.</p>
+ <p><strong>Define user roles before importing the organization.</strong> A campaign builder may need to edit content but not create global audiences or change consent rules. A business unit may need access to its own contacts without seeing another region's data.</p>
  <p>Establish a publishing path. Decide who creates a campaign, who reviews content, who checks links and audience logic, and who authorizes the send. For high-risk messages, include an approval gate and a pause procedure that a trained person can use.</p>
  <p>Use a shared naming convention for campaigns, templates, segments, and journeys. Record the owner and purpose of each reusable asset. Without an owner, old content can remain active long after a product, price, or legal statement has changed.</p>
  <p>Keep preference states clear. Define which system is the source of truth for consent and how a change flows to each sending platform. A user should not have to unsubscribe separately from every brand unless the business has a valid, clearly explained reason.</p>
@@ -96,7 +97,7 @@ const structuredData = {
 
  <h2 id="data">How should customer data move into and out of the platform?</h2>
  <p>Draw a data-flow diagram showing where each contact field originates, which service reads it, and where updates go. Include identifiers, consent, account ownership, engagement, product events, and campaign responses. The diagram does not need to be complicated; it needs to be accurate.</p>
- <p>Choose an authoritative owner for each field. If the CRM owns a job title and the marketing platform can also edit it, define which value wins and how the update is reconciled. Conflicts that are not handled deliberately become data-quality problems.</p>
+ <p><strong>Choose an authoritative owner for each field.</strong> If the CRM owns a job title and the marketing platform can also edit it, define which value wins and how the update is reconciled. Conflicts that are not handled deliberately become data-quality problems.</p>
  <p>Ask how the product handles imports, APIs, batch files, event streams, and failed syncs. Check latency, retry behavior, duplicate matching, schema changes, and alerting. A connection is only useful if the team can identify and recover from a broken update.</p>
  <p>Review access and retention for each data type. Decide whether the platform needs sensitive information at all. Minimize fields and restrict access to what supports the campaign. Involve privacy and security reviewers in the data processing and deletion plan.</p>
  <p>Test an unsubscribe or preference update end to end. Submit the request, verify the record in the source system, confirm the platform suppresses future sends, and check any downstream audience or CRM. Record time taken and failure behavior.</p>
@@ -108,7 +109,7 @@ const structuredData = {
  <p>Estimate the cost of the system that remains. If the new tool still requires a separate preference center, analytics platform, CRM connector, or transactional sender, include those costs. Do not count a product as eliminated until the replacement passes the relevant workflows.</p>
  <p>Model volume growth and seasonality. A retailer may send far more around a peak period; a B2B company may add contacts and business units over time. Ask how overages, additional environments, or support tiers affect renewal costs.</p>
  <p>Separate one-time and recurring costs. A migration may require overlapping licenses for a period. Show the first-year cost and steady-state annual cost so the team can see the transition burden.</p>
- <p>Include the cost of risk and downtime without inventing a financial result. Ask what recovery support is included, what service commitments apply, and how the organization would handle a delayed or failed send. Finance can decide how to value that risk based on its own context.</p>
+ <p><strong>Include the cost of risk and downtime without inventing a financial result.</strong> Ask what recovery support is included, what service commitments apply, and how the organization would handle a delayed or failed send. Finance can decide how to value that risk based on its own context.</p>
 
  <h2 id="evaluation">How should you run a vendor evaluation?</h2>
  <p>Write a short requirements document using actual tasks. Include a campaign setup, a preference update, an integration failure, a report, and a role that should not have access to a particular audience. Mark requirements as mandatory or optional.</p>

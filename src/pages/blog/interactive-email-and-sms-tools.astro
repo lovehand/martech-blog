@@ -34,18 +34,19 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Treat interactive email support as client-dependent and test across the devices your audience uses. Route SMS replies to an owner who can respond, and make the action available on an accessible page too. Use interactive features only when they reduce friction beyond a standard link.</p>
+  <p><strong>Practical takeaway:</strong> <strong>Interactive email and SMS tools support specific recipient actions, but the channels have different capabilities and permission requirements. Test email features across relevant clients, provide an accessible fallback, and assign an owner to handle SMS replies. Choose the simplest interaction that helps the recipient complete the task;</strong> <em>an unanswered reply is a broken handoff.</em></p>
   </div>
+  <p><strong>Worked example:</strong> Suppose a fictional team checks <strong>100 test replies</strong> and finds <strong>10</strong> did not reach the intended queue. That is <strong>10%</strong> needing investigation. I would verify routing and ownership before using the workflow with customers.</p>
   <h2 id="definition">What are interactive email and SMS tools?</h2>
  <p>Interactive email features let a recipient take or begin an action from a message. Depending on the implementation, that might mean selecting an option, opening a section, or following a button to a page. Support varies across email clients, devices, and security settings.</p>
  <p>SMS tools send and, in some cases, receive text messages. A customer might reply to confirm an appointment or request help. The tool must route that reply to a person or system capable of handling it; sending the first message is only part of the workflow.</p>
- <p>A conventional link to an accessible web page is often enough. More elaborate interaction can be useful for a specific task, but it adds testing and fallback requirements. It should not be necessary for a person to use a feature their email client does not support.</p>
+ <p><strong>A conventional link to an accessible web page is often enough.</strong> More elaborate interaction can be useful for a specific task, but it adds testing and fallback requirements. It should not be necessary for a person to use a feature their email client does not support.</p>
  <p>Email and SMS are different channels with different expectations, costs, and permission requirements. A person who agrees to receive one type of communication has not necessarily agreed to another. Review the exact purpose and applicable rules with qualified advisers.</p>
  <p>Start with the action a recipient needs to complete, then check whether your existing platform supports it. My <a href="/best-tools/email-marketing/">email software guide</a> and <a href="/reviews/activecampaign/">ActiveCampaign review</a> cover broader platform choices.</p>
 
  <h2 id="purpose">Which customer action is worth supporting?</h2>
  <p>I compare an embedded interaction with a plain, accessible link first. If the extra feature does not remove a meaningful step, you may inherit more testing and maintenance without helping the recipient.</p>
- <p>Choose an action that helps the recipient. Confirming an appointment, choosing a preferred topic, or finding delivery information can be useful when the message is expected and the action leads to a clear result.</p>
+ <p><strong>Choose an action that helps the recipient.</strong> Confirming an appointment, choosing a preferred topic, or finding delivery information can be useful when the message is expected and the action leads to a clear result.</p>
  <p>Describe the path after the click or reply. Who receives it? Does a system update an appointment, create a support task, or merely record a response? If the team cannot act on the result, the interaction can create confusion.</p>
  <p>Compare the proposed interaction with a simple alternative. A clear link to an accessible page may work across more environments than an embedded form. A phone number or monitored inbox may be more appropriate when the request needs a conversation.</p>
  <p>Define what happens when the customer changes their mind or submits the wrong answer. An appointment confirmation should not imply that a change request has been accepted until the relevant system or person has processed it.</p>
@@ -53,7 +54,7 @@ const structuredData = {
  <p>Start with one audience and one action. Record the expected outcome, owner, fallback, and support route before adding a new interactive element to every campaign.</p>
 
  <h2 id="email">How do you design an interactive email?</h2>
- <p>Keep the core message understandable without the interaction. If an expanding section or embedded form fails, the recipient should still know what the message is about and where to complete the task.</p>
+ <p><strong>Keep the core message understandable without the interaction.</strong> If an expanding section or embedded form fails, the recipient should still know what the message is about and where to complete the task.</p>
  <p>Provide a visible fallback link to a suitable web page. The fallback needs the same essential information and must be usable with keyboard navigation and assistive technology. Avoid an instruction that depends only on color or a tiny image.</p>
  <p>Use clear labels. “Confirm appointment” explains the result better than “Click here.” If the action opens a page where the person must complete another step, make that clear rather than implying the click itself completed the task.</p>
  <p>Consider images and blocked content. Important text should not exist only in an image, and alternative text should describe meaningful information. Test the message when images do not load and when the recipient uses a narrow screen.</p>
@@ -76,20 +77,20 @@ const structuredData = {
  <p>Handle variations and unexpected replies. A customer may write “yes please,” ask a question, or reply in a language the automation does not understand. Decide which replies can be processed automatically and which need a person.</p>
  <p>Provide a way to stop applicable messages and make sure the request reaches the sending systems. The precise requirements and wording depend on the jurisdiction, provider, and message type; review them with qualified advisers and the messaging provider.</p>
  <p>Don't promise immediate human help unless someone is available. If replies are handled during business hours, say so where appropriate and provide an alternative for urgent issues.</p>
- <p>Review phone number quality and reassignment. A number can be mistyped, shared, or transferred to another person. Build a process for correcting records and stopping messages to an incorrect recipient.</p>
+ <p><strong>Review phone number quality and reassignment.</strong> A number can be mistyped, shared, or transferred to another person. Build a process for correcting records and stopping messages to an incorrect recipient.</p>
  <p>Keep messages concise without removing essential context. A short link may save space, but recipients still need to understand who is contacting them and where the link leads. Use a trustworthy, clearly explained destination.</p>
  <p>Plan for delivery failures and duplicates. The system should not repeatedly send the same message because an acknowledgment was delayed. Monitor failures and assign an owner for investigation.</p>
 
  <h2 id="example">What might an appointment confirmation look like?</h2>
  <p>Imagine a service business sending a reminder to customers who have an upcoming appointment. The reminder is part of an approved service workflow, and the organization has reviewed the applicable rules. This example is hypothetical.</p>
- <p>The email states the appointment date and offers a link to a secure page where the customer can confirm or request a change. The link text explains the action, and a contact route is available if the page cannot be used.</p>
+ <p><strong>The email states the appointment date and offers a link to a secure page where the customer can confirm or request a change.</strong> The link text explains the action, and a contact route is available if the page cannot be used.</p>
  <p>For customers who have chosen an appropriate text communication route, the business offers a simple reply option. A recognized confirmation updates the appointment system; an unrecognized reply goes to a monitored queue instead of being discarded.</p>
  <p>The team tests an expired link, a customer who has already changed the appointment, a duplicate reply, and a request for a person. It checks that the customer receives an accurate result and that staff can see unresolved responses.</p>
  <p>The team also tests the email without its enhanced interaction. The fallback page provides the same essential task and works on keyboard and mobile. The business does not assume the embedded feature is available to every recipient.</p>
  <p>After the pilot, the owner reviews confirmations, failed updates, support questions, and complaints. The team changes the process if the interaction creates more confusion than the original reminder.</p>
 
  <h2 id="permission">How should you handle choices and permissions?</h2>
- <p>Record the purpose, channel, source, and time of a relevant choice according to your organization's policy. An email subscription record should not be treated as a blanket SMS permission without an appropriate basis.</p>
+ <p><strong>Record the purpose, channel, source, and time of a relevant choice according to your organization's policy.</strong> An email subscription record should not be treated as a blanket SMS permission without an appropriate basis.</p>
  <p>Give people a clear way to change their preferences for the communications covered by the choice. Check how a change moves from the preference interface to each sending system and how quickly it takes effect.</p>
  <p>Review the rules for each market and message type with qualified advisers. The <a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/plan-direct-marketing/">ICO's direct marketing guidance</a> discusses UK-specific requirements for email and text marketing. This guide is not legal advice.</p>
  <p>Separate promotional and service workflows where your organization needs that distinction. A customer who declines a marketing message may still need an appropriate service notice, but the team must decide how to classify and send it correctly.</p>

@@ -38,17 +38,18 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Before moving tags, list your destinations and data fields. Test consent and event accuracy, including when scripts fail or blockers intervene. Name owners for monitoring and rollback. A server alone does not make collection compliant or reliable.</p>
+  <p><strong>Practical takeaway:</strong> <strong>Server-side tagging routes selected data through a server before it reaches configured destinations. Map fields, purposes, consent states, and existing tags before changing the collection path. Test missing and duplicate events, document who monitors failures, and prepare a rollback with the engineering and privacy owners;</strong> <em>moving processing to a server does not itself establish compliance.</em></p>
   </div>
+  <p><strong>Worked example:</strong> Suppose a fictional team checks <strong>1,000 test events</strong> and finds <strong>50</strong> did not reach an approved destination. That is <strong>5%</strong> requiring investigation. I would reconcile the source and destination logs before expanding the migration.</p>
   <h2 id="definition">What is server-side tagging?</h2>
  <p>Server-side tagging sends selected data through a server before forwarding it to other platforms. A browser or app usually sends the initial request. Your team or a service provider may manage the server.</p>
  <p>This setup can help you inspect and limit outgoing data. It also gives your team another system to maintain and test.</p>
  <p>That doesn't mean the browser disappears from measurement. Many implementations still depend on client-side code to collect events or send requests. Moving a forwarding step to a server also doesn't make the collected information anonymous or remove the need to follow applicable privacy rules.</p>
  <p><a href="https://developers.google.com/tag-platform/tag-manager/server-side/intro">Google's server-side tagging introduction</a> describes a server container that receives data and sends it to configured destinations. Other products and architectures work differently, so confirm the behavior of the specific setup you're evaluating.</p>
- <p>The important distinction is control and responsibility. Your team may gain a place to inspect, transform, and restrict outbound data, but it must also maintain the environment and prove that the configured rules work. A server endpoint is not a substitute for a data governance process.</p>
+ <p><strong>The important distinction is control and responsibility.</strong> Your team may gain a place to inspect, transform, and restrict outbound data, but it must also maintain the environment and prove that the configured rules work. A server endpoint is not a substitute for a data governance process.</p>
 
  <h2 id="decision">When is server-side tagging worth considering?</h2>
- <p>Start with the problem you want to solve. You might need better control over shared fields, simpler event routing, or clearer alerts for failed requests. Write down the problem and how you will measure improvement.</p>
+ <p><strong>Start with the problem you want to solve.</strong> You might need better control over shared fields, simpler event routing, or clearer alerts for failed requests. Write down the problem and how you will measure improvement.</p>
  <p>There may be simpler alternatives. Removing an unused browser tag, correcting an event definition, or assigning an owner to a broken integration can improve a setup without adding server infrastructure. My <a href="/blog/martech-stack-audit-checklist/">stack audit checklist</a> can help identify those issues first.</p>
  <p>Consider the skills and budget required after launch. Someone must maintain the server environment, review access, monitor errors, respond to incidents, and keep destination configurations current. If the project has funding only for initial setup, the operating burden can outlive the business case.</p>
  <p>Be wary of promises that server-side tagging automatically solves consent, eliminates data loss, or guarantees better advertising performance. Browsers, networks, consent choices, platform rules, and implementation details still affect what is collected and reported. Ask a vendor to show evidence for a specific claim and explain its limits.</p>
@@ -65,7 +66,7 @@ const structuredData = {
 
  <h2 id="map">How do you map the existing measurement setup?</h2>
  <p>I start with an event inventory: trigger, identifiers, destination, consent state, and owner. Before migrating a tag, trace a representative event to the report it supports and document known gaps in the current setup.</p>
- <p>Inventory the events that matter to an actual decision. A purchase, a demo request, or a subscription confirmation may be a better starting point than every available page interaction. For each event, record the business definition, source, fields, destinations, and owner.</p>
+ <p><strong>Inventory the events that matter to an actual decision.</strong> A purchase, a demo request, or a subscription confirmation may be a better starting point than every available page interaction. For each event, record the business definition, source, fields, destinations, and owner.</p>
  <p>Trace one example from beginning to end. Where does the event originate? Which browser or application component sends it? Does a tag manager transform it? Which vendor receives it, and which report uses it? Ask both marketing and engineering colleagues to verify the path.</p>
  <p>Record the timing and identifiers used for matching or deduplication. An order identifier may help reconcile a purchase, but it can also create risk if it is sent to an unintended destination. Review each field's purpose and destination with the appropriate privacy and security owners.</p>
  <p>Identify current consent or preference signals and how they affect each event. Document the expected behavior before and after a choice changes. If a team cannot explain the existing rule, moving it to a new environment can preserve the problem rather than fix it.</p>
@@ -74,7 +75,7 @@ const structuredData = {
 
  <h2 id="privacy">What privacy and consent questions come first?</h2>
  <p>Sending data through a server you control does not by itself establish a lawful basis for collection or disclosure. The applicable requirements depend on the jurisdiction, technology, purpose, recipient, and relationship. Involve qualified advisers before designing the implementation.</p>
- <p>Make the purpose of each event and field explicit. A server container can provide a useful place to limit information sent to a destination, but only if the team configures and tests that limitation. Avoid assuming that a default configuration removes all unnecessary data.</p>
+ <p><strong>Make the purpose of each event and field explicit.</strong> A server container can provide a useful place to limit information sent to a destination, but only if the team configures and tests that limitation. Avoid assuming that a default configuration removes all unnecessary data.</p>
  <p>Check how consent choices reach the server and what happens if a signal is missing or late. Agree on the expected outcome before work begins. Test at least these cases:</p>
  <ul>
  <li><strong>Declined consent:</strong> A visitor says no.</li>
@@ -88,7 +89,7 @@ const structuredData = {
  <h2 id="architecture">What belongs in an architecture plan?</h2>
  <p>Draw the sources, server endpoint, processing rules, and destinations. Label each connection with the event types, field set, protocol, owner, and expected timing. Include where errors are observed and how a failed request is handled.</p>
  <p>Decide who owns hosting, deployment, access control, and configuration changes. A marketing operations specialist may own event definitions while engineering owns the runtime. Neither role should be left guessing about who responds when a destination stops receiving events.</p>
- <p>Plan for traffic changes and costs. Ask the hosting provider how usage is billed and which limits apply. Estimate ordinary and peak request volumes using your own traffic data, then add monitoring for unusual spikes. Don't publish a precise forecast when the inputs are uncertain.</p>
+ <p><strong>Plan for traffic changes and costs.</strong> Ask the hosting provider how usage is billed and which limits apply. Estimate ordinary and peak request volumes using your own traffic data, then add monitoring for unusual spikes. Don't publish a precise forecast when the inputs are uncertain.</p>
  <p>Consider security as part of the design. Protect administrative access, keep dependencies and configurations current, and restrict who can change destinations or inspect logs. The <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> is a broader resource for organizing risk management; it does not certify a particular tagging deployment.</p>
  <p>Choose a log policy that supports troubleshooting without retaining unnecessary personal data. Decide what can be recorded, who can view it, how long it is retained, and how an incident is escalated. Redacting fields in a dashboard is not the same as ensuring they were never stored.</p>
  <p>Document rollback before making the change. Keep track of the previous configuration, the conditions that trigger a rollback, and who can approve it. A fallback must preserve the agreed privacy behavior; switching back to an old tag that ignores a current preference is not a safe recovery.</p>
@@ -104,7 +105,7 @@ const structuredData = {
 
  <h2 id="testing">How do you test event quality?</h2>
  <p>I compare approved test events at the browser, server, and destination, including duplicate delivery and a denied-consent scenario. Agree expected behavior with the privacy owner and investigate mismatched counts before expanding traffic.</p>
- <p>Write expected outcomes before running tests. A successful request isn't enough: the right event must reach the right destination with the intended fields, timing, and applicable choice signals. Confirm that destinations which should not receive the event do not receive it.</p>
+ <p><strong>Write expected outcomes before running tests.</strong> A successful request isn't enough: the right event must reach the right destination with the intended fields, timing, and applicable choice signals. Confirm that destinations which should not receive the event do not receive it.</p>
  <p>Test normal events and failures using controlled or synthetic data where possible. Include:</p>
  <ul>
  <li><strong>Data issues:</strong> A missing field or invalid value.</li>
@@ -119,7 +120,7 @@ const structuredData = {
  <p>My handoff includes an alert owner, a way to inspect failures without exposing unnecessary personal data, and a rollback decision. A successful deployment is not evidence that every downstream event continues to arrive.</p>
  <p>Monitor incoming volume, error rates, destination failures, latency, and cost against a baseline. A drop in errors isn't reassuring if incoming traffic also falls to zero. Set alerts that reach a person or monitored team, and agree on the severity and response time for each issue.</p>
  <p>Inspect a small, privacy-safe sample of events on a schedule. Automated checks can catch missing fields, while a human review may spot a change in meaning. Avoid copying raw production data into tickets or shared documents when a redacted example would be sufficient.</p>
- <p>Use change control for new tags and destinations. The request should state the business purpose, fields, owner, expected volume, privacy review, test evidence, and rollback plan. An approval should cover what is actually deployed, not just a generic statement that analytics is useful.</p>
+ <p><strong>Use change control for new tags and destinations.</strong> The request should state the business purpose, fields, owner, expected volume, privacy review, test evidence, and rollback plan. An approval should cover what is actually deployed, not just a generic statement that analytics is useful.</p>
  <p>Review vendor and hosting bills alongside usage. A traffic spike, repeated retries, or unnecessary debug logging can change costs. Investigate the cause before reducing capacity, because an abrupt limit may affect valid events or leave an important failure invisible.</p>
  <p>Schedule periodic access reviews and incident exercises. If the original implementer leaves, another authorized person should be able to understand the configuration, locate logs, and pause a destination. Store operational documentation in a location the responsible team can maintain.</p>
  <p>When a destination is retired, remove or disable the relevant routing after checking dependencies and retention requirements. Confirm the result with a test. An unused endpoint that continues receiving data is both an operational burden and a governance question.</p>

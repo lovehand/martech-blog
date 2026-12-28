@@ -34,10 +34,10 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> CRO combines research, measurement, and changes intended to improve a useful action. A/B tools compare assigned experiences but cannot fix poor tracking or a weak hypothesis. Before testing, define the outcome and audience; use interviews, accessibility checks, or bug fixes when they better address the problem.</p>
+  <p><strong>Practical takeaway:</strong> <strong>Conversion rate optimization combines research, measurement, and changes that help people complete a useful action. A/B tools compare assigned experiences, but the team must define the audience, outcome, and analysis before testing. Check tracking and accessibility, and fix a known defect directly when an experiment is not the appropriate response;</strong> <em>a reported lift is not proof of a reliable improvement.</em></p>
   </div>
   <h2 id="definition">What do CRO and A/B testing tools do?</h2>
- <p>Conversion rate optimization, or CRO, is the work of understanding and improving an experience so more people can complete a useful action. The action might be submitting a form, completing checkout, or finding the right support information.</p>
+ <p><strong>Conversion rate optimization, or CRO, is the work of understanding and improving an experience so more people can complete a useful action.</strong> The action might be submitting a form, completing checkout, or finding the right support information.</p>
  <p>An A/B testing tool assigns eligible units to different experiences and records outcomes for comparison. An experiment may compare the existing form with a shorter version. Random assignment can help make the groups comparable, but a tool cannot rescue a poorly defined outcome or broken tracking.</p>
  <p>CRO also includes work outside experiments. Customer interviews, accessibility checks, support feedback, and analysis of errors can reveal where people get stuck. Not every correction needs an A/B test before it is made, particularly when an obvious defect prevents people from completing a task.</p>
  <p>Testing products differ in where variants are served, how assignments persist, which events they collect, and how results are analyzed. This guide provides an evaluation framework; it is not a vendor ranking or a claim that I tested particular products.</p>
@@ -46,14 +46,14 @@ const structuredData = {
  <h2 id="question">What should you test first?</h2>
  <p>Find a decision that matters to the visitor and the business. If people abandon a form because a required field is confusing, the team might test a clearer explanation. If a button is broken, fix it rather than running a test to prove the defect is harmful.</p>
  <p>Use several sources of evidence. A funnel report can show where completion drops; customer interviews or support tickets can suggest why. Avoid treating a session recording or a single complaint as a complete explanation of everyone's behavior.</p>
- <p>Write the hypothesis in terms of a specific change and expected effect. For example: “Explaining why we need a phone number may reduce form abandonment.” The team can then decide whether the field is necessary and what it expects the change to accomplish.</p>
+ <p><strong>Write the hypothesis in terms of a specific change and expected effect.</strong> For example: “Explaining why we need a phone number may reduce form abandonment.” The team can then decide whether the field is necessary and what it expects the change to accomplish.</p>
  <p>Specify the eligible population and the experience being compared. A change to a logged-in customer dashboard should not be evaluated using all anonymous site visitors. Check whether enough eligible traffic and outcomes exist to support the planned comparison.</p>
  <p>Choose one primary outcome before launch. A demo-request test might use valid submitted requests per assigned eligible visitor. Define “valid,” the measurement window, and the unit of analysis so the team cannot change the denominator after seeing the result.</p>
  <p>Add guardrails for unintended effects. More form submissions may be less useful if duplicate requests, spam, or sales-team workload rise sharply. Accessibility, page performance, and privacy are also worth checking for both variants.</p>
 
  <h2 id="design">How do you design a credible test?</h2>
  <p>Choose the unit of randomization. A visitor-level assignment may be appropriate for a website change; an account-level assignment may be safer when multiple employees at one company interact with the same sales process. An analyst should assess the design for the question.</p>
- <p>Keep assignment consistent where the experience requires it. If a person sees one variant on the first visit and another on the next, the comparison may be harder to interpret. Also decide how signed-in and anonymous activity should be treated without assuming every device belongs to one person.</p>
+ <p><strong>Keep assignment consistent where the experience requires it.</strong> If a person sees one variant on the first visit and another on the next, the comparison may be harder to interpret. Also decide how signed-in and anonymous activity should be treated without assuming every device belongs to one person.</p>
  <p>Agree on a planned duration or decision rule before launch. It should reflect expected traffic, baseline outcome rate, the smallest difference worth acting on, and the uncertainty the team can tolerate. Ask an analyst to account for the statistical method used by the platform.</p>
  <p>Do not stop merely because a dashboard turns green. Repeatedly checking a conventional fixed-horizon test and stopping when it looks favorable can distort error rates. If the tool uses a sequential method, understand its assumptions and follow its documented stopping rules.</p>
  <p>Consider time effects. Weekdays, weekends, campaign launches, and seasonal events can change who visits and how they behave. A short test that covers only an unusual promotion may not represent the decision period you care about.</p>
@@ -69,7 +69,7 @@ const structuredData = {
  </table></div>
 
  <h2 id="implementation">What can go wrong in the implementation?</h2>
- <p>Check that assignment happens before the outcome being measured and that the variant shown matches the logged assignment. A visitor recorded as seeing version B but shown version A weakens the comparison.</p>
+ <p><strong>Check that assignment happens before the outcome being measured and that the variant shown matches the logged assignment.</strong> A visitor recorded as seeing version B but shown version A weakens the comparison.</p>
  <p>Verify the event definition in both versions. If the new form fires a completion event when a button is clicked but the old form fires it only after the server accepts the request, the apparent difference may be a tracking artifact.</p>
  <p>Inspect sample ratio mismatch, often called SRM. If a test configured for a particular split produces a statistically unusual allocation, investigate assignment, logging, exclusions, and joins before interpreting lift. <a href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/">Microsoft Research describes several possible SRM causes</a>, including data processing and analysis.</p>
  <p>Check visual and functional behavior on representative devices. A client-side change may flicker, move content, or interfere with another script. Test slow connections, responsive layouts, keyboard operation, validation errors, and screen-reader labels.</p>
@@ -78,8 +78,8 @@ const structuredData = {
  <p>Have a kill switch and an owner. If a variant breaks checkout or displays incorrect terms, the team should be able to stop it quickly and confirm that the original experience is restored.</p>
 
  <h2 id="example">How should you read an A/B test example?</h2>
- <p>Suppose a hypothetical form test assigns 1,000 eligible visitors to the existing form and 1,000 to a revised form. Over the defined window, the old form receives 80 valid requests and the new form receives 100.</p>
- <p>The observed rates are 8% and 10%. The absolute difference is 2 percentage points. Relative to the 8% baseline, the observed relative increase is 25%. Those two descriptions use different denominators and should not be confused.</p>
+ <p><strong>Worked example:</strong> Suppose a hypothetical form test assigns <strong>1,000 eligible visitors</strong> to the existing form and 1,000 to a revised form. Over the defined window, the old form receives 80 valid requests and the new form receives 100.</p>
+ <p>The observed rates are <strong>8%</strong> and <strong>10%</strong>. The absolute difference is <strong>2 percentage points</strong>. Relative to the 8% baseline, the observed relative increase is 25%. Those two descriptions use different denominators and should not be confused.</p>
  <p>This arithmetic does not establish that the revised form caused a reliable improvement. The team must check assignment, event quality, the planned analysis, and uncertainty. A confidence interval or other method appropriate to the design can show a range of effects compatible with the observed data under its assumptions.</p>
  <p>Suppose the revised form also produces more duplicate requests. The team should inspect the guardrail and determine whether the definition of a valid request excluded duplicates consistently in both groups.</p>
  <p>Consider the business value of the plausible outcomes. A small improvement might not justify engineering work or ongoing licensing; a large improvement could justify a follow-up test. Include implementation and operating costs rather than choosing solely by the percentage displayed on a dashboard.</p>

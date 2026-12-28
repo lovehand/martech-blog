@@ -97,7 +97,7 @@ const tocItems = [
 </ol></div></aside>
 <article class="article prose">
 <div class="callout">
-<p><strong>Practical takeaway:</strong> Before you ship a variant, check the experimental design, sample size, p-value, and confidence interval. Statistical significance describes the result under a no-difference model; it does not tell you the probability that the variant works or whether it will increase revenue. Set your decision rule before launch.</p>
+<p><strong>Practical takeaway:</strong> <strong>Statistical significance helps assess an observed A/B test result under a specified statistical model. Set the outcome, sample plan, and decision rule before launch, then check assignment, data quality, and the confidence interval alongside the p-value. Consider implementation costs and plausible effects before deciding whether to ship;</strong> <em>significance does not establish business impact.</em></p>
 </div>
  <h2 id="why-math-matters">Why your A/B test dashboard is misleading you</h2>
  <p>A dashboard verdict is a starting point, not a guarantee. Check the test's assumptions, stopping rule, and measurement quality before relying on the result.</p>
@@ -142,7 +142,8 @@ const tocItems = [
  <p>A one-tailed test requires a direction chosen before examining the data and a decision that a difference in the other direction will not count as evidence for the stated alternative. That may be unsuitable when detecting a regression matters. Use a two-tailed test unless the directional hypothesis and its consequences are justified in advance.</p>
 
  <h2 id="mde">Minimum detectable effect and why it drives sample size</h2>
- <p>Before you launch, you have to decide how small an effect is worth detecting. That is your minimum detectable effect (MDE), and it quietly controls how long the test runs. A small MDE demands a large sample; a generous MDE lets you finish faster. Teams that skip this step either run tests for months chasing a 0.1-point change or call a winner on a sample that could never have caught the effect they actually cared about.</p>
+ <p>Before you launch, you have to decide how small an effect is worth detecting. That is your minimum detectable effect (MDE), and it quietly controls how long the test runs.</p>
+ <p>A small MDE demands a large sample; a generous MDE lets you finish faster. Teams that skip this step either run tests for months chasing a 0.1-point change or call a winner on a sample that could never have caught the effect they actually cared about.</p>
  <p>Smaller effects generally need larger samples. Calculate the required sample using your baseline, desired power, significance threshold, allocation, and minimum detectable effect; a few thousand visitors per arm may not be enough. If you cannot reach the required sample, reconsider the decision, the test design, or the effect size worth detecting.</p>
  <p>Set the MDE from the business, not the dashboard. Ask what lift would actually move the quarter, then size the test to detect that. It is the single most effective way to avoid both endless tests and confident wrong answers.</p>
 
@@ -160,8 +161,9 @@ const tocItems = [
  <p>The fix is unglamorous: work out your required sample size before launch, then run across complete weekly cycles so weekday and weekend behavior both show up. If your platform does not offer sequential testing boundaries, respect the fixed horizon you set.</p>
 
  <h2 id="worked-example">A worked example</h2>
- <p>Numbers make this concrete. Say your control page converts at 4.0% on 48,000 visitors (1,920 conversions) and your variant converts at 4.4% on 47,500 visitors (2,090 conversions). The absolute difference is 0.4 percentage points and the relative lift is 10%.</p>
- <p>Feed those counts into the calculator. The pooled rate lands near 4.2%, the standard error works out to roughly 0.13 percentage points, and the z-score comes in around 3.0. That clears 1.96 comfortably, so the two-sided p-value sits near 0.003 and the result is significant at 95% confidence. The 95% confidence interval for the absolute gain runs from about 0.15 to 0.65 percentage points.</p>
+ <p><strong>Worked example:</strong> Suppose a hypothetical control converts at <strong>4.0%</strong> on <strong>48,000 visitors</strong> (1,920 conversions) and a variant converts at <strong>4.4%</strong> on <strong>47,500 visitors</strong> (2,090 conversions). The absolute difference is <strong>0.4 percentage points</strong> and the relative lift is 10%.</p>
+ <p>Feed those counts into the calculator. The pooled rate lands near 4.2%, the standard error works out to roughly 0.13 percentage points, and the z-score comes in around 3.0.</p>
+ <p>That clears 1.96 comfortably, so the two-sided p-value sits near 0.003 and the result is significant at 95% confidence. The 95% confidence interval for the absolute gain runs from about 0.15 to 0.65 percentage points.</p>
  <p>The interval excludes zero under this approximation. Compare its range with the implementation cost, traffic, and value per conversion, while checking the experiment's design and assumptions. An interval is not a guarantee of the future result.</p>
 
  <h2 id="practical-significance">Statistical significance vs. business impact</h2>
@@ -170,7 +172,9 @@ const tocItems = [
 
  <h2 id="inconclusive">What to do when a test is inconclusive</h2>
  <p>Plenty of tests end with a p-value above 0.05 and an interval that straddles zero. That is a result, not a failure, and the worst move is to keep the test running until it drifts into significance. Decide what an inconclusive readout means before you launch.</p>
- <p>Three options are usually on the table. You can call it a wash and keep the control, which is the right answer when the change costs real money and the interval is centered near zero. You can ship the variant if the downside is negligible and the upside is plausible, which suits cheap, reversible changes like copy tweaks. Or you can rerun with a larger sample if the interval is wide enough that a real effect could still be hiding in it. What you should not do is relabel an inconclusive test as a win because the point estimate happened to be positive.</p>
+ <p>Three options are usually on the table. You can call it a wash and keep the control, which is the right answer when the change costs real money and the interval is centered near zero.</p>
+ <p>You can ship the variant if the downside is negligible and the upside is plausible, which suits cheap, reversible changes like copy tweaks. Or you can rerun with a larger sample if the interval is wide enough that a real effect could still be hiding in it.</p>
+ <p>What you should not do is relabel an inconclusive test as a win because the point estimate happened to be positive.</p>
 
  <h2 id="common-pitfalls">Five silent killers of split-test validity</h2>
  <p>Even a clean p-value can be worthless if the experiment itself is broken. These are the failure modes that show up again and again:</p>

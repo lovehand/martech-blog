@@ -24,7 +24,7 @@ const structuredData = {
  <span class="eyebrow">Marketing architecture</span>
  <h1>Composable and Headless MarTech: Costs and Integrations</h1>
     <ArticleByline structuredData={structuredData} />
- <p class="lead">Your team wants to change the website, but every update depends on the same platform and a developer's schedule. Composable and headless tools may give you more options, although someone still has to connect, secure, and maintain the pieces.</p>
+ <p class="lead">Separating your content system from the website may free one team to change a page, but a broken integration can still stop publication. I compare the ownership and recovery work alongside flexibility before recommending an architecture change. Start with a workflow your current system cannot support.</p>
 
  </div></section>
  <div class="container article-layout">
@@ -64,6 +64,7 @@ const structuredData = {
  </table></div>
 
  <h2 id="architecture">How do you map the architecture?</h2>
+ <p>I map the content source, delivery endpoint, publication trigger, and receiving owner before choosing components. For each boundary, ask what users see if a dependency is slow or unavailable and who can restore it.</p>
  <p>Draw the systems involved in one journey. A visitor might read a page, submit a form, receive an email, and later speak to sales. Include the content source, front end, form handling, CRM, email platform, analytics, and any manual steps that make the journey work.</p>
  <p>For each connection, label what moves, in which direction, how often, and who owns it. A line between two logos doesn't tell you whether an unsubscribe updates immediately or whether a failed API call is retried. Those details determine whether the experience is dependable.</p>
  <p>Identify the system responsible for each important fact. A product system may own availability, while a content system owns explanatory copy and a CRM owns an account assignment. Agree on conflict handling and what happens when the source is unavailable or a value is stale.</p>
@@ -80,6 +81,7 @@ const structuredData = {
  <p>Content reuse is not always an unqualified benefit. A paragraph written for an existing customer may confuse a prospect if it appears without context. Review each destination and keep important qualifications close to the claim, even when content is assembled from shared components.</p>
 
  <h2 id="integration">How should components communicate?</h2>
+ <p>My integration checklist includes the contract for required fields, version changes, and failed updates. Test a missing field and a delayed response with approved data so your team knows whether to retry, pause, or repair.</p>
  <p>Start with a contract for each connection: the information exchanged, field definitions, expected timing, authentication, error behavior, and owner. An API makes communication possible; it doesn't decide whether two systems mean the same thing by “customer” or “active.”</p>
  <p>Design for failure. A destination can be unavailable, a request can time out, and a retry can create a duplicate if the receiving system isn't prepared for it. Decide which failures can be retried, which need manual review, and how the team detects a queue that has stopped moving.</p>
  <p>Test schema changes and versioning. If a product system renames a field or adds a new status, a downstream page or campaign may interpret the value incorrectly. Give teams notice of changes and keep a way to test a proposed version before it reaches production.</p>
@@ -97,6 +99,7 @@ const structuredData = {
  <p>The pilot doesn't prove that every part of the stack should be rebuilt. It answers a narrower question: can a shared source and a documented publishing process improve this particular workflow without creating unacceptable dependencies?</p>
 
  <h2 id="costs">How do you compare the real costs?</h2>
+ <p>I compare the subscription with the staff time needed to maintain connections and releases, not just the price of the replaced platform. Include the current workflow as a baseline and label uncertain support costs as estimates.</p>
  <p>Include subscriptions, implementation, integrations, hosting, support, training, and the staff time needed to maintain the system. For an integrated suite, account for the plan and volume the team actually needs. For separate components, include the work of making them operate together.</p>
  <p>Compare alternatives over the same period and against the same baseline. A lower license fee may be offset by engineering work; a higher fee may include support or features that would otherwise need separate contracts. Verify the terms rather than assuming either outcome.</p>
  <p>Separate one-time migration costs from recurring costs. Content modeling, template development, testing, data cleanup, and staff training may happen during migration. Monitoring, vendor management, security updates, and new integrations continue afterward.</p>

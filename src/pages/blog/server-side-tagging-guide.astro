@@ -24,7 +24,7 @@ const structuredData = {
  <span class="eyebrow">Measurement operations</span>
  <h1>Server-Side Tagging: Event Testing, Consent and Costs</h1>
     <ArticleByline structuredData={structuredData} />
- <p class="lead">Server-side tagging sends selected measurement data through a server before it reaches other platforms. It can give teams more control over data flows. It also adds hosting, privacy, testing, and monitoring work. Plan for those duties before changing live data.</p>
+ <p class="lead">Moving tags to a server can change event counts even when the new endpoint responds successfully. In my measurement work, I map the existing event and consent paths before changing live traffic. Plan for hosting, validation, monitoring, and recovery as well as potential control over data flows.</p>
 
  </div></section>
  <div class="container article-layout">
@@ -64,6 +64,7 @@ const structuredData = {
  </table></div>
 
  <h2 id="map">How do you map the existing measurement setup?</h2>
+ <p>I start with an event inventory: trigger, identifiers, destination, consent state, and owner. Before migrating a tag, trace a representative event to the report it supports and document known gaps in the current setup.</p>
  <p>Inventory the events that matter to an actual decision. A purchase, a demo request, or a subscription confirmation may be a better starting point than every available page interaction. For each event, record the business definition, source, fields, destinations, and owner.</p>
  <p>Trace one example from beginning to end. Where does the event originate? Which browser or application component sends it? Does a tag manager transform it? Which vendor receives it, and which report uses it? Ask both marketing and engineering colleagues to verify the path.</p>
  <p>Record the timing and identifiers used for matching or deduplication. An order identifier may help reconcile a purchase, but it can also create risk if it is sent to an unintended destination. Review each field's purpose and destination with the appropriate privacy and security owners.</p>
@@ -102,6 +103,7 @@ const structuredData = {
  <p><strong>Review the outcome.</strong> The team compares the measured operational improvement with the cost of running the new system. If it cannot demonstrate a useful improvement, it revisits the design instead of treating migration itself as the goal.</p>
 
  <h2 id="testing">How do you test event quality?</h2>
+ <p>I compare approved test events at the browser, server, and destination, including duplicate delivery and a denied-consent scenario. Agree expected behavior with the privacy owner and investigate mismatched counts before expanding traffic.</p>
  <p>Write expected outcomes before running tests. A successful request isn't enough: the right event must reach the right destination with the intended fields, timing, and applicable choice signals. Confirm that destinations which should not receive the event do not receive it.</p>
  <p>Test normal events and failures using controlled or synthetic data where possible. Include:</p>
  <ul>
@@ -114,6 +116,7 @@ const structuredData = {
  <p>Keep a test record with the configuration version, expected result, observed result, and owner. Repeat the relevant tests when a destination, tag template, consent rule, or event schema changes. Google's <a href="https://developers.google.com/tag-platform/tag-manager/server-side/intro">documentation</a> is a starting point for its product, but use the current instructions for your own environment.</p>
 
  <h2 id="operations">How do you operate the system after launch?</h2>
+ <p>My handoff includes an alert owner, a way to inspect failures without exposing unnecessary personal data, and a rollback decision. A successful deployment is not evidence that every downstream event continues to arrive.</p>
  <p>Monitor incoming volume, error rates, destination failures, latency, and cost against a baseline. A drop in errors isn't reassuring if incoming traffic also falls to zero. Set alerts that reach a person or monitored team, and agree on the severity and response time for each issue.</p>
  <p>Inspect a small, privacy-safe sample of events on a schedule. Automated checks can catch missing fields, while a human review may spot a change in meaning. Avoid copying raw production data into tickets or shared documents when a redacted example would be sufficient.</p>
  <p>Use change control for new tags and destinations. The request should state the business purpose, fields, owner, expected volume, privacy review, test evidence, and rollback plan. An approval should cover what is actually deployed, not just a generic statement that analytics is useful.</p>

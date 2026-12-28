@@ -30,7 +30,7 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-A supply-side platform (SSP) helps publishers offer ad inventory to buyers through programmatic channels. It can connect publisher inventory to exchanges and demand partners, apply auction and deal rules, and report on activity. The exact setup depends on the publisher's ad server and the SSPs it uses.
+A publisher can add demand partners and still see weak delivery if the auction path or eligibility rules are unclear. A supply-side platform (SSP) offers publisher inventory to programmatic buyers; I start by mapping that path and its reporting definitions before drawing conclusions about performance.
 
 SSPs work on the sell side of programmatic advertising. A demand-side platform (DSP) helps an advertiser buy impressions; an SSP helps a publisher make inventory available to buyers. An exchange may run the auction between them. The [IAB Tech Lab's OpenRTB overview](https://iabtechlab.com/standards/openrtb/) describes the real-time bidding standard and links to version information.
 
@@ -76,6 +76,8 @@ Inventory may also be offered through private auctions, preferred deals, or guar
 
 An SSP helps a publisher offer inventory; a DSP helps an advertiser evaluate and buy impressions. The OpenRTB standard describes the interface between suppliers and competitive buyers, while the platform handling each auction may differ.
 
+From my paid-acquisition perspective, I distinguish an advertiser's buying controls from the publisher's supply-side rules. Before comparing reports, ask which system counted the request, bid, win, and served impression.
+
 An SSP can connect inventory to demand, apply configured rules, and report activity. A DSP can evaluate bid requests against an advertiser's targeting, budget, and campaign settings. Neither platform guarantees that an impression will be bought or that a campaign will meet its goal.
 
 A transaction can involve both. The publisher's supply-side system makes an opportunity available, buyers respond through their bidding systems, and the serving setup selects an eligible ad under its rules. Exchanges and other intermediaries may be part of that path.
@@ -110,6 +112,8 @@ Feature availability and fees depend on the product and agreement. Ask for the e
 ## What are common SSP workflows?
 
 A publisher may use several transaction types. Availability and setup depend on its ad server, SSP, and buyer agreements.
+
+I would document the deal ID, eligibility, and fallback before a campaign relies on a private deal. Ask the publisher and buyer to agree how they will investigate a mismatch rather than assuming every request will produce a bid.
 
 Open auction. Eligible inventory is made available to participating buyers under the auction's rules. The publisher should check how the system selects an eligible bid and reports the resulting revenue.
 
@@ -175,6 +179,8 @@ Ask whether the vendor can demonstrate the workflow with approved test data or a
 
 Measure whether the SSP improves publisher revenue and yield, not just how many impressions it processes.
 
+I compare like-for-like inventory and reporting periods before interpreting a revenue change. Keep gross and net figures separate, and check traffic mix and buyer demand before attributing the difference to one setting.
+
 Revenue and eCPM. Track total revenue and revenue per thousand impressions over time. A change can reflect demand, inventory mix, pricing, or reporting changes; compare like with like before inferring a cause.
 
 Fill rate. Define the denominator and measure it consistently. A low rate can prompt checks of floors, eligible demand, inventory, and timeouts, but it does not identify the cause by itself.
@@ -198,6 +204,8 @@ The setup has trade-offs. More bidders mean more requests, which can slow page l
 ## How do SSPs handle identity and privacy?
 
 An SSP may pass contextual or audience information to buyers, depending on the publisher's setup and permissions. Do not assume a platform requires or should receive direct identifiers. Document the purpose and destination of each field, and limit data to what the approved transaction needs.
+
+I map which signals leave each system and who receives them before evaluating targeting options. Your privacy and technical owners should verify the permitted flow and test the behavior of each relevant choice.
 
 Privacy and consent requirements depend on the people, data, purpose, and jurisdictions involved. A consent platform may pass signals to an SSP, but the publisher must test that the signal reaches each relevant destination and that the configured behavior matches its obligations.
 

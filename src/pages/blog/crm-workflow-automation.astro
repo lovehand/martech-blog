@@ -25,7 +25,7 @@ const structuredData = {
     <span class="eyebrow">CRM operations</span>
     <h1>CRM Workflow Automation: Triggers, Testing and Recovery</h1>
     <ArticleByline structuredData={structuredData} />
-    <p class="lead">CRM automation uses defined events, conditions, and actions to support work such as assigning a request or creating a follow-up task. Start with one clear handoff, test exceptions, and give someone responsibility for failures.</p>
+    <p class="lead">An automated task can be created on time and still go unanswered when its owner is away. In my lead-routing work, I design the receiving queue and recovery path before switching on the trigger. Start with one handoff, then test who sees and resolves its exceptions.</p>
 
   </div></section>
   <div class="container article-layout"><aside class="toc" aria-label="On this page"><div class="toc__inner"><p>On this page</p><ol>
@@ -57,6 +57,7 @@ const structuredData = {
     <p>A workflow can operate within a CRM or involve connected systems. When information crosses that boundary, define field ownership and error recovery in both places. The <a href="/blog/crm-integration/">CRM integration guide</a> covers those decisions in more detail.</p>
 
     <h2 id="choose">Which CRM task should you automate first?</h2>
+    <p>I start with a repeatable task whose owner and expected outcome are already agreed. If teams disagree about who should respond, resolve that decision before encoding the disagreement in a rule.</p>
     <p>Choose a repeated, well-understood task with an identifiable owner and an observable result. A reminder for an approved handoff may be a reasonable first test. A complex sequence that changes ownership, edits records, and sends messages to thousands of customers is a harder place to learn.</p>
     <p>Ask the people doing the work what they currently check, which exceptions occur, and what happens when information is missing. If the task should be removed or simplified, that may be better than automating it. If teams disagree about who owns the next step, resolve that disagreement before creating the rule.</p>
     <p>Consider the consequences of a mistake. An internal reminder can still create duplicate work, but an incorrect customer-facing message or overwritten preference may be harder to undo. Start with a scope and approval process appropriate to the risk.</p>
@@ -90,6 +91,7 @@ const structuredData = {
     <p>Review access and sensitive information. A notification should contain only the context the recipient needs and is authorized to see. Confirm which service account or integration performs the action and how its permissions are maintained.</p>
 
     <h2 id="testing">What should you test before turning a workflow on?</h2>
+    <p>My pre-launch check includes a missing owner, a duplicate event, and a record that becomes ineligible. Use approved test records and verify the resulting task or message, not just the rule's success log.</p>
     <p>Use approved test records or a safe environment when available. Start with a small, controlled scope and agree who can pause the workflow. A successful test of one ideal record is not enough to establish that every eligible record will be handled correctly.</p>
     <ol>
       <li><strong>Eligible and excluded records:</strong> Verify that the intended request enters and an internal test, unrelated record, or other excluded case does not.</li>
@@ -110,6 +112,7 @@ const structuredData = {
     <p>Test delivery to approved test addresses and confirm the intended stop condition before sending to a wider group. Give staff a way to pause a problematic workflow and handle messages already queued. Some actions cannot be recalled after delivery, so prevention matters.</p>
 
     <h2 id="monitor">How do you monitor and recover a workflow?</h2>
+    <p>I give failed actions a named owner and a safe retry procedure. Before replaying an event, check whether a task or customer message already exists so recovery does not repeat the mistake.</p>
     <p>Assign a named owner and backup. Maintain an inventory of each workflow's purpose, trigger, audience, actions, dependencies, permissions, and last review. Include the location of run history and the person who can pause or change it.</p>
     <p>Monitor failed actions, delayed items, unassigned tasks, unexpected enrollment, and duplicates according to the workflow's risk. A customer request may need quicker attention than a noncritical internal report. An alert should reach someone who can investigate, not an unattended mailbox.</p>
     <p>Before retrying a failed action, determine whether part of it already succeeded. Replaying a task creation may be harmless only if duplication is handled; replaying a message or transaction can have a different consequence. Confirm the final state in the destination and document the correction.</p>

@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is Data Observability? Checks and Response
 
-Data observability is the practice of examining signals about data and its movement so teams can detect, investigate, and respond to problems. Freshness, volume, schema, and defined quality checks can reveal different failure modes. A successful pipeline run alone does not establish that the records arriving downstream are complete or suitable for use.
+**Data observability is the practice of examining signals about datasets, their movement, and the processes that produce them so teams can detect problems, investigate affected consumers, and respond using checks for freshness, volume, schema changes, and defined business data-quality requirements.** A successful pipeline run does not establish that downstream records are fit for use.
 
 I start with the action that depends on a dataset. A late audience export, for example, needs a different response from a late historical dashboard. You can then decide which delays require an alert and who can pause the affected workflow.
 
@@ -35,6 +35,8 @@ I start with the action that depends on a dataset. A late audience export, for e
 Observability combines evidence about a dataset, the processes that produce it, and the systems that consume it. A check might compare the most recent event time with an expected delivery window, flag a missing required field, or report a change in a distribution. An alert is a prompt to investigate, not proof of a root cause.
 
 A reliable design includes collection, evaluation, investigation, and response. The check must have a defined owner and an action when it fails. Otherwise, a dashboard can display a problem while scheduled exports continue to use the affected data.
+
+**Worked example (hypothetical):** Of **240 scheduled hourly deliveries**, **12** arrive after the agreed cutoff. That is a **5% late-delivery rate** (12 ÷ 240), not a measure of how many individual records were wrong. I would identify the affected consumers before deciding whether a delayed batch can still be used.
 
 The [customer data platform guide](/blog/what-is-a-customer-data-platform/) explains how profiles and events can flow into marketing destinations. Observability should cover both the dataset and the handoffs that make it usable.
 
@@ -66,6 +68,8 @@ For example, a valid email address format does not establish that the address be
 Document upstream sources, transformations, and destinations for each important dataset. Lineage can show possible dependencies, but it may be incomplete where a spreadsheet, manual download, or external integration is not captured.
 
 When a check fails, identify the affected time window and consumers. Compare the source with intermediate outputs, review recent changes, and determine whether the error is ongoing. Notify the owners of downstream reports, audiences, and campaigns rather than assuming a central fix will reach every copy.
+
+Where an investigation crosses instrumented services, the [W3C Trace Context standard](https://www.w3.org/TR/trace-context/) defines headers for passing trace context. It can help connect service requests, but *a request trace is not a complete data-lineage map*.
 
 I would pay particular attention to an identity join that changes the number of people attached to accounts. An apparently healthy row count can hide an incorrect association. In the [identity resolution guide](/blog/customer-identity-resolution/), matching rules and review procedures provide context for deciding which samples need human review.
 

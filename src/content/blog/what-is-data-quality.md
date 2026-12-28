@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is Data Quality? Standards, Checks, and Fixes
 
-Data quality describes how well data meets the requirements of a particular use. A record can be complete and valid in one workflow yet too old or too imprecise for another. Define the decision or action first, then test the fields, timing, and relationships that action depends on and assign an owner for correcting failures.
+**Data quality describes how well data meets the requirements of a particular use, including whether the fields, timing, values, and relationships are suitable for the decision or action that depends on them and whether failures can be identified and corrected.** A complete record can still be too old or imprecise for a different workflow.
 
 I start with the consequence of a wrong value. An incorrect account owner can route a lead to the wrong sales team even when every required field is present. Your checks should reflect that operational risk, not only whether the field is populated.
 
@@ -52,6 +52,8 @@ Dimensions are useful labels, but each should become a testable requirement. A s
 | Accuracy | A sample agrees with an appropriate trusted reference | The reference and sampling method need review. |
 
 Define how a failure is counted. For example, a completeness rate needs an eligible population, a field definition, a time period, and a rule for intentional blanks. Do not compare two rates until their denominators and exclusions match.
+
+**Worked example (hypothetical):** A batch contains **1,000 leads**, of which **80** lack a region required for routing. The missing-region rate is **8%** (80 ÷ 1,000); the other **920 records** still need checks for correct regions and owners. *A populated value is not proof of accuracy.*
 
 ## How do quality checks work in practice?
 
@@ -89,6 +91,8 @@ I check whether the source of truth varies by field. Sales may own an account ow
 Rank issues by consequence, scope, frequency, and ease of detection. A small number of incorrectly suppressed contacts may need faster attention than a larger number of cosmetic formatting differences. Include privacy and customer impact in the decision, not just the number of failed rows.
 
 Create a defect record with the rule, affected population, first observed time, owner, downstream consumers, and resolution. If the correct value is unknown, mark it as unknown rather than inventing a substitute. Keep a route for humans to resolve exceptions.
+
+When exception records contain personal information, consult [NIST's PII confidentiality guide](https://csrc.nist.gov/pubs/sp/800/122/final) when choosing safeguards. Keep access and retention appropriate to the investigation and your organization's obligations.
 
 The [lead routing and enrichment guide](/blog/lead-routing-and-enrichment/) provides context for assignment and external data. An enriched field should retain its provenance and refresh date when possible; a populated value is not proof that it is current.
 

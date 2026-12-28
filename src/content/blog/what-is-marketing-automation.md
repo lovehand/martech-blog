@@ -26,15 +26,19 @@ sources_checked:
 
 # What Is Marketing Automation? Workflows and Controls
 
-Marketing automation uses software and defined rules to carry out marketing or sales-support actions when specified conditions are met. A workflow might send an eligible welcome email or route a qualified inquiry. People still need to define entry, exclusions, timing, ownership, and a way to stop or correct the workflow when its assumptions change.
+**Marketing automation uses software and defined rules to carry out marketing or sales-support actions when specified conditions are met, such as sending an eligible welcome message or routing an inquiry through a workflow with agreed entry, timing, exclusions, and ownership.** People still need a way to stop or correct the workflow.
 
 I draw the entry and exit conditions before building a sequence. If a contact requests a sales conversation halfway through a nurture series, you need to decide whether that contact should leave the series and who takes over.
 
 ## How does a marketing automation workflow work?
 
-A workflow usually combines an entry trigger, conditions, actions, and an exit or completion state. The trigger may be a form submission or a record entering a defined segment. Conditions determine eligibility; actions may update a field, create a task, or send a message if the platform and permissions allow it. Each step needs an owner who can investigate failures.
+A workflow usually combines an entry trigger, conditions, actions, and an exit or completion state. The trigger may be a form submission or a record entering a defined segment.
+
+Conditions determine eligibility; actions may update a field, create a task, or send a message if the platform and permissions allow it. Each step needs an owner who can investigate failures.
 
 Timing and re-entry are separate design decisions. A person might qualify more than once, and a product may have settings governing whether and when that person can re-enter. Specify what happens to existing participants if a field, preference, or account owner changes.
+
+**Worked example (hypothetical):** A workflow receives **1,000 candidate entries**; **150** are excluded by a suppression rule and **50 different entries** are duplicates. If the remaining entries satisfy all other conditions, **800** can proceed, and **20%** were excluded (200 ÷ 1,000). Verify current preferences again at the actual send step.
 
 For account-level data, sales handoffs, and B2B implementation, read the [B2B marketing automation guide](/blog/b2b-marketing-automation-best-practices/). The [campaign implementation guide](/blog/marketing-automation-guide/) goes further into planning, use cases, and platform selection.
 
@@ -50,7 +54,7 @@ Choose a workflow for a specific need, not because a platform offers a template.
 | Nurture | A contact meets agreed eligibility criteria | Exit on opt-out, qualification, or other relevant change |
 | Re-engagement | An eligible audience meets a defined inactivity rule | Measurement gaps and suppression after a response |
 
-These are examples, not mandatory sequences. Check whether each message and data use is permitted in the relevant jurisdiction and context. A technical trigger does not itself establish permission to contact someone.
+These are examples, not mandatory sequences. Check whether each message and data use is permitted in the relevant jurisdiction and context. *A technical trigger does not establish permission to contact someone.*
 
 ## How should you define enrollment and re-entry?
 
@@ -88,6 +92,8 @@ Record the expected and observed behavior, including the platform and configurat
 Define the purpose and channel of each communication, then establish how current preferences are checked. Requirements vary by jurisdiction, message type, and context; involve qualified legal or privacy specialists where needed.
 
 Map the preference source to every system that can send a message. Confirm how quickly updates arrive and what happens if a sync is delayed. A person unsubscribing during a wait period should be handled according to the applicable rules and the platform's actual behavior, not an assumption that all systems update instantly.
+
+[NIST's Privacy Framework](https://www.nist.gov/privacy-framework) offers a voluntary way to organize privacy risk management. Use it alongside a review of the requirements that apply to each message and data flow.
 
 If you export a static list, decide how a later change is applied before sending. A suppression list that is correct in the CRM cannot protect a separate destination unless the relevant change reaches it.
 

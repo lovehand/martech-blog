@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is First-Party Data? Sources, Uses, and Risks
 
-First-party data is information an organization collects directly through its own interactions with people or customers, such as a form submission or purchase record. Its value depends on how accurately it is recorded and whether the intended use is permitted. Direct collection does not automatically grant permission for every marketing or analytics purpose.
+**First-party data is information an organization collects directly through its own interactions with people or customers, such as a form submission, purchase record, or service interaction, and can assess against the original source, collection context, accuracy, and intended business use.** Direct collection does not automatically grant permission for every marketing or analytics purpose.
 
 I start with the action a team wants to take and trace the data back to its source. You need to know what a person was told, what preference was recorded, and whether that preference reached the destination before an audience export.
 
@@ -35,6 +35,8 @@ I start with the action a team wants to take and trace the data back to its sour
 Examples can include information submitted through a company's form, an order in its store, a support interaction, or events collected through its site or app. The organization collecting the data and the context of collection matter. Labels alone do not describe the legal basis, quality, or permitted use.
 
 A CRM may contain directly collected information and data acquired from an outside provider. A customer data platform may combine records from several sources. Classify data at the source and field level where practical rather than calling an entire system first-party.
+
+**Worked example (hypothetical):** Of **1,000 records** considered for an export, **120** have opted out and **80** have unresolved preferences. If those groups do not overlap and all other eligibility requirements are satisfied, **800 records** remain for the proposed use: 1,000 − 120 − 80. The excluded share is **20%**; review the rules before sending.
 
 The [customer data management guide](/blog/customer-data-management/) covers the broader lifecycle of customer records. A source inventory helps you identify which fields require a preference, refresh, restriction, or deletion process.
 
@@ -49,11 +51,13 @@ These labels generally describe the relationship between the collector and the o
 | Third-party | Data obtained from an outside provider or intermediary | How was it sourced, updated, and made available for this use? |
 | Zero-party | A marketing term often used for information people intentionally share | Is the stated preference current and applicable to this action? |
 
-These categories are not legal permissions. An intentionally supplied preference can be outdated, and a directly collected identifier can be unsuitable for a new purpose. Check the relevant law and agreement for each use.
+*These categories are not legal permissions.* An intentionally supplied preference can be outdated, and a directly collected identifier can be unsuitable for a new purpose. Check the relevant law and agreement for each use.
 
 ## Where does first-party data come from?
 
-Forms can capture contact details, account context, and stated preferences. Purchases and service interactions can provide transaction or support history. A website or app can record events, subject to the applicable rules and settings. Sales teams can add notes or CRM fields based on direct conversations.
+Forms can capture contact details, account context, and stated preferences. Purchases and service interactions can provide transaction or support history.
+
+A website or app can record events, subject to the applicable rules and settings. Sales teams can add notes or CRM fields based on direct conversations.
 
 Each source has limitations. A form may contain an outdated job title; a shared device can make a behavioral event ambiguous; a sales note may not be structured for automated use. Preserve the source and time of collection so a later team can interpret the record.
 
@@ -68,6 +72,8 @@ For UK cookies and similar technologies, the [ICO's PECR guidance](https://ico.o
 For Google tags, the [Google consent mode guide](https://developers.google.com/tag-platform/security/guides/consent) describes how consent settings interact with supported tags. Configuring a technical signal does not by itself establish that notice, consent, or any other legal requirement has been satisfied.
 
 Record the purpose, notice or consent version where relevant, timestamp, source, and current preference. Limit access and retention according to your policies and obligations. Test how a change travels to each destination that relies on it.
+
+[NIST's Privacy Framework](https://www.nist.gov/privacy-framework) is a voluntary resource for identifying and managing privacy risks. It does not determine the legal basis for a particular campaign or jurisdiction.
 
 ## How should you use the data?
 

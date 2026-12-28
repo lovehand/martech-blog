@@ -26,13 +26,18 @@ sources_checked:
 
 # What Is Identity Resolution? Matching and Risk
 
-Identity resolution compares records and decides whether they refer to the same person, household, organization, or other defined entity. It can link records without merging them. A match is an inference based on available evidence and a particular use; it does not authenticate a user or grant permission to use their data.
+**Identity resolution compares records to decide whether they refer to the same person, household, organization, or other defined entity, using evidence and rules appropriate to a specific purpose and allowing records to be linked without necessarily merging their underlying source data.** A match does not authenticate a user or grant permission to use their data.
 
 I define the entity before selecting identifiers. In B2B data, two contacts can belong to the same account without being the same person. You need a different rule for each relationship and a way to correct a wrong link.
 
 ## How does identity resolution work?
 
 A workflow collects approved records, prepares comparable fields, generates candidate pairs, applies matching rules or a model, and sends the results to an appropriate destination. A decision might be to link two records, ask a steward to review them, or leave them separate.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/identity-resolution-review.svg" alt="Approved records become candidate pairs, matching rules assess the evidence, and results are linked, reviewed, or kept separate with a correction path." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Define the entity and evidence before matching, and keep a way to review or correct a link. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
 
 Preparation can standardize whitespace, phone formats, or domain names. Keep the original value and its source where policy allows. An aggressive transformation can remove distinctions and produce identical comparison keys for different entities.
 
@@ -42,7 +47,9 @@ Identity resolution is broader than marketing: an organization may need to disti
 
 ## How do matching methods differ?
 
-An exact rule compares specified values. A probabilistic approach weighs evidence under a model. An identity graph represents entities, identifiers, and relationships. A graph is a data structure rather than a separate proof that any edge is correct.
+An exact rule compares specified values. A probabilistic approach weighs evidence under a model.
+
+An identity graph represents entities, identifiers, and relationships. A graph is a data structure rather than a separate proof that any edge is correct.
 
 | Approach | How it can help | Question before acting |
 |---|---|---|
@@ -51,7 +58,9 @@ An exact rule compares specified values. A probabilistic approach weighs evidenc
 | Graph | Shows relationships and connected records | Can a weak edge join unrelated clusters? |
 | Manual review | Allows an uncertain case to be investigated | Does the reviewer have enough context and a clear policy? |
 
-No method guarantees accuracy. A shared email can satisfy an exact rule and still refer to several people. A model can score similar records highly without proving that they represent one person. Compare the trade-offs in the [deterministic versus probabilistic guide](/blog/deterministic-vs-probabilistic-identity-resolution/).
+No method guarantees accuracy. A shared email can satisfy an exact rule and still refer to several people.
+
+A model can score similar records highly without proving that they represent one person. Compare the trade-offs in the [deterministic versus probabilistic guide](/blog/deterministic-vs-probabilistic-identity-resolution/).
 
 I review the evidence that would block a link as carefully as the evidence that supports it. You should specify how conflicting account IDs, shared inboxes, and changed identifiers affect the decision before enabling automatic merges.
 
@@ -71,6 +80,8 @@ Create a reviewed sample of matches and non-matches relevant to the intended wor
 
 Precision is the proportion of proposed links in the evaluated set that are correct. Recall is the proportion of known true links in the evaluated set that the process finds. Both depend on reliable labels and a sample that represents the population being assessed.
 
+**Worked example (hypothetical):** Reviewers label all **200 proposed links** in a sample and judge **180** correct. Precision for that reviewed sample is **90%** (180 ÷ 200), with **20 incorrect links**. The result does not reveal recall unless the team also evaluates true links the process missed.
+
 For example, precision asks how many suggested supplier links were correct; recall asks how many of the true supplier links in the reviewed set were found. A method can suggest fewer links and improve precision while leaving more records unmatched. The right balance depends on the action and the quality of the review labels.
 
 I look at results by source and record type, not just one combined percentage. You should also review false negatives and uncertain pairs. A strong overall figure can hide a source where shared identifiers create a high rate of wrong links.
@@ -84,6 +95,8 @@ Identify the purpose, permitted inputs, recipients, retention period, and respon
 The UK Information Commissioner's Office discusses limiting personal data to what is needed for a purpose in its [data minimisation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/), checked December 29, 2026. Check the guidance's status and whether it applies to your context. Hashing an identifier does not automatically make it anonymous or authorize its use.
 
 Identity resolution is separate from authentication. A link can help find candidate records, but a person requesting access still needs the verification required by the service. Do not use a marketing match score as proof that someone is entitled to account details.
+
+[NIST's Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/4/final) address digital identity services, including authentication. *A marketing match is not authentication*; use the access verification appropriate to the service.
 
 Map how corrections, deletions, and preference changes reach downstream systems. A source may be corrected while an old audience remains active elsewhere. Assign a destination owner and a way to confirm that the update arrived.
 

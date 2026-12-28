@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is Marketing Analytics? Metrics and Decisions
 
-Marketing analytics is the practice of collecting, defining, and examining marketing data to support decisions. It can describe campaign delivery, audience behavior, and recorded business outcomes. A report can show what happened under its definitions, but observed attribution or a change in a metric does not by itself prove what caused the outcome.
+**Marketing analytics is the practice of collecting, defining, and examining marketing data to support decisions about campaign delivery, audience behavior, operational handoffs, and recorded business outcomes, using measures whose sources, populations, time periods, and limitations are clear to the people acting on them.** A metric change alone does not establish its cause.
 
 I start with the decision an owner can make, then choose a measure that can inform it. If the business wants better sales handoffs, a click report alone will not reveal whether leads reached the right owner or received a response.
 
@@ -52,11 +52,15 @@ Select measures for the stage and action being evaluated. A delivery metric can 
 
 Rates need a clear numerator and denominator. For example, a lead-to-opportunity rate should specify which leads are eligible, how an opportunity is linked, and how much time is allowed for conversion. Comparing a recent cohort with a mature one can be misleading.
 
+**Worked example (hypothetical):** A campaign records **1,000 eligible visits**, **100 distinct form submissions**, and **80 accepted submissions** from those visits. Acceptance is **8% of visits** (80 ÷ 1,000) or **80% of submissions** (80 ÷ 100). Both rates are correct for this scenario, but they answer different questions.
+
 ## How do events and CRM records fit together?
 
 An event records an interaction according to an implementation's rules. A CRM record tracks an entity or business process such as a contact, account, or opportunity. Connecting the two requires identifiers, agreed definitions, and appropriate permissions; not every interaction will be identifiable or joinable.
 
 [Google's GA4 event collection documentation](https://developers.google.com/analytics/devguides/collection/ga4/events) explains event collection for that platform. Its [traffic acquisition report documentation](https://support.google.com/analytics/answer/12923437) describes a report organized around traffic sources. These documents describe Google Analytics behavior, not a guarantee that your implementation captures every action.
+
+[Google's guidance on avoiding PII in Analytics](https://support.google.com/analytics/answer/6366371?hl=en) explains risks in URLs, titles, and other collected data. Check your implementation and the applicable product policy before sending events.
 
 I check whether a form submit means an attempted submission, a successful server response, or a created CRM record. Those can produce different counts. You should test the event and the downstream record, then document where a failure or duplicate can arise.
 
@@ -64,7 +68,7 @@ I check whether a form submit means an attempted submission, a successful server
 
 Analytics covers the broader process of measuring and interpreting activity. Attribution is one way to assign credit to observed touchpoints under a chosen rule or model. The same conversion can receive different channel credit under different models.
 
-Attribution depends on the events, identifiers, windows, and channels available to the system. An assigned share is not the same as a controlled estimate of what would have happened without the campaign. The [marketing attribution models guide](/blog/marketing-attribution-models/) explains the differences between common crediting approaches.
+Attribution depends on the events, identifiers, windows, and channels available to the system. *An assigned share is not a controlled estimate* of what would have happened without the campaign. The [marketing attribution models guide](/blog/marketing-attribution-models/) explains the differences between common crediting approaches.
 
 ## Can analytics establish that marketing caused a result?
 

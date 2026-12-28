@@ -26,7 +26,7 @@ sources_checked:
 
 # What Is Marketing Mix Modeling? Inputs and Limits
 
-Marketing mix modeling (MMM) uses aggregated historical data and statistical assumptions to estimate how marketing and other factors relate to an outcome over time. Teams use the estimates to inform budget planning. A model can aim to estimate causal effects, but a good fit to historical data alone does not establish that its causal assumptions are correct.
+**Marketing mix modeling (MMM) uses aggregated historical data and statistical assumptions to estimate how marketing activity and other factors relate to an outcome over time, helping teams compare possible budget scenarios while accounting for the model's inputs, uncertainty, and limitations.** A good fit to historical data alone does not establish causal validity.
 
 I begin with the budget decision and the outcome that decision should change. If a team cannot explain what a model includes, I would not use its channel rankings as the sole reason to move spend.
 
@@ -34,11 +34,18 @@ I begin with the budget decision and the outcome that decision should change. If
 
 A model combines an outcome, such as sales or qualified opportunities, with time-aligned marketing activity and other variables that may affect the outcome. It estimates relationships using a selected statistical approach. The team then examines uncertainty, model assumptions, and possible allocation scenarios.
 
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/marketing-mix-modeling-flow.svg" alt="Historical marketing activity, business factors, and outcomes feed a model; teams review assumptions and uncertainty before comparing budget scenarios." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Model inputs support scenario estimates, which need assumption and uncertainty reviews before a budget decision. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** A baseline plan spends **$100,000**, while an alternative spends **$120,000**: a **20% increase** in planned spend. Suppose a model estimates **100 qualified opportunities** for the baseline and **110** for the alternative; that **10% modeled difference** is not an observed result or a guaranteed effect. Review uncertainty and whether the alternative remains within the data's useful range.
+
 Inputs can include spend, impressions, reach, or other activity measures, depending on the available data and model. Other factors might include price changes, promotions, seasonality, distribution, or economic conditions. The right controls depend on the causal question and the business, not a universal checklist.
 
 Google's [Meridian applied modeling overview](https://developers.google.com/meridian/docs/advanced-modeling/intro), checked December 29, 2026, describes inputs, transformations, and calibration in that particular modeling framework. Products differ; check how a chosen tool handles missing data, channel definitions, controls, and uncertainty.
 
-The output is an estimate under a model, not an observed tally of sales caused by each advertisement. A channel can appear strong because of a genuine effect, a correlated factor that was not accounted for, data problems, or assumptions that fit the observed period.
+The output is *an estimate under a model*, not an observed tally of sales caused by each advertisement. A channel can appear strong because of a genuine effect, a correlated factor that was not accounted for, data problems, or assumptions that fit the observed period.
 
 ## What goes into an MMM?
 

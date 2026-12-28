@@ -26,13 +26,20 @@ sources_checked:
 
 # What Is Lead Scoring? Models, Routing, and Limits
 
-Lead scoring assigns values or categories to contact or account attributes and activities to support a defined sales or marketing decision. Teams may score fit, engagement, or both. A score is a prioritization aid, not proof that someone intends to buy or that sales should contact them without the required permissions.
+**Lead scoring assigns values or categories to contact or account attributes and recorded activities to support a defined sales or marketing decision, such as placing eligible records in a review queue or prioritizing follow-up according to agreed fit and engagement criteria.** A score is a prioritization aid, not proof of buying intent or permission to contact someone.
 
 I design the handoff before the points. If a score crosses a threshold and no owner receives the record, the model has created a dashboard value, not a useful sales action.
 
 ## How does lead scoring work?
 
 A team chooses the records to score, defines the inputs, applies a rule or model, and sends the result to a workflow or report. The output might determine which contacts need review, which accounts receive follow-up, or which records stay in nurture.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/lead-scoring-handoff.svg" alt="Fit and engagement inputs feed a scoring rule; permission and exclusion checks lead to a review queue or an appropriate nurture path." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Connect scoring inputs to a permitted action, a named owner, and an exception path. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
+
+**Worked example (hypothetical):** A team reviews **200 accounts**, identifies **80** that meet its fit criteria, and finds that **30 of those 80** requested a conversation. Those requests represent **37.5%** of the high-fit group (30 ÷ 80). I would route the requests for review, not interpret the percentage as a predicted close rate.
 
 Fit describes how closely a record matches a defined business need. Engagement describes recorded activity, such as a requested demo or a content visit. A team can keep those dimensions separate so an active student and an inactive but relevant buyer do not receive the same follow-up.
 
@@ -42,7 +49,9 @@ Before configuring a tool, write the decision in plain language. For example, �
 
 ## How are fit, engagement, and predictive scores different?
 
-Fit and engagement answer different questions. A rules-based model assigns values using explicit conditions. A predictive model estimates an outcome using historical data and a chosen modeling method. Neither approach automatically resolves missing information, bias, or inconsistent sales follow-up.
+Fit and engagement answer different questions. A rules-based model assigns values using explicit conditions.
+
+A predictive model estimates an outcome using historical data and a chosen modeling method. Neither approach automatically resolves missing information, bias, or inconsistent sales follow-up.
 
 | Approach | What it summarizes | Question to ask |
 |---|---|---|
@@ -55,7 +64,9 @@ Some teams use “grading” for fit and “scoring” for activity; terminology
 
 ## What inputs should you use?
 
-Start with fields and activities tied to the decision. For fit, a team may consider service geography, relevant organization type, or a role associated with the buying process. For engagement, a direct request for a conversation is different from a single page view. The appropriate weight depends on the offer and the way the event is collected.
+Start with fields and activities tied to the decision. For fit, a team may consider service geography, relevant organization type, or a role associated with the buying process.
+
+For engagement, a direct request for a conversation is different from a single page view. The appropriate weight depends on the offer and the way the event is collected.
 
 I keep the source and freshness of each input visible. A job title supplied two years ago and an account status updated yesterday should not have equal operational confidence. You should also identify unknown values rather than treating missing data as a negative signal without review.
 
@@ -73,6 +84,8 @@ Document how the score changes as behavior ages. A person who downloaded a guide
 
 Decide how negative signals work. An opt-out should be handled as a suppression or permission state, not merely a small point deduction that other activity can override. Competitors, students, customers, and support requests may need different routing rather than one general penalty.
 
+When scoring uses contact data, [NIST's PII confidentiality guide](https://csrc.nist.gov/pubs/sp/800/122/final) can inform safeguards for the underlying records and exports. Review who can see score inputs and the reasons attached to them.
+
 ## How should a score trigger a sales handoff?
 
 Define the threshold and the action separately. A score can place a record in a review queue, create a task, notify an owner, or change a lifecycle field. Confirm which system owns each state and what happens if the CRM cannot receive the update.
@@ -87,7 +100,7 @@ When CRM and marketing systems sync both ways, protect authoritative fields from
 
 Start with data coverage, score distribution, routing completion, sales response, and the reasons sales accepts or rejects records. Compare outcomes for different score bands over an appropriate period, while keeping the definitions and population visible.
 
-Avoid interpreting correlation as causation. High-scoring leads may receive faster sales follow-up, so better outcomes could reflect selection, treatment, or both. If the question is whether the scoring process improves outcomes, design a suitable comparison and consider operational and ethical constraints.
+*Correlation is not causation.* High-scoring leads may receive faster sales follow-up, so better outcomes could reflect selection, treatment, or both. If the question is whether the scoring process improves outcomes, design a suitable comparison and consider operational and ethical constraints.
 
 Review predictive models for label quality and training bias. A model trained on past closed opportunities reflects which leads sales previously worked and how the CRM recorded outcomes. Missing labels, changing territories, and historical exclusions can make the model less reliable for new segments.
 

@@ -26,13 +26,18 @@ sources_checked:
 
 # What Is Incrementality Testing? Holdouts and Lift
 
-Incrementality testing estimates the additional outcomes caused by a marketing intervention by comparing outcomes under different assigned conditions, often a campaign and a holdout. Random assignment can make the groups comparable on average, but the result still depends on execution, measurement, and uncertainty. It answers a different question from attribution.
+**Incrementality testing estimates the additional outcomes caused by a marketing intervention by comparing outcomes under different assigned conditions, often a campaign-eligible group and a holdout, with the result depending on the assignment, measurement, execution, and uncertainty of the particular test.** It answers a different question from attribution.
 
 I start with the decision the test should inform. If you cannot say which campaign change is under consideration, a lift estimate may arrive too late or measure the wrong intervention.
 
 ## How does an incrementality test work?
 
 An eligible population is assigned to conditions before the outcome is observed. One group is eligible for an intervention, such as a message or a campaign, while a comparison group is not offered that same intervention. The team compares outcomes across the assigned groups over a defined period.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/incrementality-holdout-design.svg" alt="An eligible population is randomly assigned to a campaign-eligible group and a holdout; outcomes are compared with uncertainty and assignment checks." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>Compare outcomes by assigned group; exposure and analysis limitations still need review. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
 
 The control group's outcome provides an estimate of what the treatment group's outcome might have been without the intervention. It is not a direct observation of what would have happened to those same people. Randomization improves comparability on average, but a particular test can still be affected by chance, tracking errors, or differences in execution.
 
@@ -63,11 +68,13 @@ These are design choices, not a menu of interchangeable tests. For a longer impl
 
 ## How do you calculate incremental lift?
 
-Start with the predeclared outcome per assigned unit. In a hypothetical experiment, suppose 1,000 assigned treatment users produce 120 conversions and 1,000 assigned control users produce 100. Their observed conversion rates are 12% and 10%; the estimated difference is two percentage points, or 20 conversions when applied to 1,000 treated users.
+**Worked example (hypothetical):** Suppose **1,000 assigned treatment users** produce **120 conversions** and **1,000 assigned control users** produce **100**. Their observed conversion rates are **12%** and **10%**; the estimated difference is **2 percentage points**, or **20 conversions** when applied to 1,000 treated users.
 
-That arithmetic is an estimate, not proof of exactly 20 incremental conversions. It ignores uncertainty for illustration. If group sizes differ, compare rates or an appropriately adjusted estimator rather than subtracting raw totals. For revenue or account-level assignment, use an analysis suited to the assignment unit and outcome.
+That arithmetic is an estimate, not proof of exactly 20 incremental conversions. It ignores uncertainty for illustration.
 
-Relative lift expresses the difference relative to a stated baseline. In the hypothetical example, two percentage points divided by the control's 10% rate is 20% relative lift. Do not confuse a 20% relative increase with a 20-percentage-point increase.
+If group sizes differ, compare rates or an appropriately adjusted estimator rather than subtracting raw totals. For revenue or account-level assignment, use an analysis suited to the assignment unit and outcome.
+
+Relative lift expresses the difference relative to a stated baseline. In the hypothetical example, two percentage points divided by the control's 10% rate is **20% relative lift**. *Relative lift is not the same as a percentage-point change.*
 
 Incremental return on ad spend divides an appropriately estimated incremental revenue amount by the corresponding incremental spend. Define the cost and revenue windows, attribution of costs, and treatment scale before calculating it. If the estimated effect is uncertain or near zero, a ratio can be unstable and should not be presented as precise.
 

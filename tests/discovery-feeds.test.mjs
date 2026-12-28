@@ -111,6 +111,12 @@ test("foundational guide diagrams render with accessible descriptions and scroll
     "what-is-attribution-modeling": "attribution-modeling-path",
     "what-is-account-based-marketing": "account-based-marketing-workflow",
     "what-is-a-customer-engagement-platform": "customer-engagement-journey",
+    "what-is-data-lineage": "data-lineage-routing",
+    "what-is-identity-resolution": "identity-resolution-review",
+    "what-is-incrementality-testing": "incrementality-holdout-design",
+    "what-is-lead-scoring": "lead-scoring-handoff",
+    "what-is-marketing-mix-modeling": "marketing-mix-modeling-flow",
+    "what-is-programmatic-advertising": "programmatic-ad-auction",
   };
   for (const [slug, image] of Object.entries(diagrams)) {
     const page = readFileSync(join(dist, "blog", slug, "index.html"), "utf8");

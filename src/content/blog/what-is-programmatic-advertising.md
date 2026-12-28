@@ -26,13 +26,18 @@ sources_checked:
 
 # What Is Programmatic Advertising? A Buyer's Guide
 
-Programmatic advertising uses software to buy or sell digital ad inventory under predefined rules. Some transactions use real-time auctions for individual opportunities; others use negotiated deals with automated execution. Buyers still need to choose inventory, audiences, budgets, safeguards, and measurement, and the available controls depend on the platforms and deal.
+**Programmatic advertising uses software to buy or sell digital ad inventory under predefined rules, with some transactions using real-time auctions for individual opportunities and others using negotiated deals whose execution is automated under the terms and controls of the participating platforms.** Buyers still choose inventory, audiences, budgets, safeguards, and measurement.
 
 I start with the audience and the business decision, not a promise of broad reach. Before you set a bid, decide which placements are acceptable, how the campaign should be measured, and who can pause it if delivery violates the plan.
 
 ## How does a programmatic transaction work?
 
 In a typical auction, a publisher makes an ad opportunity available through selling technology. A buyer's platform evaluates information in the request against campaign rules and may submit a bid. The relevant auction or deal rules determine the outcome; an eligible winning creative can then be delivered.
+
+<figure class="article-figure article-figure--detail" tabindex="0">
+<img src="/assets/images/editorial/programmatic-ad-auction.svg" alt="A publisher offers an ad opportunity through an SSP or exchange; a DSP evaluates the request and bids, after which an eligible creative may be delivered." width="1200" height="560" loading="lazy" decoding="async">
+<figcaption>This example shows an auction path; negotiated deals and platform rules can use different arrangements. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
+</figure>
 
 The details vary by publisher, format, exchange, and contract. A winning bid is not the only condition that matters: eligibility, publisher rules, deal terms, and other constraints can affect delivery. Do not assume every impression follows an identical path or that all transactions are open auctions.
 
@@ -81,11 +86,17 @@ An auction may use rules that vary by marketplace and deal. [Google Ad Manager's
 
 Ask for a clear breakdown of media spend, platform charges, data costs, verification, and other applicable fees. Determine what each report counts and whether taxes, credits, or agency charges are included. A low reported media price does not by itself establish the full cost of reaching a useful audience.
 
+**Worked example (hypothetical):** A campaign delivers **1,000,000 counted impressions** for **$8,000 in media spend**, a media CPM of **$8**. Adding **$2,000 in platform fees** brings the total to **$10,000**, or **$10 per thousand counted impressions**; fees account for **20%** of that total. The calculation does not establish viewability or business impact.
+
 I want the planned budget and its constraints in writing before a campaign starts. You should know which limits apply at campaign and account level, who can change them, and how quickly a pause takes effect. Confirm the settings in the actual platform rather than assuming a spreadsheet limit is enforced.
 
 ## How should you measure performance?
 
-Define an outcome and the population before choosing metrics. Delivery measures such as impressions and spend help check execution. Clicks and on-site events can show observed interactions. Neither automatically establishes that the campaign caused a business outcome.
+Define an outcome and the population before choosing metrics. Delivery measures such as impressions and spend help check execution.
+
+Clicks and on-site events can show observed interactions. Neither automatically establishes that the campaign caused a business outcome.
+
+Google's [Active View overview](https://support.google.com/admanager/answer/4524488?hl=en) distinguishes counted impressions from viewable impressions in its reporting. *An opportunity to see an ad is not proof of attention.*
 
 For B2B, align campaign identifiers with CRM definitions and document what counts as a qualified lead or opportunity. Report missing identifiers, attribution windows, and differences between platform and CRM totals. A long sales cycle can make early results incomplete.
 

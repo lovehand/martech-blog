@@ -37,7 +37,9 @@ Draft updated: December 23, 2026
 
 ## What does customer lifecycle management involve?
 
-Customer lifecycle management is the work of defining how teams support a customer relationship over time, from first contact through purchase and post-sale service. It includes shared stage definitions, owners, handoffs, measures, and a way to review whether the process still fits the customer and business.
+**Customer lifecycle management coordinates how teams support a relationship from first contact through purchase, service, and renewal. Define stages, accountable owners, and handoffs using the customer's actual needs, then review the measures with the teams doing the work. Adapt the model when a customer follows a different path;** *a stage label does not guarantee a completed handoff.*
+
+**Worked example:** Suppose a fictional team reviews **100 new customers** and finds **20** without an onboarding owner. That is **20%** requiring assignment. I would trace the sales-to-service handoff before adding an automated reminder.
 
 There is no single stage model that fits every business. [Gainsight's lifecycle guide](https://www.gainsight.com/essential-guide/the-customer-journey-and-lifecycle/), [Salesforce's customer lifecycle overview](https://www.salesforce.com/eu/marketing/customer-lifecycle-management/), and [SAP Emarsys's lifecycle marketing guide](https://emarsys.com/learn/blog/lifecycle-marketing/) use different frameworks for different purposes. Treat the stages below as a working model to adapt, not a standard every organization must copy.
 
@@ -71,7 +73,7 @@ These stages are not always linear. A customer might expand before renewing, or 
 
 At this stage, the customer has a problem and is looking for solutions. Your job is to be visible and credible. Content marketing, search optimization, and paid advertising all play a role.
 
-Choose measures that fit your business and stage definition. Possible measures include qualified inquiries, relevant content engagement, or completed requests. A high count alone does not show that the right customers are reaching the next stage.
+**Choose measures that fit your business and stage definition.** Possible measures include qualified inquiries, relevant content engagement, or completed requests. A high count alone does not show that the right customers are reaching the next stage.
 
 ### Acquisition
 
@@ -133,7 +135,7 @@ Start with these five:
 - Expansion revenue. How much additional revenue comes from existing customers?
 - Net Promoter Score. How likely are customers to recommend you?
 
-Choose a review cadence that matches how quickly the process changes and how often the data updates. When a measure changes, check its definition and source before assigning a cause or deciding what to change.
+**Choose a review cadence that matches how quickly the process changes and how often the data updates.** When a measure changes, check its definition and source before assigning a cause or deciding what to change.
 
 ## Who owns customer lifecycle management?
 
@@ -170,7 +172,7 @@ Key metrics: trial-to-paid conversion, time to first value, monthly active users
 
 ### Ecommerce business
 
-An ecommerce lifecycle may center on individual purchases, subscriptions, or repeat buying. Order confirmation and delivery can form part of post-purchase communication; stages and timing depend on the business.
+**An ecommerce lifecycle may center on individual purchases, subscriptions, or repeat buying.** Order confirmation and delivery can form part of post-purchase communication; stages and timing depend on the business.
 
 Key metrics: first-time conversion rate, repeat purchase rate, average order value, customer lifetime value.
 
@@ -186,7 +188,7 @@ The operating questions are similar across models: define the stages that matter
 
 Mapping can make handoffs visible when teams use different stage names or disagree about who owns a transition.
 
-Start by listing every touchpoint a customer has with your business. Website visits, emails, phone calls, demos, invoices, support tickets, renewal notices. Group these touchpoints by lifecycle stage.
+**Start by listing every touchpoint a customer has with your business.** Website visits, emails, phone calls, demos, invoices, support tickets, renewal notices. Group these touchpoints by lifecycle stage.
 
 For each stage, document:
 
@@ -218,7 +220,7 @@ Analytics platform. May track product usage, feature adoption, or user behavior 
 
 Customer success platform. May combine usage data, support history, and survey responses for account review. Check how a score is calculated and whether your team can validate it against its own outcomes before relying on it.
 
-Choose tools based on the workflow and the team's ability to maintain them. When systems exchange customer data, document which system owns each value and how failed updates are handled.
+**Choose tools based on the workflow and the team's ability to maintain them.** When systems exchange customer data, document which system owns each value and how failed updates are handled.
 
 
 ## How do customer lifecycle health scores work?
@@ -237,7 +239,9 @@ If you assign weights, document why each signal is included and test whether it 
 
 Set a review cadence that matches the renewal cycle and available data. When a score flags an account, ask the owner to check the underlying events and customer context. Use the result to plan a relevant next step, not to label the customer as certain to churn or expand.
 
-Test your score against accounts you have already lost and accounts you successfully retained. Look back at the signals those accounts showed in the months before renewal, and check whether your current weights would have placed them in the right band early enough to act. If a strong predictor is missing, such as champion departure or a sharp drop in a core feature, add it and rerun the test. If a signal looks meaningful but never separates retained accounts from churned ones, remove it so the score stays focused on evidence your team can explain in a review.
+Test your score against accounts you have already lost and accounts you successfully retained. Look back at the signals those accounts showed in the months before renewal, and check whether your current weights would have placed them in the right band early enough to act.
+
+If a strong predictor is missing, such as champion departure or a sharp drop in a core feature, add it and rerun the test. If a signal looks meaningful but never separates retained accounts from churned ones, remove it so the score stays focused on evidence your team can explain in a review.
 
 Use score bands to organize review, not as proof of what a customer will do. An at-risk band might prompt a named owner, a shortlist of questions, and a dated next step. An expansion-ready band may prompt a conversation about outcomes and capacity. Record actions and later outcomes, then check whether the score helps your team make better decisions.
 

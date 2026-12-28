@@ -40,7 +40,9 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-The right CDP software depends on where your customer data lives, who will maintain identity rules, and which systems need the resulting profiles or audiences. Packaged platforms bundle more CDP functions in a vendor product; composable approaches use a data warehouse and connected activation tools.
+**The right CDP software depends on where customer data lives, who maintains identity rules, and which destinations need the results. Compare a packaged platform with a warehouse-based approach against the same source data, audience task, correction process, and operating costs before requesting a proposal;** *an integration list does not prove a workflow fits.*
+
+**Worked example:** Suppose a fictional team tests **200 audience updates** and finds **10** that did not reach an approved destination. That is **5%** needing investigation. I would ask each vendor to demonstrate error handling and reconciliation without presenting the scenario as a product test.
 
 This guide compares six vendors using their published product descriptions. It does not rank them from hands-on tests. Use the questions and table to shortlist options, then confirm current capabilities, service terms, and pricing directly with each vendor.
 
@@ -67,19 +69,21 @@ For a fair comparison, keep a record of the date each page was checked and the e
 
 ## What should a CDP proof of concept test?
 
-Choose one workflow the team needs to run repeatedly. For example, it might involve bringing together consented customer records from a commerce system and a service platform, building an audience, and sending that audience to one approved destination. The example is a test shape, not a claim that every vendor supports those exact systems.
+**Choose one workflow the team needs to run repeatedly.** For example, it might involve bringing together consented customer records from a commerce system and a service platform, building an audience, and sending that audience to one approved destination. The example is a test shape, not a claim that every vendor supports those exact systems.
 
-Write down the source fields, identity rules, consent requirements, audience definition, destination, and expected update schedule before a demonstration. Then ask each vendor to show how the workflow handles missing identifiers, duplicate records, changed consent, failed syncs, and corrections to source data.
+**Write down the source fields, identity rules, consent requirements, audience definition, destination, and expected update schedule before a demonstration.** Then ask each vendor to show how the workflow handles missing identifiers, duplicate records, changed consent, failed syncs, and corrections to source data.
 
-Include operating work in the test. Record who configures sources, reviews matches, investigates errors, manages permissions, and maintains destination connections. For a composable setup, include warehouse modeling and data-pipeline ownership. For a packaged setup, include the vendor's configuration and service dependencies.
+**Include operating work in the test.** Record who configures sources, reviews matches, investigates errors, manages permissions, and maintains destination connections. For a composable setup, include warehouse modeling and data-pipeline ownership. For a packaged setup, include the vendor's configuration and service dependencies.
+
+The voluntary [NIST Privacy Framework](https://www.nist.gov/privacy-framework) can help the team organize privacy-risk discussions. It does not replace advice about the requirements that apply to your data and intended use.
 
 Agree on what counts as success before the trial. A useful evaluation may examine whether the workflow meets data requirements, whether operators can explain errors, how long the setup takes under the tested conditions, and what the vendor will charge at the expected usage level. Keep the results specific to the tested environment; a small proof of concept does not prove performance at production scale.
 
 ## What does an integration count tell you?
 
-An integration total is a vendor-reported catalog count, not proof that every connection fits your data model. Check the exact source and destination, supported objects or events, synchronization direction, authentication method, update behavior, and error handling. Confirm whether the connection is included in the plan or requires services or a separate product.
+**An integration total is a vendor-reported catalog count, not proof that every connection fits your data model.** Check the exact source and destination, supported objects or events, synchronization direction, authentication method, update behavior, and error handling. Confirm whether the connection is included in the plan or requires services or a separate product.
 
-For warehouse-based designs, check whether data is copied, queried in place, or moved through an activation sync. "Composable" describes an architecture, not a guarantee that every operation remains inside the warehouse. Ask the vendor to diagram the data path and list each system that stores or processes personal data.
+**For warehouse-based designs, check whether data is copied, queried in place, or moved through an activation sync.** "Composable" describes an architecture, not a guarantee that every operation remains inside the warehouse. Ask the vendor to diagram the data path and list each system that stores or processes personal data.
 
 The same questions apply to identity resolution. Ask what identifiers can be used, how deterministic and probabilistic matching are handled, whether rules are configurable, and how the team can inspect or correct a match. Avoid comparing vendors on a broad claim such as "unified profiles" without testing the identifiers and edge cases that matter to your organization.
 
@@ -91,11 +95,13 @@ Evaluate Twilio Segment when your use case calls for collecting, routing, and ac
 
 ### Key strengths
 
-[Twilio describes Segment](https://www.twilio.com/en-us/customer-data-platform) as a family of separate products. Connections collects and routes data; Unify resolves profiles; Engage supports audiences and journeys; Protocols addresses data quality. The [Connections pricing page](https://www.twilio.com/en-us/products/connections/pricing) lists 700+ integrations. Treat that count as vendor-reported and check whether your required source and destination are supported for the product and plan you would buy.
+[Twilio describes Segment](https://www.twilio.com/en-us/customer-data-platform) as a family of separate products. Connections collects and routes data; Unify resolves profiles; Engage supports audiences and journeys; Protocols addresses data quality.
+
+The [Connections pricing page](https://www.twilio.com/en-us/products/connections/pricing) lists 700+ integrations. Treat that count as vendor-reported and check whether your required source and destination are supported for the product and plan you would buy.
 
 ### Real limitations
 
-The product family has separate packages and usage limits. A Connections plan or price does not establish the cost of a broader setup with Unify or Engage. Ask for the projected bill using your expected visitors, events, sources, destinations, and product mix.
+**The product family has separate packages and usage limits.** A Connections plan or price does not establish the cost of a broader setup with Unify or Engage. Ask for the projected bill using your expected visitors, events, sources, destinations, and product mix.
 
 ### How it is priced
 
@@ -115,7 +121,7 @@ Amperity may be worth evaluating when a team needs to reconcile customer records
 
 ### Real limitations
 
-The pricing page does not give a dollar rate per Amp, so buyers need a quote based on their workloads. Amperity also advises budgeting for implementation, data engineering, training, and any required warehouse or cloud infrastructure.
+**The pricing page does not give a dollar rate per Amp, so buyers need a quote based on their workloads.** Amperity also advises budgeting for implementation, data engineering, training, and any required warehouse or cloud infrastructure.
 
 ### How it is priced
 
@@ -135,7 +141,7 @@ Amperity measures usage in Amps. Its [pricing page](https://amperity.com/pricing
 
 ### Real limitations
 
-The current platform page does not show a dollar price. Ask Rokt which features are included, what support applies, and how the quote scales with your usage.
+**The current platform page does not show a dollar price.** Ask Rokt which features are included, what support applies, and how the quote scales with your usage.
 
 ### How it is priced
 
@@ -171,7 +177,7 @@ Treasure AI may suit teams comparing a customer data platform with related engag
 
 ### Real limitations
 
-The pricing page describes tiers based on customer profiles or behavioral events but does not show dollar amounts. It also lists separate AI Suite licenses and usage-based credits. Confirm which capabilities and consumption assumptions apply to the quote.
+**The pricing page describes tiers based on customer profiles or behavioral events but does not show dollar amounts.** It also lists separate AI Suite licenses and usage-based credits. Confirm which capabilities and consumption assumptions apply to the quote.
 
 ### How it is priced
 
@@ -197,7 +203,7 @@ Hightouch describes its Composable CDP pricing as usage-based. The [pricing page
 
 ## How do you choose CDP software?
 
-Start with your data architecture and the people who will operate it. A packaged platform may provide more of the collection and profile workflow in the vendor product, but the exact scope varies. A composable approach uses the warehouse and connected tools, which places more responsibility on data modeling and operations.
+**Start with your data architecture and the people who will operate it.** A packaged platform may provide more of the collection and profile workflow in the vendor product, but the exact scope varies. A composable approach uses the warehouse and connected tools, which places more responsibility on data modeling and operations.
 
 If your team already has a data warehouse and engineering capacity, a composable approach may fit its existing operating model. It does not guarantee lower cost. Include warehouse use, transformation, activation, monitoring, and staff time in the total.
 

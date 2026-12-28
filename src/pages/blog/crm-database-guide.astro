@@ -74,15 +74,17 @@ const structuredData = {
 
     <article class="article prose">
       <div class="callout">
-      <p><strong>Practical takeaway:</strong> Treat the CRM database as an operational record system, not just a contact list. Define field ownership, relationships, access, duplicate handling, and maintenance before importing data. Test how the structure supports the reports and handoffs your team relies on, and document who corrects records when they drift.</p>
+      <p><strong>Practical takeaway:</strong> <strong>A CRM database stores related customer records that teams use for handoffs, reporting, and follow-up. Define field ownership, relationships, access, and duplicate handling before importing data. Test the structure against the reports and workflows your team needs, and document who investigates conflicting values or records that no longer match their source;</strong> <em>a shared database is not automatically accurate.</em></p>
       </div>
+      <p><strong>Worked example:</strong> Suppose a fictional team samples <strong>200 contact records</strong> and finds <strong>20</strong> without an account association. That is <strong>10%</strong> of the sample requiring investigation. I would check whether those contacts should have an account before treating every blank as an error.</p>
 
       <h2 id="what-is-crm-database">What is a CRM database?</h2>
       <p>A CRM database is a structured system for storing and managing customer information. Unlike a spreadsheet, which is essentially one flat table, a CRM database uses multiple related tables connected by unique identifiers. This structure lets a sales representative see a customer's account, all contacts at that company, every call and email logged, and every open opportunity, without duplicating information.</p>
       <p>The database is not just a storage container. It enforces rules about what data is required, how records relate to each other, and who can change what. When designed well, it becomes the single source of truth for customer data across sales, marketing, and service teams.</p>
 
       <h2 id="how-it-works">How a CRM database works</h2>
-      <p>A CRM database works on the relational model: data is stored in tables, and tables are linked by keys. Each row in a table is a record (for example, one customer or one phone call). Each column is a field (for example, email address or call date). A unique identifier, often called an ID, distinguishes each record so it can be referenced from other tables without ambiguity.</p>
+      <p>A CRM database works on the relational model: data is stored in tables, and tables are linked by keys. Each row in a table is a record (for example, one customer or one phone call).</p>
+      <p>Each column is a field (for example, email address or call date). A unique identifier, often called an ID, distinguishes each record so it can be referenced from other tables without ambiguity.</p>
       <p>For example, when a sales representative logs a call, the system creates a row in an activities table. That row references the contact ID, the account ID, and the user ID of the representative. A report can then join these tables to show all calls for a specific account, or all activities by a specific representative.</p>
       <p>This relational approach means information is stored once and referenced many times. If a customer changes their email address, updating it in one contact record propagates correctly everywhere that contact is referenced. It also means a single source of truth: everyone looks at the same record instead of maintaining personal copies.</p>
 
@@ -166,6 +168,7 @@ const structuredData = {
 
       <h2 id="security">Security and access</h2>
       <p>CRM databases contain sensitive customer information. Access should be controlled:</p>
+      <p>The <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> is a resource for discussing cybersecurity risk with your security team. It does not certify a particular database configuration.</p>
       <ul>
         <li><strong>Role-based access:</strong> Sales representatives see accounts and contacts in their territory; managers see the full pipeline; support sees cases.</li>
         <li><strong>Field-level security:</strong> Restrict sensitive fields such as compensation, payment details, or internal notes to specific roles.</li>

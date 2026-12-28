@@ -38,11 +38,11 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> Reverse ETL moves selected data from an analytical store into operational tools such as a CRM or email platform. A data clean room supports a controlled analysis involving data from different parties under defined controls. They are different jobs: start with the question and the parties involved, then map syncs, matching, failure handling, matching coverage, output limitations, privacy, and ownership before choosing any product.</p>
+  <p><strong>Practical takeaway:</strong> <strong>Reverse ETL moves selected analytical data into operational systems; a data clean room supports a controlled analysis involving data from different parties. Start with the decision and participants, then map matching, permissions, failure handling, output limits, and ownership. Evaluate each workflow against its own risks before choosing a product;</strong> <em>neither label guarantees privacy or accuracy.</em></p>
   </div>
   <h2 id="difference">How do reverse ETL and clean rooms differ?</h2>
  <p>Your data team has built a useful customer segment in a warehouse. The email team can't use it without downloading a spreadsheet, and the spreadsheet is out of date by the next campaign. That is a data delivery problem.</p>
- <p>A separate question might be whether two organizations can analyze a campaign using their respective datasets without freely sharing raw records. That is a collaboration problem. A clean room and reverse ETL are often discussed together, but they are not interchangeable.</p>
+ <p><strong>A separate question might be whether two organizations can analyze a campaign using their respective datasets without freely sharing raw records.</strong> That is a collaboration problem. A clean room and reverse ETL are often discussed together, but they are not interchangeable.</p>
  <p>Reverse ETL generally describes moving selected data from an analytical store into operational systems such as a CRM or marketing platform. A clean room provides controls around an agreed analysis involving data from different parties. Products differ in how they implement those ideas.</p>
  <p>Neither label guarantees that data is accurate, anonymous, or legally usable. A synced field can be wrong, and a clean room can still process sensitive information or produce revealing outputs. The relevant controls, contracts, and permissions depend on the specific design.</p>
  <p>Start with the question and the parties involved. If a team needs a current field in a CRM, map that sync. If two organizations need a joint measurement, define the analysis and what each may see. Don't buy one category of tool to solve an unrelated problem.</p>
@@ -58,7 +58,7 @@ const structuredData = {
  </table></div>
 
  <h2 id="reverse">When might reverse ETL be useful?</h2>
- <p>Consider it when an approved value in an analytical store needs to reach a system where someone takes action. A customer support team might need a verified account tier in its service tool; a marketing team might need a defined segment in an email platform.</p>
+ <p><strong>Consider it when an approved value in an analytical store needs to reach a system where someone takes action.</strong> A customer support team might need a verified account tier in its service tool; a marketing team might need a defined segment in an email platform.</p>
  <p>Check that the warehouse value is fit for the destination. An analytical field created for a quarterly report may be updated too slowly for a daily campaign. A modeled estimate may not be suitable for a decision that requires a confirmed fact.</p>
  <p>Define the destination behavior before creating the sync. Should the field update an existing CRM record, create a task, or populate a segment? What happens when the source value is blank, the record is missing, or the customer leaves the segment?</p>
  <p>Compare alternatives. A native integration may already support the field, or a small manual process may be adequate for an infrequent task. A dedicated sync tool adds value only if its reliability and operating model justify its cost and complexity.</p>
@@ -66,7 +66,7 @@ const structuredData = {
  <p>Ask who will use the field and whether they understand its limitations. A score labeled “likely to buy” can encourage overconfidence if its meaning, calculation date, and accuracy are hidden. Use descriptive names and provide context for estimates.</p>
 
  <h2 id="sync">How do you make a sync reliable?</h2>
- <p>Document the source table or model, field definitions, destination, matching key, update schedule, and owner. Include the expected delay and the action that depends on the data. A monthly planning field and a current suppression choice have different timing requirements.</p>
+ <p><strong>Document the source table or model, field definitions, destination, matching key, update schedule, and owner.</strong> Include the expected delay and the action that depends on the data. A monthly planning field and a current suppression choice have different timing requirements.</p>
  <p>Define matching and exceptions. An email address can change, a company domain can be shared, and a CRM may contain duplicates. Decide when an update can be automatic and when an uncertain match needs a person to review it.</p>
  <p>Specify the behavior for additions, changes, and removals. If a customer no longer meets a segment definition, should the destination remove them immediately, at the next scheduled sync, or after a review? Test the rule against the campaign's actual timing.</p>
  <p>Handle failures visibly. A temporary destination outage may support a controlled retry, while an invalid field value may need correction. Track queue age and failed records, alert an owner, and avoid sending the same update repeatedly without knowing whether the destination already applied it.</p>
@@ -97,7 +97,8 @@ const structuredData = {
  <p>Before sending, the operational system checks the relevant current status and communication rules. The team compares source and destination values and confirms that a removed customer leaves the segment. It records errors and reviews whether the message helped customers complete the task.</p>
  <p><strong>Project two: partner analysis.</strong> The same business and a media partner want to understand an agreed campaign outcome. They define the population, period, permitted inputs, output, and roles before selecting a collaboration environment.</p>
  <p>The analysts examine match coverage and whether the matched group differs from the wider population. The parties review query and output controls with their specialists. The report states the analysis method and limitations instead of describing an overlap as proof of campaign causation.</p>
- <p>For illustration, suppose an approved analysis finds a match for 400 of 1,000 distinct eligible records from one party. Coverage for that party is 40%, not 40% of both parties' combined audiences. Define the denominator and matching rules, investigate duplicates, and describe who may be missing before interpreting the result. Share counts only if the collaboration's output rules allow them.</p>
+ <p><strong>Worked example:</strong> Suppose an approved hypothetical analysis finds a match for <strong>400 of 1,000</strong> distinct eligible records from one party. Coverage for that party is <strong>40%</strong>, not 40% of both parties' combined audiences.</p>
+ <p>I would define the denominator and matching rules, investigate duplicates, and describe who may be missing before interpreting the result. Share counts only if the collaboration's output rules allow them.</p>
  <p>Both projects need governance, but they need different controls and owners. The first delivers a field to an operational system; the second supports a constrained analysis between parties. A product demonstration should address the actual project rather than using both labels as synonyms.</p>
 
  <h2 id="testing">How do you test the data and results?</h2>

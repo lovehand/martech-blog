@@ -34,17 +34,18 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> A consent management platform records visitors? choices and passes them to connected systems. Evaluate how it maps tags and purposes, handles regional rules, and stays current when vendors or tracking change. Confirm the design with privacy and legal advisers; a banner alone does not establish compliance.</p>
+  <p><strong>Practical takeaway:</strong> <strong>A consent management platform records choices about specified data uses and communicates them to connected systems. Map purposes, tags, destinations, and preference changes, then test what each system does after a visitor changes a choice. Assign an owner to review the setup as technologies change and involve appropriate legal advisers;</strong> <em>a banner alone does not establish compliance.</em></p>
   </div>
+  <p><strong>Worked example:</strong> Suppose a fictional team tests <strong>100 consent scenarios</strong> and finds <strong>5</strong> where a preference change did not reach a connected tag. That is <strong>5%</strong> needing investigation. I would trace the affected signal and repeat the test after the configuration is corrected.</p>
   <h2 id="definition">What is a consent management platform?</h2>
- <p>A consent management platform, or CMP, presents choices about specified data uses and communicates the recorded state to connected systems. Depending on the implementation, it can also help maintain records, manage vendor lists, and support later changes to a choice.</p>
+ <p><strong>A consent management platform, or CMP, presents choices about specified data uses and communicates the recorded state to connected systems.</strong> Depending on the implementation, it can also help maintain records, manage vendor lists, and support later changes to a choice.</p>
  <p>A banner is only the visible interface. The actual work includes identifying technologies, deciding which controls apply, configuring tags and server-side destinations, testing behavior, and keeping the setup current as the site changes.</p>
  <p>Products use the word “consent” in different ways. A cookie preference on a website is not necessarily the same thing as permission to send an email or text. Keep the purpose, channel, source, and applicable rule clear rather than copying one status into every system.</p>
  <p>Requirements differ by jurisdiction, technology, purpose, and relationship with the visitor. This article is a technical and operational evaluation guide, not legal advice. Work with qualified privacy and legal advisers to decide the correct design and obligations for your organization.</p>
  <p>For related measurement decisions, see my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a> and <a href="/blog/server-side-tagging-guide/">server-side tagging guide</a>. Moving a tag to a server doesn't remove the need to examine the data flow and applicable choices.</p>
 
  <h2 id="scope">What should you map before comparing platforms?</h2>
- <p>List your websites, apps, domains, and embedded experiences. Include regional sites, campaign landing pages, checkout pages, and properties maintained by agencies. A CMP on the main domain will not automatically govern a separate event site or app.</p>
+ <p><strong>List your websites, apps, domains, and embedded experiences.</strong> Include regional sites, campaign landing pages, checkout pages, and properties maintained by agencies. A CMP on the main domain will not automatically govern a separate event site or app.</p>
  <p>Inventory scripts, pixels, SDKs, cookies, local storage, server-side destinations, and third-party embeds. For each, record the owner, purpose, vendor, data sent, and where the technology runs. Ask engineering and marketing operations to verify the inventory together.</p>
  <p>Identify the decisions that must be supported. A visitor may accept or reject a category, change a previous choice, or arrive without a stored preference. The systems that rely on those states need an agreed response for each condition.</p>
  <p>Map the channels separately. Website storage preferences, email subscriptions, and SMS permissions may be collected and used in different ways. A preference center may connect them, but the team should not assume that a website banner establishes permission for every message.</p>
@@ -55,7 +56,7 @@ const structuredData = {
  <p>Explain the choices in language a visitor can understand. Describe the purpose of optional uses and provide a clear route to accept, reject, or manage them as appropriate to your legal assessment. Avoid labels that make a refusal hard to recognize.</p>
  <p>Review the interface for accessibility. Test keyboard operation, focus order, screen-reader labels, contrast, zoom, and mobile layouts. The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C accessibility resources</a> explain how to use WCAG guidance when evaluating web content.</p>
  <p>Do not rely only on a visual screenshot. A button can look available while being unreachable by keyboard, or an overlay can trap focus without a way out. Test the actual interaction with representative devices and assistive technology.</p>
- <p>Make it possible to revisit a choice through a discoverable control. A visitor who changes their mind should not need to clear their browser storage or search through a long policy to find the settings again.</p>
+ <p><strong>Make it possible to revisit a choice through a discoverable control.</strong> A visitor who changes their mind should not need to clear their browser storage or search through a long policy to find the settings again.</p>
  <p>Check how the interface behaves when scripts fail, a browser blocks storage, or a visitor has JavaScript disabled. Your team and advisers should define the appropriate fallback. A missing choice should not be silently treated as acceptance.</p>
  <p>Translations need review in context. A literal translation of a technical purpose may be difficult to understand, and a label that fits on desktop may be truncated on a smaller screen. Include language and layout checks in release testing.</p>
  <div class="table-wrap"><table>
@@ -69,7 +70,7 @@ const structuredData = {
  </table></div>
 
  <h2 id="implementation">How do choices reach the systems that use them?</h2>
- <p>For each tool, document which choice state controls it and how that state is passed. A CMP may provide an API or an integration with a tag manager, but your implementation must use it correctly.</p>
+ <p><strong>For each tool, document which choice state controls it and how that state is passed.</strong> A CMP may provide an API or an integration with a tag manager, but your implementation must use it correctly.</p>
  <p>Check the order of operations. If a tag fires before the consent state is available, a later update may not undo the initial request. Test the first page load as well as navigation after a choice has been saved.</p>
  <p>Review third-party embeds separately. A video, chat widget, or social plugin may make requests as soon as it loads. Consider a suitable placeholder or another approved approach, then test the actual requests rather than relying on the provider's label.</p>
  <p>Follow the data beyond the browser. A server-side tag, API integration, or offline import may have its own access to customer data and preference signals. The team needs an explicit rule for when a destination receives data and what happens if the signal is missing.</p>

@@ -35,7 +35,9 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-Customer data integration (CDI) connects records about the same people across systems such as a CRM, ecommerce platform, support desk, and data warehouse. This guide helps a marketing operations or data team plan a safe first integration across those systems. It covers field mapping, record matching, batch and event-driven approaches, failure handling, privacy, and pre-launch testing. It is broader than a CRM-only integration guide and does not define or replace a customer data platform.
+**Customer data integration connects records across systems such as a CRM, store, support desk, and warehouse. Plan the source, destination, field owner, and matching rules for a specific workflow. Test missing values, delayed updates, permissions, and recovery before relying on the combined information;** *a linked view is not automatically a correct one.*
+
+**Worked example:** Suppose a fictional team checks **1,000 customer updates** and finds **50** that did not reach their destination. That is **5%** needing investigation. I would reconcile the failures with the source and identify an owner for retries before expanding the integration.
 
 The checklists and scenarios are planning aids, not reported results from a tested customer integration.
 
@@ -69,13 +71,15 @@ Data warehouse (joined customer model)
 v
 Destinations: CRM, email platform, advertising tools, support tools, reports
 
-The direction and schedule depend on the workflow. A support agent may need order status within minutes; a monthly revenue report can wait for a nightly batch.
+**The direction and schedule depend on the workflow.** A support agent may need order status within minutes; a monthly revenue report can wait for a nightly batch.
 
 ### Hypothetical example (not a real customer result)
 
 Northlight Home Goods is a fictional retailer. Its teams want two things: support representatives should see a customer's recent orders on a case, and marketing should not send promotional emails to customers with an open support ticket.
 
-Northlight connects four systems: Shopify (orders and customers), Zendesk (tickets), Salesforce (accounts and contacts), and Snowflake (its data warehouse). The team documents each field, decides that Salesforce owns the account owner while Shopify owns order status, matches records by email address with a review step for ambiguous matches, and loads a nightly summary to Snowflake. Before going live, it tests with records that include missing emails, customers under two spellings, and events arriving out of order.
+Northlight connects four systems: Shopify (orders and customers), Zendesk (tickets), Salesforce (accounts and contacts), and Snowflake (its data warehouse). The team documents each field, decides that Salesforce owns the account owner while Shopify owns order status, matches records by email address with a review step for ambiguous matches, and loads a nightly summary to Snowflake.
+
+Before going live, it tests with records that include missing emails, customers under two spellings, and events arriving out of order.
 
 This example is hypothetical. It illustrates the planning steps, not a measured result, and no product has been tested in it.
 
@@ -106,17 +110,19 @@ Matching decides which incoming person, company, or transaction corresponds to a
 
 Separate exact matches from uncertain ones. A stable identifier may support an automatic update; a similar name might go to a review queue. If two records match the same input, do not silently select one without a rule the responsible team has approved.
 
-Record the source identifier alongside the destination identifier where appropriate. This helps trace an update back to its source, but it does not remove the need to handle merges, deleted records, changed identifiers, and legitimate duplicates.
+**Record the source identifier alongside the destination identifier where appropriate.** This helps trace an update back to its source, but it does not remove the need to handle merges, deleted records, changed identifiers, and legitimate duplicates.
 
-Agree who can merge duplicates and what happens to associations, activities, ownership, and communication choices. Test the consequences in a non-production environment when available. A merge that hides an unresolved preference conflict can cause more harm than a duplicate record waiting for review.
+**Agree who can merge duplicates and what happens to associations, activities, ownership, and communication choices.** Test the consequences in a non-production environment when available. A merge that hides an unresolved preference conflict can cause more harm than a duplicate record waiting for review.
 
 Plan for deletion and suppression as well as creation. If a record is deleted or restricted in the authoritative system, identify which connected systems need a corresponding action and how exceptions are handled. Retention and deletion rules depend on your policies and applicable requirements.
 
-Product documentation shows different approaches. [Twilio's Segment documentation](https://www.twilio.com/docs/segment/unify/identity-resolution) describes an Identity Graph that merges a customer's history across web, mobile, server, and third-party touchpoints into one profile, with customizable ID rules and merge protection. That behavior applies to Segment, not every matching tool. [AWS Entity Resolution documentation](https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html) describes rule-based and machine-learning matching for linking records across applications and data stores. That behavior applies to AWS, not the category.
+Product documentation shows different approaches. [Twilio's Segment documentation](https://www.twilio.com/docs/segment/unify/identity-resolution) describes an Identity Graph that merges a customer's history across web, mobile, server, and third-party touchpoints into one profile, with customizable ID rules and merge protection. That behavior applies to Segment, not every matching tool.
+
+[AWS Entity Resolution documentation](https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html) describes rule-based and machine-learning matching for linking records across applications and data stores. That behavior applies to AWS, not the category.
 
 ## Should you use batch or real-time integration?
 
-Batch integration moves data on a schedule, such as nightly, hourly, or after a warehouse job. Real-time or event-driven integration moves data when a change happens.
+**Batch integration moves data on a schedule, such as nightly, hourly, or after a warehouse job.** Real-time or event-driven integration moves data when a change happens.
 
 | Factor | Batch | Real-time / event-driven |
 |---|---|---|
@@ -126,11 +132,15 @@ Batch integration moves data on a schedule, such as nightly, hourly, or after a 
 | Failure handling | Failed batch reviewed on next run | Duplicate deliveries and out-of-order events must be handled |
 | Typical fit | Reporting, backfills, nightly list refreshes | Time-sensitive actions, such as suppressing a promotion after a support ticket |
 
-Neither is universally better. Batch is easier to govern and monitor, but a support agent seeing yesterday's order status may not be fast enough. Real-time supports time-sensitive actions, but it adds complexity: the same event can arrive twice, events can arrive out of order, and a failed destination can stall a queue. Test the complete path and define what happens when an update arrives late. Actual delay depends on the source, connection, processing, and destination.
+Neither is universally better. Batch is easier to govern and monitor, but a support agent seeing yesterday's order status may not be fast enough.
+
+Real-time supports time-sensitive actions, but it adds complexity: the same event can arrive twice, events can arrive out of order, and a failed destination can stall a queue. Test the complete path and define what happens when an update arrives late.
+
+Actual delay depends on the source, connection, processing, and destination.
 
 ## How should you handle failures, retries, and monitoring?
 
-Assign a named owner and a backup for every important connection. Document where to find run history, how to spot delayed or failed records, and who decides whether to retry, correct, or escalate. A log no one checks is not an operating process.
+**Assign a named owner and a backup for every important connection.** Document where to find run history, how to spot delayed or failed records, and who decides whether to retry, correct, or escalate. A log no one checks is not an operating process.
 
 Track signals that fit the workflow: recent successful runs, age of the oldest pending update, rejected records, and differences between source and destination. Set alerts based on the agreed tolerance; a nightly reporting feed and a time-sensitive customer request may need different thresholds.
 
@@ -144,7 +154,7 @@ Maintain a connection inventory: each connection, its owner, source and destinat
 
 ## What should you check for privacy and security?
 
-Identify the purpose and the minimum information needed before connecting a source. Data minimization means limiting personal data to what is needed for a stated purpose. Rules and obligations vary by location and use, so check current sources and involve qualified advisers.
+**Identify the purpose and the minimum information needed before connecting a source.** Data minimization means limiting personal data to what is needed for a stated purpose. Rules and obligations vary by location and use, so check current sources and involve qualified advisers.
 
 Map consent and preferences before data moves. Identify the authoritative source for each preference value, how quickly updates must arrive, and how to stop an older affirmative value from silently overwriting a newer restriction. Test that a preference change reaches every affected system.
 
@@ -156,7 +166,7 @@ Use encryption in transit and at rest where available, review vendor security do
 
 ## What should you test before launch?
 
-Use approved test data and a safe environment where possible. Include awkward cases: a contact with a missing email, a customer appearing under two spellings, an event arriving out of order, a status the destination does not accept.
+**Use approved test data and a safe environment where possible.** Include awkward cases: a contact with a missing email, a customer appearing under two spellings, an event arriving out of order, a status the destination does not accept.
 
 | # | Test | What to confirm |
 |---|---|---|
@@ -176,7 +186,11 @@ Stop and investigate discrepancies before enabling live updates, and assign some
 
 Treat launch as a controlled change to a business process, not just a connector setting. Name the business owner, technical operator, data steward, and backup contact. Record the workflow, fields, sources, destinations, update direction, expected freshness, matching rule, and failure route in one place the people involved can find.
 
-Start with a narrow scope. Choose one decision and a limited set of records, then test in a non-production environment when available. Before expanding, review the results with the team that will use them. If a support agent needs order status, ask them to confirm that the value is understandable and fresh enough for the conversation. A successful transfer is not useful if the receiving team cannot interpret it.
+Start with a narrow scope. Choose one decision and a limited set of records, then test in a non-production environment when available.
+
+**Before expanding, review the results with the team that will use them.** If a support agent needs order status, ask them to confirm that the value is understandable and fresh enough for the conversation.
+
+A successful transfer is not useful if the receiving team cannot interpret it.
 
 Agree on acceptance checks before enabling the live flow. These might include whether the source and destination identifiers are linked, whether required fields arrive, whether preferences are respected, and how quickly an exception becomes visible. Set thresholds based on the workflow rather than copying a generic service target. A monthly reporting table and an urgent customer request need different tolerances.
 

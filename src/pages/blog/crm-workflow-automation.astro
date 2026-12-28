@@ -36,7 +36,7 @@ const structuredData = {
     <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
-    <div class="callout"><p><strong>Start here:</strong> Describe the event, eligible records, action, owner, and exception path. A task appearing in the CRM is not the same as a person seeing it, completing it, or helping the customer.</p></div>
+    <div class="callout"><p><strong>Start here:</strong> <strong>CRM workflow automation uses a defined event and rules to perform an action such as creating a task or updating a record. Describe eligible records, the action, its owner, and the exception path before configuration. Test retries, notifications, and recovery, then review what happens when the surrounding process changes;</strong> <em>a created task is not necessarily seen or completed.</em></p></div>
     <p>A customer asks for a call, and a workflow creates a task. That seems useful until the assigned representative is away and nobody checks the queue. The automation performed its configured action, but the customer still has no response.</p>
     <p>Good automation design includes the people and decisions around the rule. It can reduce a repetitive step or make an exception easier to notice, but it does not guarantee a response, correct bad data, or remove the need for review.</p>
     <p>Use the <a href="/blog/crm-process/">CRM process guide</a> to define the handoff first. This guide focuses on implementing and maintaining an automated step; the <a href="/blog/crm-marketing-automation-integration/">CRM and marketing automation guide</a> addresses how those systems share information.</p>
@@ -58,7 +58,7 @@ const structuredData = {
 
     <h2 id="choose">Which CRM task should you automate first?</h2>
     <p>I start with a repeatable task whose owner and expected outcome are already agreed. If teams disagree about who should respond, resolve that decision before encoding the disagreement in a rule.</p>
-    <p>Choose a repeated, well-understood task with an identifiable owner and an observable result. A reminder for an approved handoff may be a reasonable first test. A complex sequence that changes ownership, edits records, and sends messages to thousands of customers is a harder place to learn.</p>
+    <p><strong>Choose a repeated, well-understood task with an identifiable owner and an observable result.</strong> A reminder for an approved handoff may be a reasonable first test. A complex sequence that changes ownership, edits records, and sends messages to thousands of customers is a harder place to learn.</p>
     <p>Ask the people doing the work what they currently check, which exceptions occur, and what happens when information is missing. If the task should be removed or simplified, that may be better than automating it. If teams disagree about who owns the next step, resolve that disagreement before creating the rule.</p>
     <p>Consider the consequences of a mistake. An internal reminder can still create duplicate work, but an incorrect customer-facing message or overwritten preference may be harder to undo. Start with a scope and approval process appropriate to the risk.</p>
     <p>Record a baseline where possible: how many eligible requests arrive, how long assignment takes, and how many need correction. If the data is incomplete, inspect a sample and state the limitation. Do not promise time savings or a payback period before measuring the work.</p>
@@ -76,23 +76,24 @@ const structuredData = {
     <p>Do not assume the deal record contains every detail needed for delivery. Test the handoff with the receiving team and provide a way to flag missing or conflicting information. If the automation creates a project in another tool, verify both the creation and the people who can access it.</p>
     <h3>Remind an account owner about a renewal</h3>
     <p>A reminder can bring an upcoming agreement to an owner's attention. The appropriate lead time depends on the contract and customer process, not a universal 90-day rule. Define what happens when the date is missing, changes, or no longer applies.</p>
-    <p>Check whether an existing task or conversation already covers the renewal. Repeated reminders should not create a growing pile of duplicate tasks or imply a customer has agreed to renew.</p>
+    <p><strong>Check whether an existing task or conversation already covers the renewal.</strong> Repeated reminders should not create a growing pile of duplicate tasks or imply a customer has agreed to renew.</p>
     <h3>Escalate an unresolved service request</h3>
     <p>A service team may use a rule to flag a request that has not received a defined response within its own target. Specify the start and stop events, business hours, exceptions, and escalation owner. A timer or alert does not itself resolve the issue.</p>
     <p>Sales and service workflows may legitimately interact, but the handoff and access rules must be explicit. A service issue might require an account owner to be informed without exposing all support details to every sales user.</p>
 
     <h2 id="design">How do you design a safe workflow?</h2>
-    <p>Write the rule in plain language before configuring it. Identify the record type, trigger, eligibility conditions, action, owner, timing, stop conditions, and fallback. Review the description with the person who performs the work and the person responsible for the system.</p>
+    <p><strong>Write the rule in plain language before configuring it.</strong> Identify the record type, trigger, eligibility conditions, action, owner, timing, stop conditions, and fallback. Review the description with the person who performs the work and the person responsible for the system.</p>
     <p>Distinguish a state from an event. “The deal is in proposal” describes a current state; “the deal moved into proposal” describes a transition. A builder may treat those differently when it starts, when a record changes, or when an existing record already meets a condition. Test the actual behavior.</p>
     <p>Decide whether records can enter again. <a href="https://knowledge.hubspot.com/workflows/set-your-workflow-enrollment-triggers">HubSpot's enrollment documentation</a>, updated September 4, 2026, describes default enrollment and separate re-enrollment settings for its workflows. Do not assume the same default in another product.</p>
-    <p>Identify the record used for each action. A contact, company, deal, and ticket may have different owners or multiple associations. If an action refers to an associated record, test what happens when there are none or several. A missing deal owner should not silently assign a task to an arbitrary person.</p>
-    <p>Define how the workflow handles duplicate events and retries. Where a repeated event should produce only one task, use the product's supported controls or an explicit check appropriate to the system. Test simultaneous or repeated submissions rather than assuming a single run.</p>
+    <p><strong>Identify the record used for each action.</strong> A contact, company, deal, and ticket may have different owners or multiple associations.</p>
+    <p>If an action refers to an associated record, test what happens when there are none or several. A missing deal owner should not silently assign a task to an arbitrary person.</p>
+    <p><strong>Define how the workflow handles duplicate events and retries.</strong> Where a repeated event should produce only one task, use the product's supported controls or an explicit check appropriate to the system. Test simultaneous or repeated submissions rather than assuming a single run.</p>
     <p>For field updates, agree on the authoritative source and whether an empty value may overwrite an existing one. Record who can change the rule and what happens if a field is renamed or removed. An automatic update can spread a wrong value quickly if no one monitors it.</p>
-    <p>Review access and sensitive information. A notification should contain only the context the recipient needs and is authorized to see. Confirm which service account or integration performs the action and how its permissions are maintained.</p>
+    <p><strong>Review access and sensitive information.</strong> A notification should contain only the context the recipient needs and is authorized to see. Confirm which service account or integration performs the action and how its permissions are maintained.</p>
 
     <h2 id="testing">What should you test before turning a workflow on?</h2>
-    <p>My pre-launch check includes a missing owner, a duplicate event, and a record that becomes ineligible. Use approved test records and verify the resulting task or message, not just the rule's success log.</p>
-    <p>Use approved test records or a safe environment when available. Start with a small, controlled scope and agree who can pause the workflow. A successful test of one ideal record is not enough to establish that every eligible record will be handled correctly.</p>
+    <p>My pre-launch check includes a missing owner, a duplicate event, and a record that becomes ineligible. Use approved test records and verify the resulting task or message as well as the rule's success log.</p>
+    <p><strong>Use approved test records or a safe environment when available.</strong> Start with a small, controlled scope and agree who can pause the workflow. A successful test of one ideal record is not enough to establish that every eligible record will be handled correctly.</p>
     <ol>
       <li><strong>Eligible and excluded records:</strong> Verify that the intended request enters and an internal test, unrelated record, or other excluded case does not.</li>
       <li><strong>Missing information:</strong> Test a record without an owner, a due date, or a required association. Confirm that it reaches the agreed exception path.</li>
@@ -121,8 +122,9 @@ const structuredData = {
 
     <h2 id="value">How do you measure automation value and cost?</h2>
     <p>Compare the same defined workflow before and after the change where practical. Measures might include assignment delay, tasks completed, exceptions, duplicate actions, and the time spent by staff on both normal work and corrections. Record changes in volume, staffing, or process that could affect the comparison.</p>
-    <p>For a hypothetical example, suppose a team measures 10 hours of weekly manual assignment and later estimates 6 hours under a new workflow, including exception review. The observed difference is 4 hours in that comparison; it is not automatically a cash saving or proof that automation caused all of the change.</p>
-    <p>Ask what happens to the recovered time. It may allow staff to do other work rather than reduce an expense. Avoid counting the same benefit twice as both saved labor cost and additional capacity. Include the time spent building, testing, monitoring, and maintaining the workflow.</p>
+    <p><strong>Worked example:</strong> Suppose a hypothetical team measures <strong>10 hours</strong> of weekly manual assignment and later estimates <strong>6 hours</strong> under a new workflow, including exception review. The difference is <strong>4 hours</strong>, or <strong>40%</strong> of the original time; it is not automatically a cash saving or proof that automation caused all of the change.</p>
+    <p>Ask what happens to the recovered time. It may allow staff to do other work rather than reduce an expense.</p>
+    <p>Avoid counting the same benefit twice as both saved labor cost and additional capacity. Include the time spent building, testing, monitoring, and maintaining the workflow.</p>
     <p>Costs can include a plan upgrade, integration usage, implementation, staff training, and support. Obtain current quotes and test the required features rather than relying on an old plan comparison. The <a href="/tools/crm-roi-calculator/">CRM ROI calculator</a> can organize your own incremental financial benefit and cost assumptions; it cannot establish that the automation caused the result.</p>
     <p>Review the outcome with users. If a workflow creates extra exceptions or no longer serves its purpose, revise or retire it. A smaller reliable process can be more useful than a larger collection of rules that nobody owns.</p>
 

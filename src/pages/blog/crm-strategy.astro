@@ -36,13 +36,15 @@ const structuredData = {
     <li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources</a></li>
   </ol></div></aside>
   <article class="article prose">
-    <div class="callout"><p><strong>Start here:</strong> Pick one customer relationship problem, identify who experiences it and who can change the process, and agree how you will know whether the change is useful. Configure software only after those decisions are clear enough to test.</p></div>
+    <div class="callout"><p><strong>Start here:</strong> <strong>A CRM strategy connects a customer relationship problem to the people, data, and decisions needed to address it. Pick one problem, identify who experiences it and who can change the process, and agree on a useful measure. Test a small change before expanding the workflow or configuring more software;</strong> <em>a strategy does not guarantee adoption or better customer outcomes.</em></p></div>
+    <p><strong>Worked example:</strong> Suppose a fictional team reviews <strong>100 customer handoffs</strong> and finds <strong>20</strong> missing an agreed detail. That is a <strong>20%</strong> incomplete share for this sample. Define completeness before comparing a later review, and investigate the reasons rather than assuming a tool caused the difference.</p>
     <p>Imagine a customer asking the same implementation question three times because the sales conversation never reached the delivery team. Buying another tool might not fix the problem. The teams first need to agree what information should be handed over, who receives it, and how a missed handoff is corrected.</p>
     <p>That agreement is part of a CRM strategy. A strategy does not promise that every relationship will improve or that users will adopt a particular tool. It gives the people responsible for customer work a way to make and revisit decisions together.</p>
     <p><a href="https://www.salesforce.com/crm/strategy/">Salesforce describes a CRM strategy</a> in terms of understanding customers and coordinating functions such as marketing, sales, service, and analytics. The approach below is a practical planning example, not a required framework or a claim that one vendor's software is necessary.</p>
 
     <h2 id="strategy">How do CRM strategy, process, and software differ?</h2>
-    <p>Strategy sets the direction and priorities. A process describes how people carry out the work. Software can store records and support the process, depending on its capabilities and configuration. The three inform one another, but a software feature is not itself a customer relationship goal.</p>
+    <p>Strategy sets the direction and priorities. A process describes how people carry out the work.</p>
+    <p>Software can store records and support the process, depending on its capabilities and configuration. The three inform one another, but a software feature is not itself a customer relationship goal.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Element</th><th scope="col">Question</th><th scope="col">Hypothetical example</th></tr></thead>
       <tbody>
@@ -80,7 +82,7 @@ const structuredData = {
 
     <h2 id="ownership">Who should own the strategy?</h2>
     <p>I name an accountable owner who can coordinate decisions and escalate disagreements. That person might be a founder, operations lead, <a href="/blog/crm-manager-role/">CRM manager</a>, or another role. Before you assign accountability, confirm the person has time, authority, and access to the stakeholders who must make the change.</p>
-    <p>Separate strategy ownership from ownership of each task. A sales lead may define a qualification handoff; a service lead may define support escalation; a system administrator may configure permissions. Data and privacy owners should be involved when decisions affect customer information.</p>
+    <p><strong>Separate strategy ownership from ownership of each task.</strong> A sales lead may define a qualification handoff; a service lead may define support escalation; a system administrator may configure permissions. Data and privacy owners should be involved when decisions affect customer information.</p>
     <p>Write down who can approve a change, who must be consulted, and who will maintain the resulting process. If sales and service disagree about the definition of an active customer, the strategy owner needs an agreed route to resolve the issue rather than choosing a field name and hoping the disagreement disappears.</p>
     <p>Frontline users should be able to report where the process is confusing or adds work without helping a customer. Give feedback a route to an owner and close the loop when a decision is made, including when a requested change cannot be adopted.</p>
 
@@ -90,6 +92,7 @@ const structuredData = {
     <p>For duplicate records, define how candidates are identified and who reviews uncertain cases. A shared email address or similar company name is not proof that two records should be merged. Test what a merge does to linked activities, ownership, and communication preferences before applying it broadly.</p>
     <p>Map the handoffs that support the chosen goal. For each one, record the trigger, receiving owner, minimum context, next action, and exception path. The <a href="/blog/crm-integration/">CRM integration guide</a> covers field ownership and failures when information moves between systems.</p>
     <p>Involve the appropriate privacy, security, and legal specialists in decisions about access, communication choices, retention, and deletion. A strategy document can record the agreed process, but it is not a substitute for advice on the requirements that apply to your organization.</p>
+    <p>The voluntary <a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a> helps organizations identify and manage privacy risk. Use it alongside, not instead of, advice about your obligations.</p>
 
     <h2 id="measures">Which metrics should a CRM strategy use?</h2>
     <p>I define each measure's population, time period, numerator, denominator, source, owner, and limitations before setting a target. Choose measures that evaluate the intended outcome and expose possible side effects; if the underlying records are incomplete, investigate that first rather than presenting a precise but unreliable baseline.</p>
@@ -103,7 +106,7 @@ const structuredData = {
         <tr><th scope="row">Data quality</th><td>Exceptions in fields needed for a specific workflow.</td><td>Fewer missing values do not prove the values are correct.</td></tr>
       </tbody>
     </table></div>
-    <p>Use a metric as a prompt to investigate, not as a diagnosis. A lower win rate may reflect a changed deal mix, inconsistent stage updates, or other factors. Customer usage or a health score can prompt a conversation but cannot establish that an individual will renew or leave.</p>
+    <p><strong>Use a metric as a prompt to investigate, not as a diagnosis.</strong> A lower win rate may reflect a changed deal mix, inconsistent stage updates, or other factors. Customer usage or a health score can prompt a conversation but cannot establish that an individual will renew or leave.</p>
     <p>The <a href="/blog/crm-analytics/">CRM analytics guide</a> explains closed-deal win rate, cohort conversion, forecast comparisons, and data-quality checks in more detail. If the question is investment return, use a baseline and the <a href="/tools/crm-roi-calculator/">CRM ROI calculator</a> with your own incremental cost and benefit assumptions.</p>
 
     <h2 id="plan">How do you build and implement a CRM strategy?</h2>
@@ -122,7 +125,7 @@ const structuredData = {
     <p>If changing systems is part of the strategy, budget for mapping, validation, cutover, rollback, and post-launch support. The <a href="/blog/crm-migration/">CRM migration checklist</a> explains why moving records and proving that people can use them are different tasks.</p>
 
     <h3>A CRM strategy planning template</h3>
-    <p>Use the prompts below to write a first version for one problem. Add links to the detailed process or report rather than copying sensitive customer information into a widely shared planning document.</p>
+    <p><strong>Use the prompts below to write a first version for one problem.</strong> Add links to the detailed process or report rather than copying sensitive customer information into a widely shared planning document.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Prompt</th><th scope="col">What to record</th></tr></thead>
       <tbody>
@@ -139,8 +142,8 @@ const structuredData = {
     <p>For example, the onboarding team in the earlier scenario might first define a complete handoff, then inspect a sample of current handoffs to establish a baseline. Its pilot could test whether the proposed summary is accurate and useful without assuming it caused a particular retention or revenue result.</p>
 
     <h2 id="review">How do you keep a CRM strategy useful?</h2>
-    <p>Keep a shared record of the problem, decisions, owners, definitions, and open issues. It can be short, provided the teams involved can find the detail they need. Link to the current process map, data definitions, and reports rather than maintaining conflicting copies in several places.</p>
-    <p>Review at a cadence suited to the decision. A new customer-facing handoff may need close attention during a pilot; a broader strategy may be reviewed less often. Also review when a product, sales motion, customer need, or data source changes enough to invalidate an assumption.</p>
+    <p><strong>Keep a shared record of the problem, decisions, owners, definitions, and open issues.</strong> It can be short, provided the teams involved can find the detail they need. Link to the current process map, data definitions, and reports rather than maintaining conflicting copies in several places.</p>
+    <p><strong>Review at a cadence suited to the decision.</strong> A new customer-facing handoff may need close attention during a pilot; a broader strategy may be reviewed less often. Also review when a product, sales motion, customer need, or data source changes enough to invalidate an assumption.</p>
     <p>When a metric definition changes, note the effective date and explain how the change affects comparison with earlier results. Do not postpone a necessary correction simply because a quarter is underway, but do not silently compare two different definitions as though they were the same.</p>
     <p>Look for unintended consequences. A faster response measure could encourage superficial replies; a required field could lead to fabricated values; an automated handoff could send sensitive notes to the wrong team. Test the customer and staff experience alongside the numerical outcome.</p>
     <p>At each review, decide what to continue, change, investigate, or stop. Assign an owner and date to the decision. A strategy remains a hypothesis about how the team can work better, and the evidence may support a different approach from the original plan.</p>

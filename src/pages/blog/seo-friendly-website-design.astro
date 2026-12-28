@@ -30,7 +30,7 @@ const structuredData = {
  <span class="eyebrow">Website planning</span>
  <h1>SEO-Friendly Website Design: Navigation and Launch Checks</h1>
     <ArticleByline structuredData={structuredData} />
- <p class="lead">{summary}</p>
+ <p class="lead">A redesign can improve the visuals and still orphan pages that bring readers from search. I map important URLs and journeys before changing navigation or templates. Plan for people, crawlers, and the migration path together.</p>
 
  </div></section>
  <div class="container article-layout">
@@ -60,6 +60,7 @@ const structuredData = {
  </tbody></table></div>
 
  <h2 id="navigation">Can readers and crawlers follow the navigation?</h2>
+ <p>I test important paths with ordinary links and without relying on a script-only click. Confirm that a reader can reach key guidance from the site and that a crawler can discover the same destination.</p>
  <p>Use links with meaningful destinations for navigation between pages. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">link best practices</a>, accessed December 5, explain that Google can generally parse links implemented as anchor elements with an <code>href</code>. A visual card that only responds to a script click may not provide the same discoverable link.</p>
  <p>Give links descriptive text. “Compare CRM plans” tells a visitor more than three identical “Learn more” links. The label should match the destination, whether it appears in a menu, a card, or the body of an article. Do not repeat a commercial phrase unnaturally in every link just because it is a target keyword.</p>
  <p>Check that menus work with a keyboard and that expanded items remain understandable to assistive technology. A page may be linked in the markup but still be hard for a person to reach if a menu closes unexpectedly or focus disappears. Test the actual interaction, not only the visual mockup.</p>
@@ -74,6 +75,7 @@ const structuredData = {
  <p>Include a clear owner for updates and a way to flag stale material. If a product name changes, the template may need to update several pages and structured data together. An editor should be able to correct the page without asking a developer to modify a hard-coded component for every ordinary change.</p>
 
  <h2 id="mobile">How should you design and test for mobile?</h2>
+ <p>My mobile review follows the actual reader task through menus, tables, forms, and focus states. Ask someone to complete that task on a narrow viewport before approving a layout based only on screenshots.</p>
  <p>Check that the full task works on a narrow screen, not merely that the page fits inside the viewport. Read the opening, open navigation, scroll a table, use the form, and follow the next link. A fixed banner or oversized illustration can cover the content even when the page technically adapts to the screen.</p>
  <p>Google's <a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing">mobile-first indexing guidance</a>, accessed December 5, says Google uses the mobile version of content for indexing and ranking and recommends responsive design as an easier pattern to implement and maintain. Responsive design is not itself a ranking guarantee.</p>
  <p>Check that important text, images, metadata, and links are present and usable on the mobile experience. If desktop and mobile versions differ, verify the intended content and indexing directives on both. Avoid requiring a click or swipe before primary content can load for a crawler; design the interaction so readers can still access the information.</p>
@@ -86,6 +88,7 @@ const structuredData = {
  <p>Design failure states. If a comparison table depends on an API, what does a visitor see when the request fails? If a route does not exist, does the server or application return an appropriate error rather than showing a generic success page? A recoverable experience helps people and makes diagnosis more straightforward.</p>
 
  <h2 id="urls">How should URLs and page moves be handled?</h2>
+ <p>I keep a route map for pages whose URL or purpose changes, including a tested redirect and destination. Before launch, compare the old and new paths and verify that valuable links still reach the intended answer.</p>
  <p>Use stable, understandable URLs and keep one clear preferred address for each intended page. A short descriptive path can help people recognize a destination, but changing a working URL solely to insert another keyword creates migration work without a guaranteed benefit.</p>
  <p>Before a redesign, map old URLs to their intended new destinations. Preserve a page at the same address where practical. When a move is necessary, use a suitable permanent redirect to an equivalent resource, update internal links and the sitemap, and test the final response. Do not send unrelated retired pages to the homepage just to eliminate errors.</p>
  <p>Check canonical and indexing signals on the final page. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">canonicalization guidance</a>, accessed December 5, describes redirects and canonical annotations as signals of a preferred URL. Google can select a different canonical, so inspect the actual result if there is a discrepancy.</p>

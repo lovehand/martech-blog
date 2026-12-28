@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import test from "node:test";
+import { parseFrontmatter } from "astro/markdown";
 
 const origin = "https://martech.blog";
 const dist = "dist";
@@ -67,4 +68,37 @@ test("sitemap and RSS cover published canonical content", () => {
   );
   assert.deepEqual([...items].sort(), editorial.sort(), "RSS differs from published editorial pages and tools");
   assert.equal(readFileSync("rss.xml", "utf8"), rss, "root RSS is not synced with the build");
+});
+
+test("published Markdown guides appear in discovery and have visible schema dates", () => {
+  const guides = readdirSync(join("src", "content", "blog")).filter((name) => name.endsWith(".md"));
+  assert.ok(guides.length > 0);
+  const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
+  const rss = readFileSync(join(dist, "rss.xml"), "utf8");
+  const hub = readFileSync(join(dist, "blog", "index.html"), "utf8");
+  const search = readFileSync(join(dist, "search", "index.html"), "utf8");
+  const author = readFileSync(join(dist, "author", "kurma-prasad", "index.html"), "utf8");
+  for (const guide of guides) {
+    const slug = guide.slice(0, -3);
+    const path = `/blog/${slug}/`;
+    const url = `${origin}${path}`;
+    const { frontmatter } = parseFrontmatter(readFileSync(join("src", "content", "blog", guide), "utf8"));
+    const { pubDate, updatedDate } = frontmatter;
+    assert.match(pubDate, /^\d{4}-\d{2}-\d{2}$/, path);
+    assert.match(updatedDate, /^\d{4}-\d{2}-\d{2}$/, path);
+    const page = readFileSync(join(dist, "blog", slug, "index.html"), "utf8");
+    const scripts = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(scripts.length, 1, path);
+    const graph = JSON.parse(scripts[0][1])["@graph"];
+    const article = graph.find((node) => node["@type"] === "Article");
+    assert.equal(article?.datePublished?.slice(0, 10), pubDate, path);
+    assert.equal(article?.dateModified?.slice(0, 10), updatedDate, path);
+    assert.ok(page.includes(`Published: <strong><time datetime="${pubDate}"`), path);
+    assert.ok(page.includes(`Last Updated: <strong><time datetime="${updatedDate}"`), path);
+    assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>${updatedDate}</lastmod>`), path);
+    const item = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].find((match) => match[1].includes(`<link>${url}</link>`));
+    assert.ok(item?.[1].includes(`<dcterms:modified>${updatedDate}</dcterms:modified>`), path);
+    for (const directory of [hub, search, author]) assert.ok(directory.includes(path), path);
+    assert.doesNotMatch(page, /This draft has substantial topic overlap|this draft focuses|before publishing another definition page/i);
+  }
 });

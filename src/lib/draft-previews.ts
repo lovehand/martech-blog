@@ -56,7 +56,21 @@ const sources: Record<DraftSection, Record<string, string>> = {
 
 const markdownRenderer = createSatteriMarkdownProcessor({ syntaxHighlight: false });
 const pageCache = new Map<DraftSection, Promise<DraftPreview[]>>();
-const publicationDate = "2026-12-23";
+const legacyPublicationDate = "2026-12-23";
+const publishedBlogSources = import.meta.glob<string>("../content/blog/*.md", {
+  eager: true,
+  query: "?raw",
+  import: "default"
+});
+const publishedBlogSlugs = new Set<string>();
+for (const [path, source] of Object.entries(publishedBlogSources)) {
+  const slug = path.match(/\/([^/]+)\.md$/)?.[1];
+  if (!slug || slug in sources.blog) {
+    throw new Error(`Invalid or duplicate published blog source: ${path}`);
+  }
+  sources.blog[slug] = source;
+  publishedBlogSlugs.add(slug);
+}
 const publicationReadySlugs = new Set([
   "composable-vs-packaged-cdp",
   "customer-data-integration",
@@ -82,6 +96,12 @@ function requiredString(data: Record<string, unknown>, key: string, slug: string
 function optionalString(data: Record<string, unknown>, key: string): string | undefined {
   const value = data[key];
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+function validDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().startsWith(value);
 }
 
 function removeSection(markdown: string, heading: string): { markdown: string; note?: string } {
@@ -173,14 +193,19 @@ async function buildDraftPreview(section: DraftSection, slug: string, source: st
   const description = requiredString(metadata, "meta_description", slug);
   const primaryKeyword = requiredString(metadata, "primary_keyword", slug);
   const canonical = requiredString(metadata, "planned_url", slug);
-  const draftUpdated = requiredString(metadata, "draft_updated", slug);
+  const isPublishedContent = section === "blog" && publishedBlogSlugs.has(slug);
+  const draftUpdated = requiredString(metadata, isPublishedContent ? "updatedDate" : "draft_updated", slug);
+  const publishedDate = isPublishedContent ? requiredString(metadata, "pubDate", slug) : legacyPublicationDate;
   const expectedPath = `/${section}/${slug}/`;
   const canonicalUrl = new URL(canonical);
   if (canonicalUrl.origin !== "https://martech.blog" || canonicalUrl.pathname !== expectedPath) {
     throw new Error(`Draft ${slug} must use canonical URL https://martech.blog${expectedPath}.`);
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(draftUpdated)) {
-    throw new Error(`Draft ${slug} has an invalid draft_updated date.`);
+  if (!validDate(draftUpdated)) {
+    throw new Error(`Draft ${slug} has an invalid update date.`);
+  }
+  if (isPublishedContent && (!validDate(publishedDate) || publishedDate > draftUpdated)) {
+    throw new Error(`Published article ${slug} has an invalid publication date.`);
   }
 
   const notes: string[] = [];
@@ -209,7 +234,7 @@ async function buildDraftPreview(section: DraftSection, slug: string, source: st
     optionalString(metadata, "publication_hold_reason") ??
     (optionalString(metadata, "editorial_status") === "hold" ? "This draft is on editorial hold." : undefined) ??
     extractHoldReason(preamble);
-  const publicationReady = publicationReadySlugs.has(slug);
+  const publicationReady = isPublishedContent || publicationReadySlugs.has(slug);
   if (publicationReady && publicationHoldReason) {
     throw new Error(`Draft ${slug} cannot be publication-ready while an editorial hold is present.`);
   }
@@ -221,7 +246,7 @@ async function buildDraftPreview(section: DraftSection, slug: string, source: st
     url: canonical,
     headline: h1,
     ...(!import.meta.env.DEV && publicationReady
-      ? { datePublished: publicationDate, dateModified: draftUpdated }
+      ? { datePublished: publishedDate, dateModified: draftUpdated }
       : {}),
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical }
   };

@@ -54,8 +54,10 @@ const structuredData = {
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <h2 id="verdict">Verdict: who should consider Twilio Segment Unify?</h2>
-      <div class="verdict-box"><dl><div class="verdict-box__item"><dt>Best suited for</dt><dd><p>Consider Segment Unify if you already use Segment to collect customer data across web, mobile, server, or partner sources. Twilio documents an identity graph, custom external IDs, account relationships, and configurable association rules.</p></dd></div><div class="verdict-box__item"><dt>Watch out for</dt><dd><p>Unify can provide an identity layer in a CDP. It is not a general-purpose deduplication service that works without integration.</p></dd></div></dl></div>
-      <p>Skip or delay evaluation if you have not confirmed the product package, cannot maintain event instrumentation, or need a simple match export rather than profile activation. Twilio’s documentation says Unify requires a Business-tier account and is included with Engage. A buyer should confirm current eligibility and pricing directly, along with limits, support, and data-processing terms.</p>
+      <div class="verdict-box"><dl><div class="verdict-box__item"><dt>Best suited for</dt><dd><p><strong>Consider Segment Unify if you already use Segment to collect customer data across web, mobile, server, or partner sources.</strong> Twilio documents an identity graph, custom external IDs, account relationships, and configurable association rules.</p></dd></div><div class="verdict-box__item"><dt>Watch out for</dt><dd><p>Unify can provide an identity layer in a CDP. It is not a general-purpose deduplication service that works without integration.</p></dd></div></dl></div>
+      <p><strong>Confirm the Segment Unify package, event instrumentation, and intended profile workflow before evaluating it.</strong> Skip or delay if you need a simple match export rather than profile activation. Twilio’s documentation says Unify requires a Business-tier account and is included with Engage.</p>
+      <p><em>Confirm current eligibility and pricing directly, along with limits, support, and data-processing terms.</em></p>
+      <p><strong>Worked example:</strong> A fictional team maps <strong>20 event sources</strong> and flags <strong>4</strong> with identifiers needing review. That is <strong>20%</strong> of the sources, not a product match-rate measurement.</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Decision point</th><th scope="col">What the documentation indicates</th><th scope="col">What to verify</th></tr></thead>
         <tbody>
@@ -68,26 +70,26 @@ const structuredData = {
       <p>For more options, compare <a href="/best-tools/identity-resolution-tools/">identity resolution tools</a> or read <a href="/comparisons/cdp-vs-identity-resolution-platforms/">CDP vs. identity resolution platforms</a>.</p>
 
       <h2 id="what-it-does">What does Segment Unify do?</h2>
-      <p>Twilio describes Segment Identity Resolution as a graph that combines customer activity into profiles. It can link web, mobile, server, and partner data. Documented identifiers include cookie IDs, device IDs, email, and custom external IDs. For B2B, Twilio documents relationships between users and accounts.</p>
+      <p><strong>Twilio describes Segment Identity Resolution as a graph that combines customer activity into profiles.</strong> It can link web, mobile, server, and partner data. Documented identifiers include cookie IDs, device IDs, email, and custom external IDs. For B2B, Twilio documents relationships between users and accounts.</p>
       <p>Stitching depends on the events and identifiers you send. Shared, stale, missing, or reused IDs can produce unintended links, so align instrumentation and ID meaning across teams.</p>
       <p>Twilio documents anonymous session stitching and a persistent ID across external IDs. Test how anonymous activity joins a signed-in profile and how conflicts can be inspected.</p>
       <p>A useful test follows one browser from an anonymous visit through sign-in and a later server event. Confirm which identifier is retained, whether event history joins as expected, and what happens if a second person uses the same device. Do not assume every session belongs to the most recent account.</p>
 
       <h2 id="identity-graph">How do identity rules and merge protection work?</h2>
-      <p>Segment documents customizable ID rules for selected external IDs. The rules can enforce uniqueness and define which identifiers and sources create associations. Twilio also describes merge protection that uses a priority trust algorithm to detect issues, including shared anonymous identifiers.</p>
+      <p><strong>Segment documents customizable ID rules for selected external IDs.</strong> The rules can enforce uniqueness and define which identifiers and sources create associations. Twilio also describes merge protection that uses a priority trust algorithm to detect issues, including shared anonymous identifiers.</p>
     <ReviewVisual slug="twilio-segment-unify" variant="features" />
       <p>Twilio says resolution treats identifiers such as userId, anonymousId, and groupId as case-insensitive. Test how that affects your data.</p>
       <p>Document authoritative IDs, ownership, and whether values can be shared or recycled. Test duplicates, case variants, household emails, and users linked to multiple accounts.</p>
       <p>Before activation, test how a mistaken merge affects history, audiences, and suppression. Confirm that a steward can inspect, correct, and trace the link downstream.</p>
 
       <h2 id="strengths">Potential strengths for an existing Segment customer</h2>
-      <p>Unify brings identity resolution into the same environment as Segment collection and activation. If sources already send consistent IDs, you may not need a separate matching pipeline. The benefit depends on your architecture and package; I have not measured time savings.</p>
+      <p><strong>Unify brings identity resolution into the same environment as Segment collection and activation.</strong> If sources already send consistent IDs, you may not need a separate matching pipeline. The benefit depends on your architecture and package; I have not measured time savings.</p>
       <p>Custom IDs and documented user-account relationships may suit B2B teams. Confirm how account events are represented and whether required reports and destinations consume them.</p>
       <p>For B2B, document whether the resolved entity is a person, a buying group, or an account. Test users who change employers, belong to more than one account, or share an account identifier; a user-to-account edge should not silently turn into a person merge.</p>
       <p><strong>Best for:</strong> Segment customers with a defined need to unify event histories and activate governed profiles. <strong>Skip if:</strong> Your team does not use Segment meaningfully, or another system already owns identity and activation with no demonstrated gap.</p>
 
       <h2 id="limitations">Limitations and questions to resolve</h2>
-      <p>Unify is not documented as an entry-level feature in every Segment package. Twilio says it requires a Business-tier account and is included with Engage. Its CDP pricing page directs buyers to sales.</p>
+      <p><strong>Unify is not documented as an entry-level feature in every Segment package.</strong> Twilio says it requires a Business-tier account and is included with Engage. Its CDP pricing page directs buyers to sales.</p>
       <p>Ask which plan includes each function. Check whether profile access, destinations, and support are scoped separately.</p>
       <p>Comparing a warehouse-oriented approach? See <a href="/comparisons/segment-vs-rudderstack/">Segment vs RudderStack</a> for plan and data architecture questions.</p>
       <p>For another comparison, see <a href="/comparisons/segment-vs-mparticle/">Segment vs mParticle</a> on inputs, identity, and audience workflows.</p>

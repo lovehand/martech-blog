@@ -54,7 +54,8 @@ const structuredData = {
     <ArticleToc items={tocItems} />
     <article class="article prose">
       <h2 id="verdict">Verdict: who should consider Amperity?</h2>
-      <div class="verdict-box"><dl><div class="verdict-box__item"><dt>Best suited for</dt><dd><p>Consider Amperity if your team needs to connect customer records and monitor changes to the identity graph. Amperity says Stitch compares records, forms identity groups, and assigns an ID to each profile. Its documentation treats matching and graph review as ongoing work.</p></dd></div><div class="verdict-box__item"><dt>Watch out for</dt><dd><p>Skip or defer it for occasional deduplication or data too small to justify a dedicated platform. Also consider whether someone can own the rules and corrections. Your team must decide what matches, review exceptions, and keep systems aligned.</p></dd></div></dl></div>
+      <div class="verdict-box"><dl><div class="verdict-box__item"><dt>Best suited for</dt><dd><p><strong>Consider Amperity if your team needs to connect customer records and monitor changes to the identity graph.</strong> Amperity says Stitch compares records, forms identity groups, and assigns an ID to each profile. Its documentation treats matching and graph review as ongoing work.</p></dd></div><div class="verdict-box__item"><dt>Watch out for</dt><dd><p>Skip or defer it for occasional deduplication or data too small to justify a dedicated platform. Also consider whether someone can own the rules and corrections. <em>Your team must decide what matches, review exceptions, and keep systems aligned.</em></p></dd></div></dl></div>
+      <p><strong>Worked example:</strong> A fictional team reviews <strong>100 record groups</strong> and flags <strong>10</strong> for a steward. That is <strong>10%</strong> of the groups reviewed, not a claim about Amperity's matching accuracy.</p>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Decision point</th><th scope="col">What Amperity documents</th><th scope="col">What to verify</th></tr></thead>
         <tbody>
@@ -68,25 +69,25 @@ const structuredData = {
 
       <h2 id="stitch">What does Amperity Stitch do?</h2>
       <p>Amperity says Stitch performs identity resolution. It compares records from multiple sources and groups those that belong together. Stitch creates profiles and assigns each an Amperity ID within the identity graph.</p>
-      <p>The distinction between a source record and a profile matters. A profile is a resolved view built from source information; it should not erase the original record or its provenance. Ask how source fields are retained, which values are selected when systems disagree, and how the profile can be traced to the data that contributed to it.</p>
+      <p>The distinction between a source record and a profile matters. <strong>A profile is a resolved view built from source information; it should not erase the original record or its provenance.</strong> Ask how source fields are retained, which values are selected when systems disagree, and how the profile can be traced to the data that contributed to it.</p>
       <p>Amperity documents adaptive identity and real-time recognition alongside full Stitch runs. Confirm the cadence, architecture, and availability of those workflows in your proposed package.</p>
       <p>A resolved profile can support campaign segmentation, customer analysis, or connecting records across operational systems. It does not by itself establish the right to use each source for every purpose. Keep consent, suppression, access, and retention decisions in the systems and processes responsible for them.</p>
 
       <h2 id="matching">How does Stitch combine matching strategies?</h2>
       <p>Amperity documents deterministic, probabilistic, and transitive matching. Its Rules Editor sets the order of matching strategies and scores pairs when a rule matches. Exact matches may receive minimum or maximum scores; fuzzy matches receive similarity scores.</p>
     <ReviewVisual slug="amperity" variant="features" />
-      <p>Transitive connections may also contribute to the identity graph. Test how each strategy affects your records.</p>
+      <p><strong>Transitive connections may also contribute to the identity graph.</strong> Test how each strategy affects your records.</p>
       <p>Hybrid rules may help when identifiers vary, but results depend on data and configuration. Similar names or shared phones can still connect different people.</p>
       <p>Ask how scores are calculated and validated on comparable data. Do not treat them as probability percentages without calibration evidence.</p>
       <p>Rules should include conditions for separating records as well as joining them. A shared email, reused phone, or household address might indicate several people, not a single customer. Check whether a steward can identify and correct such cases and whether the system learns from or preserves that correction.</p>
 
       <h2 id="stewardship">Can teams inspect identity graph changes?</h2>
-      <p>Amperity documents a Summary tab for profile counts, the last full Stitch run, and identity changes over time. It also shows matching-strategy percentages and profile complexity based on record counts. The graph tracks added, deleted, merged, recognized, split, and unchanged identities over 90 days.</p>
+      <p><strong>Amperity documents a Summary tab for profile counts, the last full Stitch run, and identity changes over time.</strong> It also shows matching-strategy percentages and profile complexity based on record counts. The graph tracks added, deleted, merged, recognized, split, and unchanged identities over 90 days.</p>
       <p>These details can help a team understand that a profile is not static. A new source import may add records; additional evidence may merge profiles; a shared identifier may lead to a split. The reporting surface matters because a mistaken merge can affect campaign eligibility, customer analysis, or a downstream support workflow.</p>
       <p>Still, a dashboard is not an operating process. Define who reviews unusual changes, what volume triggers investigation, and how to halt activation if the graph shifts unexpectedly. Ask whether change history can be exported for audits and whether corrections can be followed to every destination where profile data was sent.</p>
 
       <h2 id="strengths">Potential strengths for customer-data teams</h2>
-      <p>Stitch may fit teams that want to combine several matching strategies rather than choose only exact matching. Configurable rule hierarchy gives buyers a concrete area to inspect with data stewards: what evidence is strong, which combinations are allowed, and how ambiguity is handled.</p>
+      <p><strong>Stitch may fit teams that want to combine several matching strategies rather than choose only exact matching.</strong> Configurable rule hierarchy gives buyers a concrete area to inspect with data stewards: what evidence is strong, which combinations are allowed, and how ambiguity is handled.</p>
       <p>The visibility Amperity documents around merges, splits, additions, and recognition is another potential advantage for ongoing profile management. A team can ask not just “how many profiles exist?” but “how have identities changed?” That may support a better review habit if staff have access to the relevant evidence and a defined response.</p>
       <p><strong>Best for:</strong> Retail, consumer, or other customer-data teams that need configurable resolution and ongoing stewardship. <strong>Skip if:</strong> You have only a small one-time deduplication need, need a service to match non-customer business entities, or lack an owner for data quality and downstream identity corrections.</p>
 

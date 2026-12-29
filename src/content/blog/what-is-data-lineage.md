@@ -28,11 +28,11 @@ sources_checked:
 
 **Data lineage records where data comes from, how it changes, and where it goes, connecting source systems, processing steps, and downstream outputs so teams can investigate a reported number, understand a handoff, or assess the possible impact of a change.** A lineage diagram is useful only when its coverage and update history reflect the actual workflow.
 
-I start with a decision someone depends on, such as a lead-routing rule or campaign report. If the team cannot trace the fields that drive that decision, a successful pipeline run can still produce a misleading result.
+I start with a decision someone depends on, such as a lead-routing rule or campaign report. *If the team cannot trace the fields that drive that decision, a successful pipeline run can still produce a misleading result.*
 
 ## How does data lineage work?
 
-Lineage connects an input to an output through one or more processing steps. A source may be a CRM field, a form submission, or an event stream.
+**Lineage connects an input to an output through one or more processing steps.** A source may be a CRM field, a form submission, or an event stream.
 
 A process might normalize the values, apply a filter, join records, or aggregate them into a report. A destination might be a warehouse table, dashboard, or marketing audience.
 
@@ -45,9 +45,9 @@ A process might normalize the values, apply a filter, join records, or aggregate
 
 Google Cloud describes lineage using processes, runs, events, and linked data assets in its [lineage documentation](https://docs.cloud.google.com/knowledge-catalog/docs/about-data-lineage), checked December 29, 2026. Its supported integrations and coverage are product-specific. Your environment may contain systems whose transformations need separate instrumentation or manual documentation.
 
-The map can be read in both directions. Starting from a dashboard metric and tracing backward is useful when a number changes unexpectedly. Starting from a source field and tracing forward helps identify which reports or campaigns might be affected before the field is changed.
+**The map can be read in both directions.** **Starting from a dashboard metric and tracing backward is useful when a number changes unexpectedly.** **Starting from a source field and tracing forward helps identify which reports or campaigns might be affected before the field is changed.**
 
-An arrow in a diagram does not prove that the values are correct. It describes a **recorded dependency**. *A recorded dependency is not a quality check*; you still need agreed definitions and an owner who can investigate an error.
+*An arrow in a diagram does not prove that the values are correct.* It describes a **recorded dependency**. *A recorded dependency is not a quality check*; you still need agreed definitions and an owner who can investigate an error.
 
 [NIST's guide to protecting personally identifiable information](https://csrc.nist.gov/pubs/sp/800/122/final) can inform safeguards when lineage records include sensitive sample values or identifiers. Limit access to the information the investigation actually needs.
 

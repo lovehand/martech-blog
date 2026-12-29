@@ -32,9 +32,9 @@ I start with the action a team wants to take and trace the data back to its sour
 
 ## What counts as first-party data?
 
-Examples can include information submitted through a company's form, an order in its store, a support interaction, or events collected through its site or app. The organization collecting the data and the context of collection matter. Labels alone do not describe the legal basis, quality, or permitted use.
+Examples can include information submitted through a company's form, an order in its store, a support interaction, or events collected through its site or app. The organization collecting the data and the context of collection matter. *Labels alone do not describe the legal basis, quality, or permitted use.*
 
-A CRM may contain directly collected information and data acquired from an outside provider. A customer data platform may combine records from several sources. Classify data at the source and field level where practical rather than calling an entire system first-party.
+**A CRM may contain directly collected information and data acquired from an outside provider.** A customer data platform may combine records from several sources. **Classify data at the source and field level where practical rather than calling an entire system first-party.**
 
 **Worked example (hypothetical):** Of **1,000 records** considered for an export, **120** have opted out and **80** have unresolved preferences. If those groups do not overlap and all other eligibility requirements are satisfied, **800 records** remain for the proposed use: 1,000 − 120 − 80. The excluded share is **20%**; review the rules before sending.
 
@@ -42,7 +42,7 @@ The [customer data management guide](/blog/customer-data-management/) covers the
 
 ## How do first-party, second-party, and third-party data differ?
 
-These labels generally describe the relationship between the collector and the organization using the information. Commercial use of the terms varies, so inspect the actual source and terms rather than relying on a sales label.
+**These labels generally describe the relationship between the collector and the organization using the information.** Commercial use of the terms varies, so inspect the actual source and terms rather than relying on a sales label.
 
 | Category | Typical description | Question to ask |
 |---|---|---|
@@ -59,7 +59,7 @@ Forms can capture contact details, account context, and stated preferences. Purc
 
 A website or app can record events, subject to the applicable rules and settings. Sales teams can add notes or CRM fields based on direct conversations.
 
-Each source has limitations. A form may contain an outdated job title; a shared device can make a behavioral event ambiguous; a sales note may not be structured for automated use. Preserve the source and time of collection so a later team can interpret the record.
+*Each source has limitations.* A form may contain an outdated job title; a shared device can make a behavioral event ambiguous; a sales note may not be structured for automated use. Preserve the source and time of collection so a later team can interpret the record.
 
 I check whether a CRM field came from a person, a sales representative, an integration, or an enrichment provider before using it as a targeting rule. You should also identify which system can change that value and how conflicts are resolved. The [customer data integration guide](/blog/customer-data-integration/) explains the handoffs involved.
 

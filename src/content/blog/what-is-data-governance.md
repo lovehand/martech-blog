@@ -33,13 +33,13 @@ In marketing operations, I start by asking who can approve a definition, correct
 
 ## What does data governance cover?
 
-Governance can include data ownership, definitions, quality expectations, access approval, privacy, security classification, retention, lineage, change management, and issue resolution. The scope should reflect the organization’s risk and use cases rather than trying to govern every field with the same level of ceremony.
+Governance can include data ownership, definitions, quality expectations, access approval, privacy, security classification, retention, lineage, change management, and issue resolution. *The scope should reflect the organization’s risk and use cases rather than trying to govern every field with the same level of ceremony.*
 
 NIST’s [Data Governance and Management Profile project](https://www.nist.gov/privacy-framework/new-projects/data-governance-and-management-profile) describes work to connect data governance and management priorities with NIST frameworks. Its [concept paper](https://www.nist.gov/document/dgm-profile-concept-paper) is a proposal and discussion document, not a final standard or a legal checklist. NIST’s [Privacy Framework](https://www.nist.gov/privacy-framework) is a separate resource for managing privacy risk.
 
 ## How is data governance different from data management?
 
-Governance defines decision rights, policies, and accountability. Data management performs the work of collecting, organizing, securing, integrating, and maintaining data. Governance guides that work and sets the controls; management implements them.
+**Governance defines decision rights, policies, and accountability.** **Data management performs the work of collecting, organizing, securing, integrating, and maintaining data.** **Governance guides that work and sets the controls; management implements them.**
 
 | Area | Governance question | Management activity |
 |---|---|---|
@@ -57,7 +57,7 @@ Assign roles according to the decision. A data owner can be accountable for a do
 
 Engineering or platform teams implement systems and controls. Security and privacy specialists advise on risk and obligations. Business users explain the decision context and validate the meaning.
 
-Names and job titles differ across organizations. The important point is to identify who can approve a definition, who maintains it, who enforces it, and where a conflict is escalated. Avoid assigning one central team responsibility for every source if it cannot understand or maintain the business context.
+*Names and job titles differ across organizations.* The important point is to identify who can approve a definition, who maintains it, who enforces it, and where a conflict is escalated. Avoid assigning one central team responsibility for every source if it cannot understand or maintain the business context.
 
 For customer records, ownership crosses marketing, sales, and customer operations. The [customer data management guide](/blog/customer-data-management/) covers data quality and ownership in that setting. For data that moves to marketing tools, the guides to [customer data integration](/blog/customer-data-integration/) and [reverse ETL and data clean rooms](/blog/reverse-etl-and-data-clean-rooms/) show where governance decisions need to reach technical workflows.
 

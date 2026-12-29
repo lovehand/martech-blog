@@ -69,15 +69,15 @@ Legal examples rely on published official guidance and vary by jurisdiction; thi
 
 **An email program starts with a clear audience and purpose, then uses a suitable list, message, and measurement plan.** The exact process depends on whether the email is a newsletter, promotion, customer update, or another type of communication.
 
-List building records how an address was collected and what the person was told. A signup form, event registration, or customer relationship does not automatically permit every kind of follow-up. Check the rules that apply to the recipient, message, and location before sending.
+**List building records how an address was collected and what the person was told.** *A signup form, event registration, or customer relationship does not automatically permit every kind of follow-up.* Check the rules that apply to the recipient, message, and location before sending.
 
-Segmentation groups people when a real difference changes the message. For example, a new subscriber may need an introduction while a current customer may need a product update. A segment is useful only if the underlying data is accurate and its use is appropriate.
+**Segmentation groups people when a real difference changes the message.** For example, a new subscriber may need an introduction while a current customer may need a product update. A segment is useful only if the underlying data is accurate and its use is appropriate.
 
 Before sending, check the audience, content, links, sender identity, and unsubscribe or preference path. The email service handles parts of delivery and reporting, but the sender remains responsible for the choices and data it supplies.
 
 Analysis compares results with the message's purpose. Clicks or completed actions may help answer some questions; opens are an imperfect signal because privacy features can load remote content without a person reading the message.
 
-List quality and message relevance matter, but list size alone does not predict results. Keep records current, honor preferences, and avoid sending to addresses that should be suppressed.
+*List quality and message relevance matter, but list size alone does not predict results.* Keep records current, honor preferences, and avoid sending to addresses that should be suppressed.
 
 ## What does an email program need to do?
 

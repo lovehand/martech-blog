@@ -34,19 +34,19 @@ The operational question I use is: for a specific request, what was eligible, wh
 
 ## How does an ad server choose an ad?
 
-An ad request carries information about the placement and context. The server evaluates eligible campaigns or line items, applies targeting and delivery constraints, selects a creative or demand source, and returns an ad response. The exact sequence depends on the product, configuration, auction setup, and integrations.
+**An ad request carries information about the placement and context.** **The server evaluates eligible campaigns or line items, applies targeting and delivery constraints, selects a creative or demand source, and returns an ad response.** *The exact sequence depends on the product, configuration, auction setup, and integrations.*
 
 Google’s [Ad Manager ad selection white paper](https://support.google.com/admanager/answer/1143651?hl=en) describes its system’s matching and allocation process. Its [line item types and priorities](https://support.google.com/admanager/answer/177279?hl=en) explain how configured priorities guide selection. Those rules are specific to Google Ad Manager; do not assume another platform uses the same hierarchy.
 
-Eligibility and selection are different. A campaign may match targeting but not win because of delivery goals, priority, price, or another rule. Keep enough logs and configuration history to explain both.
+*Eligibility and selection are different.* A campaign may match targeting but not win because of delivery goals, priority, price, or another rule. Keep enough logs and configuration history to explain both.
 
 **Worked example (hypothetical):** Of **10,000 ad requests**, suppose **6,000** meet a campaign's targeting rules and **2,000** are selected for it. The campaign wins **one-third** of its eligible requests (2,000 ÷ 6,000); the other **4,000** require investigation, not an assumption that targeting failed. Selection is separate from rendering and viewability.
 
 ## What is the difference between an ad server, DSP, and SSP?
 
-An ad server manages or delivers ads against inventory and campaign rules. A demand-side platform (DSP) helps buyers evaluate and bid on inventory.
+**An ad server manages or delivers ads against inventory and campaign rules.** A demand-side platform (DSP) helps buyers evaluate and bid on inventory.
 
-A supply-side platform (SSP) helps publishers offer inventory to demand sources. In programmatic transactions, these systems may exchange bid requests and responses through standards and integrations.
+**A supply-side platform (SSP) helps publishers offer inventory to demand sources.** In programmatic transactions, these systems may exchange bid requests and responses through standards and integrations.
 
 | System | Typical participant | Main task |
 |---|---|---|

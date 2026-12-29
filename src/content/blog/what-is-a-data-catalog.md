@@ -29,11 +29,11 @@ sources_checked:
 
 **A data catalog is a searchable inventory of data assets and the metadata people need to understand them, such as a dataset's location, owner, business meaning, structure, freshness, and permitted use, so a potential consumer can find and assess the right data.** A catalog supports discovery; it does not, by itself, make data accurate, safe, or accessible.
 
-The practical test is whether a person can find a dataset, judge whether it fits a question, and reach the right owner before using it. If the entry is stale or lacks context, search alone will not create trust.
+The practical test is whether a person can find a dataset, judge whether it fits a question, and reach the right owner before using it. *If the entry is stale or lacks context, search alone will not create trust.*
 
 ## What information belongs in a data catalog?
 
-Catalogs commonly collect technical metadata such as schemas, columns, formats, and source locations. They may also hold business descriptions, owners, classifications, lineage, usage notes, quality signals, and links to policies. The scope differs by product and deployment.
+**Catalogs commonly collect technical metadata such as schemas, columns, formats, and source locations.** They may also hold business descriptions, owners, classifications, lineage, usage notes, quality signals, and links to policies. *The scope differs by product and deployment.*
 
 I start with the fields a consumer needs to make a safe decision: what the dataset represents, when it was refreshed, who owns it, how sensitive it is, and which limitations matter. A long glossary is less useful than a concise entry that answers those questions consistently.
 
@@ -51,7 +51,7 @@ AWS describes its [Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg
 
 ## How does a catalog differ from a data dictionary or warehouse?
 
-A data dictionary usually describes fields, definitions, and types. A catalog can include a dictionary while also helping users find assets, inspect ownership, and follow relationships. A warehouse stores data for analysis; a catalog describes assets and may point to them, but does not replace storage or modeling.
+**A data dictionary usually describes fields, definitions, and types.** **A catalog can include a dictionary while also helping users find assets, inspect ownership, and follow relationships.** A warehouse stores data for analysis; a catalog describes assets and may point to them, but does not replace storage or modeling.
 
 The boundaries vary. Some platforms combine cataloging with lineage, quality checks, access workflows, or governance. Other teams assemble these functions from separate systems.
 
@@ -61,7 +61,7 @@ For a customer-record use case, a catalog entry should distinguish a raw source 
 
 ## How does a data catalog work?
 
-A catalog connects to data sources or receives metadata from other tools. It can collect technical details automatically, then let owners add business meaning. Users search or browse entries, request access if needed, and follow links to the data or its documentation.
+**A catalog connects to data sources or receives metadata from other tools.** It can collect technical details automatically, then let owners add business meaning. Users search or browse entries, request access if needed, and follow links to the data or its documentation.
 
 The process needs maintenance. A crawler can detect a schema change, but it cannot reliably decide what that field means to finance or marketing. A pipeline can emit a freshness timestamp, but a team still has to agree what “current enough” means for a report.
 

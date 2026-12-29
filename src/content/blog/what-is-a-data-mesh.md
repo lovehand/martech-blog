@@ -32,13 +32,13 @@ My first question is not “Which mesh platform should the organization buy?” 
 
 ## What are the core principles of a data mesh?
 
-The term is commonly associated with domain-oriented ownership, data treated as a product, a self-service data platform, and federated computational governance. The principles work as a set: teams own data close to its source, make it usable for others, use shared infrastructure, and follow enforceable common rules.
+**The term is commonly associated with domain-oriented ownership, data treated as a product, a self-service data platform, and federated computational governance.** The principles work as a set: teams own data close to its source, make it usable for others, use shared infrastructure, and follow enforceable common rules.
 
 Martin Fowler’s [data mesh principles](https://martinfowler.com/articles/data-mesh-principles.html) describe the approach and its evolution. AWS’s [data mesh architecture guidance](https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/data-mesh.html) discusses the roles and design in its own cloud context. Neither turns the pattern into a universal blueprint.
 
 ## How is a data mesh different from a data lake or warehouse?
 
-A lake or warehouse describes a data platform or storage/processing pattern. A data mesh describes who owns data products and how they are governed and shared. An organization can use a lake, warehouse, or several platforms as part of a mesh, but changing storage alone does not create domain ownership.
+**A lake or warehouse describes a data platform or storage/processing pattern.** **A data mesh describes who owns data products and how they are governed and shared.** *An organization can use a lake, warehouse, or several platforms as part of a mesh, but changing storage alone does not create domain ownership.*
 
 | Approach | Main question | What it does not guarantee |
 |---|---|---|
@@ -54,7 +54,7 @@ A data product has a defined consumer, purpose, owner, interface, and service ex
 
 **Worked example (hypothetical):** Suppose **12 data products** are published across three domains, but **3** lack an identified support owner. Owner coverage is **75%** (9 ÷ 12), and consumers have no clear escalation path for the remaining products. Assign the missing owners and test the support process before expanding.
 
-I would not call a table a product just because a domain team created it. A product needs a consumer who can use it without repeatedly asking its author to explain undocumented columns. It also needs a support path when a schema changes or a refresh fails.
+*I would not call a table a product just because a domain team created it.* A product needs a consumer who can use it without repeatedly asking its author to explain undocumented columns. It also needs a support path when a schema changes or a refresh fails.
 
 For example, a marketing domain might publish a campaign-response dataset with a documented grain, event-time definition, identity limitations, refresh schedule, and owner. A sales operations team could then assess whether it meets a pipeline reporting need before joining it to account data. This is a hypothetical example, not a claim about a particular implementation.
 

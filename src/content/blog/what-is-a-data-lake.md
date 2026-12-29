@@ -34,7 +34,7 @@ I separate “data arrived” from “data is ready to use.” A copied file can
 
 ## How does a data lake work?
 
-Sources send or expose data to a landing area. A pipeline records where it came from and when it arrived, checks format and required fields, and writes a validated or transformed version for a defined use. Analysts or applications then query approved data through a processing engine or service.
+**Sources send or expose data to a landing area.** **A pipeline records where it came from and when it arrived, checks format and required fields, and writes a validated or transformed version for a defined use.** Analysts or applications then query approved data through a processing engine or service.
 
 <figure class="article-figure article-figure--detail" tabindex="0">
 <img src="/assets/images/editorial/data-lake-zones.svg" alt="Source files enter a restricted raw area, pass validation, and become curated data for approved consumers; governance applies across the flow." width="1200" height="560" loading="lazy" decoding="async">
@@ -43,13 +43,13 @@ Sources send or expose data to a landing area. A pipeline records where it came 
 
 **Worked example (hypothetical):** A source delivers **20,000 event records**; validation quarantines **400** missing a required key and releases **19,600** for further review. The quarantined share is **2%** (400 ÷ 20,000). The remaining records still need checks for duplicates, permissions, and correct meaning.
 
-The phrase *schema on read* means a consuming job can apply structure when it reads data. It does not mean that teams can skip documentation or quality checks. A JSON event still needs an agreed meaning, and a CSV still needs a record of what its columns represent.
+The phrase *schema on read* means a consuming job can apply structure when it reads data. *It does not mean that teams can skip documentation or quality checks.* A JSON event still needs an agreed meaning, and a CSV still needs a record of what its columns represent.
 
 AWS describes a data lake as retaining data for later processing in its [data lake overview](https://aws.amazon.com/what-is/data-lake/). Its [Glue Data Catalog](https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html) is one example of recording schema and location information. These are AWS-specific examples, not requirements for every lake.
 
 ## How does a data lake differ from a warehouse?
 
-A lake commonly keeps varied or source-shaped data available for later work. A warehouse commonly organizes data into models designed for repeatable analysis. An operational database supports application transactions and current records.
+**A lake commonly keeps varied or source-shaped data available for later work.** **A warehouse commonly organizes data into models designed for repeatable analysis.** An operational database supports application transactions and current records.
 
 | System | Typical purpose | Decision to make |
 |---|---|---|
@@ -57,7 +57,7 @@ A lake commonly keeps varied or source-shaped data available for later work. A w
 | Data warehouse | Support consistent reports and analytical queries | Which grain, definitions, and history should the model use? |
 | Operational database | Run an application and maintain current state | How will analytical work avoid disrupting transactions? |
 
-These are common patterns, not strict product boundaries. A platform may support several workloads. For more on data movement between systems, see the [composable MarTech guide](/blog/composable-and-headless-martech/) and the guide to [reverse ETL and data clean rooms](/blog/reverse-etl-and-data-clean-rooms/).
+*These are common patterns, not strict product boundaries.* A platform may support several workloads. For more on data movement between systems, see the [composable MarTech guide](/blog/composable-and-headless-martech/) and the guide to [reverse ETL and data clean rooms](/blog/reverse-etl-and-data-clean-rooms/).
 
 ## What belongs in a useful lake architecture?
 

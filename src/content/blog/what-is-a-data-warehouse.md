@@ -28,7 +28,7 @@ sources_checked:
 
 **A data warehouse is a system for storing and querying data prepared for analysis and reporting, combining information from source systems into models with defined fields, relationships, and levels of detail that analysts and applications can use for recurring questions.** Consistent reporting still depends on agreed meaning, ownership, freshness, and quality.
 
-If two dashboards report different pipeline totals, I first compare their definitions and data grain—not their chart colors. A warehouse helps centralize logic, but it cannot settle a business definition that teams have not agreed on.
+If two dashboards report different pipeline totals, I first compare their definitions and data grain—not their chart colors. *A warehouse helps centralize logic, but it cannot settle a business definition that teams have not agreed on.*
 
 ## How does a data warehouse work?
 
@@ -47,9 +47,9 @@ Pipelines handle the movement and transformations. The [customer data management
 
 ## How is a warehouse different from a database or data lake?
 
-An operational database is designed to support an application’s transactions and current state. A warehouse is designed for analytical queries across data and time.
+**An operational database is designed to support an application’s transactions and current state.** **A warehouse is designed for analytical queries across data and time.**
 
-A data lake commonly retains varied inputs for later processing. These patterns can coexist and may be combined in one vendor platform.
+**A data lake commonly retains varied inputs for later processing.** **These patterns can coexist and may be combined in one vendor platform.**
 
 | System | Typical workload | Design concern |
 |---|---|---|
@@ -57,7 +57,7 @@ A data lake commonly retains varied inputs for later processing. These patterns 
 | Data warehouse | Analytics, reporting, and modeled history | Consistent definitions and efficient analytical queries |
 | Data lake | Varied data retention and processing | Metadata, access, quality, and lifecycle controls |
 
-Do not assume the product label determines the architecture. Verify how data is stored, modeled, queried, secured, and billed for the workloads you plan to run. For data activation trade-offs, see the guide to [reverse ETL and data clean rooms](/blog/reverse-etl-and-data-clean-rooms/).
+*Do not assume the product label determines the architecture.* Verify how data is stored, modeled, queried, secured, and billed for the workloads you plan to run. For data activation trade-offs, see the guide to [reverse ETL and data clean rooms](/blog/reverse-etl-and-data-clean-rooms/).
 
 ## What are facts, dimensions, and a star schema?
 

@@ -32,7 +32,7 @@ I begin with the budget decision and the outcome that decision should change. If
 
 ## How does marketing mix modeling work?
 
-A model combines an outcome, such as sales or qualified opportunities, with time-aligned marketing activity and other variables that may affect the outcome. It estimates relationships using a selected statistical approach. The team then examines uncertainty, model assumptions, and possible allocation scenarios.
+**A model combines an outcome, such as sales or qualified opportunities, with time-aligned marketing activity and other variables that may affect the outcome.** **It estimates relationships using a selected statistical approach.** **The team then examines uncertainty, model assumptions, and possible allocation scenarios.**
 
 <figure class="article-figure article-figure--detail" tabindex="0">
 <img src="/assets/images/editorial/marketing-mix-modeling-flow.svg" alt="Historical marketing activity, business factors, and outcomes feed a model; teams review assumptions and uncertainty before comparing budget scenarios." width="1200" height="560" loading="lazy" decoding="async">
@@ -41,9 +41,9 @@ A model combines an outcome, such as sales or qualified opportunities, with time
 
 **Worked example (hypothetical):** A baseline plan spends **$100,000**, while an alternative spends **$120,000**: a **20% increase** in planned spend. Suppose a model estimates **100 qualified opportunities** for the baseline and **110** for the alternative; that **10% modeled difference** is not an observed result or a guaranteed effect. Review uncertainty and whether the alternative remains within the data's useful range.
 
-Inputs can include spend, impressions, reach, or other activity measures, depending on the available data and model. Other factors might include price changes, promotions, seasonality, distribution, or economic conditions. The right controls depend on the causal question and the business, not a universal checklist.
+Inputs can include spend, impressions, reach, or other activity measures, depending on the available data and model. Other factors might include price changes, promotions, seasonality, distribution, or economic conditions. *The right controls depend on the causal question and the business, not a universal checklist.*
 
-Google's [Meridian applied modeling overview](https://developers.google.com/meridian/docs/advanced-modeling/intro), checked December 29, 2026, describes inputs, transformations, and calibration in that particular modeling framework. Products differ; check how a chosen tool handles missing data, channel definitions, controls, and uncertainty.
+Google's [Meridian applied modeling overview](https://developers.google.com/meridian/docs/advanced-modeling/intro), checked December 29, 2026, describes inputs, transformations, and calibration in that particular modeling framework. *Products differ; check how a chosen tool handles missing data, channel definitions, controls, and uncertainty.*
 
 The output is *an estimate under a model*, not an observed tally of sales caused by each advertisement. A channel can appear strong because of a genuine effect, a correlated factor that was not accounted for, data problems, or assumptions that fit the observed period.
 

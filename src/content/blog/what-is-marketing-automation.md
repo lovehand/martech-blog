@@ -32,11 +32,11 @@ I draw the entry and exit conditions before building a sequence. If a contact re
 
 ## How does a marketing automation workflow work?
 
-A workflow usually combines an entry trigger, conditions, actions, and an exit or completion state. The trigger may be a form submission or a record entering a defined segment.
+**A workflow usually combines an entry trigger, conditions, actions, and an exit or completion state.** The trigger may be a form submission or a record entering a defined segment.
 
-Conditions determine eligibility; actions may update a field, create a task, or send a message if the platform and permissions allow it. Each step needs an owner who can investigate failures.
+**Conditions determine eligibility; actions may update a field, create a task, or send a message if the platform and permissions allow it.** Each step needs an owner who can investigate failures.
 
-Timing and re-entry are separate design decisions. A person might qualify more than once, and a product may have settings governing whether and when that person can re-enter. Specify what happens to existing participants if a field, preference, or account owner changes.
+**Timing and re-entry are separate design decisions.** *A person might qualify more than once, and a product may have settings governing whether and when that person can re-enter.* Specify what happens to existing participants if a field, preference, or account owner changes.
 
 **Worked example (hypothetical):** A workflow receives **1,000 candidate entries**; **150** are excluded by a suppression rule and **50 different entries** are duplicates. If the remaining entries satisfy all other conditions, **800** can proceed, and **20%** were excluded (200 ÷ 1,000). Verify current preferences again at the actual send step.
 
@@ -54,7 +54,7 @@ Choose a workflow for a specific need, not because a platform offers a template.
 | Nurture | A contact meets agreed eligibility criteria | Exit on opt-out, qualification, or other relevant change |
 | Re-engagement | An eligible audience meets a defined inactivity rule | Measurement gaps and suppression after a response |
 
-These are examples, not mandatory sequences. Check whether each message and data use is permitted in the relevant jurisdiction and context. *A technical trigger does not establish permission to contact someone.*
+*These are examples, not mandatory sequences.* Check whether each message and data use is permitted in the relevant jurisdiction and context. *A technical trigger does not establish permission to contact someone.*
 
 ## How should you define enrollment and re-entry?
 

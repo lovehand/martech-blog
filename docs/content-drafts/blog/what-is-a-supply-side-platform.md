@@ -72,7 +72,7 @@ The SSP or exchange applies the auction rules and any eligible deal terms. Buyer
 
 An SSP may support inventory rules, audience or contextual signals, and controls such as price floors. Those options are not universal, and they may be set in the SSP, ad server, consent platform, or another system. Before sharing data, identify which fields leave the site or app, who receives them, and which user choices govern that transfer.
 
-Inventory may also be offered through private auctions, preferred deals, or guaranteed campaigns. The names, mechanics, and eligibility rules can vary by platform. Check how a proposed deal interacts with open-auction demand, reserved campaigns, and the publisher's ad server before relying on it.
+Inventory may also be offered through private auctions, preferred deals, or guaranteed campaigns. *The names, mechanics, and eligibility rules can vary by platform.* Check how a proposed deal interacts with open-auction demand, reserved campaigns, and the publisher's ad server before relying on it.
 
 ## What is the difference between an SSP and a DSP?
 
@@ -80,7 +80,7 @@ Inventory may also be offered through private auctions, preferred deals, or guar
 
 From my paid-acquisition perspective, I distinguish an advertiser's buying controls from the publisher's supply-side rules. Before comparing reports, ask which system counted the request, bid, win, and served impression.
 
-An SSP can connect inventory to demand, apply configured rules, and report activity. A DSP can evaluate bid requests against an advertiser's targeting, budget, and campaign settings. Neither platform guarantees that an impression will be bought or that a campaign will meet its goal.
+An SSP can connect inventory to demand, apply configured rules, and report activity. A DSP can evaluate bid requests against an advertiser's targeting, budget, and campaign settings. *Neither platform guarantees that an impression will be bought or that a campaign will meet its goal.*
 
 A transaction can involve both. The publisher's supply-side system makes an opportunity available, buyers respond through their bidding systems, and the serving setup selects an eligible ad under its rules. Exchanges and other intermediaries may be part of that path.
 

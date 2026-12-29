@@ -32,7 +32,7 @@ In my B2B performance marketing work, I treat account matching as a quality gate
 
 ## How does account-based marketing work?
 
-An ABM program defines target accounts, maps contacts and buying roles, aligns sales and marketing actions, and reviews account-level progress. The workflow can include advertising, email, sales outreach, events, and content. The sequence depends on the sales motion and available data; it is not a fixed funnel.
+**An ABM program defines target accounts, maps contacts and buying roles, aligns sales and marketing actions, and reviews account-level progress.** The workflow can include advertising, email, sales outreach, events, and content. The sequence depends on the sales motion and available data; it is not a fixed funnel.
 
 <figure class="article-figure article-figure--detail" tabindex="0">
 <img src="/assets/images/editorial/account-based-marketing-workflow.svg" alt="Sales and marketing select accounts, map buying roles, coordinate outreach, and review account progress together." width="1200" height="560" loading="lazy" decoding="async">
@@ -45,11 +45,11 @@ HubSpot’s [ABM setup guide](https://knowledge.hubspot.com/branding/get-started
 
 HubSpot also documents a [target accounts index page](https://knowledge.hubspot.com/prospecting/use-the-target-accounts-index-page) for reviewing account activity and choosing next steps in its product. This is one example of how a tool can expose a shared account view. The workflow still depends on teams agreeing who owns updates and when sales should act.
 
-Define a qualifying event at account level. That might be a verified change in engagement, a sales conversation, or a milestone in a buying process. Avoid treating one person’s click as proof that an entire account is ready.
+Define a qualifying event at account level. That might be a verified change in engagement, a sales conversation, or a milestone in a buying process. *Avoid treating one person’s click as proof that an entire account is ready.*
 
 ## How is ABM different from demand generation?
 
-Demand generation creates and captures interest across a broader market or audience. ABM focuses coordinated effort on selected accounts. The two can work together: broad programs may surface potential accounts, while sales and marketing invest more specifically in accounts that meet agreed criteria.
+**Demand generation creates and captures interest across a broader market or audience.** **ABM focuses coordinated effort on selected accounts.** The two can work together: broad programs may surface potential accounts, while sales and marketing invest more specifically in accounts that meet agreed criteria.
 
 | Dimension | Broader demand generation | Account-based marketing |
 |---|---|---|
@@ -58,11 +58,11 @@ Demand generation creates and captures interest across a broader market or audie
 | Measurement | Leads, opportunities, and program outcomes | Account coverage, engagement, progression, and outcomes |
 | Main risk | Optimizing for volume over fit | Selecting accounts without evidence or follow-up capacity |
 
-The distinction is operational rather than absolute. Programs often blend both approaches. Decide whether your constraint is reaching enough qualified companies, building coverage within named accounts, or coordinating action across teams.
+*The distinction is operational rather than absolute.* Programs often blend both approaches. Decide whether your constraint is reaching enough qualified companies, building coverage within named accounts, or coordinating action across teams.
 
 ## How should you select target accounts?
 
-Agree on observable fit criteria before naming accounts. Criteria may include company profile, geography, product eligibility, existing relationships, or a verified business trigger. Set an exclusion process for customers, competitors, unsuitable records, and accounts with unresolved data.
+**Agree on observable fit criteria before naming accounts.** Criteria may include company profile, geography, product eligibility, existing relationships, or a verified business trigger. Set an exclusion process for customers, competitors, unsuitable records, and accounts with unresolved data.
 
 I prefer a short account rationale that sales can challenge over a long scoring formula no one can explain. You should identify the source and date for firmographic or intent signals, state which fields can be wrong, and define how corrections are handled. Do not turn a probability or third-party signal into a statement of buying intent.
 

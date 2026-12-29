@@ -32,14 +32,14 @@ I define the entity before selecting identifiers. In B2B data, two contacts can 
 
 ## How does identity resolution work?
 
-A workflow collects approved records, prepares comparable fields, generates candidate pairs, applies matching rules or a model, and sends the results to an appropriate destination. A decision might be to link two records, ask a steward to review them, or leave them separate.
+**A workflow collects approved records, prepares comparable fields, generates candidate pairs, applies matching rules or a model, and sends the results to an appropriate destination.** **A decision might be to link two records, ask a steward to review them, or leave them separate.**
 
 <figure class="article-figure article-figure--detail" tabindex="0">
 <img src="/assets/images/editorial/identity-resolution-review.svg" alt="Approved records become candidate pairs, matching rules assess the evidence, and results are linked, reviewed, or kept separate with a correction path." width="1200" height="560" loading="lazy" decoding="async">
 <figcaption>Define the entity and evidence before matching, and keep a way to review or correct a link. On narrow screens, scroll horizontally to see the full diagram.</figcaption>
 </figure>
 
-Preparation can standardize whitespace, phone formats, or domain names. Keep the original value and its source where policy allows. An aggressive transformation can remove distinctions and produce identical comparison keys for different entities.
+Preparation can standardize whitespace, phone formats, or domain names. Keep the original value and its source where policy allows. *An aggressive transformation can remove distinctions and produce identical comparison keys for different entities.*
 
 AWS describes rule-based, machine-learning, and provider-led matching in its [Entity Resolution overview](https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html), checked December 29, 2026. That describes AWS's service, not a guarantee of matching quality or a requirement to use its products.
 
@@ -49,7 +49,7 @@ Identity resolution is broader than marketing: an organization may need to disti
 
 An exact rule compares specified values. A probabilistic approach weighs evidence under a model.
 
-An identity graph represents entities, identifiers, and relationships. A graph is a data structure rather than a separate proof that any edge is correct.
+**An identity graph represents entities, identifiers, and relationships.** *A graph is a data structure rather than a separate proof that any edge is correct.*
 
 | Approach | How it can help | Question before acting |
 |---|---|---|

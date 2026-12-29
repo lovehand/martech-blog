@@ -68,13 +68,13 @@ A DSP can participate in real-time bidding (RTB). When a page or app offers an a
 
 The DSP checks the request against campaign rules. Those rules can include geography, format, budget, audience criteria, content exclusions, and bid limits. The platform may return a bid or decline the opportunity. The exchange or seller applies the auction rules, including eligibility and deal terms, to select an outcome. The highest nominal bid does not necessarily win every transaction.
 
-This process can happen repeatedly across available inventory. The DSP reports campaign activity, but an advertiser still needs to check which events the platform records and how attribution is configured. A reported conversion is not automatically proof that an ad caused the outcome.
+This process can happen repeatedly across available inventory. The DSP reports campaign activity, but an advertiser still needs to check which events the platform records and how attribution is configured. *A reported conversion is not automatically proof that an ad caused the outcome.*
 
 Targeting can use different signals, depending on platform access, inventory, consent, and applicable rules. First-party data may be matched where the advertiser and platform can lawfully do so. Contextual targeting uses information about the page or app. Frequency controls can limit repeated exposures when the platform can recognize them.
 
 **Not every transaction uses an open auction.** Depending on the platform and publisher, buyers may access private marketplace deals, preferred deals, or programmatic guaranteed arrangements.
 
-Each has different terms for access, price, and delivery. Ask the platform and publisher what inventory is included and which deal rules apply rather than assuming all DSP purchases use the same auction.
+*Each has different terms for access, price, and delivery.* Ask the platform and publisher what inventory is included and which deal rules apply rather than assuming all DSP purchases use the same auction.
 
 The practical benefit is centralized campaign management across supported sources. The trade-off is that the buyer must understand the platform's inventory, fees, targeting limits, measurement, and controls. A DSP does not remove the need to review where ads run or how results are counted.
 

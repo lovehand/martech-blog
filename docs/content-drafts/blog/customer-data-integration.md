@@ -45,9 +45,9 @@ The checklists and scenarios are planning aids, not reported results from a test
 
 CDI is the work of collecting, matching, and moving customer records between systems so each system has the customer information it needs, when it needs it. It differs from general data integration because it focuses on records that describe a customer, and on deciding which records in different systems refer to the same person.
 
-It is useful when, for example, a support agent needs a customer's recent orders while working a ticket, a marketing team needs to exclude customers with open support cases from a promotion, or an analyst needs to join CRM accounts with ecommerce orders for reporting. Integration supports those decisions; it does not make them.
+It is useful when, for example, a support agent needs a customer's recent orders while working a ticket, a marketing team needs to exclude customers with open support cases from a promotion, or an analyst needs to join CRM accounts with ecommerce orders for reporting. *Integration supports those decisions; it does not make them.*
 
-CDI is not a promise of one perfect customer profile. Source systems can be incomplete, identifiers can be shared or change, and matching rules can mistake two people for one, or one person for two. Treat the combined view as a working hypothesis that teams verify, not as an automatic truth.
+*CDI is not a promise of one perfect customer profile.* Source systems can be incomplete, identifiers can be shared or change, and matching rules can mistake two people for one, or one person for two. Treat the combined view as a working hypothesis that teams verify, not as an automatic truth.
 
 If you are deciding whether to manage profiles in a vendor platform or build around a warehouse, see my [composable vs packaged CDP comparison](/blog/composable-vs-packaged-cdp/). This guide focuses on the integration work either design may require.
 

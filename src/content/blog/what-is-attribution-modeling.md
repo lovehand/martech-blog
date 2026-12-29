@@ -34,7 +34,7 @@ In performance reporting, I treat the model as a lens, not a verdict. Before com
 
 ## What does an attribution model do?
 
-An attribution model applies rules to eligible interactions and assigns some or all of a measured outcome’s credit to them. A model may give full credit to one touchpoint or split credit across several. The result depends on tracking coverage, the reporting window, identity stitching, and the model’s own assumptions.
+**An attribution model applies rules to eligible interactions and assigns some or all of a measured outcome’s credit to them.** A model may give full credit to one touchpoint or split credit across several. *The result depends on tracking coverage, the reporting window, identity stitching, and the model’s own assumptions.*
 
 <figure class="article-figure article-figure--detail" tabindex="0">
 <img src="/assets/images/editorial/attribution-modeling-path.svg" alt="Three recorded touchpoints lead to a conversion; first-touch assigns credit to the first, last-touch to the last, and linear attribution divides it across all three." width="1200" height="560" loading="lazy" decoding="async">
@@ -45,11 +45,11 @@ An attribution model applies rules to eligible interactions and assigns some or 
 
 Google Analytics documents its available [attribution models](https://support.google.com/analytics/answer/10596866?hl=en), including data-driven attribution and paid-channel last click. Its [attribution settings guide](https://support.google.com/analytics/answer/10597962) explains settings that affect reporting.
 
-Adobe Analytics documents different [attribution models and lookback settings](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models). Product behavior and available choices can change; verify the current analytics property and documentation.
+Adobe Analytics documents different [attribution models and lookback settings](https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/attribution/models). *Product behavior and available choices can change; verify the current analytics property and documentation.*
 
 ## How do common attribution models differ?
 
-Models answer different credit-allocation questions. Last touch assigns credit to the final eligible interaction; first touch assigns it to the earliest; linear splits credit evenly across included touches.
+**Models answer different credit-allocation questions.** **Last touch assigns credit to the final eligible interaction; first touch assigns it to the earliest; linear splits credit evenly across included touches.**
 
 Position-based models weight selected positions. Data-driven models use a product’s method and available data to estimate contributions.
 

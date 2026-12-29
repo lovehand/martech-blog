@@ -50,7 +50,7 @@ Product descriptions and public pricing were checked on December 23, 2026. A lis
 
 ## Which CDP tools are compared here?
 
-The table summarizes the vendors' stated product approaches and the questions a buyer should resolve. "Potential fit" describes a workflow to investigate, not an endorsement or a test result.
+**The table summarizes the vendors' stated product approaches and the questions a buyer should resolve. "Potential fit" describes a workflow to investigate, not an endorsement or a test result.**
 
 | Tool | Best fit to investigate | Limitation to check | Published starting price and scope, checked December 23, 2026 | Next question |
 |------|------------------------|----------------------|-----------------------------------------------------------|--------------|
@@ -63,9 +63,9 @@ The table summarizes the vendors' stated product approaches and the questions a 
 
 <h2 id="how-did-we-assess-these-tools">How did I assess these tools?</h2>
 
-The comparison uses product pages and pricing pages checked on December 23, 2026. No hands-on tests, implementation trials, or independent feature scoring were completed for this guide. Vendor claims are attributed to the vendor, and they should be confirmed in a current proposal. Before buying, compare the same source data, audience task, destination, support needs, and expected volume in each vendor's demonstration.
+The comparison uses product pages and pricing pages checked on December 23, 2026. *No hands-on tests, implementation trials, or independent feature scoring were completed for this guide.* Vendor claims are attributed to the vendor, and they should be confirmed in a current proposal. Before buying, compare the same source data, audience task, destination, support needs, and expected volume in each vendor's demonstration.
 
-For a fair comparison, keep a record of the date each page was checked and the exact product name shown there. Vendor families can contain separate plans and add-ons; a feature listed on a corporate site may not be included in the product or tier offered to your team. Ask the sales representative to map each requirement to a named product and contract line.
+**For a fair comparison, keep a record of the date each page was checked and the exact product name shown there.** Vendor families can contain separate plans and add-ons; a feature listed on a corporate site may not be included in the product or tier offered to your team. Ask the sales representative to map each requirement to a named product and contract line.
 
 ## What should a CDP proof of concept test?
 
@@ -205,7 +205,7 @@ Hightouch describes its Composable CDP pricing as usage-based. The [pricing page
 
 **Start with your data architecture and the people who will operate it.** A packaged platform may provide more of the collection and profile workflow in the vendor product, but the exact scope varies. A composable approach uses the warehouse and connected tools, which places more responsibility on data modeling and operations.
 
-If your team already has a data warehouse and engineering capacity, a composable approach may fit its existing operating model. It does not guarantee lower cost. Include warehouse use, transformation, activation, monitoring, and staff time in the total.
+If your team already has a data warehouse and engineering capacity, a composable approach may fit its existing operating model. *It does not guarantee lower cost.* Include warehouse use, transformation, activation, monitoring, and staff time in the total.
 
 Next, consider your data sources. A packaged CDP may fit when data is spread across websites, mobile apps, email, CRM, and advertising platforms, provided its connectors cover your needs. A composable approach may fit when the required data already flows into a warehouse and the team can maintain the models and syncs.
 

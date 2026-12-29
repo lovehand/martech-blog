@@ -48,7 +48,7 @@ Those are results from anonymized campaign data contributed by [15 email service
 
 The [GDMA International Email Benchmark 2026](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) reports a 98.6% global acceptance rate. It analyzed 847 billion sent emails across 17.7 million campaigns, using anonymized data from 15 email service providers in 61 countries. The report covers campaign data from 2021 through 2025.
 
-Acceptance means a receiving server accepted a message. It does not show whether the message reached the inbox, the promotions tab, or spam. The benchmark therefore cannot establish an inbox placement rate for a particular sender.
+**Acceptance means a receiving server accepted a message.** *It does not show whether the message reached the inbox, the promotions tab, or spam.* The benchmark therefore cannot establish an inbox placement rate for a particular sender.
 
 **The benchmark is broad, but it is not every email campaign.** Its contributing providers, countries, customers, and definitions shape the result. A team should not compare its own delivery dashboard with the GDMA acceptance figure unless the platforms measure the same event in the same way.
 
@@ -73,7 +73,7 @@ The report summary gives the labels and rates, but readers should consult the fu
 
 **Email reports use terms such as sent, delivered, accepted, and placed.** They can describe different steps. A receiving server's acceptance response tells you it took the message. It does not tell you which folder later received it or whether a person saw it.
 
-Inbox placement is a separate measurement. A seed test sends messages to test mailboxes and records where they land, but its results represent those addresses and conditions. It cannot guarantee that every real subscriber sees the same placement.
+**Inbox placement is a separate measurement.** A seed test sends messages to test mailboxes and records where they land, but its results represent those addresses and conditions. It cannot guarantee that every real subscriber sees the same placement.
 
 Open and click metrics come later in the chain. An open pixel can load because of privacy or image-proxy behavior. A click records an action on a tracked link, but it does not by itself prove a sale, qualified lead, or incremental result. Keep each metric tied to the event it actually records.
 
@@ -103,7 +103,7 @@ Litmus's [2026 State of Email](https://www.litmus.com/landing-page/state-of-emai
 
 Use GDMA for the campaign metrics it reports, Validity for its inbox-placement benchmark, and Litmus or Validity survey findings as reports of respondents' answers. Do not treat them as interchangeable measures.
 
-None of these numbers is a target for your organization. Your list quality, your campaign mix, and your email operations should follow your team's work, not the industry averages.
+*None of these numbers is a target for your organization.* Your list quality, your campaign mix, and your email operations should follow your team's work, not the industry averages.
 
 ## How should you read the benchmarks?
 
@@ -115,7 +115,7 @@ A benchmark also has a sample. The [GDMA report](https://globaldma.com/associati
 
 Check the period as well as the publication year. The [GDMA 2026 edition](https://globaldma.com/association/gdma-international-email-benchmark-2026-shows-shift-in-sending-strategy/) covers campaign data from 2021 through 2025. Validity's ROI finding comes from its [2025 report](https://www.prnewswire.com/news-releases/validity-releases-state-of-email-2025-report-revealing-email-marketing-trends-302472906.html); Litmus's production-time figure comes from its [2026 survey](https://www.litmus.com/landing-page/state-of-email-2026).
 
-The publication date is not the same as the measurement period. A benchmark can be new while containing several years of data, and a forecast remains a forecast after its target year passes. Check the report for the exact period and look for a later report before describing an older figure as current.
+**The publication date is not the same as the measurement period.** A benchmark can be new while containing several years of data, and a forecast remains a forecast after its target year passes. Check the report for the exact period and look for a later report before describing an older figure as current.
 
 ## A worked example: reading two benchmarks
 

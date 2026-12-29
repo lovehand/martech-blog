@@ -33,17 +33,17 @@ My operational starting point is to trace one choice through the systems that us
 
 ## What does consent management include?
 
-A consent process needs a clear purpose, a choice the person can understand, a record of what they selected, a way to change that choice, and systems that respond accordingly. Where required, the organization may also need to show when and how a choice was collected and which purposes or vendors it covered.
+**A consent process needs a clear purpose, a choice the person can understand, a record of what they selected, a way to change that choice, and systems that respond accordingly.** Where required, the organization may also need to show when and how a choice was collected and which purposes or vendors it covered.
 
 **Worked example (hypothetical):** A team tests **100 preference changes** and finds that **5** do not reach one downstream destination. That is a **5% propagation failure rate** in this test (5 ÷ 100). Pause the affected workflow as appropriate, investigate the missing updates, and retest withdrawal as well as acceptance.
 
 The exact legal requirements differ. The UK Information Commissioner’s Office explains how organizations should [obtain, record, and manage consent](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/how-should-we-obtain-record-and-manage-consent/). That guidance is specific to the UK GDPR context and should not be treated as a universal legal checklist.
 
-Consent is also not the only possible lawful basis for processing in every context. You should work with qualified privacy or legal reviewers to determine which basis applies to each purpose and data flow.
+*Consent is also not the only possible lawful basis for processing in every context.* You should work with qualified privacy or legal reviewers to determine which basis applies to each purpose and data flow.
 
 ## How is consent management different from a CMP?
 
-Consent management is the operating practice: policies, records, interfaces, integrations, and ownership. A consent management platform (CMP) is software that may support some of those tasks, such as displaying choices or communicating signals to tags and vendors.
+**Consent management is the operating practice: policies, records, interfaces, integrations, and ownership.** A consent management platform (CMP) is software that may support some of those tasks, such as displaying choices or communicating signals to tags and vendors.
 
 | Component | What it can do | What it does not establish by itself |
 |---|---|---|
@@ -67,7 +67,7 @@ I would test both a fresh visit and a preference change. You should verify what 
 
 List each purpose, the data involved, the systems that process it, the applicable basis, the preference signal, and the owner. Include cookies and similar technologies where relevant, server-side events, CRM fields, campaign destinations, and retention or deletion processes.
 
-Keep purpose definitions consistent across notice text, tag configuration, vendor settings, and internal documentation. A label such as “analytics” can conceal several different data uses. If the implementation has a “legitimate interest” or other non-consent path, do not present it as consent; have qualified reviewers confirm the correct treatment.
+Keep purpose definitions consistent across notice text, tag configuration, vendor settings, and internal documentation. *A label such as “analytics” can conceal several different data uses.* If the implementation has a “legitimate interest” or other non-consent path, do not present it as consent; have qualified reviewers confirm the correct treatment.
 
 Keep a versioned record of the choices shown, the purposes they covered, the notice version, and the system that stored the response. The record format and retention period should follow the applicable requirements and internal policy. A timestamp without the associated purpose or notice version may not explain what the person was asked to choose.
 

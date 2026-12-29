@@ -32,7 +32,7 @@ In campaign and reporting work, I separate “the pipeline is green” from “t
 
 ## How does a data pipeline work?
 
-A pipeline has a source, one or more processing steps, a destination, and a way to detect and handle failures. It may extract records from an application, validate keys, normalize timestamps, join reference data, and publish a table for reporting. Each step needs enough logging and metadata to trace an unexpected result.
+**A pipeline has a source, one or more processing steps, a destination, and a way to detect and handle failures.** It may extract records from an application, validate keys, normalize timestamps, join reference data, and publish a table for reporting. Each step needs enough logging and metadata to trace an unexpected result.
 
 <figure class="article-figure article-figure--detail" tabindex="0">
 <img src="/assets/images/editorial/data-pipeline-flow.svg" alt="Source data moves through validation and transformation into a destination; rejected records and failed steps trigger an owner review." width="1200" height="560" loading="lazy" decoding="async">
@@ -45,7 +45,7 @@ Apache Airflow describes a workflow as a [DAG](https://airflow.apache.org/docs/a
 
 ## What is the difference between ETL and ELT?
 
-ETL extracts data, transforms it, then loads the result into a destination. ELT loads data before applying transformations in the destination or a connected processing layer. The right order depends on source constraints, destination capability, privacy needs, and how raw data will be controlled.
+**ETL extracts data, transforms it, then loads the result into a destination.** **ELT loads data before applying transformations in the destination or a connected processing layer.** *The right order depends on source constraints, destination capability, privacy needs, and how raw data will be controlled.*
 
 | Pattern | Transformation location | Useful question |
 |---|---|---|
@@ -53,7 +53,7 @@ ETL extracts data, transforms it, then loads the result into a destination. ELT 
 | ELT | After loading to the target | Can the target process transformations with suitable access controls? |
 | Streaming or event processing | As records arrive or in short intervals | What latency is necessary, and how are late events handled? |
 
-Batch and streaming are not synonyms for ETL and ELT. Either transformation pattern may run in different execution modes. For connected customer data systems, see the [customer data integration guide](/blog/customer-data-integration/) and the guide to [reverse ETL and data clean rooms](/blog/reverse-etl-and-data-clean-rooms/).
+*Batch and streaming are not synonyms for ETL and ELT.* Either transformation pattern may run in different execution modes. For connected customer data systems, see the [customer data integration guide](/blog/customer-data-integration/) and the guide to [reverse ETL and data clean rooms](/blog/reverse-etl-and-data-clean-rooms/).
 
 ## What should you define before building a pipeline?
 

@@ -46,7 +46,7 @@ For forward-looking stack decisions, see my [MarTech trends guide](/blog/martech
 
 [EMARKETER's 2025 forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) projected US B2B martech spending would reach $13.97 billion in 2027. That is a forecast for one market and buyer segment, not a measured 2027 result or a global market estimate.
 
-These estimates answer different questions. One combines martech and salestech around the world; the other forecasts US B2B spending. Their totals cannot be added or compared as if they shared the same definition.
+These estimates answer different questions. One combines martech and salestech around the world; the other forecasts US B2B spending. *Their totals cannot be added or compared as if they shared the same definition.*
 
 ## What does the martech product count measure?
 
@@ -76,7 +76,7 @@ The statistics help frame three questions: what does a market estimate include, 
 
 A hypothetical team should not set its martech budget by multiplying it by an external survey average. It should first document contracts, implementation, team capacity, and the work the tools support.
 
-None of these numbers is a target for your organization. Your martech budget and stack should follow your team's work, not the industry average.
+*None of these numbers is a target for your organization.* Your martech budget and stack should follow your team's work, not the industry average.
 
 ## How the sources compare
 

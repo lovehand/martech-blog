@@ -32,7 +32,7 @@ I design the handoff before the points. If a score crosses a threshold and no ow
 
 ## How does lead scoring work?
 
-A team chooses the records to score, defines the inputs, applies a rule or model, and sends the result to a workflow or report. The output might determine which contacts need review, which accounts receive follow-up, or which records stay in nurture.
+**A team chooses the records to score, defines the inputs, applies a rule or model, and sends the result to a workflow or report.** The output might determine which contacts need review, which accounts receive follow-up, or which records stay in nurture.
 
 <figure class="article-figure article-figure--detail" tabindex="0">
 <img src="/assets/images/editorial/lead-scoring-handoff.svg" alt="Fit and engagement inputs feed a scoring rule; permission and exclusion checks lead to a review queue or an appropriate nurture path." width="1200" height="560" loading="lazy" decoding="async">
@@ -41,15 +41,15 @@ A team chooses the records to score, defines the inputs, applies a rule or model
 
 **Worked example (hypothetical):** A team reviews **200 accounts**, identifies **80** that meet its fit criteria, and finds that **30 of those 80** requested a conversation. Those requests represent **37.5%** of the high-fit group (30 ÷ 80). I would route the requests for review, not interpret the percentage as a predicted close rate.
 
-Fit describes how closely a record matches a defined business need. Engagement describes recorded activity, such as a requested demo or a content visit. A team can keep those dimensions separate so an active student and an inactive but relevant buyer do not receive the same follow-up.
+**Fit describes how closely a record matches a defined business need.** **Engagement describes recorded activity, such as a requested demo or a content visit.** A team can keep those dimensions separate so an active student and an inactive but relevant buyer do not receive the same follow-up.
 
-HubSpot documents product-specific [fit, engagement, and combined scoring](https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool) and [score configuration](https://knowledge.hubspot.com/scoring/build-lead-scores), checked December 29, 2026. Other products and plans may implement scores, decay, thresholds, or exclusions differently.
+HubSpot documents product-specific [fit, engagement, and combined scoring](https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool) and [score configuration](https://knowledge.hubspot.com/scoring/build-lead-scores), checked December 29, 2026. *Other products and plans may implement scores, decay, thresholds, or exclusions differently.*
 
 Before configuring a tool, write the decision in plain language. For example, “sales operations reviews high-fit accounts that request a product conversation” is more useful than “all leads above 50 points are sales ready.” Name the team that receives the result and what it should do next.
 
 ## How are fit, engagement, and predictive scores different?
 
-Fit and engagement answer different questions. A rules-based model assigns values using explicit conditions.
+*Fit and engagement answer different questions.* A rules-based model assigns values using explicit conditions.
 
 A predictive model estimates an outcome using historical data and a chosen modeling method. Neither approach automatically resolves missing information, bias, or inconsistent sales follow-up.
 

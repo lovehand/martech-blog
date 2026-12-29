@@ -72,9 +72,9 @@ Provider-specific statements below come from the cited guidance; this draft does
 
 At connection, authentication, content, and filtering steps, a provider may use different technical or recipient signals. The sender can observe some outcomes, such as a rejection response or authentication result, but cannot infer every placement rule from one campaign.
 
-Server acceptance and inbox placement are different outcomes. A sending platform's "delivered" count may mean the receiving server accepted the message; it does not by itself show whether the inbox, promotions tab, or spam folder received it.
+**Server acceptance and inbox placement are different outcomes.** *A sending platform's "delivered" count may mean the receiving server accepted the message; it does not by itself show whether the inbox, promotions tab, or spam folder received it.*
 
-Each provider makes its own decision. A message may reach one provider's inbox and another provider's spam folder. Use provider-specific reporting where available instead of treating one result as universal.
+**Each provider makes its own decision.** A message may reach one provider's inbox and another provider's spam folder. Use provider-specific reporting where available instead of treating one result as universal.
 
 ## What is sender reputation?
 
@@ -100,7 +100,7 @@ Mailbox providers filter incoming messages using systems that differ by provider
 
 **Recipient feedback:** Complaints, unsubscribes, and other provider-visible responses can affect delivery decisions. Open tracking is not a reliable universal measure of human attention, and providers do not disclose the exact weight of engagement signals.
 
-The final placement is provider-specific. Monitor outcomes and error messages instead of trying to reverse-engineer a single hidden score.
+*The final placement is provider-specific.* Monitor outcomes and error messages instead of trying to reverse-engineer a single hidden score.
 
 ## What are SPF, DKIM, and DMARC?
 

@@ -71,9 +71,9 @@ The container is a code snippet installed on the site. After installation, autho
 
 In [Google Tag Manager](https://developers.google.com/tag-platform/tag-manager/datalayer), the data layer is an object used to pass information and events to tags. A team can define structured values such as page type or product details, but it must decide which fields are appropriate and keep their names and meanings consistent. A data layer does not make incorrect or unapproved data safe to send.
 
-Triggers define when a tag fires. A trigger might be a page view, a button click, a form submission, or a custom event. Triggers can include conditions, such as firing only on certain pages or for certain user types.
+**Triggers define when a tag fires.** A trigger might be a page view, a button click, a form submission, or a custom event. Triggers can include conditions, such as firing only on certain pages or for certain user types.
 
-Tags are the actual tracking snippets. Each tag is configured with a vendor template or custom code, a trigger, and optional variables. When the trigger fires, the tag executes and sends data to its destination.
+**Tags are the actual tracking snippets.** Each tag is configured with a vendor template or custom code, a trigger, and optional variables. When the trigger fires, the tag executes and sends data to its destination.
 
 [Google Tag Manager provides preview and debugging tools](https://support.google.com/tagmanager/answer/6107056?hl=en) and [consent-related settings](https://support.google.com/tagmanager/answer/10718549?hl=en). These features help a team inspect configuration; they do not prove that every tag is correct or that a site's data practices comply with applicable rules. Test the behavior in the actual container and destinations.
 
@@ -87,7 +87,7 @@ Trigger and variable systems define when tags fire and what data they send. Vari
 
 Preview and debug modes let teams test tags before publishing. A preview pane can show which tags fired and what values were available. Check the actual destination as well; previewing alone does not confirm the whole data path.
 
-Consent integrations can pass user choices to tags and apply configured checks. Their behavior depends on the platform, tag, consent tool, and implementation. A consent feature does not determine the legal requirements for a site or guarantee compliance.
+Consent integrations can pass user choices to tags and apply configured checks. *Their behavior depends on the platform, tag, consent tool, and implementation.* *A consent feature does not determine the legal requirements for a site or guarantee compliance.*
 
 A table of core features appears below.
 

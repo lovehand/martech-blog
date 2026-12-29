@@ -24,6 +24,24 @@ test("software evaluations disclose the evidence and scoring limits", () => {
   }
 });
 
+test("CRM reviews and comparisons provide honest, page-specific verification steps", () => {
+  for (const [section, slug, checks] of [
+    ["reviews", "hubspot", [/marketing contact/i, /routing rule/i, /form/i]],
+    ["reviews", "salesforce", [/custom object/i, /admin maintenance/i, /assignment/i]],
+    ["reviews", "pipedrive", [/deal-stage/i, /required fields/i, /LeadBooster/, /Campaigns/]],
+    ["comparisons", "hubspot-vs-salesforce", [/routing rules/i, /multi-touch reporting/i, /ongoing admin/i]],
+    ["comparisons", "pipedrive-vs-hubspot", [/25 to 50 fictional records/i, /pipeline work/i, /marketing-to-sales contact automation/i]],
+  ] as const) {
+    const html = page(section, slug);
+    const note = html.match(/<aside class="callout" aria-label="Practitioner context and verification notes">([\s\S]*?)<\/aside>/)?.[1];
+    assert.ok(note, `${slug}: missing practitioner note`);
+    assert.match(note, /no (?:standalone )?.*lab test logs? (?:is|are) on file/i);
+    assert.equal([...note.matchAll(/<li>/g)].length, 2, `${slug}: expected two verification steps`);
+    for (const check of checks) assert.match(note, check);
+    assert.doesNotMatch(readFileSync(join("src", "pages", section, `${slug}.astro`), "utf8"), /<!--\s*TODO:/);
+  }
+});
+
 test("ActiveCampaign AI credit details match the visible FAQ and structured data", () => {
   const html = page("reviews", "activecampaign");
   assert.match(html, /10 a month on Starter, 50 on Plus and 500 each on Pro and Enterprise/);

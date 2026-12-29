@@ -85,7 +85,7 @@ This example is hypothetical. It illustrates the planning steps, not a measured 
 
 ## How should you map fields and assign ownership?
 
-For each shared field, document what it means, which system is authoritative for this workflow, allowed values, the update direction, and the conflict rule. "Account status" is not a sufficient definition if one team means a sales stage and another means a billing state.
+**For each shared field, document its meaning, authoritative system, allowed values, update direction, and conflict rule.** "Account status" is not a sufficient definition if one team means a sales stage and another means a billing state.
 
 Example field-mapping table:
 
@@ -108,7 +108,7 @@ Communication preferences need special care. Systems may use different meanings 
 
 Matching decides which incoming person, company, or transaction corresponds to an existing record. Use identifiers appropriate to the systems, and define what happens when a match is missing or ambiguous. A shared email address, a changed employer, or two companies with similar names can make an apparently obvious match wrong.
 
-Separate exact matches from uncertain ones. A stable identifier may support an automatic update; a similar name might go to a review queue. If two records match the same input, do not silently select one without a rule the responsible team has approved.
+**Separate exact matches from uncertain ones.** A stable identifier may support an automatic update; a similar name might go to a review queue. If two records match the same input, do not silently select one without a rule the responsible team has approved.
 
 **Record the source identifier alongside the destination identifier where appropriate.** This helps trace an update back to its source, but it does not remove the need to handle merges, deleted records, changed identifiers, and legitimate duplicates.
 
@@ -142,7 +142,7 @@ Actual delay depends on the source, connection, processing, and destination.
 
 **Assign a named owner and a backup for every important connection.** Document where to find run history, how to spot delayed or failed records, and who decides whether to retry, correct, or escalate. A log no one checks is not an operating process.
 
-Track signals that fit the workflow: recent successful runs, age of the oldest pending update, rejected records, and differences between source and destination. Set alerts based on the agreed tolerance; a nightly reporting feed and a time-sensitive customer request may need different thresholds.
+**Track recent successful runs, the oldest pending update, rejected records, and differences between source and destination.** Set alerts based on the agreed tolerance; a nightly reporting feed and a time-sensitive customer request may need different thresholds.
 
 Classify failures before replaying them. A temporary outage may suit a controlled retry; a missing required field needs correction first; an ambiguous match needs a person to decide. Retrying everything without checking can repeat a bad update or duplicate an external action.
 

@@ -84,10 +84,10 @@ test("built article schemas have valid images and footer links to the author", (
   for (const file of pages("dist")) {
     const page = readFileSync(file, "utf8");
     assert.doesNotMatch(page, /https?:\/\/(?:www\.)?(?:twitter|x)\.com\/martechblog(?:[/"'\s<]|$)/i, file);
-    assert.doesNotMatch(page, /https?:\/\/(?:www\.)?facebook\.com\/martech\.blog(?:[/"'\s<]|$)/i, file);
+    assert.doesNotMatch(page, /https?:\/\/(?:www\.)?facebook\.com\/people\/Martechblog\/61593297787128\/?/i, file);
     assert.match(page, /<a href="\/about\/">About<\/a><\/li>\s*<li><a href="\/author\/kurma-prasad\/">Kurma Prasad<\/a>/);
     assert.ok(page.includes('href="https://www.linkedin.com/company/martech-blog/"'), file);
-    assert.ok(page.includes('href="https://www.facebook.com/people/Martechblog/61593297787128/"'), file);
+    assert.ok(page.includes('href="https://www.facebook.com/martech.blog"'), file);
     let foundOrganization = false;
     for (const [, json] of page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       const schema = JSON.parse(json);
@@ -98,7 +98,7 @@ test("built article schemas have valid images and footer links to the author", (
         foundOrganization = true;
         assert.deepEqual(organization.sameAs, [
           "https://www.linkedin.com/company/martech-blog/",
-          "https://www.facebook.com/people/Martechblog/61593297787128/"
+          "https://www.facebook.com/martech.blog"
         ], file);
       }
       for (const node of nodes) {

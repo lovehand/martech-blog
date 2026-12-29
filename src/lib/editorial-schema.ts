@@ -146,7 +146,7 @@ export function editorialGraph(path: string, title: string, data: Node | undefin
     logo: { "@id": logoId }, image: { "@id": logoId },
     founder: { "@id": personId }, publishingPrinciples: `${site}/editorial-policy/`,
     correctionsPolicy: `${site}/editorial-policy/`,
-    sameAs: ["https://www.linkedin.com/company/martech-blog/", "https://www.facebook.com/people/Martechblog/61593297787128/"],
+    sameAs: ["https://www.linkedin.com/company/martech-blog/", "https://www.facebook.com/martech.blog"],
     contactPoint: { "@type": "ContactPoint", contactType: "Editorial", url: `${site}/contact/` }
   };
   const person: Node = {

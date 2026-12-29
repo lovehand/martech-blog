@@ -71,7 +71,7 @@ When a check fails, identify the affected time window and consumers. Compare the
 
 Where an investigation crosses instrumented services, the [W3C Trace Context standard](https://www.w3.org/TR/trace-context/) defines headers for passing trace context. It can help connect service requests, but *a request trace is not a complete data-lineage map*.
 
-I would pay particular attention to an identity join that changes the number of people attached to accounts. An apparently healthy row count can hide an incorrect association. In the [identity resolution guide](/blog/customer-identity-resolution/), matching rules and review procedures provide context for deciding which samples need human review.
+I would pay particular attention to an identity join that changes the number of people attached to accounts. An apparently healthy row count can hide an incorrect association. In the [customer identity resolution guide](/blog/customer-identity-resolution/), matching rules and review procedures provide context for deciding which samples need human review.
 
 ## What should happen when a check fails?
 

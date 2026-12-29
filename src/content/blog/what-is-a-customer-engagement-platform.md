@@ -67,7 +67,7 @@ Marketing automation often manages campaign and nurture workflows. A CEP emphasi
 | Marketing automation | Campaigns, nurture flows, and audience operations | How are leads or customers segmented and contacted? |
 | Customer engagement platform | Cross-channel messaging and journey decisions | Which event starts, changes, or ends a communication? |
 
-These are evaluation prompts, not fixed product definitions. Products overlap, bundle features, and change. For CRM comparison, see the [CEP-versus-CRM analysis](/comparisons/customer-engagement-platform-vs-crm/); for broader campaign workflows, read the [marketing automation guide](/blog/marketing-automation-guide/).
+These are evaluation prompts, not fixed product definitions. Products overlap, bundle features, and change. For CRM comparison, see the [CEP-versus-CRM analysis](/comparisons/customer-engagement-platform-vs-crm/); for broader campaign workflows, read the [marketing automation implementation guide](/blog/marketing-automation-guide/).
 
 ## What should you map before choosing a platform?
 

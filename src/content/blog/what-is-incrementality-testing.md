@@ -30,6 +30,8 @@ sources_checked:
 
 I start with the decision the test should inform. If you cannot say which campaign change is under consideration, a lift estimate may arrive too late or measure the wrong intervention.
 
+This introduction explains the core concepts. For holdout design, ownership, and measurement workflows, use the [incrementality testing implementation guide](/blog/incrementality-testing-in-marketing/).
+
 ## How does an incrementality test work?
 
 An eligible population is assigned to conditions before the outcome is observed. One group is eligible for an intervention, such as a message or a campaign, while a comparison group is not offered that same intervention. The team compares outcomes across the assigned groups over a defined period.

@@ -30,6 +30,8 @@ sources_checked:
 
 I define the entity before selecting identifiers. In B2B data, two contacts can belong to the same account without being the same person. You need a different rule for each relationship and a way to correct a wrong link.
 
+This introduction covers the definition and the basics of deterministic and probabilistic matching. For customer profile operations, use the [customer identity resolution guide](/blog/customer-identity-resolution/); for graph and pipeline architecture, see [identity resolution technology](/blog/identity-resolution-technology/).
+
 ## How does identity resolution work?
 
 **A workflow collects approved records, prepares comparable fields, generates candidate pairs, applies matching rules or a model, and sends the results to an appropriate destination.** **A decision might be to link two records, ask a steward to review them, or leave them separate.**

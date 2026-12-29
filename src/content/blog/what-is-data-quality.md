@@ -71,7 +71,7 @@ First decide what the record represents: a person, an account, a transaction, or
 
 Avoid merging records solely to improve a duplicate score. Specify matching evidence, thresholds, review paths, and an audit trail. Preserve enough source information to investigate and reverse an incorrect merge where your systems allow it.
 
-The [identity resolution guide](/blog/customer-identity-resolution/) explains matching trade-offs. Before applying a match to audiences or sales ownership, test representative ambiguous cases and decide what to do when confidence is insufficient.
+The [customer identity resolution guide](/blog/customer-identity-resolution/) explains matching trade-offs. Before applying a match to audiences or sales ownership, test representative ambiguous cases and decide what to do when confidence is insufficient.
 
 ## How do you improve data quality?
 

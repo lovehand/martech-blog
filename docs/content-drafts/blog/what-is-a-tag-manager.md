@@ -275,7 +275,7 @@ Match it to your scale, tool stack, governance needs, and consent requirements. 
 - [Preview and debug containers](https://support.google.com/tagmanager/answer/6107056?hl=en) — testing a container before publishing (checked 2026-12-23)
 - [Tag Manager consent mode support](https://support.google.com/tagmanager/answer/10718549?hl=en) — consent initialization and tag settings (checked 2026-12-23)
 - [Server-side tagging: planning, testing, and trade-offs](/blog/server-side-tagging-guide/)
-- [Consent management platforms](/best-tools/consent-management-platforms/)
+- [Consent management platforms buying guide](/best-tools/consent-management-platforms/)
 
 ## Editorial note
 

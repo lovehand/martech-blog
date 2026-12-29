@@ -30,6 +30,8 @@ sources_checked:
 
 I design the handoff before the points. If a score crosses a threshold and no owner receives the record, the model has created a dashboard value, not a useful sales action.
 
+This introduction explains the scoring mechanics. For B2B model choices, fit and intent signals, and sales handoffs, see the [B2B lead scoring models guide](/blog/b2b-lead-scoring-models/).
+
 ## How does lead scoring work?
 
 **A team chooses the records to score, defines the inputs, applies a rule or model, and sends the result to a workflow or report.** The output might determine which contacts need review, which accounts receive follow-up, or which records stay in nurture.
@@ -94,7 +96,7 @@ I test a handoff with an assigned owner, an unassigned account, a duplicate cont
 
 Specify follow-up expectations with sales rather than assuming a notification means action. Capture whether the lead was accepted, rejected, reassigned, or returned for more information. The [lead routing and enrichment guide](/blog/lead-routing-and-enrichment/) covers the ownership and exception path.
 
-When CRM and marketing systems sync both ways, protect authoritative fields from unintended overwrites. The [CRM integration guide](/blog/crm-marketing-automation-integration/) explains why direction, timing, and field ownership matter.
+When CRM and marketing systems sync both ways, protect authoritative fields from unintended overwrites. The [CRM and marketing automation integration](/blog/crm-marketing-automation-integration/) explains why direction, timing, and field ownership matter.
 
 ## How can you evaluate a lead scoring model?
 

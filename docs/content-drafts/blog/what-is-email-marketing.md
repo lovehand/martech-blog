@@ -116,7 +116,7 @@ Campaign performance depends on the audience, message, timing, and delivery cond
 
 Marketing automation includes email but adds logic, data, and multi-step journeys. Instead of one send to one list, automation runs workflows that respond to behavior: a form submission triggers a welcome series, a price-page visit adds score points, and a high score routes a contact to sales.
 
-Email marketing is a channel; marketing automation is a system that uses email among other channels. My [marketing automation guide](/blog/marketing-automation-guide/) covers those workflows in more detail.
+Email marketing is a channel; marketing automation is a system that uses email among other channels. My [marketing automation implementation guide](/blog/marketing-automation-guide/) covers those workflows in more detail.
 
 A team with a monthly newsletter and a few promotional sends may only need email marketing. A team that nurtures leads over months, scores them, and hands them to sales needs marketing automation. Many email platforms now include automation features, so the line is blurry, but the difference remains: email marketing sends messages, while marketing automation manages the full contact journey.
 

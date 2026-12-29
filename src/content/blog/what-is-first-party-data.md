@@ -87,7 +87,7 @@ I would test the suppression path before testing a new audience size. If a prefe
 
 Identity resolution links records believed to represent the same person or entity. It can help reconcile interactions across systems, but incorrect matches can combine data about different people or apply the wrong preference. Shared email addresses, common names, and company aliases need particular care.
 
-Define the evidence needed for a match, maintain provenance, and create a review path for ambiguous cases. The [identity resolution guide](/blog/customer-identity-resolution/) explains matching choices and their consequences. Do not infer consent for one person from a record matched to another.
+Define the evidence needed for a match, maintain provenance, and create a review path for ambiguous cases. The [customer identity resolution guide](/blog/customer-identity-resolution/) explains matching choices and their consequences. Do not infer consent for one person from a record matched to another.
 
 In B2B workflows, distinguish a person from an account. A company-level engagement signal may be useful for planning but does not establish that a specific person requested contact. Your routing and outreach rules should reflect that distinction.
 

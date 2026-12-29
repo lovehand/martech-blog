@@ -31,7 +31,9 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-A demand-side platform (DSP) is software advertisers use to evaluate and bid on digital ad impressions across connected supply sources. It brings campaign settings, audience criteria, budgets, and reporting into a buyer-side interface.
+**A demand-side platform (DSP) helps advertisers evaluate and bid on digital ad impressions across connected supply sources.** It brings campaign settings, audience criteria, budgets, and reporting into a buyer-side interface. *Available inventory and auction paths depend on the platform and agreements.*
+
+**Worked example:** Suppose a fictional campaign receives **10,000 eligible bid opportunities** and bids on **2,000**. That is a **20%** bid rate for those opportunities, not a win rate or a measure of campaign success.
 
 DSPs operate on the buying side of programmatic advertising. Supply-side platforms (SSPs) help publishers offer inventory, while exchanges and other transaction systems connect buyers and sellers. The exact path depends on the publisher's and buyer's setup. For the publisher side, see my [supply-side platform explainer](/blog/what-is-a-supply-side-platform/).
 
@@ -70,7 +72,9 @@ This process can happen repeatedly across available inventory. The DSP reports c
 
 Targeting can use different signals, depending on platform access, inventory, consent, and applicable rules. First-party data may be matched where the advertiser and platform can lawfully do so. Contextual targeting uses information about the page or app. Frequency controls can limit repeated exposures when the platform can recognize them.
 
-Not every transaction uses an open auction. Depending on the platform and publisher, buyers may access private marketplace deals, preferred deals, or programmatic guaranteed arrangements. Each has different terms for access, price, and delivery. Ask the platform and publisher what inventory is included and which deal rules apply rather than assuming all DSP purchases use the same auction.
+**Not every transaction uses an open auction.** Depending on the platform and publisher, buyers may access private marketplace deals, preferred deals, or programmatic guaranteed arrangements.
+
+Each has different terms for access, price, and delivery. Ask the platform and publisher what inventory is included and which deal rules apply rather than assuming all DSP purchases use the same auction.
 
 The practical benefit is centralized campaign management across supported sources. The trade-off is that the buyer must understand the platform's inventory, fees, targeting limits, measurement, and controls. A DSP does not remove the need to review where ads run or how results are counted.
 
@@ -78,13 +82,17 @@ The practical benefit is centralized campaign management across supported source
 
 No. Open RTB is one route for buying an impression. Depending on the DSP and seller, a buyer may also access private marketplace inventory, preferred arrangements, or programmatic guaranteed deals. The DSP can provide a common interface for several routes, but each transaction keeps its own terms.
 
-An open auction generally makes an impression available to eligible bidders under exchange rules. A private marketplace restricts access to selected buyers or sellers. A preferred deal may give a buyer an opportunity to purchase inventory at agreed terms without the same open competition. Programmatic guaranteed combines automated execution with an agreed commitment for inventory. Vendors and publishers may use different names or configurations, so confirm the details for each offer.
+An open auction generally makes an impression available to eligible bidders under exchange rules. A private marketplace restricts access to selected buyers or sellers.
 
-These routes trade off availability, control, and commitment. A buyer evaluating a deal should ask which publisher and placements are included, whether the price is fixed or auction-based, what delivery is promised, and how the seller handles underdelivery. Do not assume that a "private" or "guaranteed" label means a placement will meet every brand or performance requirement. Google's [Display & Video 360 inventory guide](https://support.google.com/displayvideo/answer/3423616?hl=en) and [programmatic guaranteed guide](https://support.google.com/displayvideo/answer/7067656?hl=en) show how one platform handles deal types and setup; those details are product-specific.
+A preferred deal may give a buyer an opportunity to purchase inventory at agreed terms without the same open competition. Programmatic guaranteed combines automated execution with an agreed commitment for inventory. Vendors and publishers may use different names or configurations, so confirm the details for each offer.
+
+These routes trade off availability, control, and commitment. A buyer evaluating a deal should ask which publisher and placements are included, whether the price is fixed or auction-based, what delivery is promised, and how the seller handles underdelivery.
+
+Do not assume that a "private" or "guaranteed" label means a placement will meet every brand or performance requirement. Google's [Display & Video 360 inventory guide](https://support.google.com/displayvideo/answer/3423616?hl=en) and [programmatic guaranteed guide](https://support.google.com/displayvideo/answer/7067656?hl=en) show how one platform handles deal types and setup; those details are product-specific.
 
 ## What should buyers ask about a DSP's inventory?
 
-Ask for examples of the inventory that would be available to your account, not only a broad list of channels. A platform may support video or connected TV in general while lacking the publisher, geography, or deal type your campaign needs.
+**Ask for examples of the inventory that would be available to your account, not only a broad list of channels.** A platform may support video or connected TV in general while lacking the publisher, geography, or deal type your campaign needs.
 
 Clarify how inventory is filtered and reported. Ask what site, app, placement, and supply-path details appear in reports; whether the platform identifies resellers; and how exclusions apply across open-auction and deal inventory. Request a sample report using the fields your team will need to review.
 
@@ -92,7 +100,7 @@ Then confirm how audience data enters the workflow. Ask whether the source is fi
 
 ## What is the difference between a DSP and an SSP?
 
-A DSP and an SSP serve different sides of programmatic transactions. A DSP helps advertisers and agencies evaluate and buy impressions. An SSP helps publishers and app owners offer and manage their inventory.
+**A DSP and an SSP serve different sides of programmatic transactions.** A DSP helps advertisers and agencies evaluate and buy impressions. An SSP helps publishers and app owners offer and manage their inventory.
 
 The DSP applies campaign settings, bidding rules, and budget controls. The SSP represents the seller's inventory and applies publisher-side settings. An exchange or other system may connect the two and execute the transaction.
 
@@ -122,7 +130,7 @@ Feature availability varies by platform, inventory source, contract, and campaig
 
 ## What are the types of demand-side platforms?
 
-DSP arrangements differ in who operates campaigns and how much of the platform the buyer controls. Common labels include self-serve, managed service, and white-label, but vendors may define these differently.
+**DSP arrangements differ in who operates campaigns and how much of the platform the buyer controls.** Common labels include self-serve, managed service, and white-label, but vendors may define these differently.
 
 A self-serve DSP lets the advertiser's team configure campaigns and manage settings directly. It requires staff who can handle buying, creative requirements, troubleshooting, and measurement. Ask which support and training are included.
 
@@ -134,7 +142,7 @@ Platforms also differ in supported inventory, such as display, video, connected 
 
 ## How do you choose a demand-side platform?
 
-Start with the campaign goal and the team that will operate the platform. Define the inventory, audience, measurement, and support needs before comparing vendor demonstrations.
+**Start with the campaign goal and the team that will operate the platform.** Define the inventory, audience, measurement, and support needs before comparing vendor demonstrations.
 
 Check inventory coverage. Confirm the DSP connects to the exchanges and publishers your audience uses. If you want connected TV or retail media, verify those specific sources are supported rather than assuming general display coverage.
 
@@ -144,11 +152,11 @@ Assess the total commercial terms. A proposal may separate media cost, platform 
 
 Test reporting and support. Ask for a demonstration using a representative workflow. Confirm what the report counts, how conversion attribution works, whether placement and fee data are available, and which team responds to operational issues.
 
-If you run a pilot, agree on the audience, budget limit, conversion definition, exclusions, reporting access, and stop conditions before launch. A pilot can show whether the setup meets your requirements; it cannot guarantee later performance at a larger budget.
+**If you run a pilot, agree on the audience, budget limit, conversion definition, exclusions, reporting access, and stop conditions before launch.** A pilot can show whether the setup meets your requirements; it cannot guarantee later performance at a larger budget.
 
 ## How do you run and optimize a DSP campaign?
 
-Running a DSP campaign starts with a clear objective: awareness, traffic, leads, or sales. The objective determines the bid strategy and the metric you optimize toward. Awareness campaigns optimize for impressions and reach; sales campaigns optimize for conversions or return on ad spend.
+**Running a DSP campaign starts with a clear objective: awareness, traffic, leads, or sales.** The objective determines the bid strategy and the metric you optimize toward. Awareness campaigns optimize for impressions and reach; sales campaigns optimize for conversions or return on ad spend.
 
 Set up the campaign in the DSP. Choose the inventory sources and formats, set the budget and flight dates, apply targeting, and upload creatives. Most DSPs require creatives to meet size and format specifications for each channel, so prepare display banners, video files, or native assets accordingly.
 
@@ -158,11 +166,11 @@ Monitor pacing against the campaign's dates and approved budget. Ask how the pla
 
 Measure against the objective. Track impressions, clicks, click-through rate, cost per click, conversions, cost per acquisition, and return on ad spend. Compare these against your baseline and against other channels. A DSP campaign that looks efficient on clicks but produces no conversions is not delivering business value.
 
-Before launch, agree on what each report means. Confirm whether impressions are billed or viewable, which conversion events are included, what attribution window applies, and whether the same event appears in another channel's report. Without those definitions, a dashboard can make unlike campaigns look comparable.
+**Before launch, agree on what each report means.** Confirm whether impressions are billed or viewable, which conversion events are included, what attribution window applies, and whether the same event appears in another channel's report. Without those definitions, a dashboard can make unlike campaigns look comparable.
 
 ## What should you test in a DSP demonstration?
 
-Bring one real campaign brief to the demonstration. Ask the vendor to show how the team would select inventory, set exclusions and spend limits, apply an audience, upload creative, and inspect results. Note which steps require vendor support and which the advertiser can change.
+**Bring one real campaign brief to the demonstration.** Ask the vendor to show how the team would select inventory, set exclusions and spend limits, apply an audience, upload creative, and inspect results. Note which steps require vendor support and which the advertiser can change.
 
 Use the demonstration to test questions rather than score a polished interface. Can the team identify where an ad ran? Can it separate media cost from fees? Can it review a rejected creative or a delivery issue? Can it export the data it needs? If an answer depends on a higher tier, integration, or managed service, include that dependency in the written proposal.
 
@@ -170,11 +178,11 @@ For a pilot, define a bounded spend and a stop condition before launch. The pilo
 
 ## How much does a DSP cost?
 
-DSP pricing varies by platform and agreement. A proposal may include platform fees, a share of media spend, service charges, or other line items. Do not rely on generic percentage ranges; ask each vendor for its current written rate card and minimum commitment.
+**DSP pricing varies by platform and agreement.** A proposal may include platform fees, a share of media spend, service charges, or other line items. Do not rely on generic percentage ranges; ask each vendor for its current written rate card and minimum commitment.
 
 Media may be priced using cost per thousand impressions (CPM), but the total cost depends on the inventory and the contract. Ask whether quoted rates include data, verification, exchange fees, and other intermediaries.
 
-Before signing, ask for a sample invoice or fee schedule. Separate the amount spent on media from platform and service charges, then check what happens if you pause, underspend, change inventory, or terminate the agreement.
+**Before signing, ask for a sample invoice or fee schedule.** Separate the amount spent on media from platform and service charges, then check what happens if you pause, underspend, change inventory, or terminate the agreement.
 
 ## What are the limits and risks?
 
@@ -190,7 +198,7 @@ Fee transparency also varies. Ask for spend breakdowns and supply-path reporting
 
 ## How does a DSP fit with a DMP and an ad server?
 
-A DSP, a data management platform (DMP), and an ad server play different roles in programmatic advertising. The DSP evaluates impressions and submits bids. A DMP can organize and activate audience data used in targeting. An ad server stores and delivers creative assets and records ad delivery.
+**A DSP, a data management platform (DMP), and an ad server play different roles in programmatic advertising.** The DSP evaluates impressions and submits bids. A DMP can organize and activate audience data used in targeting. An ad server stores and delivers creative assets and records ad delivery.
 
 In a setup that uses all three, the DMP may make audience segments available to the DSP. After an eligible bid wins, the transaction can call on an ad server to return the selected creative and record delivery. Actual data flows depend on the products and integrations involved.
 

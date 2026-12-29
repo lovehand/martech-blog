@@ -31,7 +31,9 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-A tag manager is software for configuring and deploying tags on a website or app from a central interface. Tags send information to analytics, advertising, or other services. [Google describes Tag Manager](https://developers.google.com/tag-platform/tag-manager) as a system for deploying tags without editing site code for each change; other products have their own features and setup requirements.
+**A tag manager configures and deploys tags on a website or app from a central interface.** Tags send information to analytics, advertising, or other services. [Google describes Tag Manager](https://developers.google.com/tag-platform/tag-manager) as a system for deploying tags without editing site code for each change; *other products have their own features and setup requirements.*
+
+**Worked example:** Suppose a fictional preview checks **50 test events** and finds **5** where a configured tag does not fire. That is **10%** of the test events; inspect the trigger and destination before publishing a change.
 
 A tag manager can let an authorized marketer change some tag settings without a separate site-code release. Developers may still need to add the container, design a data layer, create custom events, or review changes that affect the site. Publishing access should follow the team's change-control process.
 
@@ -63,7 +65,7 @@ Technical details refer to Google documentation where named; this draft does not
 
 ## How does a tag manager work?
 
-A web tag manager often uses a container installed on the site to load configured tags when their rules are met. In Google Tag Manager, tags, triggers, variables, and a data layer are core components. Other platforms may use different terms or architecture.
+**A web tag manager often uses a container installed on the site to load configured tags when their rules are met.** In Google Tag Manager, tags, triggers, variables, and a data layer are core components. Other platforms may use different terms or architecture.
 
 The container is a code snippet installed on the site. After installation, authorized users can configure supported tags in the platform, but changes to the site, data layer, or custom events may still require development work. Follow the vendor's current installation instructions.
 
@@ -98,7 +100,7 @@ A table of core features appears below.
 | Preview and debug | Test before publish | Quality assurance |
 | Consent integration | Apply configured consent signals to tags | Consent-related controls |
 
-The feature set and commercial terms vary. Compare the controls, supported destinations, user permissions, testing tools, and consent integrations you actually need. Avoid assuming a free or enterprise product will fit without checking its current documentation and terms.
+**The feature set and commercial terms vary.** Compare the controls, supported destinations, user permissions, testing tools, and consent integrations you actually need. Avoid assuming a free or enterprise product will fit without checking its current documentation and terms.
 
 ## What are common tag manager use cases?
 
@@ -126,7 +128,7 @@ In practice, the two work together. The tag manager sends page views and events 
 
 ## What are the benefits of using a tag manager?
 
-A tag manager can reduce the need for a site-code release for supported configuration changes. New events, data-layer fields, custom code, and container installation may still need developer involvement.
+**A tag manager can reduce the need for a site-code release for supported configuration changes.** New events, data-layer fields, custom code, and container installation may still need developer involvement.
 
 A documented data layer can make values more consistent across tags. It cannot fix poor source data or guarantee that every destination interprets a value the same way.
 
@@ -152,7 +154,7 @@ No documentation. A container with hundreds of tags and no documentation is hard
 
 ## How do you choose a tag manager?
 
-Start with your measurement needs, team, and current implementation. A site with a few stable tags may not need a separate platform. A larger or frequently changing setup may benefit from centralized configuration and governance, if the team can operate it.
+**Start with your measurement needs, team, and current implementation.** A site with a few stable tags may not need a separate platform. A larger or frequently changing setup may benefit from centralized configuration and governance, if the team can operate it.
 
 List the tools you need to support. Check that the tag manager has templates or easy integration for each vendor. Custom code works but adds risk and maintenance.
 
@@ -166,7 +168,7 @@ Run a trial with a real container. Import your current tags, set up a data layer
 
 ## How do you measure tag manager success?
 
-Measure whether the configuration supports the tracking and governance needs you defined. Installation alone does not show that tags work.
+**Measure whether the configuration supports the tracking and governance needs you defined.** Installation alone does not show that tags work.
 
 Tag coverage. Track whether all intended tools are firing correctly on all intended pages. Gaps mean missing data and broken attribution.
 
@@ -182,7 +184,7 @@ Review important tags after site releases and on a schedule that fits the risk. 
 
 ## How do you implement a data layer?
 
-A data layer is a JavaScript object that can make structured information about the page and user available to tags. It supports a tracking plan, but does not guarantee accurate or reliable measurement.
+**A data layer is a JavaScript object that can make structured information about the page and user available to tags.** It supports a tracking plan, but does not guarantee accurate or reliable measurement.
 
 Start by defining the schema. List the values every tag needs: page name, page type, product ID, price, currency, user ID, and login state. Agree on names and formats with developers and analysts. Consistency matters more than completeness at first.
 
@@ -196,7 +198,7 @@ Test with preview mode. Load the page, check the data layer in the console, and 
 
 ## What is server-side tagging?
 
-Server-side tagging moves some tag processing from the browser to a server environment. A browser or app may still collect and send the initial event, and the server may forward selected data to destinations. The exact flow depends on the chosen architecture.
+**Server-side tagging moves some tag processing from the browser to a server environment.** A browser or app may still collect and send the initial event, and the server may forward selected data to destinations. The exact flow depends on the chosen architecture.
 
 This approach can give a team more control over selected outbound data flows. It does not guarantee faster pages, complete tracking, or privacy compliance. It also adds hosting, configuration, testing, and ongoing operations.
 
@@ -206,7 +208,7 @@ Teams should weigh the benefits against the cost and operating work. The right s
 
 ## How does consent management work with tags?
 
-Consent management connects a user's choice to the systems that collect or send data. A consent management platform may record a choice; the tag manager must receive and apply the relevant signal to the configured tags.
+**Consent management connects a user's choice to the systems that collect or send data.** A consent management platform may record a choice; the tag manager must receive and apply the relevant signal to the configured tags.
 
 In Google Tag Manager, consent initialization and tag-level settings help manage when configured tags fire. Other products differ. Test the actual sequence, including what happens when the signal is missing, changes, or arrives late.
 
@@ -216,7 +218,7 @@ Test before and after a choice, after a choice changes, and when no signal is av
 
 ## What are common tag manager governance practices?
 
-Governance keeps a container maintainable and reliable as it grows. Without it, containers become tangled and tracking degrades.
+**Governance keeps a container maintainable and reliable as it grows.** Without it, containers become tangled and tracking degrades.
 
 Naming conventions standardize tag, trigger, and variable names. A format such as vendor-purpose-environment can make containers easier to scan and help reviewers spot possible duplication.
 
@@ -230,7 +232,7 @@ Regular audits can identify unused tags and configuration drift before they crea
 
 ## How do tag managers fit into the measurement stack?
 
-A tag manager is one layer in a broader measurement stack. It sits between the site and the tools that store and report data.
+**A tag manager is one layer in a broader measurement stack.** It sits between the site and the tools that store and report data.
 
 The site or app pushes events and values into a data layer. The tag manager checks its configured triggers and routes relevant information to destinations, which then process or report it.
 

@@ -34,8 +34,9 @@ const structuredData = {
  </ol></div></aside>
  <article class="article prose">
   <div class="callout">
-  <p><strong>Practical takeaway:</strong> A digital experience platform, or DXP, is software intended to help teams create and deliver digital experiences, potentially combining content management with search, personalization, commerce, analytics, or integrations. The category has no single feature list, so ask what is included, what requires an additional product, and which work remains the customer's responsibility before choosing a platform.</p>
+  <p><strong>Practical takeaway: A digital experience platform (DXP) helps teams create and deliver digital experiences, potentially combining content with search, commerce, personalization, or analytics.</strong> Ask what the proposed package includes and who owns the remaining work. <em>The category has no universal feature list.</em></p>
   </div>
+   <p><strong>Worked example:</strong> In a fictional pilot, editors complete <strong>18 of 20</strong> agreed publishing tasks without developer help. That is <strong>90%</strong> of the test tasks, not a prediction for every site; document the two exceptions before comparing platforms.</p>
   <h2 id="definition">What is a digital experience platform?</h2>
  <p>A digital experience platform, often called a DXP, is software intended to help teams create and deliver digital experiences. Products grouped under that label may combine content management with capabilities such as search, personalization, commerce, analytics, or connections to other systems.</p>
  <p>The category has no single feature list. One provider may sell a broad suite; another may emphasize separate products connected through APIs. Ask what is included, what requires an additional product, and which work remains the customer's responsibility.</p>
@@ -44,10 +45,10 @@ const structuredData = {
  <p>I haven't tested specific DXP products for this guide. Start by mapping the work your team needs to do, then use my <a href="/blog/composable-and-headless-martech/">composable and headless MarTech guide</a> to consider the architecture trade-offs.</p>
 
  <h2 id="scope">What work should the platform support?</h2>
- <p>List the experiences in scope, such as a public website, regional product pages, an authenticated portal, or an app. Identify who creates content, who approves it, and which systems provide prices, availability, account data, or other information.</p>
+ <p><strong>List the experiences in scope, such as a public website, regional product pages, an authenticated portal, or an app.</strong> Identify who creates content, who approves it, and which systems provide prices, availability, account data, or other information.</p>
  <p>Follow one current task from request to publication. A product manager might update a feature description, an editor might revise the page, a legal reviewer might approve a claim, and a developer might deploy a component. Record the delays and workarounds at each step.</p>
- <p>Separate problems caused by software from problems caused by an unclear process. A new editor interface will not help if nobody owns product accuracy or the approval team has no capacity to review changes.</p>
- <p>Define what needs to be shared and what should remain local. Regional teams may reuse a product description while maintaining different contact details or required notices. Make ownership and override rules explicit before selecting a multi-site feature.</p>
+ <p><strong>Separate problems caused by software from problems caused by an unclear process.</strong> A new editor interface will not help if nobody owns product accuracy or the approval team has no capacity to review changes.</p>
+ <p><strong>Define what needs to be shared and what should remain local.</strong> Regional teams may reuse a product description while maintaining different contact details or required notices. Make ownership and override rules explicit before selecting a multi-site feature.</p>
  <p>Identify the customer task behind the work. A buyer may need to find an accurate compatibility answer, while an existing customer needs a support route. A feature list should be evaluated against those tasks rather than against a generic platform checklist.</p>
  <p>Choose a bounded pilot. One product page and its approval path can reveal authoring, delivery, and integration problems without requiring an immediate migration of the entire site.</p>
  <div class="table-wrap"><table>
@@ -70,11 +71,11 @@ const structuredData = {
  <p>Consider the skills available after launch. A system that requires frequent developer assistance may still be a good fit, but only if the organization has the capacity and budget to provide that assistance.</p>
 
  <h2 id="authoring">What should editors and reviewers test?</h2>
- <p>Give an editor a realistic change to make without a vendor operating the interface. Ask them to find the content, edit it, preview the result, request approval, schedule publication, and correct a mistake.</p>
+ <p><strong>Give an editor a realistic change to make without a vendor operating the interface.</strong> Ask them to find the content, edit it, preview the result, request approval, schedule publication, and correct a mistake.</p>
  <p>Check whether preview reflects the real experience. A content field may look correct in isolation while the page layout truncates it on mobile or the connected offer is stale. Review the rendered result on representative devices.</p>
  <p>Inspect permissions. A regional editor may need to change local contact information without changing a global product claim. A reviewer may need to approve a version without being able to publish unrelated changes.</p>
  <p>Test shared content updates. If a legal notice appears on several pages, the team needs to know where it is used and which versions are affected by a change. Reuse saves work only when the consequences are visible and controlled.</p>
- <p>Ask about version history, rollback, scheduled changes, drafts, and conflict handling. Two editors working on the same item should be able to understand which version will publish and how to recover from an error.</p>
+ <p><strong>Ask about version history, rollback, scheduled changes, drafts, and conflict handling.</strong> Two editors working on the same item should be able to understand which version will publish and how to recover from an error.</p>
  <p>Plan for translation and localization. A translated page may need a different offer, currency, contact route, or approval. Track which source version was translated and what happens when the source changes.</p>
  <p>Give authors a way to manage metadata and accessible content without assuming the platform will do it automatically. Alt text, link wording, headings, and page titles still require human judgment and review.</p>
 
@@ -95,7 +96,7 @@ const structuredData = {
  <p>My <a href="/blog/reverse-etl-and-data-clean-rooms/">reverse ETL and clean rooms guide</a> explains two different data workflows. Neither replaces the need to map the actual systems and permissions involved in your experience.</p>
 
  <h2 id="quality">How do you assess the delivered experience?</h2>
- <p>Test pages for accessibility, including keyboard navigation, focus order, headings, text alternatives, contrast, and error messages. The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C WCAG resources</a> explain the guidelines and techniques used in accessibility evaluation.</p>
+ <p><strong>Test pages for accessibility, including keyboard navigation, focus order, headings, text alternatives, contrast, and error messages.</strong> The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/docs/">W3C WCAG resources</a> explain the guidelines and techniques used in accessibility evaluation.</p>
  <p>Evaluate performance on representative devices and connections. A page can load quickly in a vendor demonstration while becoming slow after your own scripts, images, and integrations are added. Measure the actual implementation and investigate regressions.</p>
  <p>Check search and indexing requirements with the team responsible for the site. Pages need descriptive titles, accessible content, working links, and appropriate controls. A platform feature cannot guarantee a search ranking or an AI-generated citation.</p>
  <p>Review personalization boundaries. A visitor with no profile or an uncertain match should still be able to access essential information. Test a general fallback and confirm that the team can pause an incorrect experience.</p>
@@ -103,7 +104,7 @@ const structuredData = {
  <p>Include customer-facing staff in review. They may notice that a page sends people to an outdated support route even when the platform's technical checks pass.</p>
 
  <h2 id="cost">What does a DXP cost beyond the license?</h2>
- <p>Request a written estimate for the actual scope: sites, environments, users, traffic, storage, integrations, and support. Ask which capabilities require separate modules and how usage overages or renewals are calculated.</p>
+ <p><strong>Request a written estimate for the actual scope: sites, environments, users, traffic, storage, integrations, and support.</strong> Ask which capabilities require separate modules and how usage overages or renewals are calculated.</p>
  <p>Include implementation and migration. Content cleanup, templates, APIs, redirects, testing, training, and accessibility work can require significant staff or partner time. Estimate those costs before comparing a suite with separate tools.</p>
  <p>Budget for ongoing ownership. Someone must maintain components, review content, monitor integrations, manage permissions, and respond to incidents. A managed service can reduce some infrastructure work without removing all operational responsibility.</p>
  <p>Consider the cost of change. Ask how a new region, content type, or data source is added and whether the vendor or an implementation partner is required. Test a small change during the pilot rather than assuming it will be simple.</p>
@@ -111,7 +112,7 @@ const structuredData = {
  <p>Compare the proposal with improving the current workflow. If a clear ownership rule and a modest integration solve the problem, a full platform migration may not be justified.</p>
 
  <h2 id="selection">How should you run a selection and rollout?</h2>
- <p>Write a short set of representative tasks and failure cases. Give the same tasks to each shortlisted provider and include the editors, developers, reviewers, and operators who would use the system.</p>
+ <p><strong>Write a short set of representative tasks and failure cases.</strong> Give the same tasks to each shortlisted provider and include the editors, developers, reviewers, and operators who would use the system.</p>
  <p>Ask for a pilot with safe data and a defined outcome. Document what the vendor configured, what your team configured, and which limitations were not tested. Avoid treating a polished sample site as evidence that migration is complete.</p>
  <p>Score the results against your requirements, not only the number of features. Include authoring, accessibility, integration behavior, support, security, cost, and the team's ability to maintain the result.</p>
  <p>Plan migration in stages. Inventory content, define redirects, verify important pages and links, and agree on a rollback. Keep the existing system available until the new path has passed the agreed checks.</p>

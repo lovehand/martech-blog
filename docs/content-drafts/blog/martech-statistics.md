@@ -34,7 +34,7 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-Martech statistics count different things: market estimates, spending forecasts, survey answers, and product listings. None of those measures tells you how many tools your company needs or what it should spend.
+**MarTech statistics count different things: market estimates, spending forecasts, survey answers, and product listings.** Use each figure for the question its source actually measured. *None of those measures sets the right tool count or budget for your company.*
 
 The figures below name their source and scope. Use them to understand the market, then compare them with your own contracts, tool inventory, and planned work.
 
@@ -58,13 +58,13 @@ The [same report](https://intenthq.com/writing/the-state-of-martech-marketing-op
 
 ## How much should a company spend on martech?
 
-No market statistic can set a useful budget for an individual company. [EMARKETER's $13.97 billion forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes aggregate US B2B spending in 2027; it does not prescribe a budget share or per-company amount.
+**No market statistic can set a useful budget for an individual company.** [EMARKETER's $13.97 billion forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes aggregate US B2B spending in 2027; it does not prescribe a budget share or per-company amount.
 
-For a planning decision, list the cost and purpose of each product: subscription, implementation, integrations, data usage, support, and internal maintenance. Compare that cost with the work the tool supports. A broad market total may show that the category is large, but it does not show whether a particular contract earns its place.
+**For a planning decision, list the cost and purpose of each product: subscription, implementation, integrations, data usage, support, and internal maintenance.** Compare that cost with the work the tool supports. A broad market total may show that the category is large, but it does not show whether a particular contract earns its place.
 
 ## What do martech adoption surveys tell you?
 
-An adoption survey records what its respondents say they use or plan to use. It does not show how often a tool is used, how well the workflow works, or whether the reported use produced a business result. The sample, question wording, field dates, and definition of "adoption" all affect the result.
+**An adoption survey records what its respondents say they use or plan to use.** It does not show how often a tool is used, how well the workflow works, or whether the reported use produced a business result. The sample, question wording, field dates, and definition of "adoption" all affect the result.
 
 This page does not use a general AI adoption percentage as a proxy for martech performance. A team evaluating an AI feature should define a task, baseline, reviewer, and success measure, then report its own pilot results. That is more useful for a buying decision than a broad survey figure.
 
@@ -72,7 +72,7 @@ This page does not use a general AI adoption percentage as a proxy for martech p
 
 The statistics help frame three questions: what does a market estimate include, what does a forecast project, and what population does a product or survey count represent?
 
-For budget planning, start with your own commitments and expected work. A market forecast or survey average is context, not a required budget. Review existing workflows before deciding whether a pilot is appropriate.
+**For budget planning, start with your own commitments and expected work.** A market forecast or survey average is context, not a required budget. Review existing workflows before deciding whether a pilot is appropriate.
 
 A hypothetical team should not set its martech budget by multiplying it by an external survey average. It should first document contracts, implementation, team capacity, and the work the tools support.
 
@@ -80,7 +80,7 @@ None of these numbers is a target for your organization. Your martech budget and
 
 ## How the sources compare
 
-The sources do not measure the same thing, so they cannot be compared row by row. The [State of Martech 2025 release](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) gives a combined-market estimate, while its coauthor [summarizes a separate survey](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) of marketing leaders. [EMARKETER's 2025 forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) projects US B2B spending for 2027. [Chiefmartec's 2026 landscape](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) counts listed products and additions or removals.
+**The sources do not measure the same thing, so they cannot be compared row by row.** The [State of Martech 2025 release](https://www.einpresswire.com/article/818300796/martech-market-set-to-break-1-trillion-mark-finds-2025-state-of-martech-report) gives a combined-market estimate, while its coauthor [summarizes a separate survey](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) of marketing leaders. [EMARKETER's 2025 forecast](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) projects US B2B spending for 2027. [Chiefmartec's 2026 landscape](https://chiefmartec.com/2026/05/2026-marketing-technology-landscape-supergraphic-peak-martech-achieved-maybe/) counts listed products and additions or removals.
 
 When you read two martech statistics, first check the scope. A global estimate is not US spending. A product listing is not a company stack. A respondent average is not an industry census. If two numbers do not share a scope, they answer different questions.
 
@@ -108,7 +108,7 @@ Do not silently remove words such as "forecast," "survey respondents," or "combi
 
 ## How can a team compare its own martech stack?
 
-External figures cannot tell you whether your own stack is oversized. Build an inventory before drawing that conclusion:
+**External figures cannot tell you whether your own stack is oversized.** Build an inventory before drawing that conclusion:
 
 1. List each product, contract owner, renewal date, and business purpose.
 2. Map each product to a recurring workflow and the people who use it.
@@ -117,13 +117,15 @@ External figures cannot tell you whether your own stack is oversized. Build an i
 5. Compare the full cost with the work supported, including implementation and internal maintenance.
 6. Document the decision and review it at the next renewal or planning cycle.
 
-Suppose a hypothetical company finds 40 tools in its contract register and 25 with recent activity in an admin report. The difference is a prompt for investigation, not proof that 15 tools are waste. Some may support seasonal work, compliance, data transfer, or an integration that runs without frequent logins. The team should confirm the activity definition, identify owners, and trace dependencies before cancelling anything.
+**Worked example:** Suppose a hypothetical company finds **40 tools** in its contract register and **25** with recent activity in an admin report. That is **62.5%** with recorded activity under the report's definition; the difference is a prompt for investigation, not proof that 15 tools are waste.
+
+Some may support seasonal work, compliance, data transfer, or an integration that runs without frequent logins. Confirm the activity definition, identify owners, and trace dependencies before cancelling anything.
 
 Keep the company's inventory separate from a survey average. The [State of Martech report's 62-tool average](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) comes from a defined group of larger organizations. Your company may have different regions, brands, systems, and operating needs. A good comparison asks why your inventory differs; it does not assume the average is the correct target.
 
 ## How should you use a martech spending forecast?
 
-Treat a forecast as a scenario built from assumptions, not as a promise. [EMARKETER's 2025 estimate of $13.97 billion for 2027](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes aggregate US B2B spending. It can provide market context for a planning discussion, but it does not reveal the budget of a particular company or establish what a company should spend.
+**Treat a forecast as a scenario built from assumptions, not as a promise.** [EMARKETER's 2025 estimate of $13.97 billion for 2027](https://www.emarketer.com/content/us-b2b-martech-spending-forecast-2025) describes aggregate US B2B spending. It can provide market context for a planning discussion, but it does not reveal the budget of a particular company or establish what a company should spend.
 
 When using any forecast, capture the publication date and forecast period. Then check whether the source has updated its projection or published an observed result for the target year. Do not silently convert a forecast into a historical fact after the period passes.
 
@@ -141,7 +143,7 @@ The count also should not be read as a shopping list. The landscape includes pro
 
 ## What product counts and survey averages do not prove
 
-The product landscape describes listings, not what respondents use. A company can buy a product that never becomes part of a routine workflow. A respondent can also describe a tool as adopted without saying how often it is used or what result it produced.
+**The product landscape describes listings, not what respondents use.** A company can buy a product that never becomes part of a routine workflow. A respondent can also describe a tool as adopted without saying how often it is used or what result it produced.
 
 The [average of 62 tools in the State of Martech survey](https://intenthq.com/writing/the-state-of-martech-marketing-operations-report-2025) is self-reported by a defined group of larger organizations. It is not a utilization measure and does not identify which tools are active, duplicated, or safe to remove.
 
@@ -159,7 +161,7 @@ These differences explain why one statistic cannot validate another. A forecast 
 
 ## What do these numbers not tell you?
 
-Market estimates are not revenue figures for individual vendors. Spending forecasts are not company budgets. Product counts do not measure adoption or use. None of these numbers tells you what to buy.
+**Market estimates are not revenue figures for individual vendors.** Spending forecasts are not company budgets. Product counts do not measure adoption or use. None of these numbers tells you what to buy.
 
 A useful next step is to put the martech statistics beside your own inventory and budget. Compare definitions first, then decide which operational question matters for your next planning cycle.
 
@@ -169,7 +171,7 @@ When the team records a comparison, it should note the source, date, and scope b
 
 ## Which three questions should you ask?
 
-Ask whether your own martech allocation supports the work your team needs to do. An external estimate is not a target or a reason to increase spending.
+**Ask whether your own martech allocation supports the work your team needs to do.** An external estimate is not a target or a reason to increase spending.
 
 Ask whether each tool has an owner and supports a necessary workflow. A count of products and an average from a respondent survey cannot establish how much waste exists in your stack.
 
@@ -177,7 +179,7 @@ Ask what a particular survey means by adoption and who responded. Those answers 
 
 ## How to act on martech statistics
 
-Use the statistics to frame questions, then inspect your own stack. The market estimate and forecast describe external context; the product landscape shows supply-side turnover; your contracts and workflows show what your organization actually runs.
+**Use the statistics to frame questions, then inspect your own stack.** The market estimate and forecast describe external context; the product landscape shows supply-side turnover; your contracts and workflows show what your organization actually runs.
 
 Start with an audit. List tools, owners, purposes, dependencies, and contract dates. Define what activity means before comparing usage across tools.
 

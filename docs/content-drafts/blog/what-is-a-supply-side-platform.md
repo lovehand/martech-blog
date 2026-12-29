@@ -30,7 +30,9 @@ By [Kurma Prasad](/author/kurma-prasad/), Founder & Lead Reviewer | Performance 
 
 Draft updated: December 23, 2026
 
-A publisher can add demand partners and still see weak delivery if the auction path or eligibility rules are unclear. A supply-side platform (SSP) offers publisher inventory to programmatic buyers; I start by mapping that path and its reporting definitions before drawing conclusions about performance.
+**A supply-side platform (SSP) offers publisher inventory to programmatic buyers.** Map the auction path and reporting definitions before drawing conclusions about delivery. *Adding demand partners does not guarantee a sale or a higher price.*
+
+**Worked example:** Suppose a fictional publisher records **10,000 eligible ad requests** and **8,000 served impressions** under the same reporting definition. The resulting ratio is **80%**; investigate eligibility and counting rules before comparing it with another report.
 
 SSPs work on the sell side of programmatic advertising. A demand-side platform (DSP) helps an advertiser buy impressions; an SSP helps a publisher make inventory available to buyers. An exchange may run the auction between them. The [IAB Tech Lab's OpenRTB overview](https://iabtechlab.com/standards/openrtb/) describes the real-time bidding standard and links to version information.
 
@@ -62,7 +64,7 @@ The auction description draws on the linked IAB standard and Google Ad Manager d
 
 ## How does a supply-side platform work?
 
-An SSP makes eligible publisher inventory available to connected demand sources, often through an auction. In a common setup, an ad request carries information about the site or app and the impression being offered. The exchange or bidding system can then send the opportunity to buyers. The fields shared and the systems involved vary by implementation.
+**An SSP makes eligible publisher inventory available to connected demand sources, often through an auction.** In a common setup, an ad request carries information about the site or app and the impression being offered. The exchange or bidding system can then send the opportunity to buyers. The fields shared and the systems involved vary by implementation.
 
 The SSP or exchange applies the auction rules and any eligible deal terms. Buyers may bid, decline, or return an ineligible response. The selected ad is then passed through the publisher's serving setup. Do not assume every impression goes through the same chain or that the highest raw bid always wins; the auction, eligibility rules, and ad-server configuration affect the outcome.
 
@@ -74,7 +76,7 @@ Inventory may also be offered through private auctions, preferred deals, or guar
 
 ## What is the difference between an SSP and a DSP?
 
-An SSP helps a publisher offer inventory; a DSP helps an advertiser evaluate and buy impressions. The OpenRTB standard describes the interface between suppliers and competitive buyers, while the platform handling each auction may differ.
+**An SSP helps a publisher offer inventory; a DSP helps an advertiser evaluate and buy impressions.** The OpenRTB standard describes the interface between suppliers and competitive buyers, while the platform handling each auction may differ.
 
 From my paid-acquisition perspective, I distinguish an advertiser's buying controls from the publisher's supply-side rules. Before comparing reports, ask which system counted the request, bid, win, and served impression.
 
@@ -107,7 +109,7 @@ A table of core features appears below.
 | Audience packaging | Groups inventory by data or context | Describing inventory to buyers |
 | Header bidding | Can collect bids before the ad-server decision | Comparing a parallel-bidding setup |
 
-Feature availability and fees depend on the product and agreement. Ask for the exact formats, integrations, reporting fields, controls, and support included in the proposed setup. Match those terms to the inventory you actually sell.
+**Feature availability and fees depend on the product and agreement.** Ask for the exact formats, integrations, reporting fields, controls, and support included in the proposed setup. Match those terms to the inventory you actually sell.
 
 ## What are common SSP workflows?
 
@@ -129,7 +131,7 @@ Review request and response data, deal delivery, and the user experience on a sc
 
 ## How is an SSP different from an ad server?
 
-An ad server manages ad requests and delivery rules; an SSP connects publisher inventory to programmatic demand. Some products combine functions, while others integrate separate systems. Check which product handles campaign reservations, auction decisions, creative delivery, and reporting.
+**An ad server manages ad requests and delivery rules; an SSP connects publisher inventory to programmatic demand.** Some products combine functions, while others integrate separate systems. Check which product handles campaign reservations, auction decisions, creative delivery, and reporting.
 
 In an integrated setup, the ad server and SSP exchange information about inventory and eligible demand. The exact request path and which system selects or serves the creative depend on the implementation.
 
@@ -137,7 +139,7 @@ Before adding another platform, map what the current ad server already does and 
 
 ## What are the benefits of using an SSP?
 
-An SSP can connect a publisher's inventory to additional demand sources. Whether that expands the set of eligible buyers depends on the platform and the publisher's agreements.
+**An SSP can connect a publisher's inventory to additional demand sources.** Whether that expands the set of eligible buyers depends on the platform and the publisher's agreements.
 
 It can automate parts of selling and reporting. The publisher still needs to set rules, manage agreements, review quality, and resolve exceptions.
 
@@ -177,7 +179,7 @@ Ask whether the vendor can demonstrate the workflow with approved test data or a
 
 ## How do you measure SSP success?
 
-Measure whether the SSP improves publisher revenue and yield, not just how many impressions it processes.
+**Measure whether the SSP improves publisher revenue and yield, not just how many impressions it processes.**
 
 I compare like-for-like inventory and reporting periods before interpreting a revenue change. Keep gross and net figures separate, and check traffic mix and buyer demand before attributing the difference to one setting.
 
@@ -195,7 +197,7 @@ Review these metrics monthly with ad ops and editorial or product teams together
 
 ## How does header bidding work?
 
-Header bidding can let multiple demand partners submit bids before the ad server makes its decision. In a sequential waterfall, demand partners are called in order, so an earlier partner may get an opportunity before later partners are asked. Exact decision rules depend on the publisher's configuration.
+**Header bidding can let multiple demand partners submit bids before the ad server makes its decision.** In a sequential waterfall, demand partners are called in order, so an earlier partner may get an opportunity before later partners are asked. Exact decision rules depend on the publisher's configuration.
 
 In a common [Prebid workflow](https://docs.prebid.org/overview/intro.html), the wrapper collects bids before the ad server is called, and the ad server makes the final decision using its configured rules. Some Prebid implementations can instead run as a complete bidding library. Header bidding can expose an impression to multiple partners in parallel, but it does not guarantee higher revenue or that every partner will bid.
 
@@ -203,7 +205,7 @@ The setup has trade-offs. More bidders mean more requests, which can slow page l
 
 ## How do SSPs handle identity and privacy?
 
-An SSP may pass contextual or audience information to buyers, depending on the publisher's setup and permissions. Do not assume a platform requires or should receive direct identifiers. Document the purpose and destination of each field, and limit data to what the approved transaction needs.
+**An SSP may pass contextual or audience information to buyers, depending on the publisher's setup and permissions.** Do not assume a platform requires or should receive direct identifiers. Document the purpose and destination of each field, and limit data to what the approved transaction needs.
 
 I map which signals leave each system and who receives them before evaluating targeting options. Your privacy and technical owners should verify the permitted flow and test the behavior of each relevant choice.
 
@@ -213,7 +215,7 @@ Publishers should document the data flow and seek qualified advice where needed.
 
 ## What types of SSPs exist?
 
-SSPs may support different inventory types, such as web, mobile app, video, or audio. Do not assume a platform supports a format or integration because it supports another one. Confirm the requirements for your site, app, or player.
+**SSPs may support different inventory types, such as web, mobile app, video, or audio.** Do not assume a platform supports a format or integration because it supports another one. Confirm the requirements for your site, app, or player.
 
 Demand coverage and support vary by provider. A publisher should compare its actual buyer requirements, integration work, contract terms, and reporting before choosing one or more services.
 
@@ -229,7 +231,7 @@ A table of SSP types appears below.
 
 ## What are common SSP metrics and terminology?
 
-Publishers use metrics such as revenue, eCPM, fill rate, win rate, viewability, and invalid traffic to review yield. Definitions and denominators can vary by platform. Confirm whether a fill-rate report counts requests, impressions, or another unit, and whether revenue is gross or net.
+**Publishers use metrics such as revenue, eCPM, fill rate, win rate, viewability, and invalid traffic to review yield.** Definitions and denominators can vary by platform. Confirm whether a fill-rate report counts requests, impressions, or another unit, and whether revenue is gross or net.
 
 Other terms matter too. A floor price is the minimum bid a publisher will accept. A deal ID identifies a private marketplace or preferred deal. A bid request is the message sent to demand partners describing an impression. A timeout is the maximum wait time for bids before the auction closes.
 

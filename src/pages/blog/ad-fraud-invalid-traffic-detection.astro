@@ -34,7 +34,7 @@ const structuredData = {
 </ol></div></aside>
 <article class="article prose">
 <div class="callout">
-<p><strong>Practical takeaway:</strong> Invalid traffic should be excluded from the relevant count, but not all of it is fraud. Map the campaign, compare definitions, and save your reports. A gap in the numbers alone does not prove deception.</p>
+<p><strong>Practical takeaway: Invalid traffic is activity excluded under a measurement method; fraud is a narrower question that requires evidence of deception.</strong> Map the campaign, compare report definitions, and save the underlying reports. <em>A gap between two counts alone does not prove fraud.</em></p>
 </div>
  <h2 id="definition">How do ad fraud and invalid traffic differ?</h2>
  <p>Invalid traffic, or IVT, is activity that should not count under a given measurement method. It can include automated or otherwise unsuitable activity. An invalid event does not, by itself, prove fraud.</p>
@@ -44,7 +44,7 @@ const structuredData = {
  <p>I haven't tested detection products for this guide. If your investigation reveals a broader measurement gap, compare the data and reporting options in my <a href="/best-tools/analytics-attribution/">analytics and attribution guide</a>.</p>
 
  <h2 id="scope">What should you map before investigating?</h2>
- <p>Record the campaign, dates, budget, buying platform, agency, placement, device or environment, creative, and destination. Identify who purchased the inventory and who can provide the relevant reports.</p>
+ <p><strong>Record the campaign, dates, budget, buying platform, agency, placement, device or environment, creative, and destination.</strong> Identify who purchased the inventory and who can provide the relevant reports.</p>
  <p>Write down the specific discrepancy. “The buying platform reports 10,000 clicks while analytics reports 6,000 sessions” is a starting observation. It is not yet a conclusion that 4,000 clicks were fraudulent.</p>
  <p>Compare definitions and timing. A click and a session are different events. Several factors can also affect the counts:</p>
  <ul>
@@ -74,7 +74,7 @@ const structuredData = {
  <p>Protect legitimate users. A rule that blocks every visitor from a shared network or an unusual device can prevent real customers from reaching the site. Review the customer impact of a proposed response.</p>
 
  <h2 id="measurement">How do you assess detection coverage?</h2>
- <p>Ask whether the provider measures impressions, clicks, conversions, or other events. Check its coverage across platforms, devices, formats, and regions. Find out whether it observes the placement directly or relies on reported data.</p>
+ <p><strong>Ask whether the provider measures impressions, clicks, conversions, or other events.</strong> Check its coverage across platforms, devices, formats, and regions. Find out whether it observes the placement directly or relies on reported data.</p>
  <p>Distinguish measured, filtered, and unknown traffic. If a provider cannot evaluate part of a campaign, that portion should not silently be counted as clean. Ask how the unknown share is reported.</p>
  <p>Review the method and timing. Some checks may happen before bidding, while others occur after delivery. A post-campaign finding cannot necessarily prevent the original impression, though it may support investigation or a contractual claim.</p>
  <p>Ask whether a result is based on a direct observation, a rule, an inference, or a sample. The provider may not disclose every detection technique, but the buyer should understand enough to interpret the result and challenge an error.</p>
@@ -84,13 +84,13 @@ const structuredData = {
  <h2 id="supply">What can supply-path checks tell you?</h2>
  <p>Programmatic advertising can involve several parties between an advertiser and a publisher. Ask the buying platform or agency to explain the path, fees where available, and the information it can provide about the seller.</p>
  <p>Files such as ads.txt, app-ads.txt, and sellers.json help show authorized sellers and supply relationships. They are useful checks, but they do not prove every impression is valid. They also cannot guarantee that every seller acts properly.</p>
- <p>Review whether the relevant file is current and whether the identifiers match the transaction information available to you. An unexpected result can reflect a configuration issue or a changed relationship, so ask the involved parties before drawing a conclusion.</p>
+ <p><strong>Review whether the relevant file is current and whether the identifiers match the transaction information available to you.</strong> An unexpected result can reflect a configuration issue or a changed relationship, so ask the involved parties before drawing a conclusion.</p>
  <p>Set an escalation process for an unexplained path. The team may pause a placement while it asks for evidence, depending on the risk and contract. Record who made the decision and what information was available.</p>
  <p>Do not assume all environments expose the same signals. Connected television, mobile apps, and server-side delivery can have different reporting limitations. Ask providers how those limitations affect coverage and interpretation.</p>
  <p>Keep a record of approved supply sources and review changes. A list is useful only if someone maintains it and the buying platform applies it as intended.</p>
 
  <h2 id="example">What might a discrepancy investigation look like?</h2>
- <p>Imagine a campaign that reports 10,000 clicks from a placement while the website records 6,000 sessions tagged to that campaign. This example is hypothetical and does not imply that the difference is invalid traffic.</p>
+ <p><strong>Worked example:</strong> A hypothetical campaign reports <strong>10,000 clicks</strong>, while the website records <strong>6,000 tagged sessions</strong>. The numerical gap is <strong>4,000</strong>, or <strong>40%</strong> of the click count; clicks and sessions measure different things, so the gap does not establish invalid traffic.</p>
  <p>The team first confirms that both reports cover the same dates, time zone, campaign, and destination. It checks whether the buying report includes repeated clicks and whether the analytics report counts sessions rather than clicks.</p>
  <p>Engineering finds that one redirect removes campaign parameters for some visitors. Those sessions may appear under another source even though the page loaded. The team fixes the redirect and records the date of the change.</p>
  <p>The agency then provides a placement breakdown. One source has an unusual pattern, so the team requests the detection provider's coverage and findings for that source. It also checks whether the destination was available during the relevant period.</p>
@@ -101,13 +101,13 @@ const structuredData = {
  <h2 id="response">How should a team respond to a finding?</h2>
  <p>Use a documented escalation path. A media operator may pause a placement, while a measurement specialist checks the evidence and procurement reviews contractual remedies. Name a decision owner before a high-spend campaign begins.</p>
  <p>Preserve relevant reports, timestamps, configuration changes, and provider explanations. Record whether a number is measured, estimated, flagged, or unknown. Avoid changing the original evidence while preparing a summary.</p>
- <p>Ask the buying platform, agency, publisher, and detection provider for explanations appropriate to their roles. Their data may differ, so request definitions and coverage rather than only asking each party to defend a total.</p>
+ <p><strong>Ask the buying platform, agency, publisher, and detection provider for explanations appropriate to their roles.</strong> Their data may differ, so request definitions and coverage rather than only asking each party to defend a total.</p>
  <p>Assess the customer impact of a response. Blocking a source, changing a destination, or disabling a tag can affect legitimate traffic and measurement. Test the change and establish how it will be reversed if needed.</p>
  <p>Review any credit or refund under the contract. A provider's flagged amount does not automatically establish a recoverable amount; the agreement, evidence, and applicable dispute process matter.</p>
  <p>Use careful language in internal and external reports. Describe what was observed and what remains uncertain. Escalate potential legal issues to qualified advisers rather than making an unsupported public accusation.</p>
 
  <h2 id="vendors">How should you compare detection providers?</h2>
- <p>Give each provider a representative campaign and ask it to describe coverage by format, platform, event type, and geography. Request a sample report that shows the denominator and any unmeasured portion.</p>
+ <p><strong>Give each provider a representative campaign and ask it to describe coverage by format, platform, event type, and geography.</strong> Request a sample report that shows the denominator and any unmeasured portion.</p>
  <p>Ask how the product integrates with your buying and analytics systems, what signals it receives, and whether it can prevent, flag, or only report activity. Confirm which actions are automatic and which require an operator.</p>
  <p>Discuss false positives and appeals. Can the team inspect the reason for a finding, request review, and restore a legitimate source? Ask how the provider records changes to its rules and communicates material updates.</p>
  <p>Review support and investigation capacity. A dashboard alert is not enough if nobody can explain how to act on it. Ask who will help during a live campaign and what response commitments are included.</p>
@@ -115,7 +115,7 @@ const structuredData = {
  <p>Use safe data in a pilot and compare the findings with the team's own logs and known test cases. Do not expect a provider to prove that every unflagged event is legitimate.</p>
 
  <h2 id="contracts">What should the agreement and budget cover?</h2>
- <p>Ask how fees are calculated: media spend, impressions, events, seats, integrations, or another unit. Request an estimate using your expected volume and the environments that need coverage.</p>
+ <p><strong>Ask how fees are calculated: media spend, impressions, events, seats, integrations, or another unit.</strong> Request an estimate using your expected volume and the environments that need coverage.</p>
  <p>Include implementation, reporting, agency time, investigation support, and any separate verification services. A low subscription price may exclude the coverage or assistance needed for a complex campaign.</p>
  <p>Review data access, retention, subprocessors, security, and export with qualified specialists. Detection data can contain identifiers or technical information that requires controlled handling.</p>
  <p>Clarify the dispute and credit process with the buying platform and provider. Which evidence is accepted, how long does the advertiser have to raise an issue, and who is responsible for pursuing a remedy?</p>

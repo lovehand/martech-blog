@@ -7,6 +7,16 @@ import { parseFrontmatter } from "astro/markdown";
 const origin = "https://martech.blog";
 const dist = "dist";
 
+function decodeEntities(value) {
+  const entities = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'" };
+  return value.replace(/&(amp|lt|gt|quot|apos);/g, (_match, entity) => entities[entity]);
+}
+
+function readMetaContent(html, attribute, name) {
+  const match = html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"\\s*\\/?>`));
+  return match ? decodeEntities(match[1]) : undefined;
+}
+
 function htmlFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
@@ -23,14 +33,36 @@ test("sitemap and RSS cover published canonical content", () => {
     [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?\s*<\/url>/g)]
       .map((match) => [match[1], match[2]]),
   );
-  const items = [...rss.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>[\s\S]*?<\/item>/g)]
-    .map((match) => match[1]);
+  const feedItems = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => ({
+    item,
+    url: item.match(/<link>([^<]+)<\/link>/)?.[1],
+  }));
+  const items = feedItems.map(({ url }) => url);
   for (const [, item] of rss.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const url = item.match(/<link>([^<]+)<\/link>/)?.[1];
     assert.ok(url && dates.has(url), `RSS URL missing from sitemap: ${url}`);
     assert.ok(dates.get(url), `Sitemap lastmod missing for RSS URL: ${url}`);
     assert.equal(item.match(/<dcterms:modified>([^<]+)<\/dcterms:modified>/)?.[1], dates.get(url), url);
+    const pagePath = join(dist, new URL(url).pathname.replace(/^\/|\/$/g, ""), "index.html");
+    const page = readFileSync(pagePath, "utf8");
+    const rssTitle = item.match(/<title>([\s\S]*?)<\/title>/)?.[1];
+    const rssDescription = item.match(/<description>([\s\S]*?)<\/description>/)?.[1];
+    assert.equal(decodeEntities(rssTitle ?? ""), readMetaContent(page, "property", "og:title"), `${url} title`);
+    assert.equal(decodeEntities(rssDescription ?? ""), readMetaContent(page, "property", "og:description"), `${url} description`);
   }
+  const lastBuildDate = rss.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/)?.[1];
+  assert.ok(lastBuildDate, "RSS lastBuildDate is missing");
+  const parsedLastBuildDate = Date.parse(lastBuildDate);
+  assert.ok(!Number.isNaN(parsedLastBuildDate), `Invalid RSS lastBuildDate: ${lastBuildDate}`);
+  const latestModifiedDate = [...dates.values()].filter(Boolean).sort().at(-1);
+  assert.ok(latestModifiedDate);
+  assert.ok(parsedLastBuildDate >= Date.parse(`${latestModifiedDate}T00:00:00Z`), "RSS lastBuildDate predates its latest item");
+  const trendItem = feedItems.find(({ url }) => url === `${origin}/blog/martech-trends/`)?.item;
+  assert.ok(trendItem, "The evergreen MarTech trends page is missing from RSS");
+  assert.match(trendItem, /<title>MarTech Trends for 2027: AI, Budgets and Measurement<\/title>/);
+  assert.match(trendItem, /<description>What 2026 research suggests for MarTech in 2027: AI operations, usage pricing, composable tools, advertising forecasts and search measurement\.<\/description>/);
+  assert.match(trendItem, /<dcterms:modified>2027-01-02<\/dcterms:modified>/);
+  assert.ok(!feedItems.some(({ url }) => url === `${origin}/blog/martech-trends-2027/`), "Legacy MarTech trends URL must not be in RSS");
   const expected = [];
 
   assert.equal(new Set(urls).size, urls.length, "duplicate sitemap URLs");

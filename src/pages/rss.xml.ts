@@ -455,7 +455,7 @@ export const GET: APIRoute = async () => {
   ])).flat().filter((draft) => draft.publicationReady);
   const draftPosts = publishableDrafts
     .map((draft) => ({
-      title: draft.h1,
+      title: draft.title,
       description: draft.description,
       path: new URL(draft.canonical).pathname,
       category: draft.section === "blog" ? "Guides" : "Buying guides"

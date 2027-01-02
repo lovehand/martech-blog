@@ -1,0 +1,106 @@
+import { editorialFaq, faqWriter, semrushFaq, sources, type FAQ } from "../model.ts";
+
+const faqs: FAQ[] = [
+  editorialFaq({
+    id: "faq-ai-marketing", category: "ai-marketing", subtopic: "Core concepts", origin: "Authoritative documentation",
+    question: "What is AI marketing?",
+    answer: "AI marketing is the use of artificial intelligence techniques in marketing tasks such as analysis, content assistance, personalization, or workflow support. A system's outputs can be inaccurate or unsuitable, so define human oversight, data rules, evaluation criteria, and accountability before using it in consequential workflows.",
+    articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/agentic-ai-in-marketing/", "/blog/ai-content-marketing/"],
+    related: ["marketing-data-engineering", "data-governance"],
+    sources: [sources.nistAi, sources.ftcAi]
+  }),
+  editorialFaq({
+    id: "faq-ai-marketing-data-privacy", category: "ai-marketing", subtopic: "Privacy and governance", origin: "Authoritative documentation",
+    question: "Can marketers put customer data into generative AI tools?",
+    answer: "Do not enter customer or confidential information until the tool's data handling, access, retention, and contractual terms have been reviewed and the use is allowed by policy and applicable law. Minimize or de-identify inputs where practical, and do not assume a public or enterprise label alone explains how submitted data is handled.",
+    articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/prompt-engineering-for-marketers/", "/blog/gdpr-ccpa-marketing-compliance/"],
+    related: ["data-governance", "consent-management", "first-party-data"],
+    sources: [sources.ftcAi, sources.nistAi]
+  }),
+  editorialFaq({
+    id: "faq-ai-marketing-content-review", category: "ai-marketing", subtopic: "Content and quality", origin: "Authoritative documentation",
+    question: "How should marketers review AI-generated content?",
+    answer: "Have a responsible person check factual claims, sources, rights, privacy, tone, and suitability for the intended audience before publication. Verify claims against primary sources and remove unsupported statements. Record the review process for content that carries legal, financial, health, or reputational risk.",
+    articles: ["/blog/ai-content-marketing/", "/blog/ai-marketing-governance-and-ethics/", "/blog/content-writing-tips-for-marketers/"],
+    related: ["content-marketing", "data-governance"],
+    sources: [sources.nistAi, sources.ftcAds]
+  }),
+  semrushFaq({
+    id: "faq-ai-marketing-rag-data-sources", category: "ai-marketing", subtopic: "Data and retrieval",
+    keyword: "can rag be integrated with any type of data source", intent: "Informational", volume: 40, difficulty: 17,
+    question: "Can RAG be integrated with any type of data source?",
+    answer: "In principle, yes, as long as the content can be extracted into a form the retrieval system can search. Retrieval-augmented generation (RAG) has a language model look up relevant passages in a chosen knowledge source and use them as context for its answer, without retraining the model. Documents, web pages, help articles, product catalogs and database records can all serve as sources once they are extracted, split into passages and indexed.\n\nIn practice, each source takes work. Scanned PDFs need text extraction, tables can lose meaning when split, and fast-changing data such as prices or stock levels needs frequent re-indexing or a live lookup. Permissions matter too: an assistant should retrieve only what the person asking is allowed to see. Test answers against questions with known correct answers before marketers rely on them, and keep the review controls described in [AI marketing governance](/blog/ai-marketing-governance-and-ethics/).",
+    articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/agentic-ai-in-marketing/"],
+    related: ["marketing-data-engineering", "data-governance"],
+    sources: [sources.awsRag]
+  })
+];
+
+const add = faqWriter("ai-marketing");
+faqs.push(
+  add("ai-vs-automation", "Core concepts", "docs", "How is AI marketing different from marketing automation?",
+    "Marketing automation runs configured rules and workflows, while AI systems can generate content, identify patterns, or produce predictions from data. Products may combine both. Distinguish fixed logic from model output, and decide where review is needed before an AI result can trigger an external action.",
+    { articles: ["/blog/what-is-marketing-automation/", "/blog/ai-marketing-governance-and-ethics/"], related: ["marketing-automation", "marketing-data-engineering"], sources: [sources.nistAi, sources.automation] }),
+  add("generative-vs-predictive-ai", "Core concepts", "docs", "What is the difference between generative and predictive AI in marketing?",
+    "Generative AI produces new outputs such as text or images, while predictive systems estimate outcomes or categories from input data. The distinction helps define what to evaluate: generated content needs factual and rights review, while predictions need validation, error analysis, and a suitable decision process.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/predictive-marketing-analytics/"], related: ["marketing-analytics", "data-governance"], sources: [sources.nistAi] }),
+  add("recommendation-engines", "Use cases", "docs", "How can recommendation systems support marketing?",
+    "Recommendation systems rank or select items that may be relevant to a user or audience based on available signals and configured goals. Review data permissions, relevance, unwanted repetition, and the effect of errors. Measure whether recommendations help the intended task rather than optimizing clicks alone.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/first-party-and-zero-party-data/"], related: ["first-party-data", "marketing-analytics"], sources: [sources.nistAi, sources.nistPrivacy] }),
+  add("marketing-agents", "Use cases", "docs", "What is an AI agent in marketing?",
+    "An AI agent is a system that can use a model and connected tools to pursue a task through multiple steps, subject to its design and permissions. Before using one, define the allowed actions, data access, approval points, and rollback path. Do not grant production authority merely because a workflow is automated.",
+    { articles: ["/blog/agentic-ai-in-marketing/", "/blog/ai-marketing-governance-and-ethics/"], related: ["data-governance", "marketing-automation"], sources: [sources.nistAi] }),
+  add("choose-ai-use-case", "Evaluation", "docs", "How should marketers choose an AI use case?",
+    "Choose a specific task with a clear user or business need, available evidence, a manageable risk, and a way to review the result. Compare AI with a simpler workflow and define failure conditions before a pilot. Avoid starting with a model capability in search of a marketing problem.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/agentic-ai-in-marketing/"], related: ["marketing-analytics", "data-governance"], sources: [sources.nistAi] }),
+  add("ai-personalization", "Use cases", "docs", "How can AI personalization be used in marketing?",
+    "AI personalization can help select or adapt content using signals about a person or context, but its usefulness depends on data quality, relevance, and appropriate use. Limit inputs to what the experience needs, offer controls where appropriate, and monitor for incorrect or intrusive recommendations.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/first-party-and-zero-party-data/"], related: ["first-party-data", "data-governance"], sources: [sources.nistAi, sources.nistPrivacy] }),
+  add("marketing-chatbots", "Use cases", "docs", "How should marketers use AI chatbots with customers?",
+    "Set a clear scope for the chatbot, identify when it should hand off to a person, and make sure answers rely on current, approved information. Do not let the bot invent policy, pricing, or account-specific facts. Monitor unresolved questions and provide an accessible route to human support.",
+    { articles: ["/blog/conversational-marketing-platforms/", "/blog/ai-marketing-governance-and-ethics/"], related: ["customer-engagement", "data-governance"], sources: [sources.nistAi, sources.ftcAds] }),
+  add("ai-content-fact-checking", "Content and quality", "docs", "How should marketers fact-check AI-generated content?",
+    "Check every factual statement against a reliable source, confirm that the source supports the specific wording, and review dates, names, numbers, and links. Remove unsupported claims rather than softening them into vague language. A fluent answer is not evidence that the statement is true.",
+    { articles: ["/blog/ai-content-marketing/", "/blog/ai-marketing-governance-and-ethics/"], related: ["content-marketing", "data-governance"], sources: [sources.nistAi, sources.ftcAds] }),
+  add("ai-source-citations", "Content and quality", "docs", "Can AI-generated citations be trusted without checking them?",
+    "No. Generated citations may be incomplete, irrelevant, or inaccurate, and a source may not support the nearby claim. Open each cited source, check the relevant passage and publication details, and replace citations that cannot be verified. Keep source verification in the editorial workflow.",
+    { articles: ["/blog/ai-content-marketing/", "/blog/ai-marketing-governance-and-ethics/"], related: ["content-marketing"], sources: [sources.nistAi] }),
+  add("ai-content-review", "Content and quality", "docs", "What should an editor review in AI-assisted marketing content?",
+    "Review factual accuracy, sourcing, audience fit, privacy, rights, tone, and the intended call to action. Check claims about products and people against approved material, then edit for clarity and the organization’s editorial standards. Assign a named reviewer for content that carries legal or reputational risk.",
+    { articles: ["/blog/ai-content-marketing/", "/blog/content-writing-tips-for-marketers/"], related: ["content-marketing", "data-governance"], sources: [sources.nistAi, sources.ftcAds] }),
+  add("ai-brand-voice", "Content and quality", "docs", "How can a team keep AI-assisted content consistent with its brand voice?",
+    "Give the system current, approved examples and specific editorial constraints, then have an editor review the result for meaning, not just wording. Keep claims and terminology in a maintained source of truth. Brand consistency does not replace fact-checking or review for audience suitability.",
+    { articles: ["/blog/ai-content-marketing/", "/blog/content-writing-tips-for-marketers/"], related: ["content-marketing"], sources: [sources.nistAi] }),
+  add("ai-hallucination", "Content and quality", "docs", "What is a hallucination in AI-generated marketing content?",
+    "A hallucination is an output that presents unsupported or incorrect information as if it were reliable. It can include invented facts, sources, product features, or quotations. Reduce the risk with grounded inputs and review, but verify important claims against primary evidence before publication.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/ai-content-marketing/"], related: ["content-marketing", "data-governance"], sources: [sources.nistAi] }),
+  add("ai-search-content", "Content and quality", "docs", "Should marketers write content specifically to make AI systems cite it?",
+    "Write to answer a real audience question accurately and make evidence easy to verify; there is no reliable formula that guarantees citation by an AI system. Keep pages useful to readers, cite sources for claims, and avoid publishing near-duplicate pages or text designed only to manipulate answers.",
+    { articles: ["/blog/ai-content-marketing/", "/blog/generative-engine-optimization-geo/"], related: ["content-marketing", "seo"], sources: [sources.googleSearch] }),
+  add("human-review-ai", "Operations", "docs", "When should a human review an AI marketing output?",
+    "Use human review when an output reaches customers, makes factual or sensitive claims, affects eligibility or access, or could create legal or reputational harm. Match review depth to risk and record who can approve or stop the workflow. Low-risk internal assistance still needs appropriate access and data controls.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/agentic-ai-in-marketing/"], related: ["data-governance", "marketing-automation"], sources: [sources.nistAi] }),
+  add("ai-bias-marketing", "Evaluation", "docs", "How can AI bias affect marketing decisions?",
+    "AI systems can produce uneven results when data, objectives, or evaluation methods disadvantage some groups or contexts. Identify who may be affected, test relevant outcomes, and provide a path to challenge or correct decisions. Do not assume that removing a sensitive field eliminates all sources of bias.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/predictive-marketing-analytics/"], related: ["data-governance", "marketing-analytics"], sources: [sources.nistAi] }),
+  add("ai-customer-data-policy", "Privacy and governance", "docs", "What should a team check before entering customer data into an AI tool?",
+    "Review the tool’s data use, retention, access, security, and contractual terms, and confirm the proposed processing is allowed by policy and applicable requirements. Minimize or de-identify inputs where practical. Do not infer that an enterprise plan or privacy label alone answers how submitted data is handled.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/gdpr-ccpa-marketing-compliance/"], related: ["data-governance", "consent-management"], sources: [sources.ftcAi, sources.nistPrivacy] }),
+  add("training-on-customer-data", "Privacy and governance", "docs", "Should a marketing team train an AI model on first-party customer data?",
+    "Do not use customer data for model training until the purpose, permissions, retention, vendor terms, and risk have been reviewed. Training can create different access and deletion challenges than a one-time analysis. Minimize the data and document why the model needs it before proceeding.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/first-party-and-zero-party-data/"], related: ["first-party-data", "data-governance"], sources: [sources.ftcAi, sources.nistPrivacy] }),
+  add("ai-governance-policy", "Privacy and governance", "docs", "What belongs in an AI marketing governance policy?",
+    "Define approved use cases, prohibited data, tool review, access, human oversight, testing, incident handling, and ownership. Include a process to update the policy as systems or requirements change. Make the rules actionable for campaign teams and connect them to actual technical and editorial controls.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/what-is-data-governance/"], related: ["data-governance", "marketing-automation"], sources: [sources.nistAi, sources.ftcAi] }),
+  add("ai-risk-assessment", "Privacy and governance", "docs", "How can marketers assess risk before deploying an AI system?",
+    "Describe the task, affected people, data inputs, possible errors, downstream actions, and ways to detect or correct harm. Consider whether a simpler process can meet the need and what human oversight is required. Reassess when the model, audience, data, or use changes.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/agentic-ai-in-marketing/"], related: ["data-governance", "marketing-data-engineering"], sources: [sources.nistAi] }),
+  add("ai-pilot-evaluation", "Evaluation", "docs", "How should a team evaluate an AI marketing pilot?",
+    "Set a baseline, define outcome and quality measures, choose representative test cases, and specify acceptable error and review effort before launch. Track failures and user feedback, not just speed or output volume. Decide in advance what evidence would justify expansion, redesign, or stopping the pilot.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/marketing-kpis/"], related: ["marketing-analytics", "data-governance"], sources: [sources.nistAi] }),
+  add("ai-vendor-review", "Evaluation", "docs", "What should marketers ask an AI vendor before buying?",
+    "Ask how the system uses and retains inputs, what data it can access, how outputs are evaluated, what controls users have, and how incidents are handled. Confirm integration and contractual terms with the responsible teams. Request evidence for the intended workflow rather than relying on broad accuracy claims.",
+    { articles: ["/blog/ai-marketing-governance-and-ethics/", "/blog/agentic-ai-in-marketing/"], related: ["marketing-technology", "data-governance"], sources: [sources.ftcAi, sources.nistAi] })
+);
+
+export default faqs;

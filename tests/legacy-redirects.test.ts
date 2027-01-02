@@ -12,6 +12,8 @@ test("legacy search-visible pages redirect to matching built pages", () => {
     ["/p/free-meta-title-description-length.html", "/tools/serp-title-meta-pixel-checker/"],
     ["/blog/martech-trends-2026", "/blog/martech-trends/"],
     ["/blog/martech-trends-2026/", "/blog/martech-trends/"],
+    ["/blog/martech-trends-2027", "/blog/martech-trends/"],
+    ["/blog/martech-trends-2027/", "/blog/martech-trends/"],
   ]);
   const lines = readFileSync(join("dist", "_redirects"), "utf8")
     .split(/\r?\n/)
@@ -30,10 +32,12 @@ test("the trends guide uses its evergreen URL in discovery and canonical metadat
   const page = readFileSync(join("dist", "blog", "martech-trends", "index.html"), "utf8");
   assert.match(page, /<link rel="canonical" href="https:\/\/martech\.blog\/blog\/martech-trends\/"/);
   assert.equal(existsSync(join("dist", "blog", "martech-trends-2026", "index.html")), false);
+  assert.equal(existsSync(join("dist", "blog", "martech-trends-2027", "index.html")), false);
 
   for (const path of ["sitemap.xml", "rss.xml", "blog/index.html", "search/index.html"]) {
     const output = readFileSync(join("dist", path), "utf8");
     assert.ok(output.includes("/blog/martech-trends/"), path);
     assert.ok(!output.includes("/blog/martech-trends-2026/"), path);
+    assert.ok(!output.includes("/blog/martech-trends-2027/"), path);
   }
 });

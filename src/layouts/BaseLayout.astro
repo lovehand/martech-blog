@@ -2,7 +2,9 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Newsletter from "../components/Newsletter.astro";
+import RelatedFAQs from "../components/RelatedFAQs.astro";
 import ShareButtons from "../components/ShareButtons.astro";
+import { env } from "node:process";
 import { editorialGraph } from "../lib/editorial-schema";
 import reviewVisuals from "../data/review-visuals.json";
 import { siteUrl } from "../lib/site-url";
@@ -47,6 +49,7 @@ const hasReviewVisual = reviewSlug !== undefined && Object.hasOwn(reviewVisuals,
 const imagePath = hasReviewVisual ? `/images/reviews/${reviewSlug}/hero.png` : "/assets/images/og-default.png";
 const openGraphImage = siteUrl(ogImage ?? imagePath);
 const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGraphImage, description);
+const localFaqPreview = import.meta.env.DEV && env.FAQ_LOCAL_PREVIEW === "1";
 ---
 
 <!doctype html>
@@ -154,6 +157,7 @@ const graph = editorialGraph(Astro.url.pathname, title, structuredData, openGrap
 
 <main id="main" data-article-tools={showShareButtons ? "true" : undefined} data-page-title={title}>
   <slot />
+  {!draftPreview && !Astro.url.pathname.startsWith("/faqs/") && <RelatedFAQs pathname={Astro.url.pathname} localPreview={localFaqPreview} />}
 
   {showShareButtons && <ShareButtons title={title} description={description} url={shareUrl} />}
 </main>

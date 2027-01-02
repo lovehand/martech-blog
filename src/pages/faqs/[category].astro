@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AuthorBio from "../../components/AuthorBio.astro";
+import FaqIcon from "../../components/FaqIcon.astro";
+import { env } from "node:process";
+import { author } from "../../data/author";
+import { faqCategories, faqs, getFaqSubtopicDescription, getVisibleCategories, getVisibleFaqs } from "../../data/faqs";
+import { inlineLinks, parseAnswer, plainAnswer, resourceLabel } from "../../data/faq-library/render";
+
+export function getStaticPaths() {
+  const localPreview = import.meta.env.DEV && env.FAQ_LOCAL_PREVIEW === "1";
+  return getVisibleCategories(faqCategories, faqs, localPreview)
+    .map((category) => ({ params: { category: category.slug }, props: { category, localPreview } }));
+}
+
+const { category, localPreview } = Astro.props;
+const categoryFaqs = getVisibleFaqs(faqs, localPreview).filter((faq) => faq.category === category.slug);
+const title = `${category.name} FAQs: Questions and Answers`;
+const description = `Clear answers to common ${category.name.toLowerCase()} questions, with practical context and links to MarTech Blog resources.`;
+const canonical = `https://martech.blog/faqs/${category.slug}/`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${canonical}#faq`,
+  url: canonical,
+  name: `${category.name} FAQs`,
+  description,
+  inLanguage: "en-US",
+  author: { "@id": `https://martech.blog${author.path}#person` },
+  publisher: { "@id": "https://martech.blog/#organization" },
+  mainEntity: categoryFaqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: plainAnswer(faq.answer) }
+  })),
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://martech.blog/" },
+      { "@type": "ListItem", position: 2, name: "MarTech FAQs", item: "https://martech.blog/faqs/" },
+      { "@type": "ListItem", position: 3, name: `${category.name} FAQs`, item: canonical }
+    ]
+  }
+};
+const subtopics = Map.groupBy(categoryFaqs, (faq) => faq.subtopic);
+const lastReviewed = categoryFaqs.map((faq) => faq.lastReviewed).filter((date): date is string => date !== null).sort().at(-1);
+const publishedCategories = getVisibleCategories(faqCategories, faqs, localPreview);
+const relatedCategories = [...new Set(categoryFaqs.flatMap((faq) => faq.relatedFaqCategories))]
+  .map((slug) => publishedCategories.find((item) => item.slug === slug))
+  .filter((item) => item !== undefined);
+---
+
+<BaseLayout title={title} description={description} canonical={canonical} structuredData={structuredData} draftPreview={localPreview}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/faqs/">MarTech FAQs</a> / <span aria-current="page">{category.name} FAQs</span>
+      </nav>
+      <div class="faq-category__heading">
+        <FaqIcon name={category.icon} />
+        <h1>{category.name} FAQs</h1>
+      </div>
+      <p class="lead">{category.description}</p>
+      <p class="faq-summary">By <a href={author.path} rel="author">{author.name}</a>{lastReviewed && <>. Last reviewed <time datetime={lastReviewed}>{new Date(`${lastReviewed}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}</time>.</>}</p>
+      {localPreview && <p class="faq-preview-notice">Local preview: {categoryFaqs.length} {categoryFaqs.length === 1 ? "question" : "questions"}</p>}
+    </div>
+  </section>
+
+  <div class="container article-layout faq-category">
+    <aside class="toc" aria-label="On this page">
+      <div class="toc__inner">
+        <p class="toc__title">Questions</p>
+        <ol>
+          {[...subtopics.values()].flat().map((faq) => <li><a href={`#${faq.anchorId}`}>{faq.question}</a></li>)}
+        </ol>
+      </div>
+    </aside>
+    <article class="article prose">
+      {[...subtopics].map(([subtopic, questions]) => (
+        <section>
+          <h2>{subtopic}</h2>
+          <p class="faq-subtopic-intro">{getFaqSubtopicDescription(category.name, subtopic)}</p>
+          {questions.map((faq) => {
+            const linkedInline = new Set(inlineLinks(faq.answer));
+            const furtherReading = [...faq.relatedArticles, ...faq.relatedReviews, ...faq.relatedComparisons].filter((url) => !linkedInline.has(url));
+            return (
+            <section class="faq-answer" id={faq.anchorId} tabindex="-1">
+              <h3>{faq.question}</h3>
+              {parseAnswer(faq.answer).map((paragraph) => (
+                <p>{paragraph.map((segment) => segment.href ? <a href={segment.href}>{segment.text}</a> : segment.text)}</p>
+              ))}
+              {faq.sources.length > 0 && (
+                <p class="faq-resource-links">
+                  <strong>Sources:</strong>
+                  {faq.sources.map((source, index) => (
+                    <Fragment>
+                      {index > 0 && ", "}
+                      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.publisher}: {source.title}</a>
+                    </Fragment>
+                  ))}
+                </p>
+              )}
+              {furtherReading.length > 0 && (
+                <p class="faq-resource-links">
+                  <strong>Further reading:</strong>
+                  {furtherReading.map((url, index) => (
+                    <Fragment>
+                      {index > 0 && "; "}
+                      <a href={url}>{resourceLabel(url)}</a>
+                    </Fragment>
+                  ))}
+                </p>
+              )}
+            </section>
+            );
+          })}
+        </section>
+      ))}
+
+      {relatedCategories.length > 0 && (
+        <section>
+          <h2>Related FAQ categories</h2>
+          <ul>
+            {relatedCategories.map((item) => <li><a href={`/faqs/${item.slug}/`}>{item.name}</a></li>)}
+          </ul>
+        </section>
+      )}
+      <p><a href="/faqs/">Back to all MarTech FAQs</a></p>
+      <AuthorBio />
+    </article>
+  </div>
+</BaseLayout>

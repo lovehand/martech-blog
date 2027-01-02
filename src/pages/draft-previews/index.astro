@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getDraftPreviews } from "../../lib/draft-previews";
+import { getDraftPreviews, getEditorDraftPreviews } from "../../lib/draft-previews";
 
 const isDevelopment = import.meta.env.DEV;
 const drafts = isDevelopment
@@ -9,6 +9,7 @@ const drafts = isDevelopment
       getDraftPreviews("best-tools")
     ])).flat().sort((a, b) => a.title.localeCompare(b.title))
   : [];
+const editorDrafts = isDevelopment ? await getEditorDraftPreviews() : [];
 ---
 
 <BaseLayout
@@ -26,7 +27,7 @@ const drafts = isDevelopment
           <span class="eyebrow">Unpublished content</span>
           <h1>Local draft previews</h1>
           <p class="lead">Review the locally rendered pages. Editorial holds are marked below and remain excluded from publication.</p>
-          <p class="meta">{drafts.length} draft previews</p>
+          <p class="meta">{drafts.length + editorDrafts.length} draft previews</p>
         </>
       ) : (
         <>
@@ -41,6 +42,13 @@ const drafts = isDevelopment
     <div class="container">
       {isDevelopment && (
         <ul class="draft-preview-list">
+          {editorDrafts.map((draft) => (
+            <li>
+              <h2><a href={`/draft-previews/blog/${draft.slug}/`}>{draft.title}</a></h2>
+              <p>{draft.description}</p>
+              <p class="meta">Content editor draft</p>
+            </li>
+          ))}
           {drafts.map((draft) => (
             <li>
               <h2><a href={draft.canonical.replace("https://martech.blog", "")}>{draft.title}</a></h2>

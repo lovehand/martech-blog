@@ -1,15 +1,15 @@
 ---
-planned_url: https://www.martech.blog/blog/martech-trends-2027/
+planned_url: https://martech.blog/blog/martech-trends/
+status: merged into evergreen MarTech trends article
 primary_keyword: martech trends 2027
 secondary_keywords: ai agents marketing; martech stack planning 2027; ai search reporting; marketing measurement 2027; customer data governance; martech consolidation 2027
 title: MarTech Trends 2027: A Marketer's Stack Planning Guide
 meta_description: MarTech trends 2027: stack planning for AI agents, measurement, search reporting, data governance, and consolidation. Forecasts labeled as uncertainty.
 h1: MarTech trends in 2027: planning decisions for your stack
 internal_links:
-  - /blog/martech-trends-2026/ — "Read the MarTech trends 2026 review"
   - /blog/agentic-ai-in-marketing/ — "Read the agentic AI in marketing guide"
   - /best-tools/ai-marketing-tools/ — "Read the AI marketing tools guide"
-overlap_risks: /blog/martech-trends-2026/ reviews 2026 stack decisions. This page is a 2027 planning guide with different timing, sources, and framing. Link between them rather than duplicating. /blog/agentic-ai-in-marketing covers agentic AI broadly; this page focuses on agent assessment for 2027 planning. /best-tools/ai-marketing-tools lists tools broadly; this page focuses on planning decisions.
+overlap_risks: The 2027 planning framework and evidence from this draft have been merged into the evergreen /blog/martech-trends/ page. /blog/agentic-ai-in-marketing covers agentic AI broadly; the evergreen page focuses on stack and operating decisions. /best-tools/ai-marketing-tools lists tools broadly; the evergreen page focuses on planning decisions.
 sources_checked:
   - https://www.iab.com/wp-content/uploads/2026/09/IAB_2H_2026_Ad_Spend_Outlook_Study.pdf — IAB 2026 Outlook Study: September Update (opened 2026-12-12)
   - https://www.emarketer.com/content/iab-raises-ad-spending-forecast-2026-marketers-should-brace-2027-slowdown — EMARKETER: IAB raises ad spending forecast for 2026, 2027 slowdown (opened 2026-12-12)

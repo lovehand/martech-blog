@@ -177,25 +177,25 @@ function formatFaqAccordions(html: string): string {
   );
 }
 
-async function buildDraftPreview(section: DraftSection, slug: string, source: string): Promise<DraftPreview> {
+async function buildDraftPreview(section: DraftSection, slug: string, source: string, isEditorDraft = false): Promise<DraftPreview> {
   const { frontmatter, content } = parseFrontmatter(source);
   const metadata = frontmatter as Record<string, unknown>;
-  const h1Match = content.match(/^#\s+(.+?)\s*$/m);
-  if (!h1Match || h1Match.index === undefined) {
+  const h1Match = content.match(isEditorDraft ? /^\s*#[ \t]+([^\r\n]+?)[ \t]*(?:\r?\n|$)/ : /^#\s+(.+?)\s*$/m);
+  if ((!h1Match || h1Match.index === undefined) && !isEditorDraft) {
     throw new Error(`Draft ${slug} is missing its H1.`);
   }
 
   const h1 = requiredString(metadata, "h1", slug);
-  if (h1 !== h1Match[1].trim()) {
+  if (h1Match && h1 !== h1Match[1].trim()) {
     throw new Error(`Draft ${slug} has an H1 that does not match its frontmatter.`);
   }
   const title = requiredString(metadata, "title", slug);
   const description = requiredString(metadata, "meta_description", slug);
   const primaryKeyword = requiredString(metadata, "primary_keyword", slug);
   const canonical = requiredString(metadata, "planned_url", slug);
-  const isPublishedContent = section === "blog" && publishedBlogSlugs.has(slug);
-  const draftUpdated = requiredString(metadata, isPublishedContent ? "updatedDate" : "draft_updated", slug);
-  const publishedDate = isPublishedContent ? requiredString(metadata, "pubDate", slug) : legacyPublicationDate;
+  const isPublishedContent = !isEditorDraft && section === "blog" && publishedBlogSlugs.has(slug);
+  const draftUpdated = requiredString(metadata, isPublishedContent || isEditorDraft ? "updatedDate" : "draft_updated", slug);
+  const publishedDate = isPublishedContent || isEditorDraft ? requiredString(metadata, "pubDate", slug) : legacyPublicationDate;
   const expectedPath = `/${section}/${slug}/`;
   const canonicalUrl = new URL(canonical);
   if (canonicalUrl.origin !== "https://martech.blog" || canonicalUrl.pathname !== expectedPath) {
@@ -204,15 +204,15 @@ async function buildDraftPreview(section: DraftSection, slug: string, source: st
   if (!validDate(draftUpdated)) {
     throw new Error(`Draft ${slug} has an invalid update date.`);
   }
-  if (isPublishedContent && (!validDate(publishedDate) || publishedDate > draftUpdated)) {
+  if ((isPublishedContent || isEditorDraft) && (!validDate(publishedDate) || publishedDate > draftUpdated)) {
     throw new Error(`Published article ${slug} has an invalid publication date.`);
   }
 
   const notes: string[] = [];
-  const preamble = content.slice(0, h1Match.index).trim();
+  const preamble = h1Match ? content.slice(0, h1Match.index).trim() : "";
   if (preamble) notes.push(preamble);
 
-  let markdown = content.slice(h1Match.index + h1Match[0].length).trim();
+  let markdown = h1Match ? content.slice(h1Match.index! + h1Match[0].length).trim() : content.trim();
   const citeSection = removeSection(markdown, "## Cite this page");
   markdown = citeSection.markdown;
   const editorialSection = removeSection(markdown, "## Editorial note");
@@ -234,7 +234,7 @@ async function buildDraftPreview(section: DraftSection, slug: string, source: st
     optionalString(metadata, "publication_hold_reason") ??
     (optionalString(metadata, "editorial_status") === "hold" ? "This draft is on editorial hold." : undefined) ??
     extractHoldReason(preamble);
-  const publicationReady = isPublishedContent || publicationReadySlugs.has(slug);
+  const publicationReady = !isEditorDraft && (isPublishedContent || publicationReadySlugs.has(slug));
   if (publicationReady && publicationHoldReason) {
     throw new Error(`Draft ${slug} cannot be publication-ready while an editorial hold is present.`);
   }
@@ -283,4 +283,18 @@ export function getDraftPreviews(section: DraftSection): Promise<DraftPreview[]>
 
   pageCache.set(section, result);
   return result;
+}
+
+export async function getEditorDraftPreviews(): Promise<DraftPreview[]> {
+  if (!import.meta.env.DEV) return [];
+  const editorDraftSources = import.meta.glob<string>("../content/editor-drafts/blog/*.md", {
+    eager: true,
+    query: "?raw",
+    import: "default"
+  });
+  return Promise.all(Object.entries(editorDraftSources).map(([path, source]) => {
+    const slug = path.match(/\/([^/]+)\.md$/)?.[1];
+    if (!slug) throw new Error(`Invalid editor draft source: ${path}`);
+    return buildDraftPreview("blog", slug, source, true);
+  }));
 }

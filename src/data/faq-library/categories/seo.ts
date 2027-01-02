@@ -1,0 +1,137 @@
+import { editorialFaq, faqWriter, sources, type FAQ } from "../model.ts";
+
+const f = faqWriter("seo");
+
+const faqs: FAQ[] = [
+  editorialFaq({
+    id: "faq-seo-definition", category: "seo", subtopic: "Core concepts", origin: "Authoritative documentation",
+    question: "What is search engine optimization?",
+    answer: "Search engine optimization (SEO) is the work of making a website and its content easier for search engines to discover, understand, and present to people searching for relevant information. It includes technical accessibility, useful content, and clear site structure; it does not guarantee a particular ranking.",
+    articles: ["/blog/seo-visibility/", "/blog/seo-content-writing/", "/blog/seo-project-plan/"],
+    related: ["content-marketing", "marketing-analytics"],
+    sources: [sources.googleSearch]
+  }),
+  editorialFaq({
+    id: "faq-seo-measurement", category: "seo", subtopic: "Measurement", origin: "Authoritative documentation",
+    question: "How should a team measure SEO performance?",
+    answer: "Match SEO measures to the goal: Search Console can show search impressions, clicks, and query or page performance, while analytics can help assess what visitors do after arriving. Review the date range, country, device, and page scope, and do not treat rankings or traffic alone as proof of business impact.",
+    articles: ["/blog/google-search-console-monthly-review/", "/blog/seo-visibility/", "/blog/marketing-kpis/"],
+    related: ["marketing-analytics", "marketing-reporting"],
+    sources: [sources.googleSearch]
+  }),
+  editorialFaq({
+    id: "faq-seo-vs-sem", category: "seo", subtopic: "Channel comparison", origin: "Authoritative documentation",
+    question: "What is the difference between SEO and paid search?",
+    answer: "SEO focuses on earning visibility in unpaid search results, while paid search uses advertising campaigns to place ads in eligible search placements. They have different costs, controls, and timelines. A team can use both, but should report paid and organic results separately before evaluating their combined contribution.",
+    articles: ["/blog/seo-vs-sem/", "/blog/marketing-attribution-models/"],
+    related: ["ppc-advertising", "marketing-attribution", "marketing-analytics"],
+    sources: [sources.googleSearch]
+  }),
+
+  // Research and planning
+  f("search-intent", "Research and planning", "site", "What is search intent in SEO?",
+    "Search intent is the task a person is trying to complete with a query. A search for a definition, a comparison, and a product to buy can use similar words but call for different kinds of pages.\n\nReview the results that already appear for the query, then decide whether your page can answer the same task better or more clearly. Do not force a product page to answer a question that needs an explanation. The [keyword selection guide](/blog/how-to-choose-keywords-for-seo/) covers identifying the task behind a query.",
+    { articles: ["/blog/how-to-choose-keywords-for-seo/"], related: ["content-marketing", "marketing-analytics"] }),
+  f("keyword-prioritization", "Research and planning", "site", "How should you prioritize SEO keywords?",
+    "Prioritize keywords by reader value, fit with your offer, the strength of the current page, the work required, and the likely benefit. Search volume can help estimate demand, but it does not show whether the searcher is a potential customer or whether your page can serve the intent.\n\nUse your own Search Console data to find queries where a relevant page already receives impressions, then compare that opportunity with the effort needed to improve it. The [keyword selection guide](/blog/how-to-choose-keywords-for-seo/) explains how to build and prioritize a shortlist.",
+    { articles: ["/blog/how-to-choose-keywords-for-seo/"], related: ["marketing-analytics", "content-marketing"] }),
+  f("keyword-map", "Research and planning", "site", "What is an SEO keyword map?",
+    "An SEO keyword map assigns each important query or topic to the page that should answer it. It helps a team see whether a page already serves the intent, whether two pages overlap, and which questions do not have a useful destination.\n\nMap clusters of closely related questions to one page when the same search task is involved. Create a separate page only when the audience needs a meaningfully different answer. The [types of SEO keywords guide](/blog/types-of-keywords-in-seo/) shows how intent affects page choice.",
+    { articles: ["/blog/types-of-keywords-in-seo/", "/blog/how-to-choose-keywords-for-seo/"], related: ["content-marketing", "marketing-technology"] }),
+  f("keyword-cannibalization", "Research and planning", "site", "What is keyword cannibalization, and how do you address it?",
+    "Keyword cannibalization is a practical SEO problem where several pages on one site compete to answer the same search intent. Search engines may alternate which page they show, and readers may find overlapping pages with no clear reason to choose one.\n\nCheck the query and landing pages in Search Console before merging or redirecting anything. If the pages answer distinct needs, clarify their titles, content, and internal links. If they are genuinely redundant, combine useful material and redirect the weaker URL when appropriate. The [keyword selection guide](/blog/how-to-choose-keywords-for-seo/) explains how to choose one page for a query.",
+    { articles: ["/blog/how-to-choose-keywords-for-seo/", "/blog/seo-project-plan/"], related: ["content-marketing", "marketing-analytics"] }),
+
+  // Content and on-page
+  f("title-tag", "Content and on-page", "site", "What makes a useful SEO title tag?",
+    "A useful title tag describes what the page offers in language that matches its subject and the searcher's task. Keep it distinct from the titles on other pages, put the most useful wording early when practical, and avoid claims the page does not support.\n\nSearch engines may show a different title in results, so treat your title as a clear suggestion rather than a guaranteed display. The [SEO content writing guide](/blog/seo-content-writing/) covers title tags, descriptions, and links.",
+    { articles: ["/blog/seo-content-writing/"], related: ["content-marketing", "marketing-analytics"] }),
+  f("meta-description", "Content and on-page", "site", "Do meta descriptions affect SEO rankings?",
+    "A meta description is a short summary that may appear as the snippet under a search result. It is not a direct ranking control, and search engines may use text from the page instead when that better matches the query.\n\nWrite one that accurately explains why the page is useful and fits the search intent. Avoid repeating keywords or promising information the page does not contain. The [SEO content writing guide](/blog/seo-content-writing/) explains how to write titles and descriptions without treating them as ranking guarantees.",
+    { articles: ["/blog/seo-content-writing/"], related: ["content-marketing", "marketing-analytics"], sources: [sources.googleSearch] }),
+  f("headings", "Content and on-page", "site", "How should you structure headings on an SEO page?",
+    "Use one clear page heading to describe the main topic, then organize sections under headings that accurately describe what each section answers. A logical heading hierarchy helps readers scan and helps assistive technology communicate the page structure.\n\nDo not choose heading levels merely to make text look bigger or put every keyword into a heading. Each section should earn its place by answering a useful sub-question. The [SEO content writing guide](/blog/seo-content-writing/) covers readable page structure and answer-first writing.",
+    { articles: ["/blog/seo-content-writing/"], related: ["content-marketing", "conversion-rate-optimization"] }),
+  f("internal-links", "Content and on-page", "site", "How do internal links help SEO?",
+    "Internal links help people move between related pages and give search engines paths to discover other URLs. Descriptive link text tells the reader what to expect, while links from relevant pages can make important content easier to find.\n\nLink when the destination adds useful context, not just to increase link counts. Check that the target page exists and that the anchor text describes it. The [B2B topical authority guide](/blog/b2b-seo-topical-authority/) explains how to connect a topic cluster without creating redundant pages.",
+    { articles: ["/blog/b2b-seo-topical-authority/"], related: ["content-marketing", "marketing-technology"] }),
+  f("content-refresh", "Content and on-page", "site", "When should you update an existing SEO page?",
+    "Update a page when its facts are outdated, its answer no longer meets the searcher's need, the page has a clear performance gap, or a change in your product or process makes the content inaccurate. A date change without meaningful improvements does not make a page more useful.\n\nCompare current queries and landing pages with what the article actually says, then improve the sections that need it. Preserve useful information and URLs, and check links and structured data after editing. The [SEO project plan](/blog/seo-project-plan/) covers ongoing maintenance and evaluation.",
+    { articles: ["/blog/seo-project-plan/", "/blog/google-search-console-monthly-review/"], related: ["content-marketing", "marketing-analytics"] }),
+
+  // Technical SEO
+  f("indexing", "Technical SEO", "site", "What is the difference between crawling and indexing?",
+    "Crawling is when a search engine fetches a URL to discover or revisit its content. Indexing is the process of analyzing and storing information about that page so it may be considered for search results. A page can be crawled without being indexed.\n\nCheck the URL's status, robots directives, canonical, and rendered content when diagnosing an issue. A sitemap can help surface URLs but does not guarantee indexing. The [SEO project plan](/blog/seo-project-plan/) explains how to check launch and indexing issues.",
+    { articles: ["/blog/seo-project-plan/", "/blog/seo-friendly-website-design/"], related: ["marketing-technology", "content-marketing"], sources: [sources.googleSearch] }),
+  f("robots-txt", "Technical SEO", "site", "What does robots.txt do for SEO?",
+    "A robots.txt file gives compliant crawlers instructions about which parts of a site they may request. It is not a reliable way to hide private information or guarantee that a URL will stay out of search results.\n\nA blocked page may still be known from links, even when the crawler cannot fetch its content. Use access controls for private material and the appropriate page-level indexing controls for public URLs. Review robots.txt after a redesign or deployment. The [SEO-friendly website design guide](/blog/seo-friendly-website-design/) covers crawl access and launch checks.",
+    { articles: ["/blog/seo-friendly-website-design/", "/blog/seo-project-plan/"], related: ["marketing-technology", "data-governance"], sources: [sources.googleSearch] }),
+  f("xml-sitemap", "Technical SEO", "site", "What is an XML sitemap, and does it guarantee indexing?",
+    "An XML sitemap lists URLs that a site owner considers important and can help search engines discover them. It does not guarantee that a search engine will crawl or index every listed page.\n\nKeep the sitemap limited to canonical, indexable URLs that you want found, and update it when pages are added or removed. Submit it through the relevant webmaster tools and check for processing errors. The [SEO project plan](/blog/seo-project-plan/) explains why a sitemap is a discovery aid, not an indexing promise.",
+    { articles: ["/blog/seo-project-plan/", "/blog/seo-friendly-website-design/"], related: ["marketing-technology", "content-marketing"], sources: [sources.googleSearch] }),
+  f("canonical", "Technical SEO", "site", "What is a canonical URL?",
+    "A canonical URL is the version of a page a site identifies as the preferred URL when similar or duplicate URLs exist. Search engines may use that signal along with other information when selecting a canonical for results.\n\nA canonical tag is not a redirect and does not force the search engine to choose that URL. Make sure it points to a valid page with the same or substantially similar content, and keep internal links and sitemap entries consistent. The [SEO-friendly website design guide](/blog/seo-friendly-website-design/) covers URL handling and page moves.",
+    { articles: ["/blog/seo-friendly-website-design/"], related: ["marketing-technology", "content-marketing"], sources: [sources.googleSearch] }),
+  f("redirects", "Technical SEO", "site", "When should you use a 301 redirect for an SEO page?",
+    "Use a permanent redirect when a page has moved to a replacement URL or when you are consolidating genuinely overlapping pages. The redirect should take visitors and crawlers directly to the closest relevant destination, not to an unrelated page or the homepage by default.\n\nUpdate internal links and the sitemap to use the destination URL, and check for chains or loops after launch. Keep redirects in place long enough for visitors and crawlers to find the new location. The [SEO-friendly website design guide](/blog/seo-friendly-website-design/) covers handling URL changes.",
+    { articles: ["/blog/seo-friendly-website-design/", "/blog/seo-project-plan/"], related: ["marketing-technology", "content-marketing"] }),
+  f("javascript-seo", "Technical SEO", "site", "Can search engines understand JavaScript-rendered content?",
+    "Search engines can process many JavaScript pages, but rendering adds another step and may expose problems that are not present in the initial HTML. Important content and links should be available to users and crawlers after rendering, without depending on an interaction that never occurs.\n\nCheck the rendered page, not only the source code, and confirm that titles, main text, links, and structured data are present. Server-rendering or prerendering can make content more straightforward to access, depending on the site. The [SEO-friendly website design guide](/blog/seo-friendly-website-design/) covers JavaScript and dynamic content.",
+    { articles: ["/blog/seo-friendly-website-design/"], related: ["marketing-technology", "content-marketing"], sources: [sources.googleSearch] }),
+  f("mobile-seo", "Technical SEO", "site", "Does responsive design guarantee better SEO rankings?",
+    "Responsive design helps a page adapt to different screen sizes, which improves usability, but a responsive layout alone does not guarantee rankings. The page still needs useful content, working navigation, accessible controls, and reliable technical behavior.\n\nTest pages on narrow screens for clipped text, horizontal overflow, hard-to-tap links, and content that disappears. Check performance with both lab testing and real-user data when available. The [SEO-friendly website design guide](/blog/seo-friendly-website-design/) covers mobile design and launch checks.",
+    { articles: ["/blog/seo-friendly-website-design/"], related: ["conversion-rate-optimization", "marketing-technology"] }),
+  f("site-speed", "Technical SEO", "site", "Does website speed affect SEO?",
+    "Page experience can matter to search visibility, but speed is one part of a broader set of signals and does not override relevance or usefulness. Faster pages also reduce friction for visitors, especially on slower devices and connections.\n\nMeasure the pages people actually use, identify the largest delays, and test improvements rather than optimizing a score in isolation. Do not remove useful content or accessibility features just to make a lab metric look better. The [SEO-friendly website design guide](/blog/seo-friendly-website-design/) explains speed in the context of overall site design.",
+    { articles: ["/blog/seo-friendly-website-design/"], related: ["conversion-rate-optimization", "marketing-analytics"] }),
+  f("image-seo", "Technical SEO", "site", "How do you optimize images for SEO?",
+    "Use image files that fit the display size, compress them to reduce unnecessary bytes, and choose formats supported by your site and audience. Write alternative text that conveys the image's useful information when it is not decorative; do not stuff keywords into it.\n\nKeep important text as HTML rather than embedding it in an image, and ensure images do not cause layout shifts by reserving their dimensions. The [SEO-friendly website design guide](/blog/seo-friendly-website-design/) covers page design and performance checks.",
+    { articles: ["/blog/seo-friendly-website-design/"], related: ["content-marketing", "marketing-technology"] }),
+
+  // Authority and links
+  f("backlinks", "Authority and links", "site", "What is a backlink in SEO?",
+    "A backlink is a link from another website to a page on your site. It can help people discover your content and give search engines information about how pages relate, but a link count by itself does not show whether the links are useful or earned appropriately.\n\nReview the source page, the context of the link, and whether it sends relevant visitors. Avoid buying links or using schemes that manipulate rankings. The [backlink building strategy guide](/blog/backlink-building-strategy/) explains how to assess existing links and earn references.",
+    { articles: ["/blog/backlink-building-strategy/"], related: ["content-marketing", "marketing-technology"] }),
+  f("link-building", "Authority and links", "site", "How can a small business earn backlinks?",
+    "A small business can earn links by publishing material other people have a reason to reference, such as original research it can substantiate, useful tools, clear explanations, or local resources. It can also correct broken links that point to relevant missing pages and suggest a suitable replacement.\n\nOutreach should explain why a specific page would help that site's readers. Avoid mass messages, paid link schemes, and promises of guaranteed rankings. The [backlink building strategy guide](/blog/backlink-building-strategy/) walks through a small campaign and the risks to avoid.",
+    { articles: ["/blog/backlink-building-strategy/"], related: ["content-marketing", "marketing-technology"] }),
+  f("nofollow-sponsored", "Authority and links", "site", "What do nofollow and sponsored link attributes mean?",
+    "The `rel` attributes `nofollow` and `sponsored` give search engines information about a link. `sponsored` is intended for paid or sponsored placements; `nofollow` can be used when a publisher does not want to imply endorsement. User-generated links may use `ugc`.\n\nThese attributes are not a reason to buy links or to judge a link only by whether it passes ranking signals. Follow search-engine guidance and disclose paid relationships to readers as required. The [backlink building strategy guide](/blog/backlink-building-strategy/) explains link attributes and link-building risk.",
+    { articles: ["/blog/backlink-building-strategy/"], related: ["content-marketing", "marketing-technology"] }),
+  f("broken-backlinks", "Authority and links", "site", "What should you do when a backlink points to a broken page?",
+    "If a relevant external link points to a page that no longer exists, restore the page when it still serves the same purpose or redirect it to the closest useful replacement. Do not redirect every broken URL to the homepage, because that may not help the visitor.\n\nCheck that the referring page is still live and that its link is relevant before prioritizing outreach. Update internal links as well, so your own site does not send people to a missing page. The [backlink building strategy guide](/blog/backlink-building-strategy/) covers link reclamation.",
+    { articles: ["/blog/backlink-building-strategy/"], related: ["marketing-technology", "content-marketing"] }),
+
+  // Specialized search
+  f("local-seo", "Specialized search", "site", "What is local SEO?",
+    "Local SEO helps a business appear when people search for services or locations in a specific area. It includes accurate business details, useful location information on the site, and a complete profile in the relevant local search services.\n\nKeep the business name, address, phone, hours, and service areas accurate, and make it easy for customers to find the right location. Local results vary by searcher and query, so monitor the locations and actions that matter to your business. The [SEO project plan](/blog/seo-project-plan/) provides a framework for planning and measuring work.",
+    { articles: ["/blog/seo-project-plan/"], related: ["marketing-technology", "marketing-analytics"] }),
+  f("ai-search-seo", "Specialized search", "site", "How does SEO relate to AI search results?",
+    "Google says its generative AI search features use existing Search eligibility requirements and do not require a special content format or schema. That guidance applies to Google Search, not every AI assistant; other services have their own access and selection rules.\n\nKeep pages useful, accessible, and factually supported, and measure referrals only with data available to you. The [GEO guide](/blog/generative-engine-optimization-geo/) explains what can be checked and what remains uncertain.",
+    { articles: ["/blog/generative-engine-optimization-geo/", "/blog/how-to-rank-in-ai-search-results/"], related: ["content-marketing", "marketing-analytics"], sources: [sources.googleAiSearch] }),
+  f("schema-seo", "Specialized search", "site", "Does structured data guarantee a rich result in Google?",
+    "Structured data describes page information in a format search engines can interpret. Valid markup can make a page eligible for certain search features, but it does not guarantee that Google will show a rich result or improve rankings.\n\nKeep the markup accurate and consistent with visible page content, use a suitable schema type, and validate it after changes. Do not add properties that are not supported by the page. The [schema markup for AI search guide](/blog/schema-markup-for-ai-search/) covers implementation and eligibility.",
+    { articles: ["/blog/schema-markup-for-ai-search/"], related: ["marketing-technology", "content-marketing"], sources: [sources.googleStructuredData] }),
+  f("programmatic-seo", "Specialized search", "site", "When does programmatic SEO make sense?",
+    "Programmatic SEO can make sense when a site has a real, repeatable set of user needs and reliable data that supports distinct pages for those needs. It is not a good fit when pages differ only by a swapped keyword or place name and offer no unique help.\n\nBuild a small sample, check whether each page adds information, and review the content and technical quality before scaling. Search policies apply to generated pages as they do to manually written pages. The [programmatic SEO tools guide](/blog/programmatic-seo-tools/) covers when the approach fits and how to quality-check it.",
+    { articles: ["/blog/programmatic-seo-tools/"], related: ["content-marketing", "marketing-technology"] }),
+  f("topical-authority", "Specialized search", "site", "What does topical authority mean in SEO?",
+    "Topical authority is a way people describe a site's demonstrated depth and relevance on a subject. It is not a score a publisher can directly set, and publishing many related pages alone does not prove expertise or guarantee visibility.\n\nBuild a useful set of pages around actual reader questions, give each page a distinct purpose, connect them with descriptive links, and keep claims accurate. The [B2B topical authority guide](/blog/b2b-seo-topical-authority/) explains topic clusters and how to measure a program.",
+    { articles: ["/blog/b2b-seo-topical-authority/"], related: ["content-marketing", "marketing-analytics"] }),
+
+  // Measurement and tools
+  f("search-console-vs-analytics", "Measurement", "site", "What is the difference between Google Search Console and web analytics?",
+    "Google Search Console reports how a site's pages perform in Google Search, including impressions and clicks. Web analytics tools report activity measured after people arrive, such as page views or events, depending on the tool and its configuration.\n\nThe data sets answer different questions and may not match because they use different collection methods, definitions, and attribution. Use Search Console to investigate search visibility and analytics to understand on-site behavior. The [monthly Search Console review](/blog/google-search-console-monthly-review/) explains a repeatable way to examine its reports.",
+    { articles: ["/blog/google-search-console-monthly-review/"], related: ["google-analytics-4", "marketing-analytics"], sources: [sources.googleSearch] }),
+  f("seo-tools", "Measurement", "site", "Do you need paid SEO software to do SEO?",
+    "A small team can do useful SEO work with free tools, including Search Console for Google search performance and crawler or browser checks for technical issues. Paid tools can save time on keyword research, competitor comparisons, backlink analysis, and larger site audits.\n\nChoose tools around a repeated task and check whether their estimates match what you can verify. Third-party search volumes and visibility scores are modeled data, not exact counts of every search. The [SEO software guide](/best-tools/seo-software/) compares common options and explains when a free starting point may be enough.",
+    { articles: ["/best-tools/seo-software/"], related: ["marketing-technology", "marketing-analytics"] }),
+  f("seo-timeline", "Measurement", "site", "How long does SEO take to show results?",
+    "There is no fixed timeline for SEO results. A technical correction may make a page accessible sooner, but whether and when search visibility changes depends on crawling, indexing, competition, the query, the quality of the page, and many other factors.\n\nSet a baseline before making changes and track the intended outcome over a period that fits the site's search demand and buying cycle. Avoid promises of a specific ranking date. The [SEO project plan](/blog/seo-project-plan/) covers setting realistic milestones and assessing results.",
+    { articles: ["/blog/seo-project-plan/", "/blog/seo-visibility/"], related: ["marketing-analytics", "marketing-reporting"] }),
+  f("seo-audit-priority", "Measurement", "site", "What should you fix first after an SEO audit?",
+    "Start with issues that prevent important pages from being crawled, indexed, or used, then address clear content mismatches and broken user journeys. Prioritize by affected pages, likely reader impact, confidence in the finding, and effort to fix it.\n\nDo not treat every warning from an audit tool as equally important. Confirm the issue in the rendered site or source data, assign an owner, and verify the fix after release. The [SEO project plan](/blog/seo-project-plan/) explains how to choose priorities and build checks into the work.",
+    { articles: ["/blog/seo-project-plan/", "/blog/seo-friendly-website-design/"], related: ["marketing-technology", "marketing-analytics"] }),
+];
+
+export default faqs;

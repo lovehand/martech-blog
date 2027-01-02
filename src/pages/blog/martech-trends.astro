@@ -2,9 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleByline from "../../components/ArticleByline.astro";
 import AuthorBio from "../../components/AuthorBio.astro";
+import { author } from "../../data/author";
 
-const title = "MarTech Trends 2026: AI, Search Reporting and Measurement";
-const description = "Review 2026 MarTech trends through decisions on AI governance, search reporting and measurement, grounded in industry research.";
+const title = "MarTech Trends for 2027: AI, Budgets and Measurement";
+const description = "What 2026 research suggests for MarTech in 2027: AI operations, usage pricing, composable tools, advertising forecasts and search measurement.";
 const canonical = "https://martech.blog/blog/martech-trends/";
 const structuredData = {
  "@context": "https://schema.org",
@@ -15,8 +16,8 @@ const structuredData = {
  description,
  mainEntityOfPage: canonical,
  datePublished: "2026-12-01",
- dateModified: "2026-12-20",
- author: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" },
+ dateModified: "2027-01-02",
+ author: { "@type": "Person", name: author.name, url: `https://martech.blog${author.path}` },
  publisher: { "@type": "Organization", name: "MarTech Blog", url: "https://martech.blog/" }
  },
  {
@@ -37,7 +38,7 @@ const structuredData = {
  <section class="page-hero"><div class="container">
  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / <span aria-current="page">MarTech trends</span></nav>
  <span class="eyebrow">Marketing technology</span>
- <h1>MarTech Trends 2026: AI, Search Reporting and Measurement</h1>
+ <h1>MarTech Trends for 2027: AI, Budgets and Measurement</h1>
     <ArticleByline structuredData={structuredData} />
  <p class="lead">Your team may already have AI features in its CRM, analytics tools, and content platform. The hard part is deciding which ones belong in the workflow. Instead of chasing a trend list, use this review to check the data, controls, measurement, and ownership behind your stack.</p>
 
@@ -55,12 +56,14 @@ const structuredData = {
   <p><strong>Practical takeaway: Use MarTech industry research to identify questions about your own tools, data, measurement, and operating controls.</strong> Test a specific workflow before treating a trend as a buying priority. <em>A forecast or survey response does not prove a return for your organization.</em></p>
   </div>
    <p><strong>Worked example:</strong> A fictional team reviews <strong>12 proposed pilots</strong> and finds <strong>3</strong> have a named owner and test plan. That is <strong>25%</strong> of the proposals; define the remaining decisions before committing resources.</p>
-  <h2 id="signals">What do industry reports actually say about 2026?</h2>
- <p>Annual trend pieces often turn interest into certainty. A survey response that someone plans to use AI is not proof that the technology has delivered a return. A forecast is not an outcome. Treat research as a signal about where buyers are paying attention, then test whether the same issue exists in your own organization.</p>
- <p>IAB's Outlook study reports that surveyed buyers expect U.S. advertising investment to grow in 2026 and identifies AI, cross-platform measurement, and incrementality among areas of focus. Its findings describe buyer plans and expectations, not results from every marketing team.</p>
- <p>The IAB State of Data report also highlights the role of AI in measurement while pointing to concerns such as data quality, security, transparency, and implementation complexity. That tension is useful: interest in faster analysis does not remove the need to verify the information being analyzed.</p>
- <p>Google added a dedicated generative AI performance report in Search Console in 2026. This is a practical change for site owners because it gives additional visibility into appearances in supported Google Search AI features. It does not show performance across every AI assistant or guarantee a visit when a page appears.</p>
- <p>Across these sources, a careful summary is that teams are evaluating AI-assisted work, measurement, and customer discovery while still dealing with data and governance constraints. The useful question is not "Which trend is biggest?" It is "Which decision will change how we operate this quarter?"</p>
+  <h2 id="signals">What do industry reports actually say about 2027?</h2>
+ <p>Use dated forecasts and survey findings as planning context, not as outcomes your organization should expect. The measures below cover different populations and markets, so they are not directly comparable.</p>
+ <p>Gartner's 2026 CMO Spend Survey puts marketing budgets at an average 7.8% of company revenue and AI at 15.3% of marketing budgets. Gartner reports 30% of surveyed organizations had mature or fully optimized AI processes, combining 21% mature and 9% fully optimized. A June 2026 account of the survey reports that martech averaged 19.4% of marketing budgets and 56% of respondents increased the share allocated to consumption-based martech in the prior year. Treat those as survey responses, not evidence that usage pricing reduces cost.</p>
+ <p>The December 2026 <a href="https://newsletter.chiefmartec.com/p/martech-for-2027-our-125-page-report-for-navigating-the-wild-year-ahead">Chiefmartec and MartechTribe landscape report</a> maps 15,536 products and labels 4,742, or 31%, as agentic. It reports 2,048 products, or 13%, promoting MCP access. Its warehouse figures use product tiers: 38% of the most popular products and 30% of the next tier integrate natively with cloud data warehouses. These are classifications in one landscape study, not a feature audit of every product.</p>
+ <p>For advertising, Deloitte estimates agentic AI could influence 20% of global digital ad spend in 2027 and up to 50% by 2030. EMARKETER separately projects more than $1 trillion in global digital ad spend in 2027. WARC forecasts $1.46 trillion in total global advertising for 2027, up 8.4%; the digital-ad and total-ad figures have different scopes.</p>
+ <p>The September 2026 IAB Outlook update raised its full-year U.S. advertising growth forecast to 12.3%. Its channel projections were 16.5% for social media, 15.6% for connected TV, and 13.6% for commerce media. These are forecast growth rates for U.S. ad spend, not measured 2027 outcomes. Use them to ask which channels affect your plan, then check your own budget, customers, and results.</p>
+ <p>Google's December 2026 Search Console update adds generative AI query groups and impression-share ranges to Insights, plus clicks and CTR to generative AI performance reports. The query-group card is rolling out to a subset of properties; its impression-share bands apply to groups with more than 100 impressions. This reporting covers Google's Search and Discover experiences, not every AI assistant or every brand mention.</p>
+ <p>Across these sources, teams are weighing AI operations, changing vendor economics, data connections, media allocation, and search measurement. The useful question is not "Which trend is biggest?" It is "Which decision will change how we operate this quarter?"</p>
  <p><strong>Use this guide as a stack review, not a forecast of inevitable adoption.</strong> If a capability is already working and well governed, there is no need to replace it simply because a report names a new category.</p>
  <p>For the next planning cycle, see my <a href="/blog/martech-budget-2027/">2027 MarTech budget guide</a>.</p>
 
@@ -83,13 +86,14 @@ const structuredData = {
  <p>When a workflow connects owned marketing systems with paid media platforms, my <a href="/blog/martech-vs-adtech/">MarTech vs AdTech guide</a> explains the different roles and data handoffs.</p>
  <p>My <a href="/blog/incrementality-testing-in-marketing/">incrementality guide</a>, <a href="/blog/marketing-mix-modeling-tools/">marketing mix modeling guide</a>, and <a href="/blog/marketing-attribution-models/">attribution guide</a> explain how to choose a method for a specific question.</p>
 
- <h2 id="search">How is search reporting changing in 2026?</h2>
+ <h2 id="search">How is search reporting changing?</h2>
  <p>Search journeys now include more than a standard list of blue links. Google documents AI Overviews and AI Mode and describes how its Search features can help people explore more complex questions. Other platforms have their own products and reporting, so one tool cannot represent all AI discovery.</p>
  <p>Google Search Console's <a href="https://support.google.com/webmasters/answer/16984139?hl=en">generative AI performance report</a> reports impressions and clicks for supported AI features in Google Search. Use it to understand changes in that environment, not as a proxy for every answer engine or as a direct measure of leads.</p>
  <p>In its <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">December 1, 2026 announcement</a>, Google also described AI query groups and impression share in Search Console Insights. Google said the query-groups card was rolling out gradually to an initial subset of properties. Check availability and the current documentation before comparing periods.</p>
  <p>Keep the content work practical. Answer the reader's question accurately, show how a recommendation was reached, keep dates and product information current, and make important content available as text. Google's guidance for AI features emphasizes the same search fundamentals and a good page experience.</p>
  <p>Do not add structured data that is not visible on the page or use a markup type simply because a blog says it improves AI rankings. Structured data should accurately describe the content and follow the relevant search documentation.</p>
  <p>Track business outcomes alongside visibility. A report might show impressions without clicks, or clicks without qualified conversions. Combine Search Console observations with appropriate analytics and CRM data, subject to your consent and measurement setup.</p>
+ <p>When assessing whether AI-assisted search contributes to outcomes, keep Search Console visibility separate from conversion credit. Use it alongside attribution, CRM outcomes, and, where feasible, incrementality tests or MMM calibration. None of those measures alone isolates causal impact for every search interaction.</p>
  <p>Review how the organization explains performance to stakeholders. Make clear which data comes from Google Search, which comes from other channels, and which is inferred. Avoid claiming that a page is "cited everywhere" based on a small manual sample.</p>
  <p>My <a href="/blog/generative-engine-optimization-geo/">generative engine optimization guide</a> covers content and measurement in more detail. This trend article focuses on what to review in the stack and reporting process.</p>
 
@@ -111,13 +115,22 @@ const structuredData = {
  <p>Evaluate interoperability directly. Test APIs, exports, event schemas, error handling, and data deletion. A vendor's integration catalog does not prove that the specific fields and timing your team needs are supported.</p>
  <p><strong>Keep a stack inventory with owner, contract date, use case, data, integrations, and renewal decision.</strong> Review it before each renewal, not only during an urgent cost-cutting project. My <a href="/blog/martech-stack-audit-checklist/">stack audit checklist</a> and <a href="/blog/martech-consolidation-strategy/">consolidation guide</a> provide a structured starting point.</p>
 
- <h2 id="roadmap">How do you turn trends into a practical roadmap?</h2>
- <p><strong>Choose one business problem, one owner, and a small set of evidence.</strong> A quarterly roadmap does not need a project for every trend. It needs a short list of changes that remove a real bottleneck and can be evaluated.</p>
- <p>For an AI workflow, define the task, permitted data, reviewer, quality check, and stop condition. For measurement, define events, metric ownership, and a comparison method. For data governance, identify the systems and permissions that need repair.</p>
- <p>Run a limited pilot. Write success criteria before launch, including quality, customer impact, cost, and operational work. Keep a baseline and record changes that could affect the result.</p>
- <p>Require a clear exit path. Export data, disable automation, or roll back a configuration if the pilot fails. Do not build a critical customer workflow around a vendor feature that has no documented owner or recovery plan.</p>
- <p>Review evidence with the people who will operate the result. Marketing, sales, analytics, IT, privacy, security, and finance may need different views. Resolve disagreements about definitions before using a dashboard to make budget decisions.</p>
- <p>Keep the roadmap changeable. New research and product releases can inform priorities, but the team should not abandon a working process because a new tool is receiving attention. Revisit the problem, not the headline.</p>
+ <h2 id="roadmap">How do you turn trends into a quarterly roadmap?</h2>
+ <p><strong>Choose one business problem, one owner, and evidence that can change a decision.</strong> A quarterly roadmap does not need a project for every trend. Map an existing workflow, test a bounded change, verify its handoffs, then make a rollout or renewal decision against the evidence.</p>
+ <div class="table-wrap"><table>
+   <thead><tr><th scope="col">Quarter</th><th scope="col">Work to schedule</th><th scope="col">Decision or output</th></tr></thead>
+   <tbody>
+     <tr><th scope="row">Q1</th><td>Map the workflow, baseline, owners, permissions, and contract dates.</td><td>Choose one bounded pilot or record what must be resolved first.</td></tr>
+     <tr><th scope="row">Q2</th><td>Compare the pilot with the existing process using defined cases and measures.</td><td>Record quality, review effort, exceptions, cost, and a stop or continue decision.</td></tr>
+     <tr><th scope="row">Q3</th><td>Test customer-data handoffs, access, failure alerts, and recovery.</td><td>Resolve errors and name an owner for each operational handoff.</td></tr>
+     <tr><th scope="row">Q4</th><td>Review results, dependencies, usage charges, and upcoming renewals.</td><td>Keep, change, retire, or extend a tool, with a named owner and deadline.</td></tr>
+   </tbody>
+ </table></div>
+ <p>For an AI workflow, define the task, permitted data, reviewer, quality check, and stop condition. For measurement, define events, metric ownership, and the comparison method. For data governance, identify systems and permissions that need repair. Run a limited pilot with success criteria set in advance, including quality, customer impact, cost, and operating work.</p>
+ <p>Attribution allocates credit under a chosen model; it does not show what would have happened without a campaign. An incrementality test can estimate that difference when the design and available audience support a comparison. Keep platform reporting, CRM outcomes, and experimental results distinct, and document where their definitions differ.</p>
+ <p>Before a renewal, record the product owner, use case, contract notice date, data, integrations, and recurring cost. Separate committed fees from options and usage scenarios. A signed cancellation is not proof that data exports, access removal, or dependent workflows have been handled.</p>
+ <p>Keep a decision register alongside the budget. For each proposal, record the decision owner, the latest safe decision date, the workflow and contract affected, evidence still missing, the agreed decision, and what would reopen it. If a vendor has not supplied a firm price, mark it unresolved rather than assuming the feature is included.</p>
+ <p>Move the suggested quarters to fit your planning cycle and contract deadlines. If the baseline or evidence is not reliable, make collecting it the next action instead of claiming an improvement. A working process does not need to be replaced just because a report names a new category.</p>
 
  <h2 id="faq">Frequently asked questions</h2>
  <h3>What are the most important MarTech trends?</h3>
@@ -135,15 +148,20 @@ const structuredData = {
 
  <h2 id="sources">Sources and further reading</h2>
  <ul>
- <li><a href="https://www.iab.com/wp-content/uploads/2026/01/IAB_2026_Outlook_Study_January_2026.pdf">IAB Outlook Study</a></li>
+ <li><a href="https://www.gartner.com/en/documents/7830017">Gartner 2026 CMO Spend Survey</a> and <a href="https://www.chiefmarketer.com/gartner-cmo-spend-survey-budgets-reflect-increase-in-consumption-based-martech-paid-media-spend/">Chief Marketer's June 2026 report on martech allocation and consumption pricing</a>.</li>
+ <li><a href="https://newsletter.chiefmartec.com/p/martech-for-2027-our-125-page-report-for-navigating-the-wild-year-ahead">Chiefmartec and MartechTribe, Martech for 2027</a>, December 1, 2026; includes a link to the full report PDF.</li>
+ <li><a href="https://www.deloitte.com/global/en/insights/industry/technology/technology-media-and-telecom-predictions/2027/digital-advertising.html">Deloitte 2027 TMT Predictions: Digital advertising</a>, December 2026.</li>
+ <li><a href="https://www.emarketer.com/chart/c/374290/global-digital-ad-spending-will-exceed-1-trillion-2027-traditional-ad-spending-holds-steady-374290">EMARKETER's August 2026 forecast for global digital advertising in 2027</a>.</li>
+ <li><a href="https://www.iab.com/news/iab-raises-2026-u-s-ad-spend-forecast/">IAB September 2026 U.S. ad spend forecast update</a> and its <a href="https://www.iab.com/wp-content/uploads/2026/09/IAB_2H_2026_Ad_Spend_Outlook_Study.pdf">2026 Outlook Study: September Update</a>.</li>
+ <li><a href="https://www.warc.com/en/article/global-ad-spend-outlook-q-3-2026">WARC Global Ad Spend Forecast: Q3 2026</a>.</li>
  <li><a href="https://www.iab.com/wp-content/uploads/2026/01/IAB_StateofDataReport_February_2026pdf.pdf">IAB State of Data report</a></li>
- <li><a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">Google Search generative AI performance reports</a></li>
+ <li><a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">Google Search generative AI performance reports</a> and <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">December 2026 Search Console AI query groups and reporting update</a>.</li>
  <li><a href="https://developers.google.com/search/docs/appearance/ai-features">Google guidance on AI features and websites</a></li>
  <li><a href="https://www.nist.gov/privacy-framework">NIST Privacy Framework</a></li>
  <li><a href="/blog/martech-stack-guide/">How to build a MarTech stack</a></li>
  <li><a href="/affiliate-disclosure/">Affiliate disclosure and review standards</a></li>
  </ul>
- <p>Industry reports cited here describe survey findings and expectations, not outcomes for every business. Product and search documentation was reviewed on December 1; the Google reporting updates linked above were reviewed on December 13, 2026. Recheck vendor and platform materials before acting on changes.</p>
+ <p>Industry reports cited here describe survey responses, product classifications, and forecasts, not outcomes for every business. Source pages and documentation were checked on January 2, 2027. Recheck vendor, platform, and forecast materials before acting on changes.</p>
  <AuthorBio />
     </article>
  </div>

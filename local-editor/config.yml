@@ -1,0 +1,65 @@
+backend:
+  name: github
+  repo: lovehand/martech-blog
+
+media_folder: public/images/editor
+public_folder: /images/editor
+output:
+  yaml:
+    quote: double
+media_libraries:
+  stock_assets: false
+  image_creation: false
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+      svg:
+        optimize: true
+
+collections:
+  - name: article-drafts
+    label: New article drafts
+    label_singular: Article draft
+    folder: src/content/editor-drafts/blog
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    preview_path: /draft-previews/blog/{{slug}}/
+    fields:
+      - { label: URL slug, name: slug, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers, and hyphens.'] }
+      - { label: Canonical URL, name: planned_url, widget: compute, value: 'https://martech.blog/blog/{{fields.slug}}/' }
+      - { label: Search title, name: title, widget: string }
+      - { label: Page heading, name: h1, widget: string }
+      - { label: Search description, name: meta_description, widget: text }
+      - { label: Primary keyword, name: primary_keyword, widget: string }
+      - { label: Publication date, name: pubDate, widget: string, hint: 'Use YYYY-MM-DD.', pattern: ['^\d{4}-\d{2}-\d{2}$', 'Use YYYY-MM-DD.'] }
+      - { label: Updated date, name: updatedDate, widget: string, hint: 'Use YYYY-MM-DD.', pattern: ['^\d{4}-\d{2}-\d{2}$', 'Use YYYY-MM-DD.'] }
+      - label: Article
+        name: body
+        widget: richtext
+        hint: 'Start with the opening paragraph. The page heading is added automatically.'
+        editor_components: [code-block, image, table, hr]
+        image_fields: [src, { name: alt, required: true }, { name: width, readonly: true }, { name: height, readonly: true }]
+  - name: published-articles
+    label: Published Markdown articles
+    folder: src/content/blog
+    create: false
+    delete: false
+    preview_path: /blog/{{slug}}/
+    fields:
+      - { label: Canonical URL, name: planned_url, widget: string, hint: 'Keep this URL unchanged unless redirects are planned.' }
+      - { label: Search title, name: title, widget: string }
+      - { label: Page heading, name: h1, widget: string, hint: 'Must match the first H1 in the article.' }
+      - { label: Search description, name: meta_description, widget: text }
+      - { label: Primary keyword, name: primary_keyword, widget: string }
+      - { label: Publication date, name: pubDate, widget: string }
+      - { label: Updated date, name: updatedDate, widget: string }
+      - label: Article
+        name: body
+        widget: richtext
+        editor_components: [code-block, image, table, hr]
+        image_fields: [src, { name: alt, required: true }, { name: width, readonly: true }, { name: height, readonly: true }]

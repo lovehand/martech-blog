@@ -1,0 +1,132 @@
+import { editorialFaq, faqWriter, sources, type FAQ } from "../model.ts";
+
+const f = faqWriter("content-marketing");
+
+const faqs: FAQ[] = [
+  editorialFaq({
+    id: "faq-content-marketing-definition", category: "content-marketing", subtopic: "Core concepts", origin: "Authoritative documentation",
+    question: "What is content marketing?",
+    answer: "Content marketing is the planned creation and distribution of useful content for a defined audience, with the aim of supporting a business or organizational objective. A program needs a clear audience, purpose, editorial process, distribution plan, and a way to assess whether the content serves readers and the intended goal.",
+    articles: ["/blog/content-marketing-strategy/", "/blog/content-marketing-framework/", "/blog/content-marketing-plan/"],
+    related: ["seo", "social-media-marketing", "marketing-analytics"],
+    sources: [sources.cmi]
+  }),
+  editorialFaq({
+    id: "faq-content-marketing-strategy", category: "content-marketing", subtopic: "Planning", origin: "Authoritative documentation",
+    question: "How do you build a content marketing strategy?",
+    answer: "Start with the audience's needs and the organization's goal. Choose topics and formats that serve both, assign owners and distribution channels, plan production capacity, and decide how success will be measured. Review existing content and evidence before creating another page on the same subject.",
+    articles: ["/blog/content-marketing-strategy/", "/blog/content-marketing-plan/", "/blog/how-to-create-a-content-calendar/"],
+    related: ["seo", "marketing-analytics", "social-media-marketing"],
+    sources: [sources.cmi]
+  }),
+  editorialFaq({
+    id: "faq-content-marketing-measurement", category: "content-marketing", subtopic: "Measurement", origin: "Authoritative documentation",
+    question: "How can you measure content marketing?",
+    answer: "Measure content against its purpose and stage in the audience journey. A useful report can combine production and distribution, relevant engagement, and downstream outcomes, while making the attribution limits clear. Do not assign business impact to a page solely because it received a visit or appeared before a conversion.",
+    articles: ["/blog/content-marketing-measurement/", "/blog/content-marketing-roi/", "/blog/marketing-attribution-models/"],
+    related: ["marketing-analytics", "marketing-attribution", "marketing-reporting"],
+    sources: [sources.cmi, sources.gaAttribution]
+  }),
+
+  // Research and audience
+  f("audience-questions", "Research and audience", "site", "How do you find questions your content audience actually asks?",
+    "Look at questions from sales calls, customer support, onboarding, product feedback, site search, and search queries. Ask people who work with the audience which misunderstandings slow decisions, then check whether the same issue appears across more than one source.\n\nRecord the audience, context, and decision behind each question instead of treating a keyword list as the whole brief. The [B2B content research guide](/blog/b2b-content-research/) shows how to gather and assess these signals.",
+    { articles: ["/blog/b2b-content-research/"], related: ["seo", "marketing-analytics"] }),
+  f("content-audit", "Research and audience", "site", "What is a content audit?",
+    "A content audit is an inventory and review of existing pages or assets. It records what each item is for, who owns it, whether it is current, how people find it, and whether it still serves a reader or business need.\n\nUse the audit to decide which pieces to keep, update, combine, redirect, or retire. Do not rely on page views alone; a low-traffic support page may still be important. The [content marketing plan](/blog/content-marketing-plan/) covers reviewing existing content before creating more.",
+    { articles: ["/blog/content-marketing-plan/"], related: ["seo", "marketing-analytics"] }),
+  f("topic-selection", "Research and audience", "site", "How do you choose which content topics to cover?",
+    "Choose topics where audience questions overlap with what the organization can explain accurately and usefully. Consider how important the question is to the reader, whether an existing page already answers it, and whether the team has credible evidence or expertise to add.\n\nPrioritize topics that support a real decision or recurring need rather than chasing every popular phrase. The [content marketing strategy guide](/blog/content-marketing-strategy/) explains how to choose topics the team can cover credibly.",
+    { articles: ["/blog/content-marketing-strategy/", "/blog/b2b-content-research/"], related: ["seo", "marketing-technology"] }),
+  f("content-brief", "Research and audience", "site", "What should a content brief include?",
+    "A content brief should state the reader, the question or task, the purpose, the answer the piece needs to deliver, the evidence and sources available, the format, the distribution plan, and the owner. It should also say what the piece will not cover.\n\nA brief is useful when it guides a writer without prescribing empty keyword repetition or unsupported claims. The [content strategy template](/blog/content-strategy-template/) and [SEO content writing guide](/blog/seo-content-writing/) show practical brief elements.",
+    { articles: ["/blog/content-strategy-template/", "/blog/seo-content-writing/"], related: ["seo", "marketing-analytics"] }),
+  f("content-evidence", "Research and audience", "site", "How should you check claims in marketing content?",
+    "Trace important claims to a source that directly supports them. Prefer the original study, official documentation, or a named expert's actual statement over a summary that may omit context. Record the source and date for claims that can change.\n\nIf evidence is missing, narrow the wording, label an estimate, or remove the claim. Do not turn an internal opinion into a fact or describe vendor documentation as personal testing. The [content writing tips guide](/blog/content-writing-tips-for-marketers/) covers using evidence and sources.",
+    { articles: ["/blog/content-writing-tips-for-marketers/", "/blog/b2b-content-research/"], related: ["data-governance", "seo"] }),
+
+  // Planning
+  f("content-funnel", "Planning", "site", "How should content support different stages of a buying journey?",
+    "Match content to the question a buyer has at that moment. Early research may need a clear explanation of the problem; evaluation may need a comparison or implementation detail; a later decision may need product facts, terms, or a practical next step.\n\nDo not force every reader through the same funnel or treat a download as proof of buying intent. Link useful pages so readers can move when they are ready. The [content marketing funnel guide](/blog/content-marketing-funnel/) explains how content can support different decisions.",
+    { articles: ["/blog/content-marketing-funnel/"], related: ["lead-management", "marketing-automation"] }),
+  f("editorial-calendar", "Planning", "site", "What should a content marketing calendar track?",
+    "Track the topic, audience, format, owner, status, publication date, distribution channels, source materials, and the page or campaign it supports. Include review dates for content that can become outdated.\n\nA calendar helps reveal workload and collisions, but it is not the strategy itself. Leave room to respond to new questions and do not publish only to fill a slot. The [content calendar guide](/blog/how-to-create-a-content-calendar/) covers a repeatable planning workflow.",
+    { articles: ["/blog/how-to-create-a-content-calendar/"], related: ["marketing-reporting", "marketing-technology"] }),
+  f("content-prioritization", "Planning", "site", "How do you prioritize a content backlog?",
+    "Prioritize a backlog by reader importance, business relevance, evidence available, urgency, and the effort required. A correction to a page that contains outdated product facts may need attention before a new article with uncertain value.\n\nCheck for overlap with existing content and consider whether an update can solve the problem faster than a new page. Set an owner and a reason for the priority so the queue does not become a list of guesses. The [content marketing plan](/blog/content-marketing-plan/) covers planning production capacity.",
+    { articles: ["/blog/content-marketing-plan/", "/blog/content-marketing-strategy/"], related: ["seo", "marketing-analytics"] }),
+  f("content-pillars", "Planning", "site", "What are content pillars?",
+    "Content pillars are broad themes that organize related topics a brand plans to cover. They can help a team connect individual articles, guides, and social posts around a coherent subject, but the label does not make a topic useful by itself.\n\nChoose pillars from audience needs and the organization's ability to provide accurate, distinct information. Map each planned page to a specific question so several pieces do not compete for the same job. The [B2B topical authority guide](/blog/b2b-seo-topical-authority/) explains topic clusters and page roles.",
+    { articles: ["/blog/b2b-seo-topical-authority/", "/blog/content-marketing-strategy/"], related: ["seo", "marketing-technology"] }),
+  f("b2b-buying-group", "Planning", "site", "How should B2B content account for several people in a buying group?",
+    "A B2B buying group may include people with different concerns, such as technical fit, financial risk, implementation effort, and day-to-day use. Plan content that answers those distinct questions while keeping the product facts and central recommendation consistent.\n\nDo not create a separate page for every job title if the underlying question is the same. Use interviews and sales feedback to find the genuine differences. The [B2B content marketing strategy guide](/blog/b2b-content-marketing-strategy/) covers audience roles and content across decision points.",
+    { articles: ["/blog/b2b-content-marketing-strategy/"], related: ["account-based-marketing", "lead-management"] }),
+
+  // Production and formats
+  f("format-choice", "Production and formats", "site", "How do you choose a content format?",
+    "Choose a format that helps the reader complete the task. A step-by-step process may suit a guide, a decision between products may need a comparison, and a task with repeated steps may benefit from a checklist or template.\n\nConsider the information available, the cost to create and maintain the format, and how the audience will use it. Do not choose video or a download just because it feels more engaging. The [content formats guide](/blog/content-marketing-formats/) compares formats by job.",
+    { articles: ["/blog/content-marketing-formats/"], related: ["marketing-analytics", "marketing-technology"] }),
+  f("case-study-evidence", "Production and formats", "site", "What makes a content marketing case study credible?",
+    "A credible case study explains the starting situation, what was done, the period and conditions, the measured result, and any limits on the conclusion. It identifies who supplied the information and distinguishes verified data from the company's interpretation.\n\nGet permission to publish customer names, quotations, and results, and do not imply that one outcome is typical without evidence. If you cannot support a number, omit it or describe the process without inventing a result. The [content formats guide](/blog/content-marketing-formats/) explains what case studies need to be credible.",
+    { articles: ["/blog/content-marketing-formats/", "/blog/content-marketing-case-studies/"], related: ["marketing-analytics", "data-governance"] }),
+  f("thought-leadership", "Production and formats", "site", "What is thought leadership content?",
+    "Thought leadership content offers a useful point of view grounded in evidence, experience that can be documented, or a clear analysis of a problem. It should help readers understand a question rather than simply repeat product claims.\n\nState what is fact, what is interpretation, and what the author knows firsthand. A strong opinion can still be specific and fair about its limits. The [content writing tips guide](/blog/content-writing-tips-for-marketers/) covers replacing vague language with useful explanation.",
+    { articles: ["/blog/content-writing-tips-for-marketers/", "/blog/b2b-content-marketing-strategy/"], related: ["seo", "marketing-technology"] }),
+  f("product-content", "Production and formats", "site", "How can product content educate without becoming a sales pitch?",
+    "Product content can explain how a product works, who it may suit, what setup involves, and where its limits matter. Start with the reader's question and use accurate product facts, not a list of features without context.\n\nSeparate vendor-provided claims from independently verified information, and include a fair description of trade-offs. Give readers a way to explore the product only after the explanation has helped them decide whether it is relevant. The [content marketing strategy guide](/blog/content-marketing-strategy/) covers balancing audience value with business goals.",
+    { articles: ["/blog/content-marketing-strategy/", "/blog/content-marketing-formats/"], related: ["marketing-technology", "seo"] }),
+  f("content-accessibility", "Production and formats", "site", "How can you make marketing content accessible?",
+    "Use clear headings, descriptive links, sufficient contrast, readable text, and useful alternative text for informative images. Caption video and provide a transcript when it helps people access the same information in another way.\n\nDo not put essential instructions only in images or color cues. Check keyboard navigation and mobile layout for interactive content, and include accessibility review in the publishing workflow. The [content formats guide](/blog/content-marketing-formats/) covers format choice and production checks.",
+    { articles: ["/blog/content-marketing-formats/", "/blog/content-writing-tips-for-marketers/"], related: ["seo", "conversion-rate-optimization"] }),
+  f("ai-content", "Production and formats", "site", "Can AI help create marketing content?",
+    "AI tools can help with tasks such as outlining, summarizing source material, or generating draft variations, but a person still needs to verify facts, context, rights, and the final message. The appropriate use depends on the task, the data entered, and the tool's terms.\n\nDo not publish invented sources, quotations, or experience. Keep confidential or personal data out of tools unless their approved handling permits it, and assign an editor who is accountable for the final work. The [AI content marketing guide](/blog/ai-content-marketing/) covers review and responsible use.",
+    { articles: ["/blog/ai-content-marketing/"], related: ["ai-marketing", "data-governance"] }),
+  f("content-originality", "Production and formats", "site", "How can you make content more original and useful?",
+    "Build the piece around information or judgment that directly helps the reader, such as a verified process, a specific example with permission, a clear comparison, or a careful explanation of a trade-off. Originality does not require a new format or an unsupported claim.\n\nGather evidence from people and records the organization can accurately describe, then state the method and limits. If the page only repeats common explanations, narrow its purpose or improve the answer. The [B2B content research guide](/blog/b2b-content-research/) explains how to turn findings into defensible content.",
+    { articles: ["/blog/b2b-content-research/", "/blog/content-marketing-strategy/"], related: ["seo", "marketing-analytics"] }),
+
+  // Distribution and maintenance
+  f("distribution-plan", "Distribution and maintenance", "site", "What belongs in a content distribution plan?",
+    "A distribution plan names where the audience can find the content, who will share it, when it will be promoted, and what each channel contributes. It may include search, email, social, partner distribution, or sales enablement, depending on the audience and format.\n\nDo not copy the same message everywhere without adapting it to the channel. Track the destination and goal, and avoid counting the same person repeatedly as separate reach. The [content marketing plan](/blog/content-marketing-plan/) covers planning distribution alongside production.",
+    { articles: ["/blog/content-marketing-plan/", "/blog/social-media-content-strategy/"], related: ["social-media-marketing", "marketing-analytics"] }),
+  f("content-repurposing", "Distribution and maintenance", "site", "When is content repurposing worthwhile?",
+    "Repurposing is worthwhile when the core information remains useful and can be adapted for a different reader task or channel without losing accuracy. A guide might become a checklist, a short video, or a series of social posts that each make sense on their own.\n\nCheck rights, dates, claims, and context before reusing material. Do not split an article into thin posts that add no value, and measure whether the new version reaches or helps people. The [content repurposing guide](/blog/content-repurposing/) covers asset selection and adaptation.",
+    { articles: ["/blog/content-repurposing/"], related: ["social-media-marketing", "marketing-analytics"] }),
+  f("content-syndication", "Distribution and maintenance", "site", "What is content syndication?",
+    "Content syndication is distributing or republishing content through another publisher, platform, or partner so it can reach an additional audience. The arrangement may involve the full piece, an excerpt, or a link back to the original.\n\nAgree on attribution, links, timing, edits, and whether the copy will be republished or summarized. Check that readers can identify the original source and that the partner's audience is relevant. The [content marketing plan](/blog/content-marketing-plan/) covers choosing distribution channels.",
+    { articles: ["/blog/content-marketing-plan/", "/blog/content-repurposing/"], related: ["social-media-marketing", "marketing-technology"] }),
+  f("gated-content", "Distribution and maintenance", "site", "Should you gate a content marketing asset behind a form?",
+    "Gate an asset when the exchange is fair: the reader understands what they will receive and why contact details are requested, and the asset is worth that effort. Leave content open when reach, learning, or search discovery is the main goal.\n\nA download does not automatically indicate buying intent, so use the information carefully and do not send unrelated marketing without an appropriate basis. Compare the quality of follow-up and resulting opportunities with the reach lost to the form. The [content marketing lead generation guide](/blog/content-marketing-lead-generation/) explains the offer and conversion journey.",
+    { articles: ["/blog/content-marketing-lead-generation/"], related: ["lead-management", "consent-management"] }),
+  f("content-research-interviews", "Research and audience", "site", "How can interviews improve a content marketing program?",
+    "Interviews with customers, prospects, sales, support, or product teams can reveal the language people use, questions they ask, and decisions they need to make. Use a consistent set of open questions, record the context, and look for themes across several conversations.\n\nDo not treat a small set of interviews as a representative survey. Get permission before quoting or identifying a participant, and remove confidential details from notes. The [B2B content research guide](/blog/b2b-content-research/) covers asking questions and protecting participants.",
+    { articles: ["/blog/b2b-content-research/"], related: ["marketing-analytics", "data-governance"] }),
+  f("evergreen-content", "Distribution and maintenance", "site", "What is evergreen content?",
+    "Evergreen content answers a question that remains useful over time, such as a basic process or concept. It may need less frequent updates than a page about current prices, laws, or platform features, but it still needs an owner and a review plan.\n\nMark facts that can change and check them on a schedule or after a relevant product or policy update. A page is not evergreen merely because it is old. The [content marketing plan](/blog/content-marketing-plan/) covers review and maintenance.",
+    { articles: ["/blog/content-marketing-plan/"], related: ["seo", "marketing-reporting"] }),
+  f("content-distribution-seo", "Distribution and maintenance", "site", "How does SEO fit into content distribution?",
+    "SEO helps people find useful content through search by making pages accessible, understandable, and relevant to their queries. It is one distribution route, not a guarantee that a new article will receive traffic.\n\nGive each page a distinct purpose, connect it from relevant pages, and monitor search impressions and clicks after publication. Pair search with channels the audience already uses rather than waiting for rankings alone. The [SEO content writing guide](/blog/seo-content-writing/) explains how to prepare content for search without keyword stuffing.",
+    { articles: ["/blog/seo-content-writing/", "/blog/content-marketing-plan/"], related: ["seo", "marketing-analytics"] }),
+
+  // Measurement and governance
+  f("content-engagement-metrics", "Measurement", "site", "Which content engagement metrics are useful?",
+    "Useful engagement measures depend on the content's purpose. A how-to guide might be assessed through relevant visits and next-step actions, while a webinar may use attendance and questions. Time on page can offer context but does not prove that someone understood the material.\n\nChoose a small set of measures, define them, and review examples alongside the aggregate. Keep distribution and business outcomes distinct so the report does not imply more than the data shows. The [content marketing measurement guide](/blog/content-marketing-measurement/) covers matching measures to goals.",
+    { articles: ["/blog/content-marketing-measurement/"], related: ["marketing-analytics", "marketing-reporting"] }),
+  f("content-roi", "Measurement", "site", "How do you calculate content marketing ROI?",
+    "Content marketing ROI compares the financial value attributed to content with the costs of producing and distributing it. A simple formula is (benefit minus cost) divided by cost, but teams need to define the period, the included costs, and how revenue is credited.\n\nAttribution does not prove that content caused a sale. Include production and promotion costs where available, and distinguish measured results from estimates. The [content marketing ROI guide](/blog/content-marketing-roi/) explains assumptions and limits.",
+    { articles: ["/blog/content-marketing-roi/", "/blog/marketing-attribution-models/"], related: ["marketing-analytics", "marketing-attribution"] }),
+  f("content-leads", "Measurement", "site", "How should you measure leads from content marketing?",
+    "Track the lead action and the content path that preceded it, then assess whether the lead meets the definition agreed with sales. Use campaign tags and CRM fields consistently, and distinguish a content download from a qualified opportunity.\n\nReport the conversion window and attribution method. A person may have encountered several pieces of content before converting, so avoid crediting one visit as the sole cause. The [content marketing lead generation guide](/blog/content-marketing-lead-generation/) covers the journey and handoff.",
+    { articles: ["/blog/content-marketing-lead-generation/", "/blog/marketing-attribution-models/"], related: ["lead-management", "marketing-attribution"] }),
+  f("content-workflow", "Measurement", "site", "How do you build a manageable content production workflow?",
+    "A manageable workflow gives each piece a brief, owner, draft deadline, subject-matter review, editorial review, publication step, and maintenance owner. Make the handoffs visible so work does not sit with an unclear approver.\n\nMatch review effort to the risk of the claims and keep a clear path for corrections. Review capacity before accepting more projects, and stop work that no longer serves a defined audience need. The [content marketing team guide](/blog/content-marketing-team/) covers roles and workflow.",
+    { articles: ["/blog/content-marketing-team/", "/blog/content-marketing-plan/"], related: ["marketing-technology", "data-governance"] }),
+  f("content-governance", "Measurement", "site", "What is content governance?",
+    "Content governance is the set of roles and rules that keeps content accurate, consistent, accessible, and maintained. It can define who may publish, how claims and sources are checked, when pages are reviewed, and how corrections are handled.\n\nKeep the process proportionate: a simple evergreen explainer may need a lighter review than a page about product capabilities or legal requirements. The [content marketing strategy guide](/blog/content-marketing-strategy/) covers governance and consistency.",
+    { articles: ["/blog/content-marketing-strategy/"], related: ["data-governance", "marketing-technology"] }),
+  f("retire-content", "Measurement", "site", "When should you retire or remove an old content page?",
+    "Retire a page when its purpose no longer exists, its information cannot be maintained, or it duplicates a stronger page without adding value. Before removing it, check links, search traffic, conversions, and whether another page can serve the same reader need.\n\nRedirect to a close replacement when one exists; otherwise return an appropriate not-found status rather than sending visitors to an unrelated page. Update internal links and the sitemap as part of the change. The [content marketing plan](/blog/content-marketing-plan/) covers reviewing existing content.",
+    { articles: ["/blog/content-marketing-plan/", "/blog/seo-friendly-website-design/"], related: ["seo", "marketing-technology"] })
+];
+
+export default faqs;

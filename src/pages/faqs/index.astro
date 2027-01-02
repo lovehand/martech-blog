@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FaqIcon from "../../components/FaqIcon.astro";
+import { author } from "../../data/author";
+import { env } from "node:process";
+import { faqCategories, faqGroups, faqs, getVisibleCategories, getVisibleFaqs } from "../../data/faqs";
+
+const title = "MarTech FAQs: Marketing Technology Questions and Answers";
+const description = "Find answers to marketing technology questions covering CRM, automation, analytics, attribution, customer data, advertising, AI, and marketing software.";
+const localPreview = import.meta.env.DEV && env.FAQ_LOCAL_PREVIEW === "1";
+const answers = getVisibleFaqs(faqs, localPreview);
+const categories = getVisibleCategories(faqCategories, faqs, localPreview).map((category) => ({
+  ...category,
+  questions: answers.filter((faq) => faq.category === category.slug)
+}));
+const searchIndex = categories.flatMap((category) => category.questions.map((faq) => ({
+  question: faq.question,
+  category: category.name,
+  url: `/faqs/${category.slug}/#${faq.anchorId}`,
+  keywords: [faq.primaryKeyword, ...faq.secondaryKeywords].join(" ")
+})));
+const answerCount = searchIndex.length;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://martech.blog/faqs/#collection",
+  name: "MarTech FAQs",
+  url: "https://martech.blog/faqs/",
+  description,
+  dateModified: "2027-01-02",
+  editor: { "@id": `https://martech.blog${author.path}#person` },
+  mainEntity: {
+    "@type": "ItemList",
+    name: localPreview ? "Local FAQ preview categories" : "Published FAQ categories",
+    itemListElement: categories.map((category, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: category.name,
+      url: `https://martech.blog/faqs/${category.slug}/`
+    }))
+  },
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://martech.blog/" },
+      { "@type": "ListItem", position: 2, name: "MarTech FAQs", item: "https://martech.blog/faqs/" }
+    ]
+  }
+};
+---
+
+<BaseLayout title={title} description={description} canonical="https://martech.blog/faqs/" structuredData={structuredData} draftPreview={localPreview || answerCount === 0}>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">MarTech FAQs</span></nav>
+      <h1>MarTech FAQs</h1>
+      {answerCount > 0 ? (
+        <>
+          <p class="lead">Direct answers to common questions about marketing technology, customer data, analytics, advertising, and data operations.</p>
+          <p class:list={["faq-summary", { "faq-preview-notice": localPreview }]}>
+            {localPreview && "Local preview: "}{answerCount} {localPreview && answers.every((faq) => faq.publicationStatus === "Draft") && "draft "}{answerCount === 1 ? "answer" : "answers"} across {categories.length} {categories.length === 1 ? "category" : "categories"}
+          </p>
+        </>
+      ) : (
+        <p class="lead">The first FAQs are coming soon. Explore our <a href="/blog/">marketing guides</a> in the meantime.</p>
+      )}
+      {import.meta.env.DEV && !localPreview && (
+        <p class="faq-preview-notice">This server shows published FAQs only. Run <code>npm.cmd run preview:faqs</code> and open the FAQ preview URL printed in the terminal.</p>
+      )}
+    </div>
+  </section>
+
+  <div class="container faq-hub-layout">
+    {answerCount > 0 && (
+      <section class="faq-search">
+        <form role="search" id="faq-search-form" aria-label="FAQs" hidden>
+          <label for="faq-search-input">Search questions or categories</label>
+          <input id="faq-search-input" name="q" type="search" autocomplete="on" aria-controls="faq-search-results" aria-describedby="faq-search-status" />
+        </form>
+        <p id="faq-search-status" role="status" aria-live="polite"></p>
+        <ul id="faq-search-results" class="faq-search-results"></ul>
+        <script type="application/json" id="faq-search-index" set:html={JSON.stringify(searchIndex).replace(/</g, "\\u003c")} />
+      </section>
+    )}
+
+    {faqGroups.map((group, index) => {
+      const items = categories.filter((category) => category.group === group.name);
+      return items.length > 0 && (
+        <section class="faq-group" aria-labelledby={`group-${index}`}>
+          <div class="faq-group__heading">
+            <FaqIcon name={group.icon} />
+            <div class="faq-group__copy">
+              <h2 id={`group-${index}`}>{group.name}</h2>
+              <p>{group.description}</p>
+            </div>
+          </div>
+          <div class="grid grid--3">
+            {items.map(({ slug, name, description, icon, questions }) => (
+              <a class="faq-card" href={`/faqs/${slug}/`} aria-labelledby={`category-${slug}`} aria-describedby={`category-description-${slug} category-count-${slug}`}>
+                <div class="faq-card__heading">
+                  <FaqIcon name={icon} />
+                  <h3 id={`category-${slug}`}>{name}</h3>
+                </div>
+                <p id={`category-description-${slug}`}>{description}</p>
+                <span id={`category-count-${slug}`} class="faq-count">{questions.length} {questions.length === 1 ? "question" : "questions"}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="faq-author">
+      <h2>About the author</h2>
+      <p><a href={author.path} rel="author">{author.name}</a> is the founder of MarTech Blog. His <a href="/blog/">marketing guides</a> cover CRM implementation, campaign measurement, and marketing automation.</p>
+    </section>
+  </div>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#faq-search-form");
+    const input = document.querySelector<HTMLInputElement>("#faq-search-input");
+    const results = document.querySelector<HTMLUListElement>("#faq-search-results");
+    const status = document.querySelector<HTMLElement>("#faq-search-status");
+    const indexElement = document.querySelector<HTMLScriptElement>("#faq-search-index");
+    if (form && input && results && status && indexElement) {
+      const index: { question: string; category: string; url: string; keywords: string }[] = JSON.parse(indexElement.textContent);
+      const normalize = (text: string) => text.toLowerCase().trim().replace(/\s+/g, " ");
+      const render = () => {
+        const query = normalize(input.value);
+        results.replaceChildren();
+        status.textContent = "";
+        if (!query) return;
+        const matches = index.filter(({ question, category, keywords }) =>
+          [question, category, keywords].some((text) => normalize(text).includes(query))
+        );
+        for (const item of matches) {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          const category = document.createElement("span");
+          link.href = item.url;
+          category.textContent = item.category;
+          link.append(item.question, category);
+          li.append(link);
+          results.append(li);
+        }
+        status.textContent = matches.length
+          ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
+          : "No matching FAQs found. Try another term or browse the categories below.";
+      };
+      form.hidden = false;
+      input.addEventListener("input", render);
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        render();
+        results.querySelector("a")?.focus();
+      });
+      window.addEventListener("pageshow", render);
+    }
+  </script>
+</BaseLayout>

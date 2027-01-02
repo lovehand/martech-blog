@@ -1,3 +1,9 @@
+---
+import { faqs, getVisibleFaqs } from "../data/faqs";
+
+const hasPublishedFaqs = getVisibleFaqs(faqs, false).length > 0;
+---
+
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="logo" href="/" aria-label="MarTech Blog home">
@@ -10,6 +16,9 @@
         <li><a href="/reviews/" aria-current={Astro.url.pathname.startsWith("/reviews/") ? "page" : undefined}>Reviews</a></li>
         <li><a href="/comparisons/" aria-current={Astro.url.pathname.startsWith("/comparisons/") ? "page" : undefined}>Comparisons</a></li>
         <li><a href="/blog/" aria-current={Astro.url.pathname.startsWith("/blog/") ? "page" : undefined}>Guides</a></li>
+        {(import.meta.env.DEV || hasPublishedFaqs) && (
+          <li><a href="/faqs/" aria-current={Astro.url.pathname.startsWith("/faqs/") ? "page" : undefined}>FAQs</a></li>
+        )}
         <li><a href="/tools/" aria-current={Astro.url.pathname.startsWith("/tools/") ? "page" : undefined}>Free tools</a></li>
       </ul>
     </nav>

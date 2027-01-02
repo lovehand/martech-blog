@@ -237,7 +237,7 @@ In the CDP explainer, include a section on composable vs packaged CDPs. Add link
 
 | File | Primary keyword | Notes |
 |---|---|---|
-| `blog/martech-trends-2027.astro` | martech trends 2027 | Add a "See 2027 trends" link on the 2026 page. Keep the 2026 page and don't redirect it |
+| `blog/martech-trends.astro` | martech trends 2027 | Keep the evergreen trends URL, refresh it with dated 2027 evidence and redirect the retired year-specific URL |
 | `blog/martech-budget-2027.astro` | martech budget 2027 | Link `/blog/martech-roi-calculation`, `/blog/martech-stack-audit-checklist` |
 | `blog/what-is-marketing-operations.astro` | what is marketing operations | Link `/blog/revops-tech-stack-guide`, `/blog/martech-stack-guide` |
 | `blog/marketing-ops-tech-stack.astro` | marketing operations tech stack | Link `/blog/martech-vendor-evaluation` |

@@ -7,10 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "preview:faqs": "node scripts/faq-preview.mjs",
     "build": "astro build",
     "postbuild": "node scripts/sync-rss-feed.mjs",
     "test": "node --test \"tests\\*.test.ts\" \"tests\\*.test.mjs\"",
     "preview": "astro preview",
+    "publish:article": "node scripts/publish-article.mjs",
     "astro": "astro",
     "generate:review-images": "node scripts/generate-review-images.mjs"
   },
@@ -22,6 +24,9 @@
   },
   "devDependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
+    "@fontsource-variable/material-symbols-outlined": "6.0.0",
+    "@opacedev/astro-visual-editor": "0.1.0-beta.2",
+    "@sveltia/cms": "5.27.1",
     "playwright-core": "1.56.0"
   }
 }

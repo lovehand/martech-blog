@@ -83,9 +83,12 @@ test("individual articles have visible author metadata and connected schema", ()
       }
     }
   }
-  const undatedPage = html("blog", "martech-trends-2027");
-  assert.equal(nodes(undatedPage).find((node) => node["@type"] === "Article")?.datePublished, undefined);
-  assert.doesNotMatch(undatedPage.match(/<div class="meta article-byline">[\s\S]*?<\/div>/)?.[0] ?? "", /Published:/);
+  const trends = html("blog", "martech-trends");
+  const trendsArticle = nodes(trends).find((node) => node["@type"] === "Article");
+  assert.equal(trendsArticle?.datePublished?.slice(0, 10), "2026-12-01");
+  assert.equal(trendsArticle?.dateModified?.slice(0, 10), "2027-01-02");
+  assert.equal(trendsArticle?.author?.["@id"], person);
+  assert.match(trends, /<h1>MarTech Trends for 2027: AI, Budgets and Measurement<\/h1>/);
   assert.equal(nodes(html("blog", "crm-analytics")).find((node) => node["@type"] === "Article")?.datePublished, undefined);
   assert.equal(nodes(html("reviews", "monday-com")).find((node) => node["@type"] === "Article")?.datePublished?.slice(0, 10), "2026-12-19");
 });

@@ -60,8 +60,7 @@ test("built pages have consistent Twitter cards, robots, and canonical origins",
   const noindexPages = new Set([
     join("dist", "404.html"),
     join("dist", "newsletter-success", "index.html"),
-    join("dist", "search", "index.html"),
-    join("dist", "blog", "martech-trends-2027", "index.html")
+    join("dist", "search", "index.html")
   ]);
   for (const page of pages) {
     const html = readFileSync(page, "utf8");

@@ -1,8 +1,23 @@
 import type { APIRoute } from "astro";
 import sitemap from "../../public/sitemap.xml?raw";
+import { faqCategories, faqs, getVisibleCategories } from "../data/faqs";
 import { getDraftPreviews } from "../lib/draft-previews";
 
 const siteUrl = "https://martech.blog";
+const faqPosts = [
+  {
+    title: "MarTech FAQs: Marketing Technology Questions and Answers",
+    description: "Find answers to marketing technology questions covering CRM, automation, analytics, attribution, customer data, advertising, AI, and marketing software.",
+    path: "/faqs/",
+    category: "FAQs"
+  },
+  ...getVisibleCategories(faqCategories, faqs, false).map((category) => ({
+    title: `${category.name} FAQs: Questions and Answers`,
+    description: category.description,
+    path: `/faqs/${category.slug}/`,
+    category: "FAQs"
+  }))
+];
 
 const posts: { title: string; description: string; path: string; category?: string }[] = [
   { title: "ABM Platforms: Demandbase, AdRoll and HubSpot Compared", description: "Compare Demandbase, AdRoll, HubSpot and Metadata for account-based marketing. Check account matching, CRM workflows and media costs.", path: "/best-tools/abm-platforms/" },
@@ -467,7 +482,7 @@ export const GET: APIRoute = async () => {
       entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
     ]),
   );
-  const items = [...posts, ...draftPosts]
+  const items = [...posts, ...draftPosts, ...faqPosts]
     .map((post) => {
       const url = `${siteUrl}${post.path}`;
       if (!sitemapDates.has(url)) throw new Error(`RSS URL missing from sitemap: ${url}`);

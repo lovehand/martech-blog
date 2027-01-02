@@ -3,9 +3,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import test from "node:test";
 import { parseFrontmatter } from "astro/markdown";
+import { faqCategories, faqs, getVisibleCategories } from "../src/data/faqs.ts";
 
 const origin = "https://martech.blog";
 const dist = "dist";
+const publishedFaqCategories = getVisibleCategories(faqCategories, faqs, false);
 
 function decodeEntities(value) {
   const entities = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'" };
@@ -48,7 +50,9 @@ test("sitemap and RSS cover published canonical content", () => {
     const rssTitle = item.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const rssDescription = item.match(/<description>([\s\S]*?)<\/description>/)?.[1];
     assert.equal(decodeEntities(rssTitle ?? ""), readMetaContent(page, "property", "og:title"), `${url} title`);
-    assert.equal(decodeEntities(rssDescription ?? ""), readMetaContent(page, "property", "og:description"), `${url} description`);
+    const category = publishedFaqCategories.find((entry) => url === `${origin}/faqs/${entry.slug}/`);
+    const expectedDescription = category?.description ?? readMetaContent(page, "property", "og:description");
+    assert.equal(decodeEntities(rssDescription ?? ""), expectedDescription, `${url} description`);
   }
   const lastBuildDate = rss.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/)?.[1];
   assert.ok(lastBuildDate, "RSS lastBuildDate is missing");
@@ -63,6 +67,31 @@ test("sitemap and RSS cover published canonical content", () => {
   assert.match(trendItem, /<description>What 2026 research suggests for MarTech in 2027: AI operations, usage pricing, composable tools, advertising forecasts and search measurement\.<\/description>/);
   assert.match(trendItem, /<dcterms:modified>2027-01-02<\/dcterms:modified>/);
   assert.ok(!feedItems.some(({ url }) => url === `${origin}/blog/martech-trends-2027/`), "Legacy MarTech trends URL must not be in RSS");
+  const faqItems = feedItems.filter(({ url }) => url?.startsWith(`${origin}/faqs/`));
+  assert.equal(feedItems.length, 319, "RSS should include 287 editorial/tool items and 32 FAQ pages");
+  assert.equal(faqItems.length, 32, "RSS should include the FAQ hub and 31 published categories");
+  const expectedFaqItems = [
+    {
+      url: `${origin}/faqs/`,
+      title: "MarTech FAQs: Marketing Technology Questions and Answers",
+      description: "Find answers to marketing technology questions covering CRM, automation, analytics, attribution, customer data, advertising, AI, and marketing software."
+    },
+    ...publishedFaqCategories.map((category) => ({
+      url: `${origin}/faqs/${category.slug}/`,
+      title: `${category.name} FAQs: Questions and Answers`,
+      description: category.description
+    }))
+  ];
+  for (const expectedFaq of expectedFaqItems) {
+    const item = faqItems.find(({ url }) => url === expectedFaq.url)?.item;
+    assert.ok(item, `${expectedFaq.url} is missing from RSS`);
+    assert.equal(decodeEntities(item.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? ""), expectedFaq.title, expectedFaq.url);
+    assert.equal(decodeEntities(item.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? ""), expectedFaq.description, expectedFaq.url);
+    assert.equal(item.match(/<category>([^<]+)<\/category>/)?.[1], "FAQs", expectedFaq.url);
+    assert.equal(item.match(/<guid isPermaLink="true">([^<]+)<\/guid>/)?.[1], expectedFaq.url, expectedFaq.url);
+    assert.equal(item.match(/<dcterms:modified>([^<]+)<\/dcterms:modified>/)?.[1], "2027-01-02", expectedFaq.url);
+    assert.doesNotMatch(item, /—/, expectedFaq.url);
+  }
   const expected = [];
 
   assert.equal(new Set(urls).size, urls.length, "duplicate sitemap URLs");
@@ -95,6 +124,7 @@ test("sitemap and RSS cover published canonical content", () => {
   assert.deepEqual([...urls].sort(), expected.sort(), "sitemap differs from indexable canonical pages");
   const editorial = expected.filter((url) =>
     /^https:\/\/martech\.blog\/(?:blog|best-tools|reviews|comparisons|tools)\/.+/.test(url)
+      || url.startsWith(`${origin}/faqs/`)
       || url === `${origin}/reviews/`
       || url === `${origin}/comparisons/`,
   );

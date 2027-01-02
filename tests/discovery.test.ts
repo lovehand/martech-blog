@@ -89,12 +89,12 @@ test("RSS entries reference sitemap URLs and use their modification dates", () =
     const html = readFileSync(file, "utf8");
     if (/<meta name="robots" content="[^"]*noindex/i.test(html)) return [];
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-    return canonical && /^https:\/\/martech\.blog\/(?:blog|reviews|comparisons|best-tools|tools)\/[^/]+\/$/.test(canonical)
+    return canonical && /^https:\/\/martech\.blog\/(?:blog|reviews|comparisons|best-tools|tools|faqs)\/[^/]+\/$/.test(canonical)
       ? [canonical]
       : [];
   });
   for (const url of contentUrls) assert.ok(links.has(url), `${url} is missing from RSS`);
-  const allowedHubs = new Set(["https://martech.blog/comparisons/", "https://martech.blog/reviews/"]);
+  const allowedHubs = new Set(["https://martech.blog/comparisons/", "https://martech.blog/reviews/", "https://martech.blog/faqs/"]);
   const content = new Set(contentUrls);
   for (const url of links) assert.ok(content.has(url) || allowedHubs.has(url), `${url} is not a content page or an allowed hub`);
 });
